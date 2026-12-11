@@ -3068,8 +3068,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "Jugador 1 · Seleccionar pieza en fila 6, columna 5 → Mover a fila 5, columna 4\nAvanza diagonalmente hacia un cuadrado oscuro vacío, haciendo espacio para un chequero detrás de él.",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "Jugador 2 · Seleccionar pieza en fila 3, columna 4 → Mover a fila 4, columna 5\nEl otro lado trae un chequeo hacia adelante. Mira un cuadrado más a lo largo de cada diagonal para futuros puntos de aterrizaje.",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "Jugador 1 · Seleccionar pieza en fila 7, columna 6 → Mover a fila 6, columna 5\nAvanzar un segundo chequeo en la plaza el primero desocupado.",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "Jugador 2 · Seleccionar pieza en fila 4, columna 5 → Mover a fila 5, columna 6\nEl oponente avanza de nuevo. Ahora se sienta entre un ajedrez amistoso y un cuadrado de aterrizaje vacío.",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "Jugador 1 · Seleccionar pieza en fila 6, columna 7 → Mover a fila 4, columna 5\nSalta sobre esa barra y retírala. Una captura tiene prioridad sobre cualquier paso ordinario."
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Seleccionar pieza en fila 6, columna 5 → Mover a fila 4, columna 7\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3164,8 +3163,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "Joueur 1 · Choisir la pièce en ligne 6, colonne 5 → Aller en ligne 5, colonne 4\nAvancez en diagonale dans un carré sombre vide, ce qui fait de l'espace pour un checker derrière.",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "Joueur 2 · Choisir la pièce en ligne 3, colonne 4 → Aller en ligne 4, colonne 5\nL'autre côté amène un vérificateur vers l'avant. Regardez un carré de plus le long de chaque diagonale pour les futurs points d'atterrissage.",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "Joueur 1 · Choisir la pièce en ligne 7, colonne 6 → Aller en ligne 6, colonne 5\nAvancez un deuxième vérificateur dans le carré le premier a quitté.",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "Joueur 2 · Choisir la pièce en ligne 4, colonne 5 → Aller en ligne 5, colonne 6\nL'adversaire avance à nouveau. Il se trouve maintenant entre un checker amical et un carré d'atterrissage vide.",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "Joueur 1 · Choisir la pièce en ligne 6, colonne 7 → Aller en ligne 4, colonne 5\nSautez sur le contrôleur et retirez-le. Une capture prend la priorité sur toute étape ordinaire."
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Choisir la pièce en ligne 6, colonne 5 → Aller en ligne 4, colonne 7\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -3260,8 +3258,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "Spieler 1 · Figur in Zeile 6, Spalte 5 wählen → Nach Zeile 5, Spalte 4 ziehen\nVorrücken diagonal in ein leeres dunkles Quadrat, wodurch Platz für einen Checker dahinter.",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "Spieler 2 · Figur in Zeile 3, Spalte 4 wählen → Nach Zeile 4, Spalte 5 ziehen\nDie andere Seite bringt einen Checker nach vorne. Schauen Sie sich noch ein Quadrat entlang jeder Diagonale für zukünftige Landeplätze.",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "Spieler 1 · Figur in Zeile 7, Spalte 6 wählen → Nach Zeile 6, Spalte 5 ziehen\nVorrücken Sie eine zweite Dame in das Quadrat die erste geräumt.",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "Spieler 2 · Figur in Zeile 4, Spalte 5 wählen → Nach Zeile 5, Spalte 6 ziehen\nDer Gegner rückt wieder vor. Er sitzt jetzt zwischen einem freundlichen Checker und einem leeren Landeplatz.",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "Spieler 1 · Figur in Zeile 6, Spalte 7 wählen → Nach Zeile 4, Spalte 5 ziehen\nSpringt über den Checker und entfernt ihn. Eine Erfassung hat Vorrang vor jedem normalen Schritt."
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Figur in Zeile 6, Spalte 5 wählen → Nach Zeile 4, Spalte 7 ziehen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -3356,8 +3353,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "Jogador 1 · Selecionar peça na linha 6, coluna 5 → Mover para linha 5, coluna 4\nAvance em diagonal para um quadrado escuro vazio, fazendo espaço para um dama atrás dele.",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "Jogador 2 · Selecionar peça na linha 3, coluna 4 → Mover para linha 4, coluna 5\nO outro lado traz um dame para a frente. Olhe mais um quadrado ao longo de cada diagonal para os pontos de pouso futuros.",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "Jogador 1 · Selecionar peça na linha 7, coluna 6 → Mover para linha 6, coluna 5\nAvance um segundo verificador para o quadrado o primeiro desalojado.",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "Jogador 2 · Selecionar peça na linha 4, coluna 5 → Mover para linha 5, coluna 6\nO adversário avança novamente. Agora fica entre um dame e um quadrado vazio de aterragem.",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "Jogador 1 · Selecionar peça na linha 6, coluna 7 → Mover para linha 4, coluna 5\nSalta sobre aquele verificador e retira-o. Uma captura tem prioridade sobre qualquer passo normal."
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Selecionar peça na linha 6, coluna 5 → Mover para linha 4, coluna 7\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3452,8 +3448,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "玩家 1 · 选择第 6 行第 5 列的棋子 → 移至第 5 行第 4 列\n向前对角进入一个空暗的暗方形, 使一个检查器在后面有空间 。",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "玩家 2 · 选择第 3 行第 4 列的棋子 → 移至第 4 行第 5 列\n另一边带了一个跳棋。 沿着对角再看一个方形, 以备未来着陆点 。",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "玩家 1 · 选择第 7 行第 6 列的棋子 → 移至第 6 行第 5 列\n将第二把支票塞进广场 第一个空出的地方",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "玩家 2 · 选择第 4 行第 5 列的棋子 → 移至第 5 行第 6 列\n对手又向前推进了。它现在坐在友好的检查器和空的着陆广场之间。",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "玩家 1 · 选择第 6 行第 7 列的棋子 → 移至第 4 行第 5 列\n跳过该检查并删除它。 抓取比任何普通步骤优先 。"
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 选择第 6 行第 5 列的棋子 → 移至第 4 行第 7 列\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -3548,8 +3543,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "खिलाड़ी 1 · पंक्ति 6, स्तंभ 5 की गोटी चुनें → पंक्ति 5, स्तंभ 4 पर चलें\nएक खाली अंधेरे वर्ग में डायगोनल रूप से आगे बढ़ें, इसके पीछे एक चेकर के लिए जगह बनाएं।",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "खिलाड़ी 2 · पंक्ति 3, स्तंभ 4 की गोटी चुनें → पंक्ति 4, स्तंभ 5 पर चलें\nदूसरी तरफ एक चेकर आगे लाता है। भविष्य के लैंडिंग स्पॉट के लिए प्रत्येक डायगोनल के साथ एक और वर्ग देखें।",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "खिलाड़ी 1 · पंक्ति 7, स्तंभ 6 की गोटी चुनें → पंक्ति 6, स्तंभ 5 पर चलें\nदूसरे चेकर को चौराहे में आगे बढ़ाएं, पहला खाली है।",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "खिलाड़ी 2 · पंक्ति 4, स्तंभ 5 की गोटी चुनें → पंक्ति 5, स्तंभ 6 पर चलें\nविरोधी फिर से आगे बढ़ रहे हैं। यह अब एक दोस्ताना चेकर और एक खाली लैंडिंग वर्ग के बीच बैठता है।",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "खिलाड़ी 1 · पंक्ति 6, स्तंभ 7 की गोटी चुनें → पंक्ति 4, स्तंभ 5 पर चलें\nउस चेक पर कूदें और इसे हटा दें। एक पकड़ किसी भी सामान्य कदम की तुलना में प्राथमिकता लेता है।"
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · पंक्ति 6, स्तंभ 5 की गोटी चुनें → पंक्ति 4, स्तंभ 7 पर चलें\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -3644,8 +3638,7 @@
         "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.": "اللاعب 1 · اختر قطعة الصف 6 والعمود 5 → تحرك إلى الصف 5 والعمود 4\nتقدم قطريا في مربع مظلم فارغ ، مما يجعل مساحة للمدقق وراء ذلك.",
         "Player 2 · Select piece at row 3, column 4 → Move to row 4, column 5\nThe other side brings a checker forward. Look one more square along each diagonal for future landing spots.": "اللاعب 2 · اختر قطعة الصف 3 والعمود 4 → تحرك إلى الصف 4 والعمود 5\nالجانب الآخر يجلب المدقق إلى الأمام. انظر مربع واحد على طول كل قطري لمواقع الهبوط في المستقبل.",
         "Player 1 · Select piece at row 7, column 6 → Move to row 6, column 5\nAdvance a second checker into the square the first one vacated.": "اللاعب 1 · اختر قطعة الصف 7 والعمود 6 → تحرك إلى الصف 6 والعمود 5\nتقدم مدقق الثاني في المربع أول واحد أخلى.",
-        "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.": "اللاعب 2 · اختر قطعة الصف 4 والعمود 5 → تحرك إلى الصف 5 والعمود 6\nيتقدم الخصم مرة أخرى. يجلس الآن بين مدقق ودية وساحة الهبوط فارغة.",
-        "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.": "اللاعب 1 · اختر قطعة الصف 6 والعمود 7 → تحرك إلى الصف 4 والعمود 5\nالقفز فوق هذا المدقق وإزالته. التقاط يأخذ الأولوية على أي خطوة عادية."
+        "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · اختر قطعة الصف 6 والعمود 5 → تحرك إلى الصف 4 والعمود 7\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -3867,8 +3860,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture or block every opposing checker. A jump is compulsory when a capture is available.",
-        "move": null
+        "text": "Capture or block every opposing checker. A jump is compulsory when a capture is available."
       },
       {
         "text": "Player 1 · Select piece at row 6, column 5 → Move to row 5, column 4\nAdvance diagonally into an empty dark square, making space for a checker behind it.",
@@ -3910,10 +3902,153 @@
         }
       },
       {
-        "text": "Player 2 · Select piece at row 4, column 5 → Move to row 5, column 6\nThe opponent advances again. It now sits between a friendly checker and an empty landing square.",
+        "move": {
+          "from": {
+            "r": 2,
+            "c": 1
+          },
+          "to": {
+            "r": 3,
+            "c": 2
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 4,
+            "c": 3
+          },
+          "to": {
+            "r": 2,
+            "c": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 1,
+            "c": 0
+          },
+          "to": {
+            "r": 3,
+            "c": 2
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 2
+          },
+          "to": {
+            "r": 4,
+            "c": 3
+          }
+        }
+      },
+      {
         "move": {
           "from": {
             "r": 3,
+            "c": 4
+          },
+          "to": {
+            "r": 5,
+            "c": 2
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 6,
+            "c": 3
+          },
+          "to": {
+            "r": 4,
+            "c": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 4,
+            "c": 1
+          },
+          "to": {
+            "r": 2,
+            "c": 3
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 1,
+            "c": 2
+          },
+          "to": {
+            "r": 3,
+            "c": 4
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 7,
+            "c": 4
+          },
+          "to": {
+            "r": 6,
+            "c": 5
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 1,
+            "c": 4
+          },
+          "to": {
+            "r": 2,
+            "c": 3
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 7,
+            "c": 2
+          },
+          "to": {
+            "r": 6,
+            "c": 3
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 2,
+            "c": 7
+          },
+          "to": {
+            "r": 3,
+            "c": 6
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
             "c": 4
           },
           "to": {
@@ -3923,17 +4058,221 @@
         }
       },
       {
-        "text": "Player 1 · Select piece at row 6, column 7 → Move to row 4, column 5\nJump over that checker and remove it. A capture takes priority over any ordinary step.",
+        "move": {
+          "from": {
+            "r": 3,
+            "c": 6
+          },
+          "to": {
+            "r": 5,
+            "c": 4
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 4
+          },
+          "to": {
+            "r": 7,
+            "c": 2
+          }
+        }
+      },
+      {
         "move": {
           "from": {
             "r": 5,
             "c": 6
           },
           "to": {
+            "r": 4,
+            "c": 5
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
             "r": 3,
+            "c": 4
+          },
+          "to": {
+            "r": 5,
+            "c": 6
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 6
+          },
+          "to": {
+            "r": 7,
             "c": 4
           }
         }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 0
+          },
+          "to": {
+            "r": 4,
+            "c": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 7,
+            "c": 2
+          },
+          "to": {
+            "r": 5,
+            "c": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 0
+          },
+          "to": {
+            "r": 3,
+            "c": 2
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 7,
+            "c": 0
+          },
+          "to": {
+            "r": 6,
+            "c": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 1,
+            "c": 6
+          },
+          "to": {
+            "r": 2,
+            "c": 7
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 6,
+            "c": 1
+          },
+          "to": {
+            "r": 5,
+            "c": 2
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 0,
+            "c": 1
+          },
+          "to": {
+            "r": 1,
+            "c": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 2
+          },
+          "to": {
+            "r": 4,
+            "c": 3
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 3,
+            "c": 2
+          },
+          "to": {
+            "r": 5,
+            "c": 4
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 7,
+            "c": 6
+          },
+          "to": {
+            "r": 6,
+            "c": 5
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 7,
+            "c": 4
+          },
+          "to": {
+            "r": 5,
+            "c": 6
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 6,
+            "c": 7
+          },
+          "to": {
+            "r": 4,
+            "c": 5
+          }
+        }
+      },
+      {
+        "move": {
+          "from": {
+            "r": 5,
+            "c": 4
+          },
+          "to": {
+            "r": 3,
+            "c": 6
+          }
+        },
+        "text": "Player 2 · Select piece at row 6, column 5 → Move to row 4, column 7\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

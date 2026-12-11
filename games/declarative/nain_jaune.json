@@ -1110,7 +1110,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "اللاعب 1 · 6♠. ابدأ الركض في السادسة. يجب أن تزيد اللعبة التالية من الرتبة ، بغض النظر عن الدعوى.",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "اللاعب 1 · 7♥. سبعة من قلوب يلي ستة من البستوني. عقد رتبة اللازمة يسمح هذا اللاعب للحفاظ على بطاقات سفك.",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "اللاعب 1 · 8♣. The five board cards collect bonus counters.",
-        "Player 1 · Pass. Pass when you cannot continue.": "اللاعب 1 · مرر. Pass when you cannot continue."
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "العب الورقة الأخيرة من اليد. اليد الفارغة ستضمن الرهانات المتبقية. اللاعب 3 سيفوز."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1148,7 +1148,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Spieler 1 · 6♠. Beginnen Sie einen Lauf um sechs. Das nächste Spiel muss den Rang erhöhen, unabhängig von der Farbe.",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Spieler 1 · 7♥. Die Herz-Sieb folgt den Pik-Sechs. Mit dem nötigen Rang kann dieser Spieler Karten vergießen.",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "Spieler 1 · 8♣. The five board cards collect bonus counters.",
-        "Player 1 · Pass. Pass when you cannot continue.": "Spieler 1 · Passen. Pass when you cannot continue."
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "Spiel die letzte Karte der Hand. Die leere Hand sichert die restlichen Einsätze. Spieler 3 gewinnt."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1186,7 +1186,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Jugador 1 · 6♠. Comienza una carrera a las seis. La siguiente jugada debe aumentar el rango, independientemente del palo.",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Jugador 1 · 7♥. El siete de corazones sigue el seis de picas. Mantener el rango necesario permite a este jugador seguir despojando de cartas.",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "Jugador 1 · 8♣. The five board cards collect bonus counters.",
-        "Player 1 · Pass. Pass when you cannot continue.": "Jugador 1 · Pasar. Pass when you cannot continue."
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "Juega la última carta de la mano. La mano vacía asegurará las apuestas restantes. El jugador 3 ganará."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1224,7 +1224,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Joueur 1 · 6♠. Commencez à courir à six heures. La prochaine pièce doit augmenter le rang, peu importe le costume.",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Joueur 1 · 7♥. Le sept de cœur suit le six de pique. Le fait de garder le rang nécessaire permet à ce joueur de garder des cartes de partage.",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "Joueur 1 · 8♣. The five board cards collect bonus counters.",
-        "Player 1 · Pass. Pass when you cannot continue.": "Joueur 1 · Passer. Pass when you cannot continue."
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "Jouer la dernière carte de la main. La main vide va sécuriser les derniers enjeux. Le joueur 3 va gagner."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1262,7 +1262,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "खिलाड़ी 1 · 6♠. छह बजे एक चलाना आरंभ करें. अगला खेल सूट के अनुसार संख्या को बढ़ानी चाहिए, चाहे सूट कितना भी हो.",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "खिलाड़ी 1 · 7♥. हुकुम की छक्का के बगल में लाल पान के सत्ता को रखें. आवश्यक रैंक को होल्ड करने से इस खिलाड़ी को शादी के कार्ड को रखने देता है.",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "खिलाड़ी 1 · 8♣. The five board cards collect bonus counters.",
-        "Player 1 · Pass. Pass when you cannot continue.": "खिलाड़ी 1 · पास. Pass when you cannot continue."
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "हाथ के अंतिम कार्ड को खेलें. खाली हाथ शेष सूली को सुरक्षित रखेगा. खिलाड़ी 3 जीता."
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1300,7 +1300,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Jogador 1 · 6♠. Comece uma corrida às seis. A próxima jogada deve aumentar a classificação, independentemente do fato.",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Jogador 1 · 7♥. O sete de corações segue o seis de espadas. Manter a posição necessária permite que este jogador continue a jogar cartas.",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "Jogador 1 · 8♣. The five board cards collect bonus counters.",
-        "Player 1 · Pass. Pass when you cannot continue.": "Jogador 1 · Passar. Pass when you cannot continue."
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "Jogue a última carta da mão. A mão vazia irá garantir as estacas restantes. O jogador 3 vai ganhar."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1338,7 +1338,7 @@
         "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "玩家 1 · 6♠. 6点开始跑步 下一出戏必须提高军衔",
         "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "玩家 1 · 7♥. 红桃 7 跟随黑桃 6 。 持有所需的级别可以让此玩家保持牌的停放。",
         "Player 1 · 8♣. The five board cards collect bonus counters.": "玩家 1 · 8♣. 五张盘面牌可拿奖励。",
-        "Player 1 · Pass. Pass when you cannot continue.": "玩家 1 · 退出竞拍. 无法接牌就跳过。"
+        "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win.": "播放手上的最后一张牌。 空手手将保证剩余木桩的安全。 玩家 3 将获胜 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1486,28 +1486,313 @@
         "text": "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way."
       },
       {
-        "text": "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.",
         "move": {
           "card": 43
-        }
+        },
+        "text": "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit."
       },
       {
-        "text": "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.",
         "move": {
           "card": 31
-        }
+        },
+        "text": "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards."
       },
       {
-        "text": "Player 1 · 8♣. The five board cards collect bonus counters.",
         "move": {
           "card": 6
-        }
+        },
+        "text": "Player 1 · 8♣. The five board cards collect bonus counters."
       },
       {
-        "text": "Player 1 · Pass. Pass when you cannot continue.",
         "move": {
           "pass": true
         }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        },
+        "text": "Play the last card of the hand. The empty hand will secure the remaining stakes. Player 3 will win."
       }
     ]
   }

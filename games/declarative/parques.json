@@ -1198,7 +1198,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "أوصل بيدقيك إلى خط النهاية. حتى يخرج بيدق من السجن ويشارك في السباق، يجب أن يظهر العدد نفسه على النردين.",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "ستة وثلاثة ليست مزدوجة. يبقى البيدق الأول في السجن على الرغم من ارتفاع المجموع.",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "الخصم يلف أربعة واثنان لا يمكن أن يترك أي بيدق على تلك اللفة أيضاً",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "ثلاثة وثلاثة الافراج عن البيدق الأول. مطابقة النرد ، وليس مجموعهم ، هي التي فتحت الطريق."
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "ثلاثة وثلاثة الافراج عن البيدق الأول. مطابقة النرد ، وليس مجموعهم ، هي التي فتحت الطريق.",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "أوصل B إلى الهدف بـ 1. ستوصل هذه الحركة آخر قطعة مطلوبة إلى خط النهاية. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "circuit_roll": "ارمِ النرد",
@@ -1246,7 +1247,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Bringe beide Figuren ins Ziel. Ein Pasch befreit eine Figur aus dem Gefängnis, sodass sie am Rennen teilnehmen kann.",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Sechs und drei sind keine Doppelgänger. Die ersten Bauern bleiben trotz der hohen Summe im Gefängnis.",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "Der Gegner rollt vier und zwei. Kein Bauer kann auf dieser Rolle auch gehen.",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Drei und drei geben den ersten Bauer frei. Passende Würfel, nicht ihre Summe, sind die, die die Route geöffnet."
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Drei und drei geben den ersten Bauer frei. Passende Würfel, nicht ihre Summe, sind die, die die Route geöffnet.",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "B mit 1 ins Ziel bringen. Mit diesem Zug erreicht der letzte benötigte Stein das Ziel. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "circuit_roll": "Würfeln",
@@ -1294,7 +1296,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Lleva tus dos peones a la meta. Para sacar un peón de la cárcel y ponerlo en carrera, necesitas un doble.",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Seis y tres no son dobles, el primer peón permanece en la cárcel a pesar del alto total.",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "El oponente rueda cuatro y dos.",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Tres y tres liberan al primer peón, los dados coincidentes, no su suma, son los que abrieron la ruta."
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Tres y tres liberan al primer peón, los dados coincidentes, no su suma, son los que abrieron la ruta.",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "Llevar B a la meta con 1. Esta jugada llevará a la meta la última ficha necesaria. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "circuit_roll": "Tirar los dados",
@@ -1342,7 +1345,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Ramenez vos deux pions à l’arrivée. Pour faire sortir un pion de prison et le mettre en piste, il faut un double.",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Six et trois ne sont pas des doubles, le premier pion reste en prison malgré le total élevé.",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "L'adversaire roule quatre et deux. Aucun pion ne peut laisser sur ce rouleau non plus.",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Trois et trois libèrent le premier pion. Les dés correspondants, pas leur somme, sont ce qui a ouvert la route."
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Trois et trois libèrent le premier pion. Les dés correspondants, pas leur somme, sont ce qui a ouvert la route.",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "Rentrer B avec 1. Ce déplacement fera entrer la dernière pièce nécessaire à l’arrivée. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "circuit_roll": "Lancer les dés",
@@ -1390,7 +1394,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "दोनों मोहरों को मंज़िल तक पहुँचाएँ। जेल से मोहरा निकालकर दौड़ में लाने के लिए दोनों पासों पर एक ही अंक आना चाहिए।",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "छह और तीन दोहरा नहीं हैं, पहले पैदल की लंबाई उच्च कुल के बावजूद जेल में रहता है.",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "विरोधी 4 और 2 चला जाता है. कोई प्यादा उस रोल पर या तो छोड़ सकता है.",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "पहले पैदल बने तीन और तीन को छोड़ दो. अलग होने पर पाँसा फेंकें, उनकी संख्या नहीं, रास्ते में रास्ता खुला है."
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "पहले पैदल बने तीन और तीन को छोड़ दो. अलग होने पर पाँसा फेंकें, उनकी संख्या नहीं, रास्ते में रास्ता खुला है.",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "B को 1 से घर पहुँचाएँ. इस चाल से जीत के लिए ज़रूरी आखिरी गोटी मंज़िल तक पहुँचेगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "circuit_roll": "पासे फेंकें",
@@ -1438,7 +1443,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Leve seus dois peões até a chegada. Para tirar um peão da prisão e colocá-lo na corrida, você precisa tirar uma dupla nos dados.",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Seis e três não são duplos, o primeiro peão fica na cadeia apesar do alto total.",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "O oponente roda quatro e dois, nenhum peão pode deixar aquele rolo também.",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Três e três soltem o primeiro peão."
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Três e três soltem o primeiro peão.",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "Levar B à chegada com 1. Esta jogada levará a última peça necessária até a chegada. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "circuit_roll": "Lançar os dados",
@@ -1486,7 +1492,8 @@
         "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "把两枚棋子都送到终点。棋子出狱参赛前，必须掷出两个相同的点数。",
         "Six and three are not doubles. The first pawn stays in jail despite the high total.": "6和3不是双倍,第一只当当子尽管总数很大,却仍留在监狱里。",
         "The opponent rolls four and two. No pawn can leave on that roll either.": "对手四两轮 也不可能让棋子离开",
-        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "3和3释放第一个当子。匹配骰子,而不是他们的数,是打开了这条路的。"
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "3和3释放第一个当子。匹配骰子,而不是他们的数,是打开了这条路的。",
+        "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win.": "用 1 让 B 到终点. 这步会让获胜所需的最后一枚棋子到达终点。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "circuit_roll": "掷骰子",
@@ -1772,22 +1779,503 @@
         "text": "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail."
       },
       {
-        "text": "Six and three are not doubles. The first pawn stays in jail despite the high total.",
+        "move": {
+          "roll": 1
+        },
+        "text": "Six and three are not doubles. The first pawn stays in jail despite the high total."
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "The opponent rolls four and two. No pawn can leave on that roll either."
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "Three and three release the first pawn. Matching dice, not their sum, are what opened the route."
+      },
+      {
         "move": {
           "roll": 1
         }
       },
       {
-        "text": "The opponent rolls four and two. No pawn can leave on that roll either.",
         "move": {
           "roll": 1
         }
       },
       {
-        "text": "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.",
         "move": {
           "roll": 1
         }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 3
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 3
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 0
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 3
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 3
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "step": 2
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "step": 3
+        },
+        "text": "Bring B home with 1. This move will take the last piece needed across the finish. This move will give P1 the win."
       }
     ]
   }

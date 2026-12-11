@@ -1806,7 +1806,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "اللاعب 1 · Dreier · اسحب 3. اختر العقد الذي يسمح للمعلن بسحب ثلاث بطاقات عمياء. أخذ هذه البطاقات يخلق قرار تجاهل لاحق.",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "اللاعب 2 · مرّر. تمرير بدلا من قبول عقد مع عدد أقل من البطاقات العمياء. يجب تحسين العرض الأعلى على العرض الحالي.",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "اللاعب 3 · مرّر. المزايدة الأعلى تسحب أوراقًا أقل.",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "اللاعب 1 · استبعد 3♥. استبعد أولًا أوراق النوع الأدنى من الملك."
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "لعب آخر بطاقة من اليد الأخيرة. عد جميع الحيل سيترك لاعب 1 إلى الأمام على 123 نقطة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "all_pass": "مرّ الجميع. يلعب المقعد الأول عقد Dreier.",
@@ -1853,7 +1853,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Spieler 1 · Dreier · 3 ziehen. Wählen Sie den Vertrag, der dem Alleinspieler drei Blindkarten ziehen lässt. Diese Karten zu nehmen, erzeugt eine spätere Abwurfentscheidung.",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Spieler 2 · Passen. Übergeben Sie statt akzeptieren einen Vertrag mit weniger Blindkarten. Ein höheres Gebot muss auf das aktuelle Angebot zu verbessern.",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "Spieler 3 · Passen. Höhere Gebote ziehen weniger Karten.",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Spieler 1 · 3♥ abwerfen. Lege zuerst Farbkarten unter dem König ab."
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "Spielen Sie die letzte Karte der letzten Hand. Zählen Sie alle Stiche verlassen Spieler 1 voraus auf 123 Punkte. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "all_pass": "Alle passen. Platz 1 spielt Dreier.",
@@ -1900,7 +1900,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Jugador 1 · Dreier · roba 3. Elija el contrato que permite al declarante sacar tres tarjetas ciegas. Tomar esas tarjetas crea una decisión de descarte posterior.",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Jugador 2 · Pasar. Pase en lugar de aceptar un contrato con menos tarjetas ciegas. Una oferta más alta tiene que mejorar en la oferta actual.",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "Jugador 3 · Pasar. Con una puja mayor se roban menos cartas.",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Jugador 1 · Descartar 3♥. Descarta primero cartas de palo bajo el rey."
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "Jugar la última carta de la mano final. Contando todos los trucos dejará al jugador 1 por delante en 123 puntos. El jugador 1 ganará."
       },
       "client_strings": {
         "all_pass": "Todos pasan. Empieza Dreier en el primer puesto.",
@@ -1947,7 +1947,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Joueur 1 · Dreier · piochez 3. Choisissez le contrat qui permet au déclarant de dessiner trois cartes aveugles. Prendre ces cartes crée une décision de rejet ultérieure.",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Joueur 2 · Passer. Passons plutôt qu'accepter un contrat avec moins de cartes aveugles. Une offre plus élevée doit améliorer l'offre actuelle.",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "Joueur 3 · Passer. Une enchère plus haute donne moins de cartes.",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Joueur 1 · Écarter 3♥. Écartez d’abord les cartes de couleur sous le roi."
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "Jouer la dernière carte de la main finale. Compter tous les tours laissera le joueur 1 avant sur 123 points. Le joueur 1 gagnera."
       },
       "client_strings": {
         "all_pass": "Tous passent. La première place joue Dreier.",
@@ -1994,7 +1994,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "खिलाड़ी 1 · Dreier · 3 पत्ते लें. जो सौदा घोषित करनेवाला तीन अंधा कार्ड बनाता है उसे चुनें ।",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "खिलाड़ी 2 · पास. एक उच्च उपदेश को वर्तमान प्रस्ताव में सुधार करना पड़ता है ।",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "खिलाड़ी 3 · पास. ऊँची बोली में तल से कम पत्ते मिलते हैं।",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "खिलाड़ी 1 · 3♥ छोड़ें. पहले बादशाह से नीचे के सूट पत्ते छोड़ें।"
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "अंतिम हाथ का अंतिम कार्ड खेलें. सभी चालयों को गिनना 1 123 बिंदुओं पर पहले से ही छोड़ देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "all_pass": "सबने पास किया। पहली सीट Dreier खेलेगी।",
@@ -2041,7 +2041,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Jogador 1 · Dreier · compre 3. Escolha o contrato que permite ao declarante desenhar três cartas cegas. Tomar essas cartas cria uma decisão de descarte posterior.",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Jogador 2 · Passar. Passar em vez de aceitar um contrato com menos cartões cegos. Uma oferta mais alta tem que melhorar a oferta atual.",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "Jogador 3 · Passar. Lances mais altos dão menos cartas.",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Jogador 1 · Descartar 3♥. Descarte primeiro cartas de naipe abaixo do rei."
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "Jogue a última carta da mão final. Contar todos os truques vai deixar o Jogador 1 à frente em 123 pontos. O Jogador 1 vai ganhar."
       },
       "client_strings": {
         "all_pass": "Todos passam. O primeiro lugar joga Dreier.",
@@ -2088,7 +2088,7 @@
         "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "玩家 1 · Dreier · 抽 3 张. 选择让声明者绘制三张盲卡的合同。 拿走这些盲卡后, 就会做出放弃决定 。",
         "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "玩家 2 · 跳过. 超过合同的牌数,不能少发盲人卡,而接受合同,要改进目前的报价,要出价要高一些。",
         "Player 3 · Pass. Higher bids draw fewer blind cards.": "玩家 3 · 跳过. 叫牌越高，抽取的底牌越少。",
-        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "玩家 1 · 弃掉 3♥. 优先弃低于国王的花色牌。"
+        "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win.": "最后一张牌的牌。 计算所有技巧将会让玩家 1 领先123分。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "all_pass": "全员过牌。首位按 Dreier 出战。",
@@ -2132,28 +2132,278 @@
         "text": "Win the auction to play alone against the other two players. The soloist needs more than half the available card points."
       },
       {
-        "text": "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.",
         "move": {
           "bid": 1
-        }
+        },
+        "text": "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision."
       },
       {
-        "text": "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.",
         "move": {
           "pass": true
-        }
+        },
+        "text": "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer."
       },
       {
-        "text": "Player 3 · Pass. Higher bids draw fewer blind cards.",
         "move": {
           "pass": true
-        }
+        },
+        "text": "Player 3 · Pass. Higher bids draw fewer blind cards."
       },
       {
-        "text": "Player 1 · Discard 3♥. Discard suit cards below kings first.",
         "move": {
           "discard": 17
         }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 13
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        },
+        "text": "Play the last card of the final hand. Counting all tricks will leave Player 1 ahead on 123 points. Player 1 will win."
       }
     ]
   }

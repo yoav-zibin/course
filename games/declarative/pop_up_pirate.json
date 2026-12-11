@@ -2956,7 +2956,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "تجنب فتحة الإطلاق الخفية. اللاعب الذي يرسل سيفه القرصان يخسر.",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "جرب الفتحة الخامسة. إنها آمنة ، لذلك يبقى سيفها في مكانه ولا يمكن اختيار تلك الفتحة مرة أخرى.",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "جرب الفتحة الرابعة بدلاً من الفتحة الخامسة المحتلة. لا أحد يعرف أي من الفتحات المتبقية خطيرة.",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "اختر فتحة ستة. يترك كل سيف آمن عددًا أقل من الفتحات غير المستخدمة التي تخفي الزناد."
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "اختر فتحة ستة. يترك كل سيف آمن عددًا أقل من الفتحات غير المستخدمة التي تخفي الزناد.",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. جرّب شقاً لم يُستخدم. إذا كان آمناً ينتقل الدور إلى الخصم.",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. إذا كانت الفتحة القاذفة يقفز القرصان: تخسر ويفوز جميع اللاعبين الآخرين ويتقاسمون الرهان. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "launch_slot": "الفتحة القاذفة",
@@ -2995,7 +2997,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "Vermeiden Sie den versteckten Startplatz. Der Spieler, dessen Schwert den Piraten schickt, verliert.",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "Versuchen Sie slot fünf. Es ist sicher, so bleibt sein Schwert an Ort und Stelle und dieser slot kann nicht wieder ausgewählt werden.",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "Versuchen Sie slot vier anstatt der besetzten fünften slot. Niemand weiß, welcher der verbleibenden slots ist gefährlich.",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Wählen Sie slot sechs. Jedes sichere Schwert lässt weniger ungenutzte Slots verstecken den Auslöser."
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Wählen Sie slot sechs. Jedes sichere Schwert lässt weniger ungenutzte Slots verstecken den Auslöser.",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. Probiere einen freien Schlitz. Ist er sicher, kommt der Gegner an die Reihe.",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. Ist es der auslösende Schlitz, springt der Pirat hoch: Du verlierst, alle anderen gewinnen und teilen den Einsatz. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "launch_slot": "Auslösender Schlitz",
@@ -3034,7 +3038,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "Evite la ranura de lanzamiento oculta. El jugador cuya espada envía el pirata hasta pierde.",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "Prueba la ranura cinco. Es seguro, por lo que su espada se mantiene en su lugar y que la ranura no se puede volver a recoger.",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "Pruebe la ranura cuatro en lugar de la quinta ranura ocupada. Nadie sabe cuál de las ranuras restantes es peligroso.",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Elija la ranura seis. Cada espada segura deja menos ranuras sin usar que ocultan el gatillo."
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Elija la ranura seis. Cada espada segura deja menos ranuras sin usar que ocultan el gatillo.",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. Prueba una ranura libre. Si es segura, pasará el turno al rival.",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. Si es la ranura que lo lanza, el pirata salta: pierdes y todos los demás ganan y se reparten el bote. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "launch_slot": "Ranura que lo lanza",
@@ -3073,7 +3079,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "Évitez la fente de lancement cachée. Le joueur dont l'épée envoie le pirate perd.",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "Essayez la fente cinq. Il est sûr, donc son épée reste en place et cette fente ne peut pas être repris.",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "Essayez la fente quatre plutôt que la cinquième fente occupée. Personne ne sait lequel des emplacements restants est dangereux.",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Choisissez la fente 6. Chaque épée sûre laisse moins de fentes inutilisées qui cachent la détente."
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Choisissez la fente 6. Chaque épée sûre laisse moins de fentes inutilisées qui cachent la détente.",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. Essayez une fente libre. Si elle est sûre, ce sera au tour adverse.",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. Si c'est la fente fatale, le pirate saute : vous perdez et tous les autres gagnent et se partagent la mise. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "launch_slot": "Fente fatale",
@@ -3112,7 +3120,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "छुपे लांच स्लॉट से दूर रहें. खिलाड़ी जिसकी तलवार समुद्री डाकू को भेजता है वह हार जाता है.",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "पांच खंड की कोशिश करें. यह सुरक्षित है, इसलिए इसकी तलवार स्थान में बनी रहती है और वह खाँचा फिर से उठा नहीं सकता.",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "पाँचवें स्लॉट के बजाय चार खंड का विरोध करें ।",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "चुनें वस्तुएँ"
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "चुनें वस्तुएँ",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. खाली छेद आज़माएँ। सुरक्षित होने पर अगली बारी दूसरे खिलाड़ी की होगी।",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. अगर वही खाँचा निकला तो डाकू उछलता है: आप हारते हैं और बाक़ी सभी जीतते हैं और पॉट बाँट लेते हैं। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "launch_slot": "उछालने वाला खाँचा",
@@ -3151,7 +3161,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "Evite a fenda de lançamento escondida. O jogador cuja espada envia o pirata para cima perde.",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "Tenta a fenda cinco. É seguro, por isso a espada permanece no lugar e que a fenda não pode ser escolhido novamente.",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "Tenta a fenda quatro em vez da quinta vaga ocupada. Ninguém sabe qual das fendas restantes é perigoso.",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Escolha a fenda seis. Cada espada segura deixa menos fendas não utilizadas escondendo o gatilho."
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "Escolha a fenda seis. Cada espada segura deixa menos fendas não utilizadas escondendo o gatilho.",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. Tente uma abertura livre. Se for segura, a vez passa ao outro jogador.",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. Se for a ranhura fatal, o pirata salta: perde e todos os outros ganham e partilham a aposta. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "launch_slot": "Ranhura fatal",
@@ -3190,7 +3202,9 @@
         "Avoid the hidden launching slot. The player whose sword sends the pirate up loses.": "避免隐藏的发射位置 剑令海盗上台的玩家输了",
         "Try slot five. It is safe, so its sword stays in place and that slot cannot be picked again.": "试试五号槽,很安全,剑就放在原位,不能再选了",
         "Try slot four rather than the occupied fifth slot. No one knows which of the remaining slots is dangerous.": "试一下第五个空位, 而不是第五个空位, 剩下的哪个空位很危险.",
-        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "选择第六位,每把安全剑留下的 隐藏扳机的空位更少"
+        "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.": "选择第六位,每把安全剑留下的 隐藏扳机的空位更少",
+        "8. Try an unused slot. If it is safe, play passes to the other player.": "8. 选一个没试过的孔。若平安无事，就轮到对手。",
+        "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.": "10. 如果是那个缝，海盗就弹出来：你输，其他所有玩家获胜并平分奖池。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "launch_slot": "弹出的缝隙",
@@ -3239,6 +3253,18 @@
         "text": "Choose slot six. Each safe sword leaves fewer unused slots hiding the trigger.",
         "move": {
           "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        },
+        "text": "8. Try an unused slot. If it is safe, play passes to the other player."
+      },
+      {
+        "text": "10. If it is the launching slot the pirate pops up: you lose and everyone else wins and shares the pot. This move will give P2 the win.",
+        "move": {
+          "slot": 9
         }
       }
     ]

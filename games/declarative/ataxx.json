@@ -1691,7 +1691,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "En un tablero de 7 por 7, cada jugador empieza con dos fichas en esquinas opuestas. Muévete a una casilla vacía a un paso para clonar una ficha, o a dos pasos para saltar y dejar vacía la casilla de origen. Al llegar, convierte todas las fichas rivales junto al destino, también en diagonal. Quien no tenga una jugada legal pasa. La partida termina si el tablero se llena, un jugador se queda sin fichas, nadie puede mover o se hacen 300 jugadas. Gana quien tenga más fichas.",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "Termina con más piezas. Clona para aumentar tu ejército o cae junto a piezas rivales para convertirlas a tu color.",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "Jugador 1 · Seleccionar ficha en fila 1, columna 1 → Mover a fila 2, columna 3. Un salto de dos cuadrados llega más lejos de la esquina, pero deja el cuadrado original vacío. 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Jugador 2 · Seleccionar ficha en fila 1, columna 7 → Mover a fila 2, columna 7. En cambio, mover un cuadrado hace una copia. El verificador original permanece en la esquina y el lado gana una pieza. 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Jugador 2 · Seleccionar ficha en fila 1, columna 7 → Mover a fila 2, columna 7. En cambio, mover un cuadrado hace una copia. El verificador original permanece en la esquina y el lado gana una pieza. 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "Saltar de la esquina al centro. El salto más largo cambia el cuadrado de partida por una oportunidad de convertir a los vecinos en el medio.",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "Saltar al cuadrado abierto para convertir piezas enemigas adyacentes. El conteo final del tablero favorecerá al jugador 1."
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1722,7 +1724,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "Sur un plateau de 7 sur 7, chaque joueur commence avec deux pions dans des coins opposés. Déplacez-vous vers une case vide à un pas pour cloner un pion, ou à deux pas pour sauter en laissant la case de départ vide. À l’arrivée, convertissez tous les pions adverses voisins, diagonales comprises. Sans coup légal, un joueur passe. La partie se termine si le plateau est plein, si un joueur n’a plus de pion, si personne ne peut jouer ou après 300 coups. Le plus grand nombre de pions gagne.",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "Terminez avec plus de pièces. Clonez pour augmenter vos forces ou atterrissez près des pièces adverses pour les convertir.",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "Joueur 1 · Sélectionner le pion rangée 1, colonne 1 → Déplacer rangée 2, colonne 3. Un saut de deux carrés s'éloigne du coin, mais laisse le carré d'origine vide. 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Joueur 2 · Sélectionner le pion rangée 1, colonne 7 → Déplacer rangée 2, colonne 7. Le simple déplacement d'un carré fait une copie à la place. Le vérificateur original reste dans le coin et le côté gagne une pièce. 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Joueur 2 · Sélectionner le pion rangée 1, colonne 7 → Déplacer rangée 2, colonne 7. Le simple déplacement d'un carré fait une copie à la place. Le vérificateur original reste dans le coin et le côté gagne une pièce. 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "Sauter du coin au centre. Le saut plus long trade la place de départ pour une chance de convertir les voisins au milieu.",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "Sauter sur la place ouverte pour convertir les pièces ennemies adjacentes. Le compte final du tableau favorisera le joueur 1. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1753,7 +1757,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "Auf einem 7-mal-7-Brett beginnt jeder mit zwei Steinen in gegenüberliegenden Ecken. Ziehe auf ein freies Feld in einem Schritt, um einen Stein zu klonen, oder zwei Schritte weit und lasse das Startfeld leer. Wandle nach der Landung alle benachbarten gegnerischen Steine um, auch diagonal. Wer keinen legalen Zug hat, setzt aus. Das Spiel endet bei vollem Brett, ohne Steine eines Spielers, ohne mögliche Züge oder nach 300 Zügen. Die meisten Steine gewinnen.",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "Beende die Partie mit mehr Steinen. Klone eigene Steine oder lande neben Gegnern, um sie umzufärben.",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "Spieler 1 · Stein in Reihe 1, Spalte 1 auswählen → Zu Reihe 2, Spalte 3 ziehen. Ein zweieckiger Sprung reicht weiter von der Ecke aus, lässt aber das ursprüngliche Quadrat leer. 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Spieler 2 · Stein in Reihe 1, Spalte 7 auswählen → Zu Reihe 2, Spalte 7 ziehen. Das Verschieben eines Quadrats macht stattdessen eine Kopie. Der Originalprüfer bleibt in der Ecke und die Seite gewinnt ein Stück. 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Spieler 2 · Stein in Reihe 1, Spalte 7 auswählen → Zu Reihe 2, Spalte 7 ziehen. Das Verschieben eines Quadrats macht stattdessen eine Kopie. Der Originalprüfer bleibt in der Ecke und die Seite gewinnt ein Stück. 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "Springt von der Ecke in die Mitte. Je länger der Sprung den Startplatz eintauscht, um Nachbarn in der Mitte zu konvertieren.",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "Springt auf das offene Quadrat, um angrenzende feindliche Stücke zu konvertieren. Die endgültige Anzahl der Bretter wird Spieler 1 bevorzugen. Spieler 1 gewinnt."
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1784,7 +1790,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "Em um tabuleiro 7 por 7, cada jogador começa com duas peças em cantos opostos. Mova para uma casa vazia a um passo para clonar uma peça, ou a dois passos para saltar e deixar a casa inicial vazia. Ao chegar, converta todas as peças adversárias vizinhas, inclusive na diagonal. Quem não tiver jogada legal passa. A partida termina com o tabuleiro cheio, sem peças de um jogador, sem jogadas para ambos ou após 300 jogadas. Vence quem tiver mais peças.",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "Termine com mais peças. Clone para aumentar seu exército ou pouse ao lado das peças rivais para mudar a cor delas.",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "Jogador 1 · Selecionar peça na linha 1, coluna 1 → Mover para linha 2, coluna 3. Um salto de dois quadrados chega mais longe do canto, mas deixa o quadrado original vazio. 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Jogador 2 · Selecionar peça na linha 1, coluna 7 → Mover para linha 2, coluna 7. Mover apenas um quadrado faz uma cópia em vez disso. O dama original fica no canto e o lado ganha uma peça. 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "Jogador 2 · Selecionar peça na linha 1, coluna 7 → Mover para linha 2, coluna 7. Mover apenas um quadrado faz uma cópia em vez disso. O dama original fica no canto e o lado ganha uma peça. 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "Salte do canto para o centro. O salto mais longo troca o quadrado de partida para uma chance de converter vizinhos no meio.",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "Salte para o quadrado aberto para converter peças inimigas adjacentes. A contagem final da placa irá favorecer o jogador 1. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1815,7 +1823,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "在7×7棋盘上，双方从相对的角各放两枚棋子。移到相邻空格可复制棋子，移到两步远的空格则跳跃并腾空起点。落点周围（包括斜向）的所有对方棋子都会变成己方棋子。无合法走法时跳过回合。棋盘填满、一方无棋子、双方都无法移动或走满300步时结束；棋子较多者获胜。",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "终局时棋子较多者胜。可以复制己方棋子，也可以落在敌棋旁将它们变为己方颜色。",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "玩家 1 · 选择第 1 行第 1 列的棋子 → 移动到第 2 行第 3 列. 两平方跳跃距离角更远,但留下原方形空空空。 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "玩家 2 · 选择第 1 行第 7 列的棋子 → 移动到第 2 行第 7 列. 移动一个方块就能复制一个副本。 原始的复选器留在角落, 边块也得到一块。 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "玩家 2 · 选择第 1 行第 7 列的棋子 → 移动到第 2 行第 7 列. 移动一个方块就能复制一个副本。 原始的复选器留在角落, 边块也得到一块。 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "跳跃时间越长, 跳跃的起点就会转换成中间的邻居。",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "跳到开方方形以转换相邻的敌人碎片。 最后的棋盘数将有利于玩家 1 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1846,7 +1856,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "7×7 बोर्ड पर दोनों खिलाड़ी विपरीत कोनों में दो-दो गोटियों से शुरू करते हैं। पास के खाली खाने में जाने से गोटी की नकल बनती है; दो खाने दूर जाने पर छलाँग लगती है और शुरुआती खाना खाली हो जाता है। पहुँचने पर गंतव्य के पास की सभी विरोधी गोटियाँ, तिरछी गोटियों सहित, आपकी बन जाती हैं। वैध चाल न हो तो बारी छोड़ें। बोर्ड भरने, किसी खिलाड़ी की गोटियाँ खत्म होने, दोनों के न चल पाने या 300 चालों के बाद खेल समाप्त होता है; अधिक गोटियाँ जीतती हैं।",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "अंत में अधिक मोहरे रखें। अपने मोहरे की प्रति बनाएँ या विरोधी के पास उतरकर उसके मोहरों का रंग बदलें।",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "खिलाड़ी 1 · पंक्ति 1, स्तंभ 1 की गोटी चुनें → पंक्ति 2, स्तंभ 3 पर जाएँ. एक दो वर्गीय कूद कोने से अधिक तक पहुंचता है लेकिन मूल वर्ग खाली छोड़ देता है. 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "खिलाड़ी 2 · पंक्ति 1, स्तंभ 7 की गोटी चुनें → पंक्ति 2, स्तंभ 7 पर जाएँ. एक वर्ग को खिसकाना इसके बजाय एक प्रतिलिपि बनाता है. मूल चेक कोने में रहता है और साइड में एक टुकड़ा प्राप्त करता है. 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "खिलाड़ी 2 · पंक्ति 1, स्तंभ 7 की गोटी चुनें → पंक्ति 2, स्तंभ 7 पर जाएँ. एक वर्ग को खिसकाना इसके बजाय एक प्रतिलिपि बनाता है. मूल चेक कोने में रहता है और साइड में एक टुकड़ा प्राप्त करता है. 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "केंद्र में कोने से लेकर कोने तक कूदो। अब इस बार... ... शुरू वर्ग के लिए... ... पड़ोसियों को बदलने का मौका दिया।",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "एक साथ शत्रुओं के टुकड़ों को बदलने के लिए खुले वर्ग में जाएँ. अंतिम बोर्ड की गिनती खिलाड़ी 1 पर होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1877,7 +1889,9 @@
         "On a 7 by 7 board, players start with two pieces in opposite corners. Move to an empty square one step away to clone a piece, or two steps away to jump and leave the starting square empty. After landing, convert all opposing pieces next to the destination, including diagonals. A player with no legal move passes. The game ends when the board is full, a player has no pieces, neither player can move, or 300 moves have been made. Most pieces wins.": "على لوحة 7×7، يبدأ كل لاعب بحجرتين في زاويتين متقابلتين. انتقل إلى خانة فارغة مجاورة لنسخ حجرتك، أو إلى خانة تبعد خطوتين للقفز مع إخلاء خانة البداية. عند الوصول، حوّل كل حجر للخصم يجاور الوجهة، بما في ذلك القطري. إذا لم توجد نقلة قانونية يمر الدور. تنتهي اللعبة بامتلاء اللوحة أو نفاد حجارة لاعب أو عجز الطرفين عن الحركة أو بعد 300 نقلة؛ ويفوز صاحب الحجارة الأكثر.",
         "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color.": "أنه اللعبة بقطع أكثر. استنسخ قطعك أو انزل بجوار قطع الخصم لتحوّلها إلى لونك.",
         "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.": "اللاعب 1 · اختر قطعة الصف 1، العمود 1 → انتقل إلى الصف 2، العمود 3. تصل قفزة مربعة إلى أبعد من الزاوية ولكنها تترك المربع الأصلي فارغًا. 2 : 2.",
-        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "اللاعب 2 · اختر قطعة الصف 1، العمود 7 → انتقل إلى الصف 2، العمود 7. نقل مربع واحد فقط يجعل نسخة بدلا من ذلك. المدقق الأصلي يبقى في الزاوية والجانب يكسب قطعة. 2 : 3."
+        "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.": "اللاعب 2 · اختر قطعة الصف 1، العمود 7 → انتقل إلى الصف 2، العمود 7. نقل مربع واحد فقط يجعل نسخة بدلا من ذلك. المدقق الأصلي يبقى في الزاوية والجانب يكسب قطعة. 2 : 3.",
+        "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle.": "القفز من الزاوية إلى المركز. القفزة الأطول تتداول مربع البداية للحصول على فرصة لتحويل الجيران في الوسط.",
+        "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win.": "القفز إلى المربع المفتوح لتحويل قطع العدو المجاورة. العدد النهائي للمجلس سوف يفضل اللاعب 1. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Ataxx",
@@ -1906,18 +1920,668 @@
         "text": "Finish with more pieces. Clone to grow your army or land next to opposing pieces to turn them to your color."
       },
       {
-        "text": "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2.",
         "move": {
           "from": 0,
           "to": 9
-        }
+        },
+        "text": "Player 1 · Select piece at row 1, column 1 → Move to row 2, column 3. A two-square jump reaches farther from the corner but leaves the original square empty. 2 : 2."
       },
       {
-        "text": "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3.",
         "move": {
           "from": 6,
           "to": 13
+        },
+        "text": "Player 2 · Select piece at row 1, column 7 → Move to row 2, column 7. Moving just one square makes a copy instead. The original checker stays in the corner and the side gains a piece. 2 : 3."
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 32
+        },
+        "text": "Jump from the corner to the center. The longer jump trades the starting square for a chance to convert neighbors in the middle."
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 43
         }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 44
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 45
+        },
+        "text": "Jump onto the open square to convert adjacent enemy pieces. The final board count will favor Player 1. Player 1 will win."
       }
     ]
   }

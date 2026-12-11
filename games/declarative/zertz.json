@@ -6682,7 +6682,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "Recoge cuatro blancos, cinco grises, seis negros o tres de cada color. Cualquiera de los jugadores puede saltar con cualquier mármol en el tablero.",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "Jugador 1 · Jugar una bola blanca, 6 disponibles → Colocar una bola en la anilla 19 → Retirar la anilla 1\nColoque un mármol blanco cerca del centro, luego retire un anillo expuesto para encoger la tabla.",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "Jugador 2 · Jugar una bola negra, 10 disponibles → Colocar una bola en la anilla 20 → Retirar la anilla 2\nColocar una canica negra junto a la blanca, dejando un anillo vacío más allá de ella. Esto da al siguiente jugador un salto.",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Jugador 1 · Saltar con la bola de la anilla 20 → Saltar a la anilla 18\nSaltar el mármol negro sobre el blanco. El mármol blanco entra en la colección del jugador en movimiento. Una captura legal es obligatoria."
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Jugador 1 · Saltar con la bola de la anilla 20 → Saltar a la anilla 18\nSaltar el mármol negro sobre el blanco. El mármol blanco entra en la colección del jugador en movimiento. Una captura legal es obligatoria.",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "Jugador 1 · Saltar con la bola de la anilla 25 → Saltar a la anilla 34\nEsta jugada dará paso al recuento final. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Zertz",
@@ -6776,7 +6777,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "Recueillir quatre blancs, cinq gris, six noirs, ou trois de chaque couleur. Soit le joueur peut sauter avec n'importe quel marbre sur le tableau.",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "Joueur 1 · Jouer une bille blanche, 6 disponibles → Placer une bille sur l'anneau 19 → Retirer l'anneau 1\nPlacez un marbre blanc près du centre, puis retirez un anneau exposé pour réduire le panneau.",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "Joueur 2 · Jouer une bille noire, 10 disponibles → Placer une bille sur l'anneau 20 → Retirer l'anneau 2\nPlacez un marbre noir à côté du blanc, laissant un anneau vacant au-delà. Cela donne au joueur suivant un saut.",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Joueur 1 · Sauter avec la bille de l'anneau 20 → Sauter vers l'anneau 18\nSautez le marbre noir sur le blanc. Le marbre blanc entre dans la collection du joueur en mouvement. Une capture légale est obligatoire."
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Joueur 1 · Sauter avec la bille de l'anneau 20 → Sauter vers l'anneau 18\nSautez le marbre noir sur le blanc. Le marbre blanc entre dans la collection du joueur en mouvement. Une capture légale est obligatoire.",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "Joueur 1 · Sauter avec la bille de l'anneau 25 → Sauter vers l'anneau 34\nCe coup déclenchera le décompte final. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Zertz",
@@ -6870,7 +6872,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "Sammeln Sie vier weiße, fünf graue, sechs schwarze oder drei von jeder Farbe. Jeder Spieler kann mit jedem Marmor auf dem Brett springen.",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "Spieler 1 · Eine weiß Murmel spielen, 6 verfügbar → Eine Murmel auf Ring 19 legen → Ring 1 entfernen\nLegen Sie einen weißen Marmor in der Nähe der Mitte, dann entfernen Sie einen freiliegenden Ring, um das Brett zu schrumpfen.",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "Spieler 2 · Eine schwarz Murmel spielen, 10 verfügbar → Eine Murmel auf Ring 20 legen → Ring 2 entfernen\nLegen Sie einen schwarzen Marmor neben den weißen, so dass ein leerer Ring darüber. Dies gibt dem nächsten Spieler einen Sprung.",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Spieler 1 · Mit der Murmel auf Ring 20 springen → Auf Ring 18 springen\nSpringen Sie den schwarzen Marmor über weiß. Der weiße Marmor geht in die Sammlung des bewegenden Spielers. Eine rechtliche Erfassung ist Pflicht."
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Spieler 1 · Mit der Murmel auf Ring 20 springen → Auf Ring 18 springen\nSpringen Sie den schwarzen Marmor über weiß. Der weiße Marmor geht in die Sammlung des bewegenden Spielers. Eine rechtliche Erfassung ist Pflicht.",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "Spieler 1 · Mit der Murmel auf Ring 25 springen → Auf Ring 34 springen\nMit diesem Zug beginnt die Schlusswertung. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Zertz",
@@ -6964,7 +6967,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "Recolha quatro branco, cinco cinza, seis preto, ou três de cada cor. Qualquer jogador pode saltar com qualquer mármore no tabuleiro.",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "Jogador 1 · Jogar uma bola branca, 6 disponíveis → Colocar uma bola no anel 19 → Remover o anel 1\nColoque um mármore branco perto do centro, em seguida, remover um anel exposto para encolher a placa.",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "Jogador 2 · Jogar uma bola preta, 10 disponíveis → Colocar uma bola no anel 20 → Remover o anel 2\nColoque um mármore preto ao lado do branco, deixando um anel vago além dele. Isto dá ao próximo jogador um salto.",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Jogador 1 · Saltar com a bola do anel 20 → Saltar para o anel 18\nSalte o mármore preto sobre o branco. O mármore branco entra na coleção do jogador em movimento. Uma captura legal é obrigatória."
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "Jogador 1 · Saltar com a bola do anel 20 → Saltar para o anel 18\nSalte o mármore preto sobre o branco. O mármore branco entra na coleção do jogador em movimento. Uma captura legal é obrigatória.",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "Jogador 1 · Saltar com a bola do anel 25 → Saltar para o anel 34\nEsta jogada dará início à contagem final. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Zertz",
@@ -7058,7 +7062,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "收集四个白色、五个灰色、六个黑色或三个颜色。 任何一个玩家都可以在板上弹出任何弹珠。",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "玩家 1 · 放置一颗白色棋子，可用 6 颗 → 在圆环 19 上放置棋子 → 移除圆环 1\n将白色大理石放在中间,然后摘下暴露的戒指,以缩小板块。",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "玩家 2 · 放置一颗黑色棋子，可用 10 颗 → 在圆环 20 上放置棋子 → 移除圆环 2\n将黑色大理石放在白色大理石旁,留下一个空置的环子。这让下一个玩家跳跃 。",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "玩家 1 · 用圆环 20 上的棋子跳跃 → 跳到圆环 18\n将黑大理石跳过白色。白色大理石进入移动玩家的收藏。 法律抓捕是强制性的。"
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "玩家 1 · 用圆环 20 上的棋子跳跃 → 跳到圆环 18\n将黑大理石跳过白色。白色大理石进入移动玩家的收藏。 法律抓捕是强制性的。",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "玩家 1 · 用圆环 25 上的棋子跳跃 → 跳到圆环 34\n这一步将触发最终计分。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Zertz",
@@ -7152,7 +7157,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "चार सफेद, पांच ग्रे, छह काले या प्रत्येक रंग के तीन को इकट्ठा करें। किसी भी खिलाड़ी को बोर्ड पर किसी भी मैमरबेल के साथ कूद सकते हैं।",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "खिलाड़ी 1 · एक सफ़ेद गोटी खेलें, 6 उपलब्ध → छल्ले 19 पर गोटी रखें → छल्ला 1 हटाएँ\nकेंद्र के पास एक सफेद मार्मल रखें, फिर बोर्ड को संक्षेप में करने के लिए एक उजागर अंगूठी हटा दें।",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "खिलाड़ी 2 · एक काली गोटी खेलें, 10 उपलब्ध → छल्ले 20 पर गोटी रखें → छल्ला 2 हटाएँ\nसफेद के बगल में एक काला मरम्मत रखें, इसके अलावा एक खाली अंगूठी छोड़ दें। यह अगले खिलाड़ी को एक कूद देता है।",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "खिलाड़ी 1 · छल्ले 20 की गोटी से कूदें → छल्ले 18 पर कूदें\nब्लैक मार्मल को सफेद पर फेंक दें। सफेद मार्मल चलने वाले खिलाड़ी के संग्रह में जाता है। कानूनी गिरफ्तारी अनिवार्य है।"
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "खिलाड़ी 1 · छल्ले 20 की गोटी से कूदें → छल्ले 18 पर कूदें\nब्लैक मार्मल को सफेद पर फेंक दें। सफेद मार्मल चलने वाले खिलाड़ी के संग्रह में जाता है। कानूनी गिरफ्तारी अनिवार्य है।",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "खिलाड़ी 1 · छल्ले 25 की गोटी से कूदें → छल्ले 34 पर कूदें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "Zertz",
@@ -7246,7 +7252,8 @@
         "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.": "اجمع أربعة أبيض ، خمسة رمادي ، ستة أسود ، أو ثلاثة من كل لون. يمكن لأي لاعب القفز مع أي رخام على اللوحة.",
         "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.": "اللاعب 1 · العب كرة بيضاء، المتاح 6 → ضع كرة على الحلقة 19 → أزل الحلقة 1\nضع رخامًا أبيض بالقرب من المركز ، ثم قم بإزالة حلقة مكشوفة لتقليص اللوحة.",
         "Player 2 · Play a black marble, 10 available → Place a marble on ring 20 → Remove ring 2\nPlace a black marble beside the white one, leaving a vacant ring beyond it. This gives the next player a jump.": "اللاعب 2 · العب كرة سوداء، المتاح 10 → ضع كرة على الحلقة 20 → أزل الحلقة 2\nضع رخامًا أسود بجانب الرخام الأبيض ، تاركًا حلقة فارغة وراءه. هذا يعطي اللاعب التالي قفزة.",
-        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "اللاعب 1 · اقفز بالكرة على الحلقة 20 → اقفز إلى الحلقة 18\nالقفز الرخام الأسود على الأبيض. الرخام الأبيض يذهب إلى مجموعة لاعب تتحرك. القبض القانوني إلزامي."
+        "Player 1 · Jump with the marble on ring 20 → Jump to ring 18\nJump the black marble over white. The white marble goes into the moving player's collection. A legal capture is compulsory.": "اللاعب 1 · اقفز بالكرة على الحلقة 20 → اقفز إلى الحلقة 18\nالقفز الرخام الأسود على الأبيض. الرخام الأبيض يذهب إلى مجموعة لاعب تتحرك. القبض القانوني إلزامي.",
+        "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win.": "اللاعب 1 · اقفز بالكرة على الحلقة 25 → اقفز إلى الحلقة 34\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "Zertz",
@@ -7771,8 +7778,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board.",
-        "move": null
+        "text": "Collect four white, five grey, six black, or three of each color. Either player can jump with any marble on the board."
       },
       {
         "text": "Player 1 · Play a white marble, 6 available → Place a marble on ring 19 → Remove ring 1\nPlace a white marble near the center, then remove an exposed ring to shrink the board.",
@@ -7796,6 +7802,186 @@
           "from": 19,
           "to": 17
         }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 5,
+          "remove": 2
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 7,
+          "remove": 3
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 19,
+          "remove": 4
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 29,
+          "remove": 6
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 31,
+          "remove": 8
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 9,
+          "remove": 14
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 22,
+          "remove": 13
+        }
+      },
+      {
+        "move": {
+          "place": "grey",
+          "at": 27,
+          "remove": 15
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 10,
+          "remove": 20
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 5,
+          "remove": 19
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 10,
+          "remove": 12
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 17,
+          "remove": 11
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 28,
+          "remove": 18
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 10,
+          "remove": 21
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 5,
+          "remove": 17
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 34,
+          "remove": 10
+        }
+      },
+      {
+        "move": {
+          "place": "black",
+          "at": 29,
+          "remove": 16
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 33
+        },
+        "text": "Player 1 · Jump with the marble on ring 25 → Jump to ring 34\nThis play will trigger final scoring. Player 1 will win."
       }
     ]
   }

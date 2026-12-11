@@ -2976,7 +2976,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "اللاعب 1 · حدد القطعة على c3 → انتقل إلى d4. خطوة رجل قطريا إلى الأمام حتى يمكن أن تهدد المركز والتقدم نحو الترقية.",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "اللاعب 2 · حدد القطعة على b6 → انتقل إلى a5. الجانب الآخر يطور الرجل أيضا. تحقق من التقاط قبل اختيار خطوة هادئة لأن التقاط تأخذ الأولوية.",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "اللاعب 1 · حدد القطعة على d4 → انتقل إلى c5. اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "اللاعب 2 · حدد القطعة على d6 → اقفز إلى b4. الأسر إجباري وللملك أولوية الأسر."
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "أكمل القفزة لإزالة المدقق الذي تم القبض عليه. الخصم لن يكون له أي تحرك قانوني. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3020,7 +3020,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Spieler 1 · Figur auf c3 auswählen → Nach d4 ziehen. Tritt einen Mann diagonal vorwärts, damit er das Zentrum bedrohen und zur Beförderung voranschreiten kann.",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Spieler 2 · Figur auf b6 auswählen → Nach a5 ziehen. Die andere Seite entwickelt auch einen Mann. Überprüfen Sie nach Einfangen, bevor Sie einen ruhigen Zug wählen, weil Einfangen Priorität hat.",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Spieler 1 · Figur auf d4 auswählen → Nach c5 ziehen. Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Spieler 2 · Figur auf d6 auswählen → Nach b4 springen. Schlagen ist Pflicht und eine Dame hat Vorrang."
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "Füllen Sie den Sprung, um den gefangenen Dame zu entfernen. Der Gegner hat keinen legalen Zug. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3064,7 +3064,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Jugador 1 · Seleccionar pieza en c3 → Mover a d4. Un paso hacia adelante diagonalmente para que pueda amenazar el centro y avanzar hacia la promoción.",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Jugador 2 · Seleccionar pieza en b6 → Mover a a5. El otro lado desarrolla un hombre también. Compruebe para las capturas antes de elegir un movimiento silencioso porque las capturas tienen prioridad.",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Jugador 1 · Seleccionar pieza en d4 → Mover a c5. Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Jugador 2 · Seleccionar pieza en d6 → Saltar a b4. La captura es obligatoria y la dama tiene prioridad."
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "Completa el salto para eliminar el chequero capturado. El oponente no tendrá movimiento legal. Jugador 1 ganará."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3108,7 +3108,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Joueur 1 · Choisir la pièce en c3 → Déplacer en d4. Étape un homme diagonalement en avant pour qu'il puisse menacer le centre et progresser vers la promotion.",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Joueur 2 · Choisir la pièce en b6 → Déplacer en a5. L'autre côté développe un homme aussi. Vérifier les captures avant de choisir un mouvement tranquille parce que les captures prennent la priorité.",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Joueur 1 · Choisir la pièce en d4 → Déplacer en c5. Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Joueur 2 · Choisir la pièce en d6 → Sauter sur b4. La prise est obligatoire et la dame est prioritaire."
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "Terminez le saut pour enlever le cocker capturé. L'adversaire n'aura aucun mouvement légal. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3152,7 +3152,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "खिलाड़ी 1 · c3 की गोटी चुनें → d4 पर चलें. एक आदमी को आगे कदम यह केन्द्र और उन्‍नति की ओर आगे बढ़ने के लिए धमकी दे सकता है.",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "खिलाड़ी 2 · b6 की गोटी चुनें → a5 पर चलें. दूसरे तरफ एक आदमी भी विकसित होता है ।",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "खिलाड़ी 1 · d4 की गोटी चुनें → c5 पर चलें. मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "खिलाड़ी 2 · d6 की गोटी चुनें → b4 पर कूदें. पकड़ना अनिवार्य है और यदि राजा पकड़ सकता है तो उसी से पकड़ें।"
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "जो चेक चेक चेक किया गया था उसे मिटाने के लिए कूदना पूर्ण करे. विरोधी के पास कोई कानूनी चाल नहीं होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3196,7 +3196,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Jogador 1 · Selecionar peça em c3 → Mover para d4. Passe um homem em diagonal para que ele possa ameaçar o centro e avançar para a promoção.",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Jogador 2 · Selecionar peça em b6 → Mover para a5. O outro lado desenvolve um homem também. Verifique se capturas antes de escolher um movimento silencioso porque capturas têm prioridade.",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Jogador 1 · Selecionar peça em d4 → Mover para c5. Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Jogador 2 · Selecionar peça em d6 → Saltar para b4. A captura é obrigatória e a dama tem prioridade."
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "Complete o salto para remover o verificador capturado. O adversário não terá movimento legal. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3240,7 +3240,7 @@
         "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "玩家 1 · 选择 c3 上的棋子 → 移到 d4. 一步步向前 男人的对角 从而它可以威胁中心 并前进到晋升。",
         "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "玩家 2 · 选择 b6 上的棋子 → 移到 a5. 另一边也开发出一个人。 在选择静静的动作前先检查是否捕捉, 因为捕捉占了优先。",
         "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "玩家 1 · 选择 d4 上的棋子 → 移到 c5. 跳跃吃子,连续跳吃,在底线升王。",
-        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "玩家 2 · 选择 d6 上的棋子 → 跳到 b4. 能吃必吃，有飞王能吃时必须用飞王。"
+        "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win.": "完成跳跃以删除被俘的检查器。 对手将没有合法动作。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3280,40 +3280,289 @@
         "text": "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left."
       },
       {
-        "text": "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.",
         "move": {
           "path": [
             42,
             35
           ]
-        }
+        },
+        "text": "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion."
       },
       {
-        "text": "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.",
         "move": {
           "path": [
             17,
             24
           ]
-        }
+        },
+        "text": "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority."
       },
       {
-        "text": "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.",
         "move": {
           "path": [
             35,
             26
           ]
-        }
+        },
+        "text": "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank."
       },
       {
-        "text": "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.",
         "move": {
           "path": [
             19,
             33
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            8
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            21,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            39
+          ]
+        },
+        "text": "Complete the jump to remove the captured checker. The opponent will have no legal move. Player 1 will win."
       }
     ]
   }

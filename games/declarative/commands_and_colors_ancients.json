@@ -3245,7 +3245,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "جمع خمسة لافتات النصر. بطاقة الأوامر تحدد أي جزء من المجلس يمكن أن تتصرف قبل أي تحرك وحدات.",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "تشغيل الطلب ثلاثة يمين. هذا يختار قسما وحدود القطع التي يمكن أن تتلقى أوامر هذا بدوره.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "ترتيب ديونيسيوس في القسم الصحيح. إعطاء أمر يعد قطعة لمرحلة العمل.",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "اطلب المشاة الخفيفة في نفس القسم. يمكن أن تعمل الآن جنبا إلى جنب مع القطع الأخرى المطلوبة عندما تبدأ الحركة."
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "اطلب المشاة الخفيفة في نفس القسم. يمكن أن تعمل الآن جنبا إلى جنب مع القطع الأخرى المطلوبة عندما تبدأ الحركة.",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "اثبت وقاتل. وسيمنح القتال راية النصر الخامسة اللازمة لإنهاء المعركة. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "advance": "تقدم الزخم · {piece} ← {path}",
@@ -3356,7 +3357,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "Sammeln Sie fünf Siegesbanner. Eine Kommandokarte bestimmt, welcher Teil des Brettes handeln kann, bevor sich alle Einheiten bewegen.",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Spielen Ordnung drei rechts. Dies wählt einen Abschnitt und Grenzen, die Stücke erhalten können Aufträge in diesem Turn.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Bestellen Sie Dionysius im rechten Abschnitt. Einen Auftrag zu geben bereitet ein Stück für die Aktionsphase vor.",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Bestellen Sie die leichte Infanterie in der gleichen Sektion. Sie kann jetzt neben den anderen bestellten Stücken handeln, wenn Bewegung beginnt."
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Bestellen Sie die leichte Infanterie in der gleichen Sektion. Sie kann jetzt neben den anderen bestellten Stücken handeln, wenn Bewegung beginnt.",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Stehen und kämpfen. Der Kampf wird das fünfte Siegesbanner vergeben, das benötigt wird, um die Schlacht zu beenden. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "advance": "Schwungvorstoß · {piece} → {path}",
@@ -3467,7 +3469,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "Recoge cinco banners de victoria. Una tarjeta de comando determina qué parte del tablero puede actuar antes de que cualquier unidad se mueva.",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Juega a la Orden Tres Derecha. Esto elige una sección y limita qué piezas pueden recibir órdenes este turno.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Orden Dionisio en la sección derecha. Dar un pedido prepara una pieza para la fase de acción.",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Ordene la infantería ligera en la misma sección. Ahora puede actuar junto a las otras piezas ordenadas cuando el movimiento comienza."
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Ordene la infantería ligera en la misma sección. Ahora puede actuar junto a las otras piezas ordenadas cuando el movimiento comienza.",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Resistir y combatir. El combate otorgará la quinta bandera de la victoria necesaria para terminar la batalla. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "advance": "Avanzar · {piece} → {path}",
@@ -3578,7 +3581,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "Recueillir cinq bannières de victoire. Une carte de commande détermine quelle partie du tableau peut agir avant que n'importe quelle unité ne bouge.",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Jouer à l'ordre trois droit. Cela choisit une section et limite les pièces qui peuvent recevoir des commandes ce tour.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Commandez Dionysius dans la bonne section. Donner un ordre prépare un morceau pour la phase d'action.",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Commandez l'infanterie légère dans la même section. Elle peut maintenant agir à côté des autres pièces ordonnées lorsque le mouvement commence."
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Commandez l'infanterie légère dans la même section. Elle peut maintenant agir à côté des autres pièces ordonnées lorsque le mouvement commence.",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Rester et combattre. Le combat décernera la cinquième bannière de la victoire nécessaire pour mettre fin à la bataille. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "advance": "Avance d'élan · {piece} → {path}",
@@ -3689,7 +3693,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "पाँच जीत ध्वज एकत्रित करें. एक कमांड कार्ड निर्धारित करता है कि बोर्ड का कौन सा हिस्सा किसी भी इकाई के आगे कार्य कर सकता है.",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "तीन उचित क्रम खेलें. यह एक खण्ड और सीमा चुनें जो टुकड़े इस मोड़ को प्राप्त कर सकते हैं.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "एक आदेश देने से क्रिया चरण के लिए एक टुकड़ा तैयार होता है ।",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "एक ही भाग में प्रकाश - सेना को आदेश दीजिए ।"
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "एक ही भाग में प्रकाश - सेना को आदेश दीजिए ।",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "डटकर लड़ें. लड़ाई का पुरस्कार पाँचवें जीत ध्वज को लड़ाई खत्म करने के लिए आवश्यक होगा. इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "advance": "बढ़त चाल · {piece} → {path}",
@@ -3800,7 +3805,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "Recolha cinco banners de vitória. Um cartão de comando determina qual parte do quadro pode agir antes de qualquer unidade se mover.",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Jogar Ordem Três Direita. Isto escolhe uma seção e limita quais peças podem receber ordens nesta volta.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Ordem Dionisio na seção direita. Dar uma ordem prepara uma peça para a fase de ação.",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Ordene a infantaria na mesma seção. Agora pode agir ao lado das outras peças ordenadas quando o movimento começar."
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Ordene a infantaria na mesma seção. Agora pode agir ao lado das outras peças ordenadas quando o movimento começar.",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Ficar e lutar. O combate vai premiar a quinta bandeira de vitória necessária para acabar com a batalha. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "advance": "Avanço · {piece} → {path}",
@@ -3911,7 +3917,8 @@
         "Collect five victory banners. A command card determines which part of the board can act before any units move.": "收集五个胜利标语。 命令卡可以决定董事会的哪个部分在任何单位移动前可以行动 。",
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "播放 3 顺序右。 此选项选择一个区域, 以及可以接收命令的区块限制 。",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "命令 Dionysius 在正确的部分。 命令给命令准备一个动作阶段的部件 。",
-        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "轻步兵队在同一个区命令,现在可以与其他有秩序的步兵队一起行动。"
+        "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "轻步兵队在同一个区命令,现在可以与其他有秩序的步兵队一起行动。",
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "坚守迎战. 战斗将授予结束战斗所需的第五大胜利旗帜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "advance": "乘胜推进 · {piece} → {path}",
@@ -4272,22 +4279,1018 @@
         "text": "Collect five victory banners. A command card determines which part of the board can act before any units move."
       },
       {
-        "text": "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.",
+        "move": {
+          "action": 0
+        },
+        "text": "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn."
+      },
+      {
+        "move": {
+          "action": 4
+        },
+        "text": "Order Dionysius in the right section. Giving an order prepares a piece for the action phase."
+      },
+      {
+        "move": {
+          "action": 3
+        },
+        "text": "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins."
+      },
+      {
         "move": {
           "action": 0
         }
       },
       {
-        "text": "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.",
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 64
+        }
+      },
+      {
+        "move": {
+          "action": 13
+        }
+      },
+      {
         "move": {
           "action": 4
         }
       },
       {
-        "text": "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.",
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 7
+        }
+      },
+      {
+        "move": {
+          "action": 12
+        }
+      },
+      {
         "move": {
           "action": 3
         }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 73
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 15
+        }
+      },
+      {
+        "move": {
+          "action": 19
+        }
+      },
+      {
+        "move": {
+          "action": 14
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 35
+        }
+      },
+      {
+        "move": {
+          "action": 23
+        }
+      },
+      {
+        "move": {
+          "action": 9
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 32
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 8
+        }
+      },
+      {
+        "move": {
+          "action": 7
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 10
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 8
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 7
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 10
+        }
+      },
+      {
+        "move": {
+          "action": 23
+        }
+      },
+      {
+        "move": {
+          "action": 10
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 9
+        }
+      },
+      {
+        "move": {
+          "action": 26
+        }
+      },
+      {
+        "move": {
+          "action": 12
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 30
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 66
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 7
+        }
+      },
+      {
+        "move": {
+          "action": 12
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        },
+        "text": "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win."
       }
     ]
   }

@@ -960,10 +960,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "Jugador 1 · Casilla 5\nX ocupa el centro. Por esta casilla pasan cuatro líneas ganadoras.",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "Jugador 2 · Casilla 1\nO elige la esquina superior izquierda. Desde allí puede completar una fila, una columna o una diagonal.",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "Jugador 1 · Casilla 3\nX toma la esquina superior derecha. Ahora amenaza con completar la diagonal en la esquina inferior izquierda.",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "Jugador 2 · Casilla 7\nO bloquea esa esquina. También amenaza con ganar si ocupa la casilla central izquierda.",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "Jugador 1 · Casilla 4\nX ocupa la casilla central izquierda para bloquear a O. Ahora amenaza con completar la fila central por la derecha.",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "Jugador 2\nO juega en el centro de la fila inferior y deja libre la casilla que necesita X.",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "Jugador 1\nX ocupa la casilla central derecha. Las tres X de la fila central ganan la partida."
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "Jugador 1 · Casilla 6\nColoca la X en la casilla central derecha para completar tres X en la fila central. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Tres en raya",
@@ -989,10 +986,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "Joueur 1 · Case 5\nX prend le centre. Quatre alignements gagnants passent par cette case.",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "Joueur 2 · Case 1\nO occupe le coin supérieur gauche, qui appartient à une ligne, une colonne et une diagonale.",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "Joueur 1 · Case 3\nX occupe le coin supérieur droit. Il lui suffit désormais de prendre le coin inférieur gauche pour gagner en diagonale.",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "Joueur 2 · Case 7\nO bloque ce coin. O menace aussi de gagner en prenant la case du milieu à gauche.",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "Joueur 1 · Case 4\nX bloque O à gauche. Une croix dans la case du milieu à droite compléterait maintenant sa ligne.",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "Joueur 2\nO joue au milieu de la rangée du bas et laisse libre la case gagnante.",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "Joueur 1\nX joue au milieu à droite. Les trois croix de la rangée centrale lui donnent la victoire."
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "Joueur 1 · Case 6\nPlacez X à droite de la rangée centrale pour aligner trois X sur cette rangée. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Morpion",
@@ -1018,10 +1012,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "Spieler 1 · Feld 5\nX besetzt die Mitte. Durch dieses Feld verlaufen vier mögliche Gewinnlinien.",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "Spieler 2 · Feld 1\nO nimmt die Ecke oben links. Sie gehört zu einer Reihe, einer Spalte und einer Diagonale.",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "Spieler 1 · Feld 3\nX nimmt die Ecke oben rechts und kann jetzt mit der Ecke unten links die Diagonale vervollständigen.",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "Spieler 2 · Feld 7\nO blockiert unten links. Nun droht O selbst, mit dem Feld links in der Mitte zu gewinnen.",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "Spieler 1 · Feld 4\nX blockiert links in der Mitte. Für die mittlere Reihe fehlt X jetzt nur noch das Feld rechts.",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "Spieler 2\nO spielt unten in die Mitte und lässt das Gewinnfeld offen.",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "Spieler 1\nX spielt rechts in die Mitte. Drei X in der mittleren Reihe gewinnen die Partie."
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "Spieler 1 · Feld 6\nSetze X rechts in die mittlere Zeile, um sie mit drei X zu füllen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Drei gewinnt",
@@ -1047,10 +1038,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "Jogador 1 · Casa 5\nX ocupa o centro. Quatro linhas de vitória passam por essa casa.",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "Jogador 2 · Casa 1\nO escolhe o canto superior esquerdo, que pertence a uma linha, uma coluna e uma diagonal.",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "Jogador 1 · Casa 3\nX ocupa o canto superior direito e ameaça completar a diagonal no canto inferior esquerdo.",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "Jogador 2 · Casa 7\nO bloqueia no canto inferior esquerdo. Agora O também ameaça ganhar na casa do meio à esquerda.",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "Jogador 1 · Casa 4\nX ocupa essa casa para bloquear O. Agora X pode completar a linha do meio pela direita.",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "Jogador 2\nO joga no centro da linha de baixo e deixa livre a casa da vitória de X.",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "Jogador 1\nX joga na casa do meio à direita. Os três X na linha central vencem a partida."
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "Jogador 1 · Casa 6\nColoque X à direita na linha do meio para completar três X nessa linha. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Jogo da velha",
@@ -1076,10 +1064,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "玩家 1 · 格5\nX 占据中心。共有四条可能获胜的直线经过这里。",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "玩家 2 · 格1\nO 占据左上角，可以从这里沿横、竖或斜线发展。",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "玩家 1 · 格3\nX 占据右上角。只要再占左下角，就能沿对角线获胜。",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "玩家 2 · 格7\nO 占据左下角阻挡 X，同时威胁下一步占据左边中间的一格，连成一列。",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "玩家 1 · 格4\nX 占据左边中间的一格，挡住 O。现在 X 只差右边中间的一格就能连成一行。",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "玩家 2\nO 走在底行中间，留下了 X 需要的那一格。",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "玩家 1\nX 占据右边中间的一格。中间一行有三个 X，X 获胜。"
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "玩家 1 · 格6\n把X放在中排右格，中间一排就会连成三个X。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "井字棋",
@@ -1105,10 +1090,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "खिलाड़ी 1 · खाना 5\nX बीच का खाना लेता है। जीत की चार अलग-अलग रेखाएँ इस खाने से गुज़रती हैं।",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "खिलाड़ी 2 · खाना 1\nO ऊपर बायाँ कोना लेता है। यहाँ से वह पंक्ति, स्तंभ या विकर्ण पूरा कर सकता है।",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "खिलाड़ी 1 · खाना 3\nX ऊपर दायाँ कोना लेता है। अब नीचे बायाँ कोना मिलते ही उसका विकर्ण पूरा हो जाएगा।",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "खिलाड़ी 2 · खाना 7\nO नीचे बायाँ कोना लेकर विकर्ण रोकता है। अब बाईं ओर बीच का खाना मिलने पर O जीत सकता है।",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "खिलाड़ी 1 · खाना 4\nX बाईं ओर बीच का खाना लेकर O को रोकता है। अब X को मध्य पंक्ति पूरी करने के लिए सिर्फ़ दाईं ओर का खाना चाहिए।",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "खिलाड़ी 2\nO नीचे बीच का खाना लेता है और X की जीत का खाना खुला छोड़ देता है।",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "खिलाड़ी 1\nX दाईं ओर बीच का खाना लेता है। मध्य पंक्ति में तीन X हो गए और X जीत गया।"
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "खिलाड़ी 1 · खाना 6\nबीच की पंक्ति में दाईं ओर X रखकर तीन X की पंक्ति पूरी करें। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "टिक टैक टो",
@@ -1134,10 +1116,7 @@
         "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.": "اللاعب 1 · الخانة 5\nيضع X علامته في الوسط. تمر بهذه الخانة أربعة خطوط يمكنه الفوز بها.",
         "Player 2 · Cell 1\nO takes the upper-left corner, claiming a row, a column and a diagonal.": "اللاعب 2 · الخانة 1\nيختار O الزاوية العلوية اليسرى، حيث يمكنه تكوين صف أو عمود أو خط قطري.",
         "Player 1 · Cell 3\nX takes the upper-right corner. The center and this corner now threaten the lower-left corner.": "اللاعب 1 · الخانة 3\nيختار X الزاوية العلوية اليمنى. ويمكنه الآن إكمال الخط القطري في الزاوية السفلية اليسرى.",
-        "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.": "اللاعب 2 · الخانة 7\nيسد O تلك الزاوية. وصار بإمكانه الفوز إذا أخذ الخانة اليسرى من الصف الأوسط.",
-        "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.": "اللاعب 1 · الخانة 4\nيسد X هذه الخانة. ولم يعد ينقصه سوى الخانة اليمنى ليكمل الصف الأوسط.",
-        "Player 2\nO plays bottom middle and leaves that winning square open.": "اللاعب 2\nيلعب O في وسط الصف السفلي ويترك خانة الفوز متاحة أمام X.",
-        "Player 1\nX takes middle right. The three Xs across the middle row win the game.": "اللاعب 1\nيأخذ X الخانة اليمنى من الصف الأوسط. اكتمل الصف بثلاث علامات X وفاز بالمباراة."
+        "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win.": "اللاعب 1 · الخانة 6\nضع X في يمين الصف الأوسط ليكتمل صف من ثلاث علامات X. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "إكس أو",
@@ -1156,8 +1135,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Make a line of three Xs or three Os across, down or diagonally.",
-        "move": null
+        "text": "Make a line of three Xs or three Os across, down or diagonally."
       },
       {
         "text": "Player 1 · Cell 5\nX takes the center. Four different winning lines pass through it.",
@@ -1178,28 +1156,25 @@
         }
       },
       {
-        "text": "Player 2 · Cell 7\nO blocks in the lower-left corner. O also threatens the middle-left square.",
         "move": {
           "cell": 6
         }
       },
       {
-        "text": "Player 1 · Cell 4\nX takes middle left to block. X can now win by taking middle right.",
         "move": {
           "cell": 3
         }
       },
       {
-        "text": "Player 2\nO plays bottom middle and leaves that winning square open.",
         "move": {
           "cell": 7
         }
       },
       {
-        "text": "Player 1\nX takes middle right. The three Xs across the middle row win the game.",
         "move": {
           "cell": 5
-        }
+        },
+        "text": "Player 1 · Cell 6\nPlace X at middle right to complete the three Xs across the middle row. Player 1 will win."
       }
     ]
   }

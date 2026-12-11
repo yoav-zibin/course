@@ -1710,7 +1710,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Elige una columna para soltar una ficha. Conecta cuatro en horizontal, vertical o diagonal. Si se llena el tablero, hay empate.",
         "Connect four horizontally, vertically or diagonally.": "Conecta cuatro en horizontal, vertical o diagonal.",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Jugador 1 · Casilla 4. Suelta el primer disco en la columna central. Un disco central puede contribuir a líneas horizontales y diagonales, así como verticales.",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Jugador 2 · Casilla 4. Suelta la respuesta en la misma columna. Aterriza sobre el primer disco y detiene una pila vertical ininterrumpida desde allí."
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Jugador 2 · Casilla 4. Suelta la respuesta en la misma columna. Aterriza sobre el primer disco y detiene una pila vertical ininterrumpida desde allí.",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "Bajar en la columna central. Un disco central puede pertenecer a una línea en cada lado, así como una diagonal.",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "Suelte el disco en la columna seis. Se unirá tres discos iguales en una línea ininterrumpida de cuatro. El reproductor 1 ganará."
       },
       "client_strings": {
         "title": "Cuatro en línea",
@@ -1741,7 +1743,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Choisissez une colonne pour lâcher un jeton. Alignez quatre jetons horizontalement, verticalement ou en diagonale. Grille pleine : match nul.",
         "Connect four horizontally, vertically or diagonally.": "Alignez quatre jetons horizontalement, verticalement ou en diagonale.",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Joueur 1 · Case 4. Déposer le premier disque dans la colonne centrale. Un disque central peut contribuer aux lignes horizontales et diagonales ainsi qu'à celles verticales.",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Joueur 2 · Case 4. Laisser tomber la réponse dans la même colonne. Elle se pose au-dessus du premier disque et empêche une pile verticale ininterrompue de commencer là."
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Joueur 2 · Case 4. Laisser tomber la réponse dans la même colonne. Elle se pose au-dessus du premier disque et empêche une pile verticale ininterrompue de commencer là.",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "Déposer dans la colonne centrale. Un disque central peut appartenir à une ligne de chaque côté ainsi qu'à une diagonale.",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "Déposez le disque dans la colonne 6. Il va rejoindre trois disques correspondants dans une ligne ininterrompue de quatre. Le joueur 1 va gagner."
       },
       "client_strings": {
         "title": "Puissance quatre",
@@ -1772,7 +1776,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Wähle eine Spalte zum Einwerfen. Verbinde vier waagerecht, senkrecht oder diagonal. Ein volles Brett bedeutet unentschieden.",
         "Connect four horizontally, vertically or diagonally.": "Verbinde vier waagerecht, senkrecht oder diagonal.",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Spieler 1 · Feld 4. Die erste Scheibe in der Zentralsäule fallen lassen. Eine Mittelscheibe kann zu horizontalen und diagonalen Linien sowie vertikalen Linien beitragen.",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Spieler 2 · Feld 4. Lassen Sie die Antwort in der gleichen Spalte fallen. Sie landet über der ersten Disc und stoppt einen ununterbrochenen vertikalen Stapel, der dort startet."
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Spieler 2 · Feld 4. Lassen Sie die Antwort in der gleichen Spalte fallen. Sie landet über der ersten Disc und stoppt einen ununterbrochenen vertikalen Stapel, der dort startet.",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "Drop in der Mittelsäule. Eine zentrale Scheibe kann zu einer Linie auf beiden Seiten sowie einer Diagonale gehören.",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "Lassen Sie die Disc in Spalte sechs fallen. Sie wird drei übereinstimmende Discs in einer ununterbrochenen Linie von vier verbinden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Vier gewinnt",
@@ -1803,7 +1809,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Escolha uma coluna para soltar uma ficha. Ligue quatro na horizontal, vertical ou diagonal. Tabuleiro cheio dá empate.",
         "Connect four horizontally, vertically or diagonally.": "Ligue quatro na horizontal, vertical ou diagonal.",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Jogador 1 · Casa 4. Largue o primeiro disco na coluna central. Um disco central pode contribuir para linhas horizontais e diagonais, bem como vertical.",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Jogador 2 · Casa 4. Largue a resposta na mesma coluna. Aterriza acima do primeiro disco e impede que uma pilha vertical ininterrupta comece lá."
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Jogador 2 · Casa 4. Largue a resposta na mesma coluna. Aterriza acima do primeiro disco e impede que uma pilha vertical ininterrupta comece lá.",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "Baixe na coluna central. Um disco central pode pertencer a uma linha de ambos os lados, bem como uma diagonal.",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "Largue o disco na coluna seis. Ele irá juntar três discos correspondentes em uma linha ininterrupta de quatro. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Quatro em linha",
@@ -1834,7 +1842,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "选择一列落子。横、竖或斜向连成四子获胜。满盘则平局。",
         "Connect four horizontally, vertically or diagonally.": "横、竖或斜向连成四子获胜。",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "玩家 1 · 格4. 将第一张盘放在中央柱中。 中心盘可以帮助水平线和对角线以及垂直线。",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "玩家 2 · 格4. 在同一列中将回复丢弃。 它会从第一个盘子上方, 从开始停止一个连续垂直的堆叠 。"
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "玩家 2 · 格4. 在同一列中将回复丢弃。 它会从第一个盘子上方, 从开始停止一个连续垂直的堆叠 。",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "中列的下方。 中央盘片可以属于两侧的直线和对角。",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "将盘片投进第6列。 它会与三张相匹配的盘片在连续的四行中相连接。 玩家一将获胜 。"
       },
       "client_strings": {
         "title": "四子棋",
@@ -1865,7 +1875,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "गोटी गिराने के लिए स्तंभ चुनें। चार गोटियाँ क्षैतिज, लंबवत या तिरछी जोड़ें। भरा बोर्ड बराबरी है।",
         "Connect four horizontally, vertically or diagonally.": "चार गोटियाँ क्षैतिज, लंबवत या तिरछी जोड़ें।",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "खिलाड़ी 1 · खाना 4. मध्य स्तंभ में प्रथम डिस्क छोड़ें. एक केंद्र डिस्क क्षैतिज और अनर्जित पंक्तियाँ और अनुलंबियों में योगदान दे सकता है.",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "खिलाड़ी 2 · खाना 4. जवाब एक ही स्तम्भ में छोड़ें. यह देश प्रथम डिस्क के ऊपर के देश छोड़ देता है और वहाँ से शुरू होने से रोके ."
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "खिलाड़ी 2 · खाना 4. जवाब एक ही स्तम्भ में छोड़ें. यह देश प्रथम डिस्क के ऊपर के देश छोड़ देता है और वहाँ से शुरू होने से रोके .",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "केंद्र स्तम्भ में छोड़ें. एक मध्य डिस्क एक पंक्ति पर या तो किनारे या साथ ही एक चक्र हो सकता है.",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "डिस्क को स्तंभ 6 में छोड़ें. यह तीन मेल्य लाइन में शामिल होगा जो कि नहीं है."
       },
       "client_strings": {
         "title": "चार जोड़ें",
@@ -1896,7 +1908,9 @@
         "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "اختر عمودًا لإسقاط قرص. صِل أربعة أفقيًا أو عموديًا أو قطريًا. امتلاء اللوحة يعني التعادل.",
         "Connect four horizontally, vertically or diagonally.": "صِل أربعة أفقيًا أو عموديًا أو قطريًا.",
         "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "اللاعب 1 · الخانة 4. إسقاط القرص الأول في العمود المركزي. يمكن أن يساهم القرص المركزي في الخطوط الأفقية والقطرية وكذلك الخطوط العمودية.",
-        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "اللاعب 2 · الخانة 4. إسقاط الرد في نفس العمود. إنه ينزل فوق القرص الأول ويوقف كومة عمودية دون انقطاع من البدء هناك."
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "اللاعب 2 · الخانة 4. إسقاط الرد في نفس العمود. إنه ينزل فوق القرص الأول ويوقف كومة عمودية دون انقطاع من البدء هناك.",
+        "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal.": "قطرة في العمود الأوسط. يمكن أن ينتمي القرص المركزي إلى خط على جانبيه بالإضافة إلى قطري.",
+        "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win.": "إسقاط القرص في العمود السادس. وسوف ينضم إلى ثلاثة أقراص مطابقة في خط دون انقطاع من أربعة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "أربعة متصلة",
@@ -1925,16 +1939,73 @@
         "text": "Connect four horizontally, vertically or diagonally."
       },
       {
-        "text": "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.",
+        "move": {
+          "column": 3
+        },
+        "text": "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones."
+      },
+      {
+        "move": {
+          "column": 3
+        },
+        "text": "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there."
+      },
+      {
+        "move": {
+          "column": 3
+        },
+        "text": "Drop in the center column. A central disc can belong to a line on either side as well as a diagonal."
+      },
+      {
         "move": {
           "column": 3
         }
       },
       {
-        "text": "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.",
+        "move": {
+          "column": 2
+        }
+      },
+      {
+        "move": {
+          "column": 4
+        }
+      },
+      {
+        "move": {
+          "column": 4
+        }
+      },
+      {
         "move": {
           "column": 3
         }
+      },
+      {
+        "move": {
+          "column": 2
+        }
+      },
+      {
+        "move": {
+          "column": 2
+        }
+      },
+      {
+        "move": {
+          "column": 2
+        }
+      },
+      {
+        "move": {
+          "column": 2
+        }
+      },
+      {
+        "move": {
+          "column": 5
+        },
+        "text": "Drop the disc into column six. It will join three matching discs in an uninterrupted line of four. Player 1 will win."
       }
     ]
   }

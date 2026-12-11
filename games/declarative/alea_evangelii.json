@@ -21057,7 +21057,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "Los condes ganan al capturar al rey, los defensores ganan al llevarlo a una plaza de esquina marcada.",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "Deslice una cuenta de c6 a c10. Un movimiento largo y recto permite que un atacante cierre una ruta de escape sin pisar un cuadrado a la vez.",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "Deslice el duque de j13 a i13. Mover un defensor cambia tanto el refugio del rey como las rutas abiertas a través de su formación.",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Trae un conde de n14 a n10. Los atacantes en diferentes líneas pueden luego emparezar un defensor entre ellos."
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Trae un conde de n14 a n10. Los atacantes en diferentes líneas pueden luego emparezar un defensor entre ellos.",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "Seleccionar pieza en j19 → Mover a a19. Los defensores ganan si el rey llega a una de las casillas de esquina marcadas — solo él puede aterrizar allí. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "Una pieza debe moverse a una casilla nueva.",
@@ -21107,7 +21108,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "Les champions gagnent en capturant le roi et les défenseurs gagnent en le conduisant sur une place bien marquée.",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "Faites glisser un compte de c6 à c10. Un long mouvement droit permet à un attaquant de fermer une voie d'évasion sans marcher un carré à la fois.",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "Faites glisser le duc de J13 à i13. Déplacer un défenseur change à la fois l'abri du roi et les voies ouvertes à travers sa formation.",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Apportez un compte de n14 à n10. Les attaquants sur différentes lignes peuvent ensuite sandwicher un défenseur entre eux."
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Apportez un compte de n14 à n10. Les attaquants sur différentes lignes peuvent ensuite sandwicher un défenseur entre eux.",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "Choisir la pièce en j19 → Déplacer en a19. Les défenseurs gagnent si le roi atteint l'une des cases de coin marquées — lui seul peut y atterrir. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "Une pièce doit se déplacer vers une nouvelle case.",
@@ -21157,7 +21159,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "Die Grafen gewinnen durch die Eroberung des Königs. Die Verteidiger gewinnen, indem sie ihn zu einem markierten Eckplatz führen.",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "Schieben Sie eine Anzahl von c6 auf c10. Ein langer, gerader Zug lässt einen Angreifer eine Fluchtroute schließen, ohne gleichzeitig ein Quadrat zu betreten.",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "Schieben Sie den Herzog von j13 auf i13. Bewegen eines Verteidigers ändert sowohl das Tierheim des Königs als auch die offenen Routen durch seine Formation.",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Bringen Sie eine Zählung von n14 auf n10. Angreifer auf verschiedenen Linien können später einen Verteidiger zwischen ihnen Sandwich."
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Bringen Sie eine Zählung von n14 auf n10. Angreifer auf verschiedenen Linien können später einen Verteidiger zwischen ihnen Sandwich.",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "Figur auf j19 auswählen → Nach a19 ziehen. Die Verteidiger gewinnen, wenn der König eines der markierten Eckfelder erreicht — nur er darf dort landen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "Ein Stein muss auf ein neues Feld ziehen.",
@@ -21207,7 +21210,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "Os condes ganham capturando o rei. Os defensores ganham levando-o a um quadrado marcado.",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "Deslize uma contagem de c6 para c10. Um movimento longo e reto permite que um atacante feche uma rota de fuga sem pisar um quadrado de cada vez.",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "Deslize o duque de j13 para i13. Mover um defensor muda tanto o abrigo do rei e as rotas abertas através de sua formação.",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Traga uma contagem de n14 para n10. Os atacantes em linhas diferentes podem mais tarde sanduíche um defensor entre eles."
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "Traga uma contagem de n14 para n10. Os atacantes em linhas diferentes podem mais tarde sanduíche um defensor entre eles.",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "Selecionar peça em j19 → Mover para a19. Os defensores vencem se o rei alcançar uma das casas de canto marcadas — somente ele pode pousar lá. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "Uma peça deve se mover para uma casa nova.",
@@ -21257,7 +21261,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "捍卫者赢得了胜利 带领他进入一个角角广场",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "将一个从 C6 的计数滑动到 c10 。 长的、 直的移动让攻击者关闭一条逃跑路线, 而不一步一步一步一步地一步一步地 。",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "将公爵从J13滑到i13。移动辩护人改变国王的住所和开放路线,通过国王的阵容。",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "不同行的进攻者以后可以把其中的防御者夹在他们中间。"
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "不同行的进攻者以后可以把其中的防御者夹在他们中间。",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "选择 j19 上的棋子 → 移到 a19. 如果国王到达标记角格之一，防守方获胜——只有他可以落在那里。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "棋子必须移动到一个新的格子。",
@@ -21307,7 +21312,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "राजा को जीतने के लिए अवश्य है। रक्षक उसे एक चिह्नित कोने के वर्ग में ले जाते हैं।",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "C6 से C10 तक की गिनती स्लाइड. एक लंबा कदम, सीधे कदम एक हमले के रास्ते को एक वर्ग में बिना एक वर्ग में बिना कदम किए एक भागने के रास्ते बंद करता है.",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "1313 से 13 तक के अधिपति के पद को स्लाइड. एक रक्षक को बचाने के लिए राजा के शरण और अपने निर्माण के माध्यम से खुले रास्ते में बदल।",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "N14 से N10 तक एक गिनती लाने के लिए. अलग लाइनों पर हमले बाद में उनके बीच एक रक्षक हो सकता है."
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "N14 से N10 तक एक गिनती लाने के लिए. अलग लाइनों पर हमले बाद में उनके बीच एक रक्षक हो सकता है.",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "j19 की गोटी चुनें → a19 पर चलें. रक्षक जीतते हैं यदि राजा चिह्नित कोने वाले खानों में से किसी एक तक पहुँच जाए — केवल वही वहाँ उतर सकता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "मोहरे को किसी नए खाने पर जाना चाहिए।",
@@ -21357,7 +21363,8 @@
         "The counts win by capturing the king. The defenders win by leading him to a marked corner square.": "يفوز العد عن طريق الاستيلاء على الملك. يفوز المدافعون عن طريق قيادته إلى ساحة زاوية مميزة.",
         "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.": "حرك العد من c6 إلى c10. تتيح الحركة الطويلة المستقيمة للمهاجم إغلاق طريق الهروب دون أن يخطو مربعًا واحدًا في كل مرة.",
         "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.": "انزلق الدوق من j13 إلى i13. نقل المدافع يغير كل من ملجأ الملك والطرق المفتوحة من خلال تشكيله.",
-        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "جلب عدد من n14 إلى n10. يمكن للمهاجمين على خطوط مختلفة في وقت لاحق ساندويتش المدافع بينهما."
+        "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.": "جلب عدد من n14 إلى n10. يمكن للمهاجمين على خطوط مختلفة في وقت لاحق ساندويتش المدافع بينهما.",
+        "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win.": "حدد القطعة على j19 → انتقل إلى a19. يفوز المدافعون إذا بلغ الملك أحد مربعات الزاوية المُعلَّمة — هو وحده يستطيع الهبوط هناك. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_a_piece_must_move_to_a_new_square": "يجب أن تتحرك القطعة إلى مربع جديد.",
@@ -21402,25 +21409,308 @@
         "text": "The counts win by capturing the king. The defenders win by leading him to a marked corner square."
       },
       {
-        "text": "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time.",
         "move": {
           "from": 249,
           "to": 173
-        }
+        },
+        "text": "Slide a count from c6 to c10. A long, straight move lets an attacker close an escape route without stepping one square at a time."
       },
       {
-        "text": "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation.",
         "move": {
           "from": 123,
           "to": 122
-        }
+        },
+        "text": "Slide the duke from j13 to i13. Moving a defender changes both the king's shelter and the open routes through his formation."
       },
       {
-        "text": "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them.",
         "move": {
           "from": 108,
           "to": 184
+        },
+        "text": "Bring a count from n14 to n10. Attackers on different lines can later sandwich a defender between them."
+      },
+      {
+        "move": {
+          "from": 141,
+          "to": 142
         }
+      },
+      {
+        "move": {
+          "from": 252,
+          "to": 176
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 104
+        }
+      },
+      {
+        "move": {
+          "from": 111,
+          "to": 187
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 102
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 159,
+          "to": 102
+        }
+      },
+      {
+        "move": {
+          "from": 158,
+          "to": 159
+        }
+      },
+      {
+        "move": {
+          "from": 142,
+          "to": 140
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 140,
+          "to": 102
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 178,
+          "to": 102
+        }
+      },
+      {
+        "move": {
+          "from": 164,
+          "to": 161
+        }
+      },
+      {
+        "move": {
+          "from": 143,
+          "to": 142
+        }
+      },
+      {
+        "move": {
+          "from": 232,
+          "to": 175
+        }
+      },
+      {
+        "move": {
+          "from": 142,
+          "to": 161
+        }
+      },
+      {
+        "move": {
+          "from": 126,
+          "to": 123
+        }
+      },
+      {
+        "move": {
+          "from": 161,
+          "to": 142
+        }
+      },
+      {
+        "move": {
+          "from": 128,
+          "to": 123
+        }
+      },
+      {
+        "move": {
+          "from": 181,
+          "to": 124
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 163
+        }
+      },
+      {
+        "move": {
+          "from": 142,
+          "to": 144
+        }
+      },
+      {
+        "move": {
+          "from": 139,
+          "to": 143
+        }
+      },
+      {
+        "move": {
+          "from": 200,
+          "to": 162
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 163
+        }
+      },
+      {
+        "move": {
+          "from": 180,
+          "to": 123
+        }
+      },
+      {
+        "move": {
+          "from": 296,
+          "to": 220
+        }
+      },
+      {
+        "move": {
+          "from": 199,
+          "to": 142
+        }
+      },
+      {
+        "move": {
+          "from": 202,
+          "to": 199
+        }
+      },
+      {
+        "move": {
+          "from": 217,
+          "to": 218
+        }
+      },
+      {
+        "move": {
+          "from": 215,
+          "to": 217
+        }
+      },
+      {
+        "move": {
+          "from": 102,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 292,
+          "to": 178
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 84
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 121
+        }
+      },
+      {
+        "move": {
+          "from": 84,
+          "to": 85
+        }
+      },
+      {
+        "move": {
+          "from": 175,
+          "to": 118
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 87
+        }
+      },
+      {
+        "move": {
+          "from": 173,
+          "to": 116
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 88
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 69
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 102
+        }
+      },
+      {
+        "move": {
+          "from": 107,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 123,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 217,
+          "to": 141
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 0
+        },
+        "text": "Select piece on j19 → Move to a19. The defenders win if the king reaches one of the marked corner squares — only he may land there. This move will give P2 the win."
       }
     ]
   }

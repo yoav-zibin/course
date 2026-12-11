@@ -1071,7 +1071,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "البقاء في اللعبة من خلال العثور على كلمة غير مستخدمة تناسب كل من الفئة والبداية المطلوبة.",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "اللاعب 1 · ant\nلعب النمل. وهو حيوان ويبدأ مع المطلوب A.",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "اللاعب 2 · ape\nالقرد أيضا يناسب. إعادة استخدام النملة ستفشل لأن الكلمة يمكن أن تظهر مرة واحدة فقط.",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "اللاعب 3 · aardvark\nAardvark يبقي السلسلة على قيد الحياة بينما يترك حيوان واحد أقل متاح."
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "اللاعب 3 · aardvark\nAardvark يبقي السلسلة على قيد الحياة بينما يترك حيوان واحد أقل متاح.",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "اللاعب 2 · تخطّي الدور والاستبعاد\nبعد التمرير لن يبقى سوى لاعب واحد قادر على الإجابة. سيفوز اللاعب 3."
       },
       "client_strings": {
         "title": "Categories (الإقصاء)",
@@ -1117,7 +1118,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "Bleiben Sie im Spiel, indem Sie ein ungenutztes Wort, das sowohl die Kategorie und die erforderliche Initiale passt.",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Spieler 1 · ant\nSpielen Ameise. Es ist ein Tier und beginnt mit dem erforderlichen A.",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Spieler 2 · ape\nAuch Affe passt. Wiederverwertung Ameise würde scheitern, weil ein Wort nur einmal erscheinen kann.",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Spieler 3 · aardvark\nAardvark hält die Kette am Leben, während ein Tier weniger verfügbar ist."
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Spieler 3 · aardvark\nAardvark hält die Kette am Leben, während ein Tier weniger verfügbar ist.",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "Spieler 2 · Passen und ausscheiden\nNach diesem Passen bleibt nur noch ein Spieler übrig, der antworten kann. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "title": "Categories (Ausscheiden)",
@@ -1163,7 +1165,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "Permanecer en el juego encontrando una palabra no utilizada que se ajuste tanto a la categoría como a la inicial requerida.",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Jugador 1 · ant\nJuega a la hormiga. Es un animal y comienza con la A requerida.",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Jugador 2 · ape\nSimio también encaja. Reutilizar hormiga fallaría porque una palabra puede aparecer una sola vez.",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Jugador 3 · aardvark\nAardvark mantiene la cadena viva mientras deja un animal menos disponible."
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Jugador 3 · aardvark\nAardvark mantiene la cadena viva mientras deja un animal menos disponible.",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "Jugador 2 · Pasar y quedar fuera\nAl pasar, solo quedará un jugador capaz de responder. Ganará el jugador 3."
       },
       "client_strings": {
         "title": "Categories (Eliminación)",
@@ -1209,7 +1212,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "Restez dans le jeu en trouvant un mot inutilisé qui correspond à la fois à la catégorie et à l'initiale requise.",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Joueur 1 · ant\nJouer fourmis. C'est un animal et commence par le A requis.",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Joueur 2 · ape\nApe s'adapte aussi. Réutiliser fourmi échouerait parce qu'un mot ne peut apparaître qu'une seule fois.",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Joueur 3 · aardvark\nAardvark maintient la chaîne en vie tout en laissant un animal de moins disponible."
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Joueur 3 · aardvark\nAardvark maintient la chaîne en vie tout en laissant un animal de moins disponible.",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "Joueur 2 · Passer et être éliminé(e)\nAprès cette passe, un seul joueur pourra encore répondre. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "title": "Categories (Élimination)",
@@ -1255,7 +1259,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "खेल में रहें, एक अप्रयुक्त शब्द खोजकर जो श्रेणी और आवश्यक प्रारंभिक दोनों के अनुरूप है।",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "खिलाड़ी 1 · ant\nएंटी खेलना। यह एक जानवर है और आवश्यक ए के साथ शुरू होता है।",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "खिलाड़ी 2 · ape\nमछली भी ठीक है। पुन: एंट विफल हो जाएगा क्योंकि एक शब्द केवल एक बार दिखाई दे सकता है।",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "खिलाड़ी 3 · aardvark\nAardvark श्रृंखला को जीवित रखता है, जबकि एक से कम एक जानवर उपलब्ध छोड़ देता है।"
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "खिलाड़ी 3 · aardvark\nAardvark श्रृंखला को जीवित रखता है, जबकि एक से कम एक जानवर उपलब्ध छोड़ देता है।",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "खिलाड़ी 2 · बारी छोड़कर बाहर हों\nपास करने पर जवाब देने के लिए केवल एक खिलाड़ी बचेगा। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "title": "Categories (एलिमिनेशन)",
@@ -1301,7 +1306,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "Fique no jogo encontrando uma palavra não utilizada que se encaixe tanto na categoria como na inicial necessária.",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Jogador 1 · ant\nJogue formigas. É um animal e começa com o A necessário.",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Jogador 2 · ape\nO macaco também se encaixa. Reutilizar formigas falharia porque uma palavra só pode aparecer uma vez.",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Jogador 3 · aardvark\nAardvark mantém a corrente viva enquanto deixa um animal a menos disponível."
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Jogador 3 · aardvark\nAardvark mantém a corrente viva enquanto deixa um animal a menos disponível.",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "Jogador 2 · Passar e ser eliminado\nAo passar, restará apenas um jogador em condições de responder. O jogador 3 vencerá."
       },
       "client_strings": {
         "title": "Categories (Eliminação)",
@@ -1347,7 +1353,8 @@
         "Stay in the game by finding an unused word that fits both the category and the required initial.": "找到一个符合类别和所需初始性的未用单词, 留在游戏中 。",
         "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "玩家 1 · ant\n玩蚁它是动物,从所需的A开始。",
         "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "玩家 2 · ape\n猿也适合。 重新使用蚂蚁会失败, 因为一个单词只能出现一次 。",
-        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "玩家 3 · aardvark\n亚德华克让链条活下来 留下少一个动物"
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "玩家 3 · aardvark\n亚德华克让链条活下来 留下少一个动物",
+        "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win.": "玩家 2 · 跳过并出局\n这次跳过后，将只剩一名玩家还可以继续回答。 玩家3将获胜。"
       },
       "client_strings": {
         "title": "Categories（淘汰赛）",
@@ -1471,8 +1478,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Stay in the game by finding an unused word that fits both the category and the required initial.",
-        "move": null
+        "text": "Stay in the game by finding an unused word that fits both the category and the required initial."
       },
       {
         "text": "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.",
@@ -1491,6 +1497,62 @@
         "move": {
           "word": "aardvark"
         }
+      },
+      {
+        "move": {
+          "word": "alligator"
+        }
+      },
+      {
+        "move": {
+          "word": "albatross"
+        }
+      },
+      {
+        "move": {
+          "word": "anchovy"
+        }
+      },
+      {
+        "move": {
+          "word": "angelfish"
+        }
+      },
+      {
+        "move": {
+          "word": "armadillo"
+        }
+      },
+      {
+        "move": {
+          "word": "alpaca"
+        }
+      },
+      {
+        "move": {
+          "word": "axolotl"
+        }
+      },
+      {
+        "move": {
+          "word": "anaconda"
+        }
+      },
+      {
+        "move": {
+          "word": "antelope"
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 2 · Pass and be eliminated\nPassing will leave only one player still able to answer. Player 3 will win."
       }
     ]
   }

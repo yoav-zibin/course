@@ -1001,7 +1001,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "اختر مفتاحًا ، ثم حاول الفوز بمزيد من التجارب أكثر من خصمك. يمكن للفة الأولى تعيين رقم فرصة منفصل.",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "اضبط المفتاح الرئيسي على سبعة. هذا هو المجموع المرجعي لتحديد ما تعنيه اللفة الأولى.",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "لفة اثنين وأربعة لمدة ستة. ستة يصبح فرصة: لفة ستة مرة أخرى قبل سبعة للفوز المحاكمة.",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "لفة واحدة وأربعة لمدة خمسة. انها ليست ستة ولا سبعة ، وبالتالي فإن المحاكمة تبقى مفتوحة بدلا من دفع حتى الآن."
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "لفة واحدة وأربعة لمدة خمسة. انها ليست ستة ولا سبعة ، وبالتالي فإن المحاكمة تبقى مفتوحة بدلا من دفع حتى الآن.",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "ارمِ. العب ثماني محاولات والفائز صاحب أعلى مجموع من النقاط. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 3 – 5."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -1041,7 +1042,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "Wählen Sie ein Haupt, dann versuchen, mehr Versuche als Ihr Gegner zu gewinnen. Die erste Rolle kann eine separate Zufallszahl setzen.",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "Setzen Sie die Haupt auf sieben. Dies ist die Referenzsumme für die Entscheidung, was die erste Rolle bedeutet.",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "Rollen zwei und vier für sechs. Sechs wird die Chance: Rollen sechs wieder vor sieben, um den Prozess zu gewinnen.",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "Rollen Sie eins und vier für fünf. Es ist weder sechs noch sieben, so bleibt der Prozess offen, anstatt noch zu zahlen."
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "Rollen Sie eins und vier für fünf. Es ist weder sechs noch sieben, so bleibt der Prozess offen, anstatt noch zu zahlen.",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "Würfeln. Nach acht Runden gewinnt die höhere Punktzahl. Mit diesem Zug gewinnt P2. Endstand: 3 – 5."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -1081,7 +1083,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "Elige un principal, luego intenta ganar más pruebas que tu oponente. El primer rollo puede establecer un número de oportunidad separado.",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "Esta es la referencia total para decidir lo que significa el primer rollo.",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "Seis se convierte en la oportunidad: rodar seis otra vez antes de las siete para ganar el juicio.",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "No son ni seis ni siete, así que el juicio sigue abierto en lugar de pagar."
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "No son ni seis ni siete, así que el juicio sigue abierto en lugar de pagar.",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "Lanzar. Gana quien consiga más puntos en ocho rondas. Esta jugada dará la victoria a P2. Marcador final: 3 – 5."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -1121,7 +1124,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "Choisissez une principale, puis essayez de gagner plus de procès que votre adversaire. Le premier rouleau peut définir un numéro de chance séparé.",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "Réglez le principal à sept. C'est le total de référence pour décider ce que signifie le premier rouleau.",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "Roulez deux et quatre pour six. Six devient la chance : rouler six avant sept pour gagner le procès.",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "Roulez un et quatre pour cinq. Il n'est ni six ni sept, donc le procès reste ouvert plutôt que de payer encore."
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "Roulez un et quatre pour cinq. Il n'est ni six ni sept, donc le procès reste ouvert plutôt que de payer encore.",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "Lancer. Le meilleur score après huit manches gagne. Ce coup donnera la victoire à P2. Score final : 3 – 5."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -1161,7 +1165,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "मुख्य चुनें, अपने विरोधी से अधिक परीक्षाओं को जीतने की कोशिश कीजिए ।",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "मुख्य को सात में सेट करें. यह पहला रोल का मतलब निर्धारित करने के लिए कुल कुल कुल है.",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "6 के लिए 2 और 4 को 10 : 6 दोबारा उस परीक्षा को जीतने के लिए 6.",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "एक को चार और पांच के लिये चार. यह न 6 है और न सात, इसलिए यह मुकद्दमा अब तक देने के बजाय खुला रहता है."
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "एक को चार और पांच के लिये चार. यह न 6 है और न सात, इसलिए यह मुकद्दमा अब तक देने के बजाय खुला रहता है.",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "फेंकें. आठ राउंड के बाद सबसे ज़्यादा अंक वाला खिलाड़ी जीतता है। इस चाल से P2 जीतेंगे। अंतिम स्कोर 3 – 5 होगा।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -1201,7 +1206,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "Escolha um principal, depois tente ganhar mais provas do que o seu adversário. O primeiro rolo pode definir um número de chance separado.",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "Defina o principal para sete. Este é o total de referência para decidir o que o primeiro rolo significa.",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "Rola dois e quatro por seis. Seis torna-se a chance: rodar seis novamente antes de sete para ganhar o julgamento.",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "Rola um e quatro por cinco. Não são nem seis nem sete, então o julgamento permanece aberto em vez de pagar ainda."
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "Rola um e quatro por cinco. Não são nem seis nem sete, então o julgamento permanece aberto em vez de pagar ainda.",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "Lançar. Quem fizer mais pontos em oito rodadas vence. Esta jogada dará a vitória a P2. Placar final: 3 – 5."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1241,7 +1247,8 @@
         "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number.": "选择主控, 然后尝试赢得比对手更多的审判。 第一个滚动可以设置一个单独的机会编号 。",
         "Set the main to seven. This is the reference total for deciding what the first roll means.": "设置主号为 7。 这是用于决定第一个卷的参考总计 。",
         "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.": "6个成为机会: 6个在7个之前再拍6个 来赢得审判",
-        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "5秒1、4,既不是6、7秒,审判要继续,不要还清。"
+        "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.": "5秒1、4,既不是6、7秒,审判要继续,不要还清。",
+        "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5.": "掷骰. 八轮过后，得分最高者获胜。 这一步将让 P2 获胜。 最终比分为 3 – 5。"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1278,23 +1285,171 @@
         "text": "Choose a main, then try to win more trials than your opponent. The first roll can set a separate chance number."
       },
       {
-        "text": "Set the main to seven. This is the reference total for deciding what the first roll means.",
+        "move": {
+          "a": "main",
+          "n": 7
+        },
+        "text": "Set the main to seven. This is the reference total for deciding what the first roll means."
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial."
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet."
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
         "move": {
           "a": "main",
           "n": 7
         }
       },
       {
-        "text": "Roll two and four for six. Six becomes the chance: roll six again before seven to win the trial.",
         "move": {
           "a": "roll"
         }
       },
       {
-        "text": "Roll one and four for five. It is neither six nor seven, so the trial stays open rather than paying out yet.",
         "move": {
           "a": "roll"
         }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "main",
+          "n": 7
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "main",
+          "n": 7
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "main",
+          "n": 7
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "main",
+          "n": 7
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "main",
+          "n": 7
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "main",
+          "n": 7
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Roll. Play eight trials and win by scoring the most points. This move will give P2 the win. Final score: 3 – 5."
       }
     ]
   }

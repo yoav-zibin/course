@@ -3892,7 +3892,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "يحاول الشركاء الفوز ببطاقات قيمة في الحيل والوصول إلى هدف المباراة معًا.",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "اللاعب 4 · مرر فرصة الإعلان هذه\nتمرير فرصة لرفع الرهانات. هذا يحافظ على اليد في قيمتها الحالية.",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "اللاعب 1 · مرر فرصة الإعلان هذه\nتمريرة أخرى تترك القرار للاعبين المتبقين.",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "اللاعب 2 · أعلن كونترا ×2\nاتصل بشركة كونترا لرفع الرهانات. هذا الخيار يهم إذا فازت شراكتك أو فقدت هذه اليد."
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "اللاعب 2 · أعلن كونترا ×2\nاتصل بشركة كونترا لرفع الرهانات. هذا الخيار يهم إذا فازت شراكتك أو فقدت هذه اليد.",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "اللاعب 2 · العب آس من قلوب (حكم)\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيكون مجموعا نقاط الفريقين 24 / 4. سيفوز اللاعبون 1 و3 معًا."
       },
       "client_strings": {
         "ace": "آس",
@@ -4004,7 +4005,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "Partner versuchen, wertvolle Karten in Tricks zu gewinnen und das Matchziel gemeinsam zu erreichen.",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "Spieler 4 · Diese Ansage passen\nGeben Sie die Chance, die Einsätze zu erhöhen. Dies hält die Hand an ihrem aktuellen Wert.",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "Spieler 1 · Diese Ansage passen\nEin weiterer Pass überlässt die Entscheidung den übrigen Spielern.",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Spieler 2 · Kontra ×2 ansagen\nRufen Sie Kontra an, um die Einsätze zu erhöhen. Diese Wahl spielt eine Rolle, wenn Ihre Partnerschaft gewinnt oder diese Hand verliert."
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Spieler 2 · Kontra ×2 ansagen\nRufen Sie Kontra an, um die Einsätze zu erhöhen. Diese Wahl spielt eine Rolle, wenn Ihre Partnerschaft gewinnt oder diese Hand verliert.",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "Spieler 2 · Herz Ass (Trumpf) spielen\nMit diesem Zug beginnt die Schlusswertung. Die Punktestände der Teams werden 24 / 4 betragen. Die Spieler 1 und 3 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "ace": "Ass",
@@ -4116,7 +4118,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "Los socios tratan de ganar valiosas cartas en trucos y llegar al objetivo de partido juntos.",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "Jugador 4 · Pasar esta oportunidad\nPase la oportunidad de aumentar las apuestas. Esto mantiene la mano en su valor actual.",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "Jugador 1 · Pasar esta oportunidad\nOtro pase deja la decisión a los jugadores restantes.",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Jugador 2 · Decir Kontra ×2\nLlama a Kontra para que aumente la apuesta. Esa elección importa si tu sociedad gana o pierde esta mano."
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Jugador 2 · Decir Kontra ×2\nLlama a Kontra para que aumente la apuesta. Esa elección importa si tu sociedad gana o pierde esta mano.",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "Jugador 2 · Jugar As de Corazones (triunfo)\nEsta jugada dará paso al recuento final. Los totales de las parejas serán 24 / 4. Ganarán juntos los jugadores 1 y 3."
       },
       "client_strings": {
         "ace": "As",
@@ -4228,7 +4231,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "Les partenaires essaient de gagner des cartes précieuses en tricks et d'atteindre la cible de match ensemble.",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "Joueur 4 · Passer cette fenêtre\nPassez la chance de soulever les enjeux. Cela garde la main à sa valeur actuelle.",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "Joueur 1 · Passer cette fenêtre\nUn autre passe laisse la décision aux joueurs restants.",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Joueur 2 · Annoncer Kontra ×2\nAppelez Kontra pour soulever les enjeux. Ce choix importe si votre partenariat gagne ou perd cette main."
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Joueur 2 · Annoncer Kontra ×2\nAppelez Kontra pour soulever les enjeux. Ce choix importe si votre partenariat gagne ou perd cette main.",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "Joueur 2 · Jouer As de Cœurs (atout)\nCe coup déclenchera le décompte final. Les totaux des équipes seront de 24 / 4. Les joueurs 1 et 3 gagneront ensemble."
       },
       "client_strings": {
         "ace": "As",
@@ -4340,7 +4344,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "भागीदारों को ट्रिक्स में मूल्यवान कार्ड जीतने की कोशिश करनी चाहिए और एक साथ मैच लक्ष्य तक पहुंचना चाहिए।",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "खिलाड़ी 4 · यह घोषणा अवसर छोड़ें\nइस अवसर को उठाने के लिए प्रतिस्पर्धा करें। यह अपने वर्तमान मूल्य पर हाथ रखता है।",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "खिलाड़ी 1 · यह घोषणा अवसर छोड़ें\nएक और पास शेष खिलाड़ियों के लिए निर्णय छोड़ देता है।",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "खिलाड़ी 2 · Kontra ×2 बोलें\nप्रतिद्वंद्वी के खिलाफ मुकदमा दर्ज करने की मांग करें। यह चुनना महत्वपूर्ण है कि क्या आपका साझेदारी जीतता है या इस हाथ को खो देता है।"
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "खिलाड़ी 2 · Kontra ×2 बोलें\nप्रतिद्वंद्वी के खिलाफ मुकदमा दर्ज करने की मांग करें। यह चुनना महत्वपूर्ण है कि क्या आपका साझेदारी जीतता है या इस हाथ को खो देता है।",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "खिलाड़ी 2 · दिल का इक्का (तुरुप) खेलें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। दोनों जोड़ियों के कुल अंक 24 / 4 होंगे। खिलाड़ी 1 और 3 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "ace": "इक्का",
@@ -4452,7 +4457,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "Os parceiros tentam ganhar cartas valiosas em truques e alcançar o alvo de partida juntos.",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "Jogador 4 · Passar esta oportunidade\nPassa a oportunidade de aumentar a aposta. Isto mantém a mão no seu valor atual.",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "Jogador 1 · Passar esta oportunidade\nOutro passe deixa a decisão para os jogadores restantes.",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Jogador 2 · Dizer Kontra ×2\nChame o Kontra para aumentar as apostas. Essa escolha importa se a sua parceria ganhar ou perder esta mão."
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "Jogador 2 · Dizer Kontra ×2\nChame o Kontra para aumentar as apostas. Essa escolha importa se a sua parceria ganhar ou perder esta mão.",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "Jogador 2 · Jogar Ás de Copas (trunfo)\nEsta jogada dará início à contagem final. Os totais das duplas serão 24 / 4. Os jogadores 1 e 3 vencerão juntos."
       },
       "client_strings": {
         "ace": "Ás",
@@ -4564,7 +4570,8 @@
         "Partners try to win valuable cards in tricks and reach the match target together.": "合作伙伴试图在耍花招中赢得有价值的牌,并一起达到匹配目标。",
         "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.": "玩家 4 · 本次叫牌机会不叫\n机会的传递 提高赌注。这让手保持其当前价值。",
         "Player 1 · Pass this call window\nAnother pass leaves the decision to the remaining players.": "玩家 1 · 本次叫牌机会不叫\n另一张通行证让其他球员来决定",
-        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "玩家 2 · 叫Kontra ×2\n打电话给康特拉来提高赌注。如果你们的合作者赢或输了,这个选择很重要。"
+        "Player 2 · Call Kontra ×2\nCall Kontra to raise the stakes. That choice matters if your partnership wins or loses this hand.": "玩家 2 · 叫Kontra ×2\n打电话给康特拉来提高赌注。如果你们的合作者赢或输了,这个选择很重要。",
+        "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together.": "玩家 2 · 出红心A（将牌）\n这一步将触发最终计分。 两对搭档的总分将为24 / 4。 玩家1和3将共同获胜。"
       },
       "client_strings": {
         "ace": "A",
@@ -4842,8 +4849,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Partners try to win valuable cards in tricks and reach the match target together.",
-        "move": null
+        "text": "Partners try to win valuable cards in tricks and reach the match target together."
       },
       {
         "text": "Player 4 · Pass this call window\nPass the chance to raise the stakes. This keeps the hand at its current value.",
@@ -4862,6 +4868,832 @@
         "move": {
           "type": "contra"
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "type": "re"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "contra"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "type": "re"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "contra"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "type": "re"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "contra"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "re"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "contra"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "type": "re"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": 12
+        },
+        "text": "Player 2 · Play Ace of Hearts (trump)\nThis play will trigger final scoring. The partnership totals will be 24 / 4. Players 1 and 3 will win together."
       }
     ]
   }

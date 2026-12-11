@@ -2095,7 +2095,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "يبدأ الأبيض بـ32 بيدقًا من دون ملك ويفوز بكش مات. يبدأ الأسود بقطع الشطرنج المعتادة ويفوز بأخذ جميع قطع الأبيض بما فيها القطع الناتجة عن الترقية. تتقدم بيادق الأبيض مربعًا واحدًا في كل نقلة. يبدأ الأبيض. وحده الأسود يستطيع التبييت أو تحريك بيدق لم يتحرك من قبل مربعين. يستطيع الأبيض أخذ ذلك البيدق بالتجاوز في النقلة التالية من مربع مجاور في الصف الخامس. يُرقّى البيدق عند بلوغ الصف الأخير إلى وزير أو قلعة أو فيل أو حصان. تنتهي المباراة بالتعادل عند الردب أو تكرار الوضع ثلاث مرات أو مرور 50 نقلة لكل طرف بلا تحريك بيدق أو أخذ قطعة أو بلوغ 160 نقلة إجمالًا.",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "اللاعب 1 · حدد القطعة على a4 → انتقل إلى a5. تقدم الحشد بيدقًا لكسب مساحة. ليس لدى الأبيض ملك يحميه ، ولكن يجب أن يحتفظ بما يكفي من البيادق لمواصلة الهجوم.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "اللاعب 2 · حدد القطعة على b8 → انتقل إلى a6. الأسود يطور فارس ضد البيادق المتقدمة. هدف الأسود هو القضاء عليها جميعا مع حماية الملك.",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى b5. يبدأ الأبيض بـ32 بيدقًا من دون ملك ويفوز بكش مات. يبدأ الأسود بقطع الشطرنج المعتادة ويفوز بأخذ جميع قطع الأبيض بما فيها القطع الناتجة عن الترقية. تتقدم بيادق الأبيض مربعًا واحدًا في كل نقلة. يبدأ الأبيض. وحده الأسود يستطيع التبييت أو تحريك بيدق لم يتحرك من قبل مربعين. يستطيع الأبيض أخذ ذلك البيدق بالتجاوز في النقلة التالية من مربع مجاور في الصف الخامس. يُرقّى البيدق عند بلوغ الصف الأخير إلى وزير أو قلعة أو فيل أو حصان. تنتهي المباراة بالتعادل عند الردب أو تكرار الوضع ثلاث مرات أو مرور 50 نقلة لكل طرف بلا تحريك بيدق أو أخذ قطعة أو بلوغ 160 نقلة إجمالًا."
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى b5. يبدأ الأبيض بـ32 بيدقًا من دون ملك ويفوز بكش مات. يبدأ الأسود بقطع الشطرنج المعتادة ويفوز بأخذ جميع قطع الأبيض بما فيها القطع الناتجة عن الترقية. تتقدم بيادق الأبيض مربعًا واحدًا في كل نقلة. يبدأ الأبيض. وحده الأسود يستطيع التبييت أو تحريك بيدق لم يتحرك من قبل مربعين. يستطيع الأبيض أخذ ذلك البيدق بالتجاوز في النقلة التالية من مربع مجاور في الصف الخامس. يُرقّى البيدق عند بلوغ الصف الأخير إلى وزير أو قلعة أو فيل أو حصان. تنتهي المباراة بالتعادل عند الردب أو تكرار الوضع ثلاث مرات أو مرور 50 نقلة لكل طرف بلا تحريك بيدق أو أخذ قطعة أو بلوغ 160 نقلة إجمالًا.",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "العودة إلى الموقف المتكرر. التكرار سوف ينهي اللعبة في التعادل."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -2137,7 +2138,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "Weiß beginnt mit 32 Bauern ohne König und gewinnt durch Schachmatt. Schwarz hat die üblichen Schachfiguren und gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt. Weiße Bauern ziehen jeweils ein Feld vor. Weiß beginnt. Nur Schwarz darf rochieren oder einen Bauern vom Startfeld zwei Felder vorziehen. Weiß darf diesen Bauern im nächsten Zug en passant schlagen, wenn ein weißer Bauer auf der fünften Reihe danebensteht. Auf der letzten Reihe wird ein Bauer in Dame, Turm, Läufer oder Springer umgewandelt. Patt, dreifache Stellungswiederholung, 50 Züge je Seite ohne Bauernzug oder Schlag und insgesamt 160 Halbzüge führen zum Remis.",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "Spieler 1 · Figur auf a4 auswählen → Nach a5 ziehen. Die Horde rückt eine Pfand, um Platz zu gewinnen. Weiß hat keinen König zu schützen, sondern muss genügend Pfand halten, um den Angriff fortzusetzen.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "Spieler 2 · Figur auf b8 auswählen → Nach a6 ziehen. Schwarz entwickelt einen Ritter gegen die vorrückenden Bauern. Black . Ziel ist es, sie alle zu beseitigen, während der König zu schützen.",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Spieler 1 · Figur auf b4 auswählen → Nach b5 ziehen. Weiß beginnt mit 32 Bauern ohne König und gewinnt durch Schachmatt. Schwarz hat die üblichen Schachfiguren und gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt. Weiße Bauern ziehen jeweils ein Feld vor. Weiß beginnt. Nur Schwarz darf rochieren oder einen Bauern vom Startfeld zwei Felder vorziehen. Weiß darf diesen Bauern im nächsten Zug en passant schlagen, wenn ein weißer Bauer auf der fünften Reihe danebensteht. Auf der letzten Reihe wird ein Bauer in Dame, Turm, Läufer oder Springer umgewandelt. Patt, dreifache Stellungswiederholung, 50 Züge je Seite ohne Bauernzug oder Schlag und insgesamt 160 Halbzüge führen zum Remis."
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Spieler 1 · Figur auf b4 auswählen → Nach b5 ziehen. Weiß beginnt mit 32 Bauern ohne König und gewinnt durch Schachmatt. Schwarz hat die üblichen Schachfiguren und gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt. Weiße Bauern ziehen jeweils ein Feld vor. Weiß beginnt. Nur Schwarz darf rochieren oder einen Bauern vom Startfeld zwei Felder vorziehen. Weiß darf diesen Bauern im nächsten Zug en passant schlagen, wenn ein weißer Bauer auf der fünften Reihe danebensteht. Auf der letzten Reihe wird ein Bauer in Dame, Turm, Läufer oder Springer umgewandelt. Patt, dreifache Stellungswiederholung, 50 Züge je Seite ohne Bauernzug oder Schlag und insgesamt 160 Halbzüge führen zum Remis.",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "Zurück in die wiederholte Position. Die Wiederholung beendet das Spiel in einem Unentschieden."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -2179,7 +2181,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "Las blancas empiezan con 32 peones y sin rey y ganan dando jaque mate. Las negras tienen el ejército habitual y ganan al capturar todas las piezas blancas, incluidas las coronadas. Los peones blancos avanzan una casilla cada vez. Las blancas mueven primero. Solo las negras pueden enrocar o avanzar dos casillas con un peón que aún no se ha movido. Las blancas pueden capturar ese peón al paso en el turno siguiente desde una casilla adyacente de la quinta fila. Al llegar a la última fila, el peón se corona como dama, torre, alfil o caballo. Hay tablas por ahogado, triple repetición, 50 jugadas por bando sin mover peones ni capturar, o 160 turnos en total.",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "Jugador 1 · Seleccionar pieza en a4 → Mover a a5. La horda avanza un peón para ganar espacio. White no tiene rey que proteger, pero debe mantener suficientes peones para continuar el ataque.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "Jugador 2 · Seleccionar pieza en b8 → Mover a a6. El negro desarrolla un caballero contra los peones que avanzan. El objetivo del negro es eliminarlos a todos mientras protege al rey.",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Jugador 1 · Seleccionar pieza en b4 → Mover a b5. Las blancas empiezan con 32 peones y sin rey y ganan dando jaque mate. Las negras tienen el ejército habitual y ganan al capturar todas las piezas blancas, incluidas las coronadas. Los peones blancos avanzan una casilla cada vez. Las blancas mueven primero. Solo las negras pueden enrocar o avanzar dos casillas con un peón que aún no se ha movido. Las blancas pueden capturar ese peón al paso en el turno siguiente desde una casilla adyacente de la quinta fila. Al llegar a la última fila, el peón se corona como dama, torre, alfil o caballo. Hay tablas por ahogado, triple repetición, 50 jugadas por bando sin mover peones ni capturar, o 160 turnos en total."
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Jugador 1 · Seleccionar pieza en b4 → Mover a b5. Las blancas empiezan con 32 peones y sin rey y ganan dando jaque mate. Las negras tienen el ejército habitual y ganan al capturar todas las piezas blancas, incluidas las coronadas. Los peones blancos avanzan una casilla cada vez. Las blancas mueven primero. Solo las negras pueden enrocar o avanzar dos casillas con un peón que aún no se ha movido. Las blancas pueden capturar ese peón al paso en el turno siguiente desde una casilla adyacente de la quinta fila. Al llegar a la última fila, el peón se corona como dama, torre, alfil o caballo. Hay tablas por ahogado, triple repetición, 50 jugadas por bando sin mover peones ni capturar, o 160 turnos en total.",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "Vuelve a la posición repetida. La repetición terminará el juego en un empate."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -2221,7 +2224,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "Les blancs commencent avec 32 pions sans roi et gagnent en faisant échec et mat. Les noirs ont les pièces habituelles et gagnent en prenant toutes les pièces blanches, y compris les pièces promues. Les pions blancs avancent d’une case à la fois. Les blancs commencent. Seuls les noirs peuvent roquer ou avancer de deux cases un pion qui n’a jamais bougé. Au tour suivant, les blancs peuvent prendre ce pion en passant depuis une case voisine sur la cinquième rangée. Un pion arrivé au bout se promeut en dame, tour, fou ou cavalier. La partie est nulle par pat, triple répétition, après 50 coups par camp sans avance de pion ni prise, ou après 160 tours au total.",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "Joueur 1 · Choisir la pièce en a4 → Déplacer en a5. La horde avance un pion pour gagner de l'espace. Blanc n'a pas de roi à protéger, mais doit garder assez de pions pour continuer l'attaque.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "Joueur 2 · Choisir la pièce en b8 → Déplacer en a6. Black développe un chevalier contre les pions en marche. Le but de Black est de les éliminer tous tout en protégeant le roi.",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en b5. Les blancs commencent avec 32 pions sans roi et gagnent en faisant échec et mat. Les noirs ont les pièces habituelles et gagnent en prenant toutes les pièces blanches, y compris les pièces promues. Les pions blancs avancent d’une case à la fois. Les blancs commencent. Seuls les noirs peuvent roquer ou avancer de deux cases un pion qui n’a jamais bougé. Au tour suivant, les blancs peuvent prendre ce pion en passant depuis une case voisine sur la cinquième rangée. Un pion arrivé au bout se promeut en dame, tour, fou ou cavalier. La partie est nulle par pat, triple répétition, après 50 coups par camp sans avance de pion ni prise, ou après 160 tours au total."
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en b5. Les blancs commencent avec 32 pions sans roi et gagnent en faisant échec et mat. Les noirs ont les pièces habituelles et gagnent en prenant toutes les pièces blanches, y compris les pièces promues. Les pions blancs avancent d’une case à la fois. Les blancs commencent. Seuls les noirs peuvent roquer ou avancer de deux cases un pion qui n’a jamais bougé. Au tour suivant, les blancs peuvent prendre ce pion en passant depuis une case voisine sur la cinquième rangée. Un pion arrivé au bout se promeut en dame, tour, fou ou cavalier. La partie est nulle par pat, triple répétition, après 50 coups par camp sans avance de pion ni prise, ou après 160 tours au total.",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "Revenez dans la position répétée. La répétition finira le jeu dans un tirage au sort."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -2263,7 +2267,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "सफ़ेद के पास 32 प्यादे हैं, राजा नहीं। वह काले को मात देकर जीतता है। काले के पास शतरंज के सामान्य मोहरे हैं। वह पदोन्नत मोहरों समेत सभी सफ़ेद मोहरे लेकर जीतता है। सफ़ेद प्यादे एक बार में एक खाना आगे चलते हैं। सफ़ेद पहले चलता है। केवल काला कैसल कर सकता है और पहली चाल में अपने प्यादे को दो खाने बढ़ा सकता है। पाँचवीं पंक्ति में बगल में खड़ा सफ़ेद प्यादा अगली चाल में उसे एन पासां ले सकता है। आखिरी पंक्ति तक पहुँचा प्यादा वज़ीर, हाथी, ऊँट या घोड़ा बनता है। गतिरोध, तीन बार वही स्थिति, दोनों पक्षों की 50-50 चालों तक कोई प्यादा न चलना और कोई मोहरा न मारा जाना, या कुल 160 चालें होने पर ड्रॉ होता है।",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "खिलाड़ी 1 · a4 की गोटी चुनें → a5 पर चलें. सफेद के पास सुरक्षा के लिए कोई राजा नहीं है, लेकिन काफ़ी पैदल पैदल हमला जारी रखने के लिए ज़रूरी है ।",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "खिलाड़ी 2 · b8 की गोटी चुनें → a6 पर चलें. काले लक्ष्य से राजा की रक्षा करते समय उन्हें पूरी तरह मिटा देना है ।",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "खिलाड़ी 1 · b4 की गोटी चुनें → b5 पर चलें. सफ़ेद के पास 32 प्यादे हैं, राजा नहीं। वह काले को मात देकर जीतता है। काले के पास शतरंज के सामान्य मोहरे हैं। वह पदोन्नत मोहरों समेत सभी सफ़ेद मोहरे लेकर जीतता है। सफ़ेद प्यादे एक बार में एक खाना आगे चलते हैं। सफ़ेद पहले चलता है। केवल काला कैसल कर सकता है और पहली चाल में अपने प्यादे को दो खाने बढ़ा सकता है। पाँचवीं पंक्ति में बगल में खड़ा सफ़ेद प्यादा अगली चाल में उसे एन पासां ले सकता है। आखिरी पंक्ति तक पहुँचा प्यादा वज़ीर, हाथी, ऊँट या घोड़ा बनता है। गतिरोध, तीन बार वही स्थिति, दोनों पक्षों की 50-50 चालों तक कोई प्यादा न चलना और कोई मोहरा न मारा जाना, या कुल 160 चालें होने पर ड्रॉ होता है।"
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "खिलाड़ी 1 · b4 की गोटी चुनें → b5 पर चलें. सफ़ेद के पास 32 प्यादे हैं, राजा नहीं। वह काले को मात देकर जीतता है। काले के पास शतरंज के सामान्य मोहरे हैं। वह पदोन्नत मोहरों समेत सभी सफ़ेद मोहरे लेकर जीतता है। सफ़ेद प्यादे एक बार में एक खाना आगे चलते हैं। सफ़ेद पहले चलता है। केवल काला कैसल कर सकता है और पहली चाल में अपने प्यादे को दो खाने बढ़ा सकता है। पाँचवीं पंक्ति में बगल में खड़ा सफ़ेद प्यादा अगली चाल में उसे एन पासां ले सकता है। आखिरी पंक्ति तक पहुँचा प्यादा वज़ीर, हाथी, ऊँट या घोड़ा बनता है। गतिरोध, तीन बार वही स्थिति, दोनों पक्षों की 50-50 चालों तक कोई प्यादा न चलना और कोई मोहरा न मारा जाना, या कुल 160 चालें होने पर ड्रॉ होता है।",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "बारंबार होने वाली स्थिति में वापस जाएँ. बार बार- बार सुने जाने के खेल को ड्रा में खत्म कर देगा."
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -2305,7 +2310,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "As brancas começam com 32 peões e sem rei e vencem por xeque-mate. As pretas têm o exército habitual e vencem ao capturar todas as peças brancas, incluindo as promovidas. Os peões brancos avançam uma casa de cada vez. As brancas começam. Só as pretas podem fazer roque ou avançar duas casas com um peão que ainda não se moveu. As brancas podem capturar esse peão en passant no turno seguinte a partir de uma casa vizinha na quinta fileira. Na última fileira, o peão é promovido a dama, torre, bispo ou cavalo. Há empate por afogamento, tripla repetição, 50 lances por lado sem mover peão nem capturar, ou 160 turnos no total.",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "Jogador 1 · Selecionar peça em a4 → Mover para a5. A horda avança um peão para ganhar espaço. White não tem rei para proteger, mas deve manter peões suficientes para continuar o ataque.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "Jogador 2 · Selecionar peça em b8 → Mover para a6. Preto desenvolve um cavaleiro contra os peões avançando. Black . O objetivo é eliminar todos eles enquanto protege o rei.",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Jogador 1 · Selecionar peça em b4 → Mover para b5. As brancas começam com 32 peões e sem rei e vencem por xeque-mate. As pretas têm o exército habitual e vencem ao capturar todas as peças brancas, incluindo as promovidas. Os peões brancos avançam uma casa de cada vez. As brancas começam. Só as pretas podem fazer roque ou avançar duas casas com um peão que ainda não se moveu. As brancas podem capturar esse peão en passant no turno seguinte a partir de uma casa vizinha na quinta fileira. Na última fileira, o peão é promovido a dama, torre, bispo ou cavalo. Há empate por afogamento, tripla repetição, 50 lances por lado sem mover peão nem capturar, ou 160 turnos no total."
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "Jogador 1 · Selecionar peça em b4 → Mover para b5. As brancas começam com 32 peões e sem rei e vencem por xeque-mate. As pretas têm o exército habitual e vencem ao capturar todas as peças brancas, incluindo as promovidas. Os peões brancos avançam uma casa de cada vez. As brancas começam. Só as pretas podem fazer roque ou avançar duas casas com um peão que ainda não se moveu. As brancas podem capturar esse peão en passant no turno seguinte a partir de uma casa vizinha na quinta fileira. Na última fileira, o peão é promovido a dama, torre, bispo ou cavalo. Há empate por afogamento, tripla repetição, 50 lances por lado sem mover peão nem capturar, ou 160 turnos no total.",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "Voltar para a posição repetida. A repetição terminará o jogo em um empate."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -2347,7 +2353,8 @@
         "White starts with 32 pawns and no king and wins by checkmating Black.": "白方有32个兵，没有王，以将死黑王取胜。黑方使用标准棋子，吃掉所有白方棋子（包括升变棋子）即获胜。白兵每次只向前走一格。 白方先行。只有黑方可以王车易位，黑兵也可以在第一次移动时直进两格。如果白兵在第五横线与该黑兵相邻，下一步可以吃过路兵。兵到达对面底线时升变为后、车、象或马。逼和、三次重复局面、双方各走五十步且未动兵也未吃子，或全局累计走满160步，均为和棋。",
         "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.": "玩家 1 · 选择 a4 上的棋子 → 移到 a5. 白种人没有国王可以保护,但必须留足够的兵器来继续进攻。",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.": "玩家 2 · 选择 b8 上的棋子 → 移到 a6. 黑党的敌人是黑党的敌人。 黑党的目的在于消灭他们,同时保护国王。 黑党的敌人是黑党的敌人。 黑党的敌人是黑党的敌人。 黑党的敌人是黑党的敌人,他们的目标是在保护国王的同时消灭他们。",
-        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "玩家 1 · 选择 b4 上的棋子 → 移到 b5. 白方有32个兵，没有王，以将死黑王取胜。黑方使用标准棋子，吃掉所有白方棋子（包括升变棋子）即获胜。白兵每次只向前走一格。 白方先行。只有黑方可以王车易位，黑兵也可以在第一次移动时直进两格。如果白兵在第五横线与该黑兵相邻，下一步可以吃过路兵。兵到达对面底线时升变为后、车、象或马。逼和、三次重复局面、双方各走五十步且未动兵也未吃子，或全局累计走满160步，均为和棋。"
+        "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.": "玩家 1 · 选择 b4 上的棋子 → 移到 b5. 白方有32个兵，没有王，以将死黑王取胜。黑方使用标准棋子，吃掉所有白方棋子（包括升变棋子）即获胜。白兵每次只向前走一格。 白方先行。只有黑方可以王车易位，黑兵也可以在第一次移动时直进两格。如果白兵在第五横线与该黑兵相邻，下一步可以吃过路兵。兵到达对面底线时升变为后、车、象或马。逼和、三次重复局面、双方各走五十步且未动兵也未吃子，或全局累计走满160步，均为和棋。",
+        "Move back into the repeated position. The repetition will end the game in a draw.": "返回重复位置。重复将结束游戏的绘制。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -2387,28 +2394,428 @@
         "text": "White starts with 32 pawns and no king and wins by checkmating Black."
       },
       {
-        "text": "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack.",
         "move": {
           "from": 32,
           "to": 24,
           "promote": 0
+        },
+        "text": "Player 1 · Select piece on a4 → Move to a5. The horde advances a pawn to gain space. White has no king to protect, but must keep enough pawns to continue the attack."
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16,
+          "promote": 0
+        },
+        "text": "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king."
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 25,
+          "promote": 0
+        },
+        "text": "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight."
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21,
+          "promote": 0
         }
       },
       {
-        "text": "Player 2 · Select piece on b8 → Move to a6. Black develops a knight against the advancing pawns. Black’s goal is to eliminate them all while protecting the king.",
         "move": {
-          "from": 1,
+          "from": 25,
           "to": 16,
           "promote": 0
         }
       },
       {
-        "text": "Player 1 · Select piece on b4 → Move to b5. A pawn that reaches the far rank promotes to a queen, rook, bishop or knight.",
         "move": {
-          "from": 33,
-          "to": 25,
+          "from": 9,
+          "to": 17,
           "promote": 0
         }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 17,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 29,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 29,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 0,
+          "promote": 5
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 20,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 13,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 26,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 26,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 11,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 20,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 35,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 36,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 21,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 35,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 20,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 14,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 29,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 7,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 46,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 46,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 12,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 15,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 21,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 7,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 15,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 18,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 6,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 13,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 5,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 12,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 13,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 11,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 4,
+          "promote": 0
+        },
+        "text": "Move back into the repeated position. The repetition will end the game in a draw."
       }
     ]
   }

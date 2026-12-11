@@ -2893,7 +2893,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Gana reduciendo a tu oponente a dos hombres o bloqueando todos sus hombres para que no puedan moverse.",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Colocar en F2. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Colocar en D2. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar en E3. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto."
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar en E3. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto.",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "Capturar la ficha en G1. Gana reduciendo a tu oponente a dos hombres o bloqueando todos sus hombres para que no puedan moverse. Si pasan 400 jugadas sin ganador, la partida es tablas. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Morris de once hombres",
@@ -2979,7 +2980,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Gagnez en réduisant votre adversaire à deux hommes ou en bloquant tous ses hommes pour qu'ils ne puissent plus bouger.",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Poser en F2. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Poser en D2. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Poser en E3. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point."
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Poser en E3. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point.",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "Prendre la pierre en G1. Gagnez en réduisant votre adversaire à deux hommes ou en bloquant tous ses hommes pour qu'ils ne puissent plus bouger. Si 400 coups passent sans vainqueur, la partie est nulle. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Moulin à onze hommes",
@@ -3065,7 +3067,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Gewinne, indem du deinen Gegner auf zwei Steine reduzierst oder alle seine Steine so blockierst, dass sie nicht ziehen können.",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf F2 setzen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf D2 setzen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf E3 setzen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen."
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf E3 setzen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen.",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "Stein auf G1 schlagen. Gewinne, indem du deinen Gegner auf zwei Steine reduzierst oder alle seine Steine so blockierst, dass sie nicht ziehen können. Nach 400 Zügen ohne Sieger ist das Spiel unentschieden. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Elf-Männer-Mühle",
@@ -3151,7 +3154,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Vença reduzindo o seu oponente a duas peças ou bloqueando todas as peças dele para que não possam mover-se.",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Colocar em F2. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Colocar em D2. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar em E3. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto."
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar em E3. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto.",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "Capturar a peça em G1. Vença reduzindo o seu oponente a duas peças ou bloqueando todas as peças dele para que não possam mover-se. Se passarem 400 jogadas sem vencedor, o jogo é um empate. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Moinho de Onze Homens",
@@ -3237,7 +3241,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "把对方减少到只剩两枚棋子，或堵住对方所有棋子使其无法移动，即可获胜。",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "落在 F2. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "落在 D2. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "落在 E3. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。"
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "落在 E3. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "吃掉 G1 的棋子. 把对方减少到只剩两枚棋子，或堵住对方所有棋子使其无法移动，即可获胜。如果 400 步后仍无胜者，则为平局。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "十一子棋",
@@ -3323,7 +3328,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "अपने प्रतिद्वंद्वी को दो मोहरों तक घटाकर या उसके सारे मोहरे रोककर जीतें ताकि वे चल न सकें।",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "F2 पर रखें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "D2 पर रखें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "E3 पर रखें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें."
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "E3 पर रखें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें.",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "G1 की गोटी पकड़ें. अपने प्रतिद्वंद्वी को दो मोहरों तक घटाकर या उसके सारे मोहरे रोककर जीतें ताकि वे चल न सकें। यदि 400 चालों के बाद कोई विजेता न हो, तो खेल ड्रॉ होता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "ग्यारह मोहरों वाला मॉरिस",
@@ -3409,7 +3415,8 @@
         "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "افوز بتقليص خصمك إلى قطعتين أو بحصار كل قطعه بحيث لا يستطيع الحركة.",
         "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "ضعها على F2. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
         "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "ضعها على D2. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
-        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "ضعها على E3. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة."
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "ضعها على E3. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة.",
+        "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win.": "خذ القطعة على G1. افوز بتقليص خصمك إلى قطعتين أو بحصار كل قطعه بحيث لا يستطيع الحركة. إذا مرت 400 حركة دون فائز، تنتهي اللعبة بالتعادل. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "موريس الأحد عشر رجلاً",
@@ -3678,22 +3685,268 @@
         "text": "Win by reducing your opponent to two men or by blocking all of their men so they cannot move."
       },
       {
-        "text": "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.",
         "move": {
           "to": 12
-        }
+        },
+        "text": "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line."
       },
       {
-        "text": "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.",
         "move": {
           "to": 13
+        },
+        "text": "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line."
+      },
+      {
+        "move": {
+          "to": 20
+        },
+        "text": "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point."
+      },
+      {
+        "move": {
+          "to": 4
         }
       },
       {
-        "text": "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.",
         "move": {
-          "to": 20
+          "to": 19
         }
+      },
+      {
+        "move": {
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "take": 5
+        }
+      },
+      {
+        "move": {
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "take": 21
+        }
+      },
+      {
+        "move": {
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "take": 10
+        }
+      },
+      {
+        "move": {
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "move": {
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "move": {
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "take": 14
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "take": 17
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "take": 22
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "take": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "take": 8
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "take": 22
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "take": 4
+        },
+        "text": "Capture the stone on G1. Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw. This move will give P1 the win."
       }
     ]
   }

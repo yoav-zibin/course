@@ -5474,7 +5474,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "ضع فارسًا في الوسط وقم بتحريكه مرة أخرى في منعطف لاحق. الوصول إلى المركز وحده لا يكفي.",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "انقل فارسًا من المرتبة الخلفية. عد القفزات على شكل حرف L اللازمة للاقتراب من المركز.",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "الأسود يطور فارس من الجانب الآخر. فارس التي يمكن أن تهاجم المركز قد تمنع الهروب الفوز.",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "جلب فارس الثاني في اللعب. يمكن أن تدعم الطريق المركزي في حين يقترب الفارس الأول."
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "جلب فارس الثاني في اللعب. يمكن أن تدعم الطريق المركزي في حين يقترب الفارس الأول.",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "حصان الأبيض على e5 → انتقل إلى c4. الفوز: أول لاعب ينقل فارسًا إلى المربع المركزي ثم يخرجه منه مجددًا يفوز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5521,7 +5522,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Setzen Sie einen Ritter auf die Mitte und bewegen Sie es wieder ab auf eine spätere Kurve. Erreichen der Mitte allein ist nicht genug.",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Verschiebe einen Ritter aus dem hinteren Rang. Zählen Sie die L-förmigen Sprünge benötigt, um die Mitte nähern.",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "Schwarz entwickelt einen Ritter von der gegenüberliegenden Seite. Ein Ritter, der das Zentrum angreifen kann, kann die gewinnende Flucht verhindern.",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Bringt einen zweiten Ritter ins Spiel. Er kann die zentrale Route unterstützen, während der erste Ritter sich nähert."
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Bringt einen zweiten Ritter ins Spiel. Er kann die zentrale Route unterstützen, während der erste Ritter sich nähert.",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "Springer von Weiß auf e5 → Nach c4 ziehen. Sieg: Der erste Spieler, der einen Springer auf das Mittelfeld und dann wieder heraus bewegt, gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5568,7 +5570,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Ponga un caballero en el centro y muévase de nuevo en un giro posterior. Llegar al centro solo no es suficiente.",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Saque a un caballero de la fila de atrás.",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "El negro desarrolla un caballero del lado opuesto. Un caballero que puede atacar el centro puede evitar la fuga ganadora.",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Pon un segundo caballero en juego. Puede soportar la ruta central mientras el primer caballero se acerca."
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Pon un segundo caballero en juego. Puede soportar la ruta central mientras el primer caballero se acerca.",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "Caballo de Blancas en e5 → Mover a c4. Victoria: gana el primer jugador que mueva un caballo a la casilla central y luego lo saque de nuevo. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5615,7 +5618,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Mettez un chevalier au centre et déplacez-le à nouveau à un tour ultérieur. Atteindre le centre seul ne suffit pas.",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Déplacez un chevalier du rang arrière. Comptez les sauts en L nécessaires pour approcher le centre.",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "Un chevalier qui peut attaquer le centre peut empêcher la victoire.",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Apportez un deuxième chevalier en jeu. Il peut soutenir la route centrale pendant que le premier chevalier approche."
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Apportez un deuxième chevalier en jeu. Il peut soutenir la route centrale pendant que le premier chevalier approche.",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "Cavalier des Blancs en e5 → Aller en c4. Victoire : le premier joueur à amener un cavalier sur la case centrale puis à l'en faire ressortir gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5662,7 +5666,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "केंद्र में एक घोड़े रखो और उसे बाद में एक बार फिर से वहाँ से ले जाएँ ।",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "पीछे की ओर से एक घोड़े को बाहर ले जाएँ. केंद्र के पास जाने के लिए L-Taws की जरूरत है.",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "एक घोड़े जो बीच में हमला कर सकता है, वह शायद जीत से बच निकलने से रोक पाए ।",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "एक दूसरे घोड़े को खेल में ले आओ. यह केंद्रीय मार्ग का समर्थन कर सकते हैं जब पहले घोड़े पास हो."
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "एक दूसरे घोड़े को खेल में ले आओ. यह केंद्रीय मार्ग का समर्थन कर सकते हैं जब पहले घोड़े पास हो.",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "e5 पर सफ़ेद पक्ष का घोड़ा → c4 पर जाएँ. जीत: जो खिलाड़ी पहले किसी घोड़े को केंद्रीय खाने तक ले जाकर फिर वहाँ से हटाता है, वह जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5709,7 +5714,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Coloque um cavaleiro no centro e mova-o novamente em uma volta posterior. Alcancendo o centro sozinho não é suficiente.",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Mova um cavaleiro para fora da fila de trás. Contar os saltos em forma de L necessários para se aproximar do centro.",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "Preto desenvolve um cavaleiro do lado oposto. Um cavaleiro que pode atacar o centro pode impedir a fuga vencedora.",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Traga um segundo cavaleiro para o jogo, que pode apoiar a rota central enquanto o primeiro cavaleiro se aproxima."
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Traga um segundo cavaleiro para o jogo, que pode apoiar a rota central enquanto o primeiro cavaleiro se aproxima.",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "Cavalo das Brancas em e5 → Mover para c4. Vitória: vence o primeiro jogador a mover um cavalo para a casa central e depois a tirá-lo de lá. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5756,7 +5762,8 @@
         "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "将骑士放在中心,然后再把它移开,单靠到中心是不够的。",
         "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "将骑士从后排移开。 数一下 L 形跳跃需要的跳跃 来接近中心 。",
         "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "黑人从相反的一边发展出骑士。一个能够攻击中心骑士可以阻止胜利者逃跑。",
-        "Bring a second knight into play. It can support the central route while the first knight approaches.": "它可以支持中心路线,而第一骑士即将到来"
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "它可以支持中心路线,而第一骑士即将到来",
+        "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win.": "白方的马在 e5 → 移到 c4. 获胜：第一个把马走到中心格再移出的玩家获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5925,25 +5932,50 @@
         "text": "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough."
       },
       {
-        "text": "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.",
         "move": {
           "from": 4,
           "to": 21
+        },
+        "text": "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center."
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 57
+        },
+        "text": "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape."
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 23
+        },
+        "text": "Bring a second knight into play. It can support the central route while the first knight approaches."
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 40
         }
       },
       {
-        "text": "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.",
         "move": {
-          "from": 76,
+          "from": 21,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 74,
           "to": 57
         }
       },
       {
-        "text": "Bring a second knight into play. It can support the central route while the first knight approaches.",
         "move": {
-          "from": 6,
-          "to": 23
-        }
+          "from": 40,
+          "to": 29
+        },
+        "text": "White knight on e5 → Move to c4. Winning: the first player to move a knight onto the central square and then off it again wins. This move will give P1 the win."
       }
     ]
   }

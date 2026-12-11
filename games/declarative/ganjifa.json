@@ -4811,7 +4811,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "اربح الحيل من خلال تتبع الأقراص الأقوى في كل بدلة.",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "اللاعب 2 · سفيد · 1\nافتح الخدعة باستخدام قرص Saefd. كل دعوى لديها ترتيب الترتيب الخاص بها.",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "اللاعب 3 · تاج · 1\nالإجابة مع قرص تاج. انظر إلى البدلة قبل مقارنة الأرقام.",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "اللاعب 1 · برات · 10\nلعب بارات عشرة. تذكر الأقراص التي تم تشغيلها بالفعل للحكم على أي منها لا تزال قوية."
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "اللاعب 1 · برات · 10\nلعب بارات عشرة. تذكر الأقراص التي تم تشغيلها بالفعل للحكم على أي منها لا تزال قوية.",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "اللاعب 1 · تشانغ · 3\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 24 / 30 / 42 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
       },
       "client_strings": {
         "barat": "برات",
@@ -4889,7 +4890,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "Gewinnen Sie Tricks, indem Sie verfolgen, welche Discs in jedem Anzug am stärksten sind.",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Spieler 2 · Safed · 1\nÖffnen Sie den Trick mit einer Safed Disc. Jeder Anzug hat seine eigene Rangfolge.",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Spieler 3 · Taj · 1\nAntwort mit einer Taj-Disc. Schauen Sie sich den Anzug vor dem Vergleich der Zahlen geführt.",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Spieler 1 · Barat · 10\nSpielen Sie die Barat zehn. Denken Sie daran, die Discs bereits gespielt, um zu beurteilen, welche bleiben stark."
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Spieler 1 · Barat · 10\nSpielen Sie die Barat zehn. Denken Sie daran, die Discs bereits gespielt, um zu beurteilen, welche bleiben stark.",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "Spieler 1 · Chang · 3\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 24 / 30 / 42 betragen. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "barat": "Barat",
@@ -4967,7 +4969,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "Ganar trucos siguiendo qué discos son más fuertes en cada palo.",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Jugador 2 · Safed · 1\nAbra el truco con un disco seguro. Cada palo tiene su propio orden de clasificación.",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Jugador 3 · Taj · 1\nContesta con un disco Taj. Mira el traje llevado antes de comparar los números.",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Jugador 1 · Barat · 10\nToca el Barat diez. Recuerda los discos que ya se han tocado para juzgar cuáles permanecen fuertes."
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Jugador 1 · Barat · 10\nToca el Barat diez. Recuerda los discos que ya se han tocado para juzgar cuáles permanecen fuertes.",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "Jugador 1 · Chang · 3\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 24 / 30 / 42, en orden de asiento. Ganará el jugador 3."
       },
       "client_strings": {
         "barat": "Barat",
@@ -5045,7 +5048,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "Gagnez des tours en traquant quels disques sont les plus forts dans chaque combinaison.",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Joueur 2 · Safed · 1\nOuvrez le truc avec un disque Safed. Chaque combinaison a son propre ordre de classement.",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Joueur 3 · Taj · 1\nRépondez avec un disque Taj. Regardez le costume conduit avant de comparer les nombres.",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Joueur 1 · Barat · 10\nJouez le Barat dix. Rappelez-vous les disques déjà joués pour juger ceux qui restent forts."
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Joueur 1 · Barat · 10\nJouez le Barat dix. Rappelez-vous les disques déjà joués pour juger ceux qui restent forts.",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "Joueur 1 · Chang · 3\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 24 / 30 / 42, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "barat": "Barat",
@@ -5123,7 +5127,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "प्रत्येक सूट में कौन से डिस्क सबसे मजबूत हैं, ट्रैकिंग करके चाल जीतें।",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "खिलाड़ी 2 · सफ़ेद · 1\nएक सुरक्षित डिस्क के साथ ट्रिक्स खोलें। प्रत्येक सूट में अपना रैंकिंग क्रम होता है।",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "खिलाड़ी 3 · ताज · 1\nएक ताज डिस्क के साथ जवाब दें। आंकड़ों की तुलना करने से पहले मार्गदर्शक सूट पर एक नज़र डालें।",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "खिलाड़ी 1 · बरात · 10\nपश्चिम दस खेलते हैं। याद रखें कि डिस्क पहले से ही कौन सा मजबूत रहता है का न्याय करने के लिए खेला गया है।"
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "खिलाड़ी 1 · बरात · 10\nपश्चिम दस खेलते हैं। याद रखें कि डिस्क पहले से ही कौन सा मजबूत रहता है का न्याय करने के लिए खेला गया है।",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "खिलाड़ी 1 · चंग · 3\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 24 / 30 / 42 होंगे। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "barat": "बरात",
@@ -5201,7 +5206,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "Vencer truques rastreando quais discos são mais fortes em cada fato.",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Jogador 2 · Safed · 1\nAbre o truque com um disco Safed. Cada terno tem sua própria ordem de classificação.",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Jogador 3 · Taj · 1\nResponda com um disco Taj. Olhe para o fato levado antes de comparar os números.",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Jogador 1 · Barat · 10\nReproduz o Barat dez. Lembre-se dos discos já tocados para julgar quais permanecem fortes."
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Jogador 1 · Barat · 10\nReproduz o Barat dez. Lembre-se dos discos já tocados para julgar quais permanecem fortes.",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "Jogador 1 · Chang · 3\nIsso decidirá a última vaza da distribuição. Os placares finais serão 24 / 30 / 42, na ordem dos assentos. O jogador 3 vencerá."
       },
       "client_strings": {
         "barat": "Barat",
@@ -5279,7 +5285,8 @@
         "Win tricks by tracking which discs are strongest in each suit.": "追踪每件西装最强的盘子 来赢取花招",
         "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "玩家 2 · 萨费德 · 1\n用Safed盘打开把戏每套西装都有自己的排名顺序。",
         "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "玩家 3 · 塔吉 · 1\n用泰姬盘回答对比数字之前先看看那件西装",
-        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "玩家 1 · 巴拉特 · 10\n玩十号芭拉特记住已经播放的光盘,以判断谁仍然强壮。"
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "玩家 1 · 巴拉特 · 10\n玩十号芭拉特记住已经播放的光盘,以判断谁仍然强壮。",
+        "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win.": "玩家 1 · 昌 · 3\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为24 / 30 / 42。 玩家3将获胜。"
       },
       "client_strings": {
         "barat": "巴拉特",
@@ -5351,8 +5358,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Win tricks by tracking which discs are strongest in each suit.",
-        "move": null
+        "text": "Win tricks by tracking which discs are strongest in each suit."
       },
       {
         "text": "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.",
@@ -5374,6 +5380,528 @@
           "kind": "answer",
           "card": 81
         }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "kind": "run",
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 56
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 93
+        }
+      },
+      {
+        "move": {
+          "kind": "run",
+          "card": 95
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 80
+        }
+      },
+      {
+        "move": {
+          "kind": "utari",
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 92
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 91
+        }
+      },
+      {
+        "move": {
+          "kind": "offer"
+        }
+      },
+      {
+        "move": {
+          "kind": "pick",
+          "index": 22
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 79
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 70
+        }
+      },
+      {
+        "move": {
+          "kind": "run",
+          "card": 84
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 69
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 89
+        }
+      },
+      {
+        "move": {
+          "kind": "deni",
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "kind": "single"
+        }
+      },
+      {
+        "move": {
+          "kind": "deni",
+          "card": 62
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 57
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 60
+        }
+      },
+      {
+        "move": {
+          "kind": "single"
+        }
+      },
+      {
+        "move": {
+          "kind": "utari",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 68
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 67
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "kind": "deni",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 55
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "kind": "double"
+        }
+      },
+      {
+        "move": {
+          "kind": "extra",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "kind": "deni",
+          "card": 66
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 64
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "kind": "single"
+        }
+      },
+      {
+        "move": {
+          "kind": "utari",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 78
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 90
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 76
+        }
+      },
+      {
+        "move": {
+          "kind": "offer"
+        }
+      },
+      {
+        "move": {
+          "kind": "pick",
+          "index": 11
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 77
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 83
+        }
+      },
+      {
+        "move": {
+          "kind": "utari",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 54
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 87
+        }
+      },
+      {
+        "move": {
+          "kind": "utari",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 73
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "kind": "utari",
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 88
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 86
+        }
+      },
+      {
+        "move": {
+          "kind": "offer"
+        }
+      },
+      {
+        "move": {
+          "kind": "name",
+          "suit": 1
+        }
+      },
+      {
+        "move": {
+          "kind": "pick",
+          "index": 1
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 72
+        }
+      },
+      {
+        "move": {
+          "kind": "finalPair",
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 74
+        }
+      },
+      {
+        "move": {
+          "kind": "answer",
+          "card": 50
+        },
+        "text": "Player 1 · Chang · 3\nThis will settle the last trick of the deal. The final scores will be 24 / 30 / 42 in seat order. Player 3 will win."
       }
     ]
   }

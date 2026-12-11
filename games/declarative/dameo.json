@@ -2761,7 +2761,8 @@
         "You win when the other side has no pieces left or no legal move.": "تفوز عندما لا يبقى لدى الطرف الآخر قطع أو حركة قانونية.",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "تقدم رجل من تشكيل الافتتاح. يمكن أن يؤدي إبقاء رجل آخر بالقرب من ساحة الهبوط إلى تثبيط قفزة لا جدال فيها.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "الخصم يطور رجل من تلقاء نفسها. ننظر على طول خطوط التقاط قبل ترك قطعة مكشوفة.",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "تحرك رجل آخر إلى الأمام بدلا من التسرع واحد وحده. بمجرد أن يصبح القبض إلزاميا فإنه يمكن تغيير أي قطعة يسمح للتحرك."
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "تحرك رجل آخر إلى الأمام بدلا من التسرع واحد وحده. بمجرد أن يصبح القبض إلزاميا فإنه يمكن تغيير أي قطعة يسمح للتحرك.",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "حدد القطعة على g5 → انتقل إلى e5. تفوز عندما لا يبقى لدى الطرف الآخر قطع أو حركة قانونية. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2792,7 +2793,8 @@
         "You win when the other side has no pieces left or no legal move.": "Du gewinnst, wenn die andere Seite keine Steine oder keinen legalen Zug mehr hat.",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Einen Mann aus der Eröffnungsformation herausbringen, einen anderen Mann nahe seinem Landeplatz zu halten, kann einen ungewollten Sprung entmutigen.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "Der Gegner entwickelt einen eigenen Mann. Schauen Sie entlang der Einfangen Linien, bevor ein Stück ausgesetzt.",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Bewegen Sie einen anderen Mann nach vorne, anstatt einen allein zu eilen. Sobald eine Erfassung obligatorisch wird, kann es ändern, welches Stück sich bewegen darf."
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Bewegen Sie einen anderen Mann nach vorne, anstatt einen allein zu eilen. Sobald eine Erfassung obligatorisch wird, kann es ändern, welches Stück sich bewegen darf.",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "Figur auf g5 auswählen → Nach e5 ziehen. Du gewinnst, wenn die andere Seite keine Steine oder keinen legalen Zug mehr hat. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2823,7 +2825,8 @@
         "You win when the other side has no pieces left or no legal move.": "Ganas cuando el otro bando se queda sin piezas o sin movimientos legales.",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Avanzar a un hombre desde la formación de apertura. Mantener a otro hombre cerca de su plaza de aterrizaje puede desalentar un salto indiscutible.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "El oponente desarrolla un hombre propio. Mira a lo largo de las líneas de captura antes de dejar una pieza expuesta.",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mueve a otro hombre hacia adelante en lugar de apresurar a uno solo. Tan pronto como una captura se vuelve obligatoria puede cambiar qué pieza se permite mover."
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mueve a otro hombre hacia adelante en lugar de apresurar a uno solo. Tan pronto como una captura se vuelve obligatoria puede cambiar qué pieza se permite mover.",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "Seleccionar pieza en g5 → Mover a e5. Ganas cuando el otro bando se queda sin piezas o sin movimientos legales. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2854,7 +2857,8 @@
         "You win when the other side has no pieces left or no legal move.": "Vous gagnez quand l'autre camp n'a plus de pièces ou plus de coup légal.",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Préconiser un homme de la formation d'ouverture. Garder un autre homme près de sa place d'atterrissage peut décourager un saut incontesté.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "L'adversaire développe un homme à lui. Regardez le long des lignes de capture avant de laisser une pièce exposée.",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Déplacer un autre homme en avant au lieu de précipiter un seul. Dès qu'une capture devient obligatoire, il peut changer la pièce qui est autorisée à se déplacer."
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Déplacer un autre homme en avant au lieu de précipiter un seul. Dès qu'une capture devient obligatoire, il peut changer la pièce qui est autorisée à se déplacer.",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "Choisir la pièce en g5 → Déplacer en e5. Vous gagnez quand l'autre camp n'a plus de pièces ou plus de coup légal. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2885,7 +2889,8 @@
         "You win when the other side has no pieces left or no legal move.": "आप तब जीतते हैं जब दूसरे दल के पास न मोहरे बचें न वैध चाल।",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "एक इंसान को नयी दिशा से पहले की ओर ले जा सकती है ।",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "विरोधी अपने ही पुरुष को विकसित करता है ।",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "जैसे ही एक कैप्चर अनिवार्य हो जाता है, यह उस टुकड़े को बदल सकता है जिसे चलने की अनुमति दी जाती है ।"
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "जैसे ही एक कैप्चर अनिवार्य हो जाता है, यह उस टुकड़े को बदल सकता है जिसे चलने की अनुमति दी जाती है ।",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "g5 की गोटी चुनें → e5 पर चलें. आप तब जीतते हैं जब दूसरे दल के पास न मोहरे बचें न वैध चाल। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2916,7 +2921,8 @@
         "You win when the other side has no pieces left or no legal move.": "Vence quando o outro lado ficar sem peças ou sem jogada legal.",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Avançar um homem da formação inicial, mantendo outro homem perto da praça de aterragem, pode desencorajar um salto incontestável.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "O oponente desenvolve um homem deles. Olhe ao longo das linhas de captura antes de deixar uma peça exposta.",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mova outro homem para a frente em vez de correr sozinho. Assim que uma captura torna-se obrigatória, pode mudar qual peça é permitida para se mover."
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mova outro homem para a frente em vez de correr sozinho. Assim que uma captura torna-se obrigatória, pode mudar qual peça é permitida para se mover.",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "Selecionar peça em g5 → Mover para e5. Vence quando o outro lado ficar sem peças ou sem jogada legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2947,7 +2953,8 @@
         "You win when the other side has no pieces left or no legal move.": "当对方无子或无合法走法时你获胜。",
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "将另一个人留在降落广场附近 可能会阻止无争议的跳跃",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "对手开发出一个自己人, 沿着抓捕线看, 然后留下一块暴露的碎片。",
-        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "将另一个人移到前面, 而不是只匆忙地推着一个人。 一旦抓捕成为强制措施, 它就可以改变哪个片段可以移动 。"
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "将另一个人移到前面, 而不是只匆忙地推着一个人。 一旦抓捕成为强制措施, 它就可以改变哪个片段可以移动 。",
+        "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win.": "选择 g5 上的棋子 → 移到 e5. 当对方无子或无合法走法时你获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2975,31 +2982,546 @@
         "text": "You win when the other side has no pieces left or no legal move."
       },
       {
-        "text": "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.",
         "move": {
           "path": [
             41,
             34
           ]
-        }
+        },
+        "text": "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump."
       },
       {
-        "text": "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.",
         "move": {
           "path": [
             22,
             31
           ]
-        }
+        },
+        "text": "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed."
       },
       {
-        "text": "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.",
         "move": {
           "path": [
             46,
             38
           ]
+        },
+        "text": "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move."
+      },
+      {
+        "move": {
+          "path": [
+            31,
+            45
+          ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            9,
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            48,
+            41
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            22,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            11,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            27,
+            9,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            16,
+            34,
+            48
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            6,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            15,
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            31
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            50,
+            41
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            59,
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            2,
+            11
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            52,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            11,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            61,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            11
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            43
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            43,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            15
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            60,
+            53
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            62,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            27,
+            43,
+            61
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            61,
+            37,
+            51,
+            48,
+            32,
+            39,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            53,
+            48,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            0,
+            9
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            63,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            4,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            57,
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            50,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            15,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            22,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            28
+          ]
+        },
+        "text": "Select piece on g5 → Move to e5. You win when the other side has no pieces left or no legal move. This move will give P2 the win."
       }
     ]
   }

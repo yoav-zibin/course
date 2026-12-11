@@ -167,7 +167,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى c5\nتقدم المدقق الأول قطريا في الفضاء.",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "اللاعب 2 · حدد القطعة على c7 → انتقل إلى d6\nيتحرك الخصم أقرب، مما يجعل الخطوط بين القطع تستحق الفحص.",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "اللاعب 1 · حدد القطعة على f4 → انتقل إلى g5\nتقدم مدقق آخر من تشكيل البداية. يمكن أن يعطي الخط الفضفاضة الخصم سلسلة من القفزات.",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "اللاعب 2 · حدد القطعة على d6 → انتقل إلى b4 → انتقل إلى f4 → انتقل إلى h6\nالقفز ثلاث مرات في دورة واحدة. نفس المدقق يجب أن تستمر على طول تسلسل التقاط القانوني."
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · حدد القطعة على i7 → انتقل إلى i3\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       }
     },
     "de": {
@@ -204,7 +204,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Spieler 1 · Figur auf b4 auswählen → Nach c5 ziehen\nDen ersten Checker diagonal in den Weltraum vorrücken.",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Spieler 2 · Figur auf c7 auswählen → Nach d6 ziehen\nDer Gegner bewegt sich näher, so dass die Linien zwischen den Stücken wert zu untersuchen.",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Spieler 1 · Figur auf f4 auswählen → Nach g5 ziehen\nVorrücken Sie einen weiteren Checker aus der Startformation. Eine lose Linie kann dem Gegner eine Sprungkette geben.",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Spieler 2 · Figur auf d6 auswählen → Nach b4 ziehen → Nach f4 ziehen → Nach h6 ziehen\nSpringt dreimal in einer Runde. Der gleiche Checker muss entlang der legalen Abfangsequenz weiterfahren."
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Figur auf i7 auswählen → Nach i3 ziehen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       }
     },
     "es": {
@@ -241,7 +241,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Jugador 1 · Seleccionar pieza en b4 → Mover a c5\nAvance la primera ficha diagonalmente al espacio.",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Jugador 2 · Seleccionar pieza en c7 → Mover a d6\nEl oponente se acerca, haciendo que las líneas entre piezas merezcan ser examinadas.",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Jugador 1 · Seleccionar pieza en f4 → Mover a g5\nAvance otra ficha desde la formación inicial. Una línea suelta puede dar al oponente una cadena de saltos.",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Jugador 2 · Seleccionar pieza en d6 → Mover a b4 → Mover a f4 → Mover a h6\nSaltar tres veces en un turno. El mismo chequeo debe continuar a lo largo de la secuencia de captura legal."
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Seleccionar pieza en i7 → Mover a i3\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       }
     },
     "fr": {
@@ -278,7 +278,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en c5\nAvancez le premier vérificateur en diagonale dans l'espace.",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Joueur 2 · Choisir la pièce en c7 → Déplacer en d6\nL'adversaire se rapproche, faisant les lignes entre les pièces mérite d'être examiné.",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Joueur 1 · Choisir la pièce en f4 → Déplacer en g5\nAvancez un autre vérificateur de la formation de départ. Une ligne lâche peut donner à l'adversaire une chaîne de sauts.",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Joueur 2 · Choisir la pièce en d6 → Déplacer en b4 → Déplacer en f4 → Déplacer en h6\nSautez trois fois à un tour. Le même vérificateur doit continuer le long de la séquence de capture légale."
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Choisir la pièce en i7 → Déplacer en i3\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       }
     },
     "hi": {
@@ -315,7 +315,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "खिलाड़ी 1 · b4 की गोटी चुनें → c5 पर चलें\nपहले चेकर को अंतरिक्ष में डायगॉनिक रूप से आगे बढ़ाएं।",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "खिलाड़ी 2 · c7 की गोटी चुनें → d6 पर चलें\nविरोधी निकटता से आगे बढ़ता है, टुकड़ों के बीच की रेखाओं को देखने लायक बनाता है।",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "खिलाड़ी 1 · f4 की गोटी चुनें → g5 पर चलें\nप्रारंभिक प्रशिक्षण से एक और चेकर आगे बढ़ें। एक खाली लाइन प्रतिद्वंद्वी को कूदने की एक श्रृंखला दे सकती है।",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "खिलाड़ी 2 · d6 की गोटी चुनें → b4 पर चलें → f4 पर चलें → h6 पर चलें\nएक मोड़ में तीन बार जूते। एक ही चेकर को कानूनी पकड़ के अनुक्रम के दौरान जारी रहना चाहिए।"
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · i7 की गोटी चुनें → i3 पर चलें\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       }
     },
     "pt": {
@@ -352,7 +352,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Jogador 1 · Selecionar peça em b4 → Mover para c5\nAvance o primeiro verificador diagonalmente para o espaço.",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Jogador 2 · Selecionar peça em c7 → Mover para d6\nO oponente aproxima-se, fazendo as linhas entre peças que valem a pena examinar.",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Jogador 1 · Selecionar peça em f4 → Mover para g5\nAvance outro verificador da formação inicial. Uma linha solta pode dar ao oponente uma cadeia de saltos.",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Jogador 2 · Selecionar peça em d6 → Mover para b4 → Mover para f4 → Mover para h6\nSalta três vezes de uma vez. O mesmo verificador deve continuar ao longo da sequência de captura legal."
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Selecionar peça em i7 → Mover para i3\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       }
     },
     "zh": {
@@ -389,7 +389,7 @@
         "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "玩家 1 · 选择 b4 上的棋子 → 移到 c5\n将第一个对角检查器推进太空",
         "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "玩家 2 · 选择 c7 上的棋子 → 移到 d6\n对手走近了一步 使两片之间的线线值得检查",
         "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "玩家 1 · 选择 f4 上的棋子 → 移到 g5\n启动队形后再前排一个复选器。 松动的线可以给对手带来一连串跳跃。",
-        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "玩家 2 · 选择 d6 上的棋子 → 移到 b4 → 移到 f4 → 移到 h6\n一次跳三次同一核对器必须沿着合法捕捉顺序继续。"
+        "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 选择 i7 上的棋子 → 移到 i3\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       }
     }
   },
@@ -4253,8 +4253,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.",
-        "move": null
+        "text": "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files."
       },
       {
         "text": "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.",
@@ -4284,7 +4283,6 @@
         }
       },
       {
-        "text": "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.",
         "move": {
           "path": [
             43,
@@ -4293,6 +4291,619 @@
             47
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            65
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            74,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            83,
+            74
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            65,
+            83,
+            61
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            70,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            81,
+            63
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            63,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            92,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            85,
+            74
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            74,
+            70
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            76,
+            67
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            87,
+            76
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            76,
+            67
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            78,
+            67
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            27,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            76
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            96,
+            56,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            70,
+            74
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            89,
+            78
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            74,
+            63
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            63,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            78,
+            67
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            94,
+            85
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            85,
+            76
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            76,
+            67
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            76
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            98,
+            89
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            16,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            89,
+            78
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            78,
+            74,
+            70
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            70,
+            61
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            16,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            61,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            90,
+            81
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            43
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            81,
+            70
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            50,
+            90
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            69,
+            58
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            78
+          ]
+        },
+        "text": "Player 2 · Select piece on i7 → Move to i3\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

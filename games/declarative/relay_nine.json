@@ -188,7 +188,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Sobrevivir a nueve olas juntos. Cargar carriles, interceptar amenazas y reparar el casco compartido.",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Jugador 1 · Preparar una intercepción en el carril 🌙\nHagan cola para interceptar en el carril lunar. Necesita carga almacenada para detener una amenaza entrante.",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Jugador 2 · Preparar una intercepción en el carril 🌙\nOtro miembro de la tripulación hace cola para interceptar en el mismo carril. Compruebe si hay suficiente carga disponible para ambos.",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Jugador 1 · Preparar una intercepción en el carril 🌙\nHaga cola en la siguiente defensa mientras observa la carga del carril y el casco. Las interceptaciones perdidas dejan otras amenazas descubiertas."
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Jugador 1 · Preparar una intercepción en el carril 🌙\nHaga cola en la siguiente defensa mientras observa la carga del carril y el casco. Las interceptaciones perdidas dejan otras amenazas descubiertas.",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Jugador 2 · Reparar el casco, hasta cinco\nCon esto el equipo cumplirá su objetivo. Ganarán juntos los jugadores 1 y 2."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -228,7 +229,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Survivre à neuf vagues ensemble. Charger les voies, intercepter les menaces et réparer la coque partagée.",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Joueur 1 · Préparer une interception dans le couloir 🌙\nFaites une intercepte dans la lune. Il a besoin de charge stockée pour arrêter une menace entrante.",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Joueur 2 · Préparer une interception dans le couloir 🌙\nUn autre membre d'équipage fait une interceptation dans la même voie. Vérifiez si les deux types de charge sont suffisamment chargés.",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Joueur 1 · Préparer une interception dans le couloir 🌙\nFaites la prochaine défense en regardant la charge de voie et la coque. Les interceptions gaspillées laissent d'autres menaces découvertes."
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Joueur 1 · Préparer une interception dans le couloir 🌙\nFaites la prochaine défense en regardant la charge de voie et la coque. Les interceptions gaspillées laissent d'autres menaces découvertes.",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Joueur 2 · Réparer la coque, jusqu’à cinq\nL’équipe atteindra ainsi son objectif commun. Les joueurs 1 et 2 gagneront ensemble."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -268,7 +270,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Überlebe neun Wellen zusammen. Fahrspuren aufladen, Bedrohungen abfangen und den gemeinsamen Rumpf reparieren.",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Spieler 1 · Abfangen in Spur 🌙 vorbereiten\nWarte einen Abfang auf der Mondspur. Es braucht gespeicherte Ladung, um eine eingehende Bedrohung zu stoppen.",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Spieler 2 · Abfangen in Spur 🌙 vorbereiten\nEin anderes Crewmitglied wartet einen Abfang auf derselben Spur. Prüfen Sie, ob genügend Ladung für beide verfügbar ist.",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Spieler 1 · Abfangen in Spur 🌙 vorbereiten\nWarte die nächste Verteidigung ab, während du die Ladung und den Rumpf beobachtest. Vergeudete Abfangstellen lassen andere Bedrohungen offen."
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Spieler 1 · Abfangen in Spur 🌙 vorbereiten\nWarte die nächste Verteidigung ab, während du die Ladung und den Rumpf beobachtest. Vergeudete Abfangstellen lassen andere Bedrohungen offen.",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Spieler 2 · Hülle bis auf fünf Punkte reparieren\nDas Team wird damit sein gemeinsames Ziel erreichen. Die Spieler 1 und 2 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -308,7 +311,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Sobreviver nove ondas juntas. Carregue vias, intercepte ameaças e conserte o casco compartilhado.",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Jogador 1 · Preparar uma interceção na faixa 🌙\nFaçam a fila de uma interceptação na faixa lunar. Precisa de carregamento armazenado para parar uma ameaça.",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Jogador 2 · Preparar uma interceção na faixa 🌙\nOutro membro da tripulação faz fila de uma interceptação na mesma faixa. Verifique se há carga suficiente disponível para ambos.",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Jogador 1 · Preparar uma interceção na faixa 🌙\nFaça a fila da próxima defesa enquanto observa a carga da pista e o casco. Interceptações desperdiçadas deixam outras ameaças descobertas."
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Jogador 1 · Preparar uma interceção na faixa 🌙\nFaça a fila da próxima defesa enquanto observa a carga da pista e o casco. Interceptações desperdiçadas deixam outras ameaças descobertas.",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Jogador 2 · Reparar o casco, até cinco\nAssim a equipe cumprirá seu objetivo. Os jogadores 1 e 2 vencerão juntos."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -348,7 +352,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "共活了九波海充电车道、拦截威胁和修理共用船体。",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "玩家 1 · 安排一次 🌙 航道拦截\n在月球路上拦截它需要存储电荷来阻止威胁的到来",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "玩家 2 · 安排一次 🌙 航道拦截\n另一名船员排队在同一条通道上拦截。检查是否对两者都有足够的收费。",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "玩家 1 · 安排一次 🌙 航道拦截\n观看车道和船体充电时 排出下一个防守队被浪费的拦截使其他威胁暴露出来。"
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "玩家 1 · 安排一次 🌙 航道拦截\n观看车道和船体充电时 排出下一个防守队被浪费的拦截使其他威胁暴露出来。",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "玩家 2 · 修复船体，最多五点\n这将完成全队的共同目标。 玩家1和2将共同获胜。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -388,7 +393,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "नौ लहरों को एक साथ जीवित रखें। लोड लाइनों, खतरों को रोकें और साझा छेद की मरम्मत करें।",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "खिलाड़ी 1 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nचंद्रमा लाइन में एक इंटरसेप्ट का पता लगाएं। आने वाले खतरे को रोकने के लिए एक भंडारण शुल्क की आवश्यकता है।",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "खिलाड़ी 2 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nएक और चालक दल के सदस्य एक ही लाइन में एक कब्जा कर लेते हैं। जांचें कि दोनों के लिए पर्याप्त शुल्क उपलब्ध है या नहीं।",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "खिलाड़ी 1 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nअगले रक्षा को देखते हुए लाइन लोड और गड्ढे की निगरानी करें। अप्रचलित कब्जे अन्य खतरों को अनदेखा करते हैं।"
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "खिलाड़ी 1 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nअगले रक्षा को देखते हुए लाइन लोड और गड्ढे की निगरानी करें। अप्रचलित कब्जे अन्य खतरों को अनदेखा करते हैं।",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "खिलाड़ी 2 · जहाज़ की मरम्मत करें, अधिकतम पाँच अंक\nइस चाल से टीम का लक्ष्य पूरा हो जाएगा। खिलाड़ी 1 और 2 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -428,7 +434,8 @@
         "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "البقاء على قيد الحياة تسع موجات معا. شحن الممرات ، واعتراض التهديدات وإصلاح الهيكل المشترك.",
         "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "اللاعب 1 · جهّز اعتراضًا في المسار 🌙\nإصطفوا في الطابور في ممر القمر يحتاج إلى شحنة مخزنة لإيقاف تهديد قادم.",
         "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "اللاعب 2 · جهّز اعتراضًا في المسار 🌙\nيقوم أحد أفراد الطاقم الآخرين بالوقوف في الطوابير في نفس الممر. تحقق مما إذا كانت هناك رسوم كافية متاحة لكليهما.",
-        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "اللاعب 1 · جهّز اعتراضًا في المسار 🌙\nصف الدفاع التالي أثناء مشاهدة شحن الممر والهيكل. الاعتراضات الضائعة تترك تهديدات أخرى مكشوفة."
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "اللاعب 1 · جهّز اعتراضًا في المسار 🌙\nصف الدفاع التالي أثناء مشاهدة شحن الممر والهيكل. الاعتراضات الضائعة تترك تهديدات أخرى مكشوفة.",
+        "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together.": "اللاعب 2 · أصلح الهيكل حتى خمس نقاط\nسيحقق الفريق هدفه المشترك بهذه الحركة. سيفوز اللاعبون 1 و2 معًا."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -2479,8 +2486,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.",
-        "move": null
+        "text": "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull."
       },
       {
         "text": "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.",
@@ -2499,6 +2505,82 @@
         "move": {
           "index": 3
         }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 4
+        }
+      },
+      {
+        "move": {
+          "index": 4
+        }
+      },
+      {
+        "move": {
+          "index": 4
+        }
+      },
+      {
+        "move": {
+          "index": 6
+        }
+      },
+      {
+        "move": {
+          "index": 6
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 6
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 6
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 6
+        },
+        "text": "Player 2 · Repair the hull, up to five\nThis will complete the team’s objective. Players 1 and 2 will win together."
       }
     ]
   }

@@ -5,7 +5,8 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Beat the dealer without going above twenty-one. Finish the session with the highest chip total."
+        "text": "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.",
+        "move": null
       },
       {
         "text": "Start the six-deck game. Players place their wagers before the hand is dealt.",
@@ -28,6 +29,275 @@
           "kind": "bet",
           "amount": 25
         }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 100
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 100
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "hit"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 100
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 100
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "hit"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "text": "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.",
+        "move": {
+          "kind": "next"
+        }
       }
     ]
   },
@@ -36,43 +306,50 @@
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "Golpear al distribuidor sin ir por encima de veintiuno. Terminar la sesión con el total de chip más alto.",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "Comience el juego de seis pisos. Los jugadores colocan sus apuestas antes de que la mano se reparta.",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "El primer jugador apuesta veinticinco. La apuesta fija la cantidad en riesgo para esta mano.",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "El segundo jugador también apuesta veinticinco. Una vez que las apuestas están dentro, cada jugador puede comparar sus propias cartas con la carta expuesta del crupier."
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "El segundo jugador también apuesta veinticinco. Una vez que las apuestas están dentro, cada jugador puede comparar sus propias cartas con la carta expuesta del crupier.",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "Clasificación final. Después de la décima ronda, los chips restantes deciden el ganador. Los saldos serán 470 y 640. Esta jugada dará la victoria a P2."
     },
     "fr": {
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "Battre le croupier sans dépasser 21. Terminer la session avec le plus haut total de puces.",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "Commencez le jeu à six étages. Les joueurs placent leurs paris avant que la main soit traitée.",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "Le premier joueur a vingt-cinq places. Le pari fixe le montant à risque pour cette main.",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "Le deuxième joueur a également vingt-cinq places. Une fois les paris entrés, chaque joueur peut comparer ses propres cartes avec la carte exposée du croupier."
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "Le deuxième joueur a également vingt-cinq places. Une fois les paris entrés, chaque joueur peut comparer ses propres cartes avec la carte exposée du croupier.",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "Classement final. Après le dixième tour, les jetons restants décident du gagnant. Les soldes seront de 470 et 640. Ce coup donnera la victoire à P2."
     },
     "de": {
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "Schlagen Sie den Dealer, ohne über einundzwanzig. Beenden Sie die Sitzung mit dem höchsten Chip insgesamt.",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "Starten Sie das Sechsdeck-Spiel. Spieler setzen ihre Einsätze, bevor die Hand ausgeteilt wird.",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "Der erste Spieler setzt 25 Einsätze. Die Wette setzt den Risikobetrag für diese Hand fest.",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "Der zweite Spieler setzt auch fünfundzwanzig. Sobald die Wetten sind in, jeder Spieler kann ihre eigenen Karten mit der Karten des Gebers ausgesetzt vergleichen."
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "Der zweite Spieler setzt auch fünfundzwanzig. Sobald die Wetten sind in, jeder Spieler kann ihre eigenen Karten mit der Karten des Gebers ausgesetzt vergleichen.",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "Endstand. Nach der zehnten Runde entscheiden die restlichen Chips über den Sieger. Die Salden werden 470 und 640 betragen. Mit diesem Zug gewinnt P2."
     },
     "pt": {
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "Bata no concessionário sem ir acima de vinte e um. Termine a sessão com o total de chips mais alto.",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "Comece o jogo de seis andares. Os jogadores colocam suas apostas antes que a mão seja distribuída.",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "O primeiro jogador aposta vinte e cinco. A aposta corrige o montante em risco para esta mão.",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "O segundo jogador também aposta vinte e cinco. Uma vez que as apostas estão dentro, cada jogador pode comparar suas próprias cartas com a carta exposta do revendedor."
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "O segundo jogador também aposta vinte e cinco. Uma vez que as apostas estão dentro, cada jogador pode comparar suas próprias cartas com a carta exposta do revendedor.",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "Classificação final. Após a décima rodada, os chips restantes decidir o vencedor. Os saldos serão 470 e 640. Esta jogada dará a vitória a P2."
     },
     "zh": {
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "击败交易商,不超越21,用最高芯片总数结束会议。",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "开始六面棋游戏。 玩家在手手处理之前先下注。",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "第一个玩家赌25,赌注确定这只手的风险金额",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "第二个玩家也赌25次。一旦赌注者进入,每个玩家都可以把自己的牌牌与交易商的牌牌比较。"
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "第二个玩家也赌25次。一旦赌注者进入,每个玩家都可以把自己的牌牌与交易商的牌牌比较。",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "最终排名. 第十轮之后,剩下的芯片决定胜者,余额为470和640。 这一步将让 P2 获胜。"
     },
     "hi": {
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "डीलर पर बिना 25-2 जाने के. उच्च चिप कुल के साथ सत्र समाप्त करें.",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "छही पांची खेल प्रारंभ करें. हाथ बढ़ाने से पहले खिलाड़ी उनके ट्रेड को स्थान दें.",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "प्रथम खिलाड़ी स्तम्भ 25- 25. इस हाथ के लिए योग सुधार.",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "द्वितीय खिलाड़ी 25 बार भी होंगे. जब एक बार जो टिकटर्स हैं, प्रत्येक खिलाड़ी अपने कार्ड के साथ डीलर कार्ड की तुलना कर सकता है."
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "द्वितीय खिलाड़ी 25 बार भी होंगे. जब एक बार जो टिकटर्स हैं, प्रत्येक खिलाड़ी अपने कार्ड के साथ डीलर कार्ड की तुलना कर सकता है.",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "अंतिम स्थान. दसवें दौर के बाद, शेष चिप विजेता का निर्णय करती है । इस चाल से P2 जीतेंगे।"
     },
     "ar": {
       "Beat the dealer without going above twenty-one. Finish the session with the highest chip total.": "فاز تاجر دون تجاوز واحد وعشرين. الانتهاء من الدورة مع أعلى مجموع رقاقة.",
       "Start the six-deck game. Players place their wagers before the hand is dealt.": "ابدأ لعبة الستة طوابق. يضع اللاعبون رهاناتهم قبل توزيع اليد.",
       "The first player stakes twenty-five. The wager fixes the amount at risk for this hand.": "اللاعب الأول يراهن على خمسة وعشرين. الرهان يحدد المبلغ المعرض للخطر لهذه اليد.",
-      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "اللاعب الثاني أيضاً يراهن على خمسة وعشرين. بمجرد أن تدخل الرهانات ، يمكن لكل لاعب مقارنة بطاقاته الخاصة مع بطاقة الموزع المكشوفة."
+      "The second player also stakes twenty-five. Once the wagers are in, each player can compare their own cards with the dealer's exposed card.": "اللاعب الثاني أيضاً يراهن على خمسة وعشرين. بمجرد أن تدخل الرهانات ، يمكن لكل لاعب مقارنة بطاقاته الخاصة مع بطاقة الموزع المكشوفة.",
+      "Final standings. After the tenth round, the remaining chips decide the winner. The balances will be 470 and 640. This move will give P2 the win.": "الترتيب النهائي. بعد الجولة العاشرة ، تقرر الرقائق المتبقية الفائز. ستكون الأرصدة 470 و 640. ستمنح هذه الحركة الفوز لـ P2."
     }
   }
 }

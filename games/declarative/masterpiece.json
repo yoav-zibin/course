@@ -2341,7 +2341,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "اللاعب 1 · زايد بمبلغ 1. محاولة عملة واحدة في محاولة لشراء الكثير بثمن بخس. قد تختلف التقديرات المعروضة من قيمتها الخفية.",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "اللاعب 2 · زايد بمبلغ 1. يجب على مقدم العرض الآخر أن يقرر بشكل مستقل. بمجرد الكشف عن العطاءات ، قارن السعر المدفوع بالقيمة الفعلية للعمل. القطعة 1 من نصيب P1. دفع 1 · القيمة الفعلية 3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "اللاعب 1 · زايد بمبلغ 0. بعد كل القطع تشكل العملات المتبقية مضافًا إليها القيم الحقيقية المكتسبة نتيجتك؛ تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز."
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "اللاعب 1 · زايد بمبلغ 0. بعد كل القطع تشكل العملات المتبقية مضافًا إليها القيم الحقيقية المكتسبة نتيجتك؛ تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "المزايدة على اللوحة النهائية. إن تقييم المجموعتين سيعطي اللاعب 1 تقدمًا بعشر نقاط. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "bid_amount": "زايد بمبلغ {amount}",
@@ -2392,7 +2393,8 @@
         "How to play": "So wird gespielt",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Spieler 1 · 1 bieten. Bieten Sie eine Münze, um zu versuchen, das Los billig zu kaufen. Die angezeigte Schätzung kann von seinem versteckten Wert abweichen.",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Spieler 2 · 1 bieten. Der andere Bieter muss unabhängig entscheiden. Sobald Gebote offenbart werden, vergleichen Sie den Preis bezahlt mit dem tatsächlichen Wert der Arbeit. Los 1 geht an P1. 1 bezahlt · Wert 3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Spieler 1 · 0 bieten. Nach allen Losen bilden die übrigen Münzen plus die gewonnenen wahren Werte deine Punktzahl; die höchste gewinnt; bei Gleichstand teilen sich die Spieler den Sieg."
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Spieler 1 · 0 bieten. Nach allen Losen bilden die übrigen Münzen plus die gewonnenen wahren Werte deine Punktzahl; die höchste gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "Bieten Sie auf dem letzten Gemälde. Valuing die beiden Sammlungen geben Spieler 1 eine zehn-Punkte-Leitung. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bid_amount": "{amount} bieten",
@@ -2443,7 +2445,8 @@
         "How to play": "Cómo jugar",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Jugador 1 · Pujar 1. La estimación mostrada puede diferir de su valor oculto.",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Jugador 2 · Pujar 1. El otro postor debe decidir independientemente. Una vez que se revelen las ofertas, compare el precio pagado con el valor real del trabajo. El lote 1 es para P1. Pagó 1 · Valor real 3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Jugador 1 · Pujar 0. Tras todos los lotes, las monedas restantes más los valores reales ganados forman tu puntuación; gana la más alta; los empates comparten la victoria."
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Jugador 1 · Pujar 0. Tras todos los lotes, las monedas restantes más los valores reales ganados forman tu puntuación; gana la más alta; los empates comparten la victoria.",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "La valoración de las dos colecciones dará al jugador 1 una ventaja de diez puntos. El jugador 1 ganará."
       },
       "client_strings": {
         "bid_amount": "Pujar {amount}",
@@ -2494,7 +2497,8 @@
         "How to play": "Comment jouer",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Joueur 1 · Enchérir 1. Offrez une pièce pour essayer d'acheter le lot à bon marché. L'estimation affichée peut différer de sa valeur cachée.",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Joueur 2 · Enchérir 1. L'autre soumissionnaire doit décider de façon indépendante. Une fois les offres révélées, comparez le prix payé avec la valeur réelle du travail. Lot 1 adjugé à P1. Payé 1 · Valeur réelle 3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Joueur 1 · Enchérir 0. Après tous les lots, les pièces restantes plus les vraies valeurs gagnées forment votre score ; le meilleur score gagne ; les égalités partagent la victoire."
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Joueur 1 · Enchérir 0. Après tous les lots, les pièces restantes plus les vraies valeurs gagnées forment votre score ; le meilleur score gagne ; les égalités partagent la victoire.",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "Enchérir sur la peinture finale. Valoriser les deux collections donnera au joueur 1 une avance de dix points. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bid_amount": "Enchérir {amount}",
@@ -2545,7 +2549,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "खिलाड़ी 1 · 1 की बोली. यह अनुमान शायद उसके गुप्त मूल्य से भिन्‍न हो ।",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "खिलाड़ी 2 · 1 की बोली. दूसरे आदेश - पालनकर्ता को स्वतंत्र रूप से निर्णय करना चाहिए । लॉट 1 P1 को मिला. भुगतान 1 · असली मूल्य 3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "खिलाड़ी 1 · 0 की बोली. सब लॉट के बाद बचे सिक्के और जीते असली मूल्य आपका स्कोर बनाते हैं; सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।"
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "खिलाड़ी 1 · 0 की बोली. सब लॉट के बाद बचे सिक्के और जीते असली मूल्य आपका स्कोर बनाते हैं; सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "अंतिम पेंटिंग पर बटी. दो संग्रहों को बनाने से खिलाड़ी 1 दस बिन्दुओं का नेतृत्व करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "bid_amount": "{amount} की बोली",
@@ -2596,7 +2601,8 @@
         "How to play": "Como jogar",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Jogador 1 · Licitar 1. Ofereça uma moeda para tentar comprar o lote barato. A estimativa mostrada pode diferir do seu valor oculto.",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Jogador 2 · Licitar 1. O outro licitante deve decidir independentemente. Uma vez que as propostas são reveladas, comparar o preço pago com o valor real do trabalho. P1 leva o lote 1. Pagou 1 · Valor real 3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Jogador 1 · Licitar 0. Depois de todos os lotes, as moedas restantes mais os valores reais ganhos formam a pontuação; ganha a mais alta; os empates partilham a vitória."
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Jogador 1 · Licitar 0. Depois de todos os lotes, as moedas restantes mais os valores reais ganhos formam a pontuação; ganha a mais alta; os empates partilham a vitória.",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "Avaliando as duas coleções dará ao Jogador 1 uma vantagem de dez pontos. O Jogador 1 vai ganhar."
       },
       "client_strings": {
         "bid_amount": "Licitar {amount}",
@@ -2647,7 +2653,8 @@
         "How to play": "玩法",
         "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "玩家 1 · 出价 1. 竞价一硬币以廉价购买批发价。 显示的估算值可能与隐藏的值不同 。",
         "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "玩家 2 · 出价 1. 其它投标人必须独立决定。 一旦投标被披露,将支付的价格与工程的实际价值进行比较。 第1件由P1拍得. 成交价1 · 实际价值3.",
-        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "玩家 1 · 出价 0. 所有拍卖品结束后，剩余硬币加上赢得的真实价值就是你的得分；得分最高者获胜；平局时共同获胜。"
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "玩家 1 · 出价 0. 所有拍卖品结束后，剩余硬币加上赢得的真实价值就是你的得分；得分最高者获胜；平局时共同获胜。",
+        "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win.": "赌最后一幅画, 将这两幅收藏的价值 给予玩家一号10分领先, 玩家一号会赢"
       },
       "client_strings": {
         "bid_amount": "出价 {amount}",
@@ -2696,22 +2703,68 @@
         "text": "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value."
       },
       {
-        "text": "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.",
+        "move": {
+          "bid": 1
+        },
+        "text": "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value."
+      },
+      {
+        "move": {
+          "bid": 1
+        },
+        "text": "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3."
+      },
+      {
+        "move": {
+          "bid": 0
+        },
+        "text": "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win."
+      },
+      {
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.",
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
         "move": {
           "bid": 0
         }
+      },
+      {
+        "move": {
+          "bid": 0
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        },
+        "text": "Bid on the final painting. Valuing the two collections will give Player 1 a ten-point lead. Player 1 will win."
       }
     ]
   }

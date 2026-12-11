@@ -2443,7 +2443,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "Juego clásico de robar y descartar para dos jugadores: forma la mejor mano de un solo palo y persigue el blitz de 31.",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "Jugador 1 · Robar carta (quedan 45). Dibuja antes de desechar para que puedas comparar los posibles totales del mismo traje. El mejor palo single cuenta, no las tres cartas juntas. Puntuación 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "Jugador 1 · Jugar 2♦. Deseche el dos de diamantes. Una carta baja en un traje diferente contribuye poco al total de traje más fuerte.",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Jugador 2 · Tomar 2♦. En tu turno, toma la carta superior del mazo o de la pila de descartes y luego descarta una carta. Puntuación 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Jugador 2 · Tomar 2♦. En tu turno, toma la carta superior del mazo o de la pila de descartes y luego descarta una carta. Puntuación 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "Deseche el dos de corazones después del golpe. Las manos restantes anotarán 15 y 28. Jugador 2 ganará."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -2565,7 +2566,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "Jeu classique de pioche et de défausse pour deux joueurs : formez la meilleure main d'une seule couleur et visez le blitz de 31.",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "Joueur 1 · Piocher une carte (45 restantes). Dessinez avant de jeter pour que vous puissiez comparer les totaux possibles de même combinaison. Le meilleur costume compte, pas les trois cartes ensemble. Score 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "Joueur 1 · Jouer 2♦. Jetez les deux diamants. Une carte basse en costume différent contribue peu au total le plus fort.",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Joueur 2 · Prendre 2♦. À votre tour, prenez la carte du dessus de la pioche ou de la défausse, puis défaussez une carte. Score 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Joueur 2 · Prendre 2♦. À votre tour, prenez la carte du dessus de la pioche ou de la défausse, puis défaussez une carte. Score 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "Jetez les deux cœurs après le coup. Les autres mains marqueront 15 et 28. Le joueur 2 gagnera."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -2687,7 +2689,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "Klassisches Zieh- und Ablegespiel für zwei Spieler: Bilde die beste Hand aus einer Farbe und jage den Blitz mit 31.",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "Spieler 1 · Karte ziehen (45 übrig). Ziehen Sie vor dem Abwerfen, so dass Sie die möglichen gleichen Anzug-Gesamtsummen vergleichen können. Die beste Einzelfarbe zählt, nicht alle drei Karten zusammen. Punktestand 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "Spieler 1 · 2♦ spielen. Verwerfen Sie die Diamanten zwei. Eine niedrige Karte in einer anderen Farbe trägt wenig zur stärksten Farbe insgesamt.",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Spieler 2 · 2♦ nehmen. Nimm in deinem Zug die oberste Karte vom Stapel oder vom Ablagestapel und lege dann eine Karte ab. Punktestand 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Spieler 2 · 2♦ nehmen. Nimm in deinem Zug die oberste Karte vom Stapel oder vom Ablagestapel und lege dann eine Karte ab. Punktestand 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "Verwerfen Sie die Herzen nach dem Klopfen. Die restlichen Hände werden 15 und 28. Spieler 2 gewinnen."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -2809,7 +2812,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "Jogo clássico de comprar e descartar para dois jogadores: forme a melhor mão de um só naipe e persiga o blitz de 31.",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "Jogador 1 · Comprar carta (restam 45). Desenhar antes de descartar para que você possa comparar os possíveis totais do mesmo fato. O melhor terno único conta, não todos os três cartões juntos. Pontuação 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "Jogador 1 · Jogar 2♦. Descarte o dois de diamantes. Uma carta baixa em um terno diferente contribui pouco para o total de terno mais forte.",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Jogador 2 · Pegar 2♦. No seu turno, pegue a carta do topo do monte ou da pilha de descartes e depois descarte uma carta. Pontuação 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "Jogador 2 · Pegar 2♦. No seu turno, pegue a carta do topo do monte ou da pilha de descartes e depois descarte uma carta. Pontuação 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "Descarte o dois de corações depois do batimento. As mãos restantes marcarão 15 e 28. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -2931,7 +2935,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "经典的双人摸牌弃牌游戏：组成同一花色中点数最高的牌型，追逐 31 点闪电牌。",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "玩家 1 · 抽一张牌（剩余 45 张）. 在丢弃前绘制, 这样您就可以比较可能相同的西装总数。 最好的单套西装计数, 不是全部三个牌一起。 得分 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "玩家 1 · 打出 2♦. 丢弃钻石的两张。 不同的西装的低卡对最强的西装的总数贡献甚微。",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "玩家 2 · 拿取 2♦. 轮到你时，从牌堆或弃牌堆顶拿一张牌，再弃一张牌。 得分 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "玩家 2 · 拿取 2♦. 轮到你时，从牌堆或弃牌堆顶拿一张牌，再弃一张牌。 得分 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "敲响后丢弃红心 2 。 其余的手将得15分和28分 。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -3053,7 +3058,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "दो खिलाड़ियों के लिए पत्ता लेने और फेंकने का क्लासिक खेल: एक ही रंग का सबसे अच्छा हाथ बनाएँ और 31 के ब्लिट्ज़ का पीछा करें।",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "खिलाड़ी 1 · एक पत्ता खींचें (45 बचे). नष्ट करने से पहले ड्रा करें ताकि आप संभव कुल तुलना कर सकें. सबसे अच्छा एकल सूट गिनती, सभी तीन कार्ड एक साथ नहीं. स्कोर 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "खिलाड़ी 1 · 2♦ खेलें. ईंट का दुक्का फेंक दें. एक अलग सूट में एक कम कार्ड में थोड़ा सा मजबूत सूट को कुल में मदद करता है.",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "खिलाड़ी 2 · 2♦ लें. अपनी बारी में गड्डी या फेंके गए पत्तों के ढेर से ऊपर का पत्ता उठाएँ, फिर एक पत्ता फेंकें। स्कोर 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "खिलाड़ी 2 · 2♦ लें. अपनी बारी में गड्डी या फेंके गए पत्तों के ढेर से ऊपर का पत्ता उठाएँ, फिर एक पत्ता फेंकें। स्कोर 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "दस्तक के बाद दो दिलों को निकाल दो. शेष हाथ अंक 15 और 28. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -3175,7 +3181,8 @@
         "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31.": "لعبة سحب وتخلص كلاسيكية للاعبين: كوّن أفضل يد من لون واحد وطارد بليتز 31.",
         "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.": "اللاعب 1 · اسحب ورقة (متبقي 45). ارسم قبل التجاهل حتى تتمكن من مقارنة إجماليات نفس البدلة المحتملة. أفضل عدد الدعاوى الفردية ، وليس كل البطاقات الثلاث معا. النتيجة 12 · 10.",
         "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.": "اللاعب 1 · العب 2♦. تخلص من الماستين. بطاقة منخفضة في بدلة مختلفة تساهم قليلا إلى مجموع الدعوى أقوى.",
-        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "اللاعب 2 · خذ 2♦. في دورك، خذ البطاقة العليا من الكومة أو من كومة المهملات، ثم تخلص من بطاقة. النتيجة 12 · 12."
+        "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.": "اللاعب 2 · خذ 2♦. في دورك، خذ البطاقة العليا من الكومة أو من كومة المهملات، ثم تخلص من بطاقة. النتيجة 12 · 12.",
+        "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win.": "تجاهل اثنين من القلوب بعد قرع. سوف الأيدي المتبقية يسجل 15 و 28. لاعب 2 سيفوز."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -3467,25 +3474,133 @@
         "text": "A classic draw-and-discard card game for two players: build the best hand of one suit, knock when it is strong, and chase the blitz of 31."
       },
       {
-        "text": "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10.",
+        "move": {
+          "action": "draw",
+          "source": "stock"
+        },
+        "text": "Player 1 · Draw a card (45 left). Draw before discarding so you can compare the possible same-suit totals. The best single suit counts, not all three cards together. Score 12 · 10."
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "2D"
+        },
+        "text": "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total."
+      },
+      {
+        "move": {
+          "action": "draw",
+          "source": "discard"
+        },
+        "text": "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12."
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "source": "discard"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "AH"
+        }
+      },
+      {
         "move": {
           "action": "draw",
           "source": "stock"
         }
       },
       {
-        "text": "Player 1 · Play 2♦. Discard the two of diamonds. A low card in a different suit contributes little to the strongest suit total.",
         "move": {
           "action": "discard",
           "card": "2D"
         }
       },
       {
-        "text": "Player 2 · Take 2♦. On your turn, take the top card of the stock or the discard pile, then discard one card. Score 12 · 12.",
+        "move": {
+          "action": "draw",
+          "source": "stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "3S"
+        }
+      },
+      {
         "move": {
           "action": "draw",
           "source": "discard"
         }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "source": "stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "source": "discard"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "source": "stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "action": "knock"
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "source": "stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "2H"
+        },
+        "text": "Discard the two of hearts after the knock. The remaining hands will score 15 and 28. Player 2 will win."
       }
     ]
   }

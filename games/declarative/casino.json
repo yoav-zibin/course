@@ -3927,7 +3927,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "Puntúa 3 puntos por la mayoría de cartas, 1 por la mayoría de picas, 1 por cada as, 2 por el diez de diamantes, 1 por el dos de picas y 1 por cada barrida: una captura que vacía la mesa.",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "Jugador 2 · 7S → 2S + 5C. Los dos y cinco suman siete, así que jugar el siete de picas los captura a ambos en un turno. P2 jugó 7♠ y tomó 3 cartas.",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "Jugador 1 · Jugar K♣ → K♦ → Capturar. El rey en su lugar captura por rango. Las cartas faciales toman una carta cara a juego, sin añadir números de cartas juntos. P1 jugó K♣ y tomó 2 cartas.",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Jugador 2 · Jugar K♠ → Arrastrar. Juega una carta por turno: captura cartas de la mesa, construye o arrastra la carta a la mesa."
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Jugador 2 · Jugar K♠ → Arrastrar. Juega una carta por turno: captura cartas de la mesa, construye o arrastra la carta a la mesa.",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "Juega el cuatro de diamantes y recoger el cuatro de tréboles. La puntuación de todas las cartas capturadas dará al jugador 1 nueve puntos. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Casino",
@@ -4015,7 +4016,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "Marquez 3 points pour le plus de cartes, 1 pour le plus de piques, 1 par as, 2 pour le dix de carreau, 1 pour le deux de pique et 1 par balayage : une capture qui vide la table.",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "Joueur 2 · 7S → 2S + 5C. Les deux et cinq se joignent à sept, alors jouer les sept de piques les capture tous les deux à un tour. P2 a joué 7♠ et pris 3 cartes.",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "Joueur 1 · Jouer K♣ → K♦ → Capturer. Le roi capture plutôt par rang. Les cartes faciales prennent une carte faciale correspondante, sans ajouter de cartes numériques ensemble. P1 a joué K♣ et pris 2 cartes.",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Joueur 2 · Jouer K♠ → Traîner. Jouez une carte par tour : capturez des cartes de la table, construisez, ou traînez la carte sur la table."
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Joueur 2 · Jouer K♠ → Traîner. Jouez une carte par tour : capturez des cartes de la table, construisez, ou traînez la carte sur la table.",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "Jouez le quatre de diamants et collectez le quatre de clubs. La notation de toutes les cartes capturées donnera au joueur 1 neuf points. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Casino",
@@ -4103,7 +4105,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "Punkte 3 Punkte für die meisten Karten, 1 für die meisten Pik, 1 für jedes Ass, 2 für die Karo-Zehn, 1 für die Pik-Zwei und 1 für jede Kehrung - ein Fang, der den Tisch leert.",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "Spieler 2 · 7S → 2S + 5C. Die zwei und fünf addieren sich zu sieben, so dass das Spielen der Pik-Sieben fängt sie beide in einer Runde. P2 spielte 7♠ und nahm 3 Karten.",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "Spieler 1 · K♣ spielen → K♦ → Fangen. Der König fängt stattdessen nach Rang. Gesichtskarten nehmen eine passende Gesichtskarte, ohne Zahlenkarten zusammen hinzuzufügen. P1 spielte K♣ und nahm 2 Karten.",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Spieler 2 · K♠ spielen → Ablegen. Spiele in jedem Zug eine Karte: Fange Tischkarten, baue oder lege die Karte auf den Tisch ab."
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Spieler 2 · K♠ spielen → Ablegen. Spiele in jedem Zug eine Karte: Fange Tischkarten, baue oder lege die Karte auf den Tisch ab.",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "Spielen Sie die vier Diamanten und sammeln Sie die vier Vereine. Scoring alle gefangenen Karten geben Spieler 1 neun Punkte. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Casino",
@@ -4191,7 +4194,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "Pontue 3 pontos pela maioria de cartas, 1 pela maioria de espadas, 1 por cada ás, 2 pelo dez de ouros, 1 pelo dois de espadas e 1 por cada varredura: uma captura que limpa a mesa.",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "Jogador 2 · 7S → 2S + 5C. Os dois e cinco somam até sete, então jogar o sete de espadas captura-los ambos em uma volta. P2 jogou 7♠ e pegou 3 cartas.",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "Jogador 1 · Jogar K♣ → K♦ → Capturar. O rei em vez disso captura por ranking. Cartões rosto pegar uma carta face correspondente, sem adicionar cartões número juntos. P1 jogou K♣ e pegou 2 cartas.",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Jogador 2 · Jogar K♠ → Arrastar. Jogue uma carta por vez: capture cartas da mesa, construa ou arraste a carta para a mesa."
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "Jogador 2 · Jogar K♠ → Arrastar. Jogue uma carta por vez: capture cartas da mesa, construa ou arraste a carta para a mesa.",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "Jogue o quatro de diamantes e recolha o quatro de paus. Marcando todas as cartas capturadas dará ao jogador 1 nove pontos. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Casino",
@@ -4279,7 +4283,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "牌最多得3分，黑桃最多得1分，每张A得1分，方块10得2分，黑桃2得1分，每次清台得1分——清台即把桌面清空的捕捉。",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "玩家 2 · 7S → 2S + 5C. 黑桃七一一一一捕捉到他们 黑桃五一一捕捉到他们 P2 打出 7♠，收走 3 张牌。",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "玩家 1 · 打出 K♣ → K♦ → 捕捉. 国王则按职衔抓捕。 脸牌要用相配的脸卡, 而不是加码卡。 P1 打出 K♣，收走 2 张牌。",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "玩家 2 · 打出 K♠ → 闲置. 每回合打出一张牌：捕捉桌面牌、筑堆，或把牌闲置放到桌上。"
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "玩家 2 · 打出 K♠ → 闲置. 每回合打出一张牌：捕捉桌面牌、筑堆，或把牌闲置放到桌上。",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "播放方块 4 并收集梅花 4 。 将所有捕获的卡片分数都给玩家 19 点。 玩家 1 将赢 。"
       },
       "client_strings": {
         "title": "卡西诺",
@@ -4367,7 +4372,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "सबसे ज़्यादा पत्तों के लिए 3 अंक, सबसे ज़्यादा हुकुम के लिए 1, प्रत्येक इक्के के लिए 1, ईंट के दहले के लिए 2, हुकुम की दुक्की के लिए 1 और प्रत्येक सफ़ाये के लिए 1 अंक पाओ - सफ़ाया वह पकड़ है जो मेज़ खाली कर दे।",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "खिलाड़ी 2 · 7S → 2S + 5C. इसलिए जब वे दोनों एक - दूसरे से मिलते हैं, तो वे उनका सामना करने के लिए उन्हें तैयार रहते हैं । P2 ने 7♠ खेलकर 3 पत्ते लिए।",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "खिलाड़ी 1 · K♣ खेलो → K♦ → पकड़ें. राजा, पद से पकड़ने के बजाय एक - दूसरे के साथ जोड़ता है । P1 ने K♣ खेलकर 2 पत्ते लिए।",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "खिलाड़ी 2 · K♠ खेलो → ट्रेल. हर बारी में एक पत्ता खेलो: मेज़ के पत्ते पकड़ो, ढेर बनाओ, या पत्ता मेज़ पर ट्रेल कर दो।"
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "खिलाड़ी 2 · K♠ खेलो → ट्रेल. हर बारी में एक पत्ता खेलो: मेज़ के पत्ते पकड़ो, ढेर बनाओ, या पत्ता मेज़ पर ट्रेल कर दो।",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "ईंट का चव्वा खेलें और चिड़ी का चव्वा समेटने पर सभी कार्डस् 1 अंक देगा."
       },
       "client_strings": {
         "title": "कैसीनो",
@@ -4455,7 +4461,8 @@
         "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table.": "سجّل 3 نقاط لأكثر الأوراق، و1 لأكثر البستوني، و1 لكل آص، و2 لعشرة الديناري، و1 لاثنين البستوني، و1 لكل كنسة - وهي التقاط يفرغ الطاولة.",
         "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.": "اللاعب 2 · 7S → 2S + 5C. واثنان وخمسة جمع سبعة، حتى لعب سبعة البستوني يلتقط لهم على حد سواء في منعطف واحد. لعب P2 البطاقة 7♠ وأخذ 3 بطاقات.",
         "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.": "اللاعب 1 · العب K♣ → K♦ → التقاط. بدلا من ذلك يلتقط الملك حسب الرتبة. بطاقات الوجه تأخذ بطاقة وجه مطابقة ، دون إضافة بطاقات أرقام معا. لعب P1 البطاقة K♣ وأخذ 2 بطاقات.",
-        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "اللاعب 2 · العب K♠ → إفلات. العب ورقة واحدة في كل دور: التقط أوراق الطاولة، أو ابنِ، أو أفلت الورقة على الطاولة."
+        "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.": "اللاعب 2 · العب K♠ → إفلات. العب ورقة واحدة في كل دور: التقط أوراق الطاولة، أو ابنِ، أو أفلت الورقة على الطاولة.",
+        "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win.": "لعب أربعة من الماس وجمع أربعة من الأندية. سوف يسجل جميع البطاقات التي تم التقاطها تعطي لاعب 1 تسع نقاط. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "كازينو",
@@ -4684,7 +4691,6 @@
         "text": "Score 3 points for most cards, 1 for most spades, 1 for each ace, 2 for the ten of diamonds, 1 for the two of spades and 1 for each sweep - a capture that clears the table."
       },
       {
-        "text": "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards.",
         "move": {
           "action": "capture",
           "card": "7S",
@@ -4692,24 +4698,367 @@
             "2S",
             "5C"
           ]
-        }
+        },
+        "text": "Player 2 · 7S → 2S + 5C. The two and five add up to seven, so playing the seven of spades captures them both in one turn. P2 played 7♠ and took 3 cards."
       },
       {
-        "text": "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards.",
         "move": {
           "action": "capture",
           "card": "KC",
           "cards": [
             "KD"
           ]
-        }
+        },
+        "text": "Player 1 · Play K♣ → K♦ → Capture. The king instead captures by rank. Face cards take a matching face card, without adding number cards together. P1 played K♣ and took 2 cards."
       },
       {
-        "text": "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table.",
         "move": {
           "action": "trail",
           "card": "KS"
+        },
+        "text": "Player 2 · Play K♠ → Trail. Play one card each turn: capture table cards, build, or trail the card onto the table."
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "JH"
         }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "8D",
+          "cards": [
+            "3C",
+            "5D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "6H",
+          "cards": [
+            "6D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "QD",
+          "cards": [
+            "QC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "action": "build",
+          "card": "5H",
+          "cards": [
+            "4S"
+          ],
+          "value": 9
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "9D",
+          "builds": [
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "JC",
+          "cards": [
+            "JH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "7C",
+          "cards": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "AD",
+          "cards": [
+            "AC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "9S",
+          "cards": [
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "6C",
+          "cards": [
+            "6S",
+            "2H",
+            "4H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "10S",
+          "cards": [
+            "10D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "action": "build",
+          "card": "8C",
+          "cards": [
+            "2C"
+          ],
+          "value": 10
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "10C",
+          "builds": [
+            2
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "action": "build",
+          "card": "5S",
+          "cards": [
+            "3S"
+          ],
+          "value": 8
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "8H",
+          "builds": [
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "JS",
+          "cards": [
+            "JD"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "QS",
+          "cards": [
+            "QH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "10H",
+          "cards": [
+            "3H",
+            "7H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "3D",
+          "cards": [
+            "AH",
+            "2D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "KH",
+          "cards": [
+            "KS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "trail",
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "action": "capture",
+          "card": "4D",
+          "cards": [
+            "4C"
+          ]
+        },
+        "text": "Play the four of diamonds and collect the four of clubs. Scoring all captured cards will give Player 1 nine points. Player 1 will win."
       }
     ]
   }

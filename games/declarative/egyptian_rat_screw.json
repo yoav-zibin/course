@@ -2202,7 +2202,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Jugador 1 · Voltear carta. Voltea la siguiente carta sobre el montón común. Sigue observando las filas mientras aterrizan porque los patrones de coincidencia se pueden abofetear. Intentos · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Jugador 2 · Voltear carta. Una carta de cara comienza un desafío. El siguiente jugador ahora tiene un número limitado de oportunidades de responder. Intentos · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Jugador 2 · Voltear carta. Golpea una combinación válida para llevarte la pila.",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Jugador 1 · Golpear la pila. Golpea una combinación válida para llevarte la pila."
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "Abofetea el montón en el patrón de puntuación. Se asegurará las cartas necesarias para ganar. El jugador 2 ganará."
       },
       "client_strings": {
         "title": "Rata egipcia",
@@ -2250,7 +2250,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Joueur 1 · Retourner une carte. Déposez la carte suivante sur la pile commune. Continuez à regarder les rangs à mesure qu'ils atterrissent parce que les modèles correspondants peuvent être giflés. Essais restants · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Joueur 2 · Retourner une carte. Une carte faciale lance un défi. Le joueur suivant a maintenant un nombre limité de chances de répondre. Essais restants · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Joueur 2 · Retourner une carte. Tapez sur un motif valable pour prendre la pile.",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Joueur 1 · Taper sur la pile. Tapez sur un motif valable pour prendre la pile."
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "La pile est en place au pointage. Elle permet de sécuriser les cartes nécessaires pour gagner. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Bataille égyptienne",
@@ -2298,7 +2298,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Spieler 1 · Karte aufdecken. Drehen Sie die nächste Karte auf den gemeinsamen Stapel. Achten Sie weiterhin auf die Ränge, während sie landen, weil passende Muster geohrfeigt werden können. Versuche übrig · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Spieler 2 · Karte aufdecken. Eine Gesichtskarte beginnt eine Herausforderung. Der folgende Spieler hat jetzt eine begrenzte Anzahl von Chancen, sie zu beantworten. Versuche übrig · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Spieler 2 · Karte aufdecken. Schlage bei einem gültigen Muster zu.",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Spieler 1 · Auf den Stapel schlagen. Schlage bei einem gültigen Muster zu."
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "Schlagen Sie den Stapel auf dem Punkt. Es wird die Karten, die zum Gewinnen benötigt werden, sichern. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Ägyptisches Kartenklatschen",
@@ -2346,7 +2346,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Jogador 1 · Virar carta. Vire a próxima carta para a pilha comum. Continue a observar as fileiras enquanto aterrissam, porque os padrões de correspondência podem ser tapados. Tentativas · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Jogador 2 · Virar carta. Uma carta de rosto começa um desafio. O jogador a seguir tem agora um número limitado de chances de responder a ele. Tentativas · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Jogador 2 · Virar carta. Bata ao ver um padrão válido para levar a pilha.",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Jogador 1 · Bater na pilha. Bata ao ver um padrão válido para levar a pilha."
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "Bata a pilha no padrão de pontuação. Ele irá garantir as cartas necessárias para ganhar. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Batalha egípcia",
@@ -2394,7 +2394,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "玩家 1 · 翻牌. 将下一张牌翻到普通牌堆上。 继续观察列队, 因为匹配模式可以被扇耳光 。 剩余机会 · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "玩家 2 · 翻牌. 脸牌会引发挑战。 以下玩家现在有有限的回答机会 。 剩余机会 · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "玩家 2 · 翻牌. 出现合法组合时拍牌可拿走牌堆。",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "玩家 1 · 拍牌. 出现合法组合时拍牌可拿走牌堆。"
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "将牌堆打入评分模式。 它将保证赢牌所需的牌。 玩家二将赢。"
       },
       "client_strings": {
         "title": "埃及拍牌",
@@ -2442,7 +2442,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "खिलाड़ी 1 · पत्ता पलटें. अगला कार्ड को सामान्य ढेर में पलटें. भूमि के रूप में वर्ग को देखते रहिए क्योंकि मेल से पैटर्न थप्पड़ मारे जा सकते हैं. बाकी मौके · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "खिलाड़ी 2 · पत्ता पलटें. एक मुख कार्ड चुनौती शुरू करता है. निम्न खिलाड़ी की संख्या में इसका जवाब देने की सीमित संभावना है. बाकी मौके · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "खिलाड़ी 2 · पत्ता पलटें. मान्य जोड़ पर थपकी देकर ढेर लें।",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "खिलाड़ी 1 · ढेर पर थपकी दें. मान्य जोड़ पर थपकी देकर ढेर लें।"
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "ऍरोधक पैटर्न पर ढेर को स्माल करें. यह पत्तों को जीतने के लिये आवश्यक ताश का उपयोग करेगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "इजिप्शियन रैट स्क्रू",
@@ -2490,7 +2490,7 @@
         "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "اللاعب 1 · اقلب ورقة. اقلب البطاقة التالية على الكومة الشائعة. استمر في مراقبة الرتب أثناء هبوطها لأن الأنماط المطابقة يمكن صفعها. المحاولات المتبقية · 4.",
         "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "اللاعب 2 · اقلب ورقة. بطاقة الوجه تبدأ التحدي. اللاعب التالي لديه الآن عدد محدود من الفرص للرد عليه. المحاولات المتبقية · 3.",
         "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "اللاعب 2 · اقلب ورقة. اصفع نمطًا صحيحًا لأخذ الكومة.",
-        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "اللاعب 1 · اصفع الكومة. اصفع نمطًا صحيحًا لأخذ الكومة."
+        "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win.": "صفعة كومة في نمط التهديف. وسوف تأمين البطاقات اللازمة للفوز. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "صفعة الورق المصرية",
@@ -2649,28 +2649,613 @@
         "text": "Collect all the cards to win."
       },
       {
-        "text": "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.",
         "move": {
           "type": "flip"
-        }
+        },
+        "text": "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4."
       },
       {
-        "text": "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.",
         "move": {
           "type": "flip"
-        }
+        },
+        "text": "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3."
       },
       {
-        "text": "Player 2 · Flip a card. Slap a matching pattern to take the pile.",
         "move": {
           "type": "flip"
-        }
+        },
+        "text": "Player 2 · Flip a card. Slap a matching pattern to take the pile."
       },
       {
-        "text": "Player 1 · Slap the pile. Slap a matching pattern to take the pile.",
         "move": {
           "type": "slap"
         }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        },
+        "text": "Slap the pile at the scoring pattern. It will secure the cards needed to win. Player 2 will win."
       }
     ]
   }

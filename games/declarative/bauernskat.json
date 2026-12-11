@@ -3125,7 +3125,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "Recoge más puntos de cartas que tu oponente. Primero elige el triunfo de las cartas que puedas ver.",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Elija clubes después de inspeccionar las tarjetas expuestas. Los clubes ahora tendrán potencia adicional en trucos.",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Lidera el ocho de diamantes. Jugar la carta expuesta hará que la carta cubierta debajo de ella esté disponible.",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "El oponente sigue diamantes con un nueve. Compare las dos filas, luego note las cartas recién expuestas para el siguiente truco."
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "El oponente sigue diamantes con un nueve. Compare las dos filas, luego note las cartas recién expuestas para el siguiente truco.",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. Los jugadores terminarán nivel en puntos de juego después del truco final. La partida terminará en empate. Marcador final: 2 – 2."
       },
       "client_strings": {
         "seat": "Puesto {n}",
@@ -3168,7 +3169,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "Recueillir plus de points de carte que votre adversaire. Choisissez d'abord le atout des cartes que vous pouvez voir.",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Choisissez les clubs après avoir inspecté les cartes exposées. Les clubs auront maintenant plus de puissance dans les tours.",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Menez le huit de diamants. Jouer à la carte exposée rendra la carte couverte disponible sous elle.",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "L'adversaire suit des diamants avec un neuf. Comparez les deux rangs, puis remarquez les cartes nouvellement exposées pour le prochain tour."
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "L'adversaire suit des diamants avec un neuf. Comparez les deux rangs, puis remarquez les cartes nouvellement exposées pour le prochain tour.",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. Les joueurs finiront le niveau sur les points de jeu après le tour final. La partie se terminera par un match nul. Score final : 2 – 2."
       },
       "client_strings": {
         "seat": "Place {n}",
@@ -3211,7 +3213,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "Sammeln Sie mehr Kartenpunkte als Ihr Gegner. Wählen Sie zuerst Trumpf aus den Karten, die Sie sehen können.",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Wählen Sie Clubs nach der Prüfung der freigelegten Karten. Clubs haben jetzt zusätzliche Macht in Tricks.",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Führen Sie die acht Diamanten. Das Spielen der freigelegten Karte macht die verdeckte Karte darunter verfügbar.",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "Der Gegner folgt Diamanten mit einer Neun. Vergleichen Sie die beiden Ränge und beachten Sie dann die neu freigelegten Karten für den nächsten Stich."
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "Der Gegner folgt Diamanten mit einer Neun. Vergleichen Sie die beiden Ränge und beachten Sie dann die neu freigelegten Karten für den nächsten Stich.",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. Die Spieler werden die Ebene auf Spielpunkten nach dem letzten Stich zu beenden. Die Partie endet damit unentschieden. Endstand: 2 – 2."
       },
       "client_strings": {
         "seat": "Platz {n}",
@@ -3254,7 +3257,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "Recolha mais pontos do que o seu adversário. Primeiro escolha trunfo das cartas que você pode ver.",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Escolha os clubes depois de inspecionar as cartas expostas. Os clubes agora terão poder extra em truques.",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Leve o oito de diamantes. Jogando a carta exposta vai tornar a carta coberta por baixo dela disponível.",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "O oponente segue diamantes com nove. Compare as duas fileiras, em seguida, observe as cartas recentemente expostas para o próximo truque."
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "O oponente segue diamantes com nove. Compare as duas fileiras, em seguida, observe as cartas recentemente expostas para o próximo truque.",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. Os jogadores vão terminar o nível em pontos de jogo depois do truque final. A partida terminará empatada. Placar final: 2 – 2."
       },
       "client_strings": {
         "seat": "Lugar {n}",
@@ -3297,7 +3301,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "收集比对手更多的牌点。 从您可以看到的牌中先选择王牌 。",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "检查了曝光卡后选择俱乐部。 俱乐部现在将拥有额外的游戏能力 。",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "玩牌可以让盖子卡在下面",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "对手跟随方块后, 使用 9 。 比较两排, 然后注意下个戏法的新暴露的牌 。"
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "对手跟随方块后, 使用 9 。 比较两排, 然后注意下个戏法的新暴露的牌 。",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. 玩家将在最后的戏法结束后完成游戏点的关卡 。 对局将以平局结束。 最终比分为 2 – 2。"
       },
       "client_strings": {
         "seat": "座位 {n}",
@@ -3340,7 +3345,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "कार्ड के ज्यादा मुद्दे अपने विरोधी से एकत्रित करें. पहले कार्ड से चुन लीजिए कि आप देख सकते हैं.",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "प्रत्यक्ष कार्ड का निरीक्षण करने के बाद चिड़ी चुनें. क्लब अब अधिक शक्ति चाल में होगा.",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "यह कार्ड बाइबल के नीचे दिया गया है ।",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "दो वर्ग की तुलना कीजिए, फिर अगली चाल के नए कार्ड को नोट कीजिए ।"
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "दो वर्ग की तुलना कीजिए, फिर अगली चाल के नए कार्ड को नोट कीजिए ।",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. अंतिम चाल के पश्चात खिलाड़ी खेल के स्तर खत्म हो जाएगा. खेल बराबरी पर खत्म होगा। अंतिम स्कोर 2 – 2 होगा।"
       },
       "client_strings": {
         "seat": "स्थान {n}",
@@ -3383,7 +3389,8 @@
         "Collect more card points than your opponent. First choose trump from the cards you can see.": "اجمع نقاط بطاقات أكثر من خصمك. اختر أولاً ترامب من البطاقات التي يمكنك رؤيتها.",
         "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "اختيار النوادي بعد فحص البطاقات المكشوفة. الأندية سوف يكون الآن قوة إضافية في الحيل.",
         "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "يؤدي ثمانية من الماس. لعب بطاقة مكشوفة سيجعل البطاقة المغطاة تحتها المتاحة.",
-        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "الخصم يتبع الماس مع تسعة. قارن بين الصفين ، ثم لاحظ البطاقات المكشوفة حديثًا للخدعة التالية."
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "الخصم يتبع الماس مع تسعة. قارن بين الصفين ، ثم لاحظ البطاقات المكشوفة حديثًا للخدعة التالية.",
+        "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2.": "Q♣. اللاعبين سوف ينتهي مستوى على نقاط اللعبة بعد خدعة النهائي. ستنتهي المباراة بالتعادل. النتيجة النهائية: 2 – 2."
       },
       "client_strings": {
         "seat": "المقعد {n}",
@@ -3423,22 +3430,338 @@
         "text": "Collect more card points than your opponent. First choose trump from the cards you can see."
       },
       {
-        "text": "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.",
         "move": {
           "contract": 0
+        },
+        "text": "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks."
+      },
+      {
+        "move": {
+          "slot": 3
+        },
+        "text": "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available."
+      },
+      {
+        "move": {
+          "slot": 3
+        },
+        "text": "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick."
+      },
+      {
+        "move": {
+          "slot": 1
         }
       },
       {
-        "text": "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.",
+        "move": {
+          "slot": 2
+        }
+      },
+      {
         "move": {
           "slot": 3
         }
       },
       {
-        "text": "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.",
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
         "move": {
           "slot": 3
         }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "contract": 3
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 3
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 3
+        }
+      },
+      {
+        "move": {
+          "slot": 3
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 3
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        }
+      },
+      {
+        "move": {
+          "slot": 2
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        },
+        "text": "Q♣. The players will finish level on game points after the final trick. The game will end in a draw. Final score: 2 – 2."
       }
     ]
   }

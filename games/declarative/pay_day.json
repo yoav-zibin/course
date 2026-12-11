@@ -836,7 +836,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "يوم القبض: تجوّل في أيام شهر واحد — فواتير ومكاسب مفاجئة وصفقات حلوة — واقبض راتبك في اليوم 31، واختم بأمتلأ محفظة.",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "اللاعب 1 · ارمِ. لفة للمضي قدما على طول التقويم. يحدد اليوم الذي تم الوصول إليه ما إذا كان اللاعب يكسب نقودًا أو يواجه فاتورة أو يمكنه شراء صفقة. رمى P1 وحصل على 2. 16 $ · اليوم 2.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "اللاعب 2 · ارمِ. يسافر اللاعب الآخر بشكل مستقل خلال الشهر. قارن النقد المتاح مع الفواتير القادمة قبل شراء الصفقة. رمى P2 وحصل على 2. 16 $ · اليوم 2.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "اللاعب 1 · ارمِ. فإذا بلغت اليوم 31 أو تجاوزته انتهى الشهر بالنسبة إليك: اقبض راتباً قدره 15 دولاراً وانتظر عند يوم القبض ريثما ينهي الآخرون."
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "اللاعب 1 · ارمِ. فإذا بلغت اليوم 31 أو تجاوزته انتهى الشهر بالنسبة إليك: اقبض راتباً قدره 15 دولاراً وانتظر عند يوم القبض ريثما ينهي الآخرون.",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "خذ آخر يوم دفع وسوّي الفواتير النهائية. سينهي كلا اللاعبين بـ 33 نقدًا. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -885,7 +886,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day: Würfle dich durch die Tage eines Monats — Rechnungen, Glücksfälle und süße Geschäfte — kassiere am 31. dein Gehalt und ende mit der vollsten Geldbörse.",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Spieler 1 · Würfeln. Rollen Sie, um entlang des Kalenders voran. Der erreichte Tag bestimmt, ob der Spieler Geld gewinnt, eine Rechnung vornimmt oder einen Deal kaufen kann. P1 würfelt 2. 16 $ · Tag 2.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Spieler 2 · Würfeln. Der andere Spieler reist unabhängig durch den Monat. Vergleichen Sie verfügbare Bargeld mit bevorstehenden Rechnungen vor dem Kauf eines Deals. P2 würfelt 2. 16 $ · Tag 2.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Spieler 1 · Würfeln. Erreiche oder überschreite Tag 31, und der Monat endet für dich: Kassiere ein Gehalt von 15 $ und warte am Zahltag, während die anderen fertig werden."
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Spieler 1 · Würfeln. Erreiche oder überschreite Tag 31, und der Monat endet für dich: Kassiere ein Gehalt von 15 $ und warte am Zahltag, während die anderen fertig werden.",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "Nehmen Sie den letzten Zahltag drehen und begleichen Sie die endgültigen Rechnungen. Beide Spieler werden mit 33 in bar zu beenden. Das Spiel wird in einem Unentschieden enden."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -934,7 +936,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day: avanza por los días de un mes — facturas, golpes de suerte y tratos dulces — cobra tu sueldo el día 31, y termina con la cartera más llena.",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Jugador 1 · Tirar. El día que se alcance determina si el jugador gana dinero en efectivo, se enfrenta a una factura o puede comprar un trato. P1 sacó 2. 16 $ · Día 2.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Jugador 2 · Tirar. El otro jugador viaja independientemente durante todo el mes. Comparar el efectivo disponible con las próximas facturas antes de comprar un trato. P2 sacó 2. 16 $ · Día 2.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Jugador 1 · Tirar. Llega o pasa el día 31 y el mes termina para ti: cobra un sueldo de 15 $ y espera en el Día de Pago mientras los demás terminan."
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Jugador 1 · Tirar. Llega o pasa el día 31 y el mes termina para ti: cobra un sueldo de 15 $ y espera en el Día de Pago mientras los demás terminan.",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "Tome el último turno del día de pago y salde las cuentas finales. Ambos jugadores terminarán con 33 en efectivo. El juego terminará en un empate."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -983,7 +986,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day : avancez à travers les jours d'un mois — factures, aubaines et bonnes affaires — touchez votre salaire le jour 31, et finissez avec le portefeuille le plus plein.",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Joueur 1 · Lancer. Roulez pour avancer le long du calendrier. La journée atteinte détermine si le joueur gagne de l'argent, fait face à une facture ou peut acheter une affaire. P1 a fait 2. 16 $ · Jour 2.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Joueur 2 · Lancer. L'autre joueur voyage de façon indépendante tout au long du mois. Comparez l'argent disponible avec les factures à venir avant d'acheter une affaire. P2 a fait 2. 16 $ · Jour 2.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Joueur 1 · Lancer. Atteignez ou dépassez le jour 31 et le mois se termine pour vous : touchez un salaire de 15 $ et attendez au Jour de Paie pendant que les autres finissent."
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Joueur 1 · Lancer. Atteignez ou dépassez le jour 31 et le mois se termine pour vous : touchez un salaire de 15 $ et attendez au Jour de Paie pendant que les autres finissent.",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "Prenez le dernier tour du jour de paye et régler les factures finales. Les deux joueurs finiront avec 33 en espèces. Le match se terminera par un tirage au sort."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -1032,7 +1036,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "पे डे: एक महीने के दिनों में घूमें — बिल, अचानक लाभ और मीठे सौदे — 31वें दिन अपनी तनख्वाह लें, और सबसे भरे बटुए के साथ समाप्त करें।",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "खिलाड़ी 1 · पासा फेंकें. पंचांग के साथ आगे बढ़ने के लिए रोल. दिन यह निर्धारित करता है कि खिलाड़ी कैश प्राप्त करें या एक बिल खरीदें. P1 के पासे पर 2 आया. $16 · दिन 2.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "खिलाड़ी 2 · पासा फेंकें. अन्य खिलाड़ी महीने में स्वतंत्र रूप से यात्रा करते हैं । P2 के पासे पर 2 आया. $16 · दिन 2.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "खिलाड़ी 1 · पासा फेंकें. दिन 31 पर पहुँचें या पार करें और महीना आपके लिए खत्म: 15 $ तनख्वाह लें और पे डे पर इंतज़ार करें जबकि बाकी समाप्त करें।"
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "खिलाड़ी 1 · पासा फेंकें. दिन 31 पर पहुँचें या पार करें और महीना आपके लिए खत्म: 15 $ तनख्वाह लें और पे डे पर इंतज़ार करें जबकि बाकी समाप्त करें।",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "पिछले भुगतान दिन बारी ले लो और अंतिम बिल खाली कर दो. दोनो खिलाड़ी 33 के साथ खत्म हो जाएगा. खेल खत्म हो जाएगा."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1081,7 +1086,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day: role pelos dias de um mês — contas, ganhos inesperados e bons negócios — receba o seu salário no dia 31, e termine com a carteira mais cheia.",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Jogador 1 · Rolar. Role para avançar ao longo do calendário. O dia alcançado determina se o jogador ganha dinheiro, enfrenta uma conta ou pode comprar um acordo. P1 tirou 2. 16 $ · Dia 2.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Jogador 2 · Rolar. O outro jogador viaja independentemente durante o mês. Compare o dinheiro disponível com as contas próximas antes de comprar um acordo. P2 tirou 2. 16 $ · Dia 2.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Jogador 1 · Rolar. Alcance ou passe o dia 31 e o mês termina para si: receba um salário de 15 $ e espere no Dia de Pagamento enquanto os outros terminam."
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Jogador 1 · Rolar. Alcance ou passe o dia 31 e o mês termina para si: receba um salário de 15 $ e espere no Dia de Pagamento enquanto os outros terminam.",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "Pegue a última virada de pagamento e acerte as contas finais. Ambos os jogadores vão terminar com 33 em dinheiro. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1130,7 +1136,8 @@
         "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "发薪日：掷骰走过一个月的每一天——账单、横财和好买卖——在第 31 天领工资，以最鼓的钱包结束。",
         "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "玩家 1 · 掷骰. 滚动以沿着日历前进。 到达的一天决定玩家是现金还是面面值账单还是可以买到交易 。 P1 掷出 2 点. $16 · 第 2 天.",
         "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "玩家 2 · 掷骰. 其它玩家在整个月份独立旅行。 将可用现金与即将到来的账单进行比较, 然后再购买交易 。 P2 掷出 2 点. $16 · 第 2 天.",
-        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "玩家 1 · 掷骰. 到达或越过第 31 天，你的月份结束：领取 15 元工资，在发薪日等待其他人完成。"
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "玩家 1 · 掷骰. 到达或越过第 31 天，你的月份结束：领取 15 元工资，在发薪日等待其他人完成。",
+        "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw.": "以最后的发薪日交手 结清最后的帐单。 两个球员将用33块现金完成比赛。比赛将以一局结束。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1378,22 +1385,168 @@
         "text": "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet."
       },
       {
-        "text": "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.",
+        "move": {
+          "go": true
+        },
+        "text": "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish."
+      },
+      {
         "move": {
           "go": true
         }
       },
       {
-        "text": "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.",
         "move": {
           "go": true
         }
       },
       {
-        "text": "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.",
         "move": {
           "go": true
         }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Take the last payday turn and settle the final bills. Both players will finish with 33 in cash. The game will end in a draw."
       }
     ]
   }

@@ -1178,7 +1178,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "مهمة البطل: انزل إلى الزنزانة الصغيرة، واجمع الذهب، وتفادَ الوحش الجوّال — وانسلّ من المخرج بما لا يقل عن 20 ذهباً.",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "اللاعب 1 · اذهب إلى 12. اختر غرفة على الطريق نحو الكنز. قارن حيث الوحش سوف دورية قبل الالتزام بهذه الخطوة.",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "اللاعب 2 · اذهب إلى 12. يمكن لكلا الأبطال دخول نفس الغرفة. لا تزال وجهاتهم التالية مهمة لأن الكنز يجمعه اللاعب الذي يصل إليه.",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "اللاعب 1 · الغرفة 24، 15 ذهب. فإذا انتهيت على مربع كنز فالذهب لك، مرة واحدة فقط."
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "اللاعب 1 · الغرفة 24، 15 ذهب. فإذا انتهيت على مربع كنز فالذهب لك، مرة واحدة فقط.",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "انتقل إلى الخروج مع الكنز المطلوب. اللاعب 1 سيهرب أولاً. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -1219,7 +1220,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest: Steige in den kleinen Kerker hinab, schnapp dir das Gold, weiche dem wandernden Monster aus — und schlüpfe mit mindestens 20 Gold zum Ausgang hinaus.",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Spieler 1 · Nach 12 gehen. Wählen Sie einen Raum auf einer Route in Richtung Schatz. Vergleichen Sie, wo das Monster patrouillieren wird, bevor Sie sich zu bewegen.",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Spieler 2 · Nach 12 gehen. Beide Helden können in den gleichen Raum. Ihre nächsten Ziele noch wichtig, weil Schatz wird von dem Spieler, der es erreicht gesammelt.",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Spieler 1 · Raum 24, 15 Gold. Ende auf einem Schatzfeld, und das Gold gehört dir, nur einmal."
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Spieler 1 · Raum 24, 15 Gold. Ende auf einem Schatzfeld, und das Gold gehört dir, nur einmal.",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "Bewegen Sie sich auf den Ausgang mit dem erforderlichen Schatz. Spieler 1 wird zuerst entkommen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -1260,7 +1262,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest: adéntrate en la pequeña mazmorra, coge el oro, esquiva al monstruo errante — y sal por la salida con al menos 20 de oro.",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Jugador 1 · Ir a 12. Elija una habitación en una ruta hacia el tesoro. Compare donde el monstruo patrullará antes de comprometerse con el movimiento.",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Jugador 2 · Ir a 12. Ambos héroes pueden entrar en la misma habitación. Sus siguientes destinos siguen siendo importantes porque el tesoro es recogido por el jugador que lo alcanza.",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Jugador 1 · Sala 24, 15 de oro. Termina en una casilla de tesoro y el oro es tuyo, una sola vez."
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Jugador 1 · Sala 24, 15 de oro. Termina en una casilla de tesoro y el oro es tuyo, una sola vez.",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "Mueva a la salida con el tesoro requerido. Jugador 1 escapará primero. Jugador 1 ganará."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -1301,7 +1304,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest : plongez dans le petit donjon, ramassez l'or, évitez le monstre errant — et sortez par la sortie avec au moins 20 d'or.",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Joueur 1 · Aller en 12. Choisissez une chambre sur un itinéraire vers le trésor. Comparez où le monstre patrouillera avant de s'engager dans le déplacement.",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Joueur 2 · Aller en 12. Les deux héros peuvent entrer dans la même pièce. Leurs prochaines destinations comptent encore parce que le trésor est recueilli par le joueur qui l'a atteint.",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Joueur 1 · Salle 24, 15 or. Terminez sur une case de trésor et l'or est à vous, une seule fois."
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Joueur 1 · Salle 24, 15 or. Terminez sur une case de trésor et l'or est à vous, une seule fois.",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "Déplacez-vous sur la sortie avec le trésor requis. Le joueur 1 s'échappera en premier. Le joueur 1 gagnera."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -1342,7 +1346,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "हीरोक्वेस्ट: छोटे तहखाने में उतरें, सोना बटोरें, घूमते राक्षस से बचें — और कम से कम 20 सोने के साथ निकास से निकल जाएँ।",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "खिलाड़ी 1 · 12 पर जाएँ. धन के लिए मार्ग पर एक कमरा चुनें. तुलना करें जहां राक्षस आगे बढ़ने से पहले हमला करेगा.",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "खिलाड़ी 2 · 12 पर जाएँ. हीरो दोनों एक ही कमरे में प्रवेश कर सकते हैं. उनकी अगली मंज़िल अभी भी मामले में फ़र्क है क्योंकि खिलाड़ी इसे प्राप्त करने के लिए इकट्ठा किया जाता है.",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "खिलाड़ी 1 · कमरा 24, 15 सोना. खज़ाने वाले खाने पर समाप्त करें और सोना आपका है, केवल एक बार।"
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "खिलाड़ी 1 · कमरा 24, 15 सोना. खज़ाने वाले खाने पर समाप्त करें और सोना आपका है, केवल एक बार।",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "जरूरी धन के साथ बाहर ले जाएँ. पहला खिलाड़ी 1 पहले बच जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1383,7 +1388,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest: mergulhe na pequena masmorra, apanhe o ouro, desvie-se do monstro errante — e saia pela saída com pelo menos 20 de ouro.",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Jogador 1 · Ir para 12. Escolha um quarto em uma rota para o tesouro. Compare onde o monstro patrulhará antes de se comprometer a se mover.",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Jogador 2 · Ir para 12. Ambos os heróis podem entrar na mesma sala. Os seus próximos destinos ainda importam porque o tesouro é coletado pelo jogador que o alcança.",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Jogador 1 · Sala 24, 15 de ouro. Termine numa casa de tesouro e o ouro é seu, uma só vez."
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Jogador 1 · Sala 24, 15 de ouro. Termine numa casa de tesouro e o ouro é seu, uma só vez.",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "Mova para a saída com o tesouro necessário. O jogador 1 irá escapar primeiro. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1424,7 +1430,8 @@
         "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "英雄任务：深入小地牢，抢夺金币，躲开游荡的怪物——带着至少 20 金币从出口溜走。",
         "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "玩家 1 · 走到12. 选择通往宝藏的路线上的房间。 比较怪物在承诺移动前要巡逻的位置 。",
         "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "玩家 2 · 走到12. 两位英雄可以进入同一个房间,他们的下一个目的地仍然重要,因为宝藏是由到达的玩家收集的。",
-        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "玩家 1 · 房间 24，15 金币. 停在宝藏格上，金币归你所有，仅限一次。"
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "玩家 1 · 房间 24，15 金币. 停在宝藏格上，金币归你所有，仅限一次。",
+        "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win.": "以所需的财宝移动到出口。 玩家 1 将先逃跑。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1613,22 +1620,63 @@
         "text": "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold."
       },
       {
-        "text": "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.",
         "move": {
           "to": 12
-        }
+        },
+        "text": "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move."
       },
       {
-        "text": "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.",
         "move": {
           "to": 12
-        }
+        },
+        "text": "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it."
       },
       {
-        "text": "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.",
+        "move": {
+          "to": 24
+        },
+        "text": "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only."
+      },
+      {
         "move": {
           "to": 24
         }
+      },
+      {
+        "move": {
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "to": 35
+        },
+        "text": "Move onto the exit with the required treasure. Player 1 will escape first. Player 1 will win."
       }
     ]
   }

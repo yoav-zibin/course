@@ -18102,18 +18102,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "Jugador 1 · Empezar el juego. Establecer diez puntos de victoria como el objetivo. Los asentamientos anotar una cada uno, y la actualización de un asentamiento a una ciudad añade otro punto.",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "Jugador 1 · Construir un poblado. Coloque el primer asentamiento junto a la madera numerada seis y el ladrillo numerado nueve. Madera y ladrillo juntos pagan por caminos. El desierto vecino no produce nada. Puntuación 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "Jugador 1 · Construir un camino. Coloque un camino libre junto a ese asentamiento. Piense en a dónde podría conducir un segundo camino antes de elegir el borde.",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "Jugador 2 · Construir un poblado. El siguiente jugador elige tres hexáceas productoras, numeradas ocho, diez y cinco. Esto da a ese asentamiento tres diferentes posibilidades de producir. Puntuación 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "Jugador 2 · Construir un camino. Conecte un camino al nuevo asentamiento. Dejar espacio por delante importa porque los asentamientos futuros necesitan espacio entre ellos.",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "Jugador 3 · Construir un poblado. El tercer jugador elige un sitio con dos cuatros y un ocho. Un cuatro puede pagar dos veces aquí, pero hay menos rollos distintos que producen. Puntuación 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "Jugador 3 · Construir un camino. Comience esta red con una carretera en un borde desocupado.",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "Jugador 3 · Construir un poblado. El último jugador vuelve a colocar inmediatamente porque el orden de configuración ahora se invierte. El segundo sitio inmediatamente suministra un trigo y dos minerales. Puntuación 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "Jugador 3 · Construir un camino. Asegure la segunda carretera libre. Comienza otra ruta desde el segundo asentamiento.",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "Jugador 2 · Construir un poblado. El segundo jugador toma un sitio junto al trigo y el mineral. Esos son los recursos que una futura actualización de la ciudad necesitará. Puntuación 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "Jugador 2 · Construir un camino. Colocar el camino desde este segundo sitio para preparar la expansión.",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "Jugador 1 · Construir un poblado. El segundo asentamiento del jugador produce madera, ovejas y ladrillo, que ya cubre un camino, y las ovejas pueden ayudar a financiar un asentamiento más tarde. Puntuación 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "Jugador 1 · Construir un camino. Terminar las carreteras de configuración gratuita. Desde este punto las carreteras cuestan recursos.",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "Jugador 1 · Tirar dados. Tres y tres hacen seis. Cada acuerdo tocar un seis produce ahora: el primer jugador obtiene madera y el tercero recibe trigo, aunque no es su turno.",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "Jugador 1. Gasta una madera y un ladrillo para extender el camino. El nuevo borde expande la red pero no gana un punto de asentamiento."
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "Compra la tarjeta de desarrollo. Su punto de victoria elevará el Jugador 2 a los diez necesarios para ganar."
    },
    "client_strings": {
     "title": "Catan",
@@ -18231,18 +18220,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "Joueur 1 · Commencer la partie. Fixez dix points de victoire comme cible. Les établissements marquent un point chacun, et la mise à niveau d'un établissement à une ville ajoute un autre point.",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "Joueur 1 · Construire une colonie. Placez le premier village à côté du bois numéroté six et la brique numéroté neuf. Le bois et la brique ensemble paient pour les routes. Le désert voisin ne produit rien. Score 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "Joueur 1 · Construire une route. Placez une route libre à côté de cette colonie. Pensez à l'endroit où une seconde route pourrait mener avant de choisir le bord.",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "Joueur 2 · Construire une colonie. Le joueur suivant choisit trois hexagones de production, numérotés huit, dix et cinq. Cela donne à cette colonie trois chances différentes de produire. Score 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "Joueur 2 · Construire une route. Relier une route au nouveau règlement. Laisser de la place est important car les règlements futurs ont besoin d'espace entre eux.",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "Joueur 3 · Construire une colonie. Le troisième joueur choisit un site avec deux quatre et un huit. Un quatre peut payer deux fois ici, mais il y a moins de rouleaux distincts qui produisent. Score 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "Joueur 3 · Construire une route. Démarrez ce réseau avec une route sur un bord inoccupé.",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "Joueur 3 · Construire une colonie. Le dernier joueur place à nouveau immédiatement parce que l'ordre de configuration se retourne maintenant. Le deuxième site fournit immédiatement un blé et deux minerais. Score 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "Joueur 3 · Construire une route. Attachez la deuxième route libre. Elle commence une autre route depuis la seconde colonie.",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "Joueur 2 · Construire une colonie. Le deuxième joueur prend un site à côté du blé et du minerai. Ce sont les ressources dont une future modernisation de la ville aura besoin. Score 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "Joueur 2 · Construire une route. Placez la route de ce deuxième site pour vous préparer à l'expansion.",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "Joueur 1 · Construire une colonie. Le premier joueur de la deuxième colonie produit du bois de départ, des moutons et des briques. Cela couvre déjà une route, et les moutons peuvent aider à financer une colonie plus tard. Score 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "Joueur 1 · Construire une route. Terminer les routes de configuration gratuites. De ce point les routes coûtent des ressources.",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "Joueur 1 · Lancer les dés. Trois et trois font six. Chaque colonie touchant un six produit maintenant: le premier joueur reçoit du bois et le troisième reçoit du blé, même si ce n'est pas leur tour.",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "Joueur 1. Dépensez un bois et une brique pour prolonger la route. Le nouveau bord élargit le réseau mais ne gagne pas lui-même un point de règlement."
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "Achetez la carte de développement. Son point de victoire élèvera le joueur 2 à dix pour gagner. Le joueur 2 gagnera."
    },
    "client_strings": {
     "title": "Catan",
@@ -18360,18 +18338,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "Spieler 1 · Spiel starten. Setze zehn Siegespunkte als Ziel. Siedlungen punkten jeweils einen, und eine Siedlung auf eine Stadt zu verbessern fügt einen weiteren Punkt hinzu.",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "Spieler 1 · Siedlung bauen. Legen Sie die erste Siedlung neben Holz nummeriert sechs und Ziegel neun. Holz und Ziegel zusammen zahlen für Straßen. Die Nachbarwüste produziert nichts. Punktestand 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "Spieler 1 · Straße bauen. Stellen Sie eine freie Straße neben dieser Siedlung. Denken Sie darüber nach, wo eine zweite Straße führen könnte, bevor Sie den Rand wählen.",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "Spieler 2 · Siedlung bauen. Der nächste Spieler wählt drei produzierende Hexen, nummeriert acht, zehn und fünf. Dies gibt dieser Regelung drei verschiedene Chancen zu produzieren. Punktestand 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "Spieler 2 · Straße bauen. Verbinden Sie eine Straße mit der neuen Siedlung. Raum voraus zu lassen, ist wichtig, weil zukünftige Siedlungen Platz zwischen ihnen brauchen.",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "Spieler 3 · Siedlung bauen. Der dritte Spieler wählt eine Seite mit zwei Vieren und einer Acht. Ein Vier kann hier zweimal bezahlen, aber es gibt weniger verschiedene Rollen, die produzieren. Punktestand 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "Spieler 3 · Straße bauen. Starten Sie dieses Netzwerk mit einer Straße auf einem unbesetzten Rand.",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "Spieler 3 · Siedlung bauen. Der letzte Spieler platziert sofort wieder, weil die Setup-Aufstellung nun umkehrt. Die zweite Seite liefert sofort ein Weizen und zwei Erz. Punktestand 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "Spieler 3 · Straße bauen. Befestigen Sie die zweite freie Straße. Es beginnt eine andere Route von der zweiten Siedlung.",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "Spieler 2 · Siedlung bauen. Der zweite Spieler nimmt eine Website neben Weizen und Erz. Das sind die Ressourcen, die ein zukünftiges Stadt Upgrade benötigen wird. Punktestand 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "Spieler 2 · Straße bauen. Stellen Sie die Straße von diesem zweiten Standort, um für die Erweiterung vorzubereiten.",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "Spieler 1 · Siedlung bauen. Der erste Spieler der zweiten Siedlung produziert Ausgangsholz, Schafe und Ziegel. Das deckt bereits eine Straße, und die Schafe können helfen, eine Siedlung später zu finanzieren. Punktestand 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "Spieler 1 · Straße bauen. Beenden Sie die freien Setup-Straßen. Von diesem Punkt aus Straßen kosten Ressourcen.",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "Spieler 1 · Würfeln. Drei und drei machen sechs. Jede Siedlung, die eine sechs berührt, produziert jetzt: Der erste Spieler bekommt Holz und der dritte bekommt Weizen, obwohl es nicht ihre Zeit ist.",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "Spieler 1. Verbringen Sie einen Holz- und einen Ziegelstein, um die Straße zu erweitern. Der neue Rand erweitert das Netzwerk, verdient aber selbst keinen Siedlungspunkt."
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "Kaufen Sie die Entwicklungskarte. Sein Siegpunkt erhöht Spieler 2 auf die zehn, die benötigt werden, um zu gewinnen. Spieler 2 wird gewinnen."
    },
    "client_strings": {
     "title": "Catan",
@@ -18489,18 +18456,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "Jogador 1 · Iniciar o jogo. Defina dez pontos de vitória como alvo. Os assentamentos marcam um cada, e atualizando um assentamento para uma cidade adiciona outro ponto.",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "Jogador 1 · Construir um povoado. Coloque o primeiro assentamento ao lado da madeira número seis e tijolo número nove. Madeira e tijolo juntos pagar por estradas. O deserto vizinho não produz nada. Pontuação 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "Jogador 1 · Construir uma estrada. Coloque uma estrada livre ao lado daquele acordo. Pense em onde uma segunda estrada poderia levar antes de escolher a borda.",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "Jogador 2 · Construir um povoado. O próximo jogador escolhe três hexades produtores, com oito, dez e cinco. Isso dá a essa resolução três chances diferentes de produzir. Pontuação 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "Jogador 2 · Construir uma estrada. Conecte uma estrada para o novo assentamento. Deixar espaço à frente importa porque futuros assentamentos precisam de espaço entre eles.",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "Jogador 3 · Construir um povoado. O terceiro jogador escolhe um site com dois quatros e um oito. Um quatro pode pagar duas vezes aqui, mas há menos rolos distintos que produzem. Pontuação 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "Jogador 3 · Construir uma estrada. Comece esta rede com uma estrada em uma borda desocupada.",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "Jogador 3 · Construir um povoado. O último jogador coloca novamente imediatamente porque a ordem de configuração agora inverte. O segundo local fornece imediatamente um trigo e dois minérios. Pontuação 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "Jogador 3 · Construir uma estrada. Ataque a segunda estrada livre, que começa outra rota do segundo acordo.",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "Jogador 2 · Construir um povoado. O segundo jogador leva um site ao lado do trigo e minério. Esses são os recursos que uma futura atualização da cidade precisará. Pontuação 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "Jogador 2 · Construir uma estrada. Coloque a estrada a partir deste segundo local para se preparar para a expansão.",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "Jogador 1 · Construir um povoado. O primeiro jogador de segundo assentamento produz madeira de partida, ovelha e tijolo. Que já cobre uma estrada, e a ovelha pode ajudar a financiar um assentamento mais tarde. Pontuação 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "Jogador 1 · Construir uma estrada. Termine as estradas de instalação livre. A partir deste ponto estradas custam recursos.",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "Jogador 1 · Rolar dados. Três e três fazem seis. Cada acordo tocando um seis produz agora: o primeiro jogador recebe madeira e o terceiro recebe trigo, mesmo que não seja a sua vez.",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "Jogador 1. Gaste uma madeira e um tijolo para estender a estrada. A nova borda expande a rede, mas não ganha por si mesmo um ponto de acordo."
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "Compre a carta de desenvolvimento. O seu ponto de vitória irá elevar o jogador 2 para os dez necessários para ganhar. O jogador 2 vai ganhar."
    },
    "client_strings": {
     "title": "Catan",
@@ -18618,18 +18574,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "玩家 1 · 开始游戏. 将10个胜利点设定为目标。 定居点各得1分, 将一个定居点升级到一个城市, 增加了另一个点。",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "玩家 1 · 建造定居点. 第一个定居点位于木头旁边,6号定居点和9号砖块。木砖和砖块一起支付道路费用。邻近的沙漠没有产生任何结果。 得分 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "玩家 1 · 修建道路. 想想在选择边缘之前第二条路可以通往哪里。",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "玩家 2 · 建造定居点. 下一个玩家选择三种生产六头蛇,编号为8、10和5。这给了这种和解三种不同的生产机会。 得分 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "玩家 2 · 修建道路. 未来定居点需要空间,因此今后仍有工作要做。",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "玩家 3 · 建造定居点. 第三玩家选择一个有两四和八的站点。 四个可以在这里支付两次, 但不同的滚动可以减少。 得分 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "玩家 3 · 修建道路. 启动这个网络, 以一条在无人居住的边缘的道路启动 。",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "玩家 3 · 建造定居点. 最后一个玩家会立即再次安放, 因为设置命令现在反转。 第二个站点会立即提供一小麦和两颗矿石。 得分 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "玩家 3 · 修建道路. 附加第二条免费公路,从第二定居点开始另一条路线。",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "玩家 2 · 建造定居点. 第二个玩家取用小麦和矿石旁边的站点。 这些是未来城市升级需要的资源 。 得分 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "玩家 2 · 修建道路. 将第二处路段 准备扩建",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "玩家 1 · 建造定居点. 第一个参与者的第二个定居点产材为木头、羊和砖头。 这条路已经铺上道路,羊可以帮助在稍后再资助一个定居点。 得分 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "玩家 1 · 修建道路. 完成免费的布置道路,从这个点的道路,花费资源。",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "玩家 1 · 掷骰子. 3和3 一共是6。现在,每个定居点都接触到6种产品:第一位玩家得到木柴,第一位得到小麦,尽管这不轮到他们。",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "玩家 1. 新的边缘扩大了网络,但本身并不能赢得一个解决点。"
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "买下开发卡。 胜利点将提升球员2到10 得胜所需的得胜球员。 球员2 得胜。"
    },
    "client_strings": {
     "title": "卡坦",
@@ -18747,18 +18692,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "खिलाड़ी 1 · खेल शुरू करें. लक्ष्य के रूप में दस विजय बिंदुओं को सेट करें.",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "खिलाड़ी 1 · बस्ती बनाएँ. लकड़ी के पहले गाँव में लकड़ी के लाले और ईंटों की गिनती छ: महीने थी । स्कोर 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "खिलाड़ी 1 · सड़क बनाएँ. उस गाँव के पास एक मुफ़्त सड़क रखिए ।",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "खिलाड़ी 2 · बस्ती बनाएँ. अगला खिलाड़ी तीन तरह के हेक्सर, गिनती 8 और 5 का चुनाव करता है । स्कोर 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "खिलाड़ी 2 · सड़क बनाएँ. घर के बाहर की जगह को दोबारा रखिए ।",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "खिलाड़ी 3 · बस्ती बनाएँ. तीसरे खिलाड़ी दो चार और आठों के साथ एक साइट चुनता है । स्कोर 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "खिलाड़ी 3 · सड़क बनाएँ. इस संजाल को एक अटेशन किनारे पर एक सड़क के साथ प्रारंभ करें.",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "खिलाड़ी 3 · बस्ती बनाएँ. अंतिम खिलाड़ी फिर से दुबारा स्थान बनाते हैं क्योंकि सेटअप क्रम अब पलटता है. दूसरी साइट तुरंत एक गेहूँ और दो या दो भाग उपलब्ध होती है. स्कोर 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "खिलाड़ी 3 · सड़क बनाएँ. द्वितीय मुक्त सड़क संलग्न करें. यह दूसरे बस्तियों से एक और रास्ता शुरू होता है.",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "खिलाड़ी 2 · बस्ती बनाएँ. दूसरे खिलाड़ी को गेहूँ और जंगली जानवरों के पास एक साइट मिलती है । स्कोर 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "खिलाड़ी 2 · सड़क बनाएँ. बढ़ोतरी के लिए तैयारी करने के लिए इस दूसरी साइट से सड़क की जगह रखें ।",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "खिलाड़ी 1 · बस्ती बनाएँ. पहले खिलाड़ी के दूसरा गाँव से लकड़ी, भेड़ और ईंटें बनती हैं । स्कोर 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "खिलाड़ी 1 · सड़क बनाएँ. मुक्त सेटअप सड़कों को पूरा करें. इस बिंदु से सड़कों के संसाधन लागत.",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "खिलाड़ी 1 · पासे फेंकें. तीन और तीन 6 बनाते हैं. हर तरफ 6 को छूता है. पहला खिलाड़ी लकड़ी और तीसरी गेहूँ बन जाता है, भले ही वह उनकी बारी नहीं है.",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "खिलाड़ी 1. सड़क को फैलाने के लिए एक लकड़ी और एक ईंट को दीजिए ।"
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "विकास कार्ड खरीदो. इसकी जीत का विषय है खिलाड़ी 2 को दस तक ले जाया जाएगा. खिलाड़ी 2 जीता."
    },
    "client_strings": {
     "title": "कैटन",
@@ -18876,18 +18810,7 @@
     "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.": "اللاعب 1 · ابدأ اللعبة. حدد عشر نقاط انتصار كهدف. تسجل المستوطنات نقطة واحدة لكل منها ، ويضيف ترقية التسوية إلى مدينة نقطة أخرى.",
     "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.": "اللاعب 1 · ابنِ مستوطنة. ضع أول مستوطنة بجانب الخشب المرقمة ستة والطوب المرقمة تسعة. الخشب والطوب معا دفع ثمن الطرق. الصحراء المجاورة لا تنتج شيئا. النتيجة 1 · 0 · 0.",
     "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.": "اللاعب 1 · ابنِ طريقاً. ضع طريقًا مجانيًا بجانب تلك المستوطنة. فكر في المكان الذي يمكن أن يؤدي إليه الطريق الثاني قبل اختيار الحافة.",
-    "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.": "اللاعب 2 · ابنِ مستوطنة. يختار اللاعب التالي ثلاثة عرافة منتجة ، مرقمة ثمانية وعشرة وخمسة. هذا يعطي تلك التسوية ثلاث فرص مختلفة لإنتاج. النتيجة 1 · 1 · 0.",
-    "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.": "اللاعب 2 · ابنِ طريقاً. ربط الطريق إلى المستوطنة الجديدة. ترك مجالا أمام الأمور لأن المستوطنات المستقبلية تحتاج إلى مساحة بينهما.",
-    "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.": "اللاعب 3 · ابنِ مستوطنة. يختار اللاعب الثالث موقعًا به أربعة وثمانية. يمكن لأربعة أن تدفع مرتين هنا ، ولكن هناك عدد أقل من اللفات المتميزة التي تنتج. النتيجة 1 · 1 · 1.",
-    "Player 3 · Build a road. Start this network with a road on an unoccupied edge.": "اللاعب 3 · ابنِ طريقاً. ابدأ هذه الشبكة بطريق على حافة غير مأهولة.",
-    "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.": "اللاعب 3 · ابنِ مستوطنة. يضع آخر لاعب مرة أخرى على الفور لأن ترتيب الإعداد الآن عكس. الموقع الثاني على الفور إمدادات القمح واحد واثنين من خام. النتيجة 1 · 1 · 2.",
-    "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.": "اللاعب 3 · ابنِ طريقاً. إرفاق الطريق الثاني المجاني. يبدأ طريق آخر من المستوطنة الثانية.",
-    "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.": "اللاعب 2 · ابنِ مستوطنة. يأخذ اللاعب الثاني موقعًا بجوار القمح والخام. هذه هي الموارد التي ستحتاجها ترقية المدينة في المستقبل. النتيجة 1 · 2 · 2.",
-    "Player 2 · Build a road. Place the road from this second site to prepare for expansion.": "اللاعب 2 · ابنِ طريقاً. ضع الطريق من هذا الموقع الثاني للتحضير للتوسع.",
-    "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.": "اللاعب 1 · ابنِ مستوطنة. تنتج التسوية الثانية للاعب الأول الخشب والأغنام والطوب. يغطي هذا بالفعل طريقًا ، وقد يساعد الأغنام في تمويل التسوية لاحقًا. النتيجة 2 · 2 · 2.",
-    "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.": "اللاعب 1 · ابنِ طريقاً. إنهاء الطرق الإعداد الحرة. من هذه النقطة الطرق تكلف الموارد.",
-    "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.": "اللاعب 1 · ارمِ النرد. ثلاثة وثلاثة ستة. كل تسوية لمس ستة تنتج الآن: أول لاعب يحصل على الخشب والثالث يحصل على القمح، على الرغم من أنه ليس دورهم.",
-    "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.": "اللاعب 1. أنفق خشبًا واحدًا وطوبًا واحدًا لتوسيع الطريق. الحافة الجديدة توسع الشبكة ولكنها لا تكسب نفسها نقطة تسوية."
+    "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win.": "شراء بطاقة التنمية. نقطة النصر سوف ترفع اللاعب 2 إلى العشرة اللازمة للفوز. اللاعب 2 سيفوز."
    },
    "client_strings": {
     "title": "كاتان",
@@ -18994,108 +18917,2882 @@
     "text": "First to 10 points wins by default; the first player may set the target (3 to 15) before placing settlements."
    },
    {
-    "text": "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point.",
     "move": {
      "type": "setTarget",
      "vp": 10
-    }
+    },
+    "text": "Player 1 · Start game. Set ten victory points as the target. Settlements score one each, and upgrading a settlement to a city adds another point."
    },
    {
-    "text": "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0.",
     "move": {
      "type": "placeSettlement",
      "vertex": 31
-    }
+    },
+    "text": "Player 1 · Build a settlement. Place the first settlement next to wood numbered six and brick numbered nine. Wood and brick together pay for roads. The neighboring desert produces nothing. Score 1 · 0 · 0."
    },
    {
-    "text": "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge.",
     "move": {
      "type": "placeRoad",
      "edge": 37
-    }
+    },
+    "text": "Player 1 · Build a road. Place a free road beside that settlement. Think about where a second road could lead before choosing the edge."
    },
    {
-    "text": "Player 2 · Build a settlement. The next player chooses three producing hexes, numbered eight, ten and five. This gives that settlement three different chances to produce. Score 1 · 1 · 0.",
     "move": {
      "type": "placeSettlement",
      "vertex": 9
     }
    },
    {
-    "text": "Player 2 · Build a road. Connect a road to the new settlement. Leaving room ahead matters because future settlements need space between them.",
     "move": {
      "type": "placeRoad",
      "edge": 8
     }
    },
    {
-    "text": "Player 3 · Build a settlement. The third player chooses a site with two fours and an eight. A four can pay twice here, but there are fewer distinct rolls that produce. Score 1 · 1 · 1.",
     "move": {
      "type": "placeSettlement",
      "vertex": 8
     }
    },
    {
-    "text": "Player 3 · Build a road. Start this network with a road on an unoccupied edge.",
     "move": {
      "type": "placeRoad",
      "edge": 7
     }
    },
    {
-    "text": "Player 3 · Build a settlement. The last player places again immediately because the setup order now reverses. The second site immediately supplies one wheat and two ore. Score 1 · 1 · 2.",
     "move": {
      "type": "placeSettlement",
      "vertex": 17
     }
    },
    {
-    "text": "Player 3 · Build a road. Attach the second free road. It starts another route from the second settlement.",
     "move": {
      "type": "placeRoad",
      "edge": 19
     }
    },
    {
-    "text": "Player 2 · Build a settlement. The second player takes a site next to wheat and ore. Those are the resources a future city upgrade will need. Score 1 · 2 · 2.",
     "move": {
      "type": "placeSettlement",
      "vertex": 18
     }
    },
    {
-    "text": "Player 2 · Build a road. Place the road from this second site to prepare for expansion.",
     "move": {
      "type": "placeRoad",
      "edge": 20
     }
    },
    {
-    "text": "Player 1 · Build a settlement. The first player’s second settlement produces starting wood, sheep and brick. That already covers a road, and the sheep may help fund a settlement later. Score 2 · 2 · 2.",
     "move": {
      "type": "placeSettlement",
      "vertex": 40
     }
    },
    {
-    "text": "Player 1 · Build a road. Finish the free setup roads. From this point roads cost resources.",
     "move": {
      "type": "placeRoad",
      "edge": 51
     }
    },
    {
-    "text": "Player 1 · Roll dice. Three and three make six. Every settlement touching a six produces now: the first player gets wood and the third gets wheat, even though it is not their turn.",
     "move": {
      "type": "roll"
     }
    },
    {
-    "text": "Player 1. Spend one wood and one brick to extend the road. The new edge expands the network but does not itself earn a settlement point.",
     "move": {
      "type": "buildRoad",
      "edge": 30
     }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 15,
+     "victim": 0
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 21
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildCity",
+     "vertex": 9
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      3,
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 5,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 1,
+     "victim": 2
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 5,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 15
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 1,
+     "victim": 2
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildCity",
+     "vertex": 17
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildCity",
+     "vertex": 8
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 4,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      4,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 1,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 4,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": 2
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 14,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 16
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 13
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 9
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildCity",
+     "vertex": 18
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 44
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 15,
+     "victim": 0
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      4,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "playYearOfPlenty",
+     "res1": 1,
+     "res2": 1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 1,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playRoadBuilding",
+     "edge1": 27,
+     "edge2": 14
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 5
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 4,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 1
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 4
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 4,
+     "victim": 2
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "playRoadBuilding",
+     "edge1": 35,
+     "edge2": 28
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 3
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playYearOfPlenty",
+     "res1": 4,
+     "res2": 0
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      4,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      0,
+      0,
+      0,
+      0,
+      5
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 11,
+     "victim": 0
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 14,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 0
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      1,
+      0,
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 5,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 2
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 17
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 18,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 1,
+     "victim": 2
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 22
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 29
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      4,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 26
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      3,
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 4,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "playMonopoly",
+     "res": 3
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 6
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 25
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 10
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 11
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 5,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": 2
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 43
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildSettlement",
+     "vertex": 29
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 1,
+     "victim": 1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      4,
+      0
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      4,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildCity",
+     "vertex": 29
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 5,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 36
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buildRoad",
+     "edge": 42
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "want": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "playKnight",
+     "hex": 0,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     "want": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      0,
+      0,
+      0,
+      0,
+      5
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "discard",
+     "resources": [
+      0,
+      0,
+      0,
+      0,
+      5
+     ]
+    }
+   },
+   {
+    "move": {
+     "type": "moveRobber",
+     "hex": 5,
+     "victim": -1
+    }
+   },
+   {
+    "move": {
+     "type": "offerTrade",
+     "give": [
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "want": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "to": -1
+    }
+   },
+   {
+    "move": {
+     "type": "playMonopoly",
+     "res": 2
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "endTurn"
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    }
+   },
+   {
+    "move": {
+     "type": "buyDev"
+    },
+    "text": "Buy the development card. Its victory point will raise Player 2 to the ten needed to win. Player 2 will win."
    }
   ],
   "vary_seed": true

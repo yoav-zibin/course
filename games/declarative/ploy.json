@@ -8530,7 +8530,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "القبض على قائد العدو أو جميع القطع العدو الأخرى. السيطرة على الاتجاهات كل قطعة ملحوظ حيث أنه قد تتحرك.",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "قم بترقية الدرع من d3 إلى d4 وقم بتدويره. يمكن للدرع تغيير اتجاهه كجزء من الحركة.",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "نقل التحقيق معارضة من d8 إلى b6 على طول أحد الاتجاهات ملحوظ. تواجه المسائل حتى عندما تبدو مربع فارغ.",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "أرسل لانس من b1 إلى b4. تحقق من علامات الاتجاه والمربعات المتداخلة قبل اختيار حركة أطول."
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "أرسل لانس من b1 إلى b4. تحقق من علامات الاتجاه والمربعات المتداخلة قبل اختيار حركة أطول.",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "المربع b4: الرمح تابع لـالأحمر → أسر القائد على d2. سيزيل هذا الأسر القطعة التي يحتاج إليها الخصم لمواصلة اللعب. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -8592,7 +8593,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Ergreife den feindlichen Commander oder alle anderen feindlichen Teile. Jedes Stück markierte Richtungen steuern, wohin es sich bewegen kann.",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Vorrücken des Schilds von d3 auf d4 und drehen Sie ihn. Ein Schild kann seine Ausrichtung als Teil des Zuges ändern.",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Bewegen Sie die gegnerische Sonde von d8 nach b6 entlang einer ihrer markierten Richtungen. Die Verkleidung spielt auch dann eine Rolle, wenn ein Quadrat leer aussieht.",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Senden Sie die Lance von b1 nach b4. Überprüfen Sie die Richtungsmarken und die dazwischen liegenden Quadrate, bevor Sie einen längeren Zug wählen."
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Senden Sie die Lance von b1 nach b4. Überprüfen Sie die Richtungsmarken und die dazwischen liegenden Quadrate, bevor Sie einen längeren Zug wählen.",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "Feld b4: Lanze von Rot → Kommandant auf d2 schlagen. Der Gegner verliert damit den Stein, den er zum Weiterspielen braucht. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -8654,7 +8656,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Capturar al Comandante enemigo o todas las otras piezas enemigas. Cada pieza marcadas direcciones de control donde se puede mover.",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Avance el Escudo de d3 a d4 y girarlo. Un Escudo puede cambiar su orientación como parte del movimiento.",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Mueva la sonda contraria de d8 a b6 a lo largo de una de sus direcciones marcadas. El frente importa incluso cuando un cuadrado se ve vacío.",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envíe el Lance de b1 a b4. Compruebe sus marcas direccionales y los cuadrados que intervienen antes de elegir un movimiento más largo."
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envíe el Lance de b1 a b4. Compruebe sus marcas direccionales y los cuadrados que intervienen antes de elegir un movimiento más largo.",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "Casilla b4: Lanza de Rojo → Capturar Comandante en d2. La captura quitará la pieza que el rival necesita para seguir jugando. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -8716,7 +8719,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Capturez le commandant ennemi ou toutes les autres pièces ennemies.",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Avancez le bouclier de d3 à d4 et faites pivoter le bouclier. Un bouclier peut changer son orientation en tant que partie du mouvement.",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Déplacez le son opposé de d8 à b6 dans l'une de ses directions marquées. La face à faire est importante même quand un carré semble vide.",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envoyez la Lance de b1 à b4. Vérifiez ses marques directionnelles et les carrés intermédiaires avant de choisir un déplacement plus long."
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envoyez la Lance de b1 à b4. Vérifiez ses marques directionnelles et les carrés intermédiaires avant de choisir un déplacement plus long.",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "Case b4 : Lance de Rouge → Capturer Commandant en d2. Cette prise enlèvera la pièce dont l’adversaire a besoin pour continuer. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -8778,7 +8782,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "दुश्मन कमांडर या अन्य सभी दुश्मन टुकड़े कैप्चर करें. प्रत्येक टुकड़ा के चिह्नित दिशा नियंत्रण जहां यह ले सकते हैं.",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "D3 से D4 तक की ढाल को उन्नत करके इसे घुमाइए ।",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "D8 से 6 तक का विरोध करने के लिए उसके चिह्नित निर्देशों में से एक को साथ ले जाएँ. जब एक वर्ग खाली दिखता है तब भी स्थिति का सामना किया जा रहा है.",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "B1 से ब4 भेजने के लिए L1. इसके दिशा चिह्नों को जाँचें और आगे की ओर बढ़ने से पहले वर्ग को जाँचें."
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "B1 से ब4 भेजने के लिए L1. इसके दिशा चिह्नों को जाँचें और आगे की ओर बढ़ने से पहले वर्ग को जाँचें.",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "खाना b4: लाल का भाला → d2 पर कमांडर को पकड़ें. इससे प्रतिद्वंद्वी की वह गोटी हटेगी जो खेल जारी रखने के लिए ज़रूरी थी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -8840,7 +8845,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Capture o comandante inimigo ou todas as outras peças inimigas. Cada peça marcada direções controlam onde ele pode se mover.",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Avance o escudo de d3 para d4 e rode-o. Um escudo pode mudar a sua orientação como parte do movimento.",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Mova a sonda oposta de d8 para b6 ao longo de uma de suas direções marcadas. A face importa mesmo quando um quadrado parece vazio.",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envie o Lance de b1 para b4. Verifique as suas marcas direcionais e os quadrados intermediários antes de escolher um movimento mais longo."
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envie o Lance de b1 para b4. Verifique as suas marcas direcionais e os quadrados intermediários antes de escolher um movimento mais longo.",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "Casa b4: Lança de Vermelho → Capturar Comandante em d2. A captura removerá a peça de que o adversário precisa para continuar. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -8902,7 +8908,8 @@
         "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "抓获敌人指挥官或其他所有敌人的碎片 每件都按指示方向控制",
         "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "盾牌可以改变方向,作为移动的一部分。",
         "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "将对立的勘探从 d8 移动到 b6 沿着其标记方向之一。 即使一个正方形看起来空, 也仍然会遇到问题 。",
-        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "将兰斯从 b1 发送到 b4 。 在选择更远的移动前, 请先检查其方向标记和中间方块 。"
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "将兰斯从 b1 发送到 b4 。 在选择更远的移动前, 请先检查其方向标记和中间方块 。",
+        "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "第 b4 格：红方的长矛 → 捕获 d2 的指挥官. 这一吃将拿掉对手继续对局所必需的棋子。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -9118,26 +9125,129 @@
         "text": "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move."
       },
       {
-        "text": "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.",
         "move": {
           "from": 21,
           "to": 30,
           "rot": 3
+        },
+        "text": "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move."
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 46
+        },
+        "text": "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty."
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 28
+        },
+        "text": "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move."
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 38
         }
       },
       {
-        "text": "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.",
         "move": {
-          "from": 66,
+          "from": 11,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 73,
           "to": 46
         }
       },
       {
-        "text": "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.",
         "move": {
-          "from": 1,
+          "from": 28,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 46,
           "to": 28
         }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 58
+        }
+      },
+      {
+        "move": {
+          "rotate": 28,
+          "steps": 7
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 58
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 12
+        },
+        "text": "Square b4: Red Lance → Capture Commander on d2. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win."
       }
     ]
   }

@@ -4360,7 +4360,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "Haga una línea visible de cuatro de su color. Una copa más grande puede cubrir una más pequeña.",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "Jugador 1 · Seleccionar tamaño 1 · quedan 3 → Mover a fila 1, columna 1\nColoca la copa más pequeña en una esquina para iniciar una posible línea.",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "Jugador 2 · Seleccionar tamaño 2 · quedan 3 → Mover a fila 1, columna 1\nCubrirlo con una copa más grande. La esquina ahora cuenta para el otro color.",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Jugador 1 · Seleccionar tamaño 3 · quedan 3 → Mover a fila 1, columna 1\nCubra el mismo cuadrado de nuevo con una copa aún más grande. Sólo el color superior cuenta hacia una línea."
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Jugador 1 · Seleccionar tamaño 3 · quedan 3 → Mover a fila 1, columna 1\nCubra el mismo cuadrado de nuevo con una copa aún más grande. Sólo el color superior cuenta hacia una línea.",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "Jugador 1 · Seleccionar tamaño 2 · quedan 3 → Mover a fila 3, columna 2\nEsta jugada completará una línea de 4. Ganará el jugador 1."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -4482,7 +4483,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "Faites une ligne visible de quatre de votre couleur. Un gobelet plus grand peut couvrir un plus petit.",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "Joueur 1 · Choisir la taille 1 · 3 restantes → Aller en ligne 1, colonne 1\nPlacez le plus petit gobelet dans un coin pour commencer une ligne possible.",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "Joueur 2 · Choisir la taille 2 · 3 restantes → Aller en ligne 1, colonne 1\nCouvrez-le avec un gobelet plus grand. Le coin compte maintenant pour l'autre couleur.",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Joueur 1 · Choisir la taille 3 · 3 restantes → Aller en ligne 1, colonne 1\nCouvrez de nouveau le même carré avec un gobelet encore plus grand. Seule la couleur supérieure compte vers une ligne."
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Joueur 1 · Choisir la taille 3 · 3 restantes → Aller en ligne 1, colonne 1\nCouvrez de nouveau le même carré avec un gobelet encore plus grand. Seule la couleur supérieure compte vers une ligne.",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "Joueur 1 · Choisir la taille 2 · 3 restantes → Aller en ligne 3, colonne 2\nCe coup complétera un alignement de 4 pièces. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -4604,7 +4606,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "Machen Sie eine sichtbare Linie von vier Ihrer Farbe. Ein größerer Kelch kann eine kleinere decken.",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "Spieler 1 · Größe 1 wählen · 3 übrig → Nach Zeile 1, Spalte 1 ziehen\nPlatzieren Sie den kleinsten Becher in einer Ecke, um eine mögliche Linie zu starten.",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "Spieler 2 · Größe 2 wählen · 3 übrig → Nach Zeile 1, Spalte 1 ziehen\nBedecken Sie es mit einem größeren Kelch. Die Ecke zählt jetzt für die andere Farbe.",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Spieler 1 · Größe 3 wählen · 3 übrig → Nach Zeile 1, Spalte 1 ziehen\nBedecken Sie das gleiche Quadrat wieder mit einem noch größeren Kelch. Nur die obere Farbe zählt zu einer Linie."
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Spieler 1 · Größe 3 wählen · 3 übrig → Nach Zeile 1, Spalte 1 ziehen\nBedecken Sie das gleiche Quadrat wieder mit einem noch größeren Kelch. Nur die obere Farbe zählt zu einer Linie.",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "Spieler 1 · Größe 2 wählen · 3 übrig → Nach Zeile 3, Spalte 2 ziehen\nDieser Zug wird eine Reihe von 4 Steinen vervollständigen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -4726,7 +4729,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "Faça uma linha visível de quatro da sua cor. Um copo maior pode cobrir um menor.",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "Jogador 1 · Selecionar tamanho 1 · restam 3 → Mover para linha 1, coluna 1\nColoque o menor bolo em um canto para iniciar uma linha possível.",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "Jogador 2 · Selecionar tamanho 2 · restam 3 → Mover para linha 1, coluna 1\nCubra-o com um copo maior. O canto agora conta para a outra cor.",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Jogador 1 · Selecionar tamanho 3 · restam 3 → Mover para linha 1, coluna 1\nCobrir o mesmo quadrado novamente com um copo ainda maior. Apenas a cor superior conta para uma linha."
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "Jogador 1 · Selecionar tamanho 3 · restam 3 → Mover para linha 1, coluna 1\nCobrir o mesmo quadrado novamente com um copo ainda maior. Apenas a cor superior conta para uma linha.",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "Jogador 1 · Selecionar tamanho 2 · restam 3 → Mover para linha 3, coluna 2\nEsta jogada completará uma linha de 4 peças. O jogador 1 vencerá."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -4848,7 +4852,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "使您颜色的四条可见线。 大的花瓶可以覆盖小的。",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "玩家 1 · 选择大小 1 · 剩余 3 → 移至第 1 行第 1 列\n将最小的goblet 放在角中开始一条可能的行。",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "玩家 2 · 选择大小 2 · 剩余 3 → 移至第 1 行第 1 列\n用更大的高尔夫球盖住它角落现在算其他颜色。",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "玩家 1 · 选择大小 3 · 剩余 3 → 移至第 1 行第 1 列\n以更大的高尔特再次覆盖同一方形。 只有顶色才能向直线覆盖。"
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "玩家 1 · 选择大小 3 · 剩余 3 → 移至第 1 行第 1 列\n以更大的高尔特再次覆盖同一方形。 只有顶色才能向直线覆盖。",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "玩家 1 · 选择大小 2 · 剩余 3 → 移至第 3 行第 2 列\n这一步将使4枚棋子连成一线。 玩家1将获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -4970,7 +4975,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "अपने रंगों में से चार की एक स्पष्ट लाइन बनाएं। एक बड़ा गूगल एक छोटे से को कवर कर सकता है।",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "खिलाड़ी 1 · आकार 1 चुनें · 3 बाकी → पंक्ति 1, स्तंभ 1 पर चलें\nएक संभावित लाइन शुरू करने के लिए कोने में सबसे छोटा गूगल रखें।",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "खिलाड़ी 2 · आकार 2 चुनें · 3 बाकी → पंक्ति 1, स्तंभ 1 पर चलें\nइसे एक बड़े कटोरे के साथ कवर करें। अब कोने दूसरे रंग के लिए गिनती करता है।",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "खिलाड़ी 1 · आकार 3 चुनें · 3 बाकी → पंक्ति 1, स्तंभ 1 पर चलें\nफिर एक और बड़ा गूगल के साथ एक ही वर्ग को कवर करें। केवल शीर्ष रंग एक लाइन की ओर गिनती करता है।"
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "खिलाड़ी 1 · आकार 3 चुनें · 3 बाकी → पंक्ति 1, स्तंभ 1 पर चलें\nफिर एक और बड़ा गूगल के साथ एक ही वर्ग को कवर करें। केवल शीर्ष रंग एक लाइन की ओर गिनती करता है।",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "खिलाड़ी 1 · आकार 2 चुनें · 3 बाकी → पंक्ति 3, स्तंभ 2 पर चलें\nइस चाल से 4 मोहरों की एक पंक्ति पूरी होगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -5092,7 +5098,8 @@
         "Make a visible line of four of your color. A larger goblet can cover a smaller one.": "اصنع خطًا مرئيًا من أربعة من لونك. يمكن أن تغطي قدح أكبر واحد أصغر.",
         "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.": "اللاعب 1 · اختر الحجم 1 · المتبقي 3 → تحرك إلى الصف 1 والعمود 1\nضع أصغر قدح في زاوية لبدء خط محتمل.",
         "Player 2 · Select size 2 · 3 remaining → Move to row 1, column 1\nCover it with a larger goblet. The corner now counts for the other color.": "اللاعب 2 · اختر الحجم 2 · المتبقي 3 → تحرك إلى الصف 1 والعمود 1\nغطيه بكأس أكبر. الزاوية الآن تحسب للون الآخر.",
-        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "اللاعب 1 · اختر الحجم 3 · المتبقي 3 → تحرك إلى الصف 1 والعمود 1\nغطي المربع نفسه مرة أخرى بكأس أكبر. فقط اللون العلوي يهم نحو خط."
+        "Player 1 · Select size 3 · 3 remaining → Move to row 1, column 1\nCover the same square again with an even larger goblet. Only the top color counts toward a line.": "اللاعب 1 · اختر الحجم 3 · المتبقي 3 → تحرك إلى الصف 1 والعمود 1\nغطي المربع نفسه مرة أخرى بكأس أكبر. فقط اللون العلوي يهم نحو خط.",
+        "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win.": "اللاعب 1 · اختر الحجم 2 · المتبقي 3 → تحرك إلى الصف 3 والعمود 2\nستكتمل بهذه النقلة سلسلة من 4 قطع على خط واحد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -5428,8 +5435,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Make a visible line of four of your color. A larger goblet can cover a smaller one.",
-        "move": null
+        "text": "Make a visible line of four of your color. A larger goblet can cover a smaller one."
       },
       {
         "text": "Player 1 · Select size 1 · 3 remaining → Move to row 1, column 1\nPlace the smallest goblet in a corner to start a possible line.",
@@ -5457,6 +5463,103 @@
             "cell": 0
           }
         }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 3,
+            "cell": 7
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 4,
+            "cell": 7
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 3,
+            "cell": 13
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 4,
+            "cell": 13
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 2,
+            "cell": 3
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 3,
+            "cell": 3
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 4,
+            "cell": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 1,
+            "cell": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "move": {
+            "from": 9,
+            "to": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 1,
+            "cell": 5
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 4,
+            "cell": 4
+          }
+        }
+      },
+      {
+        "move": {
+          "place": {
+            "size": 2,
+            "cell": 9
+          }
+        },
+        "text": "Player 1 · Select size 2 · 3 remaining → Move to row 3, column 2\nThis move will complete a line of 4. Player 1 will win."
       }
     ]
   }

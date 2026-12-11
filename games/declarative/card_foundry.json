@@ -120,7 +120,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Jugador 1 · “Lantern”. Nombre la tarjeta Linterna y darle el poder de más de dos. Será una manera confiable de anotar una vez que todos han creado una tarjeta.",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Jugador 2 · “Pickpocket”. Pickpocket obtiene una potencia diferente. Puede tomar un punto del siguiente jugador si ese jugador tiene uno y luego añadir un punto.",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Jugador 3 · “Treasure Chest”. Dale a Treasure Chest el poder bancario. Su valor depende del banco compartido cuando alguien lo juega.",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Jugador 1 · Treasure Chest · +3 puntos. Juega al Cofre del Tesoro mientras que el banco contiene tres puntos. Todo el mundo puede utilizar una carta creada, incluso cuando alguien más la nombró. Puntuación 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "Elige la última carta para la colección. El jugador 1 terminará con 12 puntos contra dos puntuaciones de nueve. El jugador 1 ganará."
       },
       "client_strings": {
         "choose": "Toca una carta para jugarla",
@@ -163,7 +163,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Joueur 1 · “Lantern”. Nommez la carte Lantern et donnez-lui la puissance plus-deux. Ce sera une façon fiable de marquer une fois que tout le monde a créé une carte.",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Joueur 2 · “Pickpocket”. Pickpocket obtient une puissance différente. Il peut prendre un point du prochain joueur si ce joueur en a un et ensuite ajouter un point.",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Joueur 3 · “Treasure Chest”. Donnez au trésor le pouvoir de la banque. Sa valeur dépend de la banque partagée quand quelqu'un joue.",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Joueur 1 · Treasure Chest · +3 points. Jouer Treasure Chest pendant que la banque contient trois points. Tout le monde peut utiliser une carte créée, même quand quelqu'un d'autre l'a nommée. Score 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "Choisissez la dernière carte pour la collection. Le joueur 1 finira avec 12 points contre deux points de neuf. Le joueur 1 gagnera."
       },
       "client_strings": {
         "choose": "Touchez une carte pour la jouer",
@@ -206,7 +206,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Spieler 1 · “Lantern”. Nennen Sie die Laterne und geben Sie ihr die Plus-Zwei Macht. Es wird eine zuverlässige Möglichkeit, um zu punkten, sobald jeder eine Karte erstellt hat.",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Spieler 2 · “Pickpocket”. Taschendiebstahl erhält eine andere Macht. Es kann einen Punkt vom nächsten Spieler nehmen, wenn dieser Spieler einen hat und dann einen Punkt hinzufügen.",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Spieler 3 · “Treasure Chest”. Geben Sie Schatzkiste die Bank Macht. Sein Wert hängt von der gemeinsamen Bank, wenn jemand spielt.",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Spieler 1 · Treasure Chest · +3 Punkte. Spielen Schatzkiste, während die Bank enthält drei Punkte. Jeder kann eine erstellte Karte verwenden, auch wenn jemand anderes sie benannt. Punktestand 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "Wähle die letzte Karte für die Sammlung. Spieler 1 wird mit 12 Punkten gegen zwei Punkte von neun beenden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "choose": "Tippe auf eine Karte, um sie zu spielen",
@@ -249,7 +249,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Jogador 1 · “Lantern”. Nomea a Lanterna de cartão e dá-lhe a potência mais-dois. Será uma maneira confiável de marcar uma vez que todos criaram uma carta.",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Jogador 2 · “Pickpocket”. O pickpocket recebe uma potência diferente. Pode levar um ponto do próximo jogador se aquele jogador tem um e, em seguida, adicionar um ponto.",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Jogador 3 · “Treasure Chest”. Dê ao Tesouro o poder do banco. O seu valor depende do banco compartilhado quando alguém o toca.",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Jogador 1 · Treasure Chest · +3 pontos. Jogue o Tesouro Peito enquanto o banco contém três pontos. Todos podem usar um cartão criado, mesmo quando alguém o nomeou. Pontuação 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "Escolha a última carta para a coleção. O jogador 1 vai terminar com 12 pontos contra dois pontos de nove. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "choose": "Toque numa carta para jogá-la",
@@ -292,7 +292,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "玩家 1 · “Lantern”. 命名绿灯侠并赋予它加2的能量。它将会是一个可靠的得分方法,一旦每个人都创建了一张卡。",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "玩家 2 · “Pickpocket”. 拾取器获得不同的电源。 如果下一个玩家有, 它可以从下一个玩家取一个点, 然后添加一个点 。",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "玩家 3 · “Treasure Chest”. 给宝藏胸股银行权力,它的价值取决于共同银行,当有人玩的时候。",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "玩家 1 · Treasure Chest · +3 分. 银行存有三分时, 每个人都可以使用创建的卡片, 即使别人给它命名。 得分 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "选择收藏的最后一张牌。 玩家 1 将用12分完成, 而不是两分九。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "choose": "点按卡牌即可打出",
@@ -335,7 +335,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "खिलाड़ी 1 · “Lantern”. कार्ड Lande नाम और इसे जमा 2 शक्ति दे. यह एक बार प्रत्येक कार्ड बनाया है एक बार अंक के लिए एक विश्वसनीय तरीका होगा.",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "खिलाड़ी 2 · “Pickpocket”. पिकॉट भिन्न शक्ति हो जाता है. यह अगले खिलाड़ी से एक बिन्दु ले सकता है यदि खिलाड़ी एक है और फिर एक बिन्दु जोड़ सकता है.",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "खिलाड़ी 3 · “Treasure Chest”. बैंक शक्ति को अनमोल दीजिए ।",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "खिलाड़ी 1 · Treasure Chest · +3 अंक. बैंक में तीन मुद्दे होते हैं । स्कोर 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "संग्रह के लिए अंतिम कार्ड चुनें. खिलाड़ी 1 को बारह अंको के साथ खत्म कर देगा."
       },
       "client_strings": {
         "choose": "कार्ड खेलने के लिए उसे टैप करें",
@@ -378,7 +378,7 @@
         "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "اللاعب 1 · “Lantern”. اسم بطاقة فانوس وإعطائها زائد اثنين السلطة. وسوف تكون وسيلة موثوقة لتسجيل مرة واحدة وقد خلق الجميع بطاقة.",
         "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "اللاعب 2 · “Pickpocket”. يحصل النشال على قوة مختلفة. يمكن أن يستغرق نقطة من اللاعب التالي إذا كان هذا اللاعب لديه واحد ثم إضافة نقطة.",
         "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "اللاعب 3 · “Treasure Chest”. أعط صندوق الكنز قوة البنك. تعتمد قيمته على البنك المشترك عندما يلعبه شخص ما.",
-        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "اللاعب 1 · Treasure Chest · نقاط: +3. لعب صندوق الكنز في حين أن البنك يحتوي على ثلاث نقاط. يمكن للجميع استخدام بطاقة تم إنشاؤها ، حتى عندما يسميها شخص آخر. النتيجة 3 · 0 · 0."
+        "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win.": "اختر البطاقة الأخيرة للمجموعة. اللاعب 1 سينهي بـ 12 نقطة مقابل نتيجتين من تسعة. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "choose": "اضغط على بطاقة للعبها",
@@ -1715,31 +1715,91 @@
         "text": "Highest score after 16 actions wins."
       },
       {
-        "text": "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.",
         "move": {
           "index": 0,
           "entry": "Lantern"
-        }
+        },
+        "text": "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card."
       },
       {
-        "text": "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.",
         "move": {
           "index": 1,
           "entry": "Pickpocket"
-        }
+        },
+        "text": "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point."
       },
       {
-        "text": "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.",
         "move": {
           "index": 2,
           "entry": "Treasure Chest"
-        }
+        },
+        "text": "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it."
       },
       {
-        "text": "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.",
         "move": {
           "index": 2
         }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 2
+        },
+        "text": "Choose the last card for the collection. Player 1 will finish with 12 points against two scores of nine. Player 1 will win."
       }
     ]
   }

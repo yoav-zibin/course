@@ -1275,7 +1275,8 @@
         "The first empty hand wins.": "طابق الرتبة أو النوع. السبعة تختار النوع والولد يتخطى والملكة تعكس والملك يضيف بطاقتين والآس ثلاثاً. راكم هجمات الرتبة نفسها أو اسحب. يفوز أول من يفرغ يده أو الأقل بطاقات بعد 200 دور.",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "اللاعب 1 · العب 3♣. ثلاثة من الأندية يناسب كومة. تلعب للحد من اليد مع الحفاظ على الأندية كما الدعوى الحالية. طابق 3 أو ♣.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "اللاعب 2 · العب 8♣. الثمانية يليهم بالبدلة، لا تحتاج لنفس الرتبة إذا تطابقت البدلات طابق 8 أو ♣.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "اللاعب 1 · اختر 7♥ لتحديد نوع الورق → اختر ♠. طابق الرتبة أو النوع. السبعة تختار النوع والولد يتخطى والملكة تعكس والملك يضيف بطاقتين والآس ثلاثاً. راكم هجمات الرتبة نفسها أو اسحب. يفوز أول من يفرغ يده أو الأقل بطاقات بعد 200 دور."
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "اللاعب 1 · اختر 7♥ لتحديد نوع الورق → اختر ♠. طابق الرتبة أو النوع. السبعة تختار النوع والولد يتخطى والملكة تعكس والملك يضيف بطاقتين والآس ثلاثاً. راكم هجمات الرتبة نفسها أو اسحب. يفوز أول من يفرغ يده أو الأقل بطاقات بعد 200 دور.",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "تلعب البطاقة النهائية من جهة. اليد الفارغة سوف تنتهي اللعبة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1328,7 +1329,8 @@
         "The first empty hand wins.": "Bediene Farbe oder Rang. Sieben wählt die Farbe, Bube überspringt, Dame kehrt um, König gibt zwei Karten und Ass drei. Gleiche Angriffe stapeln oder ziehen. Wer zuerst leer ist oder nach 200 Zügen am wenigsten hat, gewinnt.",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "Spieler 1 · 3♣ spielen. Die drei Clubs passen auf den Stapel. Spielen Sie es, um die Hand zu reduzieren, während die Clubs als aktuellen Anzug. Passend: 3 oder ♣.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "Spieler 2 · 8♣ spielen. Die acht folgen nach Anzug. Sie brauchen nicht den gleichen Rang, wenn die Anzüge passen. Passend: 8 oder ♣.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Spieler 1 · Wähle 7♥, um die Farbe festzulegen → ♠ wählen. Bediene Farbe oder Rang. Sieben wählt die Farbe, Bube überspringt, Dame kehrt um, König gibt zwei Karten und Ass drei. Gleiche Angriffe stapeln oder ziehen. Wer zuerst leer ist oder nach 200 Zügen am wenigsten hat, gewinnt."
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Spieler 1 · Wähle 7♥, um die Farbe festzulegen → ♠ wählen. Bediene Farbe oder Rang. Sieben wählt die Farbe, Bube überspringt, Dame kehrt um, König gibt zwei Karten und Ass drei. Gleiche Angriffe stapeln oder ziehen. Wer zuerst leer ist oder nach 200 Zügen am wenigsten hat, gewinnt.",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "Spiel die letzte Karte von Hand. Die leere Hand beendet das Spiel. Spieler 1 gewinnt."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1381,7 +1383,8 @@
         "The first empty hand wins.": "Gana quien se quede sin cartas.",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "Jugador 1 · Jugar 3♣. El tres de tréboles encaja con el montón. Juega para reducir la mano manteniendo los tréboles como el palo actual. Iguala 3 o ♣.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "Jugador 2 · Jugar 8♣. Los ocho siguen por palo. No necesitas el mismo rango si los trajes coinciden. Iguala 8 o ♣.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Jugador 1 · Selecciona 7♥ para elegir palo → Elegir ♠. El siete elige palo, la jota salta, la dama invierte, el rey suma dos cartas y el as tres."
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Jugador 1 · Selecciona 7♥ para elegir palo → Elegir ♠. El siete elige palo, la jota salta, la dama invierte, el rey suma dos cartas y el as tres.",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "Juega la carta final de la mano. La mano vacía terminará el juego. Jugador 1 ganará."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1434,7 +1437,8 @@
         "The first empty hand wins.": "Jouez la même couleur ou le même rang. Le sept choisit la couleur, le valet saute, la dame inverse, le roi ajoute deux cartes et l’as trois. Cumulez les attaques de même rang ou piochez. Gagnez en vidant votre main ou avec le moins de cartes après 200 tours.",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "Joueur 1 · Jouer 3♣. Les trois clubs s'adaptent à la pile. Jouez-la pour réduire la main tout en gardant les clubs comme le costume actuel. Suis 3 ou ♣.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "Joueur 2 · Jouer 8♣. Les huit suivent par costume. Vous n'avez pas besoin du même grade si les costumes correspondent. Suis 8 ou ♣.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Joueur 1 · Sélectionne 7♥ pour choisir la couleur → Choisir ♠. Jouez la même couleur ou le même rang. Le sept choisit la couleur, le valet saute, la dame inverse, le roi ajoute deux cartes et l’as trois. Cumulez les attaques de même rang ou piochez. Gagnez en vidant votre main ou avec le moins de cartes après 200 tours."
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Joueur 1 · Sélectionne 7♥ pour choisir la couleur → Choisir ♠. Jouez la même couleur ou le même rang. Le sept choisit la couleur, le valet saute, la dame inverse, le roi ajoute deux cartes et l’as trois. Cumulez les attaques de même rang ou piochez. Gagnez en vidant votre main ou avec le moins de cartes après 200 tours.",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "Jouer la carte finale à partir de la main. La main vide va terminer le jeu. Le joueur 1 va gagner."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1487,7 +1491,8 @@
         "The first empty hand wins.": "सूट या अंक मिलाएँ। सात सूट चुनता है, गुलाम बारी छोड़ता है, रानी दिशा बदलती है, राजा दो और इक्का तीन पत्ते जोड़ता है। समान अंक से हमला बढ़ाएँ या पत्ते खींचें। खाली हाथ या 200 दौर बाद सबसे कम पत्ते जीतते हैं।",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "खिलाड़ी 1 · 3♣ खेलें. चिड़ी की तिक्की ढेर को समान रुप से घटाता है. चिड़ी को मौज़ूदा सूट के रूप में बनाए रखने के दौरान इसे धँ में कम करने के लिये इसे खेल चुनें. 3 या ♣ मिलाएँ.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "खिलाड़ी 2 · 8♣ खेलें. आठ सूट के अनुसार चलता है. आप एक ही माप की आवश्यकता नहीं है अगर सूट मैच. 8 या ♣ मिलाएँ.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "खिलाड़ी 1 · 7♥ चुनकर सूट तय करें → ♠ चुनें. सूट या अंक मिलाएँ। सात सूट चुनता है, गुलाम बारी छोड़ता है, रानी दिशा बदलती है, राजा दो और इक्का तीन पत्ते जोड़ता है। समान अंक से हमला बढ़ाएँ या पत्ते खींचें। खाली हाथ या 200 दौर बाद सबसे कम पत्ते जीतते हैं।"
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "खिलाड़ी 1 · 7♥ चुनकर सूट तय करें → ♠ चुनें. सूट या अंक मिलाएँ। सात सूट चुनता है, गुलाम बारी छोड़ता है, रानी दिशा बदलती है, राजा दो और इक्का तीन पत्ते जोड़ता है। समान अंक से हमला बढ़ाएँ या पत्ते खींचें। खाली हाथ या 200 दौर बाद सबसे कम पत्ते जीतते हैं।",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "हाथ से अंतिम कार्ड खेलें. खाली हाथ खेल का अंत होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1540,7 +1545,8 @@
         "The first empty hand wins.": "Segue naipe ou valor. Sete escolhe naipe, valete salta, dama inverte, rei soma duas cartas e ás três. Acumula ataques iguais ou compra. Vence quem esvaziar a mão ou tiver menos após 200 turnos.",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "Jogador 1 · Jogar 3♣. O três de paus encaixa na pilha. Jogue-o para reduzir a mão enquanto mantém os paus como o fato atual. Combine 3 ou ♣.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "Jogador 2 · Jogar 8♣. Os oito seguem por traje. Não precisas da mesma classificação se os fatos corresponderem. Combine 8 ou ♣.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Jogador 1 · Selecione 7♥ para escolher o naipe → Escolher ♠. Segue naipe ou valor. Sete escolhe naipe, valete salta, dama inverte, rei soma duas cartas e ás três. Acumula ataques iguais ou compra. Vence quem esvaziar a mão ou tiver menos após 200 turnos."
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "Jogador 1 · Selecione 7♥ para escolher o naipe → Escolher ♠. Segue naipe ou valor. Sete escolhe naipe, valete salta, dama inverte, rei soma duas cartas e ás três. Acumula ataques iguais ou compra. Vence quem esvaziar a mão ou tiver menos após 200 turnos.",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "Jogue a carta final da mão. A mão vazia vai terminar o jogo. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1593,7 +1599,8 @@
         "The first empty hand wins.": "出相同点数或相同花色的牌。7 选花色，J 跳过，Q 反转，K 加罚两张，A 加罚三张。同点数攻击可叠加，否则摸牌。先出完牌的人获胜，200 回合后手牌最少者获胜。",
         "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.": "玩家 1 · 打出 3♣. 3个俱乐部适合堆叠。 玩它来减少手, 同时把俱乐部作为当前西装。 跟出 3 或 ♣.",
         "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.": "玩家 2 · 打出 8♣. 八个人随西装而来,如果符合,你不需要同样的军衔 跟出 8 或 ♣.",
-        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "玩家 1 · 选择 7♥ 后指定花色 → 选择 ♠. 出相同点数或相同花色的牌。7 选花色，J 跳过，Q 反转，K 加罚两张，A 加罚三张。同点数攻击可叠加，否则摸牌。先出完牌的人获胜，200 回合后手牌最少者获胜。"
+        "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.": "玩家 1 · 选择 7♥ 后指定花色 → 选择 ♠. 出相同点数或相同花色的牌。7 选花色，J 跳过，Q 反转，K 加罚两张，A 加罚三张。同点数攻击可叠加，否则摸牌。先出完牌的人获胜，200 回合后手牌最少者获胜。",
+        "Play the final card from hand. The empty hand will end the game. Player 1 will win.": "手持最后一张牌。 空手手将结束游戏。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1746,23 +1753,100 @@
         "text": "The first empty hand wins."
       },
       {
-        "text": "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣.",
         "move": {
           "card": 1
-        }
+        },
+        "text": "Player 1 · Play 3♣. The three of clubs fits the pile. Play it to reduce the hand while keeping clubs as the current suit. Match 3 or ♣."
       },
       {
-        "text": "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣.",
         "move": {
           "card": 6
-        }
+        },
+        "text": "Player 2 · Play 8♣. The eight follows by suit. You do not need the same rank if the suits match. Match 8 or ♣."
       },
       {
-        "text": "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three.",
         "move": {
           "card": 31,
           "suit": 3
+        },
+        "text": "Player 1 · Select 7♥ to choose a suit → Choose ♠. A seven chooses the next suit, a jack skips, a queen reverses, a king adds two cards and an ace adds three."
+      },
+      {
+        "move": {
+          "card": 41
         }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 18,
+          "suit": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        },
+        "text": "Play the final card from hand. The empty hand will end the game. Player 1 will win."
       }
     ]
   }

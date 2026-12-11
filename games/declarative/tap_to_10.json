@@ -375,7 +375,9 @@
         "Add one each time. Reach 10 to win.": "Añade uno cada vez. Llega a 10 para ganar.",
         "Reach 10 to win.": "Llega a 10 para ganar.",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Jugador 1 · Añadir uno. El primer golpe eleva el contador de cero a uno. El objetivo en la tabla se mantiene a diez. 1 de 10.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Jugador 1 · Añadir uno. El siguiente toque lo eleva a dos. Continúe contando hacia arriba hasta el movimiento que alcanza los diez. 2 de 10."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Jugador 1 · Añadir uno. El siguiente toque lo eleva a dos. Continúe contando hacia arriba hasta el movimiento que alcanza los diez. 2 de 10.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "Pulsa para añadir uno de nuevo. El contador compartido se elevará de dos a tres, dejando siete grifos más para alcanzar el objetivo.",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "Toca una vez para subir el contador a diez. Alcanzando el objetivo termina el juego. El jugador 1 ganará."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -399,7 +401,9 @@
         "Add one each time. Reach 10 to win.": "Ajoutez-en un à chaque fois. Atteignez 10 pour gagner.",
         "Reach 10 to win.": "Atteignez 10 pour gagner.",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Joueur 1 · Ajouter un. Le premier robinet soulève le compteur de zéro à un. La cible sur le plateau reste à dix. 1 sur 10.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Joueur 1 · Ajouter un. Le prochain robinet le porte à deux. Continuez à compter jusqu'à ce que le mouvement qui atteint dix. 2 sur 10."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Joueur 1 · Ajouter un. Le prochain robinet le porte à deux. Continuez à compter jusqu'à ce que le mouvement qui atteint dix. 2 sur 10.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "Appuyez sur pour en ajouter une de nouveau. Le compteur partagé passera de deux à trois, laissant sept autres touches pour atteindre la cible.",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "Appuyez une fois pour augmenter le compteur à dix. Atteindre la cible termine le jeu. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -423,7 +427,9 @@
         "Add one each time. Reach 10 to win.": "Füge jedes Mal eins hinzu. Erreiche 10, um zu gewinnen.",
         "Reach 10 to win.": "Erreiche 10, um zu gewinnen.",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Spieler 1 · Einen hinzufügen. Der erste Tipp hebt den Zähler von Null auf Eins. Das Ziel auf dem Brett bleibt bei zehn. 1 von 10.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Spieler 1 · Einen hinzufügen. Der nächste Hahn hebt ihn auf zwei. Zählt weiter nach oben, bis der Zug zehn erreicht. 2 von 10."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Spieler 1 · Einen hinzufügen. Der nächste Hahn hebt ihn auf zwei. Zählt weiter nach oben, bis der Zug zehn erreicht. 2 von 10.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "Tippen Sie auf, um eine weitere hinzuzufügen. Der gemeinsame Zähler wird von zwei auf drei steigen, so dass sieben weitere Tipps das Ziel erreichen.",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "Tippen Sie einmal, um den Zähler auf zehn zu erhöhen. Erreichen des Ziels endet das Spiel. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -447,7 +453,9 @@
         "Add one each time. Reach 10 to win.": "Adicione um por vez. Chegue a 10 para vencer.",
         "Reach 10 to win.": "Chegue a 10 para vencer.",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Jogador 1 · Adicionar um. A primeira toque eleva o contador de zero para um. O alvo no tabuleiro fica em dez. 1 de 10.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Jogador 1 · Adicionar um. A próxima torneira eleva-a para dois. Continue a contar para cima até o movimento que atinge dez. 2 de 10."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Jogador 1 · Adicionar um. A próxima torneira eleva-a para dois. Continue a contar para cima até o movimento que atinge dez. 2 de 10.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "Toque para adicionar um novamente. O contador compartilhado irá subir de dois para três, deixando mais sete toques para alcançar o alvo.",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "Toque uma vez para elevar o contador para dez. Alcançando o alvo termina o jogo. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -471,7 +479,9 @@
         "Add one each time. Reach 10 to win.": "每次加一。达到 10 即获胜。",
         "Reach 10 to win.": "达到 10 即获胜。",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "玩家 1 · 增加一个. 第一个开关把柜台从零升到一 董事会的目标保持在十点 1 / 10.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "玩家 1 · 增加一个. 下一个水龙头将它提升到2。 继续向上计数, 直到移动到10个。 2 / 10."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "玩家 1 · 增加一个. 下一个水龙头将它提升到2。 继续向上计数, 直到移动到10个。 2 / 10.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "共享计数器会从2升至3, 剩下7个龙头可以达到目标 。",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "一次踢踏将计数器提升到10。 达到目标结束游戏。 玩家一将获胜 。"
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -495,7 +505,9 @@
         "Add one each time. Reach 10 to win.": "एक बार में एक जोड़ें। जीतने के लिए 10 तक पहुँचें।",
         "Reach 10 to win.": "जीतने के लिए 10 तक पहुँचें।",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "खिलाड़ी 1 · एक जोड़ें. पहला नल शून्य से शून्य तक का फर्क उठा लेती है । 10 में से 1.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "खिलाड़ी 1 · एक जोड़ें. अगला नल इसे दो तक उठा लेता है । 10 में से 2."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "खिलाड़ी 1 · एक जोड़ें. अगला नल इसे दो तक उठा लेता है । 10 में से 2.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "इस बीच, दो से तीन तक का तापमान उठ जाएगा और सात नल लेकर लक्ष्य तक पहुँच सकेंगे ।",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "प्रतिभाग को 10 तक बढ़ाने के लिए स्लोप. लक्ष्य तक पहुँचने से खेल खत्म हो जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -519,7 +531,9 @@
         "Add one each time. Reach 10 to win.": "أضف واحدًا في كل مرة. صِل إلى 10 لتفوز.",
         "Reach 10 to win.": "صِل إلى 10 لتفوز.",
         "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "اللاعب 1 · أضف واحدًا. الصنبور الأول يرفع العداد من صفر إلى واحد الهدف على اللوحة يبقى في عشرة 1 من 10.",
-        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "اللاعب 1 · أضف واحدًا. النقرة التالية ترفعها إلى اثنين. استمر في العد لأعلى حتى تصل الحركة إلى عشرة. 2 من 10."
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "اللاعب 1 · أضف واحدًا. النقرة التالية ترفعها إلى اثنين. استمر في العد لأعلى حتى تصل الحركة إلى عشرة. 2 من 10.",
+        "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target.": "انقر لإضافة واحد مرة أخرى. سيرتفع العداد المشترك من اثنين إلى ثلاثة ، مما يترك سبع نقرات أخرى للوصول إلى الهدف.",
+        "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win.": "اضغط مرة واحدة لرفع العداد إلى عشرة. الوصول إلى الهدف ينهي اللعبة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -541,16 +555,58 @@
         "text": "Reach 10 to win."
       },
       {
-        "text": "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.",
+        "move": {
+          "action": "tap"
+        },
+        "text": "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10."
+      },
+      {
+        "move": {
+          "action": "tap"
+        },
+        "text": "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10."
+      },
+      {
+        "move": {
+          "action": "tap"
+        },
+        "text": "Tap to add one again. The shared counter will rise from two to three, leaving seven more taps to reach the target."
+      },
+      {
         "move": {
           "action": "tap"
         }
       },
       {
-        "text": "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.",
         "move": {
           "action": "tap"
         }
+      },
+      {
+        "move": {
+          "action": "tap"
+        }
+      },
+      {
+        "move": {
+          "action": "tap"
+        }
+      },
+      {
+        "move": {
+          "action": "tap"
+        }
+      },
+      {
+        "move": {
+          "action": "tap"
+        }
+      },
+      {
+        "move": {
+          "action": "tap"
+        },
+        "text": "Tap once to raise the counter to ten. Reaching the target ends the game. Player 1 will win."
       }
     ]
   }

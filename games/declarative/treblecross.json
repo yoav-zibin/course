@@ -949,7 +949,7 @@
         "Complete three consecutive Xs to win.": "أكمل ثلاث علامات X متتالية لتفوز.",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "اللاعب 1 · العب في الموضع 11. ضع X في منتصف الشريط. يستخدم كلا اللاعبين نفس العلامة ، لذلك يمكن أن يساعد هذا X أي لاعب على إكمال ثلاثة.",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "اللاعب 2 · العب في الموضع 10. X المجاورة يخلق زوج. هذا أمر خطير لأن اللاعب الآخر يمكن الآن إكمال ثلاثة على أي طرف مفتوح.",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "اللاعب 1 · العب في الموضع 9. ضع علامة X الثالثة على الطرف الأيسر. العلامات الثلاثة المتتالية المشتركة تفوز على الفور."
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "ضع علامة على المربع لعمل ثلاث علامات متتالية. هذا الخط سيفوز على الفور. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "board_position": "العب في الموضع {n}",
@@ -982,7 +982,7 @@
         "Complete three consecutive Xs to win.": "Vervollständige drei X in Folge, um zu gewinnen.",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Spieler 1 · Auf Feld 11 spielen. Platzieren Sie ein X in der Mitte des Streifens. Beide Spieler verwenden die gleiche Marke, so dass dieses X helfen kann, jeder Spieler drei zu beenden.",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Spieler 2 · Auf Feld 10 spielen. Das benachbarte X erzeugt ein Paar. Dies ist gefährlich, weil der andere Spieler nun drei auf beiden offenen Enden abschließen kann.",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Spieler 1 · Auf Feld 9 spielen. Legen Sie das dritte X auf das linke Ende. Die drei aufeinanderfolgenden gemeinsamen Marken gewinnen sofort."
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "Markieren Sie das Quadrat, um drei aufeinanderfolgenden Marken. Diese Linie wird sofort gewinnen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_position": "Auf Feld {n} spielen",
@@ -1015,7 +1015,7 @@
         "Complete three consecutive Xs to win.": "Completa tres X consecutivas para ganar.",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Jugador 1 · Juega en la posición 11. Colocar una X en el medio de la tira. Ambos jugadores usan la misma marca, por lo que esta X puede ayudar a cualquiera de los jugadores completar tres.",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Jugador 2 · Juega en la posición 10. La X adyacente crea un par. Esto es peligroso porque el otro jugador ahora puede completar tres en cualquiera de los extremos abiertos.",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Jugador 1 · Juega en la posición 9. Ponga la tercera X en el extremo izquierdo. Los tres puntos compartidos consecutivos ganan inmediatamente."
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "Marca el cuadrado para hacer tres marcas consecutivas. Esa línea ganará inmediatamente. Jugador 1 ganará."
       },
       "client_strings": {
         "board_position": "Juega en la posición {n}",
@@ -1048,7 +1048,7 @@
         "Complete three consecutive Xs to win.": "Gagnez en complétant trois X consécutifs.",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Joueur 1 · Jouer en position 11. Placez un X au milieu de la bande. Les deux joueurs utilisent la même marque, de sorte que ce X peut aider chaque joueur à compléter trois.",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Joueur 2 · Jouer en position 10. Le X adjacent crée une paire. C'est dangereux parce que l'autre joueur peut maintenant compléter trois sur l'une ou l'autre des deux extrémités ouvertes.",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Joueur 1 · Jouer en position 9. Mettez le troisième X à la fin gauche. Les trois points partagés consécutifs gagnent immédiatement."
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "Marquez le carré pour faire trois points consécutifs. Cette ligne gagnera immédiatement. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_position": "Jouer en position {n}",
@@ -1081,7 +1081,7 @@
         "Complete three consecutive Xs to win.": "जीतने के लिए लगातार तीन X पूरे करें।",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "खिलाड़ी 1 · स्थान 11 पर खेलें. बोर्ड के बीच एक X रखें. दोनों खिलाड़ी एक ही निशान का उपयोग करें, इसलिए यह एक्स या तो पूरा खिलाड़ी को मदद दे सकता है.",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "खिलाड़ी 2 · स्थान 10 पर खेलें. एक साथवाली एक्स एक जोड़ी पैदा करता है. यह खतरनाक है क्योंकि अन्य खिलाड़ी अब तीन बार खुले अंत में पूरा कर सकते हैं.",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "खिलाड़ी 1 · स्थान 9 पर खेलें. बाएँ हाथ के अंत में तीसरा X रखें. तीन लगातार साझेदारी चिह्नों को तत्काल जीते हैं."
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "तीन लगातार तीन गहरे चिन्ह बनाने के लिए वर्ग को चिह्नित करें. उस पंक्ति को तत्काल जीता. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_position": "स्थान {n} पर खेलें",
@@ -1114,7 +1114,7 @@
         "Complete three consecutive Xs to win.": "Complete três X seguidos para vencer.",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Jogador 1 · Jogar na posição 11. Coloque um X no meio da tira. Ambos os jogadores usam a mesma marca, para que este X possa ajudar qualquer jogador a completar três.",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Jogador 2 · Jogar na posição 10. O X adjacente cria um par. Isto é perigoso porque o outro jogador agora pode completar três em ambos os extremos abertos.",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Jogador 1 · Jogar na posição 9. Coloque o terceiro X na extremidade esquerda. As três marcas compartilhadas consecutivas ganham imediatamente."
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "Marca o quadrado para fazer três marcas consecutivas. Essa linha vai ganhar imediatamente."
       },
       "client_strings": {
         "board_position": "Jogar na posição {n}",
@@ -1147,7 +1147,7 @@
         "Complete three consecutive Xs to win.": "连成三个连续的 X 即获胜。",
         "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "玩家 1 · 在位置 11 落子. 在条纹中间放置 X。 两个玩家使用相同的标记, 这样这个 X 可以帮助两个玩家完成 3 。",
         "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "玩家 2 · 在位置 10 落子. 相邻的 X 创建了对。 这很危险, 因为其他玩家现在可以在两个开端完成 3 。",
-        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "玩家 1 · 在位置 9 落子. 左侧放第三X,连续三个分得分立即获胜"
+        "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win.": "标记方形以取得连续三分的标记。 该线将立即获胜。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "board_position": "在位置 {n} 落子",
@@ -1177,22 +1177,22 @@
         "text": "Complete three consecutive Xs to win."
       },
       {
-        "text": "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.",
         "move": {
           "cell": 10
-        }
+        },
+        "text": "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three."
       },
       {
-        "text": "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.",
         "move": {
           "cell": 9
-        }
+        },
+        "text": "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end."
       },
       {
-        "text": "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.",
         "move": {
           "cell": 8
-        }
+        },
+        "text": "Mark the square to make three consecutive marks. That line will win immediately. Player 1 will win."
       }
     ]
   }

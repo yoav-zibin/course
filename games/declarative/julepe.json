@@ -5936,10 +5936,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Jugador 2 · Juego\nElige jugar. Dos triunfos en la mano de apertura ofrecen la oportunidad de alcanzar el objetivo.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Jugador 3 · Juego\nEl siguiente jugador también entra para disputar el bote.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Jugador 1 · Paso\nEl crupier pasa, dejando las dos manos activas para intercambiar y jugar.",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Jugador 2 · Elegir 6♠ → Robar 1\nIntercambia el bajo seis de picas mientras mantienes a la reina y ambos triunfos.",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Jugador 3 · Elegir 2♦ → Elegir 5♥ → Robar 2\nEl oponente intercambia dos cartas, buscando una mano más fuerte para tomar el truco.",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Jugador 2 · Jugar Q♠\nLidera a la reina de picas. El otro jugador debe seguir el ejemplo cuando sea posible.",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Jugador 3 · Jugar 2♣\nEl oponente juega el dos de tréboles. Los clubes son triunfadores, así que un pequeño triunfo puede vencer a la reina."
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Jugador 3 · Paso\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 0 / 6 / 16, en orden de asiento. Ganará el jugador 3."
       },
       "client_strings": {
         "current_trick": "Baza actual: abre {name}",
@@ -6057,10 +6054,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Joueur 2 · Je joue\nChoisissez de jouer. Deux atouts dans la main d'ouverture offrent une chance d'atteindre la cible.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Joueur 3 · Je joue\nLe prochain joueur entre également pour contester le pot.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Joueur 1 · Je passe\nLe croupier passe, laissant les deux mains actives pour échanger et jouer.",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Joueur 2 · Choisir 6♠ → Piocher 1\nÉchangez le bas six de piques tout en gardant la reine et les deux truffes.",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Joueur 3 · Choisir 2♦ → Choisir 5♥ → Piocher 2\nL'adversaire échange deux cartes, cherchant une main plus forte à prendre des tours.",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Joueur 2 · Jouer Q♠\nDirigez la reine des piques. L'autre joueur doit suivre le même rythme lorsque c'est possible.",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Joueur 3 · Jouer 2♣\nL'adversaire joue les deux de clubs. Les clubs sont des truffes, donc un petit truffe peut battre la reine."
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Joueur 3 · Je passe\nCe coup déclenchera le décompte final. Les scores finaux seront de 0 / 6 / 16, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "current_trick": "Levée en cours — ouverte par {name}",
@@ -6178,10 +6172,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Spieler 2 · Spielen\nWählen Sie zu spielen. Zwei Trumpfe in der öffnenden Hand bieten eine Chance, das Ziel zu erreichen.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Spieler 3 · Spielen\nDer nächste Spieler tritt auch ein, um den Pot zu bestreiten.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Spieler 1 · Passen\nDer Dealer geht, so dass die beiden aktiven Hände zu tauschen und zu spielen.",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Spieler 2 · 6♠ auswählen → 1 ziehen\nTauschen Sie die niedrigen Pik-Sechs aus, während Sie die Königin und beide Trumpfe halten.",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Spieler 3 · 2♦ auswählen → 5♥ auswählen → 2 ziehen\nDer Gegner tauscht zwei Karten aus, um eine stärkere trick-take Hand zu suchen.",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Spieler 2 · Q♠ spielen\nFühren Sie die Pik-Königin. Der andere Spieler muss, wenn möglich, dem Spiel folgen.",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Spieler 3 · 2♣ spielen\nDer Gegner spielt die Kreuze. Clubs sind Trumpf, so dass ein kleiner Trumpf die Königin schlagen kann."
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Spieler 3 · Passen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 0 / 6 / 16 betragen. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "current_trick": "Aktueller Stich — ausgespielt von {name}",
@@ -6299,10 +6290,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Jogador 2 · Jogo\nEscolha jogar. Dois trunfos na mão de abertura oferecem uma chance de alcançar o alvo.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Jogador 3 · Jogo\nO próximo jogador também entra para competir com o pote.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Jogador 1 · Passo\nO traficante passa, deixando as duas mãos ativas para trocar e jogar.",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Jogador 2 · Selecionar 6♠ → Comprar 1\nTroque o baixo seis de espadas enquanto mantém a rainha e ambos os trunfos.",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Jogador 3 · Selecionar 2♦ → Selecionar 5♥ → Comprar 2\nO oponente troca duas cartas, procurando uma mão mais forte.",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Jogador 2 · Jogar Q♠\nConduza a rainha de espadas. O outro jogador deve seguir o mesmo quando possível.",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Jogador 3 · Jogar 2♣\nO adversário joga os dois de clubes. Os clubes são trunfo, então um pequeno trunfo pode vencer a rainha."
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Jogador 3 · Passo\nEsta jogada dará início à contagem final. Os placares finais serão 0 / 6 / 16, na ordem dos assentos. O jogador 3 vencerá."
       },
       "client_strings": {
         "current_trick": "Vaza atual — aberta por {name}",
@@ -6420,10 +6408,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "玩家 2 · 开打\n选择玩耍。开球手中两把王牌 提供了达到目标的机会。",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "玩家 3 · 开打\n下一个玩家也进入该游戏场,以参加比赛。",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "玩家 1 · 过牌\n交易商通过,让两只手交换和玩耍。",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "玩家 2 · 选择 6♠ → 摸 1 张\n交换黑桃的低六 并保留女王和王牌",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "玩家 3 · 选择 2♦ → 选择 5♥ → 摸 2 张\n对手交换两张牌 想要更厉害的把戏手",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "玩家 2 · 打出 Q♠\n领导黑桃 Q。 其它玩家必须尽可能效仿 。",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "玩家 3 · 打出 2♣\n对手玩梅花 2。俱乐部是王牌 所以小王牌可以打败女王"
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "玩家 3 · 过牌\n这一步将触发最终计分。 按座位顺序，最终得分将为0 / 6 / 16。 玩家3将获胜。"
       },
       "client_strings": {
         "current_trick": "当前墩——由 {name} 领出",
@@ -6541,10 +6526,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "खिलाड़ी 2 · खेलूँगा\nखेलने का विकल्प। खुले हाथ में दो ट्रिप्स लक्ष्य तक पहुंचने का मौका प्रदान करते हैं।",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "खिलाड़ी 3 · खेलूँगा\nअगले खिलाड़ी भी बोतल के लिए प्रतिस्पर्धा करने के लिए प्रवेश करता है।",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "खिलाड़ी 1 · पास\nविक्रेता पारित होता है, दोनों सक्रिय हाथों को विनिमय और खेलने के लिए छोड़ देता है।",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "खिलाड़ी 2 · 6♠ चुनें → 1 पत्ते लें\nछह स्पाइड्स के निचले छह को बदलकर, रानी और दोनों ट्रिप्स को पकड़ते हुए।",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "खिलाड़ी 3 · 2♦ चुनें → 5♥ चुनें → 2 पत्ते लें\nविरोधी दो कार्डों का आदान-प्रदान करता है, एक मजबूत ट्रिक्स लेने वाला हाथ की तलाश में।",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "खिलाड़ी 2 · Q♠ खेलें\nस्पाइड्स की रानी का नेतृत्व करें। दूसरे खिलाड़ी को जितना संभव हो उतना अनुसरण करना होगा।",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "खिलाड़ी 3 · 2♣ खेलें\nविरोधी दो क्लबों के साथ खेलते हैं। क्लब ट्रम्प हैं, इसलिए एक छोटा ट्रम्प रानी को हरा सकता है।"
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "खिलाड़ी 3 · पास\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 6 / 16 होंगे। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "current_trick": "वर्तमान बाज़ी — {name} ने चली",
@@ -6662,10 +6644,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "اللاعب 2 · ألعب\nاختر اللعب. اثنين من الرابحة في اليد الافتتاحية توفر فرصة للوصول إلى الهدف.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "اللاعب 3 · ألعب\nاللاعب التالي يدخل أيضا لمنافسة وعاء.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "اللاعب 1 · أمرّر\nيمر التاجر ، تاركاً اليدين النشطتين للتبادل واللعب.",
-        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "اللاعب 2 · اختر 6♠ → اسحب 1\nتبادل ستة البستوني منخفضة مع الحفاظ على الملكة وكلا ينسخ.",
-        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "اللاعب 3 · اختر 2♦ → اختر 5♥ → اسحب 2\nيتبادل الخصم ورقتين ، ويسعى للحصول على يد أقوى في أخذ الخدعة.",
-        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "اللاعب 2 · العب Q♠\nقيادة ملكة البستوني. يجب على اللاعب الآخر أن يحذو حذوها عندما يكون ذلك ممكنا.",
-        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "اللاعب 3 · العب 2♣\nالخصم يلعب دور الناديين. الأندية رابحة ، لذلك يمكن لترامب صغير أن يهزم الملكة."
+        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "اللاعب 3 · أمرّر\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 0 / 6 / 16 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
       },
       "client_strings": {
         "current_trick": "الجولة الحالية — بدأها {name}",
@@ -6949,8 +6928,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Score the most over three deals. Enter a hand if you expect to take at least two tricks.",
-        "move": null
+        "text": "Score the most over three deals. Enter a hand if you expect to take at least two tricks."
       },
       {
         "text": "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.",
@@ -6971,7 +6949,6 @@
         }
       },
       {
-        "text": "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.",
         "move": {
           "discard": [
             "6S"
@@ -6979,7 +6956,6 @@
         }
       },
       {
-        "text": "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.",
         "move": {
           "discard": [
             "2D",
@@ -6988,16 +6964,85 @@
         }
       },
       {
-        "text": "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.",
         "move": {
           "card": "QS"
         }
       },
       {
-        "text": "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.",
         "move": {
           "card": "2C"
         }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win."
       }
     ]
   }

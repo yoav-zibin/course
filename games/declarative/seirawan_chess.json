@@ -2407,7 +2407,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "كش ملك الخصم. بوابة هوك الاحتياطي والفيل على ساحات البداية الشاغرة.",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "اللاعب 1 · حدد القطعة على b1 → انتقل إلى a3 → ضع فيل على b1\nتطوير فارس ووضع الفيل على الساحة التي يتركها. خطوة واحدة تجلب قطعتين في اللعب.",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "اللاعب 2 · حدد القطعة على b8 → انتقل إلى a6 → ضع فيل على b8\nالخصم أيضا بوابات الفيل وراء فارس المغادرة.",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "اللاعب 1 · حدد القطعة على g1 → انتقل إلى f3 → ضع صقر على g1\nحرك الفارس الآخر وبوابة الصقر. إنقاذ البوابة لفترة طويلة جدا يمكن أن تفقد الفرصة لاستخدام مربع البداية."
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "اللاعب 1 · حدد القطعة على g1 → انتقل إلى f3 → ضع صقر على g1\nحرك الفارس الآخر وبوابة الصقر. إنقاذ البوابة لفترة طويلة جدا يمكن أن تفقد الفرصة لاستخدام مربع البداية.",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "اللاعب 2 · حدد القطعة على a8 → انتقل إلى b8\nستتكرر الوضعية نفسها للمرة الثالثة بهذه النقلة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2459,7 +2460,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Schachmat den gegnerischen König. Gate die Reserve Hawk und Elefant auf geräumte Startplätze.",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Spieler 1 · Figur auf b1 auswählen → Nach a3 ziehen → Elefant auf b1 einsetzen\nEntwickeln Sie einen Ritter und legen Sie den Elefanten auf den Platz, den er verlässt. Ein Zug bringt zwei Stücke ins Spiel.",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Spieler 2 · Figur auf b8 auswählen → Nach a6 ziehen → Elefant auf b8 einsetzen\nDer Gegner tort auch einen Elefanten hinter einem abgehenden Ritter.",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Spieler 1 · Figur auf g1 auswählen → Nach f3 ziehen → Falke auf g1 einsetzen\nBewegen Sie den anderen Ritter und Tor der Hawk. Speichern eines Tores zu lange kann die Möglichkeit verlieren, den Startplatz zu nutzen."
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Spieler 1 · Figur auf g1 auswählen → Nach f3 ziehen → Falke auf g1 einsetzen\nBewegen Sie den anderen Ritter und Tor der Hawk. Speichern eines Tores zu lange kann die Möglichkeit verlieren, den Startplatz zu nutzen.",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "Spieler 2 · Figur auf a8 auswählen → Nach b8 ziehen\nNach diesem Zug wird dieselbe Stellung zum dritten Mal auftreten. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2511,7 +2513,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Jaque mate al rey contrario. Puerta el Hawk y el elefante reserva a plazas de partida desocupadas.",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Jugador 1 · Seleccionar pieza en b1 → Mover a a3 → Colocar Elefante en b1\nDesarrolla un caballero y coloca el elefante en la plaza que deja. Un movimiento trae dos piezas en juego.",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Jugador 2 · Seleccionar pieza en b8 → Mover a a6 → Colocar Elefante en b8\nEl oponente también pone un elefante detrás de un caballero que sale.",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Jugador 1 · Seleccionar pieza en g1 → Mover a f3 → Colocar Halcón en g1\nMueva el otro caballero y la puerta del Halcón. Guardar una puerta demasiado tiempo puede perder la oportunidad de utilizar ese cuadrado de partida."
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Jugador 1 · Seleccionar pieza en g1 → Mover a f3 → Colocar Halcón en g1\nMueva el otro caballero y la puerta del Halcón. Guardar una puerta demasiado tiempo puede perder la oportunidad de utilizar ese cuadrado de partida.",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "Jugador 2 · Seleccionar pieza en a8 → Mover a b8\nEsta jugada repetirá una posición por tercera vez. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2563,7 +2566,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Vérifiez le roi adverse. Gérez la réserve Hawk et Elephant sur les places de départ évacuées.",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Joueur 1 · Choisir la pièce en b1 → Déplacer en a3 → Placer Éléphant en b1\nDéveloppez un chevalier et placez l'éléphant sur la place qu'il laisse. Un mouvement apporte deux pièces en jeu.",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Joueur 2 · Choisir la pièce en b8 → Déplacer en a6 → Placer Éléphant en b8\nL'adversaire porte aussi un éléphant derrière un chevalier sortant.",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Joueur 1 · Choisir la pièce en g1 → Déplacer en f3 → Placer Faucon en g1\nDéplacez l'autre chevalier et portez le Hawk. Sauver une porte trop longtemps peut perdre l'occasion d'utiliser cette place de départ."
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Joueur 1 · Choisir la pièce en g1 → Déplacer en f3 → Placer Faucon en g1\nDéplacez l'autre chevalier et portez le Hawk. Sauver une porte trop longtemps peut perdre l'occasion d'utiliser cette place de départ.",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "Joueur 2 · Choisir la pièce en a8 → Déplacer en b8\nCe coup fera apparaître la même position pour la troisième fois. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2615,7 +2619,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "विपरीत राजा की जांच करें। खाली प्रारंभिक मैदानों पर हॉक और हाथी के रक्षा स्थल को खोलें।",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "खिलाड़ी 1 · b1 की गोटी चुनें → a3 पर चलें → b1 पर हाथी रखें\nएक नायक विकसित करें और उस वर्ग पर हाथी रखें जो वह छोड़ देता है। एक कदम दो टुकड़ों को खेल में लाता है।",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "खिलाड़ी 2 · b8 की गोटी चुनें → a6 पर चलें → b8 पर हाथी रखें\nविरोधी भी एक हाथी के पीछे बंद कर देता है।",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "खिलाड़ी 1 · g1 की गोटी चुनें → f3 पर चलें → g1 पर बाज़ रखें\nदूसरे राक्षस को स्थानांतरित करें और हॉक को गेट करें। एक गेट को बहुत लंबे समय तक बचाना उस शुरुआती वर्ग का उपयोग करने का अवसर खो सकता है।"
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "खिलाड़ी 1 · g1 की गोटी चुनें → f3 पर चलें → g1 पर बाज़ रखें\nदूसरे राक्षस को स्थानांतरित करें और हॉक को गेट करें। एक गेट को बहुत लंबे समय तक बचाना उस शुरुआती वर्ग का उपयोग करने का अवसर खो सकता है।",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "खिलाड़ी 2 · a8 की गोटी चुनें → b8 पर चलें\nइस चाल से वही स्थिति तीसरी बार बनेगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2667,7 +2672,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Checkmate o rei oposto. Passe a reserva Hawk e Elephant para quadrados de partida desocupados.",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Jogador 1 · Selecionar peça em b1 → Mover para a3 → Colocar Elefante em b1\nDesenvolver um cavaleiro e colocar o Elefante no quadrado que deixa. Um movimento traz duas peças em jogo.",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Jogador 2 · Selecionar peça em b8 → Mover para a6 → Colocar Elefante em b8\nO oponente também portaria um Elefante atrás de um cavaleiro partindo.",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Jogador 1 · Selecionar peça em g1 → Mover para f3 → Colocar Falcão em g1\nMova o outro cavaleiro e portão o Falcão. Salvar um portão muito tempo pode perder a oportunidade de usar aquele quadrado de partida."
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Jogador 1 · Selecionar peça em g1 → Mover para f3 → Colocar Falcão em g1\nMova o outro cavaleiro e portão o Falcão. Salvar um portão muito tempo pode perder a oportunidade de usar aquele quadrado de partida.",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "Jogador 2 · Selecionar peça em a8 → Mover para b8\nEsta jogada repetirá uma posição pela terceira vez. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2719,7 +2725,8 @@
         "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "将对立的国王交还将霍克和大象的保留地 开到空空的起始方块上",
         "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "玩家 1 · 选择 b1 上的棋子 → 移到 a3 → 在 b1 放置象\n发展一个骑士,把象放在它离开的广场上。一动就有两个角色。",
         "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "玩家 2 · 选择 b8 上的棋子 → 移到 a6 → 在 b8 放置象\n对手还把大象关在离世骑士的身后",
-        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "玩家 1 · 选择 g1 上的棋子 → 移到 f3 → 在 g1 放置鹰\n移动另一个骑士 并关闭鹰。保存大门太长会失去使用起点的机会。"
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "玩家 1 · 选择 g1 上的棋子 → 移到 f3 → 在 g1 放置鹰\n移动另一个骑士 并关闭鹰。保存大门太长会失去使用起点的机会。",
+        "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw.": "玩家 2 · 选择 a8 上的棋子 → 移到 b8\n这一步将让同一局面第三次出现。 这局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2997,8 +3004,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.",
-        "move": null
+        "text": "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares."
       },
       {
         "text": "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.",
@@ -3026,6 +3032,111 @@
           "promote": 0,
           "gate": 8
         }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 21,
+          "promote": 0,
+          "gate": 8
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 25,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 18,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 40,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 25,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 40,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 25,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 40,
+          "promote": 0,
+          "gate": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0,
+          "gate": 0
+        },
+        "text": "Player 2 · Select piece on a8 → Move to b8\nThis move will repeat a position for the third time. The game will end in a draw."
       }
     ]
   }

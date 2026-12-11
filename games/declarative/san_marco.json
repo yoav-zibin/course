@@ -2185,7 +2185,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "بعد كل القطع تشكل العملات المتبقية مضافًا إليها القيم الحقيقية المكتسبة نتيجتك؛ تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "اللاعب 1 · زايد بمبلغ 1. قد تكفي قطعة نقدية لشراء المعروض بسعر زهيد. وعند التعادل يفوز صاحب العرض الأسبق.",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "اللاعب 2 · زايد بمبلغ 1. يخسر العرض الثاني لأنه مساوٍ للأول. يدفع اللاعب الأول قطعة واحدة مقابل معروض قيمته ثلاث قطع.",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "اللاعب 1 · زايد بمبلغ 0. يحافظ عرض الصفر على النقود المتبقية لمعروض أكثر جاذبية."
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "اللاعب 1 · زايد بمبلغ 0. يحافظ عرض الصفر على النقود المتبقية لمعروض أكثر جاذبية.",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "زايد بمبلغ 0. بعد المزاد الأخير تُجمع قيمة المعروضات المشتراة والنقود المتبقية. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 18 – 11."
       },
       "client_strings": {
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
@@ -2224,7 +2225,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Nach allen Losen bilden die übrigen Münzen plus die gewonnenen wahren Werte deine Punktzahl; die höchste gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Spieler 1 · 1 bieten. Ein Gebot von einer Münze kann günstig zum Zuschlag führen. Bei Gleichstand gewinnt das frühere Gebot.",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Spieler 2 · 1 bieten. Das gleich hohe zweite Gebot verliert. Der erste Spieler zahlt eine Münze für ein Los im Wert von drei.",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Spieler 1 · 0 bieten. Ein Nullgebot spart alle übrigen Münzen für ein lohnenderes Los."
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Spieler 1 · 0 bieten. Ein Nullgebot spart alle übrigen Münzen für ein lohnenderes Los.",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "0 bieten. Nach der letzten Auktion zählen ersteigerte Lose und übrige Münzen. Mit diesem Zug gewinnt P1. Endstand: 18 – 11."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -2263,7 +2265,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Tras todos los lotes, las monedas restantes más los valores reales ganados forman tu puntuación; gana la más alta; los empates comparten la victoria.",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Jugador 1 · Pujar 1. Ofrecer una moneda permite comprar barato. En caso de empate gana quien pujó primero.",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Jugador 2 · Pujar 1. La segunda oferta empata y pierde. El primer jugador paga una moneda por un lote que vale tres.",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Jugador 1 · Pujar 0. Ofrecer cero reserva todas las monedas para un lote más prometedor."
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Jugador 1 · Pujar 0. Ofrecer cero reserva todas las monedas para un lote más prometedor.",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "Pujar 0. La última subasta fijará el valor de los lotes y monedas de cada jugador. Esta jugada dará la victoria a P1. Marcador final: 18 – 11."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -2302,7 +2305,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Après tous les lots, les pièces restantes plus les vraies valeurs gagnées forment votre score ; le meilleur score gagne ; les égalités partagent la victoire.",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Joueur 1 · Enchérir 1. Miser une pièce permet d’acheter à petit prix. À égalité, la première offre gagne.",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Joueur 2 · Enchérir 1. La deuxième offre égale la première et perd. Le premier joueur paie une pièce pour un lot qui en vaut trois.",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Joueur 1 · Enchérir 0. Miser zéro garde toutes les pièces pour un lot plus intéressant."
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Joueur 1 · Enchérir 0. Miser zéro garde toutes les pièces pour un lot plus intéressant.",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "Enchérir 0. La dernière enchère fixera la valeur des lots et des pièces de chaque joueur. Ce coup donnera la victoire à P1. Score final : 18 – 11."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -2341,7 +2345,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "सब लॉट के बाद बचे सिक्के और जीते असली मूल्य आपका स्कोर बनाते हैं; सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "खिलाड़ी 1 · 1 की बोली. एक सिक्के की बोली से चीज़ सस्ती मिल सकती है। बराबर बोली पर पहले बोली लगाने वाला जीतता है।",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "खिलाड़ी 2 · 1 की बोली. दूसरी बोली बराबर होने से हारती है। पहला खिलाड़ी तीन सिक्कों की चीज़ एक सिक्के में खरीदता है।",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "खिलाड़ी 1 · 0 की बोली. शून्य की बोली से बचे हुए सारे सिक्के किसी बेहतर चीज़ के लिए बच जाते हैं।"
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "खिलाड़ी 1 · 0 की बोली. शून्य की बोली से बचे हुए सारे सिक्के किसी बेहतर चीज़ के लिए बच जाते हैं।",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "0 की बोली. अंतिम नीलामी के बाद खरीदी चीज़ों और बचे सिक्कों का मूल्य जोड़ें। इस चाल से P1 जीतेंगे। अंतिम स्कोर 18 – 11 होगा।"
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
@@ -2380,7 +2385,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Depois de todos os lotes, as moedas restantes mais os valores reais ganhos formam a pontuação; ganha a mais alta; os empates partilham a vitória.",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Jogador 1 · Licitar 1. Uma moeda pode comprar o lote por pouco. Em caso de empate, ganha quem fez o primeiro lance.",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Jogador 2 · Licitar 1. O segundo lance empata e perde. O primeiro jogador paga uma moeda por um lote que vale três.",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Jogador 1 · Licitar 0. Um lance de zero guarda todas as moedas para um lote mais promissor."
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Jogador 1 · Licitar 0. Um lance de zero guarda todas as moedas para um lote mais promissor.",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "Licitar 0. O último leilão definirá o valor dos lotes e das moedas de cada participante. Esta jogada dará a vitória a P1. Placar final: 18 – 11."
       },
       "client_strings": {
         "replay": "A ver a jogada {index} de {total} · só leitura",
@@ -2419,7 +2425,8 @@
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "所有拍卖品结束后，剩余硬币加上赢得的真实价值就是你的得分；得分最高者获胜；平局时共同获胜。",
         "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "玩家 1 · 出价 1. 先出价一枚硬币，有机会低价买下拍品；出价相同，先出价的人赢。",
         "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "玩家 2 · 出价 1. 第二个出价相同，落败。先出价的人花一枚硬币买到价值三枚的拍品。",
-        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "玩家 1 · 出价 0. 出价为零，把剩余硬币留给更看好的拍品。"
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "玩家 1 · 出价 0. 出价为零，把剩余硬币留给更看好的拍品。",
+        "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11.": "出价 0. 最后一次竞拍后，把拍品价值与剩余硬币相加。 这一步将让 P1 获胜。 最终比分为 18 – 11。"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -2455,22 +2462,58 @@
         "text": "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win."
       },
       {
-        "text": "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.",
+        "move": {
+          "bid": 1
+        },
+        "text": "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one."
+      },
+      {
+        "move": {
+          "bid": 1
+        },
+        "text": "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three."
+      },
+      {
+        "move": {
+          "bid": 0
+        },
+        "text": "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot."
+      },
+      {
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.",
         "move": {
-          "bid": 1
+          "bid": 2
         }
       },
       {
-        "text": "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.",
         "move": {
           "bid": 0
         }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 0
+        }
+      },
+      {
+        "move": {
+          "bid": 0
+        },
+        "text": "Bid 0. The last auction will settle the value of the lots and coins held. This move will give P1 the win. Final score: 18 – 11."
       }
     ]
   }

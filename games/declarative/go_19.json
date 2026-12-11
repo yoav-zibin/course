@@ -12973,10 +12973,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Jugador 1 · Colocar en C4. El negro comienza en C4 cerca de una esquina. Cuenta los puntos vacíos directamente al lado de una piedra: estas son sus libertades.",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Jugador 2 · Colocar en D4. El blanco juega D4 junto al negro. D4 todavía tiene tres libertades, en D3, E4 y D5. Los puntos Diagonal no cuentan.",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Jugador 1 · Colocar en D3. Negro llena D3. La piedra blanca ahora tiene sólo dos libertades, por lo que Blanco debe considerar la extensión o la conexión.",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Jugador 2 · Colocar en Q16. White comienza otra posición en el Q16. Que reclama espacio en otro lugar pero no hace nada para ayudar a D4.",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Jugador 1 · Colocar en E4. El negro toma E4. La piedra blanca está ahora en atari: D5 es su única libertad restante.",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Jugador 2 · Colocar en Q15. White extiende el grupo distante en el Q15. Ese grupo está conectado, pero D4 todavía está solo.",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Jugador 1 · Colocar en D5. El negro llena D5. La piedra blanca no tiene libertades y sale del tablero. Su punto viejo está vacío."
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "Acepta el tablero marcado para confirmar la puntuación. Blanco terminará por delante después de territorio y la compensación se cuentan. Jugador 2 ganará."
       }
     },
     "fr": {
@@ -13038,10 +13035,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Joueur 1 · Jouer en C4. Le noir commence à C4 près d'un coin. Comptez les points vides directement à côté d'une pierre: ce sont ses libertés.",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Joueur 2 · Jouer en D4. Les pièces blanches D4 à côté de Black. D4 a encore trois libertés, à D3, E4 et D5. Les points diagonaux ne comptent pas.",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Joueur 1 · Jouer en D3. La pierre blanche a maintenant deux libertés, donc White devrait envisager de la prolonger ou de la relier.",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Joueur 2 · Jouer en Q16. White commence une autre position à Q16. Cela revendique de l'espace ailleurs mais ne fait rien pour aider D4.",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Joueur 1 · Jouer en E4. Black prend E4. La pierre blanche est maintenant en atari: D5 est sa seule liberté restante.",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Joueur 2 · Jouer en Q15. White étend le groupe éloigné à Q15. Ce groupe est connecté, mais D4 est toujours seul.",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Joueur 1 · Jouer en D5. La pierre blanche n'a plus de liberté et sort du plateau. Son ancien point est maintenant vide."
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "Accepter le tableau marqué pour confirmer la notation. Blanc finira devant après le territoire et la compensation sont comptées. Joueur 2 gagnera."
       }
     },
     "de": {
@@ -13103,10 +13097,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Spieler 1 · Auf C4 setzen. Schwarz beginnt bei C4 in der Nähe einer Ecke. Zählen Sie die leeren Punkte direkt neben einem Stein: das sind seine Freiheiten.",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Spieler 2 · Auf D4 setzen. Weiß spielt D4 neben Schwarz. D4 hat immer noch drei Freiheiten, bei D3, E4 und D5. Diagonale Punkte zählen nicht.",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Spieler 1 · Auf D3 setzen. Schwarz füllt D3. Der weiße Stein hat jetzt nur noch zwei Freiheiten, so dass White es in Betracht ziehen sollte, ihn zu erweitern oder zu verbinden.",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Spieler 2 · Auf Q16 setzen. White beginnt eine andere Position bei Q16. Das beansprucht Platz anderswo, tut aber nichts, um D4 zu helfen.",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Spieler 1 · Auf E4 setzen. Schwarz nimmt E4. Der weiße Stein ist jetzt in Atari: D5 ist seine einzige verbleibende Freiheit.",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Spieler 2 · Auf Q15 setzen. Weiß erweitert die entfernte Gruppe bei Q15. Diese Gruppe ist verbunden, aber D4 ist immer noch allein.",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Spieler 1 · Auf D5 setzen. Schwarz füllt D5. Der weiße Stein hat keine Freiheiten mehr und kommt vom Brett. Sein alter Punkt ist jetzt leer."
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "Akzeptieren Sie das markierte Brett, um die Punkte zu bestätigen. Weiß wird vor dem Ziel, nachdem Territorium und Entschädigung gezählt werden. Spieler 2 wird gewinnen."
       }
     },
     "pt": {
@@ -13168,10 +13159,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Jogador 1 · Jogar em C4. Preto começa em C4 perto de um canto. Contar os pontos vazios diretamente ao lado de uma pedra: estes são seus liberdades.",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Jogador 2 · Jogar em D4. Branco joga D4 ao lado de Black. D4 ainda tem três liberdades, em D3, E4 e D5. Pontos diagonais não contam.",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Jogador 1 · Jogar em D3. Preto preto preenche D3. A pedra branca agora tem apenas duas liberdades, então Branco deve considerar extinder ou conectá-lo.",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Jogador 2 · Jogar em Q16. White começa outra posição no Q16. Que reivindica espaço em outro lugar mas não faz nada para ajudar D4.",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Jogador 1 · Jogar em E4. Preto toma E4. A pedra branca está agora em atari: D5 é a sua única liberdade restante.",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Jogador 2 · Jogar em Q15. Branco estende o grupo distante em Q15. Esse grupo está conectado, mas D4 ainda está sozinho.",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Jogador 1 · Jogar em D5. Preto preto enche D5. A pedra branca não tem liberdades e sai do tabuleiro. O seu ponto velho está agora vazio."
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "Aceite a placa marcada para confirmar a pontuação. Branco vai terminar à frente após território e compensação são contados. Jogador 2 vai ganhar."
       }
     },
     "zh": {
@@ -13233,10 +13221,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "玩家 1 · 落子于 C4. 黑色从C4开始, 靠近一个角落。 数一下石头旁边的空点: 这些是自由。",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "玩家 2 · 落子于 D4. 白白游戏 D4 与 Black 旁。 D4 仍然有三种自由, 在 D3、 E4 和 D5 上。 对角点不算 。",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "玩家 1 · 落子于 D3. 白石现在只有两种自由 所以白石应该考虑延长或连接它",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "玩家 2 · 落子于 Q16. 白种人开始在 Q16 开始另一个位置。 声称在其他地方有空间, 但对 D4 毫无帮助 。",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "玩家 1 · 落子于 E4. 白石现在在阿塔里:D5是唯一的剩余自由。",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "玩家 2 · 落子于 Q15. 白方延伸Q15的远方组。该组连接,但D4仍然单独存在。",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "玩家 1 · 落子于 D5. 黑填D5. 白石没有自由,从板上下来,旧点现在空了。"
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "接受标记板确认评分。 白将提前完成, 并计算领土和补偿。 玩家 2 将获胜 。"
       }
     },
     "hi": {
@@ -13298,10 +13283,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "खिलाड़ी 1 · C4 पर रखें. काला सी4 कोने के पास शुरू होता है. सीधे पत्थर के किनारे खाली मुद्दों को गिनिए: ये इसके द्वारा स्वतंत्र हैं.",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "खिलाड़ी 2 · D4 पर रखें. सफेद नाटक ब्लैक के अलावा D4 अभी भी तीन स्वतंत्रताएं हैं, D3, ई4 और D5 पर. तिर्यक बिन्दु संख्या नही है.",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "खिलाड़ी 1 · D3 पर रखें. ब्लैक डी3 में प्रवेश करता है. अब सफेद पत्थर के पास सिर्फ दो स्वतंत्रता है, तो व्हाइटिंग पर विचार करना चाहिए या इसे जोड़ने की.",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "खिलाड़ी 2 · Q16 पर रखें. व्हाइट Q16 में एक और स्थिति शुरू करता है. यह जगह कहीं और दावा करता है लेकिन डी4 की मदद करने के लिए कुछ भी नहीं करता.",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "खिलाड़ी 1 · E4 पर रखें. ब्लैक E4 लेता है. सफेद पत्थर अब जरदारी में है: D5 इसकी एकमात्र शेष स्वतंत्रता है.",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "खिलाड़ी 2 · Q15 पर रखें. यह समूह जुड़ा हुआ है, लेकिन डी4 अब भी अकेला है ।",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "खिलाड़ी 1 · D5 पर रखें. ब्लैक डी5 भर जाता है. सफेद पत्थर के पास कोई छूट नहीं बची और बोर्ड से निकल जाता है. उसका पुराना बिंदु अब खाली है."
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "चेकिंग की पुष्टि करने के लिए चिह्नित बोर्ड स्वीकार करें. क्षेत्र के होने के बाद सफेद शीघ्र ही खत्म होगा तथा उसका बदला चुका दिया जाएगा. खिलाड़ी 2 जीता."
       }
     },
     "ar": {
@@ -13363,10 +13345,7 @@
         "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "اللاعب 1 · ضع عند C4. يبدأ الأسود في C4 بالقرب من الزاوية. عد النقاط الفارغة مباشرة بجانب الحجر: هذه هي حرياتها.",
         "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "اللاعب 2 · ضع عند D4. يلعب الأبيض D4 بجانب الأسود. لا يزال D4 لديه ثلاث حريات ، في D3 و E4 و D5. لا تحسب النقاط القطرية.",
         "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "اللاعب 1 · ضع عند D3. الحجر الأبيض الآن له حريتان فقط ، لذلك يجب على الأبيض أن يفكر في تمديده أو ربطه.",
-        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "اللاعب 2 · ضع عند Q16. يبدأ وايت في وضع آخر في Q16. يدعي هذا الفضاء في مكان آخر ولكنه لا يفعل شيئًا لمساعدة D4.",
-        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "اللاعب 1 · ضع عند E4. الأسود يأخذ E4. الحجر الأبيض هو الآن في أتاري: D5 هو الحرية الوحيدة المتبقية.",
-        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "اللاعب 2 · ضع عند Q15. الأبيض يمتد المجموعة البعيدة في Q15. هذه المجموعة متصلة ، لكن D4 لا يزال وحده.",
-        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "اللاعب 1 · ضع عند D5. الأسود يملأ D5. الحجر الأبيض ليس لديه حريات اليسار ويخرج من المجلس. نقطة القديمة هي الآن فارغة."
+        "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win.": "قبول المجلس ملحوظ لتأكيد التهديف. الأبيض سوف تنتهي قدما بعد الإقليم ويتم احتساب التعويض. لاعب 2 سيفوز."
       }
     }
   },
@@ -13376,53 +13355,281 @@
         "text": "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty."
       },
       {
-        "text": "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.",
         "move": {
           "action": "place",
           "cell": 287
-        }
+        },
+        "text": "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties."
       },
       {
-        "text": "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.",
         "move": {
           "action": "place",
           "cell": 288
-        }
+        },
+        "text": "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count."
       },
       {
-        "text": "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.",
         "move": {
           "action": "place",
           "cell": 307
-        }
+        },
+        "text": "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it."
       },
       {
-        "text": "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.",
         "move": {
           "action": "place",
           "cell": 72
         }
       },
       {
-        "text": "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.",
         "move": {
           "action": "place",
           "cell": 289
         }
       },
       {
-        "text": "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.",
         "move": {
           "action": "place",
           "cell": 91
         }
       },
       {
-        "text": "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.",
         "move": {
           "action": "place",
           "cell": 269
         }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 286
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 120
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 294
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 262
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 173
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 200
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 33
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 198
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 222
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 75
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 73
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 93
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 38
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 232
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 182
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 37
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 346
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 65
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 35
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 267
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 133
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 187
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 196
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 194
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 227
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 169
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 160
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "accept"
+        }
+      },
+      {
+        "move": {
+          "action": "accept"
+        },
+        "text": "Accept the marked board to confirm scoring. White will finish ahead after territory and compensation are counted. Player 2 will win."
       }
     ]
   }

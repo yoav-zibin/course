@@ -2416,7 +2416,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "Escoge un lado en secreto. Aquí el grupo más pequeño quiere estar en la minoría.",
         "A dog. The first vote picks one option while the other votes are still hidden.": "Un perro. La primera votación elige una opción mientras que las otras votaciones siguen ocultas.",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Un perro. El segundo votante elige el mismo lado. Compartir una elección puede hacer más difícil anotar.",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Un perro. El voto restante revela cómo los grupos se dividen. Elegir una respuesta popular es arriesgado en este juego."
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Un perro. El voto restante revela cómo los grupos se dividen. Elegir una respuesta popular es arriesgado en este juego.",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "Cereales. La última respuesta revelará la ronda final. Los puntos ganados para las respuestas coincidentes deciden el juego. Esta jugada dará la victoria a P2. Marcador final: 1 – 2 – 0."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2489,7 +2490,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "Choisissez un côté en secret. Ici, le groupe plus petit veut être dans la minorité.",
         "A dog. The first vote picks one option while the other votes are still hidden.": "Un chien. Le premier vote choisit une option alors que les autres votes sont encore cachés.",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Un chien. Le deuxième électeur choisit le même côté. Partager un choix peut rendre le score plus difficile.",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Un chien. Le vote restant révèle comment les groupes se sont séparés. Choisir une réponse populaire est risqué dans ce jeu."
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Un chien. Le vote restant révèle comment les groupes se sont séparés. Choisir une réponse populaire est risqué dans ce jeu.",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "Céréales. La dernière réponse révélera le dernier tour. Les points gagnés pour les réponses correspondantes décident du jeu. Ce coup donnera la victoire à P2. Score final : 1 – 2 – 0."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2562,7 +2564,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "Wählen Sie eine Seite im Verborgenen. Hier will die kleinere Gruppe in der Minderheit sein.",
         "A dog. The first vote picks one option while the other votes are still hidden.": "Einen Hund. Die erste Abstimmung wählt eine Option, während die anderen Stimmen noch versteckt sind.",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Einen Hund. Der zweite Wähler wählt die gleiche Seite. Eine Wahl zu teilen kann es schwieriger machen, zu punkten.",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Einen Hund. Die verbleibende Abstimmung zeigt, wie die Gruppen sich teilen. Eine beliebte Antwort zu wählen, ist riskant in diesem Spiel."
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Einen Hund. Die verbleibende Abstimmung zeigt, wie die Gruppen sich teilen. Eine beliebte Antwort zu wählen, ist riskant in diesem Spiel.",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "Müsli. Die letzte Antwort wird die letzte Runde zeigen. Die Punkte für die passenden Antworten erhalten entscheiden das Spiel. Mit diesem Zug gewinnt P2. Endstand: 1 – 2 – 0."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2635,7 +2638,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "Escolha um lado em segredo. Aqui o grupo menor quer estar na minoria.",
         "A dog. The first vote picks one option while the other votes are still hidden.": "Um cão. O primeiro voto escolhe uma opção enquanto os outros votos ainda estão escondidos.",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Um cão. O segundo eleitor escolhe o mesmo lado. Compartilhar uma escolha pode tornar mais difícil anotar.",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Um cão. O restante da votação revela como os grupos se dividiram. Escolher uma resposta popular é arriscado neste jogo."
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Um cão. O restante da votação revela como os grupos se dividiram. Escolher uma resposta popular é arriscado neste jogo.",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "Cereais. A última resposta irá revelar a rodada final. Os pontos ganhos por correspondência de respostas decidir o jogo. Esta jogada dará a vitória a P2. Placar final: 1 – 2 – 0."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2708,7 +2712,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "秘密选择一面。 在这里, 较小组想成为少数。",
         "A dog. The first vote picks one option while the other votes are still hidden.": "狗. 第一票选择一种选择,而其他投票则仍然被隐藏。",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "狗. 第二名选民选择了同一一边。 分享一个选择会让得分更加困难。",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "狗. 其余的选票显示这些团体是如何分裂的。 选择大众答案在这场比赛中是危险的。"
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "狗. 其余的选票显示这些团体是如何分裂的。 选择大众答案在这场比赛中是危险的。",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "麦片. 最后答案将显示最后一轮。 匹配答案所得的分数决定游戏 。 这一步将让 P2 获胜。 最终比分为 1 – 2 – 0。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2781,7 +2786,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "गुप्त में एक बाजू चुनें. यहाँ छोटे समूह को अल्पस्थान में होना चाहिए.",
         "A dog. The first vote picks one option while the other votes are still hidden.": "कुत्ता. पहला वोट एक विकल्प चुनता है जब अन्य वोट अभी भी छुपा है.",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "कुत्ता. दूसरा वोटनेवाला एक ही पक्ष चुनता है. चुनाव को साझा करना अंक के लिए कठिन हो सकता है.",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "कुत्ता. शेष वोट प्रकट करता है कि समूह कैसे विभाजित हो जाते हैं. इस खेल में एक लोकप्रिय जवाब चुनना जोखिम भरा है."
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "कुत्ता. शेष वोट प्रकट करता है कि समूह कैसे विभाजित हो जाते हैं. इस खेल में एक लोकप्रिय जवाब चुनना जोखिम भरा है.",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "अनाज. आखिरी जवाब आखिरी दौर प्रकट होगा. खेल का निर्णय करने के लिए कौन सा बिंदुंावंता है. इस चाल से P2 जीतेंगे। अंतिम स्कोर 1 – 2 – 0 होगा।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2854,7 +2860,8 @@
         "Choose a side in secret. Here the smaller group wants to be in the minority.": "اختر جانبًا في السر. هنا تريد المجموعة الأصغر أن تكون في الأقلية.",
         "A dog. The first vote picks one option while the other votes are still hidden.": "كلب. يختار التصويت الأول خيارًا واحدًا بينما لا تزال الأصوات الأخرى مخفية.",
         "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "كلب. الناخب الثاني يختار نفس الجانب. تقاسم الاختيار يمكن أن يجعل من الصعب تسجيل.",
-        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "كلب. التصويت المتبقي يكشف كيف تنقسم المجموعات. اختيار إجابة شعبية أمر محفوف بالمخاطر في هذه اللعبة."
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "كلب. التصويت المتبقي يكشف كيف تنقسم المجموعات. اختيار إجابة شعبية أمر محفوف بالمخاطر في هذه اللعبة.",
+        "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0.": "رقائق الحبوب. الجواب الأخير سوف تكشف عن الجولة النهائية. النقاط المكتسبة لمطابقة الإجابات تقرر اللعبة. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 1 – 2 – 0."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2924,22 +2931,98 @@
         "text": "Choose a side in secret. Here the smaller group wants to be in the minority."
       },
       {
-        "text": "A dog. The first vote picks one option while the other votes are still hidden.",
+        "move": {
+          "pick": 0
+        },
+        "text": "A dog. The first vote picks one option while the other votes are still hidden."
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score."
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game."
+      },
+      {
         "move": {
           "pick": 0
         }
       },
       {
-        "text": "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.",
         "move": {
           "pick": 0
         }
       },
       {
-        "text": "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.",
         "move": {
           "pick": 0
         }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        },
+        "text": "Cereal. The last answer will reveal the final round. The points earned for matching answers decide the game. This move will give P2 the win. Final score: 1 – 2 – 0."
       }
     ]
   }

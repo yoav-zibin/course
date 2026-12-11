@@ -2509,7 +2509,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "Sube al nivel tres antes de que el oponente. Cada giro normal combina un movimiento y una construcción adyacente.",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "Jugador 1 · Colocar un trabajador en C3\nElija la plaza central de salida para un trabajador. El centro da acceso a muchos vecinos.",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "Jugador 1 · Colocar un trabajador en D3\nEl oponente elige un cuadrado de partida vecino y puede competir en la misma área.",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Jugador 1 · Trabajador del jugador 1 en C3, nivel 0 → Mover a B2, nivel 0 → Construir en A1, nivel 0\nMover diagonalmente y construir en la esquina. El edificio de hoy crea un paso potencial para una subida posterior."
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Jugador 1 · Trabajador del jugador 1 en C3, nivel 0 → Mover a B2, nivel 0 → Construir en A1, nivel 0\nMover diagonalmente y construir en la esquina. El edificio de hoy crea un paso potencial para una subida posterior.",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "Jugador 1 · Trabajador del jugador 1 en D3, nivel 2 → Subir a C3 para ganar\nEl trabajador subirá al tercer nivel. Ganará el jugador 1."
       },
       "client_strings": {
         "you_win": "¡Ganaste!",
@@ -2553,7 +2554,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "Montez au niveau trois avant l'adversaire. Chaque tour normal combine un mouvement et une construction adjacente.",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "Joueur 1 · Placer un ouvrier en C3\nChoisissez la place de départ centrale pour un travailleur. Le centre donne accès à de nombreux voisins.",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "Joueur 1 · Placer un ouvrier en D3\nL'adversaire choisit une place de départ voisine et peut contester la même zone.",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Joueur 1 · Ouvrier du joueur 1 en C3, niveau 0 → Aller en B2, niveau 0 → Construire en A1, niveau 0\nDéplacez-vous en diagonale et construisez au coin. Le bâtiment d'aujourd'hui crée une étape potentielle pour une montée ultérieure."
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Joueur 1 · Ouvrier du joueur 1 en C3, niveau 0 → Aller en B2, niveau 0 → Construire en A1, niveau 0\nDéplacez-vous en diagonale et construisez au coin. Le bâtiment d'aujourd'hui crée une étape potentielle pour une montée ultérieure.",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "Joueur 1 · Ouvrier du joueur 1 en D3, niveau 2 → Monter en C3 pour gagner\nL’ouvrier montera au troisième niveau. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "you_win": "Vous gagnez !",
@@ -2597,7 +2599,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "Klettert vor dem Gegner auf Stufe drei. Jeder normale Zug kombiniert einen Zug und einen angrenzenden Bau.",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "Spieler 1 · Arbeiter auf C3 setzen\nWählen Sie den zentralen Startplatz für einen Arbeiter. Das Zentrum gibt Zugang zu vielen Nachbarn.",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "Spieler 1 · Arbeiter auf D3 setzen\nDer Gegner wählt einen benachbarten Startplatz und kann den gleichen Bereich antreten.",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Spieler 1 · Arbeiter von Spieler 1 auf C3, Ebene 0 → Nach B2 ziehen, Ebene 0 → Auf A1 bauen, Ebene 0\nBewegen Sie sich diagonal und bauen Sie an der Ecke. Das heutige Gebäude schafft einen möglichen Schritt für einen späteren Aufstieg."
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Spieler 1 · Arbeiter von Spieler 1 auf C3, Ebene 0 → Nach B2 ziehen, Ebene 0 → Auf A1 bauen, Ebene 0\nBewegen Sie sich diagonal und bauen Sie an der Ecke. Das heutige Gebäude schafft einen möglichen Schritt für einen späteren Aufstieg.",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "Spieler 1 · Arbeiter von Spieler 1 auf D3, Ebene 2 → Zum Sieg auf C3 steigen\nDer Arbeiter wird die dritte Ebene erklimmen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "you_win": "Du gewinnst!",
@@ -2641,7 +2644,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "Suba ao nível três antes do oponente. Cada turno normal combina um movimento e uma construção adjacente.",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "Jogador 1 · Colocar um trabalhador em C3\nEscolha o quadrado central de partida para um trabalhador. O centro dá acesso a muitos vizinhos.",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "Jogador 1 · Colocar um trabalhador em D3\nO oponente escolhe um quadrado de partida vizinho e pode contestar a mesma área.",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Jogador 1 · Trabalhador do jogador 1 em C3, nível 0 → Mover para B2, nível 0 → Construir em A1, nível 0\nMova-se em diagonal e construir no canto. O edifício de hoje cria um passo potencial para uma escalada posterior."
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "Jogador 1 · Trabalhador do jogador 1 em C3, nível 0 → Mover para B2, nível 0 → Construir em A1, nível 0\nMova-se em diagonal e construir no canto. O edifício de hoje cria um passo potencial para uma escalada posterior.",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "Jogador 1 · Trabalhador do jogador 1 em D3, nível 2 → Subir a C3 para vencer\nO trabalhador subirá ao terceiro nível. O jogador 1 vencerá."
       },
       "client_strings": {
         "you_win": "Você venceu!",
@@ -2685,7 +2689,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "向对手前爬到三层。 每一个正向转折都组合一个动作和一个相邻的构造 。",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "玩家 1 · 在 C3 放置工人\n选择工人的中央起始方。 中心让许多邻居可以进入 。",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "玩家 1 · 在 D3 放置工人\n对手选择一个起点方形的相邻区域, 并可以对同一区域进行竞争 。",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "玩家 1 · 玩家 1 的工人在 C3，第 0 层 → 移到 B2，第 0 层 → 在 A1 的第 0 层上建造\n向对角移动,在角落建房。今天的建筑为以后的攀登提供了可能的一步。"
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "玩家 1 · 玩家 1 的工人在 C3，第 0 层 → 移到 B2，第 0 层 → 在 A1 的第 0 层上建造\n向对角移动,在角落建房。今天的建筑为以后的攀登提供了可能的一步。",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "玩家 1 · 玩家 1 的工人在 D3，第 2 层 → 登上 C3 即可获胜\n工人将登上第三层。 玩家1将获胜。"
       },
       "client_strings": {
         "you_win": "你赢了！",
@@ -2729,7 +2734,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "विरोधी के सामने तीसरे स्तर पर चढ़ना। प्रत्येक सामान्य घूर्णन एक आंदोलन और एक आस-पास के निर्माण को जोड़ता है।",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "खिलाड़ी 1 · C3 पर मज़दूर रखें\nएक श्रमिकों के लिए केंद्रीय प्रारंभिक वर्ग का चयन करें। केंद्र कई पड़ोसियों के लिए पहुंच प्रदान करता है।",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "खिलाड़ी 1 · D3 पर मज़दूर रखें\nविरोधी एक पड़ोसी प्रारंभिक वर्ग चुनता है और उसी क्षेत्र में प्रतिस्पर्धा कर सकता है।",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "खिलाड़ी 1 · खिलाड़ी 1 का मज़दूर C3 पर, स्तर 0 → B2 पर जाएँ, स्तर 0 → A1 पर बनाएँ, स्तर 0\nडायगॉनिक रूप से स्थानांतरित करें और कोने पर बनाएं। आज की इमारत बाद में चढ़ाई के लिए एक संभावित कदम बनाती है।"
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "खिलाड़ी 1 · खिलाड़ी 1 का मज़दूर C3 पर, स्तर 0 → B2 पर जाएँ, स्तर 0 → A1 पर बनाएँ, स्तर 0\nडायगॉनिक रूप से स्थानांतरित करें और कोने पर बनाएं। आज की इमारत बाद में चढ़ाई के लिए एक संभावित कदम बनाती है।",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "खिलाड़ी 1 · खिलाड़ी 1 का मज़दूर D3 पर, स्तर 2 → जीतने के लिए C3 पर चढ़ें\nमज़दूर तीसरे स्तर पर पहुँच जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "you_win": "आप जीत गए!",
@@ -2773,7 +2779,8 @@
         "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.": "تسلق إلى المستوى الثالث قبل الخصم. كل منعطف طبيعي يجمع بين خطوة وبناء مجاور.",
         "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.": "اللاعب 1 · ضع عاملًا في C3\nاختر مربع البداية المركزي للعامل. يتيح المركز الوصول إلى العديد من الجيران.",
         "Player 1 · Place a worker at D3\nThe opponent chooses a neighboring starting square and can contest the same area.": "اللاعب 1 · ضع عاملًا في D3\nيختار الخصم مربع البداية المجاور ويمكنه التنافس في نفس المنطقة.",
-        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "اللاعب 1 · عامل اللاعب 1 في C3، المستوى 0 → انتقل إلى B2، المستوى 0 → ابنِ في A1، المستوى 0\nتحرك قطريا وبناء في الزاوية. بناء اليوم يخلق خطوة محتملة لتسلق لاحق."
+        "Player 1 · Player 1’s worker at C3, level 0 → Move to B2, level 0 → Build at A1, level 0\nMove diagonally and build at the corner. Today's building creates a potential step for a later climb.": "اللاعب 1 · عامل اللاعب 1 في C3، المستوى 0 → انتقل إلى B2، المستوى 0 → ابنِ في A1، المستوى 0\nتحرك قطريا وبناء في الزاوية. بناء اليوم يخلق خطوة محتملة لتسلق لاحق.",
+        "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win.": "اللاعب 1 · عامل اللاعب 1 في D3، المستوى 2 → اصعد إلى C3 للفوز\nسيصعد العامل إلى المستوى الثالث. سيفوز اللاعب 1."
       },
       "client_strings": {
         "you_win": "لقد فزت!",
@@ -2808,8 +2815,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build.",
-        "move": null
+        "text": "Climb onto level three before the opponent. Each normal turn combines a move and an adjacent build."
       },
       {
         "text": "Player 1 · Place a worker at C3\nChoose the central starting square for a worker. The center gives access to many neighbors.",
@@ -2830,6 +2836,147 @@
           "to": 6,
           "build": 0
         }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1,
+          "build": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "build": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "build": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 3,
+          "build": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9,
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8,
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 4,
+          "build": 8
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 8,
+          "build": 4
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 7,
+          "build": 8
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 9,
+          "build": 13
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 12,
+          "build": 6
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 11,
+          "build": 5
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12,
+          "build": 6
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 7,
+          "build": 12
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 12,
+          "build": null
+        },
+        "text": "Player 1 · Player 1’s worker at D3, level 2 → Climb to C3 to win\nThe worker will climb onto the third level. Player 1 will win."
       }
     ]
   }

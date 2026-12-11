@@ -1049,7 +1049,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "اختر البيدق في a1 → تقدّم إلى a2. خطوات حمراء بيدق اليسار إلى الأمام. البيادق تتحرك مباشرة إلى مربع فارغ ولكن التقاط قطريا.",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "اختر البيدق في b3 → أسر البيدق في a2. البيدق الأزرق الأوسط يأخذ البيدق الأحمر المتقدم. يسحب الالتقاط الأزرق بعيدًا عن الملف المركزي.",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "اختر البيدق في b1 → أسر البيدق في a2. البيدق الأوسط الأحمر يأخذ البيدق الأزرق على نفس المربع. تحقق من المكان الذي يمكن أن تتحرك البيادق الزرقاء المتبقية.",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "اختر البيدق في c3 → تقدّم إلى c2. الأزرق يتقدم بيدق الحق. الأحمر الآن ليس لديه خطوة قانونية ، لذلك يفوز الأزرق بالحصار."
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "اختر البيدق في c3 → تقدّم إلى c2. هذا التقدم سيترك البيادق المعارضة دون تحرك قانوني. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_legal": "اختر حركة قانونية",
@@ -1087,7 +1087,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "Bauern auf a1 auswählen → Nach a2 ziehen. Rot tritt den linken Bauer nach vorne. Bauern bewegen sich geradewegs in ein leeres Quadrat, fangen aber diagonal ein.",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "Bauern auf b3 auswählen → Auf a2 schlagen. Blues mittlere Pfand nimmt den fortgeschrittenen roten Pfand. Die Einnahme zieht Blue von der zentralen Akte weg.",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "Bauern auf b1 auswählen → Auf a2 schlagen. Reds mittlere Pfand nimmt die blaue Pfand auf dem gleichen Quadrat. Überprüfen Sie, wo die restlichen blauen Pfande bewegen können.",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "Bauern auf c3 auswählen → Nach c2 ziehen. Blau bringt den rechten Bauer voran. Rot hat jetzt keinen legalen Schritt mehr, also gewinnt Blau durch Blockade."
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "Bauern auf c3 auswählen → Nach c2 ziehen. Dieser Vorschuss wird die gegensätzlichen Bauern ohne legalen Schritt verlassen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_legal": "Wähle einen erlaubten Zug",
@@ -1125,7 +1125,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "Seleccionar el peón de a1 → Avanzar a a2. Rojos pasos el peón izquierdo hacia adelante. Peones se mueven directamente en un cuadrado vacío, pero capturan diagonalmente.",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "Seleccionar el peón de b3 → Capturar en a2. El peón medio de Blue toma el peón rojo avanzado.",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "Seleccionar el peón de b1 → Capturar en a2. El peón medio de Red lleva el peón azul en ese mismo cuadrado.",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "Seleccionar el peón de c3 → Avanzar a c2. El rojo no tiene movimiento legal, así que el azul gana por bloqueo."
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "Seleccionar el peón de c3 → Avanzar a c2. Este avance dejará a los peones opositores sin un movimiento legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_legal": "Elige una jugada legal",
@@ -1163,7 +1163,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "Choisir le pion en a1 → Avancer en a2. Le rouge marche vers l'avant du pion gauche. Les pions se déplacent tout droit dans un carré vide mais capturent diagonalement.",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "Choisir le pion en b3 → Prendre en a2. Le pion moyen de Blue prend le pion rouge avancé. La capture tire Blue loin du fichier central.",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "Choisir le pion en b1 → Prendre en a2. Le pion moyen de Red prend le pion bleu sur la même place. Vérifiez où les autres pions bleus peuvent se déplacer.",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "Choisir le pion en c3 → Avancer en c2. Le bleu avance le pion droit. Le rouge n'a plus de mouvement légal, donc le bleu gagne par blocus."
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "Choisir le pion en c3 → Avancer en c2. Cette avance laissera les pions opposés sans aucune mesure légale. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_legal": "Choisissez un coup légal",
@@ -1201,7 +1201,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "a1 का प्यादा चुनें → a2 तक आगे बढ़ें. बंायी ओर का आड़ा कदम. Plis सीधे एक खाली वर्ग में ले जाता है, लेकिन टाइटलीपर ले जाता है.",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "b3 का प्यादा चुनें → a2 पर प्यादा पकड़ें. ब्लू के बीच का मध्य पैदल विस्तृत लाल पैदल ले जाता है. मध्य फ़ाइल से नीला बैक अप करता है.",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "b1 का प्यादा चुनें → a2 पर प्यादा पकड़ें. लाल के बीच के नीले पैदल को उस वर्ग पर ले जाता है. जाँचें कि बाकी नीले रंग के पैदल कहाँ चलते हैं.",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "c3 का प्यादा चुनें → c2 तक आगे बढ़ें. नीला चालक सही पैदल आगे बढ़ने की कोशिश करता है. रेड अब कोई कानूनी चाल नहीं है, इसलिए नीला इनाम ब्लॉक द्वारा."
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "c3 का प्यादा चुनें → c2 तक आगे बढ़ें. यह आगे चलकर विरोधी पैदलों को कानूनी कदम के बिना छोड़ देगा. इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_legal": "वैध चाल चुनें",
@@ -1239,7 +1239,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "Selecionar o peão em a1 → Avançar para a2. Os Peões movem-se diretamente para um quadrado vazio, mas capturam diagonalmente.",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "Selecionar o peão em b3 → Capturar em a2. O peão do meio do azul leva o peão vermelho avançado.",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "Selecionar o peão em b1 → Capturar em a2. O peão do meio do vermelho leva o peão azul no mesmo quadrado.",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "Selecionar o peão em c3 → Avançar para c2. O Blue avança o peão certo, o Red não tem movimento legal, então o Blue ganha pelo bloqueio."
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "Selecionar o peão em c3 → Avançar para c2. Este adiantamento deixará os peões opostos sem uma mudança legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_legal": "Escolha uma jogada válida",
@@ -1277,7 +1277,7 @@
         "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.": "选择 a1 的兵 → 前进到 a2. 红色将左面的当子往前移动。 公awns 直接移动到空方形, 但捕捉对角 。",
         "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.": "选择 b3 的兵 → 在 a2 吃子. 蓝的中当拿了先进的红当子 抓获后把蓝从中央文件拉开",
         "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.": "选择 b1 的兵 → 在 a2 吃子. 红的中当子在同一广场上拿下蓝当子 查查剩下的蓝当子能移动的地方",
-        "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.": "选择 c3 的兵 → 前进到 c2. 蓝色推进了右面的棋子。 红色现在没有合法的行动, 所以蓝色通过封锁赢得了胜利。"
+        "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win.": "选择 c3 的兵 → 前进到 c2. 这笔预付款将使对立的当兵没有合法行动。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_legal": "请选择合法走法",
@@ -1311,36 +1311,36 @@
         "text": "March a pawn to the back row, capture all the other pawns, or leave the opponent without a move."
       },
       {
-        "text": "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally.",
         "move": {
           "a": 6,
           "b": 3,
           "c": 0
-        }
+        },
+        "text": "Select pawn at a1 → Advance to a2. Red steps the left pawn forward. Pawns move straight into an empty square but capture diagonally."
       },
       {
-        "text": "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file.",
         "move": {
           "a": 1,
           "b": 3,
           "c": 0
-        }
+        },
+        "text": "Select pawn at b3 → Capture at a2. Blue's middle pawn takes the advanced red pawn. The capture pulls Blue away from the central file."
       },
       {
-        "text": "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move.",
         "move": {
           "a": 7,
           "b": 3,
           "c": 0
-        }
+        },
+        "text": "Select pawn at b1 → Capture at a2. Red's middle pawn takes the blue pawn on that same square. Check where the remaining blue pawns can move."
       },
       {
-        "text": "Select pawn at c3 → Advance to c2. Blue advances the right pawn. Red now has no legal move, so Blue wins by blockade.",
         "move": {
           "a": 2,
           "b": 5,
           "c": 0
-        }
+        },
+        "text": "Select pawn at c3 → Advance to c2. This advance will leave the opposing pawns without a legal move. This move will give P2 the win."
       }
     ]
   }

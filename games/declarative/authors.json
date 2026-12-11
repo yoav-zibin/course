@@ -1645,7 +1645,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "اللاعب 1 · اطلب 10♣ → اطلب 10♣ من P3. اسأل عن عشرة من الأندية لأنك بالفعل عقد عشرة وتريد جميع الدعاوى الأربعة. طلب أسماء كل من لاعب وبطاقة واحدة بالضبط. الورقة غير متاحة.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "اللاعب 2 · اطلب 6♠ → اطلب 6♠ من P1. هذا الطلب لستة البستوني ينجح. يحصل اللاعب نفسه على طلب آخر ويمكنه الاستمرار في بناء كتاب الستات. تم استلام الورقة.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "اللاعب 2 · اطلب 6♦ → اطلب 6♦ من P3. اجمع أربع بطاقات من الرتبة نفسها."
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "اللاعب 2 · اطلب 6♦ → اطلب 6♦ من P3. اجمع أربع بطاقات من الرتبة نفسها.",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "اطلب البطاقة المفقودة لإنهاء المجموعة الأخيرة. سينتهي عدد الكتب عند سبعة إلى ستة للقادة. لاعب 2 سيفوز."
       },
       "client_strings": {
         "ask": "اطلب {card} من {name}",
@@ -1678,7 +1679,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Spieler 1 · 10♣ erfragen → Bitte P3 um 10♣. Fragen Sie nach den zehn Clubs, weil Sie bereits eine zehn halten und wollen alle vier Farben. Eine Anfrage nennt sowohl einen Spieler und eine genaue Karte. Karte fehlt.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Spieler 2 · 6♠ erfragen → Bitte P1 um 6♠. Diese Anfrage für die Pik-Sechs gelingt. Der gleiche Spieler erhält eine weitere Anfrage und kann das Buch der Sechsen weiter aufbauen. Karte erhalten.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Spieler 2 · 6♦ erfragen → Bitte P3 um 6♦. Sammle Vierergruppen gleicher Ränge."
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Spieler 2 · 6♦ erfragen → Bitte P3 um 6♦. Sammle Vierergruppen gleicher Ränge.",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "Bitten Sie um die fehlende Karte, um die letzte Sammlung zu beenden. Die Buchzahl endet bei sieben bis sechs für die Führer. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "ask": "Bitte {name} um {card}",
@@ -1711,7 +1713,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Jugador 1 · Pedir 10♣ → Pide 10♣ a P3. Pregunta por el diez de tréboles porque ya tienes un diez y quieres los cuatro palos. Una petición nombra tanto un jugador como una carta exacta. Carta no disponible.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Jugador 2 · Pedir 6♠ → Pide 6♠ a P1. Esta solicitud para el seis de picas tiene éxito. El mismo jugador recibe otra solicitud y puede seguir construyendo el libro de seises. Carta recibida.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Jugador 2 · Pedir 6♦ → Pide 6♦ a P3. Completa grupos de cuatro del mismo valor."
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Jugador 2 · Pedir 6♦ → Pide 6♦ a P3. Completa grupos de cuatro del mismo valor.",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "Pida la carta que falta para terminar la última colección. El conteo de libros terminará en siete a seis para los líderes. Jugador 2 ganará."
       },
       "client_strings": {
         "ask": "Pide {card} a {name}",
@@ -1744,7 +1747,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Joueur 1 · Demander 10♣ → Demander 10♣ à P3. Demandez le dix de clubs parce que vous avez déjà un dix et voulez les quatre costumes. Une demande nommait à la fois un joueur et une carte exacte. Carte absente.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Joueur 2 · Demander 6♠ → Demander 6♠ à P1. Cette demande pour le six de piques réussit. Le même joueur obtient une autre demande et peut continuer à construire le livre de six. Carte reçue.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Joueur 2 · Demander 6♦ → Demander 6♦ à P3. Formez des groupes de quatre cartes de même rang."
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Joueur 2 · Demander 6♦ → Demander 6♦ à P3. Formez des groupes de quatre cartes de même rang.",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "Demandez la carte manquante pour terminer la dernière collection. Le compte de livres se terminera à sept à six pour les leaders. Le joueur 2 gagnera."
       },
       "client_strings": {
         "ask": "Demander {card} à {name}",
@@ -1777,7 +1781,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "खिलाड़ी 1 · 10♣ माँगें → P3 से 10♣ माँगें. चिड़ी की दहला के लिए पूछें क्योंकि आप पहले से ही दस पूरे सूट को होल्ड करते हैं. एक खिलाड़ी के नाम तथा एक सटीक कार्ड दोनों. पत्ता नहीं मिला.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "खिलाड़ी 2 · 6♠ माँगें → P1 से 6♠ माँगें. यह हुकुम की छक्का के लिए निवेदन सफल हो जाता है. वही खिलाड़ी एक और निवेदन करता है और छह की पुस्तक को बनाने में मदद करता है. पत्ता मिल गया.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "खिलाड़ी 2 · 6♦ माँगें → P3 से 6♦ माँगें. समान अंक के चार पत्ते जुटाएँ।"
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "खिलाड़ी 2 · 6♦ माँगें → P3 से 6♦ माँगें. समान अंक के चार पत्ते जुटाएँ।",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "अंतिम संग्रह पूरा करने के लिए लापता कार्ड के लिए पूछें. पुस्तक की गिनती सात से छ: तक के लिये होगी. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "ask": "{name} से {card} माँगें",
@@ -1810,7 +1815,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Jogador 1 · Pedir 10♣ → Pede 10♣ a P3. Peça o dez de clubes porque você já tem um dez e quer os quatro ternos. Um pedido nomeia tanto um jogador e um cartão exato. Carta indisponível.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Jogador 2 · Pedir 6♠ → Pede 6♠ a P1. Este pedido para o seis de espadas é bem sucedido. O mesmo jogador recebe outro pedido e pode continuar a construir o livro de seises. Carta recebida.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Jogador 2 · Pedir 6♦ → Pede 6♦ a P3. Forma grupos de quatro cartas do mesmo valor."
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Jogador 2 · Pedir 6♦ → Pede 6♦ a P3. Forma grupos de quatro cartas do mesmo valor.",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "Peça a carta faltante para terminar a última coleção. A contagem do livro terminará entre sete e seis para os líderes. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "ask": "Pede {card} a {name}",
@@ -1843,7 +1849,8 @@
         "Most books wins when all thirteen books are complete or after 160 requests.": "集齐十三组或问满 160 次时，组数最多者获胜。",
         "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "玩家 1 · 索取 10♣ → 向 P3 要 10♣. 要求使用梅花 10 , 因为您已经持有 10 并且想要所有四套西装。 请求同时列出玩家和一张准确的牌 。 没有这张牌.",
         "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "玩家 2 · 索取 6♠ → 向 P1 要 6♠. 黑桃 6 的此请求成功 。 同一玩家收到另一个请求, 可以继续构建 6 的书 。 拿到牌了.",
-        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "玩家 2 · 索取 6♦ → 向 P3 要 6♦. 同点数四张组成一组。"
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "玩家 2 · 索取 6♦ → 向 P3 要 6♦. 同点数四张组成一组。",
+        "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win.": "请求丢失的卡片来完成最后的收藏。 书数将结束 。 球员 2 将获胜 。"
       },
       "client_strings": {
         "ask": "向 {name} 要 {card}",
@@ -1967,25 +1974,620 @@
         "text": "Most books wins when all thirteen books are complete or after 160 requests."
       },
       {
-        "text": "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.",
         "move": {
           "target": 2,
           "card": 32
-        }
+        },
+        "text": "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable."
       },
       {
-        "text": "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.",
         "move": {
           "target": 0,
           "card": 19
+        },
+        "text": "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received."
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 17
+        },
+        "text": "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks."
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 23
         }
       },
       {
-        "text": "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.",
+        "move": {
+          "target": 2,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 6
+        }
+      },
+      {
         "move": {
           "target": 2,
           "card": 17
         }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "target": 1,
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "target": 2,
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "target": 0,
+          "card": 41
+        },
+        "text": "Ask for the missing card to finish the last collection. The book count will end at seven to six for the leaders. Player 2 will win."
       }
     ]
   }

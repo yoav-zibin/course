@@ -894,7 +894,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "خذ دبوس الوقوف الأخير. يمكنك إزالة دبوس واحد أو اثنين لا تزال مجاورة.",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "اللاعب 1 · حدد الموضع 4 → أزل القطعة 4\nإزالة دبوس أربعة. الفجوة يقسم الصف الأصلي إلى اثنين من أشواط مستقلة.",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "اللاعب 2 · حدد الموضع 5 → أزل القطعة 5\nإزالة دبوس خمسة بجانب الفجوة. دبابيس على الجانبين المتقابلين من الفجوة أبدا أن تصبح الجيران.",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "اللاعب 1 · حدد الموضع 6 → أزل القطعة 6\nإزالة دبوس ستة. عد أطوال كل من أشواط المتبقية قبل أن تقرر ما إذا كان لاتخاذ دبوس واحد أو اثنين."
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "اللاعب 1 · حدد الموضع 6 → أزل القطعة 6\nإزالة دبوس ستة. عد أطوال كل من أشواط المتبقية قبل أن تقرر ما إذا كان لاتخاذ دبوس واحد أو اثنين.",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "اللاعب 1 · حدد الموضع 11 → أزل القطعة 11\nستزيل هذه الحركة آخر قطعة متبقية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "blue": "الأزرق: اللاعب 2",
@@ -953,7 +954,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "Nehmen Sie den letzten stehenden Pin. Sie können einen oder zwei Pins entfernen, die noch nebeneinander liegen.",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "Spieler 1 · Feld 4 auswählen → Kegel 4 entfernen\nEntfernen Sie Pin vier. Der Spalt teilt die ursprüngliche Reihe in zwei unabhängige läuft.",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "Spieler 2 · Feld 5 auswählen → Kegel 5 entfernen\nEntfernen Sie Stift fünf neben dem Spalt. Pins auf den gegenüberliegenden Seiten einer Lücke nie Nachbarn werden.",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Spieler 1 · Feld 6 auswählen → Kegel 6 entfernen\nEntfernen Sie Pin sechs. Zählen Sie die Längen der beiden verbleibenden läuft, bevor Sie entscheiden, ob ein oder zwei Pins nehmen."
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Spieler 1 · Feld 6 auswählen → Kegel 6 entfernen\nEntfernen Sie Pin sechs. Zählen Sie die Längen der beiden verbleibenden läuft, bevor Sie entscheiden, ob ein oder zwei Pins nehmen.",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "Spieler 1 · Feld 11 auswählen → Kegel 11 entfernen\nDieser Zug wird den letzten Spielstein entfernen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "blue": "Blau: Spieler 2",
@@ -1012,7 +1014,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "Tome el último pin de pie. Puede quitar uno o dos pines que todavía están adyacentes.",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "Jugador 1 · Selecciona la posición 4 → Quitar bolo 4\nQuitar el pin cuatro. El hueco divide la fila original en dos carreras independientes.",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "Jugador 2 · Selecciona la posición 5 → Quitar bolo 5\nQuitar el pin cinco junto al hueco. Los pines en los lados opuestos de un hueco nunca se convierten en vecinos.",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Jugador 1 · Selecciona la posición 6 → Quitar bolo 6\nQuitar el pin seis. Cuente las longitudes de ambas carreras restantes antes de decidir si tomar un pin o dos."
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Jugador 1 · Selecciona la posición 6 → Quitar bolo 6\nQuitar el pin seis. Cuente las longitudes de ambas carreras restantes antes de decidir si tomar un pin o dos.",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "Jugador 1 · Selecciona la posición 11 → Quitar bolo 11\nEsta jugada retirará la última ficha en juego. Ganará el jugador 1."
       },
       "client_strings": {
         "blue": "Azul: jugador 2",
@@ -1071,7 +1074,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "Prenez la dernière broche debout. Vous pouvez enlever une ou deux broches qui sont toujours adjacentes.",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "Joueur 1 · Choisir la position 4 → Retirer la quille 4\nEnlever la broche 4. L'écart divise la ligne originale en deux parcours indépendants.",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "Joueur 2 · Choisir la position 5 → Retirer la quille 5\nEnlevez la broche cinq à côté de l'écart. Les broches des côtés opposés d'un écart ne deviennent jamais voisins.",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Joueur 1 · Choisir la position 6 → Retirer la quille 6\nRetirez la broche 6. Comptez les longueurs des deux pistes restantes avant de décider si vous devez prendre une ou deux broches."
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Joueur 1 · Choisir la position 6 → Retirer la quille 6\nRetirez la broche 6. Comptez les longueurs des deux pistes restantes avant de décider si vous devez prendre une ou deux broches.",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "Joueur 1 · Choisir la position 11 → Retirer la quille 11\nCe coup retirera le dernier jeton en jeu. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "blue": "Bleu : joueur 2",
@@ -1130,7 +1134,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "आखिरी पेंसिल ले लो। आप एक पिन या दो को हटा सकते हैं जो अभी भी बगल में हैं।",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "खिलाड़ी 1 · स्थान 4 चुनें → पिन 4 हटाएँ\nपिन 4 को हटा दें। अंतराल मूल पंक्ति को दो स्वतंत्र दौड़ों में विभाजित करता है।",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "खिलाड़ी 2 · स्थान 5 चुनें → पिन 5 हटाएँ\nपिन 5 को अंतराल के बगल में हटा दें। एक अंतर के विपरीत किनारों पर पिन कभी भी पड़ोसियों में नहीं बनते हैं।",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "खिलाड़ी 1 · स्थान 6 चुनें → पिन 6 हटाएँ\nपिन छह को हटा दें। एक पिन या दो लेने के लिए तय करने से पहले शेष दोनों दौड़ों की लंबाई की गणना करें।"
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "खिलाड़ी 1 · स्थान 6 चुनें → पिन 6 हटाएँ\nपिन छह को हटा दें। एक पिन या दो लेने के लिए तय करने से पहले शेष दोनों दौड़ों की लंबाई की गणना करें।",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "खिलाड़ी 1 · स्थान 11 चुनें → पिन 11 हटाएँ\nइस चाल से बची हुई आखिरी गोटी हट जाएगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "blue": "नीला: खिलाड़ी 2",
@@ -1189,7 +1194,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "Tome o último pino em pé. Você pode remover um ou dois pino que ainda estão adjacentes.",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "Jogador 1 · Selecionar a posição 4 → Retirar pino 4\nRemover o pin quatro. O gap divide a linha original em duas rodadas independentes.",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "Jogador 2 · Selecionar a posição 5 → Retirar pino 5\nRemover pino cinco ao lado da abertura. Pins em lados opostos de uma brecha nunca se tornar vizinhos.",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Jogador 1 · Selecionar a posição 6 → Retirar pino 6\nRetire o pino seis. Conte os comprimentos de ambas as rodadas restantes antes de decidir se tomar um ou dois pino."
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "Jogador 1 · Selecionar a posição 6 → Retirar pino 6\nRetire o pino seis. Conte os comprimentos de ambas as rodadas restantes antes de decidir se tomar um ou dois pino.",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "Jogador 1 · Selecionar a posição 11 → Retirar pino 11\nEsta jogada retirará a última ficha em jogo. O jogador 1 vencerá."
       },
       "client_strings": {
         "blue": "Azul: jogador 2",
@@ -1248,7 +1254,8 @@
         "Take the last standing pin. You may remove one pin or two that are still adjacent.": "取最后一个站着的针。你可以移除一个或两个仍然相邻的针。",
         "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.": "玩家 1 · 选择位置 4 → 移除棋子4\n删除第4号插页。 差幅将原行拆分为两个独立的运行。",
         "Player 2 · Select position 5 → Remove pin 5\nRemove pin five beside the gap. Pins on opposite sides of a gap never become neighbors.": "玩家 2 · 选择位置 5 → 移除棋子5\n去除距差边的第5针。隔缝对面的猪肉从不成为邻居。",
-        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "玩家 1 · 选择位置 6 → 移除棋子6\n删除 pin 6。 在决定取取 1 或 2 之前, 计算剩余两个运行的长度 。"
+        "Player 1 · Select position 6 → Remove pin 6\nRemove pin six. Count the lengths of both remaining runs before deciding whether to take one pin or two.": "玩家 1 · 选择位置 6 → 移除棋子6\n删除 pin 6。 在决定取取 1 或 2 之前, 计算剩余两个运行的长度 。",
+        "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win.": "玩家 1 · 选择位置 11 → 移除棋子11\n这一步将取走最后一枚筹码。 玩家1将获胜。"
       },
       "client_strings": {
         "blue": "蓝色：玩家2",
@@ -1430,8 +1437,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Take the last standing pin. You may remove one pin or two that are still adjacent.",
-        "move": null
+        "text": "Take the last standing pin. You may remove one pin or two that are still adjacent."
       },
       {
         "text": "Player 1 · Select position 4 → Remove pin 4\nRemove pin four. The gap splits the original row into two independent runs.",
@@ -1456,6 +1462,63 @@
           "b": 5,
           "c": 1
         }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 11,
+          "c": 2
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 9,
+          "c": 1
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 6,
+          "c": 1
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 0,
+          "c": 2
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 2,
+          "c": 1
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 7,
+          "c": 1
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 8,
+          "c": 1
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 10,
+          "c": 1
+        },
+        "text": "Player 1 · Select position 11 → Remove pin 11\nThis move will remove the last counter in play. Player 1 will win."
       }
     ]
   }

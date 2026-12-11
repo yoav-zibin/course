@@ -1362,7 +1362,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "نقاط البنك قبل أن يتحول كل النرد الخمسة إلى جماجم ويمحو مكاسب الدور.",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "اللاعب 1 · ارمِ 5 نردات\nلفة كل خمسة النرد. واحد يصبح الجماجم والبقاء مؤمن لهذا بدوره.",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "اللاعب 1 · أعد الرمي · 3 نرد\nأعد تدوير النردات الثلاثة المتبقية. هذا يمكن أن يزيد النتيجة ولكن يخاطر بقفل المزيد من الجماجم.",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "اللاعب 1 · أودع 11\nالبنك أحد عشر نقطة الآن. المصرفية يحميهم ويسلم النرد إلى اللاعب التالي."
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "اللاعب 1 · أودع 11\nالبنك أحد عشر نقطة الآن. المصرفية يحميهم ويسلم النرد إلى اللاعب التالي.",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "اللاعب 1 · أودع 11\nسيضمن تثبيت النقاط الآن ما جُمِع في هذا الدور. ستكون النقاط النهائية 110 / 99 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "bank": "احفظ",
@@ -1412,7 +1413,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "Bankpunkte, bevor alle fünf Würfel sich in Schädel verwandeln und die Gewinne des Zuges löschen.",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Spieler 1 · 5 Würfel werfen\nRollen Sie alle fünf Würfel. Einer wird Schädel und bleiben für diese Wendung gesperrt.",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Spieler 1 · Erneut würfeln · 3\nReroll die restlichen drei Würfel. Dies kann die Punktzahl erhöhen, aber riskiert, mehr Schädel zu verriegeln.",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Spieler 1 · 11 sichern\nBank jetzt elf Punkte. Banking schützt sie und gibt die Würfel an den nächsten Spieler."
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Spieler 1 · 11 sichern\nBank jetzt elf Punkte. Banking schützt sie und gibt die Würfel an den nächsten Spieler.",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "Spieler 1 · 11 sichern\nWer jetzt sichert, behält die in diesem Zug gesammelten Punkte. Die Endstände werden in Sitzreihenfolge 110 / 99 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bank": "Sichern",
@@ -1462,7 +1464,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "Los puntos bancarios antes de que los cinco dados se conviertan en cráneos y borre las ganancias del turno.",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Jugador 1 · Tirar 5 dados\nTira los cinco dados. Uno se convierte en cráneos y permanece bloqueado para este turno.",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Jugador 1 · Repetir · 3 dados\nRetira los tres dados restantes. Esto puede aumentar la puntuación, pero se arriesga a bloquear más cráneos.",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Jugador 1 · Guardar 11\nBanco once puntos ahora. Banca los protege y entrega los dados al siguiente jugador."
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Jugador 1 · Guardar 11\nBanco once puntos ahora. Banca los protege y entrega los dados al siguiente jugador.",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "Jugador 1 · Guardar 11\nPlantarse ahora asegurará los puntos reunidos en este turno. Las puntuaciones finales serán 110 / 99, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1512,7 +1515,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "Les points de banque avant que les cinq dés se transforment en crânes et effacent les gains du tour.",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Joueur 1 · Lancer 5 dés\nRoulez les cinq dés. On devient des crânes et on reste enfermé pour ce tour.",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Joueur 1 · Relancer · 3 dés\nReroulez les trois autres dés. Cela peut augmenter le score mais risque de verrouiller plus de crânes.",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Joueur 1 · Mettre 11 en banque\nBanque onze points maintenant. La banque les protège et remet les dés au prochain joueur."
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Joueur 1 · Mettre 11 en banque\nBanque onze points maintenant. La banque les protège et remet les dés au prochain joueur.",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "Joueur 1 · Mettre 11 en banque\nEncaisser maintenant mettra à l’abri les points du tour. Les scores finaux seront de 110 / 99, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "bank": "Banque",
@@ -1562,7 +1566,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "बैंक बिंदुओं से पहले सभी पांच डोज़ों को गड्ढे में बदल दिया जाता है और टूर्नामेंट के लाभ को समाप्त कर दिया जाता है।",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "खिलाड़ी 1 · 5 पासे फेंकें\nसभी पांच को रोल करें। वे गड्ढे बन जाते हैं और इस दौर के लिए बंद रहते हैं।",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "खिलाड़ी 1 · फिर फेंकें · 3 पासे\nबाकी तीनों को रिलीज करें। यह स्कोर बढ़ा सकता है लेकिन अधिक कूल्हों को बंद करने का जोखिम उठा सकता है।",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "खिलाड़ी 1 · 11 जमा करें\nअब बैंक में 11 अंक हैं। बैंकिंग उन्हें सुरक्षित रखता है और अगले खिलाड़ी के लिए डिक को हाथ में ले जाता है।"
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "खिलाड़ी 1 · 11 जमा करें\nअब बैंक में 11 अंक हैं। बैंकिंग उन्हें सुरक्षित रखता है और अगले खिलाड़ी के लिए डिक को हाथ में ले जाता है।",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "खिलाड़ी 1 · 11 जमा करें\nअभी अंक जमा करने से इस बारी के अंक सुरक्षित हो जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 110 / 99 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "bank": "जमा करें",
@@ -1612,7 +1617,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "Banco pontos antes de todos os cinco dados virar em crânios e apagar os ganhos da volta.",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Jogador 1 · Rolar 5 dados\nAparecem todos os cinco dados. Um torna-se crânio e fica trancado para esta volta.",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Jogador 1 · Rolar de novo · 3 dados\nReenrolar os três dados restantes. Isso pode aumentar a pontuação, mas arrisca bloquear mais crânios.",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Jogador 1 · Guardar 11\nBanco onze pontos agora. Banco protege-os e entrega os dados para o próximo jogador."
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Jogador 1 · Guardar 11\nBanco onze pontos agora. Banco protege-os e entrega os dados para o próximo jogador.",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "Jogador 1 · Guardar 11\nGuardar agora garantirá os pontos acumulados no turno. Os placares finais serão 110 / 99, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1662,7 +1668,8 @@
         "Bank points before all five dice turn into skulls and erase the turn's gains.": "在所有五个骰子变成头骨 并抹去转折的收益之前 银行点",
         "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "玩家 1 · 掷 5 颗骰子\n全部五骰子一个人变成头骨 锁上锁,为这个转弯。",
         "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "玩家 1 · 重掷 · 3 颗\n重滚剩下的三骰子。 这可以提高分数, 但可能会锁定更多的头骨。",
-        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "玩家 1 · 存入 11\n银行11点现在。银行保护他们,把骰子交给下一个玩家。"
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "玩家 1 · 存入 11\n银行11点现在。银行保护他们,把骰子交给下一个玩家。",
+        "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win.": "玩家 1 · 存入 11\n现在停手收分，就能保住本回合已攒下的分数。 按座位顺序，最终得分将为110 / 99。 玩家1将获胜。"
       },
       "client_strings": {
         "bank": "存分",
@@ -1700,8 +1707,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bank points before all five dice turn into skulls and erase the turn's gains.",
-        "move": null
+        "text": "Bank points before all five dice turn into skulls and erase the turn's gains."
       },
       {
         "text": "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.",
@@ -1720,6 +1726,277 @@
         "move": {
           "action": "bank"
         }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        },
+        "text": "Player 1 · Bank 11\nBanking now will secure the points collected this turn. The final scores will be 110 / 99 in seat order. Player 1 will win."
       }
     ]
   }

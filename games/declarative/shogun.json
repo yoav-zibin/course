@@ -1331,7 +1331,8 @@
         "How to play": "كيفية اللعب",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "نشر ① اللاعب 1 وحدة في المنطقة 4. تجعل النجوم السيطرة على هذه المنطقة مجدية ولو بوحدة واحدة.",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "نشر ② اللاعب 2 وحدة في المنطقة 8. احتلال منطقة فارغة يمنح نجومها من دون مخاطرة القتال.",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "نشر ① اللاعب 1 وحدة في المنطقة 2. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع."
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "نشر ① اللاعب 1 وحدة في المنطقة 2. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع.",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "تخطَّ. سينهي التمرير مرحلة الحركات. قارن المناطق التي يسيطر عليها كل طرف. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1390,7 +1391,8 @@
         "How to play": "So wird gespielt",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "① Spieler 1 hat in Gebiet 4 eingesetzt. Dank der Sterne lohnt es sich, diese Region schon mit einer einzigen Einheit zu halten.",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "② Spieler 2 hat in Gebiet 8 eingesetzt. Eine leere Region bringt ihre Sterne ohne Kampfrisiko.",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Spieler 1 hat in Gebiet 2 eingesetzt. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion."
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Spieler 1 hat in Gebiet 2 eingesetzt. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion.",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "Passen. Passen beendet die Aktionsphase. Vergleiche die Gebiete unter Kontrolle der beiden Seiten. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1449,7 +1451,8 @@
         "How to play": "Cómo jugar",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "① Jugador 1 desplegó en la región 4. Las estrellas hacen que merezca la pena controlar esta región incluso con una sola unidad.",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "② Jugador 2 desplegó en la región 8. Ocupar una región vacía suma sus estrellas sin arriesgar una batalla.",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Jugador 1 desplegó en la región 2. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse."
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Jugador 1 desplegó en la región 2. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse.",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "Pasar. Pasar cerrará la fase de acciones. Compara las regiones que controla cada bando. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1508,7 +1511,8 @@
         "How to play": "Comment jouer",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "① Joueur 1 a déployé dans la région 4. Les étoiles rendent cette région précieuse, même avec une seule unité.",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "② Joueur 2 a déployé dans la région 8. Occuper une région vide rapporte ses étoiles sans risquer une bataille.",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Joueur 1 a déployé dans la région 2. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre."
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Joueur 1 a déployé dans la région 2. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre.",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "Passer. Passer terminera la phase d’action. Comparez les régions contrôlées par les deux camps. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1567,7 +1571,8 @@
         "How to play": "कैसे खेलें",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "① खिलाड़ी 1 ने क्षेत्र 4 में सैनिक तैनात किया।. सितारों की वजह से एक ही इकाई से भी इस क्षेत्र पर कब्ज़ा रखना फ़ायदेमंद है।",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "② खिलाड़ी 2 ने क्षेत्र 8 में सैनिक तैनात किया।. खाली क्षेत्र पर कब्ज़ा करने से बिना लड़ाई के उसके सितारे मिलते हैं।",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① खिलाड़ी 1 ने क्षेत्र 2 में सैनिक तैनात किया।. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।"
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① खिलाड़ी 1 ने क्षेत्र 2 में सैनिक तैनात किया।. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "पास. पास करने से चालों का दौर समाप्त होगा। दोनों पक्षों के नियंत्रण वाले क्षेत्र गिनें। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1626,7 +1631,8 @@
         "How to play": "Como jogar",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "① Jogador 1 mobilizou na região 4. As estrelas fazem valer a pena controlar esta região mesmo com uma só unidade.",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "② Jogador 2 mobilizou na região 8. Ocupar uma região vazia rende suas estrelas sem arriscar uma batalha.",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Jogador 1 mobilizou na região 2. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir."
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① Jogador 1 mobilizou na região 2. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir.",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "Passar. Passar encerrará a fase de ações. Compare as regiões controladas por cada lado. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1685,7 +1691,8 @@
         "How to play": "玩法",
         "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.": "① 玩家 1在地区4部署了部队。 有了星星，即使只驻扎一个单位，控制这片地区也很划算。",
         "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.": "② 玩家 2在地区8部署了部队。 占领无人区可以拿到星星，无须冒险交战。",
-        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① 玩家 1在地区2部署了部队。 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。"
+        "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "① 玩家 1在地区2部署了部队。 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。",
+        "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win.": "跳过. 选择跳过将结束行动阶段，比较双方控制的地区。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1742,22 +1749,90 @@
         "text": "A simplified area-control version of Shogun: place units, attack neighbouring regions and hold the most valuable map."
       },
       {
-        "text": "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit.",
+        "move": {
+          "place": 3
+        },
+        "text": "① Player 1 deployed in region 4. Stars make this region worth holding even with just one unit."
+      },
+      {
+        "move": {
+          "place": 7
+        },
+        "text": "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle."
+      },
+      {
+        "move": {
+          "place": 1
+        },
+        "text": "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding."
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
         "move": {
           "place": 3
         }
       },
       {
-        "text": "② Player 2 deployed in region 8. Claiming an empty region adds its stars without risking a battle.",
         "move": {
-          "place": 7
+          "place": 0
         }
       },
       {
-        "text": "① Player 1 deployed in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.",
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
         "move": {
           "place": 1
         }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        },
+        "text": "Pass. Passing will close the action phase. Compare the regions each side holds. This move will give P2 the win."
       }
     ]
   }

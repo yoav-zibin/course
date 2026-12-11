@@ -1078,7 +1078,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "البحث عن مجموعات من ثلاث بطاقات. يجب أن تكون كل ميزة متشابهة أو مختلفة عبر البطاقات الثلاث.",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "اللاعب 1\nخذ ثلاث بطاقات تلبي قاعدة الرقم والشكل واللون والتظليل. تحقق من كل ميزة على حدة.",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "اللاعب 2\nالعثور على مجموعة أخرى بين البطاقات الآن على الشاشة. ميزة مع اثنين بالضبط مباريات يبطل الثلاثي.",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "اللاعب 1\nالمطالبة مجموعة ثالثة. بدءا من اثنين من بطاقات يتيح لك التنبؤ ما يجب أن تكون كل ميزة من سمات الثالث."
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "اللاعب 1\nالمطالبة مجموعة ثالثة. بدءا من اثنين من بطاقات يتيح لك التنبؤ ما يجب أن تكون كل ميزة من سمات الثالث.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "اللاعب 2\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 12 / 12 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "claim": "أعلن المجموعة",
@@ -1124,7 +1125,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Finde Sets von drei Karten. Jedes Feature muss alle gleich oder alle unterschiedlich auf den drei Karten sein.",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Spieler 1\nNehmen Sie drei Karten, die die Regel für Zahl, Form, Farbe und Schattierung erfüllen. Überprüfen Sie jede Funktion separat.",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Spieler 2\nFinde jetzt einen weiteren Satz unter den Karten. Eine Funktion mit genau zwei Matches entkräftet das Trio.",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Spieler 1\nBeanspruchen Sie einen dritten Satz. Beginnend mit zwei Karten können Sie vorhersagen, was jede Eigenschaft des dritten sein muss."
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Spieler 1\nBeanspruchen Sie einen dritten Satz. Beginnend mit zwei Karten können Sie vorhersagen, was jede Eigenschaft des dritten sein muss.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "Spieler 2\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 12 / 12 betragen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "claim": "Set beanspruchen",
@@ -1170,7 +1172,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Buscar juegos de tres cartas. Cada característica debe ser la misma o la misma en las tres cartas.",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Jugador 1\nTome tres cartas que cumplan la regla para el número, la forma, el color y el sombreado. Compruebe cada característica por separado.",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Jugador 2\nEncontrar otro conjunto entre las tarjetas que ahora se muestran. Una característica con exactamente dos coincidencias invalida el trío.",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Jugador 1\nReclama un tercer set. A partir de dos cartas, puedes predecir qué función debe tener cada uno de los tres."
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Jugador 1\nReclama un tercer set. A partir de dos cartas, puedes predecir qué función debe tener cada uno de los tres.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "Jugador 2\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 12 / 12, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "claim": "Reclamar el trío",
@@ -1216,7 +1219,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Trouver des jeux de trois cartes. Chaque fonction doit être la même ou toute différente sur les trois cartes.",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Joueur 1\nPrenez trois cartes qui satisfont à la règle du nombre, de la forme, de la couleur et de l'ombrage. Vérifiez chaque fonction séparément.",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Joueur 2\nTrouver un autre jeu parmi les cartes maintenant sur l'affichage. Une fonctionnalité avec exactement deux matches invalide le trio.",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Joueur 1\nDemander un troisième jeu. En commençant par deux cartes vous permet de prédire ce que chaque fonction du troisième doit être."
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Joueur 1\nDemander un troisième jeu. En commençant par deux cartes vous permet de prédire ce que chaque fonction du troisième doit être.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "Joueur 2\nCe coup déclenchera le décompte final. Les scores finaux seront de 12 / 12, dans l’ordre des joueurs. La partie se terminera par un match nul."
       },
       "client_strings": {
         "claim": "Valider le trio",
@@ -1262,7 +1266,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "तीन कार्डों के सेट खोजें। प्रत्येक विशेषता तीन कार्डों पर सभी एक ही या सभी अलग होना चाहिए।",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "खिलाड़ी 1\nतीन कार्ड लें जो संख्या, आकार, रंग और छाया के नियम को पूरा करते हैं। प्रत्येक कार्य को अलग से देखें।",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "खिलाड़ी 2\nअब प्रदर्शित कार्डों के बीच एक और सेट ढूंढें। दो मैचों के साथ एक विशेषता ट्रिओ को अक्षम करती है।",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "खिलाड़ी 1\nएक तीसरे सेट का दावा करें। दो कार्ड के साथ शुरू करने से आपको यह भविष्यवाणी करने की अनुमति मिलती है कि तीसरे के प्रत्येक विशेषता को क्या होना चाहिए।"
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "खिलाड़ी 1\nएक तीसरे सेट का दावा करें। दो कार्ड के साथ शुरू करने से आपको यह भविष्यवाणी करने की अनुमति मिलती है कि तीसरे के प्रत्येक विशेषता को क्या होना चाहिए।",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "खिलाड़ी 2\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 12 / 12 होंगे। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "claim": "सेट का दावा करें",
@@ -1308,7 +1313,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Encontre conjuntos de três cartas. Cada característica deve ser toda a mesma ou toda diferente nas três cartas.",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Jogador 1\nTome três cartas que satisfazem a regra para número, forma, cor e sombreamento. Verifique cada recurso separadamente.",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Jogador 2\nEncontrar outro conjunto entre as cartas agora em exibição. Um recurso com exatamente dois jogos invalida o trio.",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Jogador 1\nReclamar um terceiro conjunto. Começando com duas cartas permite prever o que cada característica do terceiro deve ser."
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Jogador 1\nReclamar um terceiro conjunto. Começando com duas cartas permite prever o que cada característica do terceiro deve ser.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "Jogador 2\nEsta jogada dará início à contagem final. Os placares finais serão 12 / 12, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "claim": "Confirmar o trio",
@@ -1354,7 +1360,8 @@
         "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "查找三张牌。 每一个特性必须全部相同, 或者在三个牌上都不同 。",
         "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "玩家 1\n使用符合数字、 形状、 颜色和阴影规则的三张牌。 分别检查每个特性 。",
         "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "玩家 2\n在现在显示的牌中另找一组牌。 具有两个匹配的特性使三重牌失效 。",
-        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "玩家 1\n要求第三组。从两张卡开始,你就可以预测第三组的每个特征。"
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "玩家 1\n要求第三组。从两张卡开始,你就可以预测第三组的每个特征。",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw.": "玩家 2\n这一步将触发最终计分。 按座位顺序，最终得分将为12 / 12。 这局将以平局结束。"
       },
       "client_strings": {
         "claim": "确认组合",
@@ -1644,8 +1651,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Find sets of three cards. Each feature must be all the same or all different across the three cards.",
-        "move": null
+        "text": "Find sets of three cards. Each feature must be all the same or all different across the three cards."
       },
       {
         "text": "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.",
@@ -1676,6 +1682,196 @@
             71
           ]
         }
+      },
+      {
+        "move": {
+          "cards": [
+            39,
+            24,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            8,
+            80,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            20,
+            16,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            4,
+            31,
+            58
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            51,
+            49,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            2,
+            53,
+            68
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            22,
+            34,
+            64
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            28,
+            1,
+            55
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            59,
+            70,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            67,
+            60,
+            74
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            37,
+            56,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            38,
+            57,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            32,
+            69,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            61,
+            45,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            15,
+            26,
+            7
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            30,
+            50,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            79,
+            76,
+            73
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            12,
+            27,
+            78
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            77,
+            10,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            66,
+            43,
+            11
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            75,
+            48,
+            21
+          ]
+        },
+        "text": "Player 2\nThis play will trigger final scoring. The final scores will be 12 / 12 in seat order. The game will end in a draw."
       }
     ]
   }

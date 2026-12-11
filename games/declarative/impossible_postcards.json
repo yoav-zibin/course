@@ -109,7 +109,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Escoge la postal real de un señuelo. Sólo su autor vio el icono secreto.",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "El autor trabaja la llama en la primera postal. Es evidencia que el lector puede buscar más adelante.",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "El escritor señuelo sólo ve el formato e imita. Coincidir con el estilo hace la elección más difícil.",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "El lector elige la postal de la llama. Encontrar la entrada genuina gana dos puntos."
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "El lector elige la postal de la llama. Encontrar la entrada genuina gana dos puntos.",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "Elegir B. Esta elección resolverá la última postal y completará las dieciocho acciones. Esta jugada dará la victoria a P3. Marcador final: 4 – 2 – 6."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -143,7 +144,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Choisissez la vraie carte postale d'un leurre. Seul son auteur a vu l'icône secrète.",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "L'auteur travaille la flamme dans la première carte postale. C'est une preuve que le lecteur peut chercher plus tard.",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "L'auteur de leurres ne voit que le format et l'imite. L'adéquation du style rend le choix plus difficile.",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "Le lecteur choisit la carte postale de flamme. Trouver la vraie entrée gagne deux points."
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "Le lecteur choisit la carte postale de flamme. Trouver la vraie entrée gagne deux points.",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "Choisir B. Ce choix réglera la dernière carte postale et terminera les dix-huit actions. Ce coup donnera la victoire à P3. Score final : 4 – 2 – 6."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -177,7 +179,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Wählen Sie die echte Postkarte aus einem Köder. Nur sein Autor sah die geheime Ikone.",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "Der Autor arbeitet die Flamme in die erste Postkarte. Es ist ein Beweis, dass der Leser später suchen kann.",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "Der Lockvogelschreiber sieht nur das Format und imitiert es. Passend zum Stil macht die Wahl schwieriger.",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "Der Leser wählt die Flame Postkarte. Finden der echten Eintrag verdient zwei Punkte."
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "Der Leser wählt die Flame Postkarte. Finden der echten Eintrag verdient zwei Punkte.",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "B wählen. Diese Wahl wird die letzte Postkarte begleichen und alle achtzehn Aktionen abschließen. Mit diesem Zug gewinnt P3. Endstand: 4 – 2 – 6."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -211,7 +214,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Escolha o verdadeiro postal de uma isca, só o seu autor viu o ícone secreto.",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "O autor trabalha a chama no primeiro cartão postal. É evidência que o leitor pode procurar mais tarde.",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "O escritor de isca só vê o formato e o imita. Combinar o estilo torna a escolha mais difícil.",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "O leitor escolhe o cartão postal de chama. Encontrar a entrada genuína ganha dois pontos."
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "O leitor escolhe o cartão postal de chama. Encontrar a entrada genuína ganha dois pontos.",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "Escolher B. Esta escolha vai resolver o último postal e completar todas as 18 ações. Esta jogada dará a vitória a P3. Placar final: 4 – 2 – 6."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -245,7 +249,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "从诱饵中挑出真正的明信片 只有作者看到了秘密图标",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "提交人将火焰点到第一张明信片上,这是读者日后可以寻找的证据。",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "诱饵作家只看到格式并模仿格式。 匹配样式会让选择更难 。",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "读者们选了明信片 找到真正的入口能赚两分"
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "读者们选了明信片 找到真正的入口能赚两分",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "选择 B. 选择这个方法,可以解决最后一张明信片,完成所有十八次行动。 这一步将让 P3 获胜。 最终比分为 4 – 2 – 6。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -279,7 +284,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "एक डिकोली से वास्तविक पोस्टकार्ड चुनें. केवल इसके लेखक ने गुप्त प्रतीक देखा.",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "लेखक पहली पोस्टकार्ड में लौ करता है. यह पाठक बाद में देख सकते हैं सबूत है.",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "इस तरह की बनावट से ही चुनाव ज़्यादा आसान होता है ।",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "वह पाठक लौलू को दर्शाता है ।"
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "वह पाठक लौलू को दर्शाता है ।",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "B चुनें. यह चुनाव अंतिम पोस्टकार्ड को नियंत्रित करेगा और सभी अठारह कार्य पूरा करेगा. इस चाल से P3 जीतेंगे। अंतिम स्कोर 4 – 2 – 6 होगा।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -313,7 +319,8 @@
         "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "اختر البطاقة البريدية الحقيقية من شرك. فقط مؤلفها رأى الرمز السري.",
         "The author works the flame into the first postcard. It is evidence the reader can look for later.": "المؤلف يعمل اللهب في أول بطاقة بريدية. إنه دليل يمكن للقارئ البحث عنه لاحقًا.",
         "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "الكاتب شرك يرى فقط شكل ويقلد ذلك. مطابقة النمط يجعل الاختيار أكثر صعوبة.",
-        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "القارئ يختار بطاقة بريدية لهب. العثور على دخول حقيقي يكسب نقطتين."
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "القارئ يختار بطاقة بريدية لهب. العثور على دخول حقيقي يكسب نقطتين.",
+        "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6.": "اختر B. هذا الاختيار سوف يسوي البطاقة البريدية الأخيرة ويكمل جميع الإجراءات الثمانية عشر. ستمنح هذه الحركة الفوز لـ P3. النتيجة النهائية: 4 – 2 – 6."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1414,24 +1421,110 @@
         "text": "Pick out the real postcard from a decoy. Only its author saw the secret icon."
       },
       {
-        "text": "The author works the flame into the first postcard. It is evidence the reader can look for later.",
+        "move": {
+          "index": 0,
+          "entry": "🔥 … ✉"
+        },
+        "text": "The author works the flame into the first postcard. It is evidence the reader can look for later."
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧ … ✉"
+        },
+        "text": "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder."
+      },
+      {
+        "move": {
+          "index": 0
+        },
+        "text": "The reader picks the flame postcard. Finding the genuine entry earns two points."
+      },
+      {
         "move": {
           "index": 0,
           "entry": "🔥 … ✉"
         }
       },
       {
-        "text": "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.",
         "move": {
           "index": 0,
           "entry": "✧ … ✉"
         }
       },
       {
-        "text": "The reader picks the flame postcard. Finding the genuine entry earns two points.",
         "move": {
           "index": 0
         }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "🔥 … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧ … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "🔥 … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧ … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "🔥 … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧ … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 1
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "🔥 … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧ … ✉"
+        }
+      },
+      {
+        "move": {
+          "index": 1
+        },
+        "text": "Choose B. This choice will settle the last postcard and complete all eighteen actions. This move will give P3 the win. Final score: 4 – 2 – 6."
       }
     ]
   }

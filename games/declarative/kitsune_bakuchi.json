@@ -971,7 +971,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "توقع ثلاثة أضعاف على ثلاثة نرد. الانتهاء مع المزيد من النقاط بعد عدد محدد من الرهانات.",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "نقطة واحدة. اثنان ، أربعة وواحد وجوه مختلفة ، لذلك هذا الرهان يفقد نقطة واحدة فقط.",
         "The next player also stakes one. Four, six and three still do not make a triple.": "اللاعب التالي أيضاً يراهن على واحد. أربعة، ستة وثلاثة ما زالوا لا يحققون ثلاثة أضعاف.",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "يظهر اثنان أربعة مع ستة. حتى الزوج يقصر: يجب أن يتطابق النرد الثلاثة مع الرهان الذي يجب دفعه."
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "يظهر اثنان أربعة مع ستة. حتى الزوج يقصر: يجب أن يتطابق النرد الثلاثة مع الرهان الذي يجب دفعه.",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "راهن بـ 1 نقطة وارمِ النرد. الرهان الأخير سوف يستقر ضد لفة أو التعادل. الأرصدة المتبقية تقرر الفائز. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 8 – 9."
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1008,7 +1009,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "Voraussichtlich ein Dreifach auf drei Würfeln. Beenden Sie mit mehr Punkten nach der gesetzten Anzahl von Wetten.",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "Zwei, vier und eins sind verschiedene Gesichter, also verliert diese Wette nur den einen Punkt.",
         "The next player also stakes one. Four, six and three still do not make a triple.": "Der nächste Spieler setzt auch einen. Vier, sechs und drei machen immer noch kein Dreifach.",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Zwei Vieren erscheinen mit einer Sechs. Sogar ein Paar fällt kurz: alle drei Würfel müssen passen, damit die Wette zu zahlen."
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Zwei Vieren erscheinen mit einer Sechs. Sogar ein Paar fällt kurz: alle drei Würfel müssen passen, damit die Wette zu zahlen.",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "1 Punkte setzen und würfeln. Die letzte Wette wird gegen die Rolle oder Ziehen. Die restlichen Salden entscheiden den Gewinner. Mit diesem Zug gewinnt P2. Endstand: 8 – 9."
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1045,7 +1047,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "Predecir un triple en tres dados. Terminar con más puntos después del número establecido de apuestas.",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "Dos, cuatro y uno son caras diferentes, así que esta apuesta pierde sólo el punto uno.",
         "The next player also stakes one. Four, six and three still do not make a triple.": "El siguiente jugador también apuesta uno. Cuatro, seis y tres todavía no hacen un triple.",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Dos cuatros aparecen con un seis. Incluso un par se queda corto: los tres dados deben coincidir para que la apuesta pague."
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Dos cuatros aparecen con un seis. Incluso un par se queda corto: los tres dados deben coincidir para que la apuesta pague.",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "Apostar 1 puntos y tirar. La última apuesta se liquidará contra el rollo o el sorteo. Los saldos restantes deciden el ganador. Esta jugada dará la victoria a P2. Marcador final: 8 – 9."
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1082,7 +1085,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "Prévoyez un triple sur trois dés. Terminez avec plus de points après le nombre de paris.",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "Deux, quatre et un sont des visages différents, donc ce pari perd juste un point.",
         "The next player also stakes one. Four, six and three still do not make a triple.": "Le prochain joueur en a également un. Quatre, six et trois ne font toujours pas un triple.",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Deux quatre apparaissent avec un six. Même une paire est courte : les trois dés doivent correspondre pour que le pari paie."
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Deux quatre apparaissent avec un six. Même une paire est courte : les trois dés doivent correspondre pour que le pari paie.",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "Miser 1 points et lancer. Le dernier pari se réglera contre le rouleau ou le tirage. Les soldes restants décident du gagnant. Ce coup donnera la victoire à P2. Score final : 8 – 9."
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1119,7 +1123,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "तीन पॉंसा पर तीन पाँसे का आरोप लगाया गया है. मज़दूरी करनेवालों की संख्या के बाद अधिक बिन्दुओं के साथ समाप्त कीजिए.",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "एक बिंदु ले लो. दो, चार और एक अलग चेहरे हैं, तो यह वेतन बस एक बिंदु खो देता है.",
         "The next player also stakes one. Four, six and three still do not make a triple.": "अगले खिलाड़ी में चार और तीन बार सूली भी होती है ।",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "दो चार मिलकर दिखाई देते हैं. जोड़े भी छोटा हो जाता है: सभी तीन पाँसा फेंकें जो भुगतान करने के लिए."
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "दो चार मिलकर दिखाई देते हैं. जोड़े भी छोटा हो जाता है: सभी तीन पाँसा फेंकें जो भुगतान करने के लिए.",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "1 अंक दाँव पर लगाकर पासे फेंकें. अंतिम वेतन जो रोल या ड्रा पर चलेगा । इस चाल से P2 जीतेंगे। अंतिम स्कोर 8 – 9 होगा।"
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1156,7 +1161,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "Prevê um triplo em três dados. Termine com mais pontos depois do número de apostas definido.",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "Dois, quatro e um são caras diferentes, então esta aposta perde apenas um ponto.",
         "The next player also stakes one. Four, six and three still do not make a triple.": "O próximo jogador também aposta um. Quatro, seis e três ainda não fazem um triplo.",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Dois quatros aparecem com um seis. Até um par cai abaixo: todos os três dados devem corresponder para a aposta para pagar."
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "Dois quatros aparecem com um seis. Até um par cai abaixo: todos os três dados devem corresponder para a aposta para pagar.",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "Apostar 1 pontos e rolar. A última aposta vai se ajustar contra o rolo ou sorteio. Os saldos restantes decidir o vencedor. Esta jogada dará a vitória a P2. Placar final: 8 – 9."
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1193,7 +1199,8 @@
         "Predict a triple on three dice. Finish with more points after the set number of wagers.": "预测三骰子的三倍。 完成后在赌注数设定后再多加点数 。",
         "Stake one point. Two, four and one are different faces, so this wager loses just the one point.": "赌注一分,两、四、一面面不同,所以赌注只输了一分",
         "The next player also stakes one. Four, six and three still do not make a triple.": "下一个玩家也赌注一。 四、六、三仍然不能连三。",
-        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "两四加六,一对也差一两:三骰子都得赔"
+        "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.": "两四加六,一对也差一两:三骰子都得赔",
+        "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9.": "押注 1 分并掷骰. 最后的赌注将按滚动或提款方式解决。剩余余额决定赢家。 这一步将让 P2 获胜。 最终比分为 8 – 9。"
       },
       "client_strings": {
         "title": "Kitsune Bakuchi",
@@ -1227,7 +1234,44 @@
         "text": "Predict a triple on three dice. Finish with more points after the set number of wagers."
       },
       {
-        "text": "Stake one point. Two, four and one are different faces, so this wager loses just the one point.",
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        },
+        "text": "Stake one point. Two, four and one are different faces, so this wager loses just the one point."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        },
+        "text": "The next player also stakes one. Four, six and three still do not make a triple."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        },
+        "text": "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "n": 0,
@@ -1235,7 +1279,6 @@
         }
       },
       {
-        "text": "The next player also stakes one. Four, six and three still do not make a triple.",
         "move": {
           "a": "bet",
           "n": 0,
@@ -1243,12 +1286,68 @@
         }
       },
       {
-        "text": "Two fours appear with a six. Even a pair falls short: all three dice must match for the wager to pay.",
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "n": 0,
           "w": 1
         }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        },
+        "text": "Stake 1 points and roll. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 8 – 9."
       }
     ]
   }

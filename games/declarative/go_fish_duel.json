@@ -1962,7 +1962,8 @@
         "The player with the most books wins.": "يفوز اللاعب صاحب أكبر عدد من الكتب.",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "اللاعب 1 · 5. اطلب رتبة موجودة بالفعل لأن الكتاب يتطلب أربع بطاقات مطابقة. الطلب الناجح يعطي نفس اللاعب منعطفًا آخر. طلب P1 5 من P2 وذهب للصيد واصطاد واحدة — اطلب مجددًا.",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "اللاعب 1 · 5. اطلب نفس الرتبة مرة أخرى. عندما لا يكون لدى الخصم أي شيء هذه المرة ، يجب على اللاعب السحب من البركة. طلب P1 5 من P2 وذهب للصيد.",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "اللاعب 2 · 6. إذا لم يكن لديه أي منها، اذهب للصيد — اسحب الورقة العليا من البركة."
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "اللاعب 2 · 6. إذا لم يكن لديه أي منها، اذهب للصيد — اسحب الورقة العليا من البركة.",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "اطلب الرتبة لإكمال الكتب المتبقية. اللاعب 1 سيحتفظ بالمجموعة الفائزة. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "ask_prompt": "اختر رتبة لتطلبها.",
@@ -2012,7 +2013,8 @@
         "The player with the most books wins.": "Der Spieler mit den meisten Büchern gewinnt.",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "Spieler 1 · 5. Fragen Sie nach einem Rang, der bereits in der Hand ist, weil ein Buch vier passende Karten benötigt. P1 fragte P2 nach 5, ging fischen und fing eine — frag noch einmal.",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "Spieler 1 · 5. Fragt wieder nach dem gleichen Rang. Wenn der Gegner diesmal keine hat, muss der Spieler aus dem Teich ziehen. P1 fragte P2 nach 5 und ging fischen.",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Spieler 2 · 6. Hat er keine, gehen Sie fischen — ziehen Sie die oberste Karte des Teichs."
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Spieler 2 · 6. Hat er keine, gehen Sie fischen — ziehen Sie die oberste Karte des Teichs.",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "Bitten Sie um den Rang, um die restlichen Bücher zu vervollständigen. Spieler 1 hält die gewinnende Sammlung. Spieler 1 gewinnt."
       },
       "client_strings": {
         "ask_prompt": "Wähle einen Rang, nach dem du fragst.",
@@ -2062,7 +2064,8 @@
         "The player with the most books wins.": "Gana el jugador con más libros.",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "Jugador 1 · 5. Pide un rango ya en mano porque un libro requiere cuatro cartas iguales. Una solicitud exitosa le da al mismo jugador otro turno. P1 le pidió 5 a P2, fue a pescar y atrapó uno: pide otra vez.",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "Jugador 1 · 5. Pide el mismo rango de nuevo. Cuando el oponente no tiene ninguno esta vez, el jugador debe dibujar desde el estanque. P1 le pidió 5 a P2 y fue a pescar.",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Jugador 2 · 6. Si no tiene ninguna, ve a pescar: roba la carta superior del estanque."
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Jugador 2 · 6. Si no tiene ninguna, ve a pescar: roba la carta superior del estanque.",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "Pida el rango para completar los libros restantes. El jugador 1 mantendrá la colección ganadora. El jugador 1 ganará."
       },
       "client_strings": {
         "ask_prompt": "Elige un valor para pedir.",
@@ -2112,7 +2115,8 @@
         "The player with the most books wins.": "Le joueur avec le plus de livres gagne.",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "Joueur 1 · 5. Demandez un rang déjà en main parce qu'un livre nécessite quatre cartes correspondantes. Une demande réussie donne au même joueur un autre tour. P1 a demandé 5 à P2, est allé pêcher et en a attrapé un — demandez encore.",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "Joueur 1 · 5. Demandez de nouveau le même rang. Lorsque l'adversaire n'a pas cette fois, le joueur doit puiser dans l'étang. P1 a demandé 5 à P2 et est allé pêcher.",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Joueur 2 · 6. S'il n'en a aucune, allez pêcher — piochez la carte du dessus de l'étang."
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Joueur 2 · 6. S'il n'en a aucune, allez pêcher — piochez la carte du dessus de l'étang.",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "Demandez le grade pour compléter les livres restants. Le joueur 1 tiendra la collection gagnante. Le joueur 1 gagnera."
       },
       "client_strings": {
         "ask_prompt": "Choisissez un rang à demander.",
@@ -2162,7 +2166,8 @@
         "The player with the most books wins.": "सबसे ज़्यादा किताबों वाला खिलाड़ी जीतता है।",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "खिलाड़ी 1 · 5. किसी ए हाथ में पहले से ही पूछें क्योंकि पुस्तक में चार मिलान कार्ड होते हैं. एक सफल निवेदन एक ही रंग  बारी देता है. P1 ने P2 से 5 माँगा, मछली पकड़ने गया और एक पकड़ी — फिर से माँगें।",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "खिलाड़ी 1 · 5. एक बार फिर एक ही स्थान के लिए पूछें. जब विरोधी इस समय में नहीं है तो खिलाड़ी को तालाब से आरेखित करना होगा. P1 ने P2 से 5 माँगा और मछली पकड़ने गया।",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "खिलाड़ी 2 · 6. यदि उसके पास नहीं हैं, तो मछली पकड़ने जाएँ — तालाब का सबसे ऊपर वाला पत्ता निकालें।"
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "खिलाड़ी 2 · 6. यदि उसके पास नहीं हैं, तो मछली पकड़ने जाएँ — तालाब का सबसे ऊपर वाला पत्ता निकालें।",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "शेष पुस्तकों को पूरा करने के लिए कृपया पूछें. खिलाड़ी 1 जीता संग्रह पकड़ेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "ask_prompt": "माँगने के लिए एक रैंक चुनें।",
@@ -2212,7 +2217,8 @@
         "The player with the most books wins.": "O jogador com mais livros vence.",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "Jogador 1 · 5. Peça uma classificação já em mãos porque um livro requer quatro cartas correspondentes. Um pedido bem sucedido dá ao mesmo jogador outra vez. P1 pediu 5 a P2, foi pescar e pegou um — peça de novo.",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "Jogador 1 · 5. Peça novamente a mesma classificação. Quando o adversário não tem nenhuma desta vez, o jogador deve tirar do lago. P1 pediu 5 a P2 e foi pescar.",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Jogador 2 · 6. Se ele não tiver nenhuma, vá pescar — pegue a carta do topo do lago."
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "Jogador 2 · 6. Se ele não tiver nenhuma, vá pescar — pegue a carta do topo do lago.",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "Peça a classificação para completar os livros restantes. O jogador 1 vai manter a coleção vencedora. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "ask_prompt": "Escolha um valor para pedir.",
@@ -2262,7 +2268,8 @@
         "The player with the most books wins.": "书最多的玩家获胜。",
         "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.": "玩家 1 · 5. 要求已经掌握的级别, 因为一本书需要四张匹配卡。 成功的请求会给同一玩家另一个转折 。 P1 向 P2 索要 5，去钓鱼并钓到了一张 — 再问一次。",
         "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.": "玩家 1 · 5. 要求再次获得相同的级别。 当对手没有对手的时候, 玩家必须从池塘中抽取 。 P1 向 P2 索要 5，然后去钓鱼了。",
-        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "玩家 2 · 6. 如果对方没有，就去钓鱼 — 抽取鱼塘顶部的牌。"
+        "Player 2 · 6. If they have none, go fish — draw the pond's top card.": "玩家 2 · 6. 如果对方没有，就去钓鱼 — 抽取鱼塘顶部的牌。",
+        "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win.": "要求排名完成剩余账簿 。 玩家 1 将持有中奖的收藏。 玩家 1 将赢得 。"
       },
       "client_strings": {
         "ask_prompt": "选择一个要询问的点数。",
@@ -2416,22 +2423,273 @@
         "text": "The player with the most books wins."
       },
       {
-        "text": "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again.",
+        "move": {
+          "rank": 5
+        },
+        "text": "Player 1 · 5. Ask for a rank already in hand because a book requires four matching cards. A successful request gives the same player another turn. P1 asked P2 for 5, fished, and caught one — ask again."
+      },
+      {
+        "move": {
+          "rank": 5
+        },
+        "text": "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing."
+      },
+      {
+        "move": {
+          "rank": 6
+        },
+        "text": "Player 2 · 6. If they have none, go fish — draw the pond's top card."
+      },
+      {
         "move": {
           "rank": 5
         }
       },
       {
-        "text": "Player 1 · 5. Ask for the same rank again. When the opponent has none this time, the player must draw from the pond. P1 asked P2 for 5 and went fishing.",
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 7
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 7
+        }
+      },
+      {
+        "move": {
+          "rank": 7
+        }
+      },
+      {
         "move": {
           "rank": 5
         }
       },
       {
-        "text": "Player 2 · 6. If they have none, go fish — draw the pond's top card.",
+        "move": {
+          "rank": 7
+        }
+      },
+      {
+        "move": {
+          "rank": 9
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 7
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 7
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 12
+        }
+      },
+      {
+        "move": {
+          "rank": 12
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 14
+        }
+      },
+      {
+        "move": {
+          "rank": 8
+        }
+      },
+      {
+        "move": {
+          "rank": 8
+        }
+      },
+      {
+        "move": {
+          "rank": 5
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 4
+        }
+      },
+      {
+        "move": {
+          "rank": 8
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 8
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 11
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 13
+        }
+      },
+      {
+        "move": {
+          "rank": 10
+        }
+      },
+      {
         "move": {
           "rank": 6
         }
+      },
+      {
+        "move": {
+          "rank": 6
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 6
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        },
+        "text": "Ask for the rank to complete the remaining books. Player 1 will hold the winning collection. Player 1 will win."
       }
     ]
   }

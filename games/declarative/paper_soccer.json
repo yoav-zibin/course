@@ -2131,7 +2131,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Dibuja un camino hacia el objetivo opuesto. Un borde usado previamente no puede ser usado de nuevo.",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Jugador 1 · Punto 40\nMueve la bola un paso y marca el borde. Esa línea no está disponible en el viaje de regreso.",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Jugador 2 · Punto 48\nElija otra dirección del nuevo punto. Compruebe las líneas existentes antes de comprometerse a una ruta.",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Jugador 1 · Punto 38\nAvance a lo largo de un borde fresco. Un punto ya visitado puede crear un rebote y extender un giro."
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Jugador 1 · Punto 38\nAvance a lo largo de un borde fresco. Un punto ya visitado puede crear un rebote y extender un giro.",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "Jugador 2 · Punto 28\nLa trayectoria entrará en la portería rival. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Fútbol de papel",
@@ -2160,7 +2161,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Dessinez un chemin vers l'objectif opposé. Un bord utilisé précédemment ne peut pas être utilisé à nouveau.",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Joueur 1 · Point 40\nDéplacez la balle d'une marche et marquez le bord. Cette ligne est maintenant indisponible lors du voyage de retour.",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Joueur 2 · Point 48\nChoisissez une autre direction à partir du nouveau point. Vérifiez les lignes existantes avant de vous engager sur une route.",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Joueur 1 · Point 38\nAvancez le long d'un bord frais. Un point déjà visité peut créer un rebond et prolonger un virage."
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Joueur 1 · Point 38\nAvancez le long d'un bord frais. Un point déjà visité peut créer un rebond et prolonger un virage.",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "Joueur 2 · Point 28\nLa trajectoire entrera dans le but adverse. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Football sur papier",
@@ -2189,7 +2191,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Zeichne einen Weg in das gegnerische Ziel. Eine zuvor verwendete Kante kann nicht wieder verwendet werden.",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Spieler 1 · Punkt 40\nBewegen Sie den Ball einen Schritt und markieren Sie die Kante. Diese Linie ist jetzt auf der Rückfahrt nicht verfügbar.",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Spieler 2 · Punkt 48\nWählen Sie eine andere Richtung aus dem neuen Punkt. Überprüfen Sie bestehende Linien, bevor Sie eine Route eingeben.",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Spieler 1 · Punkt 38\nVorrücken entlang einer frischen Kante. Ein bereits besuchter Punkt kann einen Sprung erzeugen und eine Wendung verlängern."
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Spieler 1 · Punkt 38\nVorrücken entlang einer frischen Kante. Ein bereits besuchter Punkt kann einen Sprung erzeugen und eine Wendung verlängern.",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "Spieler 2 · Punkt 28\nDer Pfad wird ins gegnerische Tor führen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Papierfußball",
@@ -2218,7 +2221,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Desenhe um caminho para o objetivo oposto. Uma borda previamente usada não pode ser usada novamente.",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Jogador 1 · Ponto 40\nMova a bola um passo e marque a borda. Essa linha agora não está disponível na viagem de regresso.",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Jogador 2 · Ponto 48\nEscolha outra direção do novo ponto. Verifique as linhas existentes antes de se comprometer a uma rota.",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Jogador 1 · Ponto 38\nAvance ao longo de uma borda fresca. Um ponto já visitado pode criar um rebote e estender uma volta."
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Jogador 1 · Ponto 38\nAvance ao longo de uma borda fresca. Um ponto já visitado pode criar um rebote e estender uma volta.",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "Jogador 2 · Ponto 28\nO trajeto entrará no gol adversário. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Futebol de papel",
@@ -2247,7 +2251,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "绘制对立目标的路径。 无法再次使用先前使用的边缘 。",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "玩家 1 · 点 40\n球向前一步,标记边缘这条线路现在回程时无法接通。",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "玩家 2 · 点 48\n从新点选择另一个方向。 在承诺到一条路线之前检查现有的行 。",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "玩家 1 · 点 38\n沿着新的边缘前进。 已经访问过的点可以产生反弹并延长转弯。"
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "玩家 1 · 点 38\n沿着新的边缘前进。 已经访问过的点可以产生反弹并延长转弯。",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "玩家 2 · 点 28\n这条路线将进入对方球门。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "纸上足球",
@@ -2276,7 +2281,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "विपरीत लक्ष्य के लिए एक रास्ता बनाएं। पहले उपयोग किए गए कवर को फिर से इस्तेमाल नहीं किया जा सकता है।",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "खिलाड़ी 1 · बिंदु 40\nगेंद को एक कदम आगे बढ़ाएं और किनारे को चिह्नित करें। यह लाइन अब वापसी यात्रा पर उपलब्ध नहीं है।",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "खिलाड़ी 2 · बिंदु 48\nनए बिंदु से एक और दिशा चुनें। एक मार्ग पर जाने से पहले मौजूदा लाइनों की जांच करें।",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "खिलाड़ी 1 · बिंदु 38\nएक ताजा किनारे के साथ आगे बढ़ें। एक पहले से ही देखा गया बिंदु एक बूउंस बना सकता है और एक टूर्नामेंट का विस्तार कर सकता है।"
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "खिलाड़ी 1 · बिंदु 38\nएक ताजा किनारे के साथ आगे बढ़ें। एक पहले से ही देखा गया बिंदु एक बूउंस बना सकता है और एक टूर्नामेंट का विस्तार कर सकता है।",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "खिलाड़ी 2 · बिंदु 28\nयह रास्ता विरोधी के गोल तक पहुँचेगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "पेपर फुटबॉल",
@@ -2305,7 +2311,8 @@
         "Draw a path into the opposing goal. A previously used edge cannot be used again.": "ارسم مسارًا إلى الهدف المقابل. لا يمكن استخدام حافة مستعملة سابقًا مرة أخرى.",
         "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "اللاعب 1 · النقطة 40\nحرك الكرة خطوة واحدة و ضع علامة على الحافة. هذا الخط غير متوفر الآن في رحلة العودة.",
         "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "اللاعب 2 · النقطة 48\nاختر اتجاهًا آخر من النقطة الجديدة. تحقق من الخطوط الموجودة قبل الالتزام بمسار.",
-        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "اللاعب 1 · النقطة 38\nتقدم على طول حافة جديدة. يمكن للنقطة التي تمت زيارتها بالفعل إنشاء ارتداد وتمديد منعطف."
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "اللاعب 1 · النقطة 38\nتقدم على طول حافة جديدة. يمكن للنقطة التي تمت زيارتها بالفعل إنشاء ارتداد وتمديد منعطف.",
+        "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win.": "اللاعب 2 · النقطة 28\nسيدخل المسار في مرمى الخصم. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "كرة القدم الورقية",
@@ -2328,8 +2335,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Draw a path into the opposing goal. A previously used edge cannot be used again.",
-        "move": null
+        "text": "Draw a path into the opposing goal. A previously used edge cannot be used again."
       },
       {
         "text": "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.",
@@ -2348,6 +2354,27 @@
         "move": {
           "to": 37
         }
+      },
+      {
+        "move": {
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "to": 27
+        },
+        "text": "Player 2 · Point 28\nThe path will enter the opposing goal. Player 1 will win."
       }
     ]
   }

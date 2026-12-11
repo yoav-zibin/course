@@ -156,7 +156,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "قرر سراً ما إذا كانت البطاقات الثلاث الخاصة بك يمكن أن تتغلب على الأيدي الأخرى التي تبقى فيها.",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "ابقَ للدخول إلى المواجهة. لا يمكن لليد التي تطوي أن تفوز ، حتى لو أظهر الجميع بطاقات أضعف.",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "يبقى اللاعب التالي أيضًا. الخيارات لا تزال سرية ، لذلك يحكم كل لاعب على يده فقط.",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "اللاعب الأخير يطوي. فقط اليدين التي بقيت تتم مقارنة للفوز."
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "انسحب. الطي يترك لاعبين اثنين في المواجهة. أقوى من أيديهم اثنين سوف تأخذ وعاء. ستمنح هذه الحركة الفوز لـ P1."
       }
     },
     "de": {
@@ -195,7 +195,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "Entscheide im Geheimen, ob deine drei Karten die anderen Hände schlagen können, die bleiben.",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Bleiben Sie, um den Showdown zu betreten. Eine Hand, die Falten kann nicht gewinnen, auch wenn jeder andere zeigt schwächere Karten.",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "Der nächste Spieler bleibt auch. Die Auswahl ist immer noch geheim, so dass jeder Spieler nur seine eigene Hand beurteilt.",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "Der letzte Spieler faltet sich. Nur die beiden Hände, die geblieben sind, werden für den Sieg verglichen."
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "Passen. Falten lässt zwei Spieler im Showdown. Je stärker ihre beiden Hände den Pot nehmen. Mit diesem Zug gewinnt P1."
       }
     },
     "es": {
@@ -234,7 +234,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "Decidir en secreto si sus tres cartas pueden vencer a las otras manos que permanecen adentro.",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Quédate para entrar en el enfrentamiento. Una mano que se pliega no puede ganar, incluso si todos los demás muestran cartas más débiles.",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "El siguiente jugador también se queda. Las opciones siguen siendo secretas, por lo que cada jugador juzga sólo su propia mano.",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "El último jugador se pliega. Sólo las dos manos que se quedaron se comparan para la victoria."
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "Retirarse. Doblando deja a dos jugadores en el enfrentamiento. El más fuerte de sus dos manos se llevará el bote. Esta jugada dará la victoria a P1."
       }
     },
     "fr": {
@@ -273,7 +273,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "Décidez en secret si vos trois cartes peuvent battre les autres mains qui restent dans.",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Restez pour entrer dans le showdown. Une main qui se replie ne peut pas gagner, même si tout le monde montre des cartes plus faibles.",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "Le prochain joueur reste aussi. Les choix sont toujours secrets, donc chaque joueur ne juge que sa propre main.",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "Le dernier joueur se replie. Seuls les deux mains qui sont restés sont comparés pour la victoire."
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "Se coucher. Le pliage laisse deux joueurs dans le showdown. Le plus fort de leurs deux mains prendra le pot. Ce coup donnera la victoire à P1."
       }
     },
     "hi": {
@@ -312,7 +312,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "गुप्त में निर्णय कीजिए कि आपके तीन कार्ड में रहने वाले दूसरे हाथ घायल कर सकते हैं या नहीं ।",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "ऍरोध में प्रवेश करने के लिए रुकिए ।",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "अगला खिलाड़ी भी रहता है. चुनाव अभी भी गुप्त हैं, इसलिए प्रत्येक खिलाड़ी न्याय केवल अपने ही हाथ में करता है.",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "अंतिम खिलाड़ी बराबर नहीं हो सकता है. सिर्फ दो हाथ जो जीते."
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "छोड़ें. उनके दोनों हाथों के बलवन्त बरतन ले जाएंगे । इस चाल से P1 जीतेंगे।"
       }
     },
     "pt": {
@@ -351,7 +351,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "Decidir em segredo se as suas três cartas podem bater nas outras mãos que permanecem.",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Fique para entrar no confronto. Uma mão que se dobra não pode ganhar, mesmo que todos os outros mostram cartas mais fracas.",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "O próximo jogador também fica. As escolhas ainda são secretas, então cada jogador julga apenas a sua própria mão.",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "O último jogador dobra. Apenas as duas mãos que ficaram são comparadas para a vitória."
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "Desistir. Dobrar deixa dois jogadores no confronto. Quanto mais forte de suas duas mãos vai levar o pote. Esta jogada dará a vitória a P1."
       }
     },
     "zh": {
@@ -390,7 +390,7 @@
         "Decide in secret whether your three cards can beat the other hands that stay in.": "秘密决定你的三张牌 能否打赢其他留守的手",
         "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "保持到决胜状态。折叠的手不能赢,即使其他人显示的牌都比较弱。",
         "The next player also stays. The choices are still secret, so each player judges only their own hand.": "下一个玩家也留下。 选择仍然是秘密的, 所以每个玩家只评判自己的手。",
-        "The last player folds. Only the two hands that stayed are compared for the win.": "最后一个玩家折叠。 只有留下的两只手才能比对赢家。"
+        "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win.": "弃牌. 硬盘让两个球员在竞技场上落下 他们的两只手越强, 就会拿下大麻 这一步将让 P1 获胜。"
       }
     }
   },
@@ -1107,22 +1107,22 @@
         "text": "Decide in secret whether your three cards can beat the other hands that stay in."
       },
       {
-        "text": "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.",
         "move": {
           "stay": true
-        }
+        },
+        "text": "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards."
       },
       {
-        "text": "The next player also stays. The choices are still secret, so each player judges only their own hand.",
         "move": {
           "stay": true
-        }
+        },
+        "text": "The next player also stays. The choices are still secret, so each player judges only their own hand."
       },
       {
-        "text": "The last player folds. Only the two hands that stayed are compared for the win.",
         "move": {
           "stay": false
-        }
+        },
+        "text": "Fold. Folding leaves two players in the showdown. The stronger of their two hands will take the pot. This move will give P1 the win."
       }
     ]
   }

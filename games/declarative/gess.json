@@ -1347,7 +1347,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "Rompe el anillo opuesto mientras mantienes al menos un anillo propio.",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Jugador 1 · Elige el área centrada en c3 → Mueve el centro a c4\nDeslice la huella hacia adelante. Sus piedras circundantes muestran las direcciones que la huella puede viajar.",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Jugador 2 · Elige el área centrada en b13 → Mueve el centro a c14\nEl oponente cambia de huella en diagonal. El patrón dentro de cada área de tres por tres actúa como su mapa de movimiento.",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Jugador 1 · Elige el área centrada en f2 → Mueve el centro a e2\nDeslice de lado desde un nuevo centro. Antes de moverse, compruebe si la huella contiene piedras de su último anillo."
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Jugador 1 · Elige el área centrada en f2 → Mueve el centro a e2\nDeslice de lado desde un nuevo centro. Antes de moverse, compruebe si la huella contiene piedras de su último anillo.",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "Jugador 1 · Elige el área centrada en l3 → Mueve el centro a l16\nEsta jugada romperá el último anillo rival y dejará intacto el tuyo. Ganará el jugador 1."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "otra piedra bloquea el camino",
@@ -1389,7 +1390,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "Brisez l'anneau adverse tout en conservant au moins un anneau de votre propre.",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Joueur 1 · Choisir la zone centrée sur c3 → Déplacer le centre vers c4\nFaites glisser l'empreinte vers l'avant. Ses pierres environnantes montrent les directions que l'empreinte peut parcourir.",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Joueur 2 · Choisir la zone centrée sur b13 → Déplacer le centre vers c14\nL'adversaire déplace une empreinte de pas différente en diagonale. Le motif à l'intérieur de chaque zone trois par trois agit comme sa carte de mouvement.",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Joueur 1 · Choisir la zone centrée sur f2 → Déplacer le centre vers e2\nFaites glisser latéralement d'un nouveau centre. Avant de bouger, vérifiez si l'empreinte contient des pierres de votre dernier anneau."
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Joueur 1 · Choisir la zone centrée sur f2 → Déplacer le centre vers e2\nFaites glisser latéralement d'un nouveau centre. Avant de bouger, vérifiez si l'empreinte contient des pierres de votre dernier anneau.",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "Joueur 1 · Choisir la zone centrée sur l3 → Déplacer le centre vers l16\nCe coup brisera le dernier anneau adverse tout en préservant le vôtre. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "une autre pierre bloque le passage",
@@ -1431,7 +1433,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "Brechen Sie den gegnerischen Ring, während mindestens einen eigenen Ring zu halten.",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Spieler 1 · Bereich mit Mitte c3 wählen → Mitte nach c4 bewegen\nSchieben Sie den Fußabdruck nach vorne. Seine umliegenden Steine zeigen die Richtungen, die Fußabdruck reisen kann.",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Spieler 2 · Bereich mit Mitte b13 wählen → Mitte nach c14 bewegen\nDer Gegner verschiebt einen anderen Fußabdruck diagonal. Das Muster innerhalb jedes drei-für-drei Bereiches fungiert als Bewegungskarte.",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Spieler 1 · Bereich mit Mitte f2 wählen → Mitte nach e2 bewegen\nSchieben Sie seitlich von einem neuen Zentrum. Bevor Sie sich bewegen, überprüfen Sie, ob der Fußabdruck Steine aus Ihrem letzten Ring enthält."
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Spieler 1 · Bereich mit Mitte f2 wählen → Mitte nach e2 bewegen\nSchieben Sie seitlich von einem neuen Zentrum. Bevor Sie sich bewegen, überprüfen Sie, ob der Fußabdruck Steine aus Ihrem letzten Ring enthält.",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "Spieler 1 · Bereich mit Mitte l3 wählen → Mitte nach l16 bewegen\nDieser Zug bricht den letzten gegnerischen Ring, während der eigene intakt bleibt. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "ein anderer Stein blockiert den Weg",
@@ -1473,7 +1476,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "Quebre o anel oposto enquanto mantém pelo menos um anel seu.",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Jogador 1 · Escolher a área com centro em c3 → Mover o centro para c4\nDeslize a pegada para a frente. Suas pedras circundantes mostram as direções que a pegada pode viajar.",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Jogador 2 · Escolher a área com centro em b13 → Mover o centro para c14\nO oponente desloca uma pegada diferente em diagonal. O padrão dentro de cada área três por três atua como seu mapa de movimento.",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Jogador 1 · Escolher a área com centro em f2 → Mover o centro para e2\nDeslize de lado de um novo centro. Antes de se mover, verifique se a pegada contém pedras do seu último anel."
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Jogador 1 · Escolher a área com centro em f2 → Mover o centro para e2\nDeslize de lado de um novo centro. Antes de se mover, verifique se a pegada contém pedras do seu último anel.",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "Jogador 1 · Escolher a área com centro em l3 → Mover o centro para l16\nEsta jogada quebrará o último anel adversário e manterá o seu intacto. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "outra pedra bloqueia o caminho",
@@ -1515,7 +1519,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "打破对立的戒指 并保持至少一个你自己的戒指。",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "玩家 1 · 选择以 c3 为中心的区域 → 将中心移到 c4\n向前滑动足迹。其周围的石头展示了足迹可以穿行的方向。",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "玩家 2 · 选择以 b13 为中心的区域 → 将中心移到 c14\n对手对角移动不同的足迹。 每一个三三三个区域内的图案都作为移动图。",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "玩家 1 · 选择以 f2 为中心的区域 → 将中心移到 e2\n从新的中心滑行在移动之前,检查脚印是否包含上个戒指上的石头。"
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "玩家 1 · 选择以 f2 为中心的区域 → 将中心移到 e2\n从新的中心滑行在移动之前,检查脚印是否包含上个戒指上的石头。",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "玩家 1 · 选择以 l3 为中心的区域 → 将中心移到 l16\n这一步将打破对手最后一个环，同时保住自己的环。 玩家1将获胜。"
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "有其他棋子挡住了路径",
@@ -1557,7 +1562,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "विपरीत अंगूठी को तोड़कर, कम से कम एक अंगूठी अपने आप में रखें।",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "खिलाड़ी 1 · c3 के केंद्र वाला क्षेत्र चुनें → केंद्र को c4 पर ले जाएँ\nपैरों के निशान को आगे बढ़ाएं। इसके आसपास के पत्थर उन दिशाओं को दिखाते हैं जिनके लिए पैरों का निशान यात्रा कर सकता है।",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "खिलाड़ी 2 · b13 के केंद्र वाला क्षेत्र चुनें → केंद्र को c14 पर ले जाएँ\nविरोधी एक अलग निशान को डायगोनल रूप से बदलता है। प्रत्येक तीन-तीन क्षेत्र के अंदर पैटर्न अपने आंदोलन का नक्शा के रूप में कार्य करता है।",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "खिलाड़ी 1 · f2 के केंद्र वाला क्षेत्र चुनें → केंद्र को e2 पर ले जाएँ\nएक नए केंद्र से साइडवे स्लाइड करें। आगे बढ़ने से पहले, यह सुनिश्चित करें कि आपके निशान में अंतिम अंगूठी से पत्थर हैं या नहीं।"
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "खिलाड़ी 1 · f2 के केंद्र वाला क्षेत्र चुनें → केंद्र को e2 पर ले जाएँ\nएक नए केंद्र से साइडवे स्लाइड करें। आगे बढ़ने से पहले, यह सुनिश्चित करें कि आपके निशान में अंतिम अंगूठी से पत्थर हैं या नहीं।",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "खिलाड़ी 1 · l3 के केंद्र वाला क्षेत्र चुनें → केंद्र को l16 पर ले जाएँ\nइस चाल से विरोधी का आखिरी घेरा टूटेगा और आपका अपना घेरा सुरक्षित रहेगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "रास्ते में कोई अन्य गोटी है",
@@ -1599,7 +1605,8 @@
         "Break the opposing ring while keeping at least one ring of your own.": "كسر حلقة معارضة مع الحفاظ على حلقة واحدة على الأقل الخاصة بك.",
         "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "اللاعب 1 · اختر المنطقة التي مركزها c3 → انقل المركز إلى c4\nحرك البصمة للأمام. تُظهر الأحجار المحيطة بها الاتجاهات التي يمكن أن تنتقل بها البصمة.",
         "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "اللاعب 2 · اختر المنطقة التي مركزها b13 → انقل المركز إلى c14\nيتحول الخصم بصمة مختلفة قطريا. يعمل النمط داخل كل منطقة من ثلاثة إلى ثلاثة كخريطة للحركة.",
-        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "اللاعب 1 · اختر المنطقة التي مركزها f2 → انقل المركز إلى e2\nانزلق جانبياً من مركز جديد. قبل التحرك، تحقق مما إذا كانت البصمة تحتوي على أحجار من الحلقة الأخيرة."
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "اللاعب 1 · اختر المنطقة التي مركزها f2 → انقل المركز إلى e2\nانزلق جانبياً من مركز جديد. قبل التحرك، تحقق مما إذا كانت البصمة تحتوي على أحجار من الحلقة الأخيرة.",
+        "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win.": "اللاعب 1 · اختر المنطقة التي مركزها l3 → انقل المركز إلى l16\nستكسر هذه الحركة حلقة الخصم الأخيرة وتترك حلقتك سليمة. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "حجر آخر يسدّ الطريق",
@@ -1762,8 +1769,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Break the opposing ring while keeping at least one ring of your own.",
-        "move": null
+        "text": "Break the opposing ring while keeping at least one ring of your own."
       },
       {
         "text": "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.",
@@ -1785,6 +1791,379 @@
           "from": 25,
           "to": 24
         }
+      },
+      {
+        "move": {
+          "from": 244,
+          "to": 265
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 247,
+          "to": 268
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 250,
+          "to": 271
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 253,
+          "to": 274
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 256,
+          "to": 277
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 262,
+          "to": 283
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 324,
+          "to": 144
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 143
+        }
+      },
+      {
+        "move": {
+          "from": 342,
+          "to": 82
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 83
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 81
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 146,
+          "to": 165
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 164
+        }
+      },
+      {
+        "move": {
+          "from": 265,
+          "to": 286
+        }
+      },
+      {
+        "move": {
+          "from": 165,
+          "to": 305
+        }
+      },
+      {
+        "move": {
+          "from": 308,
+          "to": 306
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 325,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 44
+        }
+      },
+      {
+        "move": {
+          "from": 266,
+          "to": 287
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 327,
+          "to": 156
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 345
+        }
+      },
+      {
+        "move": {
+          "from": 157,
+          "to": 97
+        }
+      },
+      {
+        "move": {
+          "from": 153,
+          "to": 115
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 77
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 368,
+          "to": 367
+        }
+      },
+      {
+        "move": {
+          "from": 325,
+          "to": 327
+        }
+      },
+      {
+        "move": {
+          "from": 387,
+          "to": 366
+        }
+      },
+      {
+        "move": {
+          "from": 307,
+          "to": 328
+        }
+      },
+      {
+        "move": {
+          "from": 345,
+          "to": 348
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 271,
+          "to": 292
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 274,
+          "to": 295
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 57
+        }
+      },
+      {
+        "move": {
+          "from": 278,
+          "to": 298
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 328,
+          "to": 348
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 331,
+          "to": 330
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 333,
+          "to": 113
+        }
+      },
+      {
+        "move": {
+          "from": 150,
+          "to": 112
+        }
+      },
+      {
+        "move": {
+          "from": 153,
+          "to": 115
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 330,
+          "to": 329
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 329,
+          "to": 330
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 330,
+          "to": 329
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 329,
+          "to": 330
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 311
+        },
+        "text": "Player 1 · Select the area centered on l3 → Move the center to l16\nThis move will break the opponent’s last ring while leaving your own intact. Player 1 will win."
       }
     ]
   }

@@ -3439,7 +3439,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "كش ملك العدو على لوحة دائرية. يمكن أن تهدد الغراب أو الملكة على طول حلقة من أي اتجاه.",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "اللاعب 1 · وزير للون الأبيض على a3 → أسر على j3. يمكن للملكة تتبع الحلقة حول والتقاط على j3. انظر في كلا الاتجاهين على طول حلقة عند التحقق من وجود تهديدات.",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "اللاعب 2 · ملك للون الأسود على i3 → أسر على j3. الملك المجاور يمكن استعادة فورا. قبل أن تقدم الملكة، تحقق من قطع العدو التي تحرس ساحة الهبوط.",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "اللاعب 1 · رخ للون الأبيض على a1 → أسر على j1. يبدأ الأبيض. تتألف الرقعة من أربع حلقات وستة عشر قطاعًا من a إلى p. يتحرك الرخ والوزير على الحلقة في الاتجاهين ويمكنهما عبور الحد بين p وa. ويتحرك الرخ شعاعيًا أيضًا. يغير الفيل حلقة واحدة إلى الداخل أو الخارج مع كل قطاع يعبره. يجمع الوزير بين حركتي الرخ والفيل. يقفز الحصان قطاعين وحلقة واحدة، أو قطاعًا واحدًا وحلقتين. يتحرك الملك خانة واحدة. تتوقف القطعة المنزلقة عند أول خانة مشغولة ويمكنها أسر قطعة الخصم فيها. تتقدم بيادق الأبيض مع عقارب الساعة من c نحو j، وبيادق الأسود بعكسها من h نحو a. يتقدم البيدق قطاعًا أو قطاعين من قطاع البداية إذا كانت الخانتان فارغتين. يأسر قطاعًا إلى الأمام وحلقة إلى الداخل أو الخارج. يترقى بيدق الأبيض عند j والأسود عند a إلى وزير أو رخ أو فيل أو حصان. لا تبييت ولا أخذ بالتجاوز. يجب أن يبقى ملكك آمنًا بعد النقلة. الفوز بكش مات. والتعادل بالردب أو ببقاء الملكين وحدهما أو بعد 300 نصف نقلة."
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "اللاعب 1 · رخ للون الأبيض على a1 → أسر على j1. يبدأ الأبيض. تتألف الرقعة من أربع حلقات وستة عشر قطاعًا من a إلى p. يتحرك الرخ والوزير على الحلقة في الاتجاهين ويمكنهما عبور الحد بين p وa. ويتحرك الرخ شعاعيًا أيضًا. يغير الفيل حلقة واحدة إلى الداخل أو الخارج مع كل قطاع يعبره. يجمع الوزير بين حركتي الرخ والفيل. يقفز الحصان قطاعين وحلقة واحدة، أو قطاعًا واحدًا وحلقتين. يتحرك الملك خانة واحدة. تتوقف القطعة المنزلقة عند أول خانة مشغولة ويمكنها أسر قطعة الخصم فيها. تتقدم بيادق الأبيض مع عقارب الساعة من c نحو j، وبيادق الأسود بعكسها من h نحو a. يتقدم البيدق قطاعًا أو قطاعين من قطاع البداية إذا كانت الخانتان فارغتين. يأسر قطاعًا إلى الأمام وحلقة إلى الداخل أو الخارج. يترقى بيدق الأبيض عند j والأسود عند a إلى وزير أو رخ أو فيل أو حصان. لا تبييت ولا أخذ بالتجاوز. يجب أن يبقى ملكك آمنًا بعد النقلة. الفوز بكش مات. والتعادل بالردب أو ببقاء الملكين وحدهما أو بعد 300 نصف نقلة.",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "إجعلوا القبض على الخاتم، الملوك فقط هم من سيبقون، مما سيثير التعادل"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3487,7 +3488,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "Schachmat der feindliche König auf einem Kreisbrett. Ein Hahn oder eine Königin kann entlang eines Rings aus beiden Richtungen bedrohen.",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "Spieler 1 · Dame (Weiß) auf a3 → Auf j3 schlagen. Die Königin kann dem Ring um folgen und auf j3 erfassen. Schauen Sie beide Wege entlang eines Rings, wenn Sie nach Bedrohungen suchen.",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "Spieler 2 · König (Schwarz) auf i3 → Auf j3 schlagen. Der Nachbarkönig kann sofort zurückerobern. Bevor er eine Königin anbietet, überprüfen Sie, welche feindlichen Stücke den Landeplatz bewachen.",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Spieler 1 · Turm (Weiß) auf a1 → Auf j1 schlagen. Weiß beginnt. Das Brett hat vier Ringe und sechzehn Sektoren von a bis p. Türme und Damen ziehen auf einem Ring in beide Richtungen, auch über die Grenze p/a. Türme ziehen auch radial. Läufer wechseln pro Sektor um einen Ring nach innen oder außen. Die Dame kombiniert Turm und Läufer. Springer springen zwei Sektoren und einen Ring oder einen Sektor und zwei Ringe. Der König zieht ein Feld weit. Gleitende Figuren halten bei der ersten besetzten Position und dürfen dort gegnerische Figuren schlagen. Weiße Bauern ziehen im Uhrzeigersinn von c nach j, schwarze gegen den Uhrzeigersinn von h nach a. Bauern ziehen einen Sektor vor, vom Startsektor zwei, wenn beide Felder frei sind. Sie schlagen einen Sektor vor und einen Ring nach innen oder außen. Weiß wandelt auf j um, Schwarz auf a, jeweils in Dame, Turm, Läufer oder Springer. Es gibt keine Rochade und kein Schlagen en passant. Der eigene König muss sicher bleiben. Schachmatt gewinnt. Patt, zwei alleinige Könige oder 300 Halbzüge führen zum Remis."
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Spieler 1 · Turm (Weiß) auf a1 → Auf j1 schlagen. Weiß beginnt. Das Brett hat vier Ringe und sechzehn Sektoren von a bis p. Türme und Damen ziehen auf einem Ring in beide Richtungen, auch über die Grenze p/a. Türme ziehen auch radial. Läufer wechseln pro Sektor um einen Ring nach innen oder außen. Die Dame kombiniert Turm und Läufer. Springer springen zwei Sektoren und einen Ring oder einen Sektor und zwei Ringe. Der König zieht ein Feld weit. Gleitende Figuren halten bei der ersten besetzten Position und dürfen dort gegnerische Figuren schlagen. Weiße Bauern ziehen im Uhrzeigersinn von c nach j, schwarze gegen den Uhrzeigersinn von h nach a. Bauern ziehen einen Sektor vor, vom Startsektor zwei, wenn beide Felder frei sind. Sie schlagen einen Sektor vor und einen Ring nach innen oder außen. Weiß wandelt auf j um, Schwarz auf a, jeweils in Dame, Turm, Läufer oder Springer. Es gibt keine Rochade und kein Schlagen en passant. Der eigene König muss sicher bleiben. Schachmatt gewinnt. Patt, zwei alleinige Könige oder 300 Halbzüge führen zum Remis.",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "Nur die Könige bleiben übrig, was einen Unentschieden auslöst."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3535,7 +3537,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "Jaque mate al rey enemigo en una tabla circular. Una torre o reina puede amenazar a lo largo de un anillo desde cualquier dirección.",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "Jugador 1 · Dama de Blancas en a3 → Capturar en j3. La reina puede seguir el anillo y capturar en j3. Mira a ambos lados de un anillo cuando se comprueban las amenazas.",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "Jugador 2 · Rey de Negras en i3 → Capturar en j3. El rey vecino puede recuperar inmediatamente. Antes de ofrecer una reina, comprobar qué piezas enemigas custodian la plaza de aterrizaje.",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Jugador 1 · Torre de Blancas en a1 → Capturar en j1. Las blancas empiezan. El tablero tiene cuatro anillos y dieciséis sectores, de a a p. Las torres y damas pueden recorrer el anillo en ambos sentidos, cruzando de p a a. Las torres también se mueven radialmente. Los alfiles cambian un anillo por cada sector que cruzan. La dama combina los movimientos de la torre y el alfil. Los caballos saltan dos sectores y un anillo, o un sector y dos anillos. El rey se mueve una casilla. Las piezas que se deslizan se detienen ante la primera pieza y pueden capturarla si es rival. Los peones blancos avanzan en sentido horario de c hacia j y los negros en sentido antihorario de h hacia a. Avanzan un sector, o dos desde el sector inicial si ambas casillas están libres. Capturan un sector hacia delante y un anillo hacia dentro o fuera. Las blancas promocionan en j y las negras en a, a dama, torre, alfil o caballo. No hay enroque ni captura al paso. Tu rey debe quedar a salvo. El jaque mate gana. El ahogado, dos reyes solos o 300 medias jugadas dan tablas."
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Jugador 1 · Torre de Blancas en a1 → Capturar en j1. Las blancas empiezan. El tablero tiene cuatro anillos y dieciséis sectores, de a a p. Las torres y damas pueden recorrer el anillo en ambos sentidos, cruzando de p a a. Las torres también se mueven radialmente. Los alfiles cambian un anillo por cada sector que cruzan. La dama combina los movimientos de la torre y el alfil. Los caballos saltan dos sectores y un anillo, o un sector y dos anillos. El rey se mueve una casilla. Las piezas que se deslizan se detienen ante la primera pieza y pueden capturarla si es rival. Los peones blancos avanzan en sentido horario de c hacia j y los negros en sentido antihorario de h hacia a. Avanzan un sector, o dos desde el sector inicial si ambas casillas están libres. Capturan un sector hacia delante y un anillo hacia dentro o fuera. Las blancas promocionan en j y las negras en a, a dama, torre, alfil o caballo. No hay enroque ni captura al paso. Tu rey debe quedar a salvo. El jaque mate gana. El ahogado, dos reyes solos o 300 medias jugadas dan tablas.",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "Sólo los reyes permanecerán, desencadenando un empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3583,7 +3586,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "Vérifiez le roi ennemi sur un tableau circulaire. Un rook ou une reine peut menacer le long d'un anneau de l'une ou l'autre direction.",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "Joueur 1 · Dame des Blancs en a3 → Prendre en j3. La reine peut suivre l'anneau autour et capturer sur j3. Regardez les deux façons le long d'un anneau lors de la vérification des menaces.",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "Joueur 2 · Roi des Noirs en i3 → Prendre en j3. Avant d'offrir une reine, vérifiez quelles pièces ennemies gardent la place d'atterrissage.",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Joueur 1 · Tour des Blancs en a1 → Prendre en j1. Les Blancs commencent. Le plateau compte quatre anneaux et seize secteurs, de a à p. Tours et dames glissent dans les deux sens sur un anneau et peuvent passer de p à a. Les tours se déplacent aussi radialement. Les fous changent d’un anneau par secteur franchi. La dame combine tour et fou. Le cavalier saute de deux secteurs et un anneau ou d’un secteur et deux anneaux. Le roi avance d’une case. Une pièce qui glisse s’arrête à la première pièce rencontrée et peut la prendre si elle est adverse. Les pions blancs avancent dans le sens horaire de c vers j et les noirs dans l’autre sens de h vers a. Ils avancent d’un secteur, ou de deux depuis leur secteur initial si les deux cases sont libres. Ils prennent un secteur en avant et un anneau vers l’intérieur ou l’extérieur. La promotion a lieu en j pour les Blancs et en a pour les Noirs, en dame, tour, fou ou cavalier. Ni roque ni prise en passant. Votre roi doit rester en sécurité. L’échec et mat gagne. Le pat, deux rois seuls ou 300 demi-coups donnent une partie nulle."
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Joueur 1 · Tour des Blancs en a1 → Prendre en j1. Les Blancs commencent. Le plateau compte quatre anneaux et seize secteurs, de a à p. Tours et dames glissent dans les deux sens sur un anneau et peuvent passer de p à a. Les tours se déplacent aussi radialement. Les fous changent d’un anneau par secteur franchi. La dame combine tour et fou. Le cavalier saute de deux secteurs et un anneau ou d’un secteur et deux anneaux. Le roi avance d’une case. Une pièce qui glisse s’arrête à la première pièce rencontrée et peut la prendre si elle est adverse. Les pions blancs avancent dans le sens horaire de c vers j et les noirs dans l’autre sens de h vers a. Ils avancent d’un secteur, ou de deux depuis leur secteur initial si les deux cases sont libres. Ils prennent un secteur en avant et un anneau vers l’intérieur ou l’extérieur. La promotion a lieu en j pour les Blancs et en a pour les Noirs, en dame, tour, fou ou cavalier. Ni roque ni prise en passant. Votre roi doit rester en sécurité. L’échec et mat gagne. Le pat, deux rois seuls ou 300 demi-coups donnent une partie nulle.",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "Faites la capture sur l'anneau. Seuls les rois resteront, en déclenchant un tirage."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3631,7 +3635,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "एक हाथी या रानी दोनों तरफ से अंगूठी की घंटी लगा सकती है ।",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "खिलाड़ी 1 · a3 पर सफ़ेद रानी → j3 पर मारें. रानी चारों ओर अंगूठी का पालन कर सकते हैं और J3 पर पकड़ सकते हैं. जब खतरे की जाँच की जाए तो दोनों तरीकों से देखो.",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "खिलाड़ी 2 · i3 पर काला राजा → j3 पर मारें. पड़ोसी राजा तुरंत फिर से उभर सकता है ।",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "खिलाड़ी 1 · a1 पर सफ़ेद हाथी → j1 पर मारें. सफ़ेद पहले चलता है। बोर्ड में चार छल्ले और a से p तक सोलह खंड हैं। हाथी और रानी छल्ले में दोनों दिशाओं में चल सकते हैं और p/a की सीमा पार कर सकते हैं। हाथी केंद्र की ओर या उससे दूर भी चलता है। ऊँट हर खंड के साथ एक छल्ला अंदर या बाहर जाता है। रानी हाथी और ऊँट दोनों की तरह चलती है। घोड़ा दो खंड और एक छल्ला, या एक खंड और दो छल्ले कूदता है। राजा एक खाना चलता है। सरकने वाला मोहरा पहले भरे खाने पर रुकता है और विरोधी मोहरे को मार सकता है। सफ़ेद प्यादे c से j की ओर घड़ी की दिशा में और काले प्यादे h से a की ओर उलटी दिशा में चलते हैं। प्यादा एक खंड सीधा चलता है, या अपने शुरुआती खंड से दो, यदि दोनों खाने खाली हों। वह एक खंड आगे और एक छल्ला अंदर या बाहर मारता है। सफ़ेद प्यादा j और काला a पर रानी, हाथी, ऊँट या घोड़ा बनता है। कैसलिंग और एन पासां नहीं हैं। हर चाल में अपना राजा सुरक्षित रखें। मात से जीत होती है। गतिरोध, केवल दो राजा बचने या 300 अर्धचालों पर खेल बराबर है।"
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "खिलाड़ी 1 · a1 पर सफ़ेद हाथी → j1 पर मारें. सफ़ेद पहले चलता है। बोर्ड में चार छल्ले और a से p तक सोलह खंड हैं। हाथी और रानी छल्ले में दोनों दिशाओं में चल सकते हैं और p/a की सीमा पार कर सकते हैं। हाथी केंद्र की ओर या उससे दूर भी चलता है। ऊँट हर खंड के साथ एक छल्ला अंदर या बाहर जाता है। रानी हाथी और ऊँट दोनों की तरह चलती है। घोड़ा दो खंड और एक छल्ला, या एक खंड और दो छल्ले कूदता है। राजा एक खाना चलता है। सरकने वाला मोहरा पहले भरे खाने पर रुकता है और विरोधी मोहरे को मार सकता है। सफ़ेद प्यादे c से j की ओर घड़ी की दिशा में और काले प्यादे h से a की ओर उलटी दिशा में चलते हैं। प्यादा एक खंड सीधा चलता है, या अपने शुरुआती खंड से दो, यदि दोनों खाने खाली हों। वह एक खंड आगे और एक छल्ला अंदर या बाहर मारता है। सफ़ेद प्यादा j और काला a पर रानी, हाथी, ऊँट या घोड़ा बनता है। कैसलिंग और एन पासां नहीं हैं। हर चाल में अपना राजा सुरक्षित रखें। मात से जीत होती है। गतिरोध, केवल दो राजा बचने या 300 अर्धचालों पर खेल बराबर है।",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "अंगूठी पर पकड़ बनाओ ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3679,7 +3684,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "Um road ou rainha pode ameaçar ao longo de um anel de qualquer direção.",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "Jogador 1 · Dama das Brancas em a3 → Capturar em j3. A rainha pode seguir o anel e capturar em j3. Olhe ambos os caminhos ao longo de um anel quando verificar se há ameaças.",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "Jogador 2 · Rei das Pretas em i3 → Capturar em j3. O rei vizinho pode imediatamente recuperar. Antes de oferecer uma rainha, verifique quais peças inimigas guardam a praça de aterragem.",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Jogador 1 · Torre das Brancas em a1 → Capturar em j1. As Brancas começam. O tabuleiro tem quatro anéis e dezesseis setores, de a a p. Torres e damas deslizam pelo anel em ambos os sentidos e podem passar de p para a. As torres também se movem radialmente. Os bispos mudam um anel para cada setor atravessado. A dama combina torre e bispo. O cavalo salta dois setores e um anel, ou um setor e dois anéis. O rei avança uma casa. Peças que deslizam param na primeira casa ocupada e podem capturar uma peça adversária. Os peões brancos avançam no sentido horário de c para j e os pretos no sentido anti-horário de h para a. Avançam um setor ou, desde o setor inicial, dois se ambas as casas estiverem livres. Capturam um setor à frente e um anel para dentro ou para fora. Brancas promovem em j e Pretas em a, a dama, torre, bispo ou cavalo. Não há roque nem captura en passant. Seu rei deve ficar seguro. Xeque-mate vence. Afogamento, dois reis sozinhos ou 300 meios-lances resultam em empate."
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "Jogador 1 · Torre das Brancas em a1 → Capturar em j1. As Brancas começam. O tabuleiro tem quatro anéis e dezesseis setores, de a a p. Torres e damas deslizam pelo anel em ambos os sentidos e podem passar de p para a. As torres também se movem radialmente. Os bispos mudam um anel para cada setor atravessado. A dama combina torre e bispo. O cavalo salta dois setores e um anel, ou um setor e dois anéis. O rei avança uma casa. Peças que deslizam param na primeira casa ocupada e podem capturar uma peça adversária. Os peões brancos avançam no sentido horário de c para j e os pretos no sentido anti-horário de h para a. Avançam um setor ou, desde o setor inicial, dois se ambas as casas estiverem livres. Capturam um setor à frente e um anel para dentro ou para fora. Brancas promovem em j e Pretas em a, a dama, torre, bispo ou cavalo. Não há roque nem captura en passant. Seu rei deve ficar seguro. Xeque-mate vence. Afogamento, dois reis sozinhos ou 300 meios-lances resultam em empate.",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "Faça a captura no anel, só os reis vão ficar, atirando um empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3727,7 +3733,8 @@
         "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction.": "将敌国国王在圆圈上交关, 骑马或皇后可以随戒指从任何方向威胁",
         "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.": "玩家 1 · a3的白方后 → 在 j3 吃子. 女王可以跟踪环环绕 并捕捉J3。 检查威胁时, 检查两条路沿着环。",
         "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.": "玩家 2 · i3的黑方王 → 在 j3 吃子. 邻近的国王可以立即夺回 提供女王之前,先检查敌人的碎片 守卫降落广场",
-        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "玩家 1 · a1的白方车 → 在 j1 吃子. 白方先走。棋盘有四个环和 a 至 p 共十六个扇区。车和后可沿环向两个方向移动，并可跨过 p 和 a 的接缝。车也可沿径向移动。象每跨一个扇区就向内或向外换一环。后兼具车与象的走法。马跳过两个扇区和一个环，或一个扇区和两个环。王走一格。滑动棋子遇到第一个有棋子的格子时停止，若是敌子则可吃掉。白兵从 c 顺时针向 j 前进，黑兵从 h 逆时针向 a 前进。兵直走一个扇区，或在起始扇区且前方两格都空时走两个。吃子时向前一个扇区并向内或向外一环。白兵到 j 升变，黑兵到 a 升变，可选后、车、象或马。没有王车易位和吃过路兵。每步必须保证己方王安全。将死获胜。逼和、只剩双王或达到 300 个半回合时和棋。"
+        "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.": "玩家 1 · a1的白方车 → 在 j1 吃子. 白方先走。棋盘有四个环和 a 至 p 共十六个扇区。车和后可沿环向两个方向移动，并可跨过 p 和 a 的接缝。车也可沿径向移动。象每跨一个扇区就向内或向外换一环。后兼具车与象的走法。马跳过两个扇区和一个环，或一个扇区和两个环。王走一格。滑动棋子遇到第一个有棋子的格子时停止，若是敌子则可吃掉。白兵从 c 顺时针向 j 前进，黑兵从 h 逆时针向 a 前进。兵直走一个扇区，或在起始扇区且前方两格都空时走两个。吃子时向前一个扇区并向内或向外一环。白兵到 j 升变，黑兵到 a 升变，可选后、车、象或马。没有王车易位和吃过路兵。每步必须保证己方王安全。将死获胜。逼和、只剩双王或达到 300 个半回合时和棋。",
+        "Make the capture on the ring. Only the kings will remain, triggering a draw.": "抓捕戒指 只有国王会留下 触发抽奖"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3772,28 +3779,1786 @@
         "text": "Checkmate the enemy king on a circular board. A rook or queen can threaten along a ring from either direction."
       },
       {
-        "text": "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats.",
         "move": {
           "from": 2,
           "to": 38,
           "promo": ""
+        },
+        "text": "Player 1 · White Queen on a3 → Capture on j3. The queen can follow the ring around and capture on j3. Look both ways along a ring when checking for threats."
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 38,
+          "promo": ""
+        },
+        "text": "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square."
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 36,
+          "promo": ""
+        },
+        "text": "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially."
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 41,
+          "promo": ""
         }
       },
       {
-        "text": "Player 2 · Black King on i3 → Capture on j3. The neighboring king can immediately recapture. Before offering a queen, check which enemy pieces guard the landing square.",
         "move": {
-          "from": 34,
+          "from": 36,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 0,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 37,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
           "to": 38,
           "promo": ""
         }
       },
       {
-        "text": "Player 1 · White Rook on a1 → Capture on j1. Rooks also move radially.",
         "move": {
-          "from": 0,
-          "to": 36,
+          "from": 39,
+          "to": 38,
           "promo": ""
-        }
+        },
+        "text": "Make the capture on the ring. Only the kings will remain, triggering a draw."
       }
     ]
   }

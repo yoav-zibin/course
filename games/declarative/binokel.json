@@ -6637,7 +6637,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "La oferta sólo tanto como usted puede ganar de las fusiones y puntos de tarjeta capturados. Ganar la subasta da control de la dabb.",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "Abierto en el 150 requerido. Este es el precio de partida para el derecho a tomar el toque.",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "El siguiente aumento legal es de diez, y el aumento mantiene al segundo jugador en disputa.",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "Contrarrespondiente con 170. El objetivo está subiendo, así que compara el valor de tu mano probablemente fusionada con los trucos que esperas ganar."
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "Contrarrespondiente con 170. El objetivo está subiendo, así que compara el valor de tu mano probablemente fusionada con los trucos que esperas ganar.",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "Jugar K♥. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P1. Marcador final: 390 – 330."
       },
       "client_strings": {
         "bid_button": "Pujar {amount}",
@@ -6754,7 +6755,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "Enchérir autant que vous pouvez gagner des melds et des points de carte capturés. Gagner la vente aux enchères donne le contrôle du dabb.",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "Ouvert à 150. C'est le prix de départ pour la droite de prendre le dabb.",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "La prochaine augmentation légale est de dix, et le deuxième joueur reste en conflit.",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "La cible est en hausse, alors comparez la valeur de votre main à la valeur de fusion probable avec les astuces que vous attendez de gagner."
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "La cible est en hausse, alors comparez la valeur de votre main à la valeur de fusion probable avec les astuces que vous attendez de gagner.",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "Jouer K♥. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P1. Score final : 390 – 330."
       },
       "client_strings": {
         "bid_button": "Enchérir {amount}",
@@ -6871,7 +6873,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "Bieten Sie nur so viel wie Sie von den Meldungen und gefangenen Kartenpunkten verdienen können. Gewinnen der Auktion gibt Kontrolle über den Dabb.",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "Geöffnet bei den erforderlichen 150. Dies ist der Startpreis für das Recht, den Dabb zu nehmen.",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "Erhöhen Sie auf 160. Die nächste rechtliche Erhöhung ist zehn, und die Erhöhung hält den zweiten Spieler in Streit.",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "Zähle mit 170. Das Ziel steigt, also vergleiche den wahrscheinlichen Meldwert deiner Hand mit den Tricks, die du erwarten wirst zu gewinnen."
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "Zähle mit 170. Das Ziel steigt, also vergleiche den wahrscheinlichen Meldwert deiner Hand mit den Tricks, die du erwarten wirst zu gewinnen.",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "K♥ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P1. Endstand: 390 – 330."
       },
       "client_strings": {
         "bid_button": "{amount} bieten",
@@ -6988,7 +6991,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "Oferecer apenas o máximo que você pode ganhar com as combinações e pontos de cartão capturados. Ganhar o leilão dá controle do dabb.",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "Abrir no 150 necessário. Este é o preço inicial para o direito de tomar o dabb.",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "Levante para 160. O próximo aumento legal é dez, e o aumento mantém o segundo jogador em disputa.",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "Contador com 170. O alvo está a subir, então compare o valor provável de sua mão mistura com os truques que você espera ganhar."
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "Contador com 170. O alvo está a subir, então compare o valor provável de sua mão mistura com os truques que você espera ganhar.",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "Jogar K♥. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P1. Placar final: 390 – 330."
       },
       "client_strings": {
         "bid_button": "Dar lance de {amount}",
@@ -7105,7 +7109,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "只能通过焊接和捕获的卡点来买到尽可能多的钱。 赢得拍卖会能控制大提琴。",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "开口时必须150。 这是取水的权利的起始价格 。",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "下一个法律上增加10个, 增加第二个角色则引起争议。",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "目标正在上升, 比较你的手可能与你所期望的 赢的技巧相近的价值。"
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "目标正在上升, 比较你的手可能与你所期望的 赢的技巧相近的价值。",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "打出 K♥. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P1 获胜。 最终比分为 390 – 330。"
       },
       "client_strings": {
         "bid_button": "叫 {amount}",
@@ -7222,7 +7227,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "Bad केवल के रूप में के रूप में आप mals से कमा सकते हैं और कार्ड बिंदुओं को पकड़ सकते हैं. Dab के नियंत्रण देता है.",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "जरूरी 150 पर खोलें. यह web लेने के लिए सही कीमत है.",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "160 तक उठाना. अगला कानूनी वृद्धि दस है, और दूसरा खिलाड़ी झगड़ा में रहता है.",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "170 के साथ पीछे. लक्ष्य बड़ा है, तो अपने हाथ की संभावना की तुलना की तुलना आप जीतने की उम्मीद कर सकते हैं चाल के साथ अपने हाथ की ली मान से करें."
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "170 के साथ पीछे. लक्ष्य बड़ा है, तो अपने हाथ की संभावना की तुलना की तुलना आप जीतने की उम्मीद कर सकते हैं चाल के साथ अपने हाथ की ली मान से करें.",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "K♥ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P1 जीतेंगे। अंतिम स्कोर 390 – 330 होगा।"
       },
       "client_strings": {
         "bid_button": "{amount} की बोली लगाएँ",
@@ -7339,7 +7345,8 @@
         "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb.": "المزايدة فقط بقدر ما يمكنك كسبه من الخلطات ونقاط البطاقة التي تم التقاطها. الفوز في المزاد يعطي السيطرة على الدب.",
         "Open at the required 150. This is the starting price for the right to take the dabb.": "فتح في 150 المطلوبة. هذا هو سعر البداية للحق في اتخاذ دب.",
         "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.": "رفع إلى 160. الزيادة القانونية التالية هي عشرة ، ورفع يبقي اللاعب الثاني في المنافسة.",
-        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "عداد مع 170. الهدف آخذ في الارتفاع ، لذلك قارن قيمة يدك المختلطة المحتملة مع الحيل التي تتوقع الفوز بها."
+        "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.": "عداد مع 170. الهدف آخذ في الارتفاع ، لذلك قارن قيمة يدك المختلطة المحتملة مع الحيل التي تتوقع الفوز بها.",
+        "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330.": "العب K♥. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 390 – 330."
       },
       "client_strings": {
         "bid_button": "زايد بـ{amount}",
@@ -7619,25 +7626,317 @@
         "text": "Bid only as much as you can earn from melds and captured card points. Winning the auction gives control of the dabb."
       },
       {
-        "text": "Open at the required 150. This is the starting price for the right to take the dabb.",
         "move": {
           "type": "bid",
           "amount": 150
-        }
+        },
+        "text": "Open at the required 150. This is the starting price for the right to take the dabb."
       },
       {
-        "text": "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention.",
         "move": {
           "type": "bid",
           "amount": 160
-        }
+        },
+        "text": "Raise to 160. The next legal increase is ten, and raising keeps the second player in contention."
       },
       {
-        "text": "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win.",
         "move": {
           "type": "bid",
           "amount": 170
+        },
+        "text": "Counter with 170. The target is rising, so compare your hand's likely meld value with the tricks you expect to win."
+      },
+      {
+        "move": {
+          "type": "pass"
         }
+      },
+      {
+        "move": {
+          "type": "bury",
+          "cards": [
+            "AH1",
+            "7S1",
+            "AH0",
+            "7D0"
+          ],
+          "trump": "C"
+        }
+      },
+      {
+        "move": {
+          "type": "meld"
+        }
+      },
+      {
+        "move": {
+          "type": "meld"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7C1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TC1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KC1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AC1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TD1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AD1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TH0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KH0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "US0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KS0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OD0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AD0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OH0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TH1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OS1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TS0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TS1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AS1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OD1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TD0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "TC0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7C0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "UC0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KC0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KS1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "US1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "UD1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "UD0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7D1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OC1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "UH0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "UC1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AS0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AC0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7H1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OC0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7S0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "UH1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KD1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OH1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "OS0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7H0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KD0"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KH1"
+        },
+        "text": "Play K♥. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 390 – 330."
       }
     ]
   }

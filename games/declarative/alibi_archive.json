@@ -179,7 +179,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Jugador 1 · Examinar expediente 1, símbolo 🌙. Su respuesta separa a los sospechosos que tienen la luna de los que carecen de ella. Expediente 1: sin 🌙.",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Jugador 2 · Examinar expediente 2, símbolo 🔥. El archivo de incendios prueba una característica diferente. Mantenga sólo sospechosos consistentes con ambas respuestas. Expediente 2: tiene 🔥.",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Jugador 1 · Examinar expediente 3, símbolo 🌊. El resultado del agua ahora distingue a los sospechosos restantes. Expediente 3: sin 🌊.",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Jugador 2 · Sospechoso 3, símbolos: 🔥 → ¿Acusar al sospechoso 3? El sospechoso 3 encaja con las tres pistas. El culpable era el sospechoso 3."
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "Haga la acusación ahora. Esta elección coincidirá con la pista oculta y resolver el caso. Jugador 2 ganará."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -216,7 +216,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Joueur 1 · Examiner le dossier 1, symbole 🌙. La réponse de la lune sépare les suspects qui ont la lune de ceux qui en ont besoin. Dossier 1 : 🌙 absent.",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Joueur 2 · Examiner le dossier 2, symbole 🔥. Le fichier d'incendie teste une autre fonctionnalité. Gardez seulement les suspects cohérents avec les deux réponses. Dossier 2 : 🔥 présent.",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Joueur 1 · Examiner le dossier 3, symbole 🌊. Le résultat de l'eau distingue maintenant les suspects restants. Dossier 3 : 🌊 absent.",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Joueur 2 · Suspect 3, symboles : 🔥 → Accuser le suspect 3 ? Le suspect 3 correspond aux trois indices. Accuser gagne maintenant sans risquer de deviner. Le coupable était le suspect 3."
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "Faites l'accusation maintenant. Ce choix correspondra à l'indice caché et résoudre l'affaire. Le joueur 2 va gagner."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -253,7 +253,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Spieler 1 · Akte 1 prüfen, Symbol 🌙. Die Antwort trennt die Verdächtigen, die den Mond haben, von denen, die ihn nicht haben. Akte 1: 🌙 fehlt.",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Spieler 2 · Akte 2 prüfen, Symbol 🔥. Die Feuerakte testet eine andere Funktion. Halten Sie nur Verdächtige im Einklang mit beiden Antworten. Akte 2: 🔥 vorhanden.",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Spieler 1 · Akte 3 prüfen, Symbol 🌊. Das Wasserergebnis unterscheidet nun die verbleibenden Verdächtigen. Akte 3: 🌊 fehlt.",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Spieler 2 · Verdächtiger 3, Symbole: 🔥 → Verdächtigen 3 beschuldigen? Verdächtiger 3 passt zu allen drei Hinweisen. Jetzt zu beschuldigen gewinnt, ohne eine Vermutung zu riskieren. Verdächtiger 3 war der Täter."
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "Machen Sie jetzt die Anklage. Diese Wahl wird mit dem versteckten Hinweis übereinstimmen und den Fall zu lösen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -290,7 +290,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Jogador 1 · Consultar dossiê 1, símbolo 🌙. A resposta separa os suspeitos que têm a Lua dos que a faltam. Dossiê 1: sem 🌙.",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Jogador 2 · Consultar dossiê 2, símbolo 🔥. O arquivo de incêndio testa um recurso diferente. Manter apenas suspeitos consistentes com ambas as respostas. Dossiê 2: tem 🔥.",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Jogador 1 · Consultar dossiê 3, símbolo 🌊. O resultado da água distingue agora os suspeitos restantes. Dossiê 3: sem 🌊.",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Jogador 2 · Suspeito 3, símbolos: 🔥 → Acusar o suspeito 3? O suspeito 3 encaixa nas três pistas. O culpado era o suspeito 3."
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "Faça a acusação agora. Esta escolha irá corresponder à pista oculta e resolver o caso. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -327,7 +327,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "玩家 1 · 查看 1 号档案，符号 🌙. 检查月亮文件 答案把月亮的嫌疑人和月亮的缺失者 区分开来 1 号档案：无 🌙。",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "玩家 2 · 查看 2 号档案，符号 🔥. 火炉档案测试不同的特性,只让嫌疑人与两个答案一致 2 号档案：有 🔥。",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "玩家 1 · 查看 3 号档案，符号 🌊. 水的结果现在将其余嫌疑人区分开来。 3 号档案：无 🌊。",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "玩家 2 · 3 号嫌疑人，符号：🔥 → 指认 3 号嫌疑人？ 嫌犯3符合所有三个线索 起诉现在赢 毫无冒险 犯人是 3 号嫌疑人。"
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "现在指控他,这个选择会和隐藏的线索匹配 解决这个案子。玩家二将获胜。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -364,7 +364,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "खिलाड़ी 1 · फ़ाइल 1 देखें, चिह्न 🌙. चाँद फ़ाइल की जाँच करें. इसका उत्तर संदेह करता है कि कौन चाँद को कमी है. फ़ाइल 1: 🌙 नहीं है।",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "खिलाड़ी 2 · फ़ाइल 2 देखें, चिह्न 🔥. आग फ़ाइल एक अलग विशेषता की जाँच करता है. सिर्फ संदेह करते हैं कि दोनों उत्तरों के साथ संगत है. फ़ाइल 2: 🔥 मौजूद है।",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "खिलाड़ी 1 · फ़ाइल 3 देखें, चिह्न 🌊. पानी का परिणाम अब बाक़ी के संदेहों को अलग करता है । फ़ाइल 3: 🌊 नहीं है।",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "खिलाड़ी 2 · संदिग्ध 3, चिह्न: 🔥 → संदिग्ध 3 पर आरोप लगाएँ? 3 ध्यान रहे 3 संकेतों पर ठीक बैठता है. अब दोष लगने के बिना जीत हासिल करता है. संदिग्ध 3 अपराधी था।"
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "अब आरोप लगाओ. यह विकल्प छुपा हुआ सुराग को मिलान करेगा और मामले को हल करेगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -401,7 +401,7 @@
         "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "اللاعب 1 · افحص الملف 1، الرمز 🌙. تحقق من ملف القمر. إجابته تفصل المشتبه بهم الذين لديهم القمر عن أولئك الذين يفتقرون إليه. الملف 1: الرمز 🌙 غائب.",
         "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "اللاعب 2 · افحص الملف 2، الرمز 🔥. ملف الحريق يختبر ميزة مختلفة. حافظ على المشتبه بهم فقط بما يتفق مع كلا الأجوبة. الملف 2: الرمز 🔥 موجود.",
         "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "اللاعب 1 · افحص الملف 3، الرمز 🌊. وتميز نتيجة المياه الآن المشتبه بهم المتبقين. الملف 3: الرمز 🌊 غائب.",
-        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "اللاعب 2 · المشتبه به رقم 3، الرموز: 🔥 → هل تتهم المشتبه به رقم 3؟. المشتبه به 3 يناسب كل الأدلة الثلاثة، الإتهام الآن يفوز دون المخاطرة بتخمين الجاني هو المشتبه به رقم 3."
+        "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win.": "جعل الاتهام الآن. هذا الاختيار سوف تتطابق مع مفتاح خفية وحل القضية. لاعب 2 سيفوز."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1919,28 +1919,28 @@
         "text": "The first correct accusation wins."
       },
       {
-        "text": "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.",
         "move": {
           "index": 0
-        }
+        },
+        "text": "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent."
       },
       {
-        "text": "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.",
         "move": {
           "index": 1
-        }
+        },
+        "text": "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present."
       },
       {
-        "text": "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.",
         "move": {
           "index": 2
-        }
+        },
+        "text": "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent."
       },
       {
-        "text": "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.",
         "move": {
           "index": 7
-        }
+        },
+        "text": "Make the accusation now. This choice will match the hidden clue and solve the case. Player 2 will win."
       }
     ]
   }

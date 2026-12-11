@@ -5285,9 +5285,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "الأبيض يدفع f-pawn مربع واحد. هذا يكسب مساحة دون خيار بدء مربعين من الشطرنج بالحجم الكامل.",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "الأسود يتقدم ج-الثعبان نحو الوسط. البيادق المركزية يمكن أن تصبح بسرعة أهداف التقاط على متن صغير.",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "الفارس الأبيض يتطور إلى a3. من هناك ، تهاجم حركتها على شكل L c4.",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "الأسود يجلب الملكة إلى C5. قبل القيام بالقبض ، تحقق من البيادق القريبة التي يمكن أن تستعيدها.",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "يأخذ الفارس بيدق c4. يفوز بيدق على الفور ولكن انتقل إلى متناول بيدق أسود.",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "يلتقط د-الدواجن الفارس على c4. عد الرد قبل التخلي عن قطعة قيمة لبيدق."
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "اطلب التعادل مع c6 → d6. يمكن طلب التعادل عند تكرار الوضع ثلاث مرات أو مرور 50 نقلة لكل طرف بلا تحريك بيدق أو أسر، مع إمكان إعلان النقلة التالية. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "accept": "اقبل التعادل",
@@ -5347,9 +5345,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "Weiß schiebt das f-pawn ein Quadrat. Dies gewinnt Platz ohne die zweieckige Startoption des Full-Size Schachs.",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Schwarz rückt die c-pawn in Richtung Mitte. Zentrale Bauern können schnell zu Fangzielen auf dem kleinen Brett werden.",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "Der weiße Ritter entwickelt sich zu a3. Von dort aus greift sein L-förmiges Zug c4 an.",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Schwarz bringt die Königin auf c5. Bevor Sie eine Einnahme, überprüfen, welche nahe gelegenen Bauern könnte zurückerobern.",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "Der Ritter nimmt den c4 Pfand. Er gewinnt sofort einen Pfand, ist aber in die Reichweite eines schwarzen Pfandes gerückt.",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "Der D-Pädchen fängt den Ritter auf c4 ein. Zählen Sie die Antwort, bevor Sie ein wertvolles Stück für einen Pädchen aufgeben."
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "Remis mit c6 → d6  beanspruchen. Fordere Remis nach dreimaliger Stellung oder je 50 Zügen ohne Bauernzug oder Schlagzug, auch mit angekündigtem Zug. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "accept": "Remis annehmen",
@@ -5409,9 +5405,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "Blanco empuja el f-pawn un cuadrado. Esto gana espacio sin la opción de partida de dos cuadrados de ajedrez de tamaño completo.",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Los peones centrales pueden convertirse rápidamente en blancos de captura en la pequeña tabla.",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "El caballero blanco se desarrolla a a3. A partir de allí su movimiento en forma de L ataca c4.",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Negro lleva a la reina a c5. Antes de hacer una captura, compruebe qué peones cercanos podrían volver a capturar.",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "El caballero toma el peón c4. Gana un peón inmediatamente pero se ha movido al alcance de un peón negro.",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "El p-p-p-captura al caballero en c4. Cuenta la respuesta antes de renunciar a una pieza valiosa para un peón."
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "Reclamar tablas con c6 → d6. Reclama tablas por triple repetición o 50 jugadas de cada lado sin mover peón ni capturar, incluida una jugada anunciada. La partida terminará en empate."
       },
       "client_strings": {
         "accept": "Aceptar tablas",
@@ -5471,9 +5465,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "White pousse le f-pawn un carré. Cela gagne de l'espace sans l'option de départ deux carrés d'échecs grandeur nature.",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Le c-pion noir avance vers le milieu. Les pions centraux peuvent rapidement devenir des cibles de capture sur le petit plateau.",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "Le chevalier blanc se développe à a3. De là son mouvement en L attaque c4.",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Black amène la reine au c5. Avant de faire une capture, vérifiez quels pions voisins pourraient récupérer.",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "Le chevalier prend le pion c4. Il gagne un pion immédiatement mais a déménagé à la portée d'un pion noir.",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "Le d-pawn capture le chevalier sur c4. Comptez la réponse avant de renoncer à une pièce de valeur pour un pion."
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "Réclamer la nulle avec c6 → d6. Réclamez la nulle après trois répétitions ou 50 coups de chaque camp sans mouvement de pion ni prise, y compris un coup annoncé. La partie se terminera par un match nul."
       },
       "client_strings": {
         "accept": "Accepter la nulle",
@@ -5533,9 +5525,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "सफेद धक्काों को एक वर्ग में लाता है. यह दो वर्ग के बिना दोनों वर्ग के प्रारंभ विकल्प के बिना अंतरिक्ष प्राप्त करता है.",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "काला प्रयद प्रयद मध्य की ओर से कोल-पियप्राय को आगे बढ़ा देता है. मध्य पैदल जल्दी ही छोटे बोर्ड पर लक्ष्य खींच सकता है.",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "सफेद घोड़े एक3 के लिए विकसित होता है. वहाँ से वहाँ से इसके L-विड हमला c4 हमले.",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "यह एक ऐसी जगह है जहाँ से यह पता लगाया जा सकता है कि पास के पैदल - पैदल क्या कर सकते हैं ।",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "घोड़े को को सी4 पैदल की ओर ले जाता है. यह तत्काल जीता है लेकिन काला पैदल की पहुँच में आ जाता है.",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "D-ples घोड़े को c4 पर पकड़ लेता है. किसी पैदल के लिए मूल्यवान टुकड़ा देने से पहले जवाब की गिनती करें."
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "c6 → d6  से बराबरी माँगें. तीन बार वही स्थिति या दोनों पक्षों की 50 चालों में न प्यादा चलने न मोहरा मारे जाने पर बराबरी माँगें, घोषित अगली चाल सहित। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "accept": "बराबरी स्वीकारें",
@@ -5595,9 +5585,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "O branco empurra o f-pawn um quadrado. Isto ganha espaço sem a opção de início de dois quadrados de xadrez em tamanho completo.",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Preto avança o peão c para o meio. Peões centrais podem rapidamente se tornar alvos de captura na pequena placa.",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "O cavaleiro branco desenvolve-se para a3. De lá o seu movimento em forma de L ataca c4.",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Preto traz a rainha para o C5. Antes de fazer uma captura, verifique quais peões próximos poderiam recuperar.",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "O cavaleiro pega no peão C4. Ele ganha um peão imediatamente, mas se mudou para o alcance de um peão preto.",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "O peão D captura o cavaleiro em c4. Conta a resposta antes de entregar uma peça valiosa para um peão."
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "Reivindicar empate com c6 → d6. Reivindique empate após três repetições ou 50 lances de cada lado sem mover peão nem capturar, incluindo um lance anunciado. A partida terminará empatada."
       },
       "client_strings": {
         "accept": "Aceitar empate",
@@ -5657,9 +5645,7 @@
         "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "白方推开一个f-pawn方形。 这会增加空间, 但没有双方开始选择全尺寸象棋。",
         "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "黑鼠将C-桶推进到中间。 中央当铺可以很快成为小板上的捕获目标。",
         "The white knight develops to a3. From there its L-shaped move attacks c4.": "白色骑士从那里发展到A3 从那里,它的L形动作攻击C4",
-        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "黑衣人把皇后带到C5,在抓捕之前 检查附近哪些人可以抓回",
-        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "骑士拿了C4当子,马上赢得了棋子,但已经到了黑棋子的地盘",
-        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "公鹿在C4上抓住骑士 给当兵放弃贵重物品之前先算一下答案"
+        "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw.": "以c6 → d6 申请和棋. 同一局面三次出现或双方各50步无兵步和吃子时可申请和棋，也可指定下一步申请。 对局将以平局结束。"
       },
       "client_strings": {
         "accept": "接受和棋",
@@ -5715,31 +5701,30 @@
         "text": "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square."
       },
       {
-        "text": "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.",
         "move": {
           "from": 11,
           "to": 17,
           "promo": ""
-        }
+        },
+        "text": "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess."
       },
       {
-        "text": "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.",
         "move": {
           "from": 26,
           "to": 20,
           "promo": ""
-        }
+        },
+        "text": "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board."
       },
       {
-        "text": "The white knight develops to a3. From there its L-shaped move attacks c4.",
         "move": {
           "from": 1,
           "to": 12,
           "promo": ""
-        }
+        },
+        "text": "The white knight develops to a3. From there its L-shaped move attacks c4."
       },
       {
-        "text": "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.",
         "move": {
           "from": 32,
           "to": 26,
@@ -5747,7 +5732,6 @@
         }
       },
       {
-        "text": "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.",
         "move": {
           "from": 12,
           "to": 20,
@@ -5755,12 +5739,265 @@
         }
       },
       {
-        "text": "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.",
         "move": {
           "from": 27,
           "to": 20,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "type": "claim",
+          "from": 32,
+          "to": 33,
+          "promo": ""
+        },
+        "text": "Claim draw with c6 → d6. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. The game will end in a draw."
       }
     ]
   }

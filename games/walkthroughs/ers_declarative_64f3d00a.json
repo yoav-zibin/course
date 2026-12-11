@@ -27,7 +27,802 @@
         }
       },
       {
-        "text": "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.",
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "slap"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "text": "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.",
         "move": {
           "type": "slap"
         }
@@ -40,49 +835,49 @@
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "اللاعب 1 · اقلب بطاقة\nاقلب البطاقة الأولى لبدء الكومة المشتركة.",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "اللاعب 2 · اقلب بطاقة\nالوجه التالي يضيف بطاقة ثانية. قارن الرتبة الجديدة مع تلك الموجودة أسفلها.",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "اللاعب 2 · اقلب بطاقة\nاقلب مرة أخرى. تحقق من كل من الرتب المجاورة وأنماط ساندويتش المحتملة.",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "اللاعب 1 · اصفع الكومة\nصفعة الآن أن نمط مؤهل. صفعة صحيحة يجمع كومة."
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "اللاعب 2 · اصفع الكومة\nستفرغ كومة الخصم، فلا تبقى لديه ورقة ليقلبها. سيفوز اللاعب 2."
     },
     "de": {
       "Collect the full deck by winning challenges and slapping eligible patterns.": "Sammeln Sie das volle Deck durch den Sieg Herausforderungen und Slapping zulässige Muster.",
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "Spieler 1 · Karte aufdecken\nDrehen Sie die erste Karte, um den gemeinsamen Stapel zu starten.",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "Spieler 2 · Karte aufdecken\nDer nächste Flip fügt eine zweite Karte hinzu. Vergleichen Sie den neuen Rang mit dem darunter.",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "Spieler 2 · Karte aufdecken\nDrehen Sie sich wieder um. Überprüfen Sie beide nebeneinander liegenden Reihen und mögliche Sandwichmuster.",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "Spieler 1 · Auf den Stapel klopfen\nSchlagen Sie jetzt, da das Muster qualifiziert ist. Ein korrekter Schlag sammelt den Stapel."
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "Spieler 2 · Auf den Stapel klopfen\nDer gegnerische Stapel wird leer sein. Es bleibt keine Karte mehr zum Aufdecken. Spieler 2 wird gewinnen."
     },
     "es": {
       "Collect the full deck by winning challenges and slapping eligible patterns.": "Recoger la baraja completa por ganar desafíos y abofetear patrones elegibles.",
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "Jugador 1 · Voltear una carta\nVoltear la primera carta para iniciar el montón común.",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "Jugador 2 · Voltear una carta\nEl siguiente giro añade una segunda carta. Compare el nuevo rango con el que está debajo de ella.",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "Jugador 2 · Voltear una carta\nVoltear de nuevo. Compruebe tanto filas adyacentes y posibles patrones de sándwich.",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "Jugador 1 · Golpear el montón\nAbofetea ahora que el patrón califica. Una bofetada correcta recoge la pila."
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "Jugador 2 · Golpear el montón\nLa pila rival quedará vacía, sin cartas que voltear. Ganará el jugador 2."
     },
     "fr": {
       "Collect the full deck by winning challenges and slapping eligible patterns.": "Recueillir le jeu complet en gagnant des défis et en giflant les modèles admissibles.",
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "Joueur 1 · Retourner une carte\nDépliez la première carte pour démarrer la pile commune.",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "Joueur 2 · Retourner une carte\nLe prochain tour ajoute une deuxième carte. Comparez le nouveau rang avec celui qui est en dessous.",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "Joueur 2 · Retourner une carte\nRepliez-vous. Vérifiez les rangs adjacents et les patrons de sandwich possibles.",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "Joueur 1 · Taper la pile\nSlap maintenant que le modèle se qualifie. Une bonne gifle recueille la pile."
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "Joueur 2 · Taper la pile\nLe paquet de l’adversaire sera vide, sans autre carte à retourner. Le joueur 2 remportera la partie."
     },
     "hi": {
       "Collect the full deck by winning challenges and slapping eligible patterns.": "चुनौतियों को जीतने और योग्य पैटर्न को कम करने के माध्यम से पूरे डेक को इकट्ठा करें।",
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "खिलाड़ी 1 · एक पत्ता पलटें\nसामान्य पैल शुरू करने के लिए पहली कार्ड को फ्लैट करें।",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "खिलाड़ी 2 · एक पत्ता पलटें\nअगला फ्लिप एक दूसरा कार्ड जोड़ता है। नए रैंक को इसके नीचे के रैंक के साथ तुलना करें।",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "खिलाड़ी 2 · एक पत्ता पलटें\nफिर से फ्लिप दोनों पड़ोसी रैंकों और संभावित सैंडविच पैटर्न की जांच करें।",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "खिलाड़ी 1 · ढेर पर थपकी दें\nअब आराम करें कि पैटर्न योग्य है। एक सही स्लैप बैल को इकट्ठा करता है।"
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "खिलाड़ी 2 · ढेर पर थपकी दें\nप्रतिद्वंद्वी की गड्डी खाली हो जाएगी और पलटने के लिए कोई पत्ता नहीं बचेगा। खिलाड़ी 2 जीतेगा।"
     },
     "pt": {
       "Collect the full deck by winning challenges and slapping eligible patterns.": "Recolha o deck completo, ganhando desafios e batendo padrões elegíveis.",
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "Jogador 1 · Virar uma carta\nVire a primeira carta para iniciar a pilha comum.",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "Jogador 2 · Virar uma carta\nA próxima flip adiciona um segundo cartão. Compare o novo ranking com o abaixo dele.",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "Jogador 2 · Virar uma carta\nVolte novamente. Verifique as duas fileiras adjacentes e possíveis padrões de sanduíche.",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "Jogador 1 · Bater no monte\nAgora que o padrão se qualifica. Um tapa correto recolhe a pilha."
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "Jogador 2 · Bater no monte\nO monte adversário ficará vazio, sem carta para virar. O jogador 2 vencerá."
     },
     "zh": {
       "Collect the full deck by winning challenges and slapping eligible patterns.": "赢得挑战并按下符合标准的模式,",
       "Player 1 · Flip a card\nFlip the first card to start the common pile.": "玩家 1 · 翻一张牌\n翻转第一个牌开始公用堆放。",
       "Player 2 · Flip a card\nThe next flip adds a second card. Compare the new rank with the one beneath it.": "玩家 2 · 翻一张牌\n下一页的翻转会添加第二张卡。 比较新级别和下级的级别 。",
       "Player 2 · Flip a card\nFlip again. Check both adjacent ranks and possible sandwich patterns.": "玩家 2 · 翻一张牌\n再翻转一次检查相邻军衔和可能的三明治模式",
-      "Player 1 · Slap the pile\nSlap now that the pattern qualifies. A correct slap collects the pile.": "玩家 1 · 拍牌堆\n现在该模式符合条件了正确的一巴掌收集了堆积物。"
+      "Player 2 · Slap the pile\nThe opponent’s stack will be empty, with no card left to turn over. Player 2 will win.": "玩家 2 · 拍牌堆\n对手的牌堆将空掉，无牌可翻。 玩家2将获胜。"
     }
   }
 }

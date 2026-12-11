@@ -1168,7 +1168,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "Las rojas unen el lado izquierdo del tablero con el derecho; las azules unen la parte superior con la inferior.",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "Jugador 1 · Puente de A2 a C2. Rojo inicia un enlace desde el borde izquierdo. Extender desde un borde hace que cada nueva conexión cuente hacia el cruce.",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "Jugador 2 · Puente de D1 a D3. Azul se construye desde el borde superior. Un puente no puede cruzar un puente rival, por lo que las dos rutas compiten por el espacio.",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Jugador 1 · Puente de C4 a E4. Gana el primer jugador que complete una cadena ininterrumpida entre sus dos lados."
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Jugador 1 · Puente de C4 a E4. Gana el primer jugador que complete una cadena ininterrumpida entre sus dos lados.",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "Colocar el enlace entre las dos clavijas. Completará una ruta ininterrumpida entre los dos bordes de destino. Jugador 2 ganará."
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1215,7 +1216,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "Le Rouge relie le côté gauche du plateau au côté droit ; le Bleu relie le haut au bas.",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "Joueur 1 · Pont de A2 à C2. Le rouge commence un lien depuis le bord gauche. L'extension d'un bord fait compter chaque nouvelle connexion vers le croisement.",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "Joueur 2 · Pont de D1 à D3. Un pont ne peut traverser un pont rival, de sorte que les deux routes rivalisent pour l'espace.",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Joueur 1 · Pont de C4 à E4. Le premier joueur à compléter une chaîne ininterrompue entre ses deux côtés gagne."
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Joueur 1 · Pont de C4 à E4. Le premier joueur à compléter une chaîne ininterrompue entre ses deux côtés gagne.",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "Relier les deux pigs. Il complétera une route ininterrompue entre les deux bords de la cible. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1262,7 +1264,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "Rot verbindet die linke Brettseite mit der rechten; Blau verbindet die obere mit der unteren.",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "Spieler 1 · Brücke von A2 nach C2. Rot startet einen Link vom linken Rand. Ausdehnen von einer Kante macht jede neue Verbindung in Richtung der Kreuzung zählen.",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "Spieler 2 · Brücke von D1 nach D3. Blau baut sich von der Spitze. Eine Brücke kann keine rivalisierende Brücke überqueren, so dass die beiden Routen um den Weltraum konkurrieren.",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Spieler 1 · Brücke von C4 nach E4. Wer zuerst eine ununterbrochene Kette zwischen seinen beiden Seiten vollendet, gewinnt."
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Spieler 1 · Brücke von C4 nach E4. Wer zuerst eine ununterbrochene Kette zwischen seinen beiden Seiten vollendet, gewinnt.",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "Legen Sie die Verbindung zwischen den beiden Pflöcken. Es wird eine ununterbrochene Route zwischen den beiden Zielkanten. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1309,7 +1312,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "O Vermelho liga o lado esquerdo do tabuleiro ao direito; o Azul liga o topo à base.",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "Jogador 1 · Ponte de A2 a C2. Vermelho inicia um link da borda esquerda. Extender de uma borda faz com que cada nova conexão conte para a travessia.",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "Jogador 2 · Ponte de D1 a D3. O azul se constrói da borda superior. Uma ponte não pode atravessar uma ponte rival, por isso as duas rotas competem pelo espaço.",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Jogador 1 · Ponte de C4 a E4. Vence o primeiro jogador que completar uma cadeia ininterrupta entre os seus dois lados."
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "Jogador 1 · Ponte de C4 a E4. Vence o primeiro jogador que completar uma cadeia ininterrupta entre os seus dois lados.",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "Coloque a ligação entre os dois pinos. Ele irá completar uma rota ininterrupta entre as duas bordas de alvo. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1356,7 +1360,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "红方将棋盘左侧与右侧相连；蓝方将棋盘上侧与下侧相连。",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "玩家 1 · 从 A2 到 C2 的桥. 红色从左边缘开始连接。 从边缘延伸后, 每一个新连接都会计数到交叉口 。",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "玩家 2 · 从 D1 到 D3 的桥. 蓝线从顶端建起,桥梁无法跨越对立桥梁,因此两条路都争空间。",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "玩家 1 · 从 C4 到 E4 的桥. 率先在自己两侧之间完成一条不间断链条的玩家获胜。"
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "玩家 1 · 从 C4 到 E4 的桥. 率先在自己两侧之间完成一条不间断链条的玩家获胜。",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "平铺两个钉线之间的连接。 它将在两个目标边缘之间完成一条不间断的路径。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1403,7 +1408,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "लाल बोर्ड के बाएँ किनारे को दाएँ किनारे से जोड़ता है; नीला ऊपर को नीचे से जोड़ता है।",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "खिलाड़ी 1 · A2 से C2 तक पुल. लाल बाएँ किनारे से लिंक शुरू होता है. एक किनारे से प्रत्येक नया कनेक्शन पार की ओर गिनता है.",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "खिलाड़ी 2 · D1 से D3 तक पुल. एक पुल एक विरोधी पुल को पार नहीं कर सकता, इसलिए दोनों रास्ते अंतरिक्ष के लिए संघर्ष करते हैं ।",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "खिलाड़ी 1 · C4 से E4 तक पुल. जो खिलाड़ी सबसे पहले अपने दो किनारों के बीच अटूट शृंखला पूरी करता है, वह जीतता है।"
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "खिलाड़ी 1 · C4 से E4 तक पुल. जो खिलाड़ी सबसे पहले अपने दो किनारों के बीच अटूट शृंखला पूरी करता है, वह जीतता है।",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "दो खंड़ों के बीच लिंक ले लो. यह दो लक्ष्य किनारों के बीच एक अप्रत मार्ग पूरा होगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1450,7 +1456,8 @@
         "Red links the left side of the board to the right side; Blue links the top to the bottom.": "يربط الأحمر الجانب الأيسر من اللوحة بالجانب الأيمن؛ ويربط الأزرق الأعلى بالأسفل.",
         "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.": "اللاعب 1 · جسر من A2 إلى C2. الأحمر يبدأ وصلة من الحافة اليسرى. تمديد من حافة يجعل كل اتصال جديد العد نحو المعبر.",
         "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.": "اللاعب 2 · جسر من D1 إلى D3. الأزرق يبني من الحافة العليا. لا يمكن للجسر عبور جسر منافس ، لذلك يتنافس المساران على الفضاء.",
-        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "اللاعب 1 · جسر من C4 إلى E4. يفوز أول لاعب يكمل سلسلة غير منقطعة بين جانبيه."
+        "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.": "اللاعب 1 · جسر من C4 إلى E4. يفوز أول لاعب يكمل سلسلة غير منقطعة بين جانبيه.",
+        "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win.": "ضع الرابط بين أوتاد اثنين. وسوف يكمل مسار دون انقطاع بين حواف الهدف اثنين. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "Bridg-It",
@@ -1591,22 +1598,158 @@
         "text": "Red links the left side of the board to the right side; Blue links the top to the bottom."
       },
       {
-        "text": "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing.",
         "move": {
           "edge": 0
-        }
+        },
+        "text": "Player 1 · Bridge from A2 to C2. Red starts a link from the left edge. Extending from an edge makes each new connection count toward the crossing."
       },
       {
-        "text": "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space.",
         "move": {
           "edge": 50
+        },
+        "text": "Player 2 · Bridge from D1 to D3. Blue builds down from the top edge. A bridge cannot cross a rival bridge, so the two routes compete for space."
+      },
+      {
+        "move": {
+          "edge": 6
+        },
+        "text": "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins."
+      },
+      {
+        "move": {
+          "edge": 56
         }
       },
       {
-        "text": "Player 1 · Bridge from C4 to E4. The first player to complete an unbroken chain between their two sides wins.",
         "move": {
-          "edge": 6
+          "edge": 12
         }
+      },
+      {
+        "move": {
+          "edge": 62
+        }
+      },
+      {
+        "move": {
+          "edge": 18
+        }
+      },
+      {
+        "move": {
+          "edge": 68
+        }
+      },
+      {
+        "move": {
+          "edge": 24
+        }
+      },
+      {
+        "move": {
+          "edge": 51
+        }
+      },
+      {
+        "move": {
+          "edge": 5
+        }
+      },
+      {
+        "move": {
+          "edge": 83
+        }
+      },
+      {
+        "move": {
+          "edge": 11
+        }
+      },
+      {
+        "move": {
+          "edge": 88
+        }
+      },
+      {
+        "move": {
+          "edge": 17
+        }
+      },
+      {
+        "move": {
+          "edge": 93
+        }
+      },
+      {
+        "move": {
+          "edge": 23
+        }
+      },
+      {
+        "move": {
+          "edge": 59
+        }
+      },
+      {
+        "move": {
+          "edge": 15
+        }
+      },
+      {
+        "move": {
+          "edge": 65
+        }
+      },
+      {
+        "move": {
+          "edge": 21
+        }
+      },
+      {
+        "move": {
+          "edge": 71
+        }
+      },
+      {
+        "move": {
+          "edge": 20
+        }
+      },
+      {
+        "move": {
+          "edge": 91
+        }
+      },
+      {
+        "move": {
+          "edge": 32
+        }
+      },
+      {
+        "move": {
+          "edge": 87
+        }
+      },
+      {
+        "move": {
+          "edge": 34
+        }
+      },
+      {
+        "move": {
+          "edge": 57
+        }
+      },
+      {
+        "move": {
+          "edge": 3
+        }
+      },
+      {
+        "move": {
+          "edge": 80
+        },
+        "text": "Lay the link between the two pegs. It will complete an uninterrupted route between the two target edges. Player 2 will win."
       }
     ]
   }

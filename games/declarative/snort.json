@@ -947,7 +947,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "ضع دون مجاورة لون الخصم واتركه بلا تحرك قانوني.",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "اللاعب 1 · ضع قطعة في B2. المطالبة مربع مفتوح لتحديد لونك. لم يعد من الممكن المطالبة بالجيران المتعامدين من قبل اللون المقابل.",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "اللاعب 2 · ضع قطعة في D2. مكان خارج حي الخصم المقيد. يمكن لكل وضع قانوني تقليص المنطقة التي لا يزال بإمكان المنافس استخدامها.",
-        "Player 1 · Place at C4. Choose an empty cell.": "اللاعب 1 · ضع قطعة في C4. اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك."
+        "Player 1 · Place at C4. Choose an empty cell.": "اللاعب 1 · ضع قطعة في C4. اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك.",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "المطالبة مربع لإغلاق الخيارات المتبقية. لاعب 2 لن يكون لها مربع قانوني اليسار. لاعب 1 سيفوز."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -980,7 +981,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Setze ohne Kontakt zur Gegenfarbe und lasse keinen gegnerischen Zug übrig.",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Spieler 1 · Auf B2 setzen. Anspruch auf ein offenes Quadrat, um Ihre Farbe zu etablieren. Orthogonale Nachbarn können nicht mehr durch die gegnerische Farbe beansprucht werden.",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Spieler 2 · Auf D2 setzen. Platz jenseits der Gegner eingeschränkt Nachbarschaft. Jede legale Platzierung kann schrumpfen das Gebiet, das der Rivale noch verwenden kann.",
-        "Player 1 · Place at C4. Choose an empty cell.": "Spieler 1 · Auf C4 setzen. Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein."
+        "Player 1 · Place at C4. Choose an empty cell.": "Spieler 1 · Auf C4 setzen. Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein.",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "Beanspruchen Sie das Quadrat, um die restlichen Optionen zu schließen. Spieler 2 hat kein rechtliches Quadrat mehr. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -1013,7 +1015,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Coloca piezas sin tocar el color rival y déjalo sin movimientos.",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Jugador 1 · Colocar en B2. Reclama un cuadrado abierto para establecer tu color. Los vecinos ortogonales ya no pueden ser reclamados por el color opuesto.",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Jugador 2 · Colocar en D2. Lugar más allá del barrio restringido del oponente. Cada ubicación legal puede reducir el área que el rival todavía puede utilizar.",
-        "Player 1 · Place at C4. Choose an empty cell.": "Jugador 1 · Colocar en C4. Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color."
+        "Player 1 · Place at C4. Choose an empty cell.": "Jugador 1 · Colocar en C4. Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color.",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "Reclama el cuadrado para cerrar las opciones restantes. El jugador 2 no tendrá plaza legal. El jugador 1 ganará."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -1046,7 +1049,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Pose sans toucher la couleur adverse et prive ton rival de coups.",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Joueur 1 · Poser en B2. Réclamez un carré ouvert pour établir votre couleur. Les voisins orthogonaux ne peuvent plus être revendiqués par la couleur adverse.",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Joueur 2 · Poser en D2. Place au-delà du quartier restreint de l'adversaire. Chaque placement légal peut réduire la zone que le rival peut encore utiliser.",
-        "Player 1 · Place at C4. Choose an empty cell.": "Joueur 1 · Poser en C4. Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine."
+        "Player 1 · Place at C4. Choose an empty cell.": "Joueur 1 · Poser en C4. Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine.",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "Réclamez le carré pour fermer les options restantes. Le joueur 2 n'aura plus de carré légal. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -1079,7 +1083,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "विरोधी रंग से किनारा साझा किए बिना मोहरा रखें और उसकी चालें रोकें।",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "खिलाड़ी 1 · B2 पर रखें. अपने रंग को स्थापित करने के लिए खुले वर्ग की पुष्टि करें ।",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "खिलाड़ी 2 · D2 पर रखें. विरोधी के सीमित पड़ोस से बाहर स्थान ।",
-        "Player 1 · Place at C4. Choose an empty cell.": "खिलाड़ी 1 · C4 पर रखें. खाली खाना चुनें।"
+        "Player 1 · Place at C4. Choose an empty cell.": "खिलाड़ी 1 · C4 पर रखें. खाली खाना चुनें।",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "शेष विकल्पों को बंद करने के लिए वर्ग को इंगित करें. खिलाड़ी 2 में कोई वैध वर्ग नहीं रहेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -1112,7 +1117,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Coloque sem tocar a cor rival e deixe o oponente sem jogadas.",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Jogador 1 · Colocar em B2. Reclamar um quadrado aberto para estabelecer a sua cor. Vizinhos ortogonais não podem mais ser reivindicados pela cor oposta.",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Jogador 2 · Colocar em D2. Lugar além do adversário bairro restrito. Cada colocação legal pode encolher a área que o rival ainda pode usar.",
-        "Player 1 · Place at C4. Choose an empty cell.": "Jogador 1 · Colocar em C4. Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha."
+        "Player 1 · Place at C4. Choose an empty cell.": "Jogador 1 · Colocar em C4. Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha.",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "Reclamar o quadrado para fechar as opções restantes. O jogador 2 não terá quadrado legal. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -1145,7 +1151,8 @@
         "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "放子时不可与对手颜色共边，让对手无棋可下即可获胜。",
         "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "玩家 1 · 在 B2 落子. 要求开立方形以证实您的颜色。 正正统邻居不能再被对立的颜色所要求。",
         "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "玩家 2 · 在 D2 落子. 位于对手限制的街区之外。 每一个合法位置都可以缩小对手仍然可以使用的地区。",
-        "Player 1 · Place at C4. Choose an empty cell.": "玩家 1 · 在 C4 落子. 选择空格，不可与对手颜色共边；可以与自己的颜色相邻。"
+        "Player 1 · Place at C4. Choose an empty cell.": "玩家 1 · 在 C4 落子. 选择空格，不可与对手颜色共边；可以与自己的颜色相邻。",
+        "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win.": "要求广场关闭剩余选项 。 玩家 2 将没有合法的方块了 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -1175,22 +1182,83 @@
         "text": "Place pieces without touching the opposing color; leave your rival with no legal move to win."
       },
       {
-        "text": "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.",
         "move": {
           "cell": 6
-        }
+        },
+        "text": "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color."
       },
       {
-        "text": "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.",
         "move": {
           "cell": 8
+        },
+        "text": "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use."
+      },
+      {
+        "move": {
+          "cell": 17
+        },
+        "text": "Player 1 · Place at C4. Choose an empty cell."
+      },
+      {
+        "move": {
+          "cell": 10
         }
       },
       {
-        "text": "Player 1 · Place at C4. Choose an empty cell.",
         "move": {
-          "cell": 17
+          "cell": 14
         }
+      },
+      {
+        "move": {
+          "cell": 21
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        },
+        "text": "Claim the square to close the remaining options. Player 2 will have no legal square left. Player 1 will win."
       }
     ]
   }

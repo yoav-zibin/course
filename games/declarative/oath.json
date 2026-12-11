@@ -10548,7 +10548,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "اللاعب 1 · احشد. يحشد المستشار حِرَباً لتستولي على المواقع وتدافع عما يسيطر عليه.",
         "Player 1 · ready. Card names explain every power.": "اللاعب 1 · أكد. افحص العهد والدور.أنفق المؤن للإجراءات ثم استرح.الأسماء تشرح القدرات كاملة.",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "اللاعب 1 · احشد بطاقة · أقواس طويلة. دفع حظوة واحدة إلى الأقواس الطويلة وإنفاق مؤونة واحدة يمنحان المستشار وحدتين، فيرتفع جيشه من ثلاث إلى خمس.",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "اللاعب 1 · استرح · أنهِ الأفعال. افحص العهد والدور.أنفق المؤن للإجراءات ثم استرح.الأسماء تشرح القدرات كاملة."
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "إنهاء الدورة بعد الجولة النهائية. سوف يذهب النصر المسجل إلى المستشار في المقعد الأول. لاعب 1 سيفوز."
       },
       "client_strings": {
         "add_term": "أضف تحويلاً",
@@ -10617,7 +10617,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "Spieler 1 · ausheben. Der Kanzler hebt Truppen aus, um Orte zu erobern und bereits beherrschte Orte zu verteidigen.",
         "Player 1 · ready. Card names explain every power.": "Spieler 1 · bestätigen. Kartennamen erklären Fähigkeiten.",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "Spieler 1 · ausheben Karte · Langbögen. Ein Gunstpunkt bei den Langbögen und ein Vorrat bringen dem Kanzler zwei Truppen. Seine Armee wächst von drei auf fünf.",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "Spieler 1 · Rasten · Aktionen beenden. Vorrat für Aktionen ausgeben,dann Rasten."
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "Beenden Sie die Sitzung nach der letzten Runde. Der aufgezeichnete Sieg geht an den Kanzler in Sitz eins. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "add_term": "Übertragung hinzufügen",
@@ -10686,7 +10686,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "Jugador 1 · recluta. El Canciller recluta porque las tropas pueden conquistar lugares y defender los que ya gobierna.",
         "Player 1 · ready. Card names explain every power.": "Jugador 1 · confirmar. Los nombres explican poderes.",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "Jugador 1 · recluta carta · Arcos largos. Pagar un Favor a Arcos largos y gastar un Suministro da dos tropas al Canciller. Su ejército pasa de tres a cinco.",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "Jugador 1 · Descansar · terminar acciones. Gasta suministro en acciones,después Descansa."
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "Finalizar la sesión después de la ronda final. La victoria registrada irá al Canciller en el asiento uno. Jugador 1 ganará."
       },
       "client_strings": {
         "add_term": "Añadir transferencia",
@@ -10755,7 +10755,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "Joueur 1 · recrutez. Le Chancelier recrute des troupes pour conquérir des sites et défendre ceux qu’il gouverne déjà.",
         "Player 1 · ready. Card names explain every power.": "Joueur 1 · confirmer. Les noms expliquent les pouvoirs.",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "Joueur 1 · recrutez carte · Arcs longs. Un Soutien payé aux Arcs longs et un Ravitaillement dépensé procurent deux troupes au Chancelier. Son armée passe de trois à cinq.",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "Joueur 1 · Repos · terminer les actions. Dépensez le ravitaillement,puis Repos."
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "Terminer la séance après le dernier tour. La victoire enregistrée ira au chancelier en première place. Le joueur 1 va gagner."
       },
       "client_strings": {
         "add_term": "Ajouter un transfert",
@@ -10824,7 +10824,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "खिलाड़ी 1 · भर्ती करें. चांसलर सैनिक जुटाता है ताकि नए स्थलों के लिए अभियान चला सके और अपने स्थलों की रक्षा करे।",
         "Player 1 · ready. Card names explain every power.": "खिलाड़ी 1 · पुष्टि करें. नाम से पूरी शक्ति देखें।",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "खिलाड़ी 1 · भर्ती करें पत्ता · लंबे धनुष. लंबे धनुष को एक कृपा और एक आपूर्ति खर्च करने से चांसलर को दो सैनिक मिलते हैं। उसकी सेना तीन से पाँच हो जाती है।",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "खिलाड़ी 1 · विश्राम करें · क्रियाएँ समाप्त करें. रसद से क्रिया,फिर विश्राम।"
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "अंतिम दौर के बाद सत्र पूरा करें. अ-स्थापन की जीत सीट पर जा होगी. 1 खिलाड़ी जीते."
       },
       "client_strings": {
         "add_term": "हस्तांतरण जोड़ें",
@@ -10893,7 +10893,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "Jogador 1 · recruta. O Chanceler recruta tropas para conquistar locais e defender os que já governa.",
         "Player 1 · ready. Card names explain every power.": "Jogador 1 · confirmar. Nomes explicam poderes.",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "Jogador 1 · recruta carta · Arcos longos. Pagar um Favor aos Arcos Longos e gastar um Suprimento dá duas tropas ao Chanceler. Seu exército passa de três para cinco.",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "Jogador 1 · Descansar · encerrar ações. Gasta provisões em ações,depois Descansa."
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "Termine a sessão depois da rodada final. A vitória gravada irá para o Chanceler no lugar um. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "add_term": "Adicionar transferência",
@@ -10962,7 +10962,7 @@
         "Player 1 · muster. The Chancellor musters because warbands can campaign for sites and defend the ones already ruled.": "玩家 1 · 征召. 首相征召部队，为争夺新地点和守住现有领地做准备。",
         "Player 1 · ready. Card names explain every power.": "玩家 1 · 确认. 查看誓言和身份，花补给行动，再休息。点牌名查看完整能力。",
         "Player 1 · muster card · Longbows. Paying one Favor to Longbows and spending one Supply brings two warbands to the Chancellor. The army grows from three to five.": "玩家 1 · 征召 牌 · 长弓. 向长弓支付一点恩惠并花费一点补给，首相获得两支部队，兵力从三增至五。",
-        "Player 1 · Rest · end actions. Spend Supply on actions, then Rest.": "玩家 1 · 休整 · 结束行动. 查看誓言和身份，花补给行动，再休息。点牌名查看完整能力。"
+        "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win.": "最后一轮比赛结束后结束比赛。 胜利纪录将交给第一席的总理。 玩家一将获胜。"
       },
       "client_strings": {
         "add_term": "添加转移",
@@ -11214,8 +11214,919 @@
       {
         "move": {
           "type": "rest"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "delegate_action"
+        }
+      },
+      {
+        "move": {
+          "type": "choose_oath",
+          "goal": "people"
+        }
+      },
+      {
+        "move": {
+          "type": "build_edifice",
+          "site": 0,
+          "card": 4,
+          "edifice": 199
+        }
+      },
+      {
+        "move": {
+          "type": "chronicle_suit",
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "type": "refill_relic",
+          "site": 1
+        }
+      },
+      {
+        "move": {
+          "type": "finish_session"
         },
-        "text": "Player 1 · Rest · end actions. Spend Supply on actions, then Rest."
+        "text": "Finish the session after the final round. The recorded victory will go to the Chancellor in seat one. Player 1 will win."
       }
     ]
   }

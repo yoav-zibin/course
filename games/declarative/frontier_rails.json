@@ -2541,7 +2541,8 @@
         "Connect them all first and make your rivals pay.": "Conéctalas antes que nadie y haz pagar a tus rivales.",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "Jugador 1 · Naranja 3. Elija un cruce para el marcador de salida. Empezando cerca de una de sus ciudades ocultas acorta la ruta que necesita construir.",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "Jugador 2 · Amarilla 5. El siguiente jugador elige un cruce diferente. La pista será compartida, aunque los destinos que cada jugador necesita sean privados.",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Jugador 1 · Construir de Cruce 4, 8 a Naranja 3 · Coste 1. En cada turno construye 2 puntos de vía: el llano cuesta 1; las montañas y los ríos, 2."
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Jugador 1 · Construir de Cruce 4, 8 a Naranja 3 · Coste 1. En cada turno construye 2 puntos de vía: el llano cuesta 1; las montañas y los ríos, 2.",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "Construye el último segmento del ferrocarril. Después de los costos, las rutas terminarán en 13 y menos siete puntos. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Rieles de la Frontera",
@@ -2614,7 +2615,8 @@
         "Connect them all first and make your rivals pay.": "Reliez-les toutes en premier et faites payer vos rivaux.",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "Joueur 1 · Orange 3. Choisissez une jonction pour le marqueur de départ. En commençant près d'une de vos villes cachées raccourcit le parcours que vous devez construire.",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "Joueur 2 · Jaune 5. Le prochain joueur choisit une jonction différente. La piste sera partagée, même si les destinations dont chaque joueur a besoin sont privées.",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Joueur 1 · Relier Jonction 4, 8 à Orange 3 · Coût 1. À chaque tour, construisez 2 points de voie : la plaine coûte 1, les montagnes et les rivières 2."
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Joueur 1 · Relier Jonction 4, 8 à Orange 3 · Coût 1. À chaque tour, construisez 2 points de voie : la plaine coûte 1, les montagnes et les rivières 2.",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "Construisez le dernier segment ferroviaire. Après les coûts, les routes finiront avec 13 et moins sept points. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Rails de la Frontière",
@@ -2687,7 +2689,8 @@
         "Connect them all first and make your rivals pay.": "Verbinde sie als Erster und lass deine Gegner zahlen.",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "Spieler 1 · Orange 3. Wählen Sie eine Kreuzung für die Startmarkierung. Ab in der Nähe einer Ihrer versteckten Städte verkürzt die Route, die Sie bauen müssen.",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "Spieler 2 · Gelb 5. Der nächste Spieler wählt eine andere Kreuzung. Track wird geteilt, obwohl die Ziele jeder Spieler braucht, sind privat.",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Spieler 1 · Knoten 4, 8 mit Orange 3 verbinden · Kosten 1. Baue in jedem Zug Gleise für 2 Punkte: Flachland kostet 1, Berge und Flüsse 2."
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Spieler 1 · Knoten 4, 8 mit Orange 3 verbinden · Kosten 1. Baue in jedem Zug Gleise für 2 Punkte: Flachland kostet 1, Berge und Flüsse 2.",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "Bauen Sie das letzte Schienensegment. Nach Kosten, die Routen werden auf 13 und minus sieben Punkte. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Grenzland-Schienen",
@@ -2760,7 +2763,8 @@
         "Connect them all first and make your rivals pay.": "Ligue todas primeiro e faça seus rivais pagarem.",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "Jogador 1 · Laranja 3. Escolha uma junção para o marcador de partida. Começando perto de uma das suas cidades ocultas encurta a rota que você precisa construir.",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "Jogador 2 · Amarela 5. O próximo jogador escolhe uma junção diferente. A faixa será compartilhada, mesmo que os destinos que cada jogador necessita sejam privados.",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Jogador 1 · Ligar Cruzamento 4, 8 a Laranja 3 · Custo 1. A cada turno construa 2 pontos de trilho: planície custa 1; montanhas e rios custam 2."
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "Jogador 1 · Ligar Cruzamento 4, 8 a Laranja 3 · Custo 1. A cada turno construa 2 pontos de trilho: planície custa 1; montanhas e rios custam 2.",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "Construa o último segmento ferroviário. Depois dos custos, as rotas vão terminar em 13 e menos sete pontos. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Trilhos da Fronteira",
@@ -2833,7 +2837,8 @@
         "Connect them all first and make your rivals pay.": "率先把它们全部连通，让对手付出代价。",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "玩家 1 · 橙3. 选择起始标记的连接点。 从您隐藏的城市之一附近开始缩短您需要建造的路线 。",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "玩家 2 · 黄5. 下一个玩家选择不同的连接点。 音轨将被共享, 即使每个玩家需要的目的地都是私人的 。",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "玩家 1 · 铺设 交汇点 4，8 至 橙3 · 花费 1. 每回合建造 2 分的铁轨：平原花费 1，山脉和河流花费 2。"
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "玩家 1 · 铺设 交汇点 4，8 至 橙3 · 花费 1. 每回合建造 2 分的铁轨：平原花费 1，山脉和河流花费 2。",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "构建最后的铁路段。 成本后, 路线将在13点到负7点完成 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "边疆铁路",
@@ -2906,7 +2911,8 @@
         "Connect them all first and make your rivals pay.": "सबसे पहले सब जोड़िए और विरोधियों से कीमत वसूलिए।",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "खिलाड़ी 1 · नारंगी 3. मार्कर शुरू करने के लिए एक नाव चुनें. अपने एक छिपाये शहरों के पास शुरू करने के लिए आप जिस रास्ते को कम करना चाहते हैं उसे कम कर देते हैं.",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "खिलाड़ी 2 · पीला 5. अगला खिलाड़ी एक भिन्न झुण्ड चुनता है. ट्रैक साझा किया जाएगा, भले ही प्रत्येक खिलाड़ी को गंतव्य की आवश्यकता है.",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "खिलाड़ी 1 · जंक्शन 4, 8 से नारंगी 3 तक पटरी बनाएँ · लागत 1. हर बारी में 2 अंक की पटरी बनाइए: मैदान 1 का, पहाड़ और नदियाँ 2 की।"
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "खिलाड़ी 1 · जंक्शन 4, 8 से नारंगी 3 तक पटरी बनाएँ · लागत 1. हर बारी में 2 अंक की पटरी बनाइए: मैदान 1 का, पहाड़ और नदियाँ 2 की।",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "पिछली ट्रेन खंड का निर्माण कीजिए ।"
       },
       "client_strings": {
         "title": "सरहदी रेल",
@@ -2979,7 +2985,8 @@
         "Connect them all first and make your rivals pay.": "اربطها كلها أولًا واجعل منافسيك يدفعون الثمن.",
         "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.": "اللاعب 1 · البرتقالية 3. اختر تقاطعًا لعلامة البدء. البدء بالقرب من إحدى مدنك المخفية يقصر الطريق الذي تحتاج إلى بنائه.",
         "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.": "اللاعب 2 · الصفراء 5. يختار اللاعب التالي تقاطعًا مختلفًا. سيتم مشاركة المسار ، على الرغم من أن الوجهات التي يحتاجها كل لاعب خاصة.",
-        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "اللاعب 1 · ابنِ من تقاطع 4، 8 إلى البرتقالية 3 · التكلفة 1. ابنِ في كل دور سككًا بقيمة نقطتين: السهل يكلّف 1، والجبال والأنهار 2."
+        "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.": "اللاعب 1 · ابنِ من تقاطع 4، 8 إلى البرتقالية 3 · التكلفة 1. ابنِ في كل دور سككًا بقيمة نقطتين: السهل يكلّف 1، والجبال والأنهار 2.",
+        "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win.": "بناء الجزء الأخير من السكك الحديدية. بعد التكاليف ، ستنتهي الطرق على 13 وناقص سبع نقاط. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "سكك الحدود",
@@ -3410,22 +3417,348 @@
         "text": "Connect them all first and make your rivals pay."
       },
       {
-        "text": "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build.",
+        "move": {
+          "start": 67
+        },
+        "text": "Player 1 · Orange 3. Choose a junction for the starting marker. Starting near one of your hidden cities shortens the route you need to build."
+      },
+      {
+        "move": {
+          "start": 33
+        },
+        "text": "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private."
+      },
+      {
+        "move": {
+          "edge": 132
+        },
+        "text": "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2."
+      },
+      {
+        "move": {
+          "edge": 91
+        }
+      },
+      {
+        "move": {
+          "edge": 34
+        }
+      },
+      {
+        "move": {
+          "edge": 29
+        }
+      },
+      {
+        "move": {
+          "edge": 51
+        }
+      },
+      {
+        "move": {
+          "edge": 22
+        }
+      },
+      {
+        "move": {
+          "edge": 75
+        }
+      },
+      {
+        "move": {
+          "edge": 2
+        }
+      },
+      {
+        "move": {
+          "edge": 175
+        }
+      },
+      {
+        "move": {
+          "edge": 219
+        }
+      },
+      {
+        "move": {
+          "edge": 77
+        }
+      },
+      {
+        "move": {
+          "edge": 116
+        }
+      },
+      {
+        "move": {
+          "edge": 262
+        }
+      },
+      {
+        "move": {
+          "edge": 302
+        }
+      },
+      {
+        "move": {
+          "edge": 79
+        }
+      },
+      {
+        "move": {
+          "edge": 4
+        }
+      },
+      {
+        "move": {
+          "edge": 339
+        }
+      },
+      {
+        "move": {
+          "edge": 372
+        }
+      },
+      {
+        "move": {
+          "edge": 113
+        }
+      },
+      {
+        "move": {
+          "edge": 3
+        }
+      },
+      {
+        "move": {
+          "edge": 128
+        }
+      },
+      {
+        "move": {
+          "edge": 80
+        }
+      },
+      {
+        "move": {
+          "edge": 72
+        }
+      },
+      {
+        "move": {
+          "edge": 125
+        }
+      },
+      {
+        "move": {
+          "edge": 36
+        }
+      },
+      {
+        "move": {
+          "edge": 39
+        }
+      },
+      {
+        "move": {
+          "edge": 122
+        }
+      },
+      {
+        "move": {
+          "edge": 114
+        }
+      },
+      {
+        "move": {
+          "edge": 131
+        }
+      },
+      {
+        "move": {
+          "edge": 157
+        }
+      },
+      {
+        "move": {
+          "edge": 199
+        }
+      },
+      {
+        "move": {
+          "edge": 204
+        }
+      },
+      {
+        "move": {
+          "start": 41
+        }
+      },
+      {
         "move": {
           "start": 67
         }
       },
       {
-        "text": "Player 2 · Yellow 5. The next player chooses a different junction. Track will be shared, even though the destinations each player needs are private.",
         "move": {
-          "start": 33
+          "edge": 58
         }
       },
       {
-        "text": "Player 1 · Build Junction 4, 8 to Orange 3 · Cost 1. Each turn build 2 points of track: plains cost 1, mountains and rivers cost 2.",
+        "move": {
+          "end": true
+        }
+      },
+      {
         "move": {
           "edge": 132
         }
+      },
+      {
+        "move": {
+          "edge": 91
+        }
+      },
+      {
+        "move": {
+          "edge": 99
+        }
+      },
+      {
+        "move": {
+          "edge": 61
+        }
+      },
+      {
+        "move": {
+          "edge": 51
+        }
+      },
+      {
+        "move": {
+          "edge": 22
+        }
+      },
+      {
+        "move": {
+          "edge": 53
+        }
+      },
+      {
+        "move": {
+          "edge": 175
+        }
+      },
+      {
+        "move": {
+          "edge": 219
+        }
+      },
+      {
+        "move": {
+          "edge": 50
+        }
+      },
+      {
+        "move": {
+          "edge": 262
+        }
+      },
+      {
+        "move": {
+          "edge": 302
+        }
+      },
+      {
+        "move": {
+          "edge": 87
+        }
+      },
+      {
+        "move": {
+          "edge": 339
+        }
+      },
+      {
+        "move": {
+          "edge": 372
+        }
+      },
+      {
+        "move": {
+          "edge": 261
+        }
+      },
+      {
+        "move": {
+          "edge": 257
+        }
+      },
+      {
+        "move": {
+          "edge": 254
+        }
+      },
+      {
+        "move": {
+          "edge": 260
+        }
+      },
+      {
+        "move": {
+          "edge": 251
+        }
+      },
+      {
+        "move": {
+          "edge": 84
+        }
+      },
+      {
+        "move": {
+          "edge": 248
+        }
+      },
+      {
+        "move": {
+          "edge": 245
+        }
+      },
+      {
+        "move": {
+          "edge": 338
+        }
+      },
+      {
+        "move": {
+          "edge": 103
+        }
+      },
+      {
+        "move": {
+          "edge": 204
+        }
+      },
+      {
+        "move": {
+          "edge": 160
+        }
+      },
+      {
+        "move": {
+          "edge": 242
+        }
+      },
+      {
+        "move": {
+          "edge": 173
+        }
+      },
+      {
+        "move": {
+          "edge": 155
+        },
+        "text": "Build the last rail segment. After costs, the routes will finish on 13 and minus seven points. Player 1 will win."
       }
     ]
   }

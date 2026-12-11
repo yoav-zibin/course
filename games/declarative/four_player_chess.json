@@ -5231,7 +5231,8 @@
         "Eliminate both opposing armies to win.": "Gana el equipo que elimine ambos ejércitos rivales.",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "Jugador 1 · Seleccionar pieza en fila 13, columna 6 → Mover a fila 12, columna 6. Los asientos opuestos son compañeros.",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "Jugador 2 · Seleccionar pieza en fila 5, columna 2 → Mover a fila 5, columna 3. Avanzar acerca esta pieza a las casillas que ambos bandos quieren controlar.",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Jugador 3 · Seleccionar pieza en fila 2, columna 4 → Mover a fila 3, columna 4. Un jugador en jaque debe salir del jaque en su turno; si no tiene movimientos legales, su ejército queda eliminado."
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Jugador 3 · Seleccionar pieza en fila 2, columna 4 → Mover a fila 3, columna 4. Un jugador en jaque debe salir del jaque en su turno; si no tiene movimientos legales, su ejército queda eliminado.",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "Seleccionar pieza en fila 5, columna 14 → Mover a fila 4, columna 12. Tras 24 turnos en total, gana el equipo con más material. Esta jugada dará la victoria compartida a P1, P3."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -5334,7 +5335,8 @@
         "Eliminate both opposing armies to win.": "L’équipe qui élimine les deux armées adverses gagne.",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "Joueur 1 · Choisir la pièce en ligne 13, colonne 6 → Aller en ligne 12, colonne 6. Les sièges opposés sont coéquipiers.",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "Joueur 2 · Choisir la pièce en ligne 5, colonne 2 → Aller en ligne 5, colonne 3. En avançant, cette pièce se rapproche des cases que les deux camps veulent contrôler.",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Joueur 3 · Choisir la pièce en ligne 2, colonne 4 → Aller en ligne 3, colonne 4. Un joueur en échec doit sortir de l’échec à son tour ; s’il n’a aucun coup légal, son armée est éliminée."
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Joueur 3 · Choisir la pièce en ligne 2, colonne 4 → Aller en ligne 3, colonne 4. Un joueur en échec doit sortir de l’échec à son tour ; s’il n’a aucun coup légal, son armée est éliminée.",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "Choisir la pièce en ligne 5, colonne 14 → Aller en ligne 4, colonne 12. Après 24 tours au total, l’équipe ayant le plus de matériel gagne. Ce coup donnera une victoire commune à P1, P3."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -5437,7 +5439,8 @@
         "Eliminate both opposing armies to win.": "Das Team gewinnt, das beide gegnerischen Armeen ausschaltet.",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "Spieler 1 · Figur in Zeile 13, Spalte 6 wählen → Nach Zeile 12, Spalte 6 ziehen. Gegenübersitzende Spieler sind Teammitglieder.",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "Spieler 2 · Figur in Zeile 5, Spalte 2 wählen → Nach Zeile 5, Spalte 3 ziehen. Dieser Vorstoß bringt die Figur näher an die Felder, um die beide Seiten kämpfen.",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Spieler 3 · Figur in Zeile 2, Spalte 4 wählen → Nach Zeile 3, Spalte 4 ziehen. Ein Spieler im Schach muss es in seinem Zug auflösen; hat er keinen legalen Zug, scheidet seine Armee aus."
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Spieler 3 · Figur in Zeile 2, Spalte 4 wählen → Nach Zeile 3, Spalte 4 ziehen. Ein Spieler im Schach muss es in seinem Zug auflösen; hat er keinen legalen Zug, scheidet seine Armee aus.",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "Figur in Zeile 5, Spalte 14 wählen → Nach Zeile 4, Spalte 12 ziehen. Nach insgesamt 24 Zügen gewinnt das Team mit dem meisten Material. Mit diesem Zug gewinnen P1, P3 gemeinsam."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -5540,7 +5543,8 @@
         "Eliminate both opposing armies to win.": "Vence a equipe que eliminar os dois exércitos adversários.",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "Jogador 1 · Selecionar peça na linha 13, coluna 6 → Mover para linha 12, coluna 6. Os assentos opostos são parceiros.",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "Jogador 2 · Selecionar peça na linha 5, coluna 2 → Mover para linha 5, coluna 3. Avançar aproxima a peça das casas que os dois lados querem controlar.",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Jogador 3 · Selecionar peça na linha 2, coluna 4 → Mover para linha 3, coluna 4. Um jogador em xeque precisa sair do xeque no seu turno; se não tiver jogadas legais, seu exército é eliminado."
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "Jogador 3 · Selecionar peça na linha 2, coluna 4 → Mover para linha 3, coluna 4. Um jogador em xeque precisa sair do xeque no seu turno; se não tiver jogadas legais, seu exército é eliminado.",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "Selecionar peça na linha 5, coluna 14 → Mover para linha 4, coluna 12. Após 24 turnos no total, vence a equipe com mais material. Esta jogada dará a vitória conjunta a P1, P3."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -5643,7 +5647,8 @@
         "Eliminate both opposing armies to win.": "淘汰两个敌方军队的队伍获胜。",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "玩家 1 · 选择第 13 行第 6 列的棋子 → 移至第 12 行第 6 列. 相对的座位是队友。",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "玩家 2 · 选择第 5 行第 2 列的棋子 → 移至第 5 行第 3 列. 向前走一步，这枚棋子就更接近双方争夺的格子。",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "玩家 3 · 选择第 2 行第 4 列的棋子 → 移至第 3 行第 4 列. 被将军的玩家必须在自己的回合解除将军；如果没有合法走法，其军队将被淘汰。"
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "玩家 3 · 选择第 2 行第 4 列的棋子 → 移至第 3 行第 4 列. 被将军的玩家必须在自己的回合解除将军；如果没有合法走法，其军队将被淘汰。",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "选择第 5 行第 14 列的棋子 → 移至第 4 行第 12 列. 总计 24 回合后，棋子价值较高的队伍获胜。 这一步将让 P1, P3 共同获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -5746,7 +5751,8 @@
         "Eliminate both opposing armies to win.": "दोनों विरोधी सेनाओं को हटाने वाली टीम जीतती है।",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "खिलाड़ी 1 · पंक्ति 13, स्तंभ 6 की गोटी चुनें → पंक्ति 12, स्तंभ 6 पर चलें. आमने-सामने की सीटों वाले खिलाड़ी साथी हैं।",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "खिलाड़ी 2 · पंक्ति 5, स्तंभ 2 की गोटी चुनें → पंक्ति 5, स्तंभ 3 पर चलें. आगे बढ़ने से यह मोहरा उन खानों के करीब पहुँचता है जिन पर दोनों पक्ष नियंत्रण चाहते हैं।",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "खिलाड़ी 3 · पंक्ति 2, स्तंभ 4 की गोटी चुनें → पंक्ति 3, स्तंभ 4 पर चलें. शह में खिलाड़ी को अपनी बारी में शह से बचना होगा; यदि कोई वैध चाल नहीं है, तो उसकी सेना बाहर हो जाती है।"
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "खिलाड़ी 3 · पंक्ति 2, स्तंभ 4 की गोटी चुनें → पंक्ति 3, स्तंभ 4 पर चलें. शह में खिलाड़ी को अपनी बारी में शह से बचना होगा; यदि कोई वैध चाल नहीं है, तो उसकी सेना बाहर हो जाती है।",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "पंक्ति 5, स्तंभ 14 की गोटी चुनें → पंक्ति 4, स्तंभ 12 पर चलें. कुल 24 चालों के बाद अधिक सामग्री वाली टीम जीतती है। इस चाल से P1, P3 साथ जीतेंगे।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -5849,7 +5855,8 @@
         "Eliminate both opposing armies to win.": "يفوز الفريق الذي يقصي الجيشين المنافسين.",
         "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.": "اللاعب 1 · اختر قطعة الصف 13 والعمود 6 → تحرك إلى الصف 12 والعمود 6. اللاعبان المتقابلان شريكان.",
         "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.": "اللاعب 2 · اختر قطعة الصف 5 والعمود 2 → تحرك إلى الصف 5 والعمود 3. يقرّب التقدم هذه القطعة من المربعات التي يتنافس عليها الطرفان.",
-        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "اللاعب 3 · اختر قطعة الصف 2 والعمود 4 → تحرك إلى الصف 3 والعمود 4. على اللاعب الواقع تحت الكش إزالة الكش في دوره؛ وإذا لم تكن لديه حركة قانونية، يُقصى جيشه."
+        "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.": "اللاعب 3 · اختر قطعة الصف 2 والعمود 4 → تحرك إلى الصف 3 والعمود 4. على اللاعب الواقع تحت الكش إزالة الكش في دوره؛ وإذا لم تكن لديه حركة قانونية، يُقصى جيشه.",
+        "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3.": "اختر قطعة الصف 5 والعمود 14 → تحرك إلى الصف 4 والعمود 12. بعد 24 دورًا إجمالًا، يفوز الفريق صاحب القطع الأعلى قيمة. ستمنح هذه الحركة P1, P3 فوزاً مشتركاً."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -6263,34 +6270,224 @@
         "text": "Eliminate both opposing armies to win."
       },
       {
-        "text": "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates.",
         "move": {
           "kind": "move",
           "fr": 12,
           "fc": 5,
           "tr": 11,
           "tc": 5
-        }
+        },
+        "text": "Player 1 · Select piece at row 13, column 6 → Move to row 12, column 6. Opposite seats are teammates."
       },
       {
-        "text": "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control.",
         "move": {
           "kind": "move",
           "fr": 4,
           "fc": 1,
           "tr": 4,
           "tc": 2
-        }
+        },
+        "text": "Player 2 · Select piece at row 5, column 2 → Move to row 5, column 3. Stepping forward brings this piece closer to the squares both sides want to control."
       },
       {
-        "text": "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated.",
         "move": {
           "kind": "move",
           "fr": 1,
           "fc": 3,
           "tr": 2,
           "tc": 3
+        },
+        "text": "Player 3 · Select piece at row 2, column 4 → Move to row 3, column 4. A player in check must escape it on their turn; if they have no legal move, their army is eliminated."
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 5,
+          "fc": 12,
+          "tr": 5,
+          "tc": 10
         }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 12,
+          "fc": 8,
+          "tr": 10,
+          "tc": 8
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 3,
+          "fc": 1,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 1,
+          "fc": 4,
+          "tr": 2,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 8,
+          "fc": 12,
+          "tr": 8,
+          "tc": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 12,
+          "fc": 9,
+          "tr": 11,
+          "tc": 9
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 3,
+          "fc": 3,
+          "tr": 2,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 0,
+          "fc": 4,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 6,
+          "fc": 12,
+          "tr": 6,
+          "tc": 11
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 13,
+          "fc": 6,
+          "tr": 12,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 4,
+          "fc": 0,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 1,
+          "fc": 10,
+          "tr": 3,
+          "tc": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 6,
+          "fc": 11,
+          "tr": 6,
+          "tc": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 12,
+          "fc": 7,
+          "tr": 11,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 9,
+          "fc": 0,
+          "tr": 10,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 2,
+          "fc": 5,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 7,
+          "fc": 13,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 12,
+          "fc": 5,
+          "tr": 9,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 5,
+          "fc": 0,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "fr": 4,
+          "fc": 13,
+          "tr": 3,
+          "tc": 11
+        },
+        "text": "Select piece at row 5, column 14 → Move to row 4, column 12. After 24 total turns, the team with more material wins. This move will secure a shared victory for P1, P3."
       }
     ]
   }

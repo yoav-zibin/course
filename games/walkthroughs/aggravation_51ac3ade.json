@@ -5,7 +5,8 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Race four marbles around the original four-arm board."
+        "text": "Race four marbles around the original four-arm board.",
+        "move": null
       },
       {
         "text": "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.",
@@ -26,40 +27,1295 @@
         }
       },
       {
-        "text": "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.",
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.",
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.",
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.",
         "move": {
           "action": "pass"
         }
       },
       {
-        "text": "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.",
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.",
         "move": {
           "action": "move",
           "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "center"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "center"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 3,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 0,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 3,
+          "route": "center"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 3,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 3,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 3,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 3,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 1,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "piece": 2,
+          "route": "track"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.",
+        "move": {
+          "action": "move",
+          "piece": 1,
           "route": "track"
         }
       }
@@ -72,84 +1328,49 @@
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "اللاعب 1 · ابدأ السباق. ابدأ مع كل الكرات خارج المسار. كل لاعب أولاً لفات للحق في بدء السباق.",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "اللاعب 1 · ارمِ النرد. الفتحة الخامسة هي لفة ترتيب. لا تبرز الرخام.",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "اللاعب 2 · ارمِ النرد. المنافس أيضاً يتدحرج خمسة. التعادل يعني أن اللاعبين الافتتاحيين يجب أن يتدحرجوا مرة أخرى.",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "اللاعب 1 · ارمِ النرد. لفة مرة أخرى لكسر التعادل. قارن هذه النتيجة مع لفة المنافس القادمة.",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "اللاعب 2 · ارمِ النرد. تم الآن تسوية أمر الافتتاح. يمكن لفات المستقبل نقل الرخام بدلا من أن تقرر من يبدأ.",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "اللاعب 1 · ارمِ النرد. لا يمكن للأربعة أن تطلق رخاماً، البدء بواحد يتطلب بالضبط واحد أو ستة",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "اللاعب 1 · لا حركة قانونية: تمرير. تمرير لأن جميع الرخام الأربعة لا تزال في القاعدة ولا يمكن للفة تحريك أي منها.",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "اللاعب 2 · ارمِ النرد. هذه اللفة هي واحدة. وأخيرا يخلق تحرك قانوني للخروج من القاعدة.",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "اللاعب 2 · الكرة 1. حرك الرخام الأول على المسار. يمكن لفات عادية في المستقبل دفعه حتى عندما لا يستطيعون بدء رخام آخر."
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "انقل هذا الرخام إلى أسفل المسار وإلى المنزل. ستكون جميع كرات الرخام الخاصة بـ Player 2 آمنة. سوف يفوز اللاعب 2."
     },
     "de": {
       "Race four marbles around the original four-arm board.": "Führe vier Kugeln über das Brett mit vier Armen, schlage Gegner und besetze alle vier Zielfelder.",
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "Spieler 1 · Rennen beginnen. Beginnen Sie mit allen Murmeln von der Strecke. Jeder Spieler rollt zuerst für das Recht, das Rennen zu starten.",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "Spieler 1 · Würfeln. Die Öffnung fünf ist eine Drehung-Order Rolle. Es bringt keinen Marmor heraus.",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "Spieler 2 · Würfeln. Der Rivale rollt auch fünf. Eine Krawatte bedeutet, dass die Spieler wieder rollen müssen.",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "Spieler 1 · Würfeln. Rollen Sie wieder, um die Krawatte zu brechen. Vergleichen Sie dieses Ergebnis mit dem Rivalen nächste Rolle.",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "Spieler 2 · Würfeln. Die Eröffnungsanordnung ist nun geregelt. Zukunftsrollen können Marmore bewegen, anstatt zu entscheiden, wer beginnt.",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "Spieler 1 · Würfeln. Vier können keinen Marmor starten.",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "Spieler 1 · Kein legaler Zug: passen. Pass, weil alle vier Murmeln noch in der Basis und die Rolle kann keine von ihnen bewegen.",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "Spieler 2 · Würfeln. Diese Rolle ist eine. Sie schafft endlich einen legalen Schritt aus der Basis.",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "Spieler 2 · Kugel 1. Bewegen Sie den ersten Marmor auf die Schiene. Zukünftige gewöhnliche Rollen können ihn voranbringen, auch wenn sie keinen anderen Marmor starten können."
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "Bewegen Sie diesen Marmor nach unten die Strecke und nach Hause. Alle Spieler 2 . Murmeln sicher sein. Spieler 2 wird gewinnen."
     },
     "es": {
       "Race four marbles around the original four-arm board.": "Lleva cuatro canicas por el tablero de cuatro brazos.",
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "Jugador 1 · Comenzar la carrera. Comience con todas las canicas fuera de la pista. Cada jugador primero rueda por el derecho de iniciar la carrera.",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "Jugador 1 · Lanzar el dado. El cinco de apertura es un rollo de giro. No saca una canica.",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "Jugador 2 · Lanzar el dado. El rival también roda cinco. Un empate significa que los jugadores de apertura deben rodar de nuevo.",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "Jugador 1 · Lanzar el dado. Rodar de nuevo para romper el empate. Comparar este resultado con el siguiente rollo del rival.",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "Jugador 2 · Lanzar el dado. El orden de apertura está ahora establecido. Los rollos futuros pueden mover las canicas en lugar de decidir quién comienza.",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "Jugador 1 · Lanzar el dado. Cuatro no pueden lanzar una canica.",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "Jugador 1 · Sin jugada legal: pasar. Pase porque las cuatro canicas están todavía en la base y el rollo no puede mover ninguna de ellas.",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "Jugador 2 · Lanzar el dado. Este rollo es uno, finalmente crea un movimiento legal fuera de la base.",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "Jugador 2 · Canica 1. Mueva el primer mármol a la pista. Los futuros rollos ordinarios pueden avanzar incluso cuando no pueden iniciar otro mármol."
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "Mueva esta canica por la pista y en casa. Todas las canicas del jugador 2 serán seguras. Jugador 2 ganará."
     },
     "fr": {
       "Race four marbles around the original four-arm board.": "Faites courir quatre billes sur le plateau à quatre branches, renvoyez vos rivaux et remplissez votre arrivée.",
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "Joueur 1 · Commencer la course. Commencez par toutes les billes hors piste. Chaque joueur roule pour la première fois pour la droite de commencer la course.",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "Joueur 1 · Lancer le dé. Le cinq d'ouverture est un rouleau de tour de commande. Il ne fait pas sortir un marbre.",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "Joueur 2 · Lancer le dé. Le rival roule aussi cinq. Une cravate signifie que les joueurs d'ouverture doivent rouler à nouveau.",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "Joueur 1 · Lancer le dé. Roulez encore pour briser la cravate. Comparez ce résultat avec le prochain rouleau rival.",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "Joueur 2 · Lancer le dé. L'ordre d'ouverture est maintenant réglé. Les rouleaux futurs peuvent déplacer des billes plutôt que de décider qui commence.",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "Joueur 1 · Lancer le dé. Quatre ne peuvent pas lancer un marbre.",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "Joueur 1 · Aucun coup légal : passer. Passons parce que les quatre marbres sont encore dans la base et que le rouleau ne peut pas bouger aucun d'eux.",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "Joueur 2 · Lancer le dé. Ce rouleau est un seul, il crée enfin une sortie légale de la base.",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "Joueur 2 · Bille 1. Déplacez le premier marbre sur la piste. Les rouleaux ordinaires futurs peuvent l'avancer même quand ils ne peuvent pas démarrer un autre marbre."
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "Déplacez ce marbre sur la piste et dans la maison. Tous les marbres du joueur 2 , seront sûrs. Le joueur 2 gagnera."
     },
     "hi": {
       "Race four marbles around the original four-arm board.": "चार गोटियों को चार भुजाओं के बोर्ड पर चलाएँ, विरोधियों को बेस भेजें और चारों घर भरें।",
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "खिलाड़ी 1 · दौड़ शुरू करें. ट्रैक को चालू करने के लिए सभी कंचा के साथ आरंभ करें. हर खिलाड़ी प्रतियोगिता प्रारंभ करने के लिए पहेले चला जाता है.",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "खिलाड़ी 1 · पासा फेंकें. खोलने वाली 5 है बारी-क्रम रोल. यह एक कंचा नहीं लाता है.",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "खिलाड़ी 2 · पासा फेंकें. विरोधी पांच भी बार चला जाता है. एक टाई का अर्थ है खोलने वाले खिलाड़ियों को फिर से रोल करना चाहिए.",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "खिलाड़ी 1 · पासा फेंकें. फिर से टाई को तोड़ने के लिए दोबारा रोल करें. इस परिणाम से तुलना करें कि अगले रोल से.",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "खिलाड़ी 2 · पासा फेंकें. यह फैसला करने के बजाय कि कौन शुरू करेगा, भविष्य में पाँसेें ले जा सकती हैं ।",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "खिलाड़ी 1 · पासा फेंकें. चार कंचा नहीं खोल सकते. एक से एक या छः की जरूरत है.",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "खिलाड़ी 1 · वैध चाल नहीं: बारी छोड़ें. पास जाओ क्योंकि सभी चार कप्पों में अब भी आधार है और रोल उनमें से किसी को नहीं खिसका सकता.",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "खिलाड़ी 2 · पासा फेंकें. यह रोल एक ही है ।",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "खिलाड़ी 2 · गोटी 1. पहले कप्पू को ट्रैक पर ले जाएँ. भविष्य में साधारण रोल इसे पहले से ही बढ़ा सकते हैं तब भी जब वे किसी दूसरे कप्प को शुरू नहीं कर सकते."
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "इस कंचा को ट्रैक और घर में ले जाएँ. सभी खिलाड़ी 2 के कंचा सुरक्षित होंगे. खिलाड़ी 2 जीता."
     },
     "pt": {
       "Race four marbles around the original four-arm board.": "Leve quatro berlindes pelo tabuleiro de quatro braços, devolva rivais à base e ocupe toda a chegada.",
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "Jogador 1 · Começar a corrida. Comece com todas as bolas fora da pista. Cada jogador roda primeiro para a direita para começar a corrida.",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "Jogador 1 · Lançar o dado. O cinco de abertura é um rolo de ordem de viragem. Não traz um mármore.",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "Jogador 2 · Lançar o dado. O rival também roda cinco. Um empate significa que os jogadores de abertura devem rodar novamente.",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "Jogador 1 · Lançar o dado. Rolar novamente para quebrar o empate. Compare este resultado com o rival próximo rolo.",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "Jogador 2 · Lançar o dado. A ordem de abertura está agora resolvida. Os rolos futuros podem mover mármoles em vez de decidir quem começa.",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "Jogador 1 · Lançar o dado. Quatro não podem lançar um mármore. Começar um requer exactamente um ou seis.",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "Jogador 1 · Sem jogada legal: passar. Passe porque as quatro bolas ainda estão na base e o rolo não pode mover qualquer uma delas.",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "Jogador 2 · Lançar o dado. Este rolo é um. Ele finalmente cria uma mudança legal para fora da base.",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "Jogador 2 · Berlinde 1. Mova o primeiro mármore para a pista. Os futuros rolos comuns podem avançar mesmo quando não podem iniciar outro mármore."
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "Mova este mármore para baixo da pista e para casa. Todos os mármoles do jogador 2 . será seguro. Jogador 2 vai ganhar."
     },
     "zh": {
       "Race four marbles around the original four-arm board.": "在原版四臂棋盘上让四颗弹珠到达终点，可把对手送回基地，也可选择中心捷径。",
       "Player 1 · Begin the race. Begin with all marbles off the track. Each player first rolls for the right to start the race.": "玩家 1 · 开始比赛. 开始所有弹珠都从赛道上跳出来 每个球员先滚球",
       "Player 1 · Roll the die. The opening five is a turn-order roll. It does not bring out a marble.": "玩家 1 · 掷骰子. 开关5是转号,不会产生大理石",
       "Player 2 · Roll the die. The rival also rolls five. A tie means the opening players must roll again.": "玩家 2 · 掷骰子. 对手也得五分球 领带意味着开球者必须再次出击",
-      "Player 1 · Roll the die. Roll again to break the tie. Compare this result with the rival’s next roll.": "玩家 1 · 掷骰子. 重新滚动以打破领带。 将这一结果与对手的下一张相提并论。",
-      "Player 2 · Roll the die. The opening order is now settled. Future rolls can move marbles rather than decide who starts.": "玩家 2 · 掷骰子. 未来卷可以移动弹珠,而不是决定谁开始。",
-      "Player 1 · Roll the die. Four cannot launch a marble. Starting one requires exactly a one or six.": "玩家 1 · 掷骰子. 四号不能发射大理石,开始一号需要一或六号",
-      "Player 1 · No legal move: pass. Pass because all four marbles are still in the base and the roll cannot move any of them.": "玩家 1 · 无合法走法：跳过. 过因为四颗弹珠都还在底座 卷子不能移动",
-      "Player 2 · Roll the die. This roll is a one. It finally creates a legal move out of the base.": "玩家 2 · 掷骰子. 这卷是一张,最终合法地从基地搬出",
-      "Player 2 · Marble 1. Move the first marble onto the track. Future ordinary rolls can advance it even when they cannot start another marble.": "玩家 2 · 弹珠1. 将第一颗大理石移到轨道上。 未来普通的卷子可以推进它, 即使它们无法启动另一颗大理石。"
+      "Move this marble down the track and into home. All of Player 2’s marbles will be safe. Player 2 will win.": "将弹珠从赛道上移到家。 玩家 2 的所有弹珠都将安全。 玩家 2 将获胜 。"
     }
   }
 }

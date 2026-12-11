@@ -3278,7 +3278,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 8 في 8، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "اللاعب 1 · حدد القطعة على c3 → انتقل إلى d4. تقدم رجل قطريا لاحتلال أرض أكثر فائدة. ترقية لاحقة يعطيها الوصول إلى ملك الطيران.",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "اللاعب 2 · حدد القطعة على b6 → انتقل إلى a5. الرد يتطور من الجانب الآخر. نتطلع إلى الأمام لالتقاط القسري, بما في ذلك يقفز أن السفر إلى الوراء."
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "اللاعب 2 · حدد القطعة على b6 → انتقل إلى a5. الرد يتطور من الجانب الآخر. نتطلع إلى الأمام لالتقاط القسري, بما في ذلك يقفز أن السفر إلى الوراء.",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "خطوة من g3 إلى h4. سوف المدقق تقدم نحو صف الملك على طول الحافة، حيث واحد فقط قطري الداخل يحتاج مشاهدة.",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "القفز المدقق المنافس. لاعب 2 لن يكون لها أي رد قانوني. لاعب 1 سيفوز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3316,7 +3318,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Zwei Spieler führen ihre Steine über die dunklen Felder eines 8-mal-8-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Spieler 1 · Figur auf c3 auswählen → Nach d4 ziehen. Vorrücken Sie einen Mann diagonal, um nützlicher Boden zu besetzen. Eine spätere Förderung gibt ihm die Reichweite eines fliegenden Königs.",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Spieler 2 · Figur auf b6 auswählen → Nach a5 ziehen. Die Antwort entwickelt sich von der entgegengesetzten Seite. Schauen Sie nach obligatorischen Fangen, einschließlich Sprünge, die rückwärts reisen."
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Spieler 2 · Figur auf b6 auswählen → Nach a5 ziehen. Die Antwort entwickelt sich von der entgegengesetzten Seite. Schauen Sie nach obligatorischen Fangen, einschließlich Sprünge, die rückwärts reisen.",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "Schritt von g3 zu h4. Der Checker wird sich entlang des Rands in Richtung der Königsreihe bewegen, wo nur eine Innendiagonale zu beobachten ist.",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "Springen Sie den gegnerischen Checker. Spieler 2 hat keine rechtliche Antwort. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3354,7 +3358,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 8 por 8, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Jugador 1 · Seleccionar pieza en c3 → Mover a d4. Avanzar a un hombre en diagonal para ocupar un terreno más útil. Una promoción posterior le da el alcance de un rey volador.",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Jugador 2 · Seleccionar pieza en b6 → Mover a a5. La respuesta se desarrolla desde el lado opuesto. Mira hacia delante para las capturas obligatorias, incluyendo saltos que viajan hacia atrás."
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Jugador 2 · Seleccionar pieza en b6 → Mover a a5. La respuesta se desarrolla desde el lado opuesto. Mira hacia delante para las capturas obligatorias, incluyendo saltos que viajan hacia atrás.",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "Paso de g3 a h4. El atalaya avanzará hacia la fila del rey a lo largo del borde, donde sólo una diagonal hacia adentro necesita ser observada.",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "Saltar el contracheque. El jugador 2 no tendrá respuesta legal. El jugador 1 ganará."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3392,7 +3398,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 8 sur 8, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Joueur 1 · Choisir la pièce en c3 → Déplacer en d4. Avancez un homme en diagonale pour occuper un terrain plus utile. Une promotion plus tard lui donne la portée d'un roi volant.",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Joueur 2 · Choisir la pièce en b6 → Déplacer en a5. La réponse se développe du côté opposé. Regardez devant pour les captures obligatoires, y compris les sauts qui se déplacent en arrière."
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Joueur 2 · Choisir la pièce en b6 → Déplacer en a5. La réponse se développe du côté opposé. Regardez devant pour les captures obligatoires, y compris les sauts qui se déplacent en arrière.",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "Étape de g3 à h4. Le vérificateur avance vers le rang du roi le long du bord, où une seule diagonale intérieure a besoin de regarder.",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "Sauter le vérificateur adverse. Le joueur 2 n'aura pas de réponse légale. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3430,7 +3438,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "दो खिलाड़ी 8 गुणा 8 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "खिलाड़ी 1 · c3 की गोटी चुनें → d4 पर चलें. एक आदमी को ज़्यादा उपयोगी भूमि पर पहुँचने के लिए बहुत तेज़ी से आगे बढ़ना पड़ता है ।",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "खिलाड़ी 2 · b6 की गोटी चुनें → a5 पर चलें. इस सवाल का जवाब दूसरी तरफ से मिलता है ।"
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "खिलाड़ी 2 · b6 की गोटी चुनें → a5 पर चलें. इस सवाल का जवाब दूसरी तरफ से मिलता है ।",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "g3 से D4 के लिए कदम. चेकर किनारे पर राजा पंक्ति की ओर आगे बढ़ जाएगा, जहां केवल एक भीतरी रूप में देखने की जरूरत है.",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "विरोधी चेक पर कूदो. खिलाड़ी 2 में कोई वैध जवाब नहीं होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3468,7 +3478,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 8 por 8, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Jogador 1 · Selecionar peça em c3 → Mover para d4. Avance um homem em diagonal para ocupar um terreno mais útil. Uma promoção posterior dá-lhe o alcance de um rei voador.",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Jogador 2 · Selecionar peça em b6 → Mover para a5. A resposta desenvolve-se do lado oposto. Olhe para a frente para capturas obrigatórias, incluindo saltos que viajam para trás."
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Jogador 2 · Selecionar peça em b6 → Mover para a5. A resposta desenvolve-se do lado oposto. Olhe para a frente para capturas obrigatórias, incluindo saltos que viajam para trás.",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "Passo de g3 para h4. O dama irá avançar para a fila rei ao longo da borda, onde apenas um interior diagonal precisa de observação.",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "Salte o verificador oposto. O jogador 2 não terá resposta legal. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3506,7 +3518,9 @@
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。",
         "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "两名玩家在 8 乘 8 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
         "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "玩家 1 · 选择 c3 上的棋子 → 移到 d4. 之后升职 就能让飞行国王拥有",
-        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "玩家 2 · 选择 b6 上的棋子 → 移到 a5. 答案是从相反的方面发展而来的。 展望未来, 强制捕获, 包括逆向跳跃。"
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "玩家 2 · 选择 b6 上的棋子 → 移到 a5. 答案是从相反的方面发展而来的。 展望未来, 强制捕获, 包括逆向跳跃。",
+        "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching.": "从 g3 步进到 h4。 检查器将沿着边缘向King列前进, 在那里只需要一个向内对角看 。",
+        "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win.": "跳过对立棋。 玩家 2 将没有法律回应。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3542,22 +3556,291 @@
         "text": "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left."
       },
       {
-        "text": "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.",
         "move": {
           "path": [
             42,
             35
           ]
-        }
+        },
+        "text": "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king."
       },
       {
-        "text": "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.",
         "move": {
           "path": [
             17,
             24
           ]
+        },
+        "text": "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward."
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            39
+          ]
+        },
+        "text": "Step from g3 to h4. The checker will advance toward the king row along the edge, where only one inward diagonal needs watching."
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26,
+            12,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            7
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            17,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26
+          ]
+        },
+        "text": "Jump the opposing checker. Player 2 will have no legal reply. Player 1 will win."
       }
     ]
   }

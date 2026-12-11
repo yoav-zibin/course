@@ -1894,7 +1894,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Une dos bordes opuestos con una cadena conectada. Las capturas de estilo Go pueden interrumpir una ruta prometedora.",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "El negro se coloca en el G7 como punto de partida cerca del centro. Una piedra central puede crecer hacia más de un borde.",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "White elige E9, construyendo una ruta separada en lugar de unirse directamente a Negro.",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Los lugares negros G8 junto a G7. Estas piedras ahora forman una cadena y pueden extenderse juntas hacia los bordes opuestos."
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Los lugares negros G8 junto a G7. Estas piedras ahora forman una cadena y pueden extenderse juntas hacia los bordes opuestos.",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "Colocar una piedra en E1. Gana quien conecte dos bordes opuestos con una sola cadena ininterrumpida de sus piedras (de arriba abajo o de izquierda a derecha). También ganas si tu rival se queda sin ninguna jugada legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -1952,7 +1953,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Joignez deux bords opposés avec une chaîne connectée. Les captures Go-style peuvent interrompre une route autrement prometteuse.",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "Des endroits noirs au G7 comme point de départ près du milieu. Une pierre centrale peut grandir vers plus d'un bord.",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "White choisit E9, en construisant un itinéraire séparé au lieu de se fixer directement à Black.",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Les endroits noirs G8 à côté de G7. Ces pierres forment maintenant une chaîne et peuvent s'étendre ensemble vers les bords opposés."
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Les endroits noirs G8 à côté de G7. Ces pierres forment maintenant une chaîne et peuvent s'étendre ensemble vers les bords opposés.",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "Placer une pierre sur E1. Gagnez en reliant deux bords opposés par une seule chaîne ininterrompue de vos pierres (du haut vers le bas, ou de gauche à droite). Vous gagnez aussi si votre adversaire n'a plus aucun coup légal. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2010,7 +2012,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Verbinden Sie zwei gegenüberliegende Kanten mit einer verbundenen Kette. Go-style-Einschlüsse können eine ansonsten vielversprechende Route unterbrechen.",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "Schwarzer Platz bei G7 als Ausgangspunkt in der Nähe der Mitte. Ein zentraler Stein kann mehr als einen Rand erreichen.",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "Weiß wählt E9, baut eine separate Route, anstatt direkt an Schwarz zu befestigen.",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Schwarz platziert G8 neben G7. Diese Steine bilden nun eine Kette und können sich zusammen nach gegenüberliegenden Kanten ausdehnen."
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Schwarz platziert G8 neben G7. Diese Steine bilden nun eine Kette und können sich zusammen nach gegenüberliegenden Kanten ausdehnen.",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "Einen Stein auf E1 setzen. Gewinne, indem du zwei gegenüberliegende Ränder mit einer ununterbrochenen Kette deiner Steine verbindest (von oben nach unten oder von links nach rechts). Du gewinnst auch, wenn dein Gegner keinen legalen Zug mehr hat. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2068,7 +2071,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Junte-se a duas arestas opostas com uma cadeia conectada. As capturas de estilo Go podem interromper uma rota promissora.",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "Lugares pretos no G7 como ponto de partida perto do meio. Uma pedra central pode crescer em direção a mais de uma borda.",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "White escolhe E9, construindo uma rota separada em vez de se ligar diretamente ao Black.",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Preto coloca G8 ao lado do G7. Estas pedras agora formam uma cadeia e podem se estender juntos para bordas opostas."
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Preto coloca G8 ao lado do G7. Estas pedras agora formam uma cadeia e podem se estender juntos para bordas opostas.",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "Colocar uma pedra em E1. Vence quem ligar duas bordas opostas com uma única cadeia ininterrupta das suas pedras (de cima a baixo ou da esquerda à direita). Também vences se o teu adversário ficar sem nenhuma jogada legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2126,7 +2130,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "与一个连接链连接到两个对面的边缘。 移动式捕捉可以中断一条否则前景看好的路线。",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "G7的黑点是中点附近的起点。 中心石块可以长到不止一个边缘。",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "白人选择E9, 另建一条路线, 而不是直接附着在黑。",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "G8在G7之外,黑地处G8,这些石头现在形成一个链条,可以一起延伸到对面边缘。"
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "G8在G7之外,黑地处G8,这些石头现在形成一个链条,可以一起延伸到对面边缘。",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "在 E1 放一枚棋子. 用一条不间断的己方棋链连接任意两条相对的边（上下或左右）即可获胜。如果对手没有任何合法落子点，你也获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2184,7 +2189,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "एक जोड़ी हुई जंजीर के साथ दो विपरीत किनारों में शामिल हों. गो-लिक कैप्चर एक अन्यथा वादाात्मक मार्ग को बीच में डाल सकते हैं.",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "मध्य पत्थर एक से ज़्यादा किनारे की ओर बढ़ सकता है ।",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "सफेद चुनाव E9, सीधे काला को संलग्न करने के बजाए एक अलग रास्ता बना.",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "G7 के अलावा गॉर स्थान G8. ये पत्थर अब एक जंजीर बनाते हैं और विपरीत किनारों की ओर जा सकते हैं."
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "G7 के अलावा गॉर स्थान G8. ये पत्थर अब एक जंजीर बनाते हैं और विपरीत किनारों की ओर जा सकते हैं.",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "E1 पर पत्थर रखें. अपने पत्थरों की एक अटूट शृंखला से कोई दो विपरीत किनारे जोड़कर जीतें (ऊपर से नीचे, या बाएँ से दाएँ)। यदि आपके प्रतिद्वंद्वी के पास कोई वैध चाल न बचे, तब भी आप जीतते हैं। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "title": "गॉनेक्ट",
@@ -2242,7 +2248,8 @@
         "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "انضم إلى حافتين متعاكستين بسلسلة متصلة واحدة. يمكن أن تقاطع التقاطات على غرار الذهاب طريقًا واعدًا بخلاف ذلك.",
         "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "الأماكن السوداء في G7 كنقطة انطلاق بالقرب من الوسط. يمكن أن ينمو الحجر المركزي نحو أكثر من حافة واحدة.",
         "White chooses E9, building a separate route instead of attaching directly to Black.": "يختار وايت E9 ، بناء طريق منفصل بدلاً من إرفاقه مباشرةً باللون الأسود.",
-        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "أماكن سوداء G8 بجانب G7. هذه الحجارة تشكل الآن سلسلة واحدة ويمكن أن تمتد معا نحو حواف المعاكس."
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "أماكن سوداء G8 بجانب G7. هذه الحجارة تشكل الآن سلسلة واحدة ويمكن أن تمتد معا نحو حواف المعاكس.",
+        "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win.": "ضع حجرًا على E1. اربح بوصل أي حافتين متقابلتين بسلسلة واحدة متصلة من أحجارك (من الأعلى إلى الأسفل، أو من اليسار إلى اليمين). وتربح أيضًا إذا لم يبقَ لدى خصمك أي نقلة قانونية. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "title": "غونكت",
@@ -2410,22 +2417,308 @@
         "text": "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route."
       },
       {
-        "text": "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.",
         "move": {
           "at": 84
-        }
+        },
+        "text": "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge."
       },
       {
-        "text": "White chooses E9, building a separate route instead of attaching directly to Black.",
         "move": {
           "at": 56
+        },
+        "text": "White chooses E9, building a separate route instead of attaching directly to Black."
+      },
+      {
+        "move": {
+          "at": 71
+        },
+        "text": "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges."
+      },
+      {
+        "move": {
+          "at": 69
         }
       },
       {
-        "text": "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.",
         "move": {
-          "at": 71
+          "at": 97
         }
+      },
+      {
+        "move": {
+          "at": 30
+        }
+      },
+      {
+        "move": {
+          "at": 70
+        }
+      },
+      {
+        "move": {
+          "at": 4
+        }
+      },
+      {
+        "move": {
+          "at": 58
+        }
+      },
+      {
+        "move": {
+          "at": 3
+        }
+      },
+      {
+        "move": {
+          "at": 83
+        }
+      },
+      {
+        "move": {
+          "at": 43
+        }
+      },
+      {
+        "move": {
+          "at": 57
+        }
+      },
+      {
+        "move": {
+          "at": 17
+        }
+      },
+      {
+        "move": {
+          "at": 110
+        }
+      },
+      {
+        "move": {
+          "at": 82
+        }
+      },
+      {
+        "move": {
+          "at": 45
+        }
+      },
+      {
+        "move": {
+          "at": 2
+        }
+      },
+      {
+        "move": {
+          "at": 32
+        }
+      },
+      {
+        "move": {
+          "at": 1
+        }
+      },
+      {
+        "move": {
+          "at": 31
+        }
+      },
+      {
+        "move": {
+          "at": 0
+        }
+      },
+      {
+        "move": {
+          "at": 18
+        }
+      },
+      {
+        "move": {
+          "at": 95
+        }
+      },
+      {
+        "move": {
+          "at": 19
+        }
+      },
+      {
+        "move": {
+          "at": 13
+        }
+      },
+      {
+        "move": {
+          "at": 5
+        }
+      },
+      {
+        "move": {
+          "at": 26
+        }
+      },
+      {
+        "move": {
+          "at": 20
+        }
+      },
+      {
+        "move": {
+          "at": 27
+        }
+      },
+      {
+        "move": {
+          "at": 6
+        }
+      },
+      {
+        "move": {
+          "at": 14
+        }
+      },
+      {
+        "move": {
+          "at": 96
+        }
+      },
+      {
+        "move": {
+          "at": 28
+        }
+      },
+      {
+        "move": {
+          "at": 7
+        }
+      },
+      {
+        "move": {
+          "at": 29
+        }
+      },
+      {
+        "move": {
+          "at": 33
+        }
+      },
+      {
+        "move": {
+          "at": 15
+        }
+      },
+      {
+        "move": {
+          "at": 46
+        }
+      },
+      {
+        "move": {
+          "at": 108
+        }
+      },
+      {
+        "move": {
+          "at": 59
+        }
+      },
+      {
+        "move": {
+          "at": 40
+        }
+      },
+      {
+        "move": {
+          "at": 44
+        }
+      },
+      {
+        "move": {
+          "at": 16
+        }
+      },
+      {
+        "move": {
+          "at": 109
+        }
+      },
+      {
+        "move": {
+          "at": 41
+        }
+      },
+      {
+        "move": {
+          "at": 72
+        }
+      },
+      {
+        "move": {
+          "at": 121
+        }
+      },
+      {
+        "move": {
+          "at": 85
+        }
+      },
+      {
+        "move": {
+          "at": 39
+        }
+      },
+      {
+        "move": {
+          "at": 98
+        }
+      },
+      {
+        "move": {
+          "at": 134
+        }
+      },
+      {
+        "move": {
+          "at": 111
+        }
+      },
+      {
+        "move": {
+          "at": 52
+        }
+      },
+      {
+        "move": {
+          "at": 122
+        }
+      },
+      {
+        "move": {
+          "at": 55
+        }
+      },
+      {
+        "move": {
+          "at": 8
+        }
+      },
+      {
+        "move": {
+          "at": 147
+        }
+      },
+      {
+        "move": {
+          "at": 9
+        }
+      },
+      {
+        "move": {
+          "at": 160
+        },
+        "text": "Place a stone on E1. Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move. This move will give P2 the win."
       }
     ]
   }

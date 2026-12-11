@@ -4036,7 +4036,8 @@
         "Gather clues and solve the mystery before making an accusation.": "جمع القرائن وحل اللغز قبل توجيه الاتهام.",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "اللاعب 1 · ارمِ\nلفة للتحقيق. التحرك أولا يمكن أن تكشف عن أدلة دون خطر اتهام خاطئ.",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "اللاعب 2 · ارمِ\nالمحقق التالي أيضاً يتدحرج. تتبع أي الاحتمالات يستبعد كل دليل.",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "اللاعب 1 · ارمِ\nأعد اللف مرة أخرى لمزيد من الأدلة. انتظر حتى تدعم القرائن المتبقية إجابة واحدة."
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "اللاعب 1 · ارمِ\nأعد اللف مرة أخرى لمزيد من الأدلة. انتظر حتى تدعم القرائن المتبقية إجابة واحدة.",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "اللاعب 2\nسيكون هذا الاتهام خاطئًا، فيخرج صاحبه ويبقى اللاعب الآخر في المباراة. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "المحقق الصغير",
@@ -4080,7 +4081,8 @@
         "Gather clues and solve the mystery before making an accusation.": "Sammeln Sie Hinweise und lösen Sie das Geheimnis, bevor Sie eine Anklage.",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Spieler 1 · Würfeln\nRollt zur Untersuchung. Der Umzug kann Beweise offenbaren, ohne dass eine falsche Anschuldigung droht.",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Spieler 2 · Würfeln\nDer nächste Ermittler rollt auch. Behalten Sie den Überblick, welche Möglichkeiten jeder Hinweis ausschließt.",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Spieler 1 · Würfeln\nWirf noch mal nach weiteren Beweisen. Warten Sie, bis die restlichen Hinweise eine einzige Antwort unterstützen."
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Spieler 1 · Würfeln\nWirf noch mal nach weiteren Beweisen. Warten Sie, bis die restlichen Hinweise eine einzige Antwort unterstützen.",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "Spieler 2\nDiese Anschuldigung wird falsch sein. Wer sie erhebt, scheidet aus und nur der Gegner bleibt im Spiel. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4124,7 +4126,8 @@
         "Gather clues and solve the mystery before making an accusation.": "Reúne pistas y resuelve el misterio antes de hacer una acusación.",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Jugador 1 · Tirar\nAdelante para investigar. En primer lugar, la mudanza puede revelar pruebas sin el riesgo de una acusación equivocada.",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Jugador 2 · Tirar\nEl siguiente investigador también rueda. Mantenga un registro de las posibilidades que cada pista descarta.",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Jugador 1 · Tirar\nVolvemos a rodar para más pruebas. Espera hasta que las pistas restantes apoyen una sola respuesta."
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Jugador 1 · Tirar\nVolvemos a rodar para más pruebas. Espera hasta que las pistas restantes apoyen una sola respuesta.",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "Jugador 2\nEsta acusación será incorrecta. Quien acusa quedará eliminado y el otro jugador seguirá en la partida. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4168,7 +4171,8 @@
         "Gather clues and solve the mystery before making an accusation.": "Rassemblez des indices et résolvez le mystère avant de porter une accusation.",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Joueur 1 · Lancer\nAllez enquêter. Le déménagement d'abord peut révéler des preuves sans risque de mauvaise accusation.",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Joueur 2 · Lancer\nLe prochain enquêteur roule aussi. Gardez une trace des possibilités que chaque indice exclut.",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Joueur 1 · Lancer\nEncore une fois pour plus de preuves. Attendez que les indices restants soutiennent une seule réponse."
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Joueur 1 · Lancer\nEncore une fois pour plus de preuves. Attendez que les indices restants soutiennent une seule réponse.",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "Joueur 2\nCette accusation sera fausse. Son auteur sera éliminé, laissant l’autre joueur en jeu. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4212,7 +4216,8 @@
         "Gather clues and solve the mystery before making an accusation.": "एक आरोप लगाने से पहले संकेतों को इकट्ठा करें और रहस्य को हल करें।",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "खिलाड़ी 1 · पासा फेंकें\nजांच करने के लिए रोल आगे बढ़ना पहले गलत आरोप के जोखिम के बिना सबूत प्रकट कर सकता है।",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "खिलाड़ी 2 · पासा फेंकें\nअगले शोधकर्ता भी रोल कर रहे हैं। ट्रैक करें कि कौन से संभावनाएं प्रत्येक सूत्र को बाहर निकालती हैं।",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "खिलाड़ी 1 · पासा फेंकें\nऔर अधिक सबूत के लिए फिर से रोल करें। तब तक इंतजार करें जब तक कि शेष संकेत एक ही जवाब का समर्थन नहीं करते।"
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "खिलाड़ी 1 · पासा फेंकें\nऔर अधिक सबूत के लिए फिर से रोल करें। तब तक इंतजार करें जब तक कि शेष संकेत एक ही जवाब का समर्थन नहीं करते।",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "खिलाड़ी 2\nयह आरोप गलत निकलेगा। आरोप लगाने वाला बाहर होगा और दूसरा खिलाड़ी खेल में बच जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "क्लू जूनियर",
@@ -4256,7 +4261,8 @@
         "Gather clues and solve the mystery before making an accusation.": "Reúna pistas e resolva o mistério antes de fazer uma acusação.",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Jogador 1 · Rolar\n- Vamos investigar. Mover-se primeiro pode revelar provas sem o risco de uma acusação errada.",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Jogador 2 · Rolar\nO próximo investigador também rola. Mantenha um controle de quais possibilidades cada pista exclui.",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Jogador 1 · Rolar\nRepita para mais provas. Espere até que as pistas restantes apoiem uma única resposta."
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Jogador 1 · Rolar\nRepita para mais provas. Espere até que as pistas restantes apoiem uma única resposta.",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "Jogador 2\nEsta acusação estará errada. Quem acusar será eliminado e o outro jogador ficará no jogo. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4300,7 +4306,8 @@
         "Gather clues and solve the mystery before making an accusation.": "收集线索,在指控之前解开谜团",
         "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "玩家 1 · 掷骰\n开始调查首先移动可以披露证据,而不会有提出错误指控的风险。",
         "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "玩家 2 · 掷骰\n下一位调查员也滚动。追踪每个线索都排除的可能性",
-        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "玩家 1 · 掷骰\n再来找更多证据等待剩下的线索支持一个单一答案。"
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "玩家 1 · 掷骰\n再来找更多证据等待剩下的线索支持一个单一答案。",
+        "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win.": "玩家 2\n这次指控将出错，指控者被淘汰，另一名玩家将留在场上。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "妙探小子",
@@ -4509,8 +4516,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Gather clues and solve the mystery before making an accusation.",
-        "move": null
+        "text": "Gather clues and solve the mystery before making an accusation."
       },
       {
         "text": "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.",
@@ -4544,6 +4550,17 @@
             -1
           ]
         }
+      },
+      {
+        "move": {
+          "go": false,
+          "accuse": [
+            1,
+            3,
+            1
+          ]
+        },
+        "text": "Player 2\nThis accusation will be wrong, eliminating the accuser and leaving the other player in the game. Player 1 will win."
       }
     ]
   }

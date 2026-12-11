@@ -2250,7 +2250,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "Coloca piedras por turnos en un tablero de 9 por 9. La primera línea de cinco o más gana. Si se llena, hay empate.",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "Jugador 1 · Casilla 22\nReclama un cuadrado abierto para iniciar una línea. Cuenta los espacios abiertos que se extienden desde él.",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Jugador 2 · Casilla 23\nEl oponente juega cerca, bloqueando una ruta y comenzando una línea propia.",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jugador 1 · Casilla 24\nColoca otra marca. Una línea con espacio para extender en más de una dirección es más difícil de detener."
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jugador 1 · Casilla 24\nColoca otra marca. Una línea con espacio para extender en más de una dirección es más difícil de detener.",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "Jugador 1 · Casilla 45\nEsta jugada completará una línea de 5. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Gomoku",
@@ -2274,7 +2275,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "Posez des pierres à tour de rôle sur une grille de 9 sur 9. Une ligne de cinq ou plus gagne. Une grille pleine est nulle.",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "Joueur 1 · Case 22\nDemandez un carré ouvert pour commencer une ligne. Comptez les espaces ouverts s'étendant de lui.",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Joueur 2 · Case 23\nL'adversaire joue à proximité, bloquant une route et commençant une ligne de leur propre.",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Joueur 1 · Case 24\nPlacez une autre marque. Une ligne avec de l'espace pour s'étendre dans plus d'une direction est plus difficile à arrêter."
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Joueur 1 · Case 24\nPlacez une autre marque. Une ligne avec de l'espace pour s'étendre dans plus d'une direction est plus difficile à arrêter.",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "Joueur 1 · Case 45\nCe coup complétera un alignement de 5 pièces. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Gomoku",
@@ -2298,7 +2300,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "Setzt abwechselnd Steine auf ein 9-mal-9-Brett. Die erste Reihe aus mindestens fünf gewinnt. Ein volles Brett ist unentschieden.",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "Spieler 1 · Feld 22\nBeantragen Sie ein offenes Quadrat, um eine Linie zu starten. Zählen Sie die offenen Räume, die sich von ihr.",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Spieler 2 · Feld 23\nDer Gegner spielt in der Nähe, blockiert eine Route und beginnt eine eigene Linie.",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Spieler 1 · Feld 24\nNoch eine Markierung. Eine Linie mit Raum, die sich in mehr als eine Richtung ausdehnen kann, ist schwieriger zu stoppen."
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Spieler 1 · Feld 24\nNoch eine Markierung. Eine Linie mit Raum, die sich in mehr als eine Richtung ausdehnen kann, ist schwieriger zu stoppen.",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "Spieler 1 · Feld 45\nDieser Zug wird eine Reihe von 5 Steinen vervollständigen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Gomoku",
@@ -2322,7 +2325,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "Coloque pedras alternadamente num tabuleiro 9 por 9. A primeira linha de cinco ou mais vence. Tabuleiro cheio dá empate.",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "Jogador 1 · Casa 22\nReclamar um quadrado aberto para iniciar uma linha. Contar os espaços abertos que se estendem a partir dela.",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Jogador 2 · Casa 23\nO oponente joga perto, bloqueando uma rota e começando uma linha própria.",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jogador 1 · Casa 24\nColoque outra marca. Uma linha com espaço para estender em mais de uma direção é mais difícil de parar."
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jogador 1 · Casa 24\nColoque outra marca. Uma linha com espaço para estender em mais de uma direção é mais difícil de parar.",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "Jogador 1 · Casa 45\nEsta jogada completará uma linha de 5 peças. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Gomoku",
@@ -2346,7 +2350,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "在9乘9棋盘轮流落子。先连成五子或更多者获胜。满盘则平局。",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "玩家 1 · 格22\n要求开一个空方形开一条线。计数从它延伸的空格。",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "玩家 2 · 格23\n对手在附近玩耍 堵住一条路 开始一条自己的线",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "玩家 1 · 格24\n选择另一个标记。一个带有空间的行向可以延伸至多个方向,要停止则比较困难。"
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "玩家 1 · 格24\n选择另一个标记。一个带有空间的行向可以延伸至多个方向,要停止则比较困难。",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "玩家 1 · 格45\n这一步将使5枚棋子连成一线。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "五子棋",
@@ -2370,7 +2375,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "9 गुणा 9 बोर्ड पर बारी से गोटियाँ रखें। पहले पाँच या अधिक की पंक्ति जीतती है। भरा बोर्ड बराबरी है।",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "खिलाड़ी 1 · खाना 22\nएक लाइन शुरू करने के लिए खुले वर्ग का दावा करें। खुले स्थानों की गिनती करें जो उससे फैलते हैं।",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "खिलाड़ी 2 · खाना 23\nविरोधी निकट में खेलता है, एक मार्ग को अवरुद्ध करता है और अपनी लाइन शुरू करता है।",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "खिलाड़ी 1 · खाना 24\nएक और चिह्न लगाएं। एक लाइन जिसमें एक से अधिक दिशा में विस्तार करने के लिए जगह है, इसे रोकना मुश्किल है।"
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "खिलाड़ी 1 · खाना 24\nएक और चिह्न लगाएं। एक लाइन जिसमें एक से अधिक दिशा में विस्तार करने के लिए जगह है, इसे रोकना मुश्किल है।",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "खिलाड़ी 1 · खाना 45\nइस चाल से 5 मोहरों की एक पंक्ति पूरी होगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "गोमोकू",
@@ -2394,7 +2400,8 @@
         "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.": "تناوبوا وضع الحجارة على لوحة 9 في 9. أول خط من خمسة أو أكثر يفوز. اللوحة الممتلئة تعادل.",
         "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.": "اللاعب 1 · الخانة 22\nإطلب مربعاً مفتوحاً لبدء السطر. إحسب المساحات المفتوحة الممتدة منه.",
         "Player 2 · Cell 23\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "اللاعب 2 · الخانة 23\nيلعب الخصم في مكان قريب ، ويغلق طريقًا واحدًا ويبدأ خطًا خاصًا به.",
-        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "اللاعب 1 · الخانة 24\nضع علامة أخرى. من الصعب إيقاف الخط الذي يمتد في أكثر من اتجاه."
+        "Player 1 · Cell 24\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "اللاعب 1 · الخانة 24\nضع علامة أخرى. من الصعب إيقاف الخط الذي يمتد في أكثر من اتجاه.",
+        "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win.": "اللاعب 1 · الخانة 45\nستكتمل بهذه النقلة سلسلة من 5 قطع على خط واحد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "غوموكو",
@@ -2413,8 +2420,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw.",
-        "move": null
+        "text": "Take turns placing stones on a 9 by 9 board. The first line of five or more wins. A full board is a draw."
       },
       {
         "text": "Player 1 · Cell 22\nClaim an open square to start a line. Count the open spaces extending from it.",
@@ -2433,6 +2439,347 @@
         "move": {
           "cell": 23
         }
+      },
+      {
+        "move": {
+          "cell": 74
+        }
+      },
+      {
+        "move": {
+          "cell": 65
+        }
+      },
+      {
+        "move": {
+          "cell": 41
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 57
+        }
+      },
+      {
+        "move": {
+          "cell": 29
+        }
+      },
+      {
+        "move": {
+          "cell": 55
+        }
+      },
+      {
+        "move": {
+          "cell": 39
+        }
+      },
+      {
+        "move": {
+          "cell": 52
+        }
+      },
+      {
+        "move": {
+          "cell": 34
+        }
+      },
+      {
+        "move": {
+          "cell": 62
+        }
+      },
+      {
+        "move": {
+          "cell": 70
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 58
+        }
+      },
+      {
+        "move": {
+          "cell": 40
+        }
+      },
+      {
+        "move": {
+          "cell": 76
+        }
+      },
+      {
+        "move": {
+          "cell": 54
+        }
+      },
+      {
+        "move": {
+          "cell": 32
+        }
+      },
+      {
+        "move": {
+          "cell": 42
+        }
+      },
+      {
+        "move": {
+          "cell": 28
+        }
+      },
+      {
+        "move": {
+          "cell": 33
+        }
+      },
+      {
+        "move": {
+          "cell": 73
+        }
+      },
+      {
+        "move": {
+          "cell": 80
+        }
+      },
+      {
+        "move": {
+          "cell": 61
+        }
+      },
+      {
+        "move": {
+          "cell": 47
+        }
+      },
+      {
+        "move": {
+          "cell": 60
+        }
+      },
+      {
+        "move": {
+          "cell": 69
+        }
+      },
+      {
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 25
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 63
+        }
+      },
+      {
+        "move": {
+          "cell": 38
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 51
+        }
+      },
+      {
+        "move": {
+          "cell": 35
+        }
+      },
+      {
+        "move": {
+          "cell": 46
+        }
+      },
+      {
+        "move": {
+          "cell": 31
+        }
+      },
+      {
+        "move": {
+          "cell": 71
+        }
+      },
+      {
+        "move": {
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "cell": 78
+        }
+      },
+      {
+        "move": {
+          "cell": 45
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 59
+        }
+      },
+      {
+        "move": {
+          "cell": 24
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 68
+        }
+      },
+      {
+        "move": {
+          "cell": 77
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 67
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 56
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 37
+        }
+      },
+      {
+        "move": {
+          "cell": 53
+        }
+      },
+      {
+        "move": {
+          "cell": 64
+        }
+      },
+      {
+        "move": {
+          "cell": 27
+        }
+      },
+      {
+        "move": {
+          "cell": 49
+        }
+      },
+      {
+        "move": {
+          "cell": 48
+        }
+      },
+      {
+        "move": {
+          "cell": 72
+        }
+      },
+      {
+        "move": {
+          "cell": 66
+        }
+      },
+      {
+        "move": {
+          "cell": 36
+        }
+      },
+      {
+        "move": {
+          "cell": 44
+        },
+        "text": "Player 1 · Cell 45\nThis move will complete a line of 5. Player 1 will win."
       }
     ]
   }

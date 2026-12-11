@@ -2365,7 +2365,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "اللاعب 1 · ادخل عند 35 → ادفع نحو النقطة 34. دفع قطعة في من الحافة. تحريك خط كامل يغير عدة مواقف مع قطعة واحدة من الاحتياطي الخاص بك.",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "اللاعب 2 · ادخل عند 35 → ادفع نحو النقطة 34. دفع من نفس المدخل يمكن إعادة ترتيب الحجارة مرة أخرى. مشاهدة لمدة أربعة من لون واحد في خط مستقيم.",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "اللاعب 1 · ادخل عند 35 → ادفع نحو النقطة 34. القطع لا تُؤسر أبداً؛ والضغط هو احتياطك."
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "اللاعب 1 · ادخل عند 35 → ادفع نحو النقطة 34. القطع لا تُؤسر أبداً؛ والضغط هو احتياطك.",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "دفع إلى خط من حافة. لاعب 1 سوف تبدأ بدوره المقبل مع احتياطي فارغ، وبالتالي لا يمكن وضع قطعة. لاعب 2 سيفوز."
       },
       "client_strings": {
         "enter_label": "ادخل عند {cell}",
@@ -2400,7 +2401,8 @@
         "How to play": "So wird gespielt",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "Spieler 1 · Einsetzen bei 35 → In Richtung Punkt 34 schieben. Schieben Sie ein Stück von der Felge. Eine ganze Linie bewegt mehrere Positionen mit einem einzigen Stück aus Ihrem Reserve.",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "Spieler 2 · Einsetzen bei 35 → In Richtung Punkt 34 schieben. Das Drücken vom gleichen Eintrag kann die Steine wieder neu ausrichten. Achten Sie auf vier von einer Farbe in einer geraden Linie.",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Spieler 1 · Einsetzen bei 35 → In Richtung Punkt 34 schieben. Steine werden nie geschlagen; der Druck ist deine Reserve."
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Spieler 1 · Einsetzen bei 35 → In Richtung Punkt 34 schieben. Steine werden nie geschlagen; der Druck ist deine Reserve.",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "Drücken Sie in die Linie von der Felge. Spieler 1 startet den nächsten Turn mit einer leeren Reserve und kann daher kein Stück platzieren. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "enter_label": "Einsetzen bei {cell}",
@@ -2435,7 +2437,8 @@
         "How to play": "Cómo jugar",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "Jugador 1 · Entrar en 35 → Empujar hacia el punto 34. Empuja una pieza desde el borde. Mover una línea entera cambia varias posiciones con una sola pieza de tu reserva.",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "Jugador 2 · Entrar en 35 → Empujar hacia el punto 34. El empuje de la misma entrada puede reorganizar las piedras de nuevo. Observe cuatro de un color en una línea recta.",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Jugador 1 · Entrar en 35 → Empujar hacia el punto 34. Las piezas nunca se capturan; la presión es tu reserva."
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Jugador 1 · Entrar en 35 → Empujar hacia el punto 34. Las piezas nunca se capturan; la presión es tu reserva.",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "Empuja la línea desde el borde. El jugador 1 comenzará la siguiente vuelta con una reserva vacía y por lo tanto no podrá colocar una pieza. El jugador 2 ganará."
       },
       "client_strings": {
         "enter_label": "Entrar en {cell}",
@@ -2470,7 +2473,8 @@
         "How to play": "Comment jouer",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "Joueur 1 · Entrer en 35 → Pousser vers le point 34. Poussez une pièce depuis le bord. Déplacer une ligne entière change plusieurs positions avec une seule pièce de votre réserve.",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "Joueur 2 · Entrer en 35 → Pousser vers le point 34. En poussant de la même entrée peut réarranger les pierres à nouveau. Regarder pour quatre de une couleur dans une ligne droite.",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Joueur 1 · Entrer en 35 → Pousser vers le point 34. Les pièces ne sont jamais capturées ; la pression, c'est votre réserve."
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Joueur 1 · Entrer en 35 → Pousser vers le point 34. Les pièces ne sont jamais capturées ; la pression, c'est votre réserve.",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "Pousse dans la ligne depuis la jante. Le joueur 1 va commencer le prochain tour avec une réserve vide et ne peut donc pas placer une pièce. Le joueur 2 va gagner."
       },
       "client_strings": {
         "enter_label": "Entrer en {cell}",
@@ -2505,7 +2509,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "खिलाड़ी 1 · 35 पर प्रवेश करें → बिंदु 34 की ओर धकेलें. घेरों में से एक टुकड़ा दबाएँ. एक पूरे पंक्ति में कई परिवर्तनों को आपके भंडार से एक टुकड़ा के साथ ले जाएँ.",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "खिलाड़ी 2 · 35 पर प्रवेश करें → बिंदु 34 की ओर धकेलें. एक ही प्रविष्टि से फिर पत्थरों को दोबारा मज़बूत कर सकते हैं ।",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "खिलाड़ी 1 · 35 पर प्रवेश करें → बिंदु 34 की ओर धकेलें. मोहरे कभी मारे नहीं जाते; दबाव आपका आरक्षित है।"
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "खिलाड़ी 1 · 35 पर प्रवेश करें → बिंदु 34 की ओर धकेलें. मोहरे कभी मारे नहीं जाते; दबाव आपका आरक्षित है।",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "गोल के रेखा पर से दबाएँ. खिलाड़ी 1 खाली भंडार के साथ अगली बारी शुरू करेगा अतः एक टुकड़ा रख नहीं सकता. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "enter_label": "{cell} पर प्रवेश करें",
@@ -2540,7 +2545,8 @@
         "How to play": "Como jogar",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "Jogador 1 · Entrar em 35 → Empurrar na direção do ponto 34. Empurre uma peça da borda. Mover uma linha inteira muda várias posições com uma única peça da sua reserva.",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "Jogador 2 · Entrar em 35 → Empurrar na direção do ponto 34. Empurrar da mesma entrada pode reorganizar as pedras novamente. Observe por quatro de uma cor em uma linha reta.",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Jogador 1 · Entrar em 35 → Empurrar na direção do ponto 34. As peças nunca são capturadas; a pressão é a sua reserva."
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "Jogador 1 · Entrar em 35 → Empurrar na direção do ponto 34. As peças nunca são capturadas; a pressão é a sua reserva.",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "Empurre para a linha da borda. O jogador 1 vai iniciar a próxima curva com uma reserva vazia e, portanto, não pode colocar uma peça. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "enter_label": "Entrar em {cell}",
@@ -2575,7 +2581,8 @@
         "How to play": "玩法",
         "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.": "玩家 1 · 从35进入 → 朝第34点推入. 将一小块从边缘推入。 移动整行会改变几个位置, 并用保留区中的一块换一。",
         "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.": "玩家 2 · 从35进入 → 朝第34点推入. 从同一个入口推下去可以重新排列石头。 注意直线上四个颜色的颜色 。",
-        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "玩家 1 · 从35进入 → 朝第34点推入. 棋子永不被吃掉；压力来自你的后备。"
+        "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.": "玩家 1 · 从35进入 → 朝第34点推入. 棋子永不被吃掉；压力来自你的后备。",
+        "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win.": "从轮圈中插入线条。 玩家 1 将在下一回合开始, 保留区为空, 因此不能放置一个片段 。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "enter_label": "从{cell}进入",
@@ -3089,25 +3096,764 @@
         "text": "Burst your own lines before your reserve runs dry."
       },
       {
-        "text": "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve.",
+        "move": {
+          "at": 34,
+          "dir": 1
+        },
+        "text": "Player 1 · Enter at 35 → Push toward point 34. Push a piece in from the rim. Moving a whole line changes several positions with a single piece from your reserve."
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 1
+        },
+        "text": "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line."
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 1
+        },
+        "text": "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve."
+      },
+      {
         "move": {
           "at": 34,
           "dir": 1
         }
       },
       {
-        "text": "Player 2 · Enter at 35 → Push toward point 34. Pushing from the same entry can rearrange the stones again. Watch for four of one color in a straight line.",
+        "move": {
+          "at": 58,
+          "dir": 4
+        }
+      },
+      {
         "move": {
           "at": 34,
           "dir": 1
         }
       },
       {
-        "text": "Player 1 · Enter at 35 → Push toward point 34. Pieces are never captured; the pressure is your reserve.",
         "move": {
           "at": 34,
           "dir": 1
         }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 10,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 10,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 60,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 59,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 1,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 3,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 3,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 1,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 50,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 34,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 55,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 2,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 11,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 5,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 18,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 2,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 49,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 25,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 26,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 17,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 55,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 49,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 49,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 60,
+          "dir": 4
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 5
+        }
+      },
+      {
+        "move": {
+          "at": 42,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "at": 43,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "at": 35,
+          "dir": 2
+        },
+        "text": "Push into the line from the rim. Player 1 will start the next turn with an empty reserve and therefore cannot place a piece. Player 2 will win."
       }
     ]
   }

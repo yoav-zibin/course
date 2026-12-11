@@ -3347,7 +3347,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "اضغط ستة أرقام ثم اضغط تخمين. استخدم عدد الثيران والأبقار لمعرفة الرمز السري.",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "فك الشفرة السرية أولاً. بعد كل تخمين ، تميز القرائن المواقف الصحيحة من الرموز الصحيحة في الأماكن الخاطئة.",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "جرب رمزًا كاملاً لمعرفة عدد الرموز والمواقف التي تتفق عليها. التخمين الأول هو القياس ، حتى لو لم يحل اللغز.",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "التخمين التالي يحاول ترتيب آخر ويطابق السر بالضبط. مجموعة كاملة من المواقف الصحيحة تنهي السباق."
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. كل الرموز صحيحة لكن اثنين في غير موضعهما. يكفي تبديل موضعيهما لحل الرمز.",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. سيطابق هذا التخمين كل موضع في الرمز السري. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "won": "لقد فك {name} الشفرة!",
@@ -3385,7 +3386,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "Tippe auf sechs Ziffern und dann auf Raten. Finde den geheimen Code mithilfe der Bullen und Kühe.",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Knacken Sie zuerst den geheimen Code. Nach jeder Vermutung unterscheiden die Hinweise die richtigen Positionen von den korrekten Symbolen an den falschen Stellen.",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Versuchen Sie einen kompletten Code, um zu lernen, wie viele Symbole und Positionen zustimmen. Die erste Vermutung ist eine Messung, auch wenn es nicht das Rätsel zu lösen.",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "Die nächste Vermutung versucht eine andere Anordnung und passt genau auf das Geheimnis. Eine ganze Reihe von richtigen Positionen beendet das Rennen."
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. Alle Symbole stimmen. Zwei stehen noch falsch; ihr Tausch löst den Code.",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. Dieser Versuch trifft jede Position des geheimen Codes. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "won": "{name} hat den Code geknackt!",
@@ -3423,7 +3425,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "Toca seis cifras y pulsa Adivinar. Usa los toros y las vacas para deducir el código secreto.",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Primero, agrieta el código secreto. Después de cada suposición, las pistas distinguen las posiciones correctas de los símbolos correctos en los lugares equivocados.",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Pruebe un código completo para saber cuántos símbolos y posiciones están de acuerdo. La primera suposición es una medida, incluso si no resuelve el rompecabezas.",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "La siguiente suposición intenta otro arreglo y coincide exactamente con el secreto. Un conjunto completo de posiciones correctas termina la carrera."
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. Este intento contiene todos los símbolos correctos. Dos siguen fuera de lugar; intercambiarlos resolverá el código.",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. Esta propuesta acertará todas las posiciones del código secreto. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "won": "¡{name} descifró el código!",
@@ -3461,7 +3464,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "Touchez six chiffres, puis Deviner. Utilisez les taureaux et les vaches pour déduire le code secret.",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Crackez le code secret d'abord. Après chaque supposition, les indices distinguent les positions correctes des symboles corrects dans les mauvais endroits.",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Essayez un code complet pour savoir combien de symboles et de positions sont d'accord. La première hypothèse est une mesure, même si elle ne résout pas le puzzle.",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "La prochaine devinette tente un autre arrangement et correspond exactement au secret. Un ensemble complet de bonnes positions termine la course."
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. Tous les symboles sont bons. Deux sont encore mal placés : les intervertir donnera le code.",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. Cet essai trouvera toutes les positions du code secret. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "won": "{name} a craqué le code !",
@@ -3499,7 +3503,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "छह अंक टैप करें, फिर अनुमान भेजें। गुप्त कोड का पता लगाने के लिए बुल और काउ के सुराग देखें।",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "गुप्त कोड को पहले रिप करें. प्रत्येक अनुमान के बाद, गलत स्थानों में सही चिन्हों से सही स्थिति को अलग करता है.",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "पहले अनुमान एक माप है, फिर चाहे वह पहेली हल न करे ।",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "अगले अनुमान में एक और इंतज़ाम की कोशिश की जाती है और वह है गुप्त से मेल खाता है ।"
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. सभी चिह्न सही हैं। दो गलत जगह पर हैं। उन्हें आपस में बदलने से कोड मिल जाएगा।",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. यह अनुमान गुप्त कोड के हर स्थान से मेल खाएगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "won": "{name} ने कोड तोड़ दिया!",
@@ -3537,7 +3542,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "Toque em seis dígitos e depois em Adivinhar. Use os touros e as vacas para descobrir o código secreto.",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Primeiro, craque o código secreto. Depois de cada palpite, as pistas distinguem posições corretas dos símbolos corretos nos lugares errados.",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Tente um código completo para saber quantos símbolos e posições concordam. O primeiro palpite é uma medição, mesmo que não resolva o quebra-cabeça.",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "O próximo palpite tenta outro arranjo e combina com o segredo exatamente. Um conjunto completo de posições corretas termina a corrida."
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. Todos os símbolos estão certos. Dois ainda estão fora de posição; trocá-los resolverá o código.",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. Este palpite acertará todas as posições do código secreto. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "won": "{name} decifrou o código!",
@@ -3575,7 +3581,8 @@
         "Tap six digits, then Guess. Use the bulls and cows to work out the secret code.": "点选六个数字，再点猜测。根据公牛和母牛的数量推断密码。",
         "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "每次猜想后,线索都区分正确位置和错误地点的正确符号。",
         "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "尝试一个完整的代码来了解有多少符号和位置一致。 第一个猜测是测量, 即使它不能解答谜题 。",
-        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "接下来的猜测是尝试另一种安排, 并完全匹配秘密。 一组完整的正确位置结束比赛 。"
+        "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code.": "202154. 所用符号全对，但两个位置错了；互换它们就能破解。",
+        "202145. This guess will match every position in the secret code. This move will give P1 the win.": "202145. 这个猜测将与秘密组合的每个位置完全吻合。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "won": "{name} 破解了密码！",
@@ -3617,10 +3624,16 @@
         }
       },
       {
-        "text": "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.",
+        "move": {
+          "guess": "202154"
+        },
+        "text": "202154. This guess puts all the right symbols on the board. Two are still in the wrong positions; swapping them will solve the code."
+      },
+      {
         "move": {
           "guess": "202145"
-        }
+        },
+        "text": "202145. This guess will match every position in the secret code. This move will give P1 the win."
       }
     ]
   }

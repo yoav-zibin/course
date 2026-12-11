@@ -1652,9 +1652,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "اللاعب 1 · استبعد 4♥. أخذ عازف منفرد مونتي أربع بطاقات ويجب الآن التخلص من أربع بطاقات. تبدأ مع أربعة منخفضة للحفاظ على أقوى الفائزين خدعة.",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "اللاعب 1 · استبعد 5♣. خمسة بالقرب من الجزء السفلي من ترتيب الترتيب أيضا. التخلّي عنه يحرر مساحة أخرى دون التخلي عن بطاقة عالية.",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "اللاعب 1 · استبعد 5♠. العب توزيعة واحدة بلاعب منفرد ثابت ضد مدافعَين. يأخذ اللاعب المنفرد بطاقات المونتي الأربع ويطرح أربع بطاقات مقلوبة. اتبع نوع أول بطاقة إن أمكن. لا يوجد حكم. تفوز أعلى بطاقة من النوع المطلوب وتبدأ اللمّة التالية. ترتيب القوة: 3، 2، A، K، Q، J، 7، 6، 5، 4. الآس بنقطة، وكل 3 و2 وK وQ وJ بثلث نقطة. يكسب فائز اللمّة الأخيرة نقاط المونتي المطروح ونقطة إضافية. يفوز اللاعب المنفرد إذا تجاوز مجموع نقاط المدافعَين.",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "اللاعب 1 · استبعد 5♥. العب توزيعة واحدة بلاعب منفرد ثابت ضد مدافعَين. يأخذ اللاعب المنفرد بطاقات المونتي الأربع ويطرح أربع بطاقات مقلوبة. اتبع نوع أول بطاقة إن أمكن. لا يوجد حكم. تفوز أعلى بطاقة من النوع المطلوب وتبدأ اللمّة التالية. ترتيب القوة: 3، 2، A، K، Q، J، 7، 6، 5، 4. الآس بنقطة، وكل 3 و2 وK وQ وJ بثلث نقطة. يكسب فائز اللمّة الأخيرة نقاط المونتي المطروح ونقطة إضافية. يفوز اللاعب المنفرد إذا تجاوز مجموع نقاط المدافعَين.",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "اللاعب 1 · العب Q♥. العب توزيعة واحدة بلاعب منفرد ثابت ضد مدافعَين. يأخذ اللاعب المنفرد بطاقات المونتي الأربع ويطرح أربع بطاقات مقلوبة. اتبع نوع أول بطاقة إن أمكن. لا يوجد حكم. تفوز أعلى بطاقة من النوع المطلوب وتبدأ اللمّة التالية. ترتيب القوة: 3، 2، A، K، Q، J، 7، 6، 5، 4. الآس بنقطة، وكل 3 و2 وK وQ وJ بثلث نقطة. يكسب فائز اللمّة الأخيرة نقاط المونتي المطروح ونقطة إضافية. يفوز اللاعب المنفرد إذا تجاوز مجموع نقاط المدافعَين.",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "اللاعب 2 · العب A♥. العب توزيعة واحدة بلاعب منفرد ثابت ضد مدافعَين. يأخذ اللاعب المنفرد بطاقات المونتي الأربع ويطرح أربع بطاقات مقلوبة. اتبع نوع أول بطاقة إن أمكن. لا يوجد حكم. تفوز أعلى بطاقة من النوع المطلوب وتبدأ اللمّة التالية. ترتيب القوة: 3، 2، A، K، Q، J، 7، 6، 5، 4. الآس بنقطة، وكل 3 و2 وK وQ وJ بثلث نقطة. يكسب فائز اللمّة الأخيرة نقاط المونتي المطروح ونقطة إضافية. يفوز اللاعب المنفرد إذا تجاوز مجموع نقاط المدافعَين."
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "لعب البطاقة الأخيرة لتسوية النقاط التي تم الاستيلاء عليها. سوف المدافعين اثنين الانتهاء قبل لاعب منفردا. اللاعبين 2 و 3 سيفوز معا."
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1693,9 +1691,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "Spieler 1 · 4♥ abwerfen. Der Solist hat die Vier-Karten-Monte genommen und muss nun vier Karten ablegen. Beginnen Sie mit einer niedrigen Vier, um stärkere Stichsieger zu erhalten.",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "Spieler 1 · 5♣ abwerfen. Eine Fünf ist auch in der Nähe der unteren Rangfolge. Sie zu verwerfen befreit einen anderen Platz, ohne eine hohe Karte aufzugeben.",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "Spieler 1 · 5♠ abwerfen. Spielt eine Runde mit einem festen Solisten gegen zwei Gegenspieler. Der Solist nimmt die vier Karten des Monte und legt vier Karten verdeckt ab. Bedient die angespielte Farbe, wenn möglich. Es gibt keinen Trumpf. Die höchste Karte der angespielten Farbe gewinnt den Stich und spielt als Nächstes aus. Rangfolge: 3, 2, A, K, Q, J, 7, 6, 5, 4. Jedes Ass zählt 1 Punkt, jede 3, 2, K, Q und J zählt ⅓ Punkt. Wer den letzten Stich gewinnt, erhält auch die Punkte des abgelegten Monte und 1 Bonuspunkt. Der Solist muss mehr Punkte als beide Gegenspieler zusammen erzielen.",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "Spieler 1 · 5♥ abwerfen. Spielt eine Runde mit einem festen Solisten gegen zwei Gegenspieler. Der Solist nimmt die vier Karten des Monte und legt vier Karten verdeckt ab. Bedient die angespielte Farbe, wenn möglich. Es gibt keinen Trumpf. Die höchste Karte der angespielten Farbe gewinnt den Stich und spielt als Nächstes aus. Rangfolge: 3, 2, A, K, Q, J, 7, 6, 5, 4. Jedes Ass zählt 1 Punkt, jede 3, 2, K, Q und J zählt ⅓ Punkt. Wer den letzten Stich gewinnt, erhält auch die Punkte des abgelegten Monte und 1 Bonuspunkt. Der Solist muss mehr Punkte als beide Gegenspieler zusammen erzielen.",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "Spieler 1 · Q♥ spielen. Spielt eine Runde mit einem festen Solisten gegen zwei Gegenspieler. Der Solist nimmt die vier Karten des Monte und legt vier Karten verdeckt ab. Bedient die angespielte Farbe, wenn möglich. Es gibt keinen Trumpf. Die höchste Karte der angespielten Farbe gewinnt den Stich und spielt als Nächstes aus. Rangfolge: 3, 2, A, K, Q, J, 7, 6, 5, 4. Jedes Ass zählt 1 Punkt, jede 3, 2, K, Q und J zählt ⅓ Punkt. Wer den letzten Stich gewinnt, erhält auch die Punkte des abgelegten Monte und 1 Bonuspunkt. Der Solist muss mehr Punkte als beide Gegenspieler zusammen erzielen.",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "Spieler 2 · A♥ spielen. Spielt eine Runde mit einem festen Solisten gegen zwei Gegenspieler. Der Solist nimmt die vier Karten des Monte und legt vier Karten verdeckt ab. Bedient die angespielte Farbe, wenn möglich. Es gibt keinen Trumpf. Die höchste Karte der angespielten Farbe gewinnt den Stich und spielt als Nächstes aus. Rangfolge: 3, 2, A, K, Q, J, 7, 6, 5, 4. Jedes Ass zählt 1 Punkt, jede 3, 2, K, Q und J zählt ⅓ Punkt. Wer den letzten Stich gewinnt, erhält auch die Punkte des abgelegten Monte und 1 Bonuspunkt. Der Solist muss mehr Punkte als beide Gegenspieler zusammen erzielen."
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "Die letzte Karte, um die gewonnenen Punkte zu begleichen. Die beiden Verteidiger werden vor dem Solo-Spieler zu Ende führen. Spieler 2 und 3 gewinnen zusammen."
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1734,9 +1730,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "Jugador 1 · Descartar 4♥. El solista ha tomado el monte de cuatro cartas y ahora debe desechar cuatro cartas. Comience con un bajo cuatro para preservar más fuertes ganadores de truco.",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "Jugador 1 · Descartar 5♣. Un cinco está cerca de la parte inferior de la orden de rango también. Descartarlo libera otro espacio sin renunciar a una carta alta.",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "Jugador 1 · Descartar 5♠. Juega una mano con un solista fijo contra dos defensores. El solista toma las cuatro cartas del monte y descarta cuatro boca abajo. Sigue el palo de salida si puedes. No hay triunfo. La carta más alta del palo de salida gana la baza y abre la siguiente. De mayor a menor: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada as vale 1 punto, y cada 3, 2, K, Q y J vale ⅓ de punto. Quien gana la última baza suma también el monte descartado y 1 punto de bonificación. El solista debe superar la suma de los defensores.",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "Jugador 1 · Descartar 5♥. Juega una mano con un solista fijo contra dos defensores. El solista toma las cuatro cartas del monte y descarta cuatro boca abajo. Sigue el palo de salida si puedes. No hay triunfo. La carta más alta del palo de salida gana la baza y abre la siguiente. De mayor a menor: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada as vale 1 punto, y cada 3, 2, K, Q y J vale ⅓ de punto. Quien gana la última baza suma también el monte descartado y 1 punto de bonificación. El solista debe superar la suma de los defensores.",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "Jugador 1 · Jugar Q♥. Juega una mano con un solista fijo contra dos defensores. El solista toma las cuatro cartas del monte y descarta cuatro boca abajo. Sigue el palo de salida si puedes. No hay triunfo. La carta más alta del palo de salida gana la baza y abre la siguiente. De mayor a menor: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada as vale 1 punto, y cada 3, 2, K, Q y J vale ⅓ de punto. Quien gana la última baza suma también el monte descartado y 1 punto de bonificación. El solista debe superar la suma de los defensores.",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "Jugador 2 · Jugar A♥. Juega una mano con un solista fijo contra dos defensores. El solista toma las cuatro cartas del monte y descarta cuatro boca abajo. Sigue el palo de salida si puedes. No hay triunfo. La carta más alta del palo de salida gana la baza y abre la siguiente. De mayor a menor: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada as vale 1 punto, y cada 3, 2, K, Q y J vale ⅓ de punto. Quien gana la última baza suma también el monte descartado y 1 punto de bonificación. El solista debe superar la suma de los defensores."
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "Juega la última carta para resolver los puntos capturados. Los dos defensores terminarán por delante del jugador solo. Los jugadores 2 y 3 ganarán juntos."
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1775,9 +1769,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "Joueur 1 · Écarter 4♥. Le soliste a pris le montage à quatre cartes et doit maintenant jeter quatre cartes. Commencez par un faible quatre pour préserver les gagnants de tours plus forts.",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "Joueur 1 · Écarter 5♣. Un cinq est aussi près du bas de l'ordre des grades. Le rejet libère un autre espace sans renoncer à une carte haute.",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "Joueur 1 · Écarter 5♠. Jouez une donne avec un soliste désigné contre deux défenseurs. Le soliste prend les quatre cartes du monte et en défausse quatre face cachée. Fournissez à la couleur si possible. Il n’y a pas d’atout. La carte la plus forte de la couleur demandée gagne le pli et entame le suivant. Ordre décroissant : 3, 2, A, K, Q, J, 7, 6, 5, 4. Chaque as vaut 1 point et chaque 3, 2, K, Q et J vaut ⅓ de point. Le dernier pli rapporte aussi les points du monte défaussé et 1 point de bonus. Le soliste doit dépasser le total des deux défenseurs.",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "Joueur 1 · Écarter 5♥. Jouez une donne avec un soliste désigné contre deux défenseurs. Le soliste prend les quatre cartes du monte et en défausse quatre face cachée. Fournissez à la couleur si possible. Il n’y a pas d’atout. La carte la plus forte de la couleur demandée gagne le pli et entame le suivant. Ordre décroissant : 3, 2, A, K, Q, J, 7, 6, 5, 4. Chaque as vaut 1 point et chaque 3, 2, K, Q et J vaut ⅓ de point. Le dernier pli rapporte aussi les points du monte défaussé et 1 point de bonus. Le soliste doit dépasser le total des deux défenseurs.",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "Joueur 1 · Jouer Q♥. Jouez une donne avec un soliste désigné contre deux défenseurs. Le soliste prend les quatre cartes du monte et en défausse quatre face cachée. Fournissez à la couleur si possible. Il n’y a pas d’atout. La carte la plus forte de la couleur demandée gagne le pli et entame le suivant. Ordre décroissant : 3, 2, A, K, Q, J, 7, 6, 5, 4. Chaque as vaut 1 point et chaque 3, 2, K, Q et J vaut ⅓ de point. Le dernier pli rapporte aussi les points du monte défaussé et 1 point de bonus. Le soliste doit dépasser le total des deux défenseurs.",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "Joueur 2 · Jouer A♥. Jouez une donne avec un soliste désigné contre deux défenseurs. Le soliste prend les quatre cartes du monte et en défausse quatre face cachée. Fournissez à la couleur si possible. Il n’y a pas d’atout. La carte la plus forte de la couleur demandée gagne le pli et entame le suivant. Ordre décroissant : 3, 2, A, K, Q, J, 7, 6, 5, 4. Chaque as vaut 1 point et chaque 3, 2, K, Q et J vaut ⅓ de point. Le dernier pli rapporte aussi les points du monte défaussé et 1 point de bonus. Le soliste doit dépasser le total des deux défenseurs."
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "Jouez la dernière carte pour régler les points capturés. Les deux défenseurs finiront devant le joueur solo. Les joueurs 2 et 3 gagneront ensemble."
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1816,9 +1808,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "खिलाड़ी 1 · 4♥ छोड़ें. सोलोइसिस्ट ने चार कार्ड ले लिए है और अब चार कार्ड फेंक देना होगा. मजबूत चाल जीतने के लिए कम से कम चार कार्ड शुरू करें.",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "खिलाड़ी 1 · 5♣ छोड़ें. पाँच खंड के नीचे भी एक क्रम के तल पर हैं ।",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "खिलाड़ी 1 · 5♠ छोड़ें. ऊँचे से नीचे क्रम है 3, 2, A, K, Q, J, 7, 6, 5, 4।",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "खिलाड़ी 1 · 5♥ छोड़ें. हर 3, 2, K, Q और J का मूल्य ⅓ अंक है।",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "खिलाड़ी 1 · Q♥ खेलें. संभव हो तो पहले चले गए सूट का पत्ता खेलें।",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "खिलाड़ी 2 · A♥ खेलें. चले हुए सूट का सबसे ऊँचा पत्ता चाल जीतता है और विजेता अगली चाल शुरू करता है।"
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "कैप्चर बिन्दुओं को सुलझाने के लिए अंतिम कार्ड बजाएँ. दो रक्षको खिलाड़ीो के आगे खत्म हो जाएगा. खिलाड़ी 2 और 3 एक साथ जीते."
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1857,9 +1847,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "Jogador 1 · Descartar 4♥. O solista pegou o monte de quatro cartas e agora deve descartar quatro cartas. Comece com um baixo quatro para preservar os vencedores truques mais fortes.",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "Jogador 1 · Descartar 5♣. Um cinco está perto da parte inferior da ordem de classificação também. Descartar liberta outro espaço sem desistir de uma carta alta.",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "Jogador 1 · Descartar 5♠. Jogue uma mão com um solista fixo contra dois defensores. O solista pega as quatro cartas do monte e descarta quatro de face para baixo. Siga o naipe de saída quando puder. Não há trunfo. A carta mais alta do naipe de saída vence a vaza e abre a próxima. Ordem decrescente: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada ás vale 1 ponto, e cada 3, 2, K, Q e J vale ⅓ de ponto. Quem vence a última vaza também recebe os pontos do monte descartado e 1 ponto de bônus. O solista precisa superar a soma dos defensores.",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "Jogador 1 · Descartar 5♥. Jogue uma mão com um solista fixo contra dois defensores. O solista pega as quatro cartas do monte e descarta quatro de face para baixo. Siga o naipe de saída quando puder. Não há trunfo. A carta mais alta do naipe de saída vence a vaza e abre a próxima. Ordem decrescente: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada ás vale 1 ponto, e cada 3, 2, K, Q e J vale ⅓ de ponto. Quem vence a última vaza também recebe os pontos do monte descartado e 1 ponto de bônus. O solista precisa superar a soma dos defensores.",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "Jogador 1 · Jogar Q♥. Jogue uma mão com um solista fixo contra dois defensores. O solista pega as quatro cartas do monte e descarta quatro de face para baixo. Siga o naipe de saída quando puder. Não há trunfo. A carta mais alta do naipe de saída vence a vaza e abre a próxima. Ordem decrescente: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada ás vale 1 ponto, e cada 3, 2, K, Q e J vale ⅓ de ponto. Quem vence a última vaza também recebe os pontos do monte descartado e 1 ponto de bônus. O solista precisa superar a soma dos defensores.",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "Jogador 2 · Jogar A♥. Jogue uma mão com um solista fixo contra dois defensores. O solista pega as quatro cartas do monte e descarta quatro de face para baixo. Siga o naipe de saída quando puder. Não há trunfo. A carta mais alta do naipe de saída vence a vaza e abre a próxima. Ordem decrescente: 3, 2, A, K, Q, J, 7, 6, 5, 4. Cada ás vale 1 ponto, e cada 3, 2, K, Q e J vale ⅓ de ponto. Quem vence a última vaza também recebe os pontos do monte descartado e 1 ponto de bônus. O solista precisa superar a soma dos defensores."
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "Jogue a última carta para resolver os pontos capturados. Os dois defensores vão terminar à frente do jogador solo. Os jogadores 2 e 3 vão ganhar juntos."
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1898,9 +1886,7 @@
         "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.": "玩家 1 · 弃掉 4♥. 独奏者已经拿下四张牌的蒙特牌,现在必须丢下四张牌。 从低四张开始,以保持更强大的赢家。",
         "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.": "玩家 1 · 弃掉 5♣. 5 也接近排名底部。 丢弃它可以释放另一个空位, 而不放弃高卡 。",
         "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.": "玩家 1 · 弃掉 5♠. 单局由固定的一名独打者对抗两名防守者。独打者拿起四张底牌，再背面朝上弃掉四张。能跟首出花色就必须跟牌。没有王牌。首出花色最大的牌赢得这一墩，赢家首出下一墩。牌从大到小为 3、2、A、K、Q、J、7、6、5、4。每张 A 值 1 分，每张 3、2、K、Q、J 值 ⅓ 分。最后一墩的赢家还获得弃掉的底牌分数和 1 分奖励。独打者的分数必须超过两名防守者的总分。",
-        "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.": "玩家 1 · 弃掉 5♥. 单局由固定的一名独打者对抗两名防守者。独打者拿起四张底牌，再背面朝上弃掉四张。能跟首出花色就必须跟牌。没有王牌。首出花色最大的牌赢得这一墩，赢家首出下一墩。牌从大到小为 3、2、A、K、Q、J、7、6、5、4。每张 A 值 1 分，每张 3、2、K、Q、J 值 ⅓ 分。最后一墩的赢家还获得弃掉的底牌分数和 1 分奖励。独打者的分数必须超过两名防守者的总分。",
-        "Player 1 · Play Q♥. Follow the led suit when possible.": "玩家 1 · 打出 Q♥. 单局由固定的一名独打者对抗两名防守者。独打者拿起四张底牌，再背面朝上弃掉四张。能跟首出花色就必须跟牌。没有王牌。首出花色最大的牌赢得这一墩，赢家首出下一墩。牌从大到小为 3、2、A、K、Q、J、7、6、5、4。每张 A 值 1 分，每张 3、2、K、Q、J 值 ⅓ 分。最后一墩的赢家还获得弃掉的底牌分数和 1 分奖励。独打者的分数必须超过两名防守者的总分。",
-        "Player 2 · Play A♥. The highest card of the led suit wins and leads next.": "玩家 2 · 打出 A♥. 单局由固定的一名独打者对抗两名防守者。独打者拿起四张底牌，再背面朝上弃掉四张。能跟首出花色就必须跟牌。没有王牌。首出花色最大的牌赢得这一墩，赢家首出下一墩。牌从大到小为 3、2、A、K、Q、J、7、6、5、4。每张 A 值 1 分，每张 3、2、K、Q、J 值 ⅓ 分。最后一墩的赢家还获得弃掉的底牌分数和 1 分奖励。独打者的分数必须超过两名防守者的总分。"
+        "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together.": "玩最后一张牌来解决被俘点。 两位维护者将在独奏播放器之前完成。 玩家 2 和 3 将一起赢 。"
       },
       "client_strings": {
         "title": "Calabresella",
@@ -1936,40 +1922,208 @@
         "text": "The soloist plays against the other two players. Capture valuable cards in tricks and finish with more card points than the opposing side."
       },
       {
-        "text": "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners.",
         "move": {
           "discard": 28
-        }
+        },
+        "text": "Player 1 · Discard 4♥. The soloist has taken the four-card monte and must now discard four cards. Start with a low four to preserve stronger trick winners."
       },
       {
-        "text": "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card.",
         "move": {
           "discard": 3
-        }
+        },
+        "text": "Player 1 · Discard 5♣. A five is near the bottom of the rank order too. Discarding it frees another space without giving up a high card."
       },
       {
-        "text": "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4.",
         "move": {
           "discard": 42
-        }
+        },
+        "text": "Player 1 · Discard 5♠. Rank from high to low is 3, 2, A, K, Q, J, 7, 6, 5, 4."
       },
       {
-        "text": "Player 1 · Discard 5♥. Each 3, 2, K, Q and J is worth ⅓ point.",
         "move": {
           "discard": 29
         }
       },
       {
-        "text": "Player 1 · Play Q♥. Follow the led suit when possible.",
         "move": {
           "card": 36
         }
       },
       {
-        "text": "Player 2 · Play A♥. The highest card of the led suit wins and leads next.",
         "move": {
           "card": 38
         }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        },
+        "text": "Play the last card to settle the captured points. The two defenders will finish ahead of the solo player. Players 2 and 3 will win together."
       }
     ]
   }

@@ -387,7 +387,8 @@
         "Draft and build cards that earn the most points for your city.": "قم بصياغة وبناء البطاقات التي تكسب أكبر عدد من النقاط لمدينتك.",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "اللاعب 1 · خشب. التكلفة: مجاني. +1 خشب → ابنِ\nبناء منتج الخشب مجانا. مورد دائم يمكن أن تساعد في دفع ثمن بطاقات في وقت لاحق.",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "اللاعب 2 · سفارة. التكلفة: 3 عملات. 3 نقاط، تخطَّ النزاع التالي → ابنِ\nبناء سفارة لثلاث عملات معدنية. يمنح النقاط ويسمح للمدينة بتجنب الصراع.",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "اللاعب 3 · خام. التكلفة: مجاني. +1 خام → ابنِ\nبناء إنتاج خام. الموارد المختلفة تجعل البناء في المستقبل أسهل في تحمله."
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "اللاعب 3 · خام. التكلفة: مجاني. +1 خام → ابنِ\nبناء إنتاج خام. الموارد المختلفة تجعل البناء في المستقبل أسهل في تحمله.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "اللاعب 3 · خام. التكلفة: مجاني. +1 خام → ابنِ\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 25 / 14 / 36 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
       }
     },
     "de": {
@@ -490,7 +491,8 @@
         "Draft and build cards that earn the most points for your city.": "Ziehe und baue Karten, die die meisten Punkte für deine Stadt verdienen.",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Spieler 1 · Holz. Kosten: Kostenlos. +1 Holz → Bauen\nBauen Sie einen freien Holzproduzenten. Eine dauerhafte Ressource kann helfen, für spätere Karten zu bezahlen.",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Spieler 2 · Botschaft. Kosten: 3 Münzen. 3 SP, nächsten Konflikt auslassen → Bauen\nBauen Sie eine Botschaft für drei Münzen. Es vergibt Punkte und lässt die Stadt einen Konflikt vermeiden.",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Spieler 3 · Erz. Kosten: Kostenlos. +1 Erz → Bauen\nBauen Sie die Erzproduktion. Verschiedene Ressourcen machen zukünftige Konstruktion einfacher zu leisten."
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Spieler 3 · Erz. Kosten: Kostenlos. +1 Erz → Bauen\nBauen Sie die Erzproduktion. Verschiedene Ressourcen machen zukünftige Konstruktion einfacher zu leisten.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "Spieler 3 · Erz. Kosten: Kostenlos. +1 Erz → Bauen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 25 / 14 / 36 betragen. Spieler 3 wird gewinnen."
       }
     },
     "es": {
@@ -593,7 +595,8 @@
         "Draft and build cards that earn the most points for your city.": "Borra y construye cartas que ganen más puntos para tu ciudad.",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Jugador 1 · Madera. Coste: Gratis. +1 Madera → Construir\nConstruir un productor de madera libre. Un recurso permanente puede ayudar a pagar las tarjetas posteriores.",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Jugador 2 · Embajada. Coste: 3 monedas. 3 PV, omite el próximo conflicto → Construir\nConstruye una embajada por tres monedas. Concede puntos y permite a la ciudad evitar un conflicto.",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Jugador 3 · Mineral. Coste: Gratis. +1 Mineral → Construir\nConstruir la producción de mineral. Diferentes recursos hacen la construcción futura más fácil de pagar."
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Jugador 3 · Mineral. Coste: Gratis. +1 Mineral → Construir\nConstruir la producción de mineral. Diferentes recursos hacen la construcción futura más fácil de pagar.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "Jugador 3 · Mineral. Coste: Gratis. +1 Mineral → Construir\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 25 / 14 / 36, en orden de asiento. Ganará el jugador 3."
       }
     },
     "fr": {
@@ -696,7 +699,8 @@
         "Draft and build cards that earn the most points for your city.": "Draft et build cartes qui gagnent le plus de points pour votre ville.",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Joueur 1 · Bois. Coût : Gratuit. +1 Bois → Construire\nConstruisez un producteur de bois gratuit. Une ressource permanente peut aider à payer les cartes ultérieures.",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Joueur 2 · Ambassade. Coût : 3 pièces. 3 PV, passe le prochain conflit → Construire\nConstruire une ambassade pour trois pièces. Il récompense des points et permet à la ville d'éviter un conflit.",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Joueur 3 · Minerai. Coût : Gratuit. +1 Minerai → Construire\nBâtir la production de minerai. Différentes ressources rendent la construction future plus facile à se permettre."
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Joueur 3 · Minerai. Coût : Gratuit. +1 Minerai → Construire\nBâtir la production de minerai. Différentes ressources rendent la construction future plus facile à se permettre.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "Joueur 3 · Minerai. Coût : Gratuit. +1 Minerai → Construire\nCe coup déclenchera le décompte final. Les scores finaux seront de 25 / 14 / 36, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
       }
     },
     "hi": {
@@ -799,7 +803,8 @@
         "Draft and build cards that earn the most points for your city.": "डिजाइन करें और कार्ड बनाएं जो आपके शहर के लिए सबसे अधिक अंक कमाते हैं।",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "खिलाड़ी 1 · लकड़ी। लागत: मुफ़्त। +1 लकड़ी → बनाएँ\nएक मुक्त लकड़ी निर्माता बनाएं। एक स्थायी संसाधन बाद के कार्ड के लिए भुगतान करने में मदद कर सकता है।",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "खिलाड़ी 2 · दूतावास। लागत: 3 सिक्के। 3 अंक, अगला संघर्ष छोड़ें → बनाएँ\nतीन सिक्के के लिए एक दूतावास बनाएं। यह बिंदुओं को पुरस्कृत करता है और शहर को संघर्ष से बचने की अनुमति देता है।",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "खिलाड़ी 3 · अयस्क। लागत: मुफ़्त। +1 अयस्क → बनाएँ\nघड़ी का निर्माण करें। अलग-अलग संसाधन भविष्य के निर्माण को आसानी से भुगतान करते हैं।"
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "खिलाड़ी 3 · अयस्क। लागत: मुफ़्त। +1 अयस्क → बनाएँ\nघड़ी का निर्माण करें। अलग-अलग संसाधन भविष्य के निर्माण को आसानी से भुगतान करते हैं।",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "खिलाड़ी 3 · अयस्क। लागत: मुफ़्त। +1 अयस्क → बनाएँ\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 25 / 14 / 36 होंगे। खिलाड़ी 3 जीतेगा।"
       }
     },
     "pt": {
@@ -902,7 +907,8 @@
         "Draft and build cards that earn the most points for your city.": "Redigir e construir cartas que ganham mais pontos para a sua cidade.",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Jogador 1 · Madeira. Custo: Grátis. +1 Madeira → Construir\nConstruir um produtor de madeira livre. Um recurso permanente pode ajudar a pagar por cartões posteriores.",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Jogador 2 · Embaixada. Custo: 3 moedas. 3 PV, pula o próximo conflito → Construir\nConstruir uma embaixada para três moedas. Ele premia pontos e permite que a cidade evite um conflito.",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Jogador 3 · Minério. Custo: Grátis. +1 Minério → Construir\nConstruir a produção de minério. Diferentes recursos tornam a construção futura mais fácil de pagar."
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Jogador 3 · Minério. Custo: Grátis. +1 Minério → Construir\nConstruir a produção de minério. Diferentes recursos tornam a construção futura mais fácil de pagar.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "Jogador 3 · Minério. Custo: Grátis. +1 Minério → Construir\nEsta jogada dará início à contagem final. Os placares finais serão 25 / 14 / 36, na ordem dos assentos. O jogador 3 vencerá."
       }
     },
     "zh": {
@@ -1005,7 +1011,8 @@
         "Draft and build cards that earn the most points for your city.": "发牌和造牌 赢得你城市最丰厚的分数",
         "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "玩家 1 · 木材。费用：免费。+1 木材 → 建造\n建立一个免费的木制生产者。永久资源可以帮助支付以后的卡片。",
         "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "玩家 2 · 大使馆。费用：3 金币。3 分，跳过下次冲突 → 建造\n为三个硬币建大使馆奖项得分 让城市避免冲突",
-        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "玩家 3 · 矿石。费用：免费。+1 矿石 → 建造\n建立矿石生产。不同的资源使得今后的建筑工程更容易负担得起。"
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "玩家 3 · 矿石。费用：免费。+1 矿石 → 建造\n建立矿石生产。不同的资源使得今后的建筑工程更容易负担得起。",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win.": "玩家 3 · 矿石。费用：免费。+1 矿石 → 建造\n这一步将触发最终计分。 按座位顺序，最终得分将为25 / 14 / 36。 玩家3将获胜。"
       }
     }
   },
@@ -6227,8 +6234,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Draft and build cards that earn the most points for your city.",
-        "move": null
+        "text": "Draft and build cards that earn the most points for your city."
       },
       {
         "text": "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.",
@@ -6247,6 +6253,307 @@
         "move": {
           "build": 3
         }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 1
+        }
+      },
+      {
+        "move": {
+          "build": 10
+        }
+      },
+      {
+        "move": {
+          "build": 0
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 10
+        }
+      },
+      {
+        "move": {
+          "build": 8
+        }
+      },
+      {
+        "move": {
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 6
+        }
+      },
+      {
+        "move": {
+          "build": 4
+        }
+      },
+      {
+        "move": {
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "build": 10
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 15
+        }
+      },
+      {
+        "move": {
+          "build": 10
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 8
+        }
+      },
+      {
+        "move": {
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "build": 6
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "build": 0
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 0
+        }
+      },
+      {
+        "move": {
+          "build": 5
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 10
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 10
+        }
+      },
+      {
+        "move": {
+          "build": 8
+        }
+      },
+      {
+        "move": {
+          "build": 15
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 6
+        }
+      },
+      {
+        "move": {
+          "build": 0
+        }
+      },
+      {
+        "move": {
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 0
+        }
+      },
+      {
+        "move": {
+          "build": 7
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 9
+        }
+      },
+      {
+        "move": {
+          "build": 2
+        }
+      },
+      {
+        "move": {
+          "build": 4
+        }
+      },
+      {
+        "move": {
+          "build": 3
+        },
+        "text": "Player 3 · Ore. Cost: Free. +1 Ore → Build\nThis play will trigger final scoring. The final scores will be 25 / 14 / 36 in seat order. Player 3 will win."
       }
     ]
   }

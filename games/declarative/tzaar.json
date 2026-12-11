@@ -4752,7 +4752,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "احتفظ بقطعة واحدة على الأقل من كل نوع وكن قادرًا على التقاط كل منعطف. إزالة نوع العدو بأكمله للفوز.",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14: Tzarra، ارتفاع 1 → أسر · 14 ← 8. يفتح الأبيض عن طريق أخذ قطعة مجاورة. يسمح بدوره الافتتاحي فقط هذا التقاط واحد.",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17: Tott، ارتفاع 1 → أسر · 17 ← 24. الأسود يلتقط مع توت. في وقت لاحق يتحول أول التقاط إلزامي، لذلك ابحث عن كومة العدو يمكنك أن تأخذ.",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott، ارتفاع 1 → أسر · 24 ← 23. يقضي Black الإجراء الثاني الاختياري على التقاط آخر بنفس Tott. يمكن أن يؤدي تكديس قطعة صديقة بدلاً من ذلك إلى إنشاء برج أقوى في وقت لاحق."
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott، ارتفاع 1 → أسر · 24 ← 23. يقضي Black الإجراء الثاني الاختياري على التقاط آخر بنفس Tott. يمكن أن يؤدي تكديس قطعة صديقة بدلاً من ذلك إلى إنشاء برج أقوى في وقت لاحق.",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51: Tzaar، ارتفاع 1 → أسر · 51 ← 50. سيزيل هذا الأسر القطعة التي يحتاج إليها الخصم لمواصلة اللعب. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -4797,7 +4798,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "Halten Sie mindestens ein Stück von jedem Typ und in der Lage, jeden Zug zu erfassen. Entfernen Sie einen ganzen feindlichen Typ zu gewinnen.",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14: Tzarra, Höhe 1 → Schlagen · 14 → 8. Weiß öffnet sich durch ein Nachbarstück. Die Öffnungskurve erlaubt nur diese eine Aufnahme.",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17: Tott, Höhe 1 → Schlagen · 17 → 24. Schwarzer Fang mit einem Tott. Auf späteren Drehungen ist die erste Aufnahme Pflicht, so suchen Sie nach einem feindlichen Stapel, den Sie nehmen können.",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, Höhe 1 → Schlagen · 24 → 23. Schwarz verbringt die optionale zweite Aktion mit dem gleichen Tott auf einer anderen Aufnahme. Stattdessen könnte ein freundliches Stück einen stärkeren Turm für später machen."
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, Höhe 1 → Schlagen · 24 → 23. Schwarz verbringt die optionale zweite Aktion mit dem gleichen Tott auf einer anderen Aufnahme. Stattdessen könnte ein freundliches Stück einen stärkeren Turm für später machen.",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51: Tzaar, Höhe 1 → Schlagen · 51 → 50. Der Gegner verliert damit den Stein, den er zum Weiterspielen braucht. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -4842,7 +4844,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "Mantenga al menos una pieza de cada tipo y ser capaz de capturar cada turno. Retire un tipo enemigo entero para ganar.",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14: Tzarra, altura 1 → Capturar · 14 → 8. Blanco se abre tomando una pieza vecina. La apertura de giro permite sólo esta captura.",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17: Tott, altura 1 → Capturar · 17 → 24. Capturas negras con un Tott. En las vueltas posteriores la primera captura es obligatoria, así que busca una pila enemiga que puedas tomar.",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, altura 1 → Capturar · 24 → 23. El negro pasa la segunda acción opcional en otra captura con el mismo Tott. Apilar una pieza amistosa en lugar de hacer una torre más fuerte para más tarde."
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, altura 1 → Capturar · 24 → 23. El negro pasa la segunda acción opcional en otra captura con el mismo Tott. Apilar una pieza amistosa en lugar de hacer una torre más fuerte para más tarde.",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51: Tzaar, altura 1 → Capturar · 51 → 50. La captura quitará la pieza que el rival necesita para seguir jugando. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -4887,7 +4890,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "Gardez au moins une pièce de chaque type et être capable de capturer chaque tour. Enlever un type ennemi entier pour gagner.",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14 : Tzarra, hauteur 1 → Capturer · 14 → 8. Le blanc s'ouvre en prenant une pièce voisine. Le tour d'ouverture permet seulement cette capture.",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17 : Tott, hauteur 1 → Capturer · 17 → 24. Captures noires avec un Tott. À des tours plus tard, la première capture est obligatoire, alors recherchez une pile ennemie que vous pouvez prendre.",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24 : Tott, hauteur 1 → Capturer · 24 → 23. Black dépense la deuxième action optionnelle sur une autre capture avec le même Tott. En plaçant une pièce amicale à la place pourrait faire une tour plus forte pour plus tard."
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24 : Tott, hauteur 1 → Capturer · 24 → 23. Black dépense la deuxième action optionnelle sur une autre capture avec le même Tott. En plaçant une pièce amicale à la place pourrait faire une tour plus forte pour plus tard.",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51 : Tzaar, hauteur 1 → Capturer · 51 → 50. Cette prise enlèvera la pièce dont l’adversaire a besoin pour continuer. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -4932,7 +4936,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "हर क़िस्म का कम से कम एक टुकड़ा रखिये और प्रत्येक मोड़पर ले जा सके. एक सम्पूर्ण दुश्मन क़िस्म को जीतने के लिए हटाएँ.",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14: Tzarra, ऊँचाई 1 → पकड़ें · 14 → 8. एक पड़ोसी को पकड़ने के द्वारा सफेद रास्ता खुल जाता है ।",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17: Tott, ऊँचाई 1 → पकड़ें · 17 → 24. बाद में पहली बार जब यह कैप्चर अनिवार्य है, तो आप एक दुश्मन का ढेर ढूँढ़ सकते हैं ।",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, ऊँचाई 1 → पकड़ें · 24 → 23. इसके बजाय, वह बाद में एक मज़बूत मीनार बना सकता है ।"
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, ऊँचाई 1 → पकड़ें · 24 → 23. इसके बजाय, वह बाद में एक मज़बूत मीनार बना सकता है ।",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51: Tzaar, ऊँचाई 1 → पकड़ें · 51 → 50. इससे प्रतिद्वंद्वी की वह गोटी हटेगी जो खेल जारी रखने के लिए ज़रूरी थी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -4977,7 +4982,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "Mantenha pelo menos uma peça de cada tipo e seja capaz de capturar cada turno. Remova um tipo inimigo inteiro para ganhar.",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14: Tzarra, altura 1 → Capturar · 14 → 8. Branco abre tomando uma peça vizinha. A abertura permite apenas esta captura.",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17: Tott, altura 1 → Capturar · 17 → 24. Preto capturas com um Tott. Em turnos posteriores a primeira captura é obrigatória, então procure uma pilha inimiga que você pode levar.",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, altura 1 → Capturar · 24 → 23. Black passa a segunda ação opcional em outra captura com o mesmo Tott. empilhando uma peça amigável em vez disso poderia fazer uma torre mais forte para mais tarde."
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24: Tott, altura 1 → Capturar · 24 → 23. Black passa a segunda ação opcional em outra captura com o mesmo Tott. empilhando uma peça amigável em vez disso poderia fazer uma torre mais forte para mais tarde.",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51: Tzaar, altura 1 → Capturar · 51 → 50. A captura removerá a peça de que o adversário precisa para continuar. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -5022,7 +5028,8 @@
         "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win.": "保持每个类型至少一个片段, 并能够捕捉每个转弯。 移除整个敌人类型以赢得胜利 。",
         "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.": "14：Tzarra，高度1 → 吃子 · 14 → 8. 白的通过拍下相邻的片子打开 开启的转弯只允许这一个捕捉",
         "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.": "17：Tott，高度1 → 吃子 · 17 → 24. 黑色捕捉与 Tott 。 稍后转弯, 第一次捕捉是强制性的, 所以寻找一个敌人堆叠, 您可以采取 。",
-        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24：Tott，高度1 → 吃子 · 24 → 23. 黑衣人将第二步行动花在另一场捕捉上,"
+        "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.": "24：Tott，高度1 → 吃子 · 24 → 23. 黑衣人将第二步行动花在另一场捕捉上,",
+        "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win.": "51：Tzaar，高度1 → 吃子 · 51 → 50. 这一吃将拿掉对手继续对局所必需的棋子。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "name_tott": "Tott",
@@ -6151,28 +6158,85 @@
         "text": "Keep at least one piece of each type and be able to capture every turn. Remove an entire enemy type to win."
       },
       {
-        "text": "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture.",
         "move": {
           "type": "move",
           "from": 13,
           "to": 7
-        }
+        },
+        "text": "14: Tzarra, height 1 → Capture · 14 → 8. White opens by taking a neighboring piece. The opening turn allows just this one capture."
       },
       {
-        "text": "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take.",
         "move": {
           "type": "move",
           "from": 16,
           "to": 23
-        }
+        },
+        "text": "17: Tott, height 1 → Capture · 17 → 24. Black captures with a Tott. On later turns the first capture is compulsory, so look for an enemy stack you can take."
       },
       {
-        "text": "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later.",
         "move": {
           "type": "move",
           "from": 23,
           "to": 22
+        },
+        "text": "24: Tott, height 1 → Capture · 24 → 23. Black spends the optional second action on another capture with the same Tott. Stacking a friendly piece instead could make a stronger tower for later."
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 55,
+          "to": 49
         }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 35,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 47,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 43,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 33,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 15,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 50,
+          "to": 49
+        },
+        "text": "51: Tzaar, height 1 → Capture · 51 → 50. That capture will remove the piece the opponent needs to keep playing. This move will give P2 the win."
       }
     ]
   }

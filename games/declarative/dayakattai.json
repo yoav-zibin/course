@@ -2193,9 +2193,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Werfen Sie fünf, um die erste Spieler-Eröffnungsnummer. Dieser Wurf entscheidet Initiative statt einen Zähler bewegen.",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "Der andere Spieler wirft vier. Fünf ist höher, so dass der erste Spieler die Eröffnungsrunde bekommt.",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Werfen Sie einen Dayam von einem. Dies kann einen Zähler freigeben und verdient einen zusätzlichen Wurf, bevor Sie die Werte ausgeben.",
-        "The bonus throw is three. You now have two values to spend, one and three.": "Der Bonuswurf ist drei. Sie haben jetzt zwei Werte zu verbringen, eins und drei.",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Verbringen Sie den einen zuerst, um einen Zähler auf seinen Startplatz zu bringen. Die drei allein konnten es nicht freigegeben haben.",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Verwenden Sie die drei, um diesen Zähler zu fördern. Die Reihenfolge war wichtig: die Eingabe zuerst machte den verbleibenden Wurf nützlich."
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2: 1 Steine → 1 Schritte. Mit diesem Zug erreicht der letzte benötigte Stein das Ziel. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2249,9 +2247,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Lanza cinco para establecer el número de apertura del primer jugador. Este lanzamiento decide la iniciativa en lugar de mover un contador.",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "El otro jugador lanza cuatro. Cinco es más alto, por lo que el primer jugador obtiene el turno de apertura.",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Tira un Dayam de uno. Esto puede liberar un contador y gana un lanzamiento extra antes de gastar los valores.",
-        "The bonus throw is three. You now have two values to spend, one and three.": "El lanzamiento de bonificación es tres. Ahora tienes dos valores para gastar, uno y tres.",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Gasta el primero en traer un contador a su plaza de partida. Los tres solos no podrían haberlo liberado.",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Utilice los tres para avanzar ese contador. El orden importaba: entrar primero hizo útil el lanzamiento restante."
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2: 1 fichas → Mover 1. Esta jugada llevará a la meta la última ficha necesaria. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2305,9 +2301,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Lancez cinq pour définir le numéro d'ouverture du premier joueur. Ce lancer décide de l'initiative plutôt que de déplacer un compteur.",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "L'autre joueur lance quatre. Cinq est plus élevé, donc le premier joueur obtient le tour d'ouverture.",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Lancez un Dayam d'un. Cela peut libérer un compteur et gagne un lancer supplémentaire avant que vous dépensiez les valeurs.",
-        "The bonus throw is three. You now have two values to spend, one and three.": "Le bonus est trois. Vous avez maintenant deux valeurs à dépenser, un et trois.",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Passez le premier à apporter un compteur sur sa place de départ. Les trois seuls n'auraient pas pu le libérer.",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Utilisez les trois pour faire avancer ce compteur. L'ordre important: entrer d'abord rendu le lancer restant utile."
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2 : 1 pions → Avancer de 1. Ce déplacement fera entrer la dernière pièce nécessaire à l’arrivée. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2361,9 +2355,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Jogue cinco para definir o número de abertura do primeiro jogador. Este lançamento decide iniciativa em vez de mover um contador.",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "O outro jogador joga quatro. Cinco é mais alto, então o primeiro jogador recebe a curva de abertura.",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Lançar um Dayam de um. Isto pode liberar um contador e ganha um lance extra antes de gastar os valores.",
-        "The bonus throw is three. You now have two values to spend, one and three.": "O bônus é três. Agora você tem dois valores para gastar, um e três.",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Gaste o primeiro a trazer um contador para o seu quadrado de partida. Os três sozinhos não poderiam ter libertado.",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Use os três para avançar aquele contador. A ordem importava: entrar primeiro tornou o lançamento restante útil."
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2: 1 peças → Mover 1. Esta jogada levará a última peça necessária até a chegada. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2417,9 +2409,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "扔 5 键以设定第一个玩家的开点编号。 此投出决定主动性, 而不是移动计数器 。",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "另一玩家投四球,五球高,第一个玩家就得到开球",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "抛出一个 Dayam 。 这样可以释放一个计数器, 在你花费数值之前, 额外赚到一个投出 。",
-        "The bonus throw is three. You now have two values to spend, one and three.": "奖金投出是3,现在你有两个价值,1和3",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "花一个钱先把一个计数器放在开始方。 仅靠三个人不可能释放它 。",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "使用三号来推进该柜台。 命令很重要: 先入先出, 剩下的投出有用 。"
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2：1 枚棋子 → 移动 1 步. 这步会让获胜所需的最后一枚棋子到达终点。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "title": "达亚卡泰",
@@ -2473,9 +2463,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "पहले खिलाड़ी के खोलने की संख्या नियत करने के लिए पांच चुनें. यह कार्य टालता है बजाए आगे बढ़ने के.",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "दूसरे खिलाड़ी चार को फेंकता है. पांच बड़ा है, इसलिए पहले खिलाड़ी को चालू करता है.",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "एक दिन का एक टुकड़ा फेंक दो. यह एक प्रतियों को छोड़ सकते हैं और एक अतिरिक्त फेंक सकते हैं जो आप मूल्य खर्च करने से पहले.",
-        "The bonus throw is three. You now have two values to spend, one and three.": "Bonus फेंक तीन है. अब आपके पास दो मूल्य हैं, एक और तीन.",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "एक व्यक्‍ति को पहले उसके आरंभक पर एक नंबर लाने के लिए खर्च कीजिए ।",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "उस हिसाब से आगे बढ़ने के लिए तीन का इस्तेमाल कीजिए ।"
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2: 1 गोटियाँ → 1 कदम चलें. इस चाल से जीत के लिए ज़रूरी आखिरी गोटी मंज़िल तक पहुँचेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "title": "दयाकट्टै",
@@ -2529,9 +2517,7 @@
         "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "رمي خمسة لتعيين أول رقم افتتاح اللاعب. هذا رمي يقرر المبادرة بدلا من تحريك عداد.",
         "The other player throws four. Five is higher, so the first player gets the opening turn.": "اللاعب الآخر يرمي أربعة. خمسة أعلى ، وبالتالي فإن اللاعب الأول يحصل على الدور الافتتاحي.",
         "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "رمي دايام واحد. هذا يمكن أن يطلق عداد ويكسب رمية إضافية قبل أن تنفق القيم.",
-        "The bonus throw is three. You now have two values to spend, one and three.": "رمي المكافأة هو ثلاثة. لديك الآن قيمتين للإنفاق ، واحد وثلاثة.",
-        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "أنفق أول واحد لجلب عداد على مربع البداية. الثلاثة وحدهم لا يمكن أن يكون قد صدر.",
-        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "استخدم الثلاثة للمضي قدما في هذا العداد. الأمر مهم: الدخول أولا جعل رمي المتبقية مفيدة."
+        "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2: 1 قطع → تحرك 1. ستوصل هذه الحركة آخر قطعة مطلوبة إلى خط النهاية. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "title": "داياكاتاي",
@@ -2581,42 +2567,2936 @@
         "text": "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play."
       },
       {
-        "text": "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.",
+        "move": {
+          "roll": true
+        },
+        "text": "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter."
+      },
+      {
+        "move": {
+          "roll": true
+        },
+        "text": "The other player throws four. Five is higher, so the first player gets the opening turn."
+      },
+      {
+        "move": {
+          "roll": true
+        },
+        "text": "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values."
+      },
+      {
         "move": {
           "roll": true
         }
       },
       {
-        "text": "The other player throws four. Five is higher, so the first player gets the opening turn.",
-        "move": {
-          "roll": true
-        }
-      },
-      {
-        "text": "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.",
-        "move": {
-          "roll": true
-        }
-      },
-      {
-        "text": "The bonus throw is three. You now have two values to spend, one and three.",
-        "move": {
-          "roll": true
-        }
-      },
-      {
-        "text": "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.",
         "move": {
           "pawn": 0,
           "steps": 1
         }
       },
       {
-        "text": "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.",
         "move": {
           "pawn": 0,
           "steps": 3
         }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 0,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 1,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 12
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 5,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 5
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 3,
+          "steps": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 6
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 2
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 4
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 2,
+          "steps": 3
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "pawn": 4,
+          "steps": 1
+        },
+        "text": "P2: 1 counters → Move 1. This move will take the last piece needed across the finish. This move will give P2 the win."
       }
     ],
     "seed": 9,

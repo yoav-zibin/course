@@ -1,0 +1,162 @@
+{
+  "game_id": "af765df8-d2c2-4074-959d-dbd1a6f0c621",
+  "name": "Crazy Eights",
+  "server_code_sha256": "6f96cfb096e0c47f47ccad22f09b591fb1d3846d4efbd32f4e23dfd7d9127fa2",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.",
+        "move": null
+      },
+      {
+        "text": "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.",
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "text": "Play the five of diamonds. A suit match works even though the ranks differ.",
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "text": "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.",
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 7,
+          "chosenSuit": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "text": "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.",
+        "move": {
+          "card": 25
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "أفرغ يدك بمطابقة رتبة أو بدلة من أعلى التجاهل. ثمانية يتيح لك تسمية بدلة جديدة.",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "لعب ملك الماس على ملك البستوني. مطابقة رتبة يغير الدعوى إلى الماس.",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "العبي بخمسة الماسات، مباراة البدلة تنجح رغم اختلاف الرتب",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "خمسة من الأندية مباريات الخمسة في القمة. تبديل الدعاوى بهذه الطريقة يلقي بطاقة أخرى دون إنفاق ثمانية.",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "العب آخر بطاقة مطابقة. سيكون للاعب 1 يد فارغة وسيفوز قبل أن يحصل الخصم على منعطف آخر."
+    },
+    "de": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Leeren Sie Ihre Hand, indem Sie den Rang oder die Farbe des oberen Abwurfs anpassen. Eine acht können Sie einen neuen Anzug benennen.",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Spielen Sie den König der Diamanten auf dem König der Pik. Passend zu dem Rang ändert den Anzug zu Diamanten.",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "Spielen Sie die fünf Diamanten. Ein Anzug Match funktioniert, obwohl die Ränge unterscheiden.",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "Die fünf Clubs passen zu den fünf oben. Wechseln passt auf diese Weise wirft eine weitere Karte, ohne eine acht.",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "Spielen Sie die letzte passende Karte. Spieler 1 hat eine leere Hand und gewinnt, bevor der Gegner einen weiteren Spielzug erhält."
+    },
+    "es": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Vacía tu mano igualando el rango o el traje del descarte superior. Un ocho te permite nombrar un traje nuevo.",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Juega el rey de diamantes en el rey de picas. Coincidiendo con el rango cambia el traje a diamantes.",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "Un partido de traje funciona a pesar de que las filas difieren.",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "El cinco de tréboles coincide con el cinco de arriba. Cambiar trajes de esta manera elimina otra carta sin gastar un ocho.",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "Juega la última carta que coincida. El jugador 1 tendrá una mano vacía y ganará antes de que el oponente obtenga otro turno."
+    },
+    "fr": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Videz votre main en fonction du rang ou du costume de la défausse supérieure. Un huit vous permet de nommer un nouveau costume.",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Jouer le roi des diamants sur le roi des piques. Le grade correspondant change le costume en diamants.",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "Jouer le cinq de diamants. Un match de costume fonctionne même si les rangs diffèrent.",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "Les cinq clubs correspondent aux cinq au sommet. Les combinaisons de commutation de cette façon jettent une autre carte sans dépenser un huit.",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "Jouez la dernière carte correspondante. Le joueur 1 aura une main vide et gagnera avant que l'adversaire ne se tourne à nouveau."
+    },
+    "hi": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "शीर्ष जैसे रेखा से मेल खाता या जिससे आपका हाथ खाली हो. एक अट्ठा आपको नया सूट नाम दे.",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "हुकुम का बादशाह एक लाख खेलें. एक विशेषता जो ईंट का गुलाम है.",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "ईंट का पंजा खेलें. एक सूट जो विभिन्न प्रकार के काम करता है.",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "चिड़ी का पंजा उपर के पांच जोड़ के बराबर होता है. बांयी ओर के सूट को स्विच करने से एक आठ कार्ड चला जाता है.",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "अंतिम मिलान कार्ड खेलें. खिलाड़ी 1 के पास एक खाली हाथ होगा और विरोधी को दूसरा पलटने से पहले जीत लेगा."
+    },
+    "pt": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Esvazia a mão combinando com o ranking ou terno da descarta superior. Um oito permite- lhe nomear um terno novo.",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Jogue o rei de diamantes no rei de espadas. A correspondência da classificação muda o terno para diamantes.",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "Jogue o cinco de diamantes. Um fato combina mesmo que as filas diferem.",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "O cinco de clubes bate com o cinco no topo. Trocando fatos desta forma derrama outro cartão sem gastar um oito.",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "Jogue a última carta correspondente. O jogador 1 terá uma mão vazia e ganhará antes que o adversário tenha outra volta."
+    },
+    "zh": {
+      "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "将顶级丢弃者的军衔或西装匹配, 空空手, 八个可以让你命名新西装 。",
+      "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "在黑桃 K 上玩钻石 K。 匹配等级后, 将西装改为方片 。",
+      "Play the five of diamonds. A suit match works even though the ranks differ.": "玩钻石的五块。 诉讼符合工作, 尽管级别不同 。",
+      "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "5号俱乐部和上面5号牌吻合 换衣服不用花8号就又放一张牌",
+      "Play the last matching card. Player 1 will have an empty hand and will win before the opponent gets another turn.": "播放最后一个匹配卡。 玩家 1 将空手, 在对手再转一圈之前获胜 。"
+    }
+  }
+}

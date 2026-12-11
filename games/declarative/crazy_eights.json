@@ -974,7 +974,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Vacía tu mano igualando el rango o el traje del descarte superior. Un ocho te permite nombrar un traje nuevo.",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Juega el rey de diamantes en el rey de picas. Coincidiendo con el rango cambia el traje a diamantes.",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "Un partido de traje funciona a pesar de que las filas difieren.",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "El cinco de tréboles coincide con el cinco de arriba. Cambiar trajes de esta manera elimina otra carta sin gastar un ocho."
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "El cinco de tréboles coincide con el cinco de arriba. Cambiar trajes de esta manera elimina otra carta sin gastar un ocho.",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "Jugar 2♠. La mano se quedará sin cartas y terminará el reparto. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1068,7 +1069,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Videz votre main en fonction du rang ou du costume de la défausse supérieure. Un huit vous permet de nommer un nouveau costume.",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Jouer le roi des diamants sur le roi des piques. Le grade correspondant change le costume en diamants.",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "Jouer le cinq de diamants. Un match de costume fonctionne même si les rangs diffèrent.",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "Les cinq clubs correspondent aux cinq au sommet. Les combinaisons de commutation de cette façon jettent une autre carte sans dépenser un huit."
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "Les cinq clubs correspondent aux cinq au sommet. Les combinaisons de commutation de cette façon jettent une autre carte sans dépenser un huit.",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "Jouer 2♠. Ce coup videra la main et terminera la donne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -1162,7 +1164,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Leeren Sie Ihre Hand, indem Sie den Rang oder die Farbe des oberen Abwurfs anpassen. Eine acht können Sie einen neuen Anzug benennen.",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Spielen Sie den König der Diamanten auf dem König der Pik. Passend zu dem Rang ändert den Anzug zu Diamanten.",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "Spielen Sie die fünf Diamanten. Ein Anzug Match funktioniert, obwohl die Ränge unterscheiden.",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "Die fünf Clubs passen zu den fünf oben. Wechseln passt auf diese Weise wirft eine weitere Karte, ohne eine acht."
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "Die fünf Clubs passen zu den fünf oben. Wechseln passt auf diese Weise wirft eine weitere Karte, ohne eine acht.",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "2♠ spielen. Danach ist die Hand leer und die Runde beendet. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -1256,7 +1259,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "Esvazia a mão combinando com o ranking ou terno da descarta superior. Um oito permite- lhe nomear um terno novo.",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "Jogue o rei de diamantes no rei de espadas. A correspondência da classificação muda o terno para diamantes.",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "Jogue o cinco de diamantes. Um fato combina mesmo que as filas diferem.",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "O cinco de clubes bate com o cinco no topo. Trocando fatos desta forma derrama outro cartão sem gastar um oito."
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "O cinco de clubes bate com o cinco no topo. Trocando fatos desta forma derrama outro cartão sem gastar um oito.",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "Jogar 2♠. Com isso a mão ficará vazia e a rodada terminará. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1350,7 +1354,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "将顶级丢弃者的军衔或西装匹配, 空空手, 八个可以让你命名新西装 。",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "在黑桃 K 上玩钻石 K。 匹配等级后, 将西装改为方片 。",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "玩钻石的五块。 诉讼符合工作, 尽管级别不同 。",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "5号俱乐部和上面5号牌吻合 换衣服不用花8号就又放一张牌"
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "5号俱乐部和上面5号牌吻合 换衣服不用花8号就又放一张牌",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "打出 2♠. 打完手里的牌，这一局便结束。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -1444,7 +1449,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "शीर्ष जैसे रेखा से मेल खाता या जिससे आपका हाथ खाली हो. एक अट्ठा आपको नया सूट नाम दे.",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "हुकुम का बादशाह एक लाख खेलें. एक विशेषता जो ईंट का गुलाम है.",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "ईंट का पंजा खेलें. एक सूट जो विभिन्न प्रकार के काम करता है.",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "चिड़ी का पंजा उपर के पांच जोड़ के बराबर होता है. बांयी ओर के सूट को स्विच करने से एक आठ कार्ड चला जाता है."
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "चिड़ी का पंजा उपर के पांच जोड़ के बराबर होता है. बांयी ओर के सूट को स्विच करने से एक आठ कार्ड चला जाता है.",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "2♠ खेलें. इससे हाथ के सभी पत्ते खत्म होंगे और दौर पूरा होगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -1538,7 +1544,8 @@
         "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit.": "أفرغ يدك بمطابقة رتبة أو بدلة من أعلى التجاهل. ثمانية يتيح لك تسمية بدلة جديدة.",
         "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.": "لعب ملك الماس على ملك البستوني. مطابقة رتبة يغير الدعوى إلى الماس.",
         "Play the five of diamonds. A suit match works even though the ranks differ.": "العبي بخمسة الماسات، مباراة البدلة تنجح رغم اختلاف الرتب",
-        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "خمسة من الأندية مباريات الخمسة في القمة. تبديل الدعاوى بهذه الطريقة يلقي بطاقة أخرى دون إنفاق ثمانية."
+        "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.": "خمسة من الأندية مباريات الخمسة في القمة. تبديل الدعاوى بهذه الطريقة يلقي بطاقة أخرى دون إنفاق ثمانية.",
+        "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win.": "العب 2♠. ستنفد بذلك أوراق اليد وتنتهي الجولة. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -1755,22 +1762,135 @@
         "text": "Empty your hand by matching the rank or suit of the top discard. An eight lets you name a new suit."
       },
       {
-        "text": "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds.",
         "move": {
           "card": 38
-        }
+        },
+        "text": "Play the king of diamonds on the king of spades. Matching the rank changes the suit to diamonds."
       },
       {
-        "text": "Play the five of diamonds. A suit match works even though the ranks differ.",
         "move": {
           "card": 30
+        },
+        "text": "Play the five of diamonds. A suit match works even though the ranks differ."
+      },
+      {
+        "move": {
+          "card": 43
+        },
+        "text": "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight."
+      },
+      {
+        "move": {
+          "card": 41
         }
       },
       {
-        "text": "The five of clubs matches the five on top. Switching suits this way sheds another card without spending an eight.",
         "move": {
-          "card": 43
+          "card": 50
         }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 7,
+          "chosenSuit": 2
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": "draw"
+      },
+      {
+        "move": {
+          "card": 20,
+          "chosenSuit": 1
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        },
+        "text": "Play 2♠. This will empty the hand and end the deal. This move will give P1 the win."
       }
     ]
   }

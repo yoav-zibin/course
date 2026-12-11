@@ -223,7 +223,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "Äthiopisches Schach mit freier Aufstellung bis zum ersten Schlag.",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "Spieler 1 · Elfenbein: Bauer auf g2 → Ziehe nach g3. Drücken Sie eine Spielfigur während der Eröffnung Einsatz. Vor der ersten Aufnahme, die normale Wechsel der einzelnen Drehungen hat noch nicht begonnen.",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "Spieler 1 · Elfenbein: Bauer auf f2 → Ziehe nach f3. Die gleiche Seite kann einen anderen Bauer in dieser Öffnung voranbringen. Suchen Sie nach der Erfassung, die das Spiel auf normale Wechselwechselwechseln wechseln wird.",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Spieler 1 · Elfenbein: Bauer auf e2 → Ziehe nach e3. Bis zum ersten Schlag dürfen beide Seiten mehrmals ziehen. Danach zieht die Gegenseite und die Züge wechseln. Bauern ziehen gerade vorwärts, schlagen diagonal und werden auf der letzten Reihe zu Beratern. Pferde springen wie Springer. Säbä springen zwei Felder diagonal. Türme ziehen gerade, Berater ein Feld diagonal und der Negus ein Feld in jede Richtung. Matt gewinnt. Verliert eine Seite ihren letzten Offizier ohne Matt oder zieht dieser siebenmal, endet die Partie remis."
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Spieler 1 · Elfenbein: Bauer auf e2 → Ziehe nach e3. Bis zum ersten Schlag dürfen beide Seiten mehrmals ziehen. Danach zieht die Gegenseite und die Züge wechseln. Bauern ziehen gerade vorwärts, schlagen diagonal und werden auf der letzten Reihe zu Beratern. Pferde springen wie Springer. Säbä springen zwei Felder diagonal. Türme ziehen gerade, Berater ein Feld diagonal und der Negus ein Feld in jede Richtung. Matt gewinnt. Verliert eine Seite ihren letzten Offizier ohne Matt oder zieht dieser siebenmal, endet die Partie remis.",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "Machen Sie die Einnahme, die die Könige nackt lässt. Das Spiel wird in einem Unentschieden enden."
       },
       "client_strings": {
         "title": "Senterej",
@@ -272,7 +273,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "Ajedrez etíope con movimientos libres para ambos bandos hasta la primera captura.",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "Jugador 1 · Peón de Marfil en g2 → Mover a g3. Empuja un peón durante el despliegue de apertura. Antes de la primera captura, la alternancia normal de las vueltas simples no ha comenzado todavía.",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "Jugador 1 · Peón de Marfil en f2 → Mover a f3. El mismo lado puede avanzar otro peón en esta apertura. Busque la captura que cambiará el juego a giros alternados ordinarios.",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Jugador 1 · Peón de Marfil en e2 → Mover a e3. Ambos bandos pueden mover varias veces hasta la primera captura. Después juega el contrario y se alternan los turnos. Los peones avanzan recto, capturan en diagonal y llegan a consejeros en la última fila. El caballo salta como en ajedrez y el Säbä salta dos casillas diagonales. La torre desliza en línea recta, el consejero da un paso diagonal y el Negus un paso en cualquier dirección. Gana el mate. Hay tablas si un bando pierde su último oficial sin mate o lo mueve siete veces."
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Jugador 1 · Peón de Marfil en e2 → Mover a e3. Ambos bandos pueden mover varias veces hasta la primera captura. Después juega el contrario y se alternan los turnos. Los peones avanzan recto, capturan en diagonal y llegan a consejeros en la última fila. El caballo salta como en ajedrez y el Säbä salta dos casillas diagonales. La torre desliza en línea recta, el consejero da un paso diagonal y el Negus un paso en cualquier dirección. Gana el mate. Hay tablas si un bando pierde su último oficial sin mate o lo mueve siete veces.",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "Hacer la captura que deja a los reyes desnudos. El juego terminará en un empate."
       },
       "client_strings": {
         "title": "Senterej",
@@ -321,7 +323,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "Échecs éthiopiens où les deux camps jouent librement jusqu'à la première prise.",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "Joueur 1 · Pion de Ivoire en g2 → Aller en g3. Poussez un pion pendant le déploiement d'ouverture. Avant la première capture, l'alternance normale des tours simples n'a pas encore commencé.",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "Joueur 1 · Pion de Ivoire en f2 → Aller en f3. Le même côté peut faire avancer un autre pion dans cette ouverture. Recherchez la capture qui va changer le jeu en tours alternés ordinaires.",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Joueur 1 · Pion de Ivoire en e2 → Aller en e3. Avant la première prise, chaque camp peut jouer plusieurs coups. Puis le camp adverse joue et les tours alternent. Le pion avance droit, prend en diagonale et devient conseiller sur la dernière rangée. Le cheval saute comme un cavalier et le Säbä saute deux cases en diagonale. La tour glisse droit, le conseiller avance d'une case en diagonale et le Negus d'une case dans toute direction. Le mat gagne. La perte du dernier officier sans mat ou ses sept déplacements donnent la nulle."
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Joueur 1 · Pion de Ivoire en e2 → Aller en e3. Avant la première prise, chaque camp peut jouer plusieurs coups. Puis le camp adverse joue et les tours alternent. Le pion avance droit, prend en diagonale et devient conseiller sur la dernière rangée. Le cheval saute comme un cavalier et le Säbä saute deux cases en diagonale. La tour glisse droit, le conseiller avance d'une case en diagonale et le Negus d'une case dans toute direction. Le mat gagne. La perte du dernier officier sans mat ou ses sept déplacements donnent la nulle.",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "Faites la capture qui laisse les rois nues. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "title": "Senterej",
@@ -370,7 +373,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "Xadrez etíope com movimentos livres para os dois lados até a primeira captura.",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "Jogador 1 · Peão de Marfim em g2 → Ir para g3. Empurre um peão durante a abertura. Antes da primeira captura, a alternança normal de voltas simples ainda não começou.",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "Jogador 1 · Peão de Marfim em f2 → Ir para f3. O mesmo lado pode avançar outro peão nesta abertura. Procure a captura que irá mudar o jogo para turnos alternados comuns.",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Jogador 1 · Peão de Marfim em e2 → Ir para e3. Os dois lados podem jogar várias vezes até a primeira captura. Depois o adversário joga e os turnos se alternam. Peões avançam em frente, capturam na diagonal e viram conselheiros na última fileira. O cavalo salta como no xadrez e o Säbä salta duas casas na diagonal. A torre desliza em linha reta, o conselheiro dá um passo diagonal e o Negus um passo em qualquer direção. Xeque-mate vence. Perder o último oficial sem mate ou movê-lo sete vezes resulta em empate."
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "Jogador 1 · Peão de Marfim em e2 → Ir para e3. Os dois lados podem jogar várias vezes até a primeira captura. Depois o adversário joga e os turnos se alternam. Peões avançam em frente, capturam na diagonal e viram conselheiros na última fileira. O cavalo salta como no xadrez e o Säbä salta duas casas na diagonal. A torre desliza em linha reta, o conselheiro dá um passo diagonal e o Negus um passo em qualquer direção. Xeque-mate vence. Perder o último oficial sem mate ou movê-lo sete vezes resulta em empate.",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "Faça a captura que deixa os reis nus. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "title": "Senterej",
@@ -419,7 +423,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "شطرنج إثيوبي يتحرك فيه الطرفان بحرية حتى أول أسر.",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "اللاعب 1 · عاج بيدق على g2 → انتقل إلى g3. ادفع بيدق أثناء النشر الافتتاحي. قبل الالتقاط الأول ، لم يبدأ التناوب الطبيعي للانعطافات الفردية بعد.",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "اللاعب 1 · عاج بيدق على f2 → انتقل إلى f3. نفس الجانب يمكن أن تقدم بيدق آخر في هذا الافتتاح. ابحث عن التقاط من شأنها أن تحول اللعبة إلى المنعطفات بالتناوب العادية.",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "اللاعب 1 · عاج بيدق على e2 → انتقل إلى e3. يمكن للطرفين التحرك عدة مرات قبل أول أسر. بعدها يتحرك الخصم ويتناوب الطرفان. يتقدم البيدق للأمام ويأسر قطرياً ويترقى إلى مستشار في الصف الأخير. يقفز الحصان كحصان الشطرنج، ويقفز سابا مربعين قطرياً. تسير القلعة باستقامة، ويتحرك المستشار مربعاً قطرياً، والنجوس مربعاً في أي اتجاه. كش مات يفوز. إن فقد طرف آخر ضابط دون مات، أو حرّكه سبع مرات، تنتهي المباراة بالتعادل."
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "اللاعب 1 · عاج بيدق على e2 → انتقل إلى e3. يمكن للطرفين التحرك عدة مرات قبل أول أسر. بعدها يتحرك الخصم ويتناوب الطرفان. يتقدم البيدق للأمام ويأسر قطرياً ويترقى إلى مستشار في الصف الأخير. يقفز الحصان كحصان الشطرنج، ويقفز سابا مربعين قطرياً. تسير القلعة باستقامة، ويتحرك المستشار مربعاً قطرياً، والنجوس مربعاً في أي اتجاه. كش مات يفوز. إن فقد طرف آخر ضابط دون مات، أو حرّكه سبع مرات، تنتهي المباراة بالتعادل.",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "اجعلوا القبض الذي يترك الملوك عراة اللعبة ستنتهي بالتعادل"
       },
       "client_strings": {
         "title": "Senterej",
@@ -468,7 +473,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "इथियोपियाई शतरंज में पहली काट तक दोनों पक्ष स्वतंत्र रूप से चलते हैं।",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "खिलाड़ी 1 · हाथीदाँत का प्यादा g2 पर → g3 पर जाएँ. शुरूआती कड़ियों के दौरान एक पैदल को दबाएँ. प्रथम कैप्चर के पहले, एकल मोड़ के सामान्य बदलावों में तब तक प्रारंभ नहीं हुआ है.",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "खिलाड़ी 1 · हाथीदाँत का प्यादा f2 पर → f3 पर जाएँ. यही साइड इस शुरूआत में एक और पैदल को आगे बढ़ा सकते हैं ।",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "खिलाड़ी 1 · हाथीदाँत का प्यादा e2 पर → e3 पर जाएँ. पहली काट से पहले दोनों पक्ष कई चाल चल सकते हैं। फिर दूसरा पक्ष चलता है और बारी बदलती रहती है। प्यादा सीधे चलता है, तिरछा काटता है और अंतिम पंक्ति में सलाहकार बनता है। घोड़ा शतरंज की तरह और साबा दो खाने तिरछे कूदता है। किला सीधा चलता है। सलाहकार एक खाना तिरछा और नेगुस किसी भी दिशा में एक खाना चलता है। मात से जीत होती है। आखिरी अधिकारी के बिना मात लिए कटने पर या उस अधिकारी की सात चालों के बाद ड्रॉ होता है।"
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "खिलाड़ी 1 · हाथीदाँत का प्यादा e2 पर → e3 पर जाएँ. पहली काट से पहले दोनों पक्ष कई चाल चल सकते हैं। फिर दूसरा पक्ष चलता है और बारी बदलती रहती है। प्यादा सीधे चलता है, तिरछा काटता है और अंतिम पंक्ति में सलाहकार बनता है। घोड़ा शतरंज की तरह और साबा दो खाने तिरछे कूदता है। किला सीधा चलता है। सलाहकार एक खाना तिरछा और नेगुस किसी भी दिशा में एक खाना चलता है। मात से जीत होती है। आखिरी अधिकारी के बिना मात लिए कटने पर या उस अधिकारी की सात चालों के बाद ड्रॉ होता है।",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "उस कैप्चर को बनाइए जो राजाओं को जन्म देगी ।"
       },
       "client_strings": {
         "title": "Senterej",
@@ -517,7 +523,8 @@
         "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.": "埃塞俄比亚象棋，首次吃子前双方都可自由走棋。",
         "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.": "玩家 1 · 牙棋的兵位于g2 → 移至g3. 在开始部署时推一个棋子。 在第一次抓取之前, 单转的正常轮替尚未开始 。",
         "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.": "玩家 1 · 牙棋的兵位于f2 → 移至f3. 同一侧可以在打开时再推进一个棋子。 寻找捕捉到的棋子, 将游戏转换为普通交替转折 。",
-        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "玩家 1 · 牙棋的兵位于e2 → 移至e3. 首次吃子之前，双方都可连续走棋。随后由对方走棋，并轮流行动。兵直进、斜吃，到底线升为顾问。马按国际象棋的规则跳跃，萨巴斜跳两格。车沿直线移动，顾问斜行一格，尼古斯可向任意方向走一格。将死获胜。一方失去最后一枚非兵将领且未被将死，或最后一枚将领走满七次时，判为和棋。"
+        "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.": "玩家 1 · 牙棋的兵位于e2 → 移至e3. 首次吃子之前，双方都可连续走棋。随后由对方走棋，并轮流行动。兵直进、斜吃，到底线升为顾问。马按国际象棋的规则跳跃，萨巴斜跳两格。车沿直线移动，顾问斜行一格，尼古斯可向任意方向走一格。将死获胜。一方失去最后一枚非兵将领且未被将死，或最后一枚将领走满七次时，判为和棋。",
+        "Make the capture that leaves the kings bare. The game will end in a draw.": "捕捉让国王们光着身子的捕捉 游戏将结束"
       },
       "client_strings": {
         "title": "Senterej",
@@ -2448,25 +2455,484 @@
         "text": "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess."
       },
       {
-        "text": "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started.",
         "move": {
           "from": 54,
           "to": 46
+        },
+        "text": "Player 1 · Ivory Pawn on g2 → Move to g3. Push a pawn during the opening deployment. Before the first capture, the normal alternation of single turns has not yet started."
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45
+        },
+        "text": "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns."
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 44
+        },
+        "text": "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate."
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 43
         }
       },
       {
-        "text": "Player 1 · Ivory Pawn on f2 → Move to f3. The same side can advance another pawn in this opening. Look for the capture that will switch the game to ordinary alternating turns.",
         "move": {
-          "from": 53,
+          "from": 45,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "yield": true
+        }
+      },
+      {
+        "move": {
+          "yield": true
+        }
+      },
+      {
+        "move": {
+          "yield": true
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "yield": true
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 52,
           "to": 45
         }
       },
       {
-        "text": "Player 1 · Ivory Pawn on e2 → Move to e3. After the first capture, the opponent moves next and turns alternate.",
+        "move": {
+          "from": 16,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21
+        }
+      },
+      {
         "move": {
           "from": 52,
           "to": 44
         }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 60
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 29
+        },
+        "text": "Make the capture that leaves the kings bare. The game will end in a draw."
       }
     ]
   }

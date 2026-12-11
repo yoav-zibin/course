@@ -703,11 +703,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Elija tres discos. Para liberar el más grande, primero mueva los dos más pequeños de su camino.",
         "Move the smallest disk to the right to uncover the middle disk.": "Mueva el disco más pequeño a la derecha para descubrir el disco medio.",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Mueva el disco medio a la perilla de repuesto. No puede ir encima de la más pequeña.",
-        "Put the smallest on the middle disk. The right peg is now empty.": "Ponga el más pequeño en el disco medio. La perilla derecha está vacía.",
-        "Move the largest directly onto the right peg. It need never move again.": "Mueva el más grande directamente a la estaca derecha. No necesita moverse de nuevo.",
-        "Lift the smallest back to the left so the middle disk is free.": "Levante el más pequeño de vuelta a la izquierda para que el disco medio esté libre.",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Deslice el disco medio hacia el más grande. Ahora hay una base para el último disco.",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "Establecer el disco más pequeño en la parte superior para terminar el rompecabezas en siete movimientos."
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "Seleccionar disco del poste 1 → Mover al poste 3. El disco más pequeño completará la torre en la clavija derecha. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Torre de Hanói",
@@ -747,11 +743,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Choisissez trois disques. Pour libérer le plus grand, d'abord déplacer les deux plus petits hors de son chemin.",
         "Move the smallest disk to the right to uncover the middle disk.": "Déplacez le plus petit disque vers la droite pour découvrir le disque du milieu.",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Déplacez le disque du milieu vers le peg de secours. Il ne peut pas aller sur le plus petit.",
-        "Put the smallest on the middle disk. The right peg is now empty.": "Mettez le plus petit sur le disque du milieu. Le bon peg est maintenant vide.",
-        "Move the largest directly onto the right peg. It need never move again.": "Déplacez le plus grand directement sur le peg droit. Il ne doit plus jamais bouger.",
-        "Lift the smallest back to the left so the middle disk is free.": "Soulevez le plus petit vers la gauche pour que le disque du milieu soit libre.",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Glissez le disque du milieu sur le plus grand. Il y a maintenant une base pour le dernier disque.",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "Réglez le plus petit disque sur le dessus pour terminer le puzzle en sept mouvements."
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "Choisir le disque sur la tige 1 → Déplacer sur la tige 3. Le plus petit disque complétera la tour sur la tige de droite. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Tours de Hanoï",
@@ -791,11 +783,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Wählen Sie drei Platten. Um die größte zu befreien, bewegen Sie zuerst die beiden kleineren aus dem Weg.",
         "Move the smallest disk to the right to uncover the middle disk.": "Verschieben Sie die kleinste Festplatte nach rechts, um die mittlere Scheibe aufzudecken.",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Verschieben Sie die mittlere Scheibe auf den Reservepfeil. Sie kann nicht auf die kleinste gehen.",
-        "Put the smallest on the middle disk. The right peg is now empty.": "Legen Sie die kleinste auf die mittlere Festplatte. Der rechte Stift ist jetzt leer.",
-        "Move the largest directly onto the right peg. It need never move again.": "Bewegen Sie die größte direkt auf den rechten Pfahl. Sie müssen sich nie wieder bewegen.",
-        "Lift the smallest back to the left so the middle disk is free.": "Heben Sie die kleinste nach links, so dass die mittlere Festplatte frei ist.",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Schieben Sie die mittlere Scheibe auf die größte. Es gibt jetzt eine Basis für die letzte Scheibe.",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "Legen Sie die kleinste Scheibe oben auf, um das Puzzle in sieben Zügen zu beenden."
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "Scheibe von Stab 1 wählen → Auf Stab 3 legen. Die kleinste Scheibe vervollständigt den Turm auf dem rechten Stab. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Turm von Hanoi",
@@ -835,11 +823,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Escolha três discos. Para libertar o maior, primeiro mova os dois menores do seu caminho.",
         "Move the smallest disk to the right to uncover the middle disk.": "Mova o menor disco para a direita para descobrir o disco do meio.",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Mova o disco do meio para o pino de reserva. Não pode ir em cima do menor.",
-        "Put the smallest on the middle disk. The right peg is now empty.": "Coloque o menor no disco do meio. A perna direita está agora vazia.",
-        "Move the largest directly onto the right peg. It need never move again.": "Mova o maior diretamente para o tronco direito. Nunca mais precisa mover-se novamente.",
-        "Lift the smallest back to the left so the middle disk is free.": "Levante o menor para a esquerda para que o disco do meio seja livre.",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Deslize o disco médio para o maior. Há agora uma base para o último disco.",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "Defina o menor disco no topo para terminar o quebra-cabeça em sete movimentos."
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "Selecionar disco do pino 1 → Mover para o pino 3. O menor disco completará a torre no pino da direita. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Torre de Hanói",
@@ -879,11 +863,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "选择三盘磁盘。 要释放最大的, 先把两个小的带离开它的路。",
         "Move the smallest disk to the right to uncover the middle disk.": "将最小的磁盘移到右侧以发现中间磁盘。",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "将中盘移动到备用套件框。 它不能在最小的顶部 。",
-        "Put the smallest on the middle disk. The right peg is now empty.": "将最小的放在中间盘上。右钉现在空了 。",
-        "Move the largest directly onto the right peg. It need never move again.": "将最大键直接移动到右钩上。 它需要永远不再移动 。",
-        "Lift the smallest back to the left so the middle disk is free.": "最小的向左抬起 中间盘是免费的",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "将中盘滑动到最大盘上。 现在为最后盘有一个基数 。",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "设定顶部最小的磁盘, 以七步完成谜题 。"
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "选择第 1 柱的圆盘 → 移到第 3 柱. 最小的圆盘将补齐右边柱子上的塔。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "汉诺塔",
@@ -923,11 +903,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "तीन डिस्क चुनें. सबसे बड़ा को पहला, दो छोटे लोगों को अपने रास्ते से बाहर ले जाने के लिए.",
         "Move the smallest disk to the right to uncover the middle disk.": "मध्य डिस्क को देखने के लिए सबसे कम डिस्क को दाएँ ले जाएँ.",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "मध्य डिस्क में बांयी ओर खिसकाएं, यह छोटी सी चाल से नहीं चल सकता.",
-        "Put the smallest on the middle disk. The right peg is now empty.": "मध्य डिस्क में सबसे छोटा रखो. दाहिनी खंकी अब खाली है.",
-        "Move the largest directly onto the right peg. It need never move again.": "सबसे बड़ी सीधे दाहिनी खट में ले जाएँ. उसे दोबारा जाने की ज़रूरत नहीं है.",
-        "Lift the smallest back to the left so the middle disk is free.": "सबसे छोटा वापस बाईं ओर करो ताकि मध्य डिस्क मुक्त है.",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "सबसे बड़े डिस्क में मध्य डिस्क को स्लाइड करें. अंतिम डिस्क के लिए अब एक आधार है.",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "शीर्ष पर न्यूनतम डिस्क सेट करें जिससे कि उलझन दूर हो."
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "खूँटे 1 का चक्र चुनें → खूँटे 3 पर ले जाएँ. सबसे छोटी चकती से दाईं खूंटी पर मीनार पूरी होगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "हनोई की मीनार",
@@ -967,11 +943,7 @@
         "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "اختر ثلاثة أقراص. لتحرير أكبر ، أولاً قم بتحريك الأصغر من الاثنين.",
         "Move the smallest disk to the right to uncover the middle disk.": "حرك أصغر قرص إلى اليمين للكشف عن القرص الأوسط.",
         "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "حرك القرص الأوسط إلى الوتد الاحتياطي. لا يمكن أن تذهب على رأس الأصغر.",
-        "Put the smallest on the middle disk. The right peg is now empty.": "ضع الأصغر على القرص الأوسط. الوتد الأيمن فارغ الآن.",
-        "Move the largest directly onto the right peg. It need never move again.": "انقل أكبرها مباشرة إلى الوتد الأيمن. لا تحتاج إلى التحرك مرة أخرى.",
-        "Lift the smallest back to the left so the middle disk is free.": "ارفع أصغر ظهر إلى اليسار حتى يكون القرص الأوسط حرًا.",
-        "Slide the middle disk onto the largest. There is now a base for the last disk.": "حرك القرص الأوسط إلى الأكبر. هناك الآن قاعدة للقرص الأخير.",
-        "Set the smallest disk on top to finish the puzzle in seven moves.": "اضبط أصغر قرص في الأعلى لإنهاء اللغز في سبع حركات."
+        "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win.": "اختر القرص على الوتد 1 → انقل إلى الوتد 3. سيكمل القرص الأصغر البرج على الوتد الأيمن. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "برج هانوي",
@@ -1007,59 +979,55 @@
         "text": "Move all three disks onto the right peg without putting a larger disk on a smaller one."
       },
       {
-        "text": "Choose three disks. To free the largest, first move the two smaller ones out of its way.",
         "move": {
           "setup": 3
-        }
+        },
+        "text": "Choose three disks. To free the largest, first move the two smaller ones out of its way."
       },
       {
-        "text": "Move the smallest disk to the right to uncover the middle disk.",
         "move": {
           "from": 0,
           "to": 2
-        }
+        },
+        "text": "Move the smallest disk to the right to uncover the middle disk."
       },
       {
-        "text": "Move the middle disk to the spare peg. It cannot go on top of the smallest.",
         "move": {
           "from": 0,
           "to": 1
-        }
+        },
+        "text": "Move the middle disk to the spare peg. It cannot go on top of the smallest."
       },
       {
-        "text": "Put the smallest on the middle disk. The right peg is now empty.",
         "move": {
           "from": 2,
           "to": 1
         }
       },
       {
-        "text": "Move the largest directly onto the right peg. It need never move again.",
         "move": {
           "from": 0,
           "to": 2
         }
       },
       {
-        "text": "Lift the smallest back to the left so the middle disk is free.",
         "move": {
           "from": 1,
           "to": 0
         }
       },
       {
-        "text": "Slide the middle disk onto the largest. There is now a base for the last disk.",
         "move": {
           "from": 1,
           "to": 2
         }
       },
       {
-        "text": "Set the smallest disk on top to finish the puzzle in seven moves.",
         "move": {
           "from": 0,
           "to": 2
-        }
+        },
+        "text": "Select disk on peg 1 → Move to peg 3. The smallest disk will complete the tower on the right peg. This move will give P1 the win."
       }
     ]
   }

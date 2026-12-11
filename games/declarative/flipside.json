@@ -5822,7 +5822,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "Capturar al Señor enemigo. El patrón de movimiento impreso de una tropa cambia cuando su azulejo gira.",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "Jugador 1 · Colocar tu Señor en C1 → Colocar un Infante en C2 → Colocar un Infante en B1 → Confirmar preparación\nColocad al Señor y a dos lacayos. Su formación inicial debe cubrir al Señor y dejar espacio para desplegar.",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "Jugador 2 · Colocar tu Señor en D1 → Colocar un Infante en D2 → Colocar un Infante en E1 → Confirmar preparación\nEl lado opuesto establece su propia formación. Lea los patrones en las caras visibles de los azulejos.",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Jugador 1 · Sacar tropa (13) → Colocar la nueva tropa en D1\nDibuja una tropa y colócala al lado del Señor. Una nueva tropa da más opciones de movimiento en giros posteriores."
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Jugador 1 · Sacar tropa (13) → Colocar la nueva tropa en D1\nDibuja una tropa y colócala al lado del Señor. Una nueva tropa da más opciones de movimiento en giros posteriores.",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Caballero de Nogal · P2 (tú) (otra cara) en C2 → Mover a C6\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "title": "Señores Reversos",
@@ -5916,7 +5917,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "Capturez l'ennemi Seigneur. Le mouvement imprimé d'une troupe change quand son carrelage bascule.",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "Joueur 1 · Placer votre Seigneur en C1 → Placer un Fantassin en C2 → Placer un Fantassin en B1 → Confirmer le placement\nPlacez le Seigneur et deux hommes de pied. Leur formation de départ devrait donner au Seigneur couverture et laisser place à se déployer.",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "Joueur 2 · Placer votre Seigneur en D1 → Placer un Fantassin en D2 → Placer un Fantassin en E1 → Confirmer le placement\nLe côté opposé met en place sa propre formation. Lisez les motifs sur les faces visibles de la tuile.",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Joueur 1 · Tirer une troupe (13) → Placer la nouvelle troupe en D1\nDessinez une troupe et placez-la à côté du Seigneur. Une nouvelle troupe donne plus de choix de mouvement à des tours ultérieurs."
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Joueur 1 · Tirer une troupe (13) → Placer la nouvelle troupe en D1\nDessinez une troupe et placez-la à côté du Seigneur. Une nouvelle troupe donne plus de choix de mouvement à des tours ultérieurs.",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Chevalier de Noyer · P2 (vous) (autre face) en C2 → Aller en C6\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "title": "Seigneurs Réversibles",
@@ -6010,7 +6012,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "Ergreife den feindlichen Herrn. Das gedruckte Bewegungsmuster einer Truppe ändert sich, wenn seine Fliese umschlägt.",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "Spieler 1 · Herrn auf C1 stellen → Fußsoldat auf C2 → Fußsoldat auf B1 → Aufstellung bestätigen\nStelle den Herrn und zwei Fußmänner. Ihre Gründung soll dem Herrn Deckung geben und Raum lassen, um sich einzusetzen.",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "Spieler 2 · Herrn auf D1 stellen → Fußsoldat auf D2 → Fußsoldat auf E1 → Aufstellung bestätigen\nDie gegenüberliegende Seite stellt ihre eigene Formation auf. Lies die Muster auf den sichtbaren Fliesenseiten.",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Spieler 1 · Truppe ziehen (13) → Neue Truppe auf D1\nZeichnen Sie eine Truppe und legen Sie sie neben den Herrn. Eine neue Truppe gibt mehr Bewegung Entscheidungen auf spätere Umdrehungen."
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Spieler 1 · Truppe ziehen (13) → Neue Truppe auf D1\nZeichnen Sie eine Truppe und legen Sie sie neben den Herrn. Eine neue Truppe gibt mehr Bewegung Entscheidungen auf spätere Umdrehungen.",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Ritter von Nussbaum · P2 (du) (andere Seite) auf C2 → Nach C6 ziehen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Wendeherren",
@@ -6104,7 +6107,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "Captura o Senhor inimigo. O padrão de movimento impresso de uma tropa muda quando o seu azulejo vira.",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "Jogador 1 · Colocar o seu Senhor em C1 → Colocar um Infante em C2 → Colocar um Infante em B1 → Confirmar preparação\nColoque o Senhor e dois ladrões. A formação inicial deve dar ao Senhor cobertura e deixar espaço para se implantar.",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "Jogador 2 · Colocar o seu Senhor em D1 → Colocar um Infante em D2 → Colocar um Infante em E1 → Confirmar preparação\nO lado oposto estabelece a sua própria formação. Leia os padrões nas faces visíveis do azulejo.",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Jogador 1 · Tirar tropa (13) → Colocar a nova tropa em D1\nDesenhe uma tropa e coloque-a ao lado do Senhor. Uma nova tropa dá mais escolhas de movimento em voltas posteriores."
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "Jogador 1 · Tirar tropa (13) → Colocar a nova tropa em D1\nDesenhe uma tropa e coloque-a ao lado do Senhor. Uma nova tropa dá mais escolhas de movimento em voltas posteriores.",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Cavaleiro de Nogueira · P2 (você) (outro lado) em C2 → Mover para C6\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "title": "Senhores do Verso",
@@ -6198,7 +6202,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "抓捕敌主部队打印的移动模式在翻滚时会改变",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "玩家 1 · 把领主放在C1 → 在C2放步兵 → 在B1放步兵 → 确认布阵\n你们应当把主和两个脚步者安置在一处。他们将集合起来,以便主蒙蔽他们,并留人的地方。",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "玩家 2 · 把领主放在D1 → 在D2放步兵 → 在E1放步兵 → 确认布阵\n对方建立自己的结构。 阅读可见的瓷砖面上的图案 。",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "玩家 1 · 抽取兵牌（13） → 把新兵牌放在D1\n军队 将部队 引出 并 放在 主 旁 。 一支新部队 以后 的 轮候 , 将 更多 的 行动 选择 。"
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "玩家 1 · 抽取兵牌（13） → 把新兵牌放在D1\n军队 将部队 引出 并 放在 主 旁 。 一支新部队 以后 的 轮候 , 将 更多 的 行动 选择 。",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 胡桃 · P2（你）的骑士（另一面）在C2 → 移动到C6\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "title": "翻面领主",
@@ -6292,7 +6297,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "दुश्मन को पकड़ो। एक सेना के प्रिंट किए गए आंदोलन पैटर्न बदलते हैं जब इसकी टाइल फ्लिप होती है।",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "खिलाड़ी 1 · सामंत को C1 पर रखें → C2 पर पैदल सैनिक रखें → B1 पर पैदल सैनिक रखें → तैनाती की पुष्टि करें\nपरमेश्वर और दो पैरों के लोग। उनका प्रारंभिक गठन प्रभु को कवर देना चाहिए और तैनात करने के लिए जगह छोड़ देना चाहिए।",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "खिलाड़ी 2 · सामंत को D1 पर रखें → D2 पर पैदल सैनिक रखें → E1 पर पैदल सैनिक रखें → तैनाती की पुष्टि करें\nविपरीत पक्ष अपने स्वयं के गठन का निर्माण करता है। दिखाई देने वाले चेहरे पर पैटर्न पढ़ें।",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "खिलाड़ी 1 · टुकड़ी निकालें (13) → नई टुकड़ी D1 पर रखें\nएक सेना को उठाओ और इसे प्रभु के बगल में रखो। एक नई सेना बाद के मोड़ों पर अधिक आंदोलन विकल्प प्रदान करती है।"
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "खिलाड़ी 1 · टुकड़ी निकालें (13) → नई टुकड़ी D1 पर रखें\nएक सेना को उठाओ और इसे प्रभु के बगल में रखो। एक नई सेना बाद के मोड़ों पर अधिक आंदोलन विकल्प प्रदान करती है।",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · अखरोट · P2 (आप) का शूरवीर (दूसरी तरफ़) C2 पर → C6 पर जाएँ\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "पलटते सामंत",
@@ -6386,7 +6392,8 @@
         "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.": "القبض على العدو اللورد. يتغير نمط حركة القوات المطبوعة عندما تقلب بلاطها.",
         "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.": "اللاعب 1 · ضع سيدك في C1 → ضع جندي مشاة في C2 → ضع جندي مشاة في B1 → تأكيد التشكيل\nضع الرب ورجلين. يجب أن يعطي تشكيلهم الأولي الرب غطاء ويترك مجالا للانتشار.",
         "Player 2 · Place your Lord on D1 → Place a Footman on D2 → Place a Footman on E1 → Confirm setup\nThe opposing side sets up its own formation. Read the patterns on the visible tile faces.": "اللاعب 2 · ضع سيدك في D1 → ضع جندي مشاة في D2 → ضع جندي مشاة في E1 → تأكيد التشكيل\nالجانب المقابل يضع تشكيلها الخاص. قراءة أنماط على وجوه البلاط مرئية.",
-        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "اللاعب 1 · اسحب جنديًا (13) → ضع الجندي الجديد في D1\nارسم قوات و ضعها بجانب الرب. تقدم القوات الجديدة المزيد من خيارات الحركة في المنعطفات اللاحقة."
+        "Player 1 · Draw a troop (13) → Place the new troop on D1\nDraw a troop and place it beside the Lord. A new troop gives more movement choices on later turns.": "اللاعب 1 · اسحب جنديًا (13) → ضع الجندي الجديد في D1\nارسم قوات و ضعها بجانب الرب. تقدم القوات الجديدة المزيد من خيارات الحركة في المنعطفات اللاحقة.",
+        "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · فارس لـالجوزي · P2 (أنت) (الوجه الآخر) في C2 → تحرك إلى C6\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "title": "أسياد الوجهين",
@@ -6474,8 +6481,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips.",
-        "move": null
+        "text": "Capture the enemy Lord. A troop's printed movement pattern changes when its tile flips."
       },
       {
         "text": "Player 1 · Place your Lord on C1 → Place a Footman on C2 → Place a Footman on B1 → Confirm setup\nPlace the Lord and two footmen. Their starting formation should give the Lord cover and leave room to deploy.",
@@ -6503,6 +6509,132 @@
           "action": "place",
           "to": 33
         }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 20,
+          "from": 26
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 14,
+          "from": 8
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 13,
+          "from": 26
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 0,
+          "from": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 9,
+          "from": 8
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 18,
+          "from": 13
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 28,
+          "from": 33
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 25,
+          "from": 31
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 10,
+          "from": 3
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 22,
+          "from": 28
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 33,
+          "from": 9
+        },
+        "text": "Player 2 · Knight of Walnut · P2 (you) (other side) on C2 → Move to C6\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

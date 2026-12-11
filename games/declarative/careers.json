@@ -900,7 +900,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "الوصول إلى 240 نقطة نجاح من خلال جمع الشهرة والقلوب والمال. وصفة كل لاعب يعطي المكافآت أوزان مختلفة.",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "لفة اثنين والانتقال إلى مساحة المكافأة. الوحدات الثلاث التي تم جمعها هنا تستحق ست نقاط نجاح للاعب الأول.",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "اللاعب الآخر أيضا لفات لجمع مكافأة الهبوط. انظر إلى الوصفة: لا تحتاج المكافآت المتطابقة إلى إضافة نفس عدد نقاط النجاح.",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "لفة مرة أخرى من المربع الجديد. قارن المجاميع المحدثة بدلاً من مجرد حساب المسافة التي سافرها كل لاعب."
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "لفة مرة أخرى من المربع الجديد. قارن المجاميع المحدثة بدلاً من مجرد حساب المسافة التي سافرها كل لاعب.",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "ارمِ. وأول لاعب يبلغ 240 يفوز فوراً. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -936,7 +937,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Erreichen 240 Erfolgspunkte durch das Sammeln von Fame, Hearts und Geld. Jedes Spieler Rezept gibt die Belohnungen verschiedene Gewichte.",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Rollen Sie zwei und bewegen Sie sich auf den Belohnungsraum. Die drei Einheiten hier gesammelt sind wert sechs Erfolgspunkte auf den ersten Spieler.",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "Der andere Spieler rollt auch, um die Landing Belohnung zu sammeln. Schauen Sie sich das Rezept: identische Belohnungen müssen nicht die gleiche Anzahl von Erfolg Punkten hinzufügen.",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Rollen Sie wieder von der neuen Platz. Vergleichen Sie die aktualisierten Gesamtwerte anstatt einfach zu zählen, wie weit jeder Spieler reist hat."
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Rollen Sie wieder von der neuen Platz. Vergleichen Sie die aktualisierten Gesamtwerte anstatt einfach zu zählen, wie weit jeder Spieler reist hat.",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "Würfeln. Wer zuerst 240 erreicht, gewinnt sofort. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -972,7 +974,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Alcanzar 240 puntos de éxito mediante la recogida de Fama, Corazones y Dinero. Cada receta de jugador da las recompensas diferentes pesos.",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Rodar dos y pasar al espacio de recompensa. Las tres unidades recogidas aquí valen seis puntos de éxito para el primer jugador.",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "El otro jugador también rueda para recoger la recompensa de aterrizaje. Mira la receta: recompensas idénticas no necesitan añadir el mismo número de puntos de éxito.",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Retroceda desde el nuevo cuadrado. Compare los totales actualizados en lugar de simplemente contar hasta dónde ha viajado cada jugador."
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Retroceda desde el nuevo cuadrado. Compare los totales actualizados en lugar de simplemente contar hasta dónde ha viajado cada jugador.",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "Tirar. El primer jugador en llegar a 240 gana al instante. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -1008,7 +1011,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Atteindre 240 points de succès en recueillant la renommée, les coeurs et l'argent. La recette de chaque joueur donne les différents poids.",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Roulez deux et passez à l'espace de récompense. Les trois unités recueillies ici valent six points de succès pour le premier joueur.",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "L'autre joueur se lance également pour recueillir la récompense d'atterrissage. Regardez la recette: les récompenses identiques n'ont pas besoin d'ajouter le même nombre de points de succès.",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Roulez encore à partir du nouveau carré. Comparez les totaux actualisés plutôt que de simplement compter jusqu'où chaque joueur a voyagé."
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Roulez encore à partir du nouveau carré. Comparez les totaux actualisés plutôt que de simplement compter jusqu'où chaque joueur a voyagé.",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "Lancer. Le premier joueur à atteindre 240 gagne aussitôt. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -1044,7 +1048,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "18 सफलता के आधार पर हासिल करने के लिए, दिल और पैसा जमा करने के द्वारा. हर खिलाड़ी की रेसिपि अलग अलग वज़न देती है.",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "इनाम जगह पर ले जाएँ और अंत में पाने के लिए तीन इकाई यहाँ ले जाएँ. पहली खिलाड़ी के लिए 6 सफल बिन्दु हैं.",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "दूसरे खिलाड़ी भी उतर जाते हैं, क्योंकि वे नीचे उतर रहे हैं ।",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "नए वर्ग से फिर से रोल. अद्यतन योग की तुलना सिर्फ गिने कि प्रत्येक खिलाड़ी ने कितना दूर यात्रा की है."
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "नए वर्ग से फिर से रोल. अद्यतन योग की तुलना सिर्फ गिने कि प्रत्येक खिलाड़ी ने कितना दूर यात्रा की है.",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "पासा फेंकें. 240 तक पहले पहुँचने वाला तुरंत जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1080,7 +1085,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Alcance 240 pontos de sucesso, coletando Fama, Corações e Dinheiro. A receita de cada jogador dá os diferentes pesos das recompensas.",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Role dois e mova para o espaço de recompensa. As três unidades coletadas aqui valem seis pontos de sucesso para o primeiro jogador.",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "O outro jogador também roda para coletar a recompensa de aterragem. Veja a receita: recompensas idênticas não precisam adicionar o mesmo número de pontos de sucesso.",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Role novamente do novo quadrado. Compare os totais atualizados em vez de simplesmente contar até onde cada jogador viajou."
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Role novamente do novo quadrado. Compare os totais atualizados em vez de simplesmente contar até onde cada jogador viajou.",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "Rolar. O primeiro jogador a chegar a 240 vence de imediato. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1116,7 +1122,8 @@
         "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "收集名人、心人和金钱,成功达到240个成功点。每个玩家的配方给予奖赏的分量不同。",
         "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "滚第二圈,然后移动到奖励空间。在这里收集的三个单元 值得六分成功 与第一个玩家。",
         "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "另一个玩家也滚动来收集着陆奖励。 看看配方:相同的奖励不需要加相同数目的成功点。",
-        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "从新广场再次滚动。 比较更新的总数, 而不是简单地计算每个玩家的行进距离 。"
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "从新广场再次滚动。 比较更新的总数, 而不是简单地计算每个玩家的行进距离 。",
+        "Roll. The first player to reach 240 wins at once. This move will give P1 the win.": "掷骰. 率先达到 240 的玩家立即获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1274,22 +1281,203 @@
         "text": "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights."
       },
       {
-        "text": "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.",
+        "move": {
+          "go": true
+        },
+        "text": "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled."
+      },
+      {
         "move": {
           "go": true
         }
       },
       {
-        "text": "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.",
         "move": {
           "go": true
         }
       },
       {
-        "text": "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.",
         "move": {
           "go": true
         }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Roll. The first player to reach 240 wins at once. This move will give P1 the win."
       }
     ]
   }

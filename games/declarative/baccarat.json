@@ -3956,7 +3956,7 @@
         "How to play": "طريقة اللعب",
         "Predict which hand will finish closest to nine, or bet on a tie.": "توقع أي يد ستنتهي أقرب إلى تسعة ، أو راهن على التعادل.",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "مصرفي خلفي قبل أن يتم توزيع أي بطاقات. الرهان يتنبأ اليد ، أيا كان يجلس في هذا المقعد.",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "الرهان الثاني يؤدي إلى الصفقة. كلتا اليدين تنتهيان على اثنين ، لذلك لا يفوز رهان Banker. كان الرهان التعادل سيطابق هذه النتيجة."
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "راهن على المصرف لتُكشف اليدان. سيبلغ مجموع كل منهما نقطتين، لذا فرهان التعادل وحده كان سيطابق النتيجة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "banker_hand_label": "يد المصرف",
@@ -4002,7 +4002,7 @@
         "How to play": "So wird gespielt",
         "Predict which hand will finish closest to nine, or bet on a tie.": "Vorhersage, welche Hand am nächsten zu neun, oder Wette auf einer Krawatte.",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "Die Wette sagt eine Hand voraus, wer auch immer auf diesem Platz sitzt.",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "Die zweite Wette löst den Deal aus. Beide Hände beenden auf zwei, also gewinnt keine Banker Wette. Eine Unentschiedenwette hätte dieses Ergebnis erreicht."
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "Setze auf Bank, um die Hände aufzudecken. Beide zählen zwei Punkte, daher hätte nur eine Wette auf Gleichstand das Ergebnis getroffen. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "banker_hand_label": "Hand der Bank",
@@ -4048,7 +4048,7 @@
         "How to play": "Cómo jugar",
         "Predict which hand will finish closest to nine, or bet on a tie.": "Predecir qué mano terminará más cerca de nueve, o apostar a una corbata.",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "La apuesta predice una mano, quien esté sentado en este asiento.",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "La segunda apuesta desencadena el acuerdo. Ambas manos terminan en dos, así que ninguna apuesta de banquero gana. Una apuesta de empate habría coincidido con este resultado."
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "Apuesta a Banca para revelar ambas manos. Las dos sumarán dos; solo la apuesta a empate acertaría. La partida terminará en empate."
       },
       "client_strings": {
         "banker_hand_label": "Mano de la Banca",
@@ -4094,7 +4094,7 @@
         "How to play": "Comment jouer",
         "Predict which hand will finish closest to nine, or bet on a tie.": "Prévoyez quelle main finira le plus près de neuf, ou pariez sur une cravate.",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "Le pari prédit une main, qui est assis dans ce siège.",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "Le deuxième pari déclenche l'accord. Les deux mains terminent sur deux, donc aucun des paris Banker ne gagne. Un pari de cravate aurait égalé ce résultat."
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "Misez sur la Banque pour révéler les mains. Elles vaudront toutes deux deux points : seul un pari sur l’égalité aurait vu juste. La partie se terminera par un match nul."
       },
       "client_strings": {
         "banker_hand_label": "Main de la Banque",
@@ -4140,7 +4140,7 @@
         "How to play": "कैसे खेलें",
         "Predict which hand will finish closest to nine, or bet on a tie.": "यह तय कीजिए कि हाथ नौ से खत्म हो जाएगा या एक टाई पर ।",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "किसी कार्ड के डील करने से पहले बैंकर, एक हाथ का अनुमान लगाता है, जो इस सीट पर बैठे है.",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "दूसरा तरीक़ा है सौदा शुरू करता है. दोनों हाथों दो पर समाप्त हो जाता है, इसलिए बैंकर नहीं जीतता. एक टाई इस परिणाम से मेल खाता."
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "बैंकर पर दाँव लगाकर दोनों हाथ खुलवाएँ। दोनों का योग दो होगा, इसलिए केवल बराबरी का दाँव नतीजे से मेल खाता। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "banker_hand_label": "बैंकर का हाथ",
@@ -4186,7 +4186,7 @@
         "How to play": "Como jogar",
         "Predict which hand will finish closest to nine, or bet on a tie.": "Prevê que mão vai terminar mais perto de nove, ou apostar em um empate.",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "A aposta prevê uma mão, quem estiver sentado neste assento.",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "A segunda aposta desencadeia o acordo. Ambas as mãos terminam em dois, então nenhuma aposta do Banker ganha."
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "Aposte no Banco para revelar as mãos. Ambas somarão dois pontos, então só uma aposta em empate acertaria o resultado. A partida terminará empatada."
       },
       "client_strings": {
         "banker_hand_label": "Mão da Banca",
@@ -4232,7 +4232,7 @@
         "How to play": "玩法",
         "Predict which hand will finish closest to nine, or bet on a tie.": "预测谁能完成最接近9的比赛 或者打赌打平",
         "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "赌注预测有人会动手 谁坐在这座位上",
-        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "第二场赌注触发了交易。 双手对两局都打完,所以银行家都赢不了。 一张赌注会和这一结果相符。"
+        "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.": "押庄后将亮出双方手牌，双方都是两点，因此只有押和才符合结果。 对局将以平局结束。"
       },
       "client_strings": {
         "banker_hand_label": "庄家手牌",
@@ -4410,7 +4410,7 @@
         }
       },
       {
-        "text": "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.",
+        "text": "Bet on Banker to reveal both hands. Both will total two, so only a tie wager would match the result. The game will end in a draw.",
         "move": {
           "bet": "banker"
         }

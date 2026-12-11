@@ -1174,7 +1174,8 @@
         "Most card points wins.": "تفوز أعلى نقاط.",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "اللاعب 1 · العب A♥. قيادة الآس من القلوب. الآس هو على حد سواء عالية المستوى وقيمة، لذلك الفوز بهذه الخدعة يمكن البنك نقاط على الفور.",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "اللاعب 2 · العب 8♠. يمكن لعب ثمانية البستوني حتى بدون اتباع القلوب. تحقق من الدعوى الرابحة قبل تحديد البطاقة التي تأخذ الخدعة. أخذ P1 ‏11 نقطة.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "اللاعب 1 · العب Q♥. يسحب الفائز أولًا ويبدأ اللمّة التالية."
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "اللاعب 1 · العب Q♥. يسحب الفائز أولًا ويبدأ اللمّة التالية.",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "العب الخدعة الأخيرة لإنهاء عد البطاقات التي تم التقاطها. ستكون مجاميع النقاط 82 و 38. سيفوز اللاعب 1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1209,7 +1210,8 @@
         "Most card points wins.": "Die meisten Punkte gewinnen.",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "Spieler 1 · A♥ spielen. Führen Sie das Herz-Ass. Ein Ass ist sowohl hochrangig und wertvoll, so gewinnen diesen Trick kann sofort Punkte.",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "Spieler 2 · 8♠ spielen. Die Pik-Acht kann auch ohne Herzschlag gespielt werden. Überprüfen Sie die Trumpffarbe, bevor Sie entscheiden, welche Karte den Stich nimmt. P1 holt 11 Punkte.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Spieler 1 · Q♥ spielen. Wer den Stich gewinnt, zieht zuerst und spielt zum nächsten Stich aus."
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Spieler 1 · Q♥ spielen. Wer den Stich gewinnt, zieht zuerst und spielt zum nächsten Stich aus.",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "Spielen Sie den letzten Stich, um die gesammelten Karten zu zählen. Die Punktesummen betragen 82 und 38. Spieler 1 gewinnt."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1244,7 +1246,8 @@
         "Most card points wins.": "Gana el mayor total.",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "Jugador 1 · Jugar A♥. Un as es a la vez de alto rango y valioso, por lo que ganar este truco puede bancos puntos inmediatamente.",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "Jugador 2 · Jugar 8♠. El ocho de picas se puede jugar incluso sin seguir los corazones. Compruebe el palo de triunfo antes de decidir qué carta toma el truco. P1 ganó 11 puntos.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Jugador 1 · Jugar Q♥. Quien gana la baza roba primero y abre la siguiente."
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Jugador 1 · Jugar Q♥. Quien gana la baza roba primero y abre la siguiente.",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "Juega el último truco para terminar de contar las cartas capturadas. Los totales de puntos serán 82 y 38. Jugador 1 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1279,7 +1282,8 @@
         "Most card points wins.": "Le plus de points gagne.",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "Joueur 1 · Jouer A♥. Menez l'as du cœur. Un as est à la fois haut et précieux, donc gagner ce tour peut se faire des points immédiatement.",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "Joueur 2 · Jouer 8♠. Les huit piques peuvent être jouées même sans suivre les cœurs. Vérifiez le costume de la croupe avant de décider quelle carte prend le tour. P1 a pris 11 points.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Joueur 1 · Jouer Q♥. Le gagnant pioche en premier et entame le pli suivant."
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Joueur 1 · Jouer Q♥. Le gagnant pioche en premier et entame le pli suivant.",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "Jouer le dernier tour pour terminer le comptage des cartes capturées. Les totaux de points seront 82 et 38. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1314,7 +1318,8 @@
         "Most card points wins.": "सबसे अधिक अंक जीतते हैं।",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "खिलाड़ी 1 · A♥ खेलें. लाल पान का इक्का ले लो. एक इक्का उच्च शो और मूल्यवान दोनों है, तो इस चाल को जीतने के लिए तुरंत बैंक के नोट कर सकते हैं.",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "खिलाड़ी 2 · 8♠ खेलें. एक और तरीका है, एक - दूसरे के साथ मिलकर बातचीत करना । P1 ने 11 अंक लिए.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "खिलाड़ी 1 · Q♥ खेलें. दो खिलाड़ी 32 पत्तों की एक बाज़ी खेलते हैं। दोनों को तीन पत्ते मिलते हैं। खुला पत्ता तुरुप तय करता है और सबसे अंत में उठाया जाता है। पहला रंग हाथ में होने पर भी आप कोई पत्ता खेल सकते हैं। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो पहले खेले गए रंग का सबसे बड़ा पत्ता जीतता है। विजेता पहले पत्ता उठाता है और अगली चाल शुरू करता है। A, 10, K, Q, J, 9, 8, 7 घटते क्रम में हैं और उनके अंक 11, 10, 4, 3, 2, 0, 0, 0 हैं। 16 चालों के बाद अधिक अंक वाला जीतता है। 60–60 पर बराबरी होती है।"
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "खिलाड़ी 1 · Q♥ खेलें. दो खिलाड़ी 32 पत्तों की एक बाज़ी खेलते हैं। दोनों को तीन पत्ते मिलते हैं। खुला पत्ता तुरुप तय करता है और सबसे अंत में उठाया जाता है। पहला रंग हाथ में होने पर भी आप कोई पत्ता खेल सकते हैं। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो पहले खेले गए रंग का सबसे बड़ा पत्ता जीतता है। विजेता पहले पत्ता उठाता है और अगली चाल शुरू करता है। A, 10, K, Q, J, 9, 8, 7 घटते क्रम में हैं और उनके अंक 11, 10, 4, 3, 2, 0, 0, 0 हैं। 16 चालों के बाद अधिक अंक वाला जीतता है। 60–60 पर बराबरी होती है।",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "कैप्चर किए गए कार्ड को बनाने के लिए अंतिम चाल खेलें. योग 82 और 38 खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1349,7 +1354,8 @@
         "Most card points wins.": "Vence o maior total.",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "Jogador 1 · Jogar A♥. Liderar o ás de corações. Um ás é de alto nível e valioso, por isso ganhar este truque pode banco pontos imediatamente.",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "Jogador 2 · Jogar 8♠. O oito de espadas pode ser jogado mesmo sem seguir corações. Verifique o fato de trunfo antes de decidir qual carta leva o truque. P1 ganhou 11 pontos.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Jogador 1 · Jogar Q♥. Quem ganha compra primeiro e abre a próxima vaza."
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "Jogador 1 · Jogar Q♥. Quem ganha compra primeiro e abre a próxima vaza.",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "Jogue o último truque para terminar de contar cartas capturadas. O total de pontos será 82 e 38. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1384,7 +1390,8 @@
         "Most card points wins.": "牌分最高者获胜。",
         "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.": "玩家 1 · 打出 A♥. 领导红桃 A。 冠以王牌既高又重要, 所以赢得这个把戏就能立刻获得银行分数。",
         "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.": "玩家 2 · 打出 8♠. 黑桃 8 即使在不跟随红桃的情况下也可以播放。 在决定哪个牌会玩游戏之前先检查王牌西装 。 P1 赢得 11 分.",
-        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "玩家 1 · 打出 Q♥. 两人用 32 张牌打一局，每人起手三张。翻开的牌决定主花色，并在最后被抽走。即使手里有领出的花色，也可以打任意手牌。有主牌时最大的主牌赢得这一墩，否则领出花色中最大的牌获胜。赢墩者先抽牌并领出下一墩。牌从大到小是 A、10、K、Q、J、9、8、7，分别值 11、10、4、3、2、0、0、0 分。打完 16 墩后，高分者获胜，60 比 60 为平局。"
+        "Player 1 · Play Q♥. The winner draws first and leads the next trick.": "玩家 1 · 打出 Q♥. 两人用 32 张牌打一局，每人起手三张。翻开的牌决定主花色，并在最后被抽走。即使手里有领出的花色，也可以打任意手牌。有主牌时最大的主牌赢得这一墩，否则领出花色中最大的牌获胜。赢墩者先抽牌并领出下一墩。牌从大到小是 A、10、K、Q、J、9、8、7，分别值 11、10、4、3、2、0、0、0 分。打完 16 墩后，高分者获胜，60 比 60 为平局。",
+        "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win.": "玩最后的把戏来完成计数捕获的牌。 点数总数将是 82 和 38 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1417,22 +1424,168 @@
         "text": "Most card points wins."
       },
       {
-        "text": "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately.",
         "move": {
           "card": 38
-        }
+        },
+        "text": "Player 1 · Play A♥. Lead the ace of hearts. An ace is both high-ranking and valuable, so winning this trick can bank points immediately."
       },
       {
-        "text": "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points.",
         "move": {
           "card": 45
+        },
+        "text": "Player 2 · Play 8♠. The eight of spades can be played even without following hearts. Check the trump suit before deciding which card takes the trick. P1 took 11 points."
+      },
+      {
+        "move": {
+          "card": 36
+        },
+        "text": "Player 1 · Play Q♥. The winner draws first and leads the next trick."
+      },
+      {
+        "move": {
+          "card": 46
         }
       },
       {
-        "text": "Player 1 · Play Q♥. The winner draws first and leads the next trick.",
         "move": {
-          "card": 36
+          "card": 8
         }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        },
+        "text": "Play the last trick to finish counting captured cards. The point totals will be 82 and 38. Player 1 will win."
       }
     ]
   }

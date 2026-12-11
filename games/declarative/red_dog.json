@@ -1987,7 +1987,8 @@
         "How to play": "طريقة اللعب",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "قواعد Red Dog للكازينو،52 ورقة. لكل لاعب رهان مستقل مرة واحدة برقاقة أو رقاقتين افتراضيتين. ورقتان مكشوفتان تحددان الفجوة؛اسحب ثالثة تقع بينهما تماما لتفوز. فجوات1،2،3،4+ تدفع5:1،4:1،2:1،1:1. الرتبتان المتتاليتان تعادل. المتساويتان تدفعان11:1 فقط إن طابقت الثالثة وإلا تعادل. الخسارة تكلف الرهان. أعلى ربح افتراضي صاف بعد الجميع يفوز.",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "اللاعب 1 · راهن برقاقة واحدة. اختر الرهان الأصغر بعد فحص ورقتي النهاية. السؤال الرئيسي هو كم عدد الرتب تقع بدقة بينهما. خارج المجال · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "اللاعب 2 · راهن برقاقة واحدة. هذا اللاعب أيضا مخاطر رقاقة واحدة. قارن المرتبة الثالثة مع كلا الصفين النهائيين لمعرفة ما إذا كان يدفع. داخل المجال · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "اللاعب 2 · راهن برقاقة واحدة. هذا اللاعب أيضا مخاطر رقاقة واحدة. قارن المرتبة الثالثة مع كلا الصفين النهائيين لمعرفة ما إذا كان يدفع. داخل المجال · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "حصة اثنين من رقائق على انتشار الماضي. سوف البطاقة الثالثة الأرض بين صفوف يتعرض، وإعطاء لاعب 3 ربح اثنين من رقاقة وأعلى رصيد. لاعب 3 سيفوز."
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2030,7 +2031,8 @@
         "How to play": "Spielanleitung",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red-Dog-Casinoregeln,52 Karten. Jeder setzt einmal unabhängig ein oder zwei virtuelle Chips. Zwei offene Karten bilden eine Lücke:eine dritte strikt dazwischen gewinnt. Lücken von1,2,3,4+ Rängen zahlen5:1,4:1,2:1,1:1. Nachbarränge sind unentschieden. Gleiche Karten zahlen11:1 nur bei passender dritter,sonst unentschieden. Verlust kostet Einsatz. Höchster Nettogewinn nach allen Spielern gewinnt.",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "Spieler 1 · 1 Chip setzen. Wählen Sie die kleinere Wette nach der Prüfung der beiden Endkarten. Die Schlüsselfrage ist, wie viele Ränge zwischen ihnen liegen. Außerhalb der Spanne · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Spieler 2 · 1 Chip setzen. Dieser Spieler riskiert auch einen Chip. Vergleichen Sie den dritten Rang mit beiden End Rängen, um zu sehen, ob er zahlt. Innerhalb der Spanne · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Spieler 2 · 1 Chip setzen. Dieser Spieler riskiert auch einen Chip. Vergleichen Sie den dritten Rang mit beiden End Rängen, um zu sehen, ob er zahlt. Innerhalb der Spanne · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "Nehmen Sie zwei Chips auf der letzten Spread. Die dritte Karte wird zwischen den ausgesetzten Rängen landen, was Spieler 3 einen Zwei-Chip-Gewinn und die höchste Balance. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2073,7 +2075,8 @@
         "How to play": "Cómo jugar",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Reglas de Red Dog con52 cartas. Cada jugador hace una apuesta independiente de una o dos fichas virtuales. Dos cartas visibles fijan el intervalo:una tercera estrictamente entre ellas gana. Intervalos de1,2,3,4+ valores pagan5:1,4:1,2:1,1:1. Consecutivas empatan. Iguales pagan11:1 solo si la tercera coincide;si no,empate. Perder cuesta la apuesta. Gana la mayor ganancia neta tras jugar todos.",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "Jugador 1 · Apostar 1 ficha. Elija la apuesta más pequeña después de inspeccionar las dos cartas finales. La pregunta clave es cuántos rangos se encuentran estrictamente entre ellos. Fuera del intervalo · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Jugador 2 · Apostar 1 ficha. Este jugador también arriesga un chip. Compare el tercer rango con ambas filas finales para ver si paga. Dentro del intervalo · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Jugador 2 · Apostar 1 ficha. Este jugador también arriesga un chip. Compare el tercer rango con ambas filas finales para ver si paga. Dentro del intervalo · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "La tercera carta caerá entre las filas expuestas, dando al Jugador 3 un beneficio de dos chips y el saldo más alto. El Jugador 3 ganará."
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2116,7 +2119,8 @@
         "How to play": "Comment jouer",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog casino,52 cartes. Chaque joueur mise une fois,une ou deux jetons virtuels. Deux cartes visibles définissent l’écart :une troisième strictement entre les deux gagne. Écarts1,2,3,4+ paient5:1,4:1,2:1,1:1. Consécutives :nul. Cartes égales :11:1 si la troisième est identique,sinon nul. Perdre coûte la mise. Meilleur gain net après tous les joueurs gagne.",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "Joueur 1 · Miser 1 jeton. Choisissez le pari plus petit après avoir inspecté les deux cartes finales. La question principale est de savoir combien de rangs se trouvent strictement entre eux. Hors de l’écart · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Joueur 2 · Miser 1 jeton. Ce joueur risque également une puce. Comparez le troisième rang avec les deux rangs pour voir si elle paie. Dans l’écart · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Joueur 2 · Miser 1 jeton. Ce joueur risque également une puce. Comparez le troisième rang avec les deux rangs pour voir si elle paie. Dans l’écart · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "La troisième carte se posera entre les rangs exposés, donnant au joueur 3 un bénéfice à deux puces et le plus haut solde. Le joueur 3 gagnera."
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2159,7 +2163,8 @@
         "How to play": "कैसे खेलें",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog कैसीनो नियम,52 पत्ते। प्रत्येक खिलाड़ी एक या दो आभासी चिप का एक स्वतंत्र दाँव लगाए। दो खुले पत्तों के बीच तीसरा पत्ता सख्ती से बीच में हो तो जीत।1,2,3,4+ अंकों के अंतर पर5:1,4:1,2:1,1:1 मिलता है। लगातार अंक पर दाँव लौटता है। समान पत्तों पर तीसरा समान हो तो11:1,नहीं तो वापसी। हार पर दाँव कटता है। सबके बाद अधिक शुद्ध आभासी लाभ जीतता है।",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "खिलाड़ी 1 · 1 चिप लगाएँ. दो अंत कार्ड जाँचने के बाद छोटे पैमाने चुनें. मुख्य सवाल है कि उनके बीच कितने वर्ग होते हैं. अंक दोनों के बीच नहीं · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "खिलाड़ी 2 · 1 चिप लगाएँ. यह खिलाड़ी एक चिप भी जोखिम में है । अंक दोनों के बीच · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "खिलाड़ी 2 · 1 चिप लगाएँ. यह खिलाड़ी एक चिप भी जोखिम में है । अंक दोनों के बीच · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "अंतिम फैलाने पर दो चिप ले लो. तीसरे कार्ड को सामने के वर्ग के बीच में जगह मिलेगी, जो कि खिलाड़ी 3 में से दो चिप लाभ और उच्च संतुलन देगा. खिलाड़ी 3 जीता."
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2202,7 +2207,8 @@
         "How to play": "Como jogar",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog de cassino,52 cartas. Cada jogador aposta uma vez,uma ou duas fichas virtuais. Duas cartas abertas definem o intervalo:terceira estritamente entre elas ganha. Intervalos1,2,3,4+ pagam5:1,4:1,2:1,1:1. Consecutivas empatam. Iguais pagam11:1 só se a terceira igualar;senão empatam. Perda custa a aposta. Maior lucro líquido após todos jogarem vence.",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "Jogador 1 · Apostar 1 ficha. Escolha a aposta menor depois de inspecionar as duas cartas finais. A questão principal é quantas fileiras estão estritamente entre eles. Fora do intervalo · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Jogador 2 · Apostar 1 ficha. Este jogador também arrisca um chip. Compare o terceiro ranking com as duas fileiras finais para ver se ele paga. Dentro do intervalo · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "Jogador 2 · Apostar 1 ficha. Este jogador também arrisca um chip. Compare o terceiro ranking com as duas fileiras finais para ver se ele paga. Dentro do intervalo · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "Acerte duas fichas na última repartição. O terceiro cartão vai pousar entre as fileiras expostas, dando ao jogador 3 um lucro de duas fichas e o saldo mais alto. O jogador 3 vai ganhar."
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2245,7 +2251,8 @@
         "How to play": "玩法",
         "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog赌场间隔规则，52张牌。每人独立下注一次，选择一或两枚虚拟筹码。两张公开牌确定间隔，抽得第三张严格处于两者之间则赢。间隔含1、2、3、4个以上点数时分别赔5:1、4:1、2:1、1:1。相邻点数平局；两牌同点时仅第三张也同点才赔11:1，否则平局。输则扣下注额。全部行动后虚拟净收益最多者胜。",
         "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.": "玩家 1 · 下注 1 枚筹码. 检查两张最后牌后选择较小赌注。 关键的问题是他们之间有多少排行严格。 点数未落在两者之间 · −1.",
-        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "玩家 2 · 下注 1 枚筹码. 此玩家还冒着一个芯片的风险。 比较第三级和两端, 以查看它是否支付 。 点数在两者之间 · +1."
+        "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.": "玩家 2 · 下注 1 枚筹码. 此玩家还冒着一个芯片的风险。 比较第三级和两端, 以查看它是否支付 。 点数在两者之间 · +1.",
+        "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win.": "第三张牌将在接触者之间降落, 给玩家三分两芯片利润和最高平衡。"
       },
       "client_strings": {
         "title": "Red Dog",
@@ -2418,19 +2425,27 @@
         "text": "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins."
       },
       {
-        "text": "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1.",
         "move": {
           "action": "bet",
           "value": 1
-        }
+        },
+        "text": "Player 1 · Bet 1 chip. Choose the smaller wager after inspecting the two end cards. The key question is how many ranks lie strictly between them. Missed the spread · −1."
       },
       {
-        "text": "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1.",
         "move": {
           "action": "bet",
           "value": 1
-        }
+        },
+        "text": "Player 2 · Bet 1 chip. This player also risks one chip. Compare the third rank with both end ranks to see whether it pays. Inside the spread · +1."
+      },
+      {
+        "move": {
+          "action": "bet",
+          "value": 2
+        },
+        "text": "Stake two chips on the last spread. The third card will land between the exposed ranks, giving Player 3 a two-chip profit and the highest balance. Player 3 will win."
       }
-    ]
+    ],
+    "player_count": 3
   }
 }

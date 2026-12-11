@@ -11430,8 +11430,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "Reclama la ficha 48, su terreno y sus coronas importan, pero el número también determina cuando este rey elige de nuevo.",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "El oponente toma la ficha cuarenta y cuatro. Un número menor puede comprar una opción anterior en la siguiente línea.",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "Ese jugador utiliza su otro rey para tomar ficha treinta y ocho también. Cada lado tiene dos reyes en este juego de dos jugadores.",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "Reclama el teja cuarenta para el segundo rey. La línea de apertura está ahora totalmente asignada.",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "Coloca el primer dominó junto a la bodega. Esto ancla el terreno que las baldosas futuras pueden extender."
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "Empezar la loseta aquí (1↑2→ de la torre) → Colocar loseta. Al final, cada grupo de casillas unidas de un terreno puntúa su tamaño por sus coronas. Esta jugada dará la victoria a P1. Marcador final: 38 – 30."
       },
       "client_strings": {
         "title": "Campos de Coronas",
@@ -11513,8 +11512,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "Réclamez quarante-huit tuiles. Son terrain et ses couronnes comptent, mais le nombre détermine aussi quand ce roi choisit à nouveau.",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "L'adversaire prend la tuile quarante-quatre. Un nombre inférieur peut acheter un choix plus tôt dans la ligne suivante.",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "Ce joueur utilise leur autre roi pour prendre des tuiles trente-huit aussi. Chaque côté a deux rois dans ce jeu de deux joueurs.",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "Réclamez quarante tuiles pour le deuxième roi. La ligne d'ouverture est maintenant entièrement allouée.",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "Placez le premier domino à côté du donjon. Ceci ancre le terrain que les futures tuiles correspondantes peuvent étendre."
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "Commencer la tuile ici (1↑2→ du donjon) → Poser la tuile. À la fin, chaque groupe de cases reliées d’un même terrain rapporte sa taille fois ses couronnes. Ce coup donnera la victoire à P1. Score final : 38 – 30."
       },
       "client_strings": {
         "title": "Champs Couronnés",
@@ -11596,8 +11594,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "Anspruch Fliesen achtundvierzig. Sein Gelände und Kronen Materie, aber die Zahl bestimmt auch, wenn dieser König wieder wählt.",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "Der Gegner nimmt Fliesen vierundvierzig. Eine niedrigere Zahl kann eine frühere Wahl in der nächsten Zeile kaufen.",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "Der Spieler verwendet ihren anderen König, um Fliesen zu nehmen 38. Jede Seite hat zwei Könige in diesem Zwei-Spieler-Spiel.",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "Die Eröffnungslinie ist jetzt vollständig zugeteilt.",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "Legen Sie das erste Domino neben den Bergfried. Dies verankert das Gelände, das zukünftige passende Fliesen erweitern können."
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "Plättchen hier beginnen (1↑2→ vom Bergfried) → Plättchen legen. Am Ende zählt jede zusammenhängende Gruppe eines Geländes Größe mal Kronen. Mit diesem Zug gewinnt P1. Endstand: 38 – 30."
       },
       "client_strings": {
         "title": "Kronenfelder",
@@ -11679,8 +11676,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "Reclamar azulejo quarenta e oito. O seu terreno e coroas importam, mas o número também determina quando este rei escolhe novamente.",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "O adversário leva o azulejo quarenta e quatro. Um número inferior pode comprar uma escolha anterior na linha seguinte.",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "Esse jogador usa o outro rei para levar o azulejo trinta e oito também. Cada lado tem dois reis neste jogo de dois jogadores.",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "Reclamar quarenta telhas para o segundo rei. A linha de abertura está agora totalmente alocado.",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "Coloque o primeiro dominó ao lado da manta. Isto ancora o terreno que as peças que combinam podem estender."
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "Começar a peça aqui (1↑2→ da torre) → Colocar peça. No fim, cada grupo de casas ligadas de um terreno vale o seu tamanho vezes as suas coroas. Esta jogada dará a vitória a P1. Placar final: 38 – 30."
       },
       "client_strings": {
         "title": "Campos de Coroas",
@@ -11762,8 +11758,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "地貌和皇冠都很重要 但数字也决定了国王何时再选择",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "对手拿了44瓦, 更少的数可以在下一行买到更早的选择。",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "玩家用对方国王拿三十八块牌",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "要求第二任国王40块 开标线现在全部分配完毕",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "将第一个多米诺移到保留区旁边。 它锁定未来匹配的瓷砖可以扩展的地形 。"
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "从这里开始放（距城堡 1↑2→） → 放置地块. 结束时，每个相连的同地形区域得分为格数乘以王冠数。 这一步将让 P1 获胜。 最终比分为 38 – 30。"
       },
       "client_strings": {
         "title": "王冠领地",
@@ -11845,8 +11840,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "टाइल चालीस बार लगा ले। इसके मैदान और मुकुट का विषय है, परन्तु गिनती यह भी निर्धारित करती है कि यह राजा फिर कब चुन लेता है।",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "विरोधी टाइल चौतरफ लेता है. एक निम्न संख्या अगले पंक्ति में एक पहले चुनाव खरीद सकता है.",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "खिलाड़ी ने अपने दूसरे राजा को भी हल करने के लिए प्रयोग किया है. हर तरफ दो fol खेल में दो राजा हैं.",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "दूसरे राजा के लिये चालीस टाइलें। अब खुली रेखा पूरी रीति से नापी गई है।",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "पहला कार्यो को रखे रखें"
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "टाइल यहाँ से शुरू करें (क़िले से 1↑2→) → टाइल रखें. अंत में, एक भूभाग के जुड़े खानों का हर समूह आकार गुणा मुकुट अंक देता है। इस चाल से P1 जीतेंगे। अंतिम स्कोर 38 – 30 होगा।"
       },
       "client_strings": {
         "title": "मुकुट क्षेत्र",
@@ -11928,8 +11922,7 @@
         "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.": "المطالبة بالبلاط ثمانية وأربعين. تضاريسها والتيجان مهمة ، لكن الرقم يحدد أيضًا متى يختار هذا الملك مرة أخرى.",
         "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.": "الخصم يأخذ البلاط أربعة وأربعين. يمكن لعدد أقل شراء خيار سابق في السطر التالي.",
         "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.": "يستخدم هذا اللاعب ملكهم الآخر لأخذ البلاط ثمانية وثلاثين أيضًا. لكل جانب ملكان في هذه اللعبة ذات اللاعبين.",
-        "Claim tile forty for the second king. The opening line is now fully allocated.": "المطالبة بالبلاط رقم 40 للملك الثاني الخط الافتتاحي الآن مخصص بالكامل",
-        "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.": "ضع الدومينو الأول بجانب الحافظ. هذا يرسي التضاريس التي يمكن أن تمتد البلاط مطابقة المستقبل."
+        "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30.": "ابدأ البلاطة هنا (1↑2→ من الحصن) → ضع البلاطة. في النهاية تسجل كل مجموعة متصلة من تضاريس واحدة حجمها مضروبًا في تيجانها. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 38 – 30."
       },
       "client_strings": {
         "title": "حقول التيجان",
@@ -12007,35 +12000,271 @@
         "text": "Build a kingdom around your keep. Connected terrain scores its area multiplied by its crowns, so land without crowns earns nothing."
       },
       {
-        "text": "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again.",
         "move": {
           "pick": 3
-        }
+        },
+        "text": "Claim tile forty-eight. Its terrain and crowns matter, but the number also determines when this king chooses again."
       },
       {
-        "text": "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line.",
         "move": {
           "pick": 2
-        }
+        },
+        "text": "The opponent takes tile forty-four. A lower number can buy an earlier choice in the next line."
       },
       {
-        "text": "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game.",
         "move": {
           "pick": 0
-        }
+        },
+        "text": "That player uses their other king to take tile thirty-eight too. Each side has two kings in this two-player game."
       },
       {
-        "text": "Claim tile forty for the second king. The opening line is now fully allocated.",
         "move": {
           "pick": 1
         }
       },
       {
-        "text": "Place the first domino beside the keep. This anchors the terrain that future matching tiles can extend.",
         "move": {
           "cell": 41,
           "dir": 0
         }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 32,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 34,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 14,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 5,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 58,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 39,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 57,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 31,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 50,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 42,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 3,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 59,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 66,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 21,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 13,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 11,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 29,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 60,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 43,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 39,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "discard": true
+        }
+      },
+      {
+        "move": {
+          "cell": 15,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 33,
+          "dir": 3
+        },
+        "text": "Start the tile here (1↑2→ from the keep) → Lay tile. At the end, every group of joined squares of one terrain scores its size times its crowns. This move will give P1 the win. Final score: 38 – 30."
       }
     ]
   }

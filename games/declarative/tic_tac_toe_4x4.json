@@ -967,7 +967,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "El clásico tres en raya en un tablero 4x4: consigue cuatro marcas en línea, columna o diagonal.",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "Jugador 1 · Coloca X en la fila 2, columna 2\nReclama un cuadrado abierto para iniciar una línea. Cuenta los espacios abiertos que se extienden desde él.",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Jugador 2 · Coloca O en la fila 2, columna 3\nEl oponente juega cerca, bloqueando una ruta y comenzando una línea propia.",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jugador 1 · Coloca X en la fila 3, columna 2\nColoca otra marca. Una línea con espacio para extender en más de una dirección es más difícil de detener."
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jugador 1 · Coloca X en la fila 3, columna 2\nColoca otra marca. Una línea con espacio para extender en más de una dirección es más difícil de detener.",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "Jugador 2 · Coloca O en la fila 4, columna 3\nSe llenará el último espacio sin formar una línea ganadora. La partida terminará en empate."
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -998,7 +999,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "Le morpion classique sur un plateau 4x4 : alignez quatre de vos marques en ligne, colonne ou diagonale.",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "Joueur 1 · Placez X en ligne 2, colonne 2\nDemandez un carré ouvert pour commencer une ligne. Comptez les espaces ouverts s'étendant de lui.",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Joueur 2 · Placez O en ligne 2, colonne 3\nL'adversaire joue à proximité, bloquant une route et commençant une ligne de leur propre.",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Joueur 1 · Placez X en ligne 3, colonne 2\nPlacez une autre marque. Une ligne avec de l'espace pour s'étendre dans plus d'une direction est plus difficile à arrêter."
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Joueur 1 · Placez X en ligne 3, colonne 2\nPlacez une autre marque. Une ligne avec de l'espace pour s'étendre dans plus d'une direction est plus difficile à arrêter.",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "Joueur 2 · Placez O en ligne 4, colonne 3\nLa dernière case sera remplie sans former de ligne gagnante. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -1029,7 +1031,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "Klassisches Tic-Tac-Toe auf einem 4x4-Brett: vier eigene Zeichen in einer Reihe, Spalte oder Diagonale.",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "Spieler 1 · Setze X in Zeile 2, Spalte 2\nBeantragen Sie ein offenes Quadrat, um eine Linie zu starten. Zählen Sie die offenen Räume, die sich von ihr.",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Spieler 2 · Setze O in Zeile 2, Spalte 3\nDer Gegner spielt in der Nähe, blockiert eine Route und beginnt eine eigene Linie.",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Spieler 1 · Setze X in Zeile 3, Spalte 2\nNoch eine Markierung. Eine Linie mit Raum, die sich in mehr als eine Richtung ausdehnen kann, ist schwieriger zu stoppen."
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Spieler 1 · Setze X in Zeile 3, Spalte 2\nNoch eine Markierung. Eine Linie mit Raum, die sich in mehr als eine Richtung ausdehnen kann, ist schwieriger zu stoppen.",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "Spieler 2 · Setze O in Zeile 4, Spalte 3\nDas letzte freie Feld wird belegt, ohne dass eine Gewinnreihe entsteht. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -1060,7 +1063,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "经典井字棋，4x4 棋盘：让自己的四个标记连成一行、一列或一条对角线。",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "玩家 1 · 将 X 放在第 2 行第 2 列\n要求开一个空方形开一条线。计数从它延伸的空格。",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "玩家 2 · 将 O 放在第 2 行第 3 列\n对手在附近玩耍 堵住一条路 开始一条自己的线",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "玩家 1 · 将 X 放在第 3 行第 2 列\n选择另一个标记。一个带有空间的行向可以延伸至多个方向,要停止则比较困难。"
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "玩家 1 · 将 X 放在第 3 行第 2 列\n选择另一个标记。一个带有空间的行向可以延伸至多个方向,要停止则比较困难。",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "玩家 2 · 将 O 放在第 4 行第 3 列\n这一步将填满最后一个空格，双方都无法连成获胜的一线。 这局将以平局结束。"
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -1091,7 +1095,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "4x4 बोर्ड पर क्लासिक टिक-टैक-टो: अपनी चार निशानियाँ एक पंक्ति, स्तंभ या विकर्ण में लगाएँ।",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 2 में X रखें\nएक लाइन शुरू करने के लिए खुले वर्ग का दावा करें। खुले स्थानों की गिनती करें जो उससे फैलते हैं।",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "खिलाड़ी 2 · पंक्ति 2, स्तंभ 3 में O रखें\nविरोधी निकट में खेलता है, एक मार्ग को अवरुद्ध करता है और अपनी लाइन शुरू करता है।",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 2 में X रखें\nएक और चिह्न लगाएं। एक लाइन जिसमें एक से अधिक दिशा में विस्तार करने के लिए जगह है, इसे रोकना मुश्किल है।"
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 2 में X रखें\nएक और चिह्न लगाएं। एक लाइन जिसमें एक से अधिक दिशा में विस्तार करने के लिए जगह है, इसे रोकना मुश्किल है।",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "खिलाड़ी 2 · पंक्ति 4, स्तंभ 3 में O रखें\nआखिरी खाली जगह भर जाएगी और जीत की कोई पंक्ति नहीं बनेगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -1122,7 +1127,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "O clássico jogo da velha num tabuleiro 4x4: faça quatro das suas marcas numa linha, coluna ou diagonal.",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "Jogador 1 · Coloca X na linha 2, coluna 2\nReclamar um quadrado aberto para iniciar uma linha. Contar os espaços abertos que se estendem a partir dela.",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "Jogador 2 · Coloca O na linha 2, coluna 3\nO oponente joga perto, bloqueando uma rota e começando uma linha própria.",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jogador 1 · Coloca X na linha 3, coluna 2\nColoque outra marca. Uma linha com espaço para estender em mais de uma direção é mais difícil de parar."
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "Jogador 1 · Coloca X na linha 3, coluna 2\nColoque outra marca. Uma linha com espaço para estender em mais de uma direção é mais difícil de parar.",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "Jogador 2 · Coloca O na linha 4, coluna 3\nO último espaço ficará ocupado sem formar uma linha vencedora. A partida terminará empatada."
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -1153,7 +1159,8 @@
         "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.": "لعبة إكس أو الكلاسيكية على لوحة 4x4: ضع أربعًا من علاماتك في صف أو عمود أو قطر.",
         "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.": "اللاعب 1 · ضع X في الصف 2، العمود 2\nإطلب مربعاً مفتوحاً لبدء السطر. إحسب المساحات المفتوحة الممتدة منه.",
         "Player 2 · Place O in row 2, column 3\nThe opponent plays nearby, blocking one route and beginning a line of their own.": "اللاعب 2 · ضع O في الصف 2، العمود 3\nيلعب الخصم في مكان قريب ، ويغلق طريقًا واحدًا ويبدأ خطًا خاصًا به.",
-        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "اللاعب 1 · ضع X في الصف 3، العمود 2\nضع علامة أخرى. من الصعب إيقاف الخط الذي يمتد في أكثر من اتجاه."
+        "Player 1 · Place X in row 3, column 2\nPlace another mark. A line with space to extend in more than one direction is harder to stop.": "اللاعب 1 · ضع X في الصف 3، العمود 2\nضع علامة أخرى. من الصعب إيقاف الخط الذي يمتد في أكثر من اتجاه.",
+        "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw.": "اللاعب 2 · ضع O في الصف 4، العمود 3\nستُملأ الخانة الفارغة الأخيرة دون تكوين خط فائز. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_cell_is_taken": "Cell is taken",
@@ -1178,8 +1185,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.",
-        "move": null
+        "text": "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal."
       },
       {
         "text": "Player 1 · Place X in row 2, column 2\nClaim an open square to start a line. Count the open spaces extending from it.",
@@ -1198,6 +1204,72 @@
         "move": {
           "cell": 9
         }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        },
+        "text": "Player 2 · Place O in row 4, column 3\nThis will fill the last empty space without making a winning line. The game will end in a draw."
       }
     ]
   }

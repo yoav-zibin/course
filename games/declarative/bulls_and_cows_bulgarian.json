@@ -1112,7 +1112,7 @@
         "Four bulls wins.": "تفوز بأربعة ثيران.",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "اللاعب 1. اختر أربعة أرقام مختلفة واحتفظ بها سرية. سيحاول لاعب آخر استنتاج التسلسل بأكمله.",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "اللاعب 2. يُغلق المنافس رمزًا تحت نفس القيود. لا يظهر أي رمز للاعب الآخر.",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "اللاعب 1 · التخمين · 3467. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف."
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "تخمين 3467. جميع الأرقام الأربعة سوف تتطابق مع كل من الأرقام السرية ومواقعها. لاعب 1 سيفوز."
       },
       "client_strings": {
         "bulls": "ثيران",
@@ -1163,7 +1163,7 @@
         "Four bulls wins.": "Vier Bullen gewinnen.",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Spieler 1. Wählen Sie vier verschiedene Ziffern und halten sie geheim. Ein anderer Spieler wird versuchen, die gesamte Sequenz zu ermitteln.",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Spieler 2. Der Rivale versiegelt einen Code unter den gleichen Einschränkungen. Keiner wird dem anderen Spieler angezeigt.",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Spieler 1 · Tipp · 3467. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte."
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "Rate 3467. Alle vier Ziffern werden sowohl die geheimen Ziffern als auch ihre Positionen entsprechen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bulls": "Bullen",
@@ -1214,7 +1214,7 @@
         "Four bulls wins.": "Gana quien consiga cuatro toros.",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Jugador 1. Elija cuatro dígitos diferentes y mantenerlos en secreto. Otro jugador tratará de deducir toda la secuencia.",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Jugador 2. El rival sella un código bajo las mismas restricciones. Ninguno de los códigos se muestra al otro jugador.",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Jugador 1 · Intento · 3467. Un toro es una coincidencia exacta y una vaca un dígito en otra posición."
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "Los cuatro dígitos coinciden con los de los números secretos y sus posiciones."
       },
       "client_strings": {
         "bulls": "Toros",
@@ -1265,7 +1265,7 @@
         "Four bulls wins.": "Quatre taureaux gagnent.",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Joueur 1. Choisissez quatre chiffres différents et gardez-les secrets. Un autre joueur essaiera de déduire toute la séquence.",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Joueur 2. Le rival scelle un code sous les mêmes restrictions. Aucun code n'est montré à l'autre joueur.",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Joueur 1 · Proposition · 3467. Un taureau est un chiffre bien placé et une vache un chiffre mal placé."
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "Les quatre chiffres correspondent à la fois aux chiffres secrets et à leurs positions. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bulls": "Taureaux",
@@ -1316,7 +1316,7 @@
         "Four bulls wins.": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "खिलाड़ी 1. चार अलग अंकों को चुनें तथा उन्हें गुप्त रखें. अन्य खिलाड़ी पूरे अनुक्रम को मिटाने की कोशिश करेंगे.",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "खिलाड़ी 2. एक ही प्रतिबंध के तहत विरोधी सील एक कोड दिखा रहे हैं. अन्य खिलाड़ी में कोई कोड नहीं दिखाई देता.",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "खिलाड़ी 1 · अनुमान · 3467. हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।"
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "3467 का अनुमान लगाएँ. सभी चार अंक गुप्त अंकों और उनके पदों दोनों से मेल निकलेंगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "bulls": "बैल",
@@ -1367,7 +1367,7 @@
         "Four bulls wins.": "Quatro touros vencem.",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Jogador 1. Escolha quatro dígitos diferentes e mantenha-os em segredo. Outro jogador irá tentar deduzir toda a sequência.",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Jogador 2. O rival sela um código sob as mesmas restrições. Nenhum código é mostrado ao outro jogador.",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Jogador 1 · Palpite · 3467. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição."
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "Adivinhem 3467. Os quatro dígitos vão corresponder tanto os dígitos secretos como as suas posições."
       },
       "client_strings": {
         "bulls": "Touros",
@@ -1418,7 +1418,7 @@
         "Four bulls wins.": "猜中四头公牛即获胜。",
         "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "玩家 1. 选择四个不同的位数, 并保守它们的秘密。 另一个玩家会尝试推导整个序列 。",
         "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "玩家 2. 对手在相同的限制下密封代码。 无法向对方显示代码 。",
-        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "玩家 1 · 猜测 · 3467. 数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。"
+        "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win.": "四个数字都匹配 秘密数字和位置"
       },
       "client_strings": {
         "bulls": "公牛",
@@ -1587,25 +1587,25 @@
         "text": "Four bulls wins."
       },
       {
-        "text": "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.",
         "move": {
           "kind": "set_secret",
           "secret": "3467"
-        }
+        },
+        "text": "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence."
       },
       {
-        "text": "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.",
         "move": {
           "kind": "set_secret",
           "secret": "3467"
-        }
+        },
+        "text": "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player."
       },
       {
-        "text": "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.",
         "move": {
           "kind": "guess",
           "guess": "3467"
-        }
+        },
+        "text": "Guess 3467. All four digits will match both the secret digits and their positions. Player 1 will win."
       }
     ]
   }

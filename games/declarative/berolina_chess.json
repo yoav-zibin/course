@@ -242,7 +242,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "Variante de ajedrez de 1926. Los peones avanzan en diagonal y capturan de frente. Da jaque mate al rey contrario.",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Jugador 1 · Seleccionar peón Blancas en h2 → Mover a f4. Este peón puede mover dos cuadrados diagonalmente en su primer movimiento. Limpia el archivo h para la torre detrás de él.",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Jugador 2 · Seleccionar peón Negras en g7 → Mover a f6. El peón contrario también avanza diagonalmente. A diferencia de un peón de ajedrez ordinario, amenaza la plaza directamente delante de ella.",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar torre Blancas en h1 → Capturar en h7. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar torre Blancas en h1 → Capturar en h7. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar.",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "Hacer la captura. Demasiado poco material quedará para que cualquiera de los reyes sea jaquemated. El juego terminará en un empate."
       },
       "client_strings": {
         "white": "Blancas",
@@ -296,7 +297,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "Faites mat au roi adverse.",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Joueur 1 · Choisir pion Blancs en h2 → Aller en f4. Ce pion peut déplacer deux carrés en diagonale sur son premier mouvement. Il efface le fichier h pour le rook derrière lui.",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Joueur 2 · Choisir pion Noirs en g7 → Aller en f6. Le pion adverse avance aussi en diagonale. Contrairement à un pion d'échecs ordinaire, il menace la place directement devant lui.",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir tour Blancs en h1 → Prendre en h7. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir tour Blancs en h1 → Prendre en h7. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre.",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "Faites la capture. Trop peu de matériel restera pour que l'un ou l'autre roi soit vérifié. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "white": "Blancs",
@@ -350,7 +352,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "Setze den gegnerischen König matt.",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Spieler 1 · Weiß: Bauer auf h2 wählen → Nach f4 ziehen. Dieser Bauer kann zwei Quadrate diagonal bewegen, wenn er zuerst bewegt wird. Er löscht die h-Datei für den hinter ihm liegenden Hahn.",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Spieler 2 · Schwarz: Bauer auf g7 wählen → Nach f6 ziehen. Der gegnerische Bauer geht auch diagonal vor. Anders als ein gewöhnlicher Schachfigurenspieler bedroht er das Quadrat direkt vor ihm.",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Weiß: Turm auf h1 wählen → Auf h7 schlagen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Weiß: Turm auf h1 wählen → Auf h7 schlagen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann.",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "Machen Sie die Einnahme. Zu wenig Material bleibt für jeden König zu kontrollieren. Das Spiel wird in einem Unentschieden enden."
       },
       "client_strings": {
         "white": "Weiß",
@@ -404,7 +407,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "Dê xeque-mate no rei adversário.",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Jogador 1 · Escolher peão Brancas em h2 → Mover para f4. Este peão pode mover dois quadrados em diagonal no seu primeiro movimento. Ele limpa o arquivo h para a torre atrás dele.",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Jogador 2 · Escolher peão Pretas em g7 → Mover para f6. O peão oposto também avança diagonalmente. Ao contrário de um peão de xadrez comum, ameaça o quadrado diretamente em frente a ele.",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Escolher torre Brancas em h1 → Capturar em h7. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Escolher torre Brancas em h1 → Capturar em h7. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar.",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "Faça a captura. O material muito pouco permanecerá para qualquer rei ser chequemado. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "white": "Brancas",
@@ -458,7 +462,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "利用全新的兵线将死对方国王。",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "玩家 1 · 选择 h2 的白方兵 → 走到 f4. 此当子可以移动两个对角, 第一次移动时可以清除后面的 Rook 文件的 h 文件 。",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "玩家 2 · 选择 g7 的黑方兵 → 走到 f6. 相对的当子也从对角进取。 与普通的象棋当子不同, 它直接威胁到正方形正前方。",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 h1 的白方车 → 吃到 h7. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 h1 的白方车 → 吃到 h7. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "捕捉。 任何国王的王都无法通过检查, 游戏将结束 。"
       },
       "client_strings": {
         "white": "白方",
@@ -512,7 +517,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "विरोधी राजा को मात दें।",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "खिलाड़ी 1 · h2 पर सफ़ेद प्यादा चुनें → f4 तक चलें. यह पैदल दो वर्ग को दूसरी चाल पर ले जा सकता है. यह हाथी के पीछे उसके लिए h-file को स्पष्ट करता है.",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "खिलाड़ी 2 · g7 पर काला प्यादा चुनें → f6 तक चलें. विरोधी पैदल भी तेज़ी से प्रगति करता है ।",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · h1 पर सफ़ेद हाथी चुनें → h7 पर पकड़ें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · h1 पर सफ़ेद हाथी चुनें → h7 पर पकड़ें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "यह खेल ड्रा करने के लिए बहुत कम सामान का इस्तेमाल किया जाएगा ।"
       },
       "client_strings": {
         "white": "सफ़ेद",
@@ -566,7 +572,8 @@
         "Read the new pawn lines and checkmate the opposing king.": "حقق كش مات لملك الخصم.",
         "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "اللاعب 1 · اختر بيدق الأبيض في h2 → انتقل إلى f4. هذا البيدق يمكن أن يحرك مربعين قطريا في أول تحرك له. فإنه يمسح ملف h للرخ وراء ذلك.",
         "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "اللاعب 2 · اختر بيدق الأسود في g7 → انتقل إلى f6. البيدق المتعارض يتقدم أيضا قطريا. على عكس بيدق الشطرنج العادي ، فإنه يهدد المربع الموجود أمامه مباشرة.",
-        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · اختر رخ الأبيض في h1 → أسر في h7. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · اختر رخ الأبيض في h1 → أسر في h7. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر.",
+        "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw.": "جعل القبض. ستبقى مواد قليلة جدا لأي ملك ليتم فحصها. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "white": "الأبيض",
@@ -2815,31 +2822,672 @@
         "text": "Read the new pawn lines and checkmate the opposing king."
       },
       {
-        "text": "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.",
         "move": {
           "fr": 6,
           "fc": 7,
           "tr": 4,
           "tc": 5
+        },
+        "text": "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it."
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        },
+        "text": "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it."
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        },
+        "text": "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture."
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
         }
       },
       {
-        "text": "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.",
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 5,
+          "tc": 4
+        }
+      },
+      {
         "move": {
           "fr": 1,
+          "fc": 0,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 2,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 0,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 0,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 3,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 4,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 4,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 3,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
           "fc": 6,
           "tr": 2,
           "tc": 5
         }
       },
       {
-        "text": "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
         "move": {
           "fr": 7,
-          "fc": 7,
-          "tr": 1,
+          "fc": 6,
+          "tr": 5,
           "tc": 7
         }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 4,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 3,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 7,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 4,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 2,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 3,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 1,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 0,
+          "tr": 2,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 5,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 0,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 3,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 2,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 5,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 1,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 0,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 3,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 4,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 1,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 4,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 6,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 5,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 3,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 4,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 4,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 5,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 4,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 3,
+          "tc": 2
+        },
+        "text": "Make the capture. Too little material will remain for either king to be checkmated. The game will end in a draw."
       }
     ]
   }

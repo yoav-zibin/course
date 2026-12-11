@@ -4284,7 +4284,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "اللاعب 1 · أخفِ خمس جواهر. إخفاء الأحجار الكريمة الخمسة في منجم الخاصة بك. مواقعهم ستحدد كيف تتصرف موجات المنافس.",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "اللاعب 2 · أخفِ خمس جواهر. الخصم يخفي ترتيب منفصل. يجب على كل جانب أن يستنتج الألغام الأخرى باستخدام الموجات التي يرسلها فقط.",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "اللاعب 1 · إطلاق موجة 10. أطلق موجة من خلال المدخل 10. قارن خروجها ولونها مع ما يتنبأ به كل ترتيب محتمل للأحجار الكريمة.",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · إطلاق موجة 10. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة."
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · إطلاق موجة 10. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة.",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "النار موجة عند المدخل 13. خروجها ولونها تقدم دليلا آخر على الأحجار الكريمة الخفية قبل إعادة الإعمار النهائي.",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "تقديم تخطيط الأحجار الكريمة المقترحة. إعادة الإعمار خاطئ يفقد على الفور، لذلك هذا التخمين سوف اليد لاعب 1 الفوز. لاعب 1 سيفوز."
       },
       "client_strings": {
         "ask_cell": "السؤال عن خلية",
@@ -4371,7 +4373,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "Spieler 1 · Fünf Edelsteine verstecken. Verstecke die fünf Edelsteine in deiner eigenen Mine. Ihre Positionen bestimmen, wie sich die Rivalen kreuzen.",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "Spieler 2 · Fünf Edelsteine verstecken. Der Gegner versteckt eine separate Anordnung. Jede Seite muss die andere Mine mit nur den Wellen, die sie sendet ableiten.",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "Spieler 1 · Welle senden 10. Feuern Sie eine Welle durch Eintrag 10. Vergleichen Sie seinen Ausgang und Farbe mit dem, was jede mögliche Edelstein Anordnung voraussagt.",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Welle senden 10. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten."
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Welle senden 10. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten.",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "Feuern Sie eine Welle bei Eintrag 13. Seine Ausfahrt und Farbe bieten einen weiteren Hinweis auf die versteckten Edelsteine vor der endgültigen Rekonstruktion.",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "Senden Sie das vorgeschlagene Edelstein Layout. Eine falsche Rekonstruktion verliert sofort, so dass diese Vermutung wird Spieler 1 den Sieg. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "ask_cell": "Feld fragen",
@@ -4458,7 +4462,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "Jugador 1 · Ocultar cinco gemas. Esconde las cinco gemas en tu propia mina. Sus posiciones determinarán cómo se comportan las olas del rival.",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "Jugador 2 · Ocultar cinco gemas. El oponente esconde un arreglo separado. Cada lado debe deducir la otra mina usando sólo las ondas que envía.",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "Jugador 1 · Lanzar una onda 10. Disparar una onda a través de la entrada 10. Comparar su salida y color con lo que cada posible disposición de gemas predice.",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Lanzar una onda 10. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles."
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Lanzar una onda 10. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles.",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "Su salida y color ofrecen otra pista a las gemas ocultas antes de la reconstrucción final.",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "Enviar el diseño de gema propuesto. Una reconstrucción incorrecta pierde inmediatamente, por lo que esta suposición le dará al jugador 1 la victoria. Jugador 1 ganará."
       },
       "client_strings": {
         "ask_cell": "Preguntar por una celda",
@@ -4545,7 +4551,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "Joueur 1 · Cacher cinq gemmes. Cache les cinq pierres précieuses dans ta propre mine. Leur position déterminera comment les vagues rivales se comportent.",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "Joueur 2 · Cacher cinq gemmes. L'adversaire cache un arrangement séparé. Chaque côté doit déduire l'autre mine en utilisant seulement les vagues qu'il envoie.",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "Joueur 1 · Lancer une onde 10. Faites feu à une onde par l'entrée 10. Comparez sa sortie et sa couleur avec ce que chaque arrangement de gemme possible prédit.",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Lancer une onde 10. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles."
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Lancer une onde 10. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles.",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "Tirez une vague à l'entrée 13. Sa sortie et sa couleur offrent un autre indice aux pierres précieuses cachées avant la reconstruction finale.",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "Soumettre la mise en page de gemme proposée. Une mauvaise reconstruction perd immédiatement, donc cette supposition donnera au joueur 1 la victoire. Le joueur 1 gagnera."
       },
       "client_strings": {
         "ask_cell": "Demander une case",
@@ -4632,7 +4640,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "खिलाड़ी 1 · पाँच रत्न छिपाएँ. उनके पदों यह निर्धारित करेंगे कि विरोधी की लहरें कैसी होती हैं ।",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "खिलाड़ी 2 · पाँच रत्न छिपाएँ. विरोधी एक अलग इंतज़ाम करता है ।",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "खिलाड़ी 1 · तरंग भेजें 10. आग में घुसनेवाली लहरों की तुलना में इसके निकास और रंग से कीजिए जो हर संभव रत्न व्यवस्था की भविष्यवाणी करता है ।",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · तरंग भेजें 10. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।"
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · तरंग भेजें 10. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "यह एक ऐसी लहर है जो 13 मिनट में अंदरूनी और रंग देती है ।",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "प्रस्तावित मणि खाका प्रस्तुत करें. गलत आकार का आकार अचानक खो जाएगा, इसलिए यह अनुमानित है कि खिलाड़ी 1 खिलाड़ी जीता."
       },
       "client_strings": {
         "ask_cell": "कोष्ठक पूछें",
@@ -4719,7 +4729,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "Jogador 1 · Esconder cinco gemas. Esconde as cinco jóias na tua própria mina, e as posições delas determinarão como as ondas rivales se comportam.",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "Jogador 2 · Esconder cinco gemas. O oponente esconde um arranjo separado. Cada lado deve deduzir a outra mina usando apenas as ondas que envia.",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "Jogador 1 · Lançar uma onda 10. Apareça uma onda através da entrada 10. Compare a sua saída e cor com o que cada possível arranjo de jóias previsões.",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Lançar uma onda 10. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis."
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Lançar uma onda 10. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis.",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "Apareça uma onda na entrada 13. Sua saída e cor oferecem outra pista para as jóias escondidas antes da reconstrução final.",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "Envie o layout de jóias proposto. Uma reconstrução errada perde imediatamente, por isso este palpite vai dar o Jogador 1 a vitória. O Jogador 1 vai ganhar."
       },
       "client_strings": {
         "ask_cell": "Perguntar por uma célula",
@@ -4806,7 +4818,9 @@
         "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.": "玩家 1 · 藏好五枚宝石. 将五颗宝石藏在你们自己的矿山里。 他们的立场将决定对手的波浪如何表现。",
         "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.": "玩家 2 · 藏好五枚宝石. 对手隐藏一个单独的安排。 每一边必须使用它发出的波浪来推断另一边的矿井 。",
         "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.": "玩家 1 · 发射波 10. 10号关口发射一波波 将出口和颜色与每种可能宝石安排的预测作比较",
-        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 发射波 10. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。"
+        "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 发射波 10. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。",
+        "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction.": "13号出口和颜色 提供了另一条线索 揭示了隐藏的宝石 在最后重建之前",
+        "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win.": "提交拟议的宝石布局。错误的重建会立即失败, 因此这个猜测会让玩家一胜。 玩家一胜。"
       },
       "client_strings": {
         "ask_cell": "询问格子",
@@ -5374,7 +5388,6 @@
         "text": "Orapa Mine for 2 players: hide five coloured gems on your 10x8 mine, then fire waves into the other mine and read their exit points and mixed colours to deduce the hidden arrangement before your opponent deduces yours."
       },
       {
-        "text": "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave.",
         "move": {
           "type": "place",
           "pieces": [
@@ -5409,10 +5422,10 @@
               "o": 0
             }
           ]
-        }
+        },
+        "text": "Player 1 · Hide five gems. Hide the five gems in your own mine. Their positions will determine how the rival’s waves behave."
       },
       {
-        "text": "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends.",
         "move": {
           "type": "place",
           "pieces": [
@@ -5447,21 +5460,67 @@
               "o": 0
             }
           ]
-        }
+        },
+        "text": "Player 2 · Hide five gems. The opponent hides a separate arrangement. Each side must deduce the other mine using only the waves it sends."
       },
       {
-        "text": "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts.",
         "move": {
           "type": "wave",
           "entry": "10"
-        }
+        },
+        "text": "Player 1 · Fire a wave 10. Fire a wave through entry 10. Compare its exit and color with what each possible gem arrangement predicts."
       },
       {
-        "text": "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.",
         "move": {
           "type": "wave",
           "entry": "10"
-        }
+        },
+        "text": "Player 2 · Fire a wave 10. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both."
+      },
+      {
+        "move": {
+          "type": "wave",
+          "entry": "13"
+        },
+        "text": "Fire a wave at entry 13. Its exit and color offer another clue to the hidden gems before the final reconstruction."
+      },
+      {
+        "move": {
+          "type": "guess",
+          "pieces": [
+            {
+              "piece": "red",
+              "x": 2,
+              "y": 4,
+              "o": 1
+            },
+            {
+              "piece": "yellow",
+              "x": 0,
+              "y": 3,
+              "o": 1
+            },
+            {
+              "piece": "blue",
+              "x": 2,
+              "y": 5,
+              "o": 1
+            },
+            {
+              "piece": "white_diamond",
+              "x": 2,
+              "y": 2,
+              "o": 0
+            },
+            {
+              "piece": "white_triangle",
+              "x": 4,
+              "y": 0,
+              "o": 0
+            }
+          ]
+        },
+        "text": "Submit the proposed gem layout. A wrong reconstruction loses immediately, so this guess will hand Player 1 the win. Player 1 will win."
       }
     ]
   }

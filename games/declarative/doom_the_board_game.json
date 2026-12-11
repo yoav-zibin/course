@@ -142,7 +142,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "الوصول إلى هدف تقدم الفريق قبل نفاد الصحة المشتركة. الجميع يفوز أو يخسر معا.",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "هجوم لإضافة التقدم. هناك هدف مشترك ، لذلك هذا يساعد الفريق بأكمله.",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "الهجوم الثاني يضيف المزيد من التقدم ، ولكن الجولة تجلب أيضا حدث. مشاهدة الصحة المشتركة وكذلك عداد التقدم.",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "رفع درع بدلا من الهجوم مرة أخرى. يمكن أن تمتص الضرر من الحدث التالي وشراء الفريق جولة أخرى."
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "رفع درع بدلا من الهجوم مرة أخرى. يمكن أن تمتص الضرر من الحدث التالي وشراء الفريق جولة أخرى.",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "هجوم · 1–2 نقطة تقدم. يفوز الفريق معًا إذا بلغ التقدم 12 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات. ستمنح هذه الحركة P1, P2 فوزاً مشتركاً."
       }
     },
     "de": {
@@ -189,7 +190,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Erreichen Sie das Fortschrittsziel des Teams, bevor seine gemeinsame Gesundheit abläuft. Jeder gewinnt oder verliert zusammen.",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "Angriff, um Fortschritt hinzuzufügen. Es gibt ein gemeinsames Ziel, so dass dies dem gesamten Team hilft.",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "Der zweite Angriff bringt mehr Fortschritte, aber die Runde bringt auch ein Ereignis. Achten Sie auf die gemeinsame Gesundheit sowie den Fortschrittszähler.",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Erhöhen Sie einen Schild, anstatt erneut anzugreifen. Er kann Schäden vom nächsten Event absorbieren und dem Team eine weitere Runde kaufen."
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Erhöhen Sie einen Schild, anstatt erneut anzugreifen. Er kann Schäden vom nächsten Event absorbieren und dem Team eine weitere Runde kaufen.",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "Angriff · +1–2 Fortschritt. Das Team gewinnt gemeinsam, wenn der Fortschritt 12 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen. Mit diesem Zug gewinnen P1, P2 gemeinsam."
       }
     },
     "es": {
@@ -236,7 +238,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Llegar al objetivo de progreso del equipo antes de que su salud compartida se agote. Todos ganan o pierden juntos.",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "Ataque para agregar progreso. Hay un objetivo compartido, por lo que esto ayuda a todo el equipo.",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "El segundo ataque añade más progreso, pero la ronda también trae un evento. Observe la salud compartida, así como el contador de progreso.",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levantar un escudo en lugar de atacar de nuevo. Puede absorber el daño del próximo evento y comprar al equipo otra ronda."
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levantar un escudo en lugar de atacar de nuevo. Puede absorber el daño del próximo evento y comprar al equipo otra ronda.",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "Atacar · +1–2 de progreso. El equipo gana junto si el progreso llega a 12 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas. Esta jugada dará la victoria compartida a P1, P2."
       }
     },
     "fr": {
@@ -283,7 +286,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Atteindre la cible de progrès de l'équipe avant que sa santé commune ne s'épuise. Tout le monde gagne ou perd ensemble.",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "Attaque pour ajouter des progrès. Il y a une cible partagée, donc cela aide toute l'équipe.",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "La deuxième attaque ajoute plus de progrès, mais le tour apporte également un événement. Regardez la santé partagée ainsi que le compteur de progrès.",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levez un bouclier au lieu d'attaquer à nouveau. Il peut absorber les dommages du prochain événement et acheter l'équipe une autre ronde."
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levez un bouclier au lieu d'attaquer à nouveau. Il peut absorber les dommages du prochain événement et acheter l'équipe une autre ronde.",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "Attaquer · +1–2 de progression. L'équipe gagne ensemble si la progression atteint 12 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent. Ce coup donnera une victoire commune à P1, P2."
       }
     },
     "hi": {
@@ -330,7 +334,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "टीम के साझा स्वास्थ्य बाहर निकलने से पहले प्रगति लक्ष्य पर पहुँच जाओ. हर कोई जीतता है या एक साथ खेलता है.",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "प्रगति जोड़ने के लिए हमला. वहाँ एक साझा लक्ष्य है, तो यह पूरी टीम को मदद करता है.",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "दूसरे हमले में और भी तरक्की होती जा रही है, लेकिन चारों तरफ एक घटना भी आती है ।",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "हमला करने के बजाय एक ढाल बनाइए ।"
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "हमला करने के बजाय एक ढाल बनाइए ।",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "हमला · प्रगति +1–2. अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 12 तक पहुँचे तो टीम साथ जीतती है। इस चाल से P1, P2 साथ जीतेंगे।"
       }
     },
     "pt": {
@@ -377,7 +382,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Alcance o alvo de progresso da equipe antes que a sua saúde compartilhada acabe. Todos ganham ou perdem juntos.",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "Ataque para adicionar progresso. Há um alvo compartilhado, por isso, isso ajuda a equipe inteira.",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "O segundo ataque adiciona mais progresso, mas a rodada também traz um evento. Assista à saúde compartilhada, bem como ao contador de progresso.",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levante um escudo em vez de atacar novamente. Ele pode absorver danos do próximo evento e comprar a equipe outra rodada."
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levante um escudo em vez de atacar novamente. Ele pode absorver danos do próximo evento e comprar a equipe outra rodada.",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "Atacar · +1–2 de progresso. A equipa ganha em conjunto se o progresso chegar a 12 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas. Esta jogada dará a vitória conjunta a P1, P2."
       }
     },
     "zh": {
@@ -424,7 +430,8 @@
         "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "达到团队的进度目标 共同健康就耗尽了 每个人都会一起赢或者输",
         "Attack to add progress. There is a shared target, so this helps the whole team.": "攻击可以增加进度。 有一个共同的目标, 这样可以帮助整个团队。",
         "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "第二起袭击增加了更多进展,但这一轮也带来了一个事件。 观察共同的健康以及进步的反面。 这场袭击也带来了一个事件。",
-        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "它可以吸收下一次事件造成的破坏 再买一回合"
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "它可以吸收下一次事件造成的破坏 再买一回合",
+        "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2.": "攻击 · 进度 +1–2. 如果进度在团队生命（开局6）耗尽或经过8轮之前达到12，团队共同获胜。 这一步将让 P1, P2 共同获胜。"
       }
     }
   },
@@ -1103,22 +1110,58 @@
         "text": "Reach the team's progress target before its shared health runs out. Everyone wins or loses together."
       },
       {
-        "text": "Attack to add progress. There is a shared target, so this helps the whole team.",
         "move": {
           "attack": 1
-        }
+        },
+        "text": "Attack to add progress. There is a shared target, so this helps the whole team."
       },
       {
-        "text": "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.",
         "move": {
           "attack": 1
-        }
+        },
+        "text": "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter."
       },
       {
-        "text": "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.",
+        "move": {
+          "defend": 1
+        },
+        "text": "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round."
+      },
+      {
         "move": {
           "defend": 1
         }
+      },
+      {
+        "move": {
+          "defend": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "defend": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        },
+        "text": "Attack · +1–2 progress. The team wins together if progress reaches 12 before team health (6 at the start) runs out or 8 rounds pass. This move will secure a shared victory for P1, P2."
       }
     ]
   }

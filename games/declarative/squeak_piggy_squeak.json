@@ -3297,7 +3297,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "اللاعب 1 · 1. في دورك تفتّش موضعًا لم يفتشه أحد بعد.",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "اللاعب 2 · 2. وإلا يُعلَّم الموضع بـ ساخن إن كان بجوار الهدف، ودافئ إن كان على بعد خطوتين، وبارد إن كان أبعد.",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "اللاعب 1 · 3. قارن هذه النتيجة بالتلميح السابق واحتفظ بالاحتمالات التي تناسب الاثنين."
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "اللاعب 1 · 3. قارن هذه النتيجة بالتلميح السابق واحتفظ بالاحتمالات التي تناسب الاثنين.",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. فتّش خانة جديدة لاستبعادها أو للعثور على الهدف المخفي.",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. فتّش خانة جديدة لاستبعادها أو للعثور على الهدف المخفي.",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. إذا كان الهدف هناك تجده وتفوز. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "cold": "بارد",
@@ -3338,7 +3341,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Spieler 1 · 1. Wer am Zug ist, durchsucht einen Platz, den noch niemand durchsucht hat.",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Spieler 2 · 2. Sonst wird der Platz als Heiß markiert, wenn er neben dem Ziel liegt, als Warm bei zwei Schritten Abstand und als Kalt, wenn er weiter weg ist.",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Spieler 1 · 3. Vergleiche dieses Ergebnis mit dem letzten Hinweis. Behalte nur Möglichkeiten, die zu beiden passen."
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Spieler 1 · 3. Vergleiche dieses Ergebnis mit dem letzten Hinweis. Behalte nur Möglichkeiten, die zu beiden passen.",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. Durchsuche ein neues Feld, um es auszuschließen oder das versteckte Ziel zu finden.",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. Durchsuche ein neues Feld, um es auszuschließen oder das versteckte Ziel zu finden.",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. Liegt dort das Ziel, hast du es gefunden und gewinnst. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "cold": "Kalt",
@@ -3379,7 +3385,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Jugador 1 · 1. En tu turno registras un lugar que nadie haya registrado.",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Jugador 2 · 2. Si no, el lugar se marca como Caliente si está junto al objetivo, Tibio si está a dos pasos y Frío si está más lejos.",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jugador 1 · 3. Compara el resultado con la pista anterior. Conserva las opciones que encajan con ambas y descarta las demás."
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jugador 1 · 3. Compara el resultado con la pista anterior. Conserva las opciones que encajan con ambas y descarta las demás.",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. Explora otra casilla para descartarla o descubrir el objetivo oculto.",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. Explora otra casilla para descartarla o descubrir el objetivo oculto.",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. Si el objetivo está allí lo encuentras y ganas. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "cold": "Frío",
@@ -3420,7 +3429,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Joueur 1 · 1. À votre tour, fouillez un endroit que personne n'a encore fouillé.",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Joueur 2 · 2. Sinon l'endroit est marqué Chaud s'il est à côté de la cible, Tiède à deux pas et Froid au-delà.",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Joueur 1 · 3. Comparez ce résultat à l’indice précédent. Gardez les possibilités compatibles avec les deux indices."
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Joueur 1 · 3. Comparez ce résultat à l’indice précédent. Gardez les possibilités compatibles avec les deux indices.",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. Fouillez une nouvelle case pour l’écarter ou trouver la cible cachée.",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. Fouillez une nouvelle case pour l’écarter ou trouver la cible cachée.",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. Si la cible s'y trouve, vous la trouvez et gagnez. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "cold": "Froid",
@@ -3461,7 +3473,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "खिलाड़ी 1 · 1. अपनी बारी पर ऐसी जगह खोजें जिसे अब तक किसी ने नहीं खोजा।",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "खिलाड़ी 2 · 2. नहीं तो जगह पर निशान लगता है: लक्ष्य के बग़ल में हो तो गरम, दो क़दम दूर हो तो गुनगुना, और उससे दूर हो तो ठंडा।",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "खिलाड़ी 1 · 3. इस नतीजे की पिछले सुराग से तुलना करें। केवल वे विकल्प रखें जो दोनों पर खरे उतरें।"
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "खिलाड़ी 1 · 3. इस नतीजे की पिछले सुराग से तुलना करें। केवल वे विकल्प रखें जो दोनों पर खरे उतरें।",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. नया खाना जाँचकर उसे बाहर करें या छिपा लक्ष्य खोजें।",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. नया खाना जाँचकर उसे बाहर करें या छिपा लक्ष्य खोजें।",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. अगर वहाँ लक्ष्य मिल जाए तो आप जीत जाते हैं। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "cold": "ठंडा",
@@ -3502,7 +3517,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Jogador 1 · 1. Na sua vez procure um lugar que ninguém tenha procurado.",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Jogador 2 · 2. Caso contrário o lugar é marcado como Quente se estiver junto ao alvo, Morno a dois passos e Frio se estiver mais longe.",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jogador 1 · 3. Compare o resultado com a pista anterior. Mantenha apenas as opções compatíveis com as duas."
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jogador 1 · 3. Compare o resultado com a pista anterior. Mantenha apenas as opções compatíveis com as duas.",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. Examine uma nova casa para descartá-la ou encontrar o alvo escondido.",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. Examine uma nova casa para descartá-la ou encontrar o alvo escondido.",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. Se o alvo lá estiver, encontra-o e ganha. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "cold": "Frio",
@@ -3543,7 +3561,10 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "玩家 1 · 1. 轮到你时搜查一个还没人搜查过的位置。",
         "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "玩家 2 · 2. 否则该位置标记为：紧挨着目标是“热”，相隔两步是“暖”，更远是“冷”。",
-        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "玩家 1 · 3. 把这个结果与上一条线索比较，只保留同时符合两条线索的可能。"
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "玩家 1 · 3. 把这个结果与上一条线索比较，只保留同时符合两条线索的可能。",
+        "9. Search a new square to rule it out or locate the hidden target.": "9. 查找新的格子，排除一个位置，或找到隐藏目标。",
+        "11. Search a new square to rule it out or locate the hidden target.": "11. 查找新的格子，排除一个位置，或找到隐藏目标。",
+        "5. If the target is there you find it and win. This move will give P2 the win.": "5. 如果目标在那里，你就找到了并获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "cold": "冷",
@@ -3595,6 +3616,24 @@
         "text": "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.",
         "move": {
           "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        },
+        "text": "9. Search a new square to rule it out or locate the hidden target."
+      },
+      {
+        "move": {
+          "cell": 10
+        },
+        "text": "11. Search a new square to rule it out or locate the hidden target."
+      },
+      {
+        "text": "5. If the target is there you find it and win. This move will give P2 the win.",
+        "move": {
+          "cell": 4
         }
       }
     ]

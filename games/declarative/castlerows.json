@@ -10292,7 +10292,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "Construye filas valiosas a través de la tabla del castillo y recoge sus recompensas en tres épocas.",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "Jugador 1 · Robar una loseta (quedan 15) y colocarla\nDibuja una ficha antes de elegir su lugar. Su valor determina si ayuda o duele una fila.",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "Jugador 1 · Ponerlo en fila 1, columna 1 → Ponerlo en fila 1, columna 1\nColocar el azulejo en la primera fila. Su efecto permanece allí para quienquiera que reclama esa fila.",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Jugador 2 · Robar una loseta (quedan 14) y colocarla\nDibuja de nuevo para ver qué se puede añadir a continuación. Compare las filas disponibles antes de enviar un azulejo."
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Jugador 2 · Robar una loseta (quedan 14) y colocarla\nDibuja de nuevo para ver qué se puede añadir a continuación. Compare las filas disponibles antes de enviar un azulejo.",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "Jugador 1 · Elegir un castillo de rango 1 → Ponerlo en fila 5, columna 5 → Ponerlo en fila 5, columna 5\nEsta jugada dará paso al recuento final. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Filas de Castillos",
@@ -10366,7 +10367,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "Construire des rangées précieuses à travers le château et recueillir leurs récompenses sur trois époques.",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "Joueur 1 · Piocher une tuile (15 restantes) et la poser\nDessinez une tuile avant de choisir sa place. Sa valeur détermine si elle aide ou blesse une ligne.",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "Joueur 1 · Le poser en ligne 1, colonne 1 → Le poser en ligne 1, colonne 1\nPlacez la tuile dans la première rangée. Son effet reste là pour celui qui revendique cette rangée.",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Joueur 2 · Piocher une tuile (14 restantes) et la poser\nDessinez à nouveau pour voir ce qui peut être ajouté à côté. Comparez les lignes disponibles avant de lancer une tuile."
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Joueur 2 · Piocher une tuile (14 restantes) et la poser\nDessinez à nouveau pour voir ce qui peut être ajouté à côté. Comparez les lignes disponibles avant de lancer une tuile.",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "Joueur 1 · Choisir un château de rang 1 → Le poser en ligne 5, colonne 5 → Le poser en ligne 5, colonne 5\nCe coup déclenchera le décompte final. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Rangées de Châteaux",
@@ -10440,7 +10442,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "Baue wertvolle Reihen über das Schlossbrett und sammle ihre Belohnungen über drei Epochen.",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "Spieler 1 · Plättchen ziehen (15 übrig) und legen\nZeichnen Sie eine Kachel, bevor Sie ihren Platz. Sein Wert bestimmt, ob es hilft oder verletzt eine Reihe.",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "Spieler 1 · Auf Reihe 1, Spalte 1 legen → Auf Reihe 1, Spalte 1 legen\nPlatzieren Sie die Fliese in die erste Reihe. Ihr Effekt bleibt dort für jeden, der diese Reihe behauptet.",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Spieler 2 · Plättchen ziehen (14 übrig) und legen\nZiehen Sie erneut, um zu sehen, was als nächstes hinzugefügt werden kann. Vergleichen Sie die verfügbaren Zeilen, bevor Sie eine Kachel eingeben."
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Spieler 2 · Plättchen ziehen (14 übrig) und legen\nZiehen Sie erneut, um zu sehen, was als nächstes hinzugefügt werden kann. Vergleichen Sie die verfügbaren Zeilen, bevor Sie eine Kachel eingeben.",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "Spieler 1 · Burg der Stufe 1 wählen → Auf Reihe 5, Spalte 5 legen → Auf Reihe 5, Spalte 5 legen\nMit diesem Zug beginnt die Schlusswertung. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Burgreihen",
@@ -10514,7 +10517,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "Construa fileiras valiosas em todo o conselho do castelo e recolher suas recompensas ao longo de três épocas.",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "Jogador 1 · Comprar uma peça (restam 15) e colocá-la\nDesenhe um azulejo antes de escolher o seu lugar. Seu valor determina se ele ajuda ou machuca uma linha.",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "Jogador 1 · Colocar em linha 1, coluna 1 → Colocar em linha 1, coluna 1\nColoque a telha na primeira linha. O seu efeito fica lá para quem reclamar essa linha.",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Jogador 2 · Comprar uma peça (restam 14) e colocá-la\nDesenha novamente para ver o que pode ser adicionado a seguir. Compare as linhas disponíveis antes de cometer um azulejo."
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "Jogador 2 · Comprar uma peça (restam 14) e colocá-la\nDesenha novamente para ver o que pode ser adicionado a seguir. Compare as linhas disponíveis antes de cometer um azulejo.",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "Jogador 1 · Escolher castelo nível 1 → Colocar em linha 5, coluna 5 → Colocar em linha 5, coluna 5\nEsta jogada dará início à contagem final. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Fileiras de Castelos",
@@ -10588,7 +10592,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "建造城堡两边的贵重列 收集三个世纪的回报",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "玩家 1 · 摸一块地块（剩 15 块）并放下\n在选择位置之前绘制一张牌。 其值决定它是否有助于列或伤害行 。",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "玩家 1 · 放在第 1 行第 1 列 → 放在第 1 行第 1 列\n将牌放在第一行。它的效果将留待那些声称拥有那行的人。",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "玩家 2 · 摸一块地块（剩 14 块）并放下\n再画一个图, 以查看下一个可以添加的内容。 在使用一个牌之前比较可用行 。"
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "玩家 2 · 摸一块地块（剩 14 块）并放下\n再画一个图, 以查看下一个可以添加的内容。 在使用一个牌之前比较可用行 。",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "玩家 1 · 选择一座 1 级城堡 → 放在第 5 行第 5 列 → 放在第 5 行第 5 列\n这一步将触发最终计分。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "城堡行列",
@@ -10662,7 +10667,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "महल बोर्ड के माध्यम से मूल्यवान पंक्तियों का निर्माण करें और तीन युगों में उनके पुरस्कारों को इकट्ठा करें।",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "खिलाड़ी 1 · टाइल खींचें (15 बची) और रखें\nअपनी जगह चुनने से पहले एक टुकड़ा डालें। इसका मूल्य यह निर्धारित करता है कि क्या यह मदद करता है या एक पंक्ति को चोट पहुंचाता है।",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "खिलाड़ी 1 · पंक्ति 1, स्तंभ 1 पर रखें → पंक्ति 1, स्तंभ 1 पर रखें\nपहले पंक्ति में तार रखें। इसका प्रभाव उन लोगों के लिए वहां रहता है जो इस पंक्ति का दावा करते हैं।",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "खिलाड़ी 2 · टाइल खींचें (14 बची) और रखें\nअगली बार क्या जोड़ा जा सकता है देखने के लिए फिर से स्क्रैप करें। एक तल को पूरा करने से पहले उपलब्ध पंक्तियों की तुलना करें।"
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "खिलाड़ी 2 · टाइल खींचें (14 बची) और रखें\nअगली बार क्या जोड़ा जा सकता है देखने के लिए फिर से स्क्रैप करें। एक तल को पूरा करने से पहले उपलब्ध पंक्तियों की तुलना करें।",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "खिलाड़ी 1 · स्तर-1 किला चुनें → पंक्ति 5, स्तंभ 5 पर रखें → पंक्ति 5, स्तंभ 5 पर रखें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "किलों की कतारें",
@@ -10736,7 +10742,8 @@
         "Build valuable rows across the castle board and collect their rewards over three epochs.": "بناء صفوف قيمة عبر مجلس القلعة وجمع مكافآتهم على مدى ثلاث حقب.",
         "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.": "اللاعب 1 · اسحب قطعة (تبقى 15) وضعها\nرسم البلاط قبل اختيار مكانها. قيمته تحدد ما إذا كان يساعد أو يضر صف.",
         "Player 1 · Put it at row 1, column 1 → Put it at row 1, column 1\nPlace the tile in the first row. Its effect stays there for whoever claims that row.": "اللاعب 1 · ضعها في الصف 1، العمود 1 → ضعها في الصف 1، العمود 1\nضع البلاطة في الصف الأول. يبقى تأثيرها هناك لمن يدعي هذا الصف.",
-        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "اللاعب 2 · اسحب قطعة (تبقى 14) وضعها\nارسم مرة أخرى لترى ما يمكن إضافته بعد ذلك. قارن الصفوف المتاحة قبل ارتكاب البلاط."
+        "Player 2 · Draw a tile (14 left) and place it\nDraw again to see what can be added next. Compare the available rows before committing a tile.": "اللاعب 2 · اسحب قطعة (تبقى 14) وضعها\nارسم مرة أخرى لترى ما يمكن إضافته بعد ذلك. قارن الصفوف المتاحة قبل ارتكاب البلاط.",
+        "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win.": "اللاعب 1 · اختر قلعة رتبة 1 → ضعها في الصف 5، العمود 5 → ضعها في الصف 5، العمود 5\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "صفوف القلاع",
@@ -10804,8 +10811,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Build valuable rows across the castle board and collect their rewards over three epochs.",
-        "move": null
+        "text": "Build valuable rows across the castle board and collect their rewards over three epochs."
       },
       {
         "text": "Player 1 · Draw a tile (15 left) and place it\nDraw a tile before choosing its place. Its value determines whether it helps or hurts a row.",
@@ -10824,6 +10830,646 @@
         "move": {
           "draw": true
         }
+      },
+      {
+        "move": {
+          "place": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
+        "move": {
+          "castle": 4,
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "castle": 4,
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 12
+        }
+      },
+      {
+        "move": {
+          "own_tile": 13
+        }
+      },
+      {
+        "move": {
+          "castle": 3,
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "castle": 3,
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "own_tile": 7
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 15
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 22
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 11
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 14
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "castle": 2,
+          "cell": 27
+        }
+      },
+      {
+        "move": {
+          "castle": 2,
+          "cell": 26
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 21
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 29
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 9
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 28
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 24
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 25
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 12
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 13
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 8
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 9
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 21
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 27
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 14
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 11
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 15
+        }
+      },
+      {
+        "move": {
+          "own_tile": 24
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 28
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 29
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 26
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "own_tile": 23
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 12
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 13
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 8
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 9
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 21
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 27
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 14
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 11
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "place": 15
+        }
+      },
+      {
+        "move": {
+          "own_tile": 17
+        }
+      },
+      {
+        "move": {
+          "own_tile": 18
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "castle": 1,
+          "cell": 28
+        },
+        "text": "Player 1 · Choose a rank-1 castle → Put it at row 5, column 5 → Put it at row 5, column 5\nThis play will trigger final scoring. Player 1 will win."
       }
     ]
   }

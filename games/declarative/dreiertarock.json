@@ -1794,7 +1794,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "افز بالمزايدة ثم اجمع أغلبية نقاط الأوراق. يحدّد العقد الذي تختاره عدد الأوراق التي يمكنك مبادلتها مع الرزمة المقلوبة.",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "المزايدة على العقد الذي يتبادل ثلاث بطاقات. فرصة لتحسين اليد يساعد على تبرير أخذ على النقاط المستهدفة.",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "اللاعب الثاني يمر. سيحاولون رفض نقاط مقدم العرض بدلاً من قبول عقد أكثر صعوبة.",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "يمر اللاعب النهائي ، مما يعطي مقدم العرض العقد. القرار التالي هو البطاقات التي يجب الاحتفاظ بها بعد التبادل."
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "يمر اللاعب النهائي ، مما يعطي مقدم العرض العقد. القرار التالي هو البطاقات التي يجب الاحتفاظ بها بعد التبادل.",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "العب K♦. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة P2, P3 فوزاً مشتركاً. النتيجة النهائية: 93 – 33 – 72."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1836,7 +1837,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Gewinne die Reizung und sammle anschließend die Mehrheit der Kartenpunkte. Dein gewählter Kontrakt bestimmt, wie viele Karten du mit dem Talon tauschen darfst.",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "Bieten Sie für den Vertrag, der drei Karten tauscht. Die Chance, die Hand zu verbessern hilft zu rechtfertigen, auf die Punkte Ziel.",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "Der zweite Spieler geht. Sie werden versuchen, den Bieter Punkte zu verweigern, anstatt einen härteren Vertrag zu akzeptieren.",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "Der letzte Spieler geht, geben dem Bieter den Vertrag. Die nächste Entscheidung ist, welche Karten nach dem Austausch zu halten."
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "Der letzte Spieler geht, geben dem Bieter den Vertrag. Die nächste Entscheidung ist, welche Karten nach dem Austausch zu halten.",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "K♦ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnen P2, P3 gemeinsam. Endstand: 93 – 33 – 72."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1878,7 +1880,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Gana la subasta y consigue la mayoría de los puntos de las cartas. El contrato elegido determina cuántas cartas del talón puedes intercambiar.",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "La posibilidad de mejorar la mano ayuda a justificar la toma de los puntos objetivo.",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "El segundo jugador pasa. Tratarán de negar los puntos del postor en lugar de aceptar un contrato más difícil.",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "El jugador final pasa, dando al postor el contrato. La siguiente decisión es qué tarjetas para guardar después del intercambio."
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "El jugador final pasa, dando al postor el contrato. La siguiente decisión es qué tarjetas para guardar después del intercambio.",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "Jugar K♦. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria compartida a P2, P3. Marcador final: 93 – 33 – 72."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1920,7 +1923,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Remportez les enchères puis la majorité des points de cartes. Le contrat choisi détermine le nombre de cartes que vous pouvez échanger avec le talon.",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "Enchérir pour le contrat qui échange trois cartes. La chance d'améliorer la main aide à justifier l'adoption des points cibles.",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "Le deuxième joueur passe. Ils essaieront de refuser les points du soumissionnaire au lieu d'accepter un contrat plus difficile.",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "Le joueur final passe, donnant au soumissionnaire le contrat. La prochaine décision est de choisir les cartes à conserver après l'échange."
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "Le joueur final passe, donnant au soumissionnaire le contrat. La prochaine décision est de choisir les cartes à conserver après l'échange.",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "Jouer K♦. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera une victoire commune à P2, P3. Score final : 93 – 33 – 72."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1962,7 +1966,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "पहले बोली जीतें और फिर पत्तों के कुल अंकों में से आधे से ज़्यादा हासिल करें। चुना हुआ अनुबंध तय करता है कि आप ढके हुए पत्तों में से कितने बदल सकते हैं।",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "तीन कार्ड के बदले जो सौदा के लिए Bad. हाथ को सुधारने का मौका बिंदुओं पर लेने के योग्य है.",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "द्वितीय खिलाड़ी जाता है. वे किसी भी कठोर समझौता को स्वीकार करने के बजाय आम तौर पर टालने की कोशिश करेंगे.",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "अंतिम खिलाड़ी पास जाता है, शीर्षकक को दिया जाता है. अगला निर्णय है कि बदले में रखने के लिए कार्ड कौन सा है."
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "अंतिम खिलाड़ी पास जाता है, शीर्षकक को दिया जाता है. अगला निर्णय है कि बदले में रखने के लिए कार्ड कौन सा है.",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "K♦ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2, P3 साथ जीतेंगे। अंतिम स्कोर 93 – 33 – 72 होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2004,7 +2009,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Vença o leilão e depois conquiste a maioria dos pontos das cartas. O contrato escolhido determina quantas cartas você pode trocar com o talão.",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "Oferta para o contrato que troca três cartas. A chance de melhorar a mão ajuda a justificar a tomada dos pontos alvo.",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "O segundo jogador passa. Eles vão tentar negar os pontos do licitante em vez de aceitar um contrato mais difícil.",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "O jogador final passa, dando ao licitante o contrato. A próxima decisão é que cartas para manter após a troca."
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "O jogador final passa, dando ao licitante o contrato. A próxima decisão é que cartas para manter após a troca.",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "Jogar K♦. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória conjunta a P2, P3. Placar final: 93 – 33 – 72."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2046,7 +2052,8 @@
         "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "先赢得叫牌，再拿下过半牌分。所选合约决定你可以和底牌交换几张牌。",
         "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "换三张牌的合约投标 有机会改进手势 证明可以选择点数目标",
         "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "第二个球员通过。 他们将试图拒绝出价点, 而不是接受更强硬的合同 。",
-        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "最后的玩家通过, 给投标人合同。 下一步决定是在交换后保留哪张牌 。"
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "最后的玩家通过, 给投标人合同。 下一步决定是在交换后保留哪张牌 。",
+        "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72.": "打出 K♦. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2, P3 共同获胜。 最终比分为 93 – 33 – 72。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2086,22 +2093,278 @@
         "text": "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange."
       },
       {
-        "text": "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.",
         "move": {
           "bid": 1
+        },
+        "text": "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "The second player passes. They will try to deny the bidder points instead of accepting a harder contract."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange."
+      },
+      {
+        "move": {
+          "discard": 38
         }
       },
       {
-        "text": "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.",
         "move": {
-          "pass": true
+          "discard": 17
         }
       },
       {
-        "text": "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.",
         "move": {
-          "pass": true
+          "discard": 1
         }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        },
+        "text": "Play K♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P3. Final score: 93 – 33 – 72."
       }
     ]
   }

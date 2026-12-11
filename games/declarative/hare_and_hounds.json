@@ -998,7 +998,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "اللاعب 1 · حدد الموضع 2 → العب في الموضع 3. تقدم كلب الصيد واحد على طول الطريق لتضييق طرق هروب الأرنب. لا تزال كلاب الصيد الأخرى بحاجة إلى تغطية الثغرات.",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "اللاعب 2 · حدد الموضع 11 → العب في الموضع 8. حرك الأرنب نحو الفجوة قبل أن تتمكن كلاب الصيد من رص الصفوف. يمكن للأرنب التحرك في اتجاهات لا يمكن للكلاب.",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "اللاعب 1 · حدد الموضع 3 → العب في الموضع 2. تفوز الكلاب بحصار الأرنب بحيث لا يجد حركة."
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "اللاعب 1 · حدد الموضع 3 → العب في الموضع 2. تفوز الكلاب بحصار الأرنب بحيث لا يجد حركة.",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "حرك كلب الصيد جانبيًا مرة أخرى. ستسمح الحركة الجانبية العاشرة للأرنب بالمطالبة بالنصر. لاعب 2 سيفوز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1025,7 +1026,8 @@
         "How to play": "So wird gespielt",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "Spieler 1 · Feld 2 auswählen → Auf Feld 3 spielen. Vorrücken Sie einen Hund entlang des Weges, um die Hasen Fluchtwege zu verengen. Die anderen Hunde müssen noch die Lücken zu decken.",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "Spieler 2 · Feld 11 auswählen → Auf Feld 8 spielen. Bewegen Sie den Hasen in Richtung einer Lücke, bevor die Hunde Ränge schließen können. Der Hase kann sich in Richtungen bewegen, die die Hunde nicht können.",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Spieler 1 · Feld 3 auswählen → Auf Feld 2 spielen. Die Hunde gewinnen, indem sie den Hasen ohne Zugmöglichkeit einschließen."
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Spieler 1 · Feld 3 auswählen → Auf Feld 2 spielen. Die Hunde gewinnen, indem sie den Hasen ohne Zugmöglichkeit einschließen.",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "Bewegen Sie den Hund seitwärts wieder. Der zehnte seitwärts bewegen wird dem Hasen erlauben, den Sieg zu fordern. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1052,7 +1054,8 @@
         "How to play": "Cómo jugar",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "Jugador 1 · Selecciona la posición 2 → Juega en la posición 3. Avance un perro por el camino para estrechar las rutas de escape de la liebre. Los otros perros todavía necesitan cubrir los huecos.",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "Jugador 2 · Selecciona la posición 11 → Juega en la posición 8. Mueve la liebre hacia un hueco antes de que los perros puedan cerrar filas. La liebre puede moverse en direcciones que los perros no pueden.",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Jugador 1 · Selecciona la posición 3 → Juega en la posición 2. Los perros ganan atrapando a la liebre sin movimiento."
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Jugador 1 · Selecciona la posición 3 → Juega en la posición 2. Los perros ganan atrapando a la liebre sin movimiento.",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "Mueva el perro de lado de nuevo. El décimo movimiento de lado permitirá que la liebre para reclamar la victoria. Jugador 2 ganará."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1079,7 +1082,8 @@
         "How to play": "Comment jouer",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "Joueur 1 · Choisir la position 2 → Jouer en position 3. Avancer un chien le long du sentier pour réduire les voies d'évacuation du lièvre. Les autres chiens doivent encore couvrir les trous.",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "Joueur 2 · Choisir la position 11 → Jouer en position 8. Déplacez le lièvre vers un trou avant que les chiens ne puissent se rapprocher. Le lièvre peut se déplacer dans les directions que les chiens ne peuvent pas.",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Joueur 1 · Choisir la position 3 → Jouer en position 2. Les chiens gagnent en piégeant le lièvre sans coup."
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Joueur 1 · Choisir la position 3 → Jouer en position 2. Les chiens gagnent en piégeant le lièvre sans coup.",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "Déplacez le chien de nouveau de côté. Le dixième déplacement de côté permettra au lièvre de remporter la victoire. Le joueur 2 gagnera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1106,7 +1110,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "खिलाड़ी 1 · स्थान 2 चुनें → स्थान 3 पर खेलें. रास्ते में एक शिकारी रास्ते पर चलते हुए बाहर से भागने के रास्ते को पीछे - पीछे भाग रहा है ।",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "खिलाड़ी 2 · स्थान 11 चुनें → स्थान 8 पर खेलें. जब तक कि वह अपने शिकार को न ले जाए, तब तक वह अपने शिकार को कभी नहीं रोक सकता ।",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "खिलाड़ी 1 · स्थान 3 चुनें → स्थान 2 पर खेलें. कुत्ते खरगोश को फंसाकर जीतते हैं ताकि उसके पास कोई चाल न रहे।"
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "खिलाड़ी 1 · स्थान 3 चुनें → स्थान 2 पर खेलें. कुत्ते खरगोश को फंसाकर जीतते हैं ताकि उसके पास कोई चाल न रहे।",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "बैल की धार को फिर से हिलाकर रख ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1133,7 +1138,8 @@
         "How to play": "Como jogar",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "Jogador 1 · Selecionar a posição 2 → Jogar na posição 3. Avance um cão ao longo do caminho para estreitar as rotas de fuga de lebres. Os outros cãoes ainda precisam cobrir as lacunas.",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "Jogador 2 · Selecionar a posição 11 → Jogar na posição 8. Mova a lebre para uma brecha antes que os cães possam fechar as fileiras. A lebre pode mover-se em direções que os cães não podem.",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Jogador 1 · Selecionar a posição 3 → Jogar na posição 2. Os cães vencem prendendo a lebre sem movimento."
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "Jogador 1 · Selecionar a posição 3 → Jogar na posição 2. Os cães vencem prendendo a lebre sem movimento.",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "Mova o cão de novo. O décimo movimento lateral permitirá que a lebre reclame vitória. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1160,7 +1166,8 @@
         "How to play": "玩法",
         "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.": "玩家 1 · 选择位置 2 → 在位置 3 落子. 一只前犬沿着缩小兔子逃生路线的道路前进。 其他猎犬仍需要弥补缺口。",
         "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.": "玩家 2 · 选择位置 11 → 在位置 8 落子. 野兔可以向外移动 猎犬不能向外移动",
-        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "玩家 1 · 选择位置 3 → 在位置 2 落子. 猎犬让野兔无路可走即获胜。"
+        "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.": "玩家 1 · 选择位置 3 → 在位置 2 落子. 猎犬让野兔无路可走即获胜。",
+        "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win.": "猎犬再次移动侧道。 第十步移动将让兔子声称胜利。 玩家二将获胜 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1185,25 +1192,206 @@
         "text": "Advance the hounds to pen the hare in — or slip the hare past them to their home point."
       },
       {
-        "text": "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps.",
+        "move": {
+          "from": 1,
+          "to": 2
+        },
+        "text": "Player 1 · Select position 2 → Play at position 3. Advance one hound along the path to narrow the hare’s escape routes. The other hounds still need to cover the gaps."
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 7
+        },
+        "text": "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot."
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        },
+        "text": "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9
+        }
+      },
+      {
         "move": {
           "from": 1,
           "to": 2
         }
       },
       {
-        "text": "Player 2 · Select position 11 → Play at position 8. Move the hare toward a gap before the hounds can close ranks. The hare can move in directions the hounds cannot.",
         "move": {
-          "from": 10,
+          "from": 9,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 5,
           "to": 7
         }
       },
       {
-        "text": "Player 1 · Select position 3 → Play at position 2. The hounds win by trapping the hare so it has no move.",
         "move": {
-          "from": 2,
+          "from": 3,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 4,
           "to": 1
         }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9
+        },
+        "text": "Move the hound sideways again. The tenth sideways move will allow the hare to claim victory. Player 2 will win."
       }
     ]
   }

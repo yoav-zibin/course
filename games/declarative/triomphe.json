@@ -4565,7 +4565,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Gana tres o cuatro bazas para anotar 1 punto, o las cinco bazas - el triomphe - para anotar 5. El primer jugador en llegar a 7 puntos gana la partida.",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 4♠. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza.",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Jugador 2 · Jugar 8♠. Sigue el palo si puedes; si no, debes jugar un triunfo, y superar un triunfo abierto si puedes.",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Jugador 2 · Jugar 2♣. Las cartas valen K Q J A 10 9 8 7 6 5 4 3 2."
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Jugador 2 · Jugar 2♣. Las cartas valen K Q J A 10 9 8 7 6 5 4 3 2.",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "Jugar Q♠. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P2. Marcador final: 0 – 7."
       },
       "client_strings": {
         "hand_label": "Tu mano",
@@ -4621,7 +4622,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Remportez trois ou quatre levées pour marquer 1 point, ou les cinq levées - le triomphe - pour marquer 5. Le premier joueur à 7 points remporte la partie.",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 4♠. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit.",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Joueur 2 · Jouer 8♠. Suivez la couleur si vous le pouvez ; sinon, vous devez jouer un atout, et surcouper un atout mené si vous le pouvez.",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Joueur 2 · Jouer 2♣. Les cartes se classent K Q J A 10 9 8 7 6 5 4 3 2."
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Joueur 2 · Jouer 2♣. Les cartes se classent K Q J A 10 9 8 7 6 5 4 3 2.",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "Jouer Q♠. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P2. Score final : 0 – 7."
       },
       "client_strings": {
         "hand_label": "Votre main",
@@ -4677,7 +4679,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Gewinne drei oder vier Stiche für 1 Punkt oder alle fünf Stiche - den Triomphe - für 5 Punkte. Wer zuerst 7 Punkte erreicht, gewinnt die Partie.",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 4♠ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich.",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Spieler 2 · 8♠ spielen. Bediene die Farbe, wenn du kannst; wenn nicht, musst du trumpfen und einen ausgespielten Trumpf übertrumpfen, wenn du kannst.",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Spieler 2 · 2♣ spielen. Die Karten rangieren K Q J A 10 9 8 7 6 5 4 3 2."
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Spieler 2 · 2♣ spielen. Die Karten rangieren K Q J A 10 9 8 7 6 5 4 3 2.",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "Q♠ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P2. Endstand: 0 – 7."
       },
       "client_strings": {
         "hand_label": "Deine Hand",
@@ -4733,7 +4736,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Vença três ou quatro vazas para marcar 1 ponto, ou as cinco vazas - o triomphe - para marcar 5. O primeiro jogador a chegar a 7 pontos vence a partida.",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 4♠. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa.",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Jogador 2 · Jogar 8♠. Siga o naipe se puder; se não puder, deve jogar um trunfo e superar um trunfo aberto se puder.",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Jogador 2 · Jogar 2♣. As cartas valem K Q J A 10 9 8 7 6 5 4 3 2."
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Jogador 2 · Jogar 2♣. As cartas valem K Q J A 10 9 8 7 6 5 4 3 2.",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "Jogar Q♠. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P2. Placar final: 0 – 7."
       },
       "client_strings": {
         "hand_label": "Sua mão",
@@ -4789,7 +4793,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "赢得三或四墩记 1 分，赢下全部五墩（即 triomphe）记 5 分。先达到 7 分的玩家赢得整局。",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 4♠. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "玩家 2 · 打出 8♠. 有同花色必须跟牌；没有时必须出主牌，若领出的本身是主牌且你能大过它，就必须大过它。",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "玩家 2 · 打出 2♣. 牌面大小顺序为 K Q J A 10 9 8 7 6 5 4 3 2。"
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "玩家 2 · 打出 2♣. 牌面大小顺序为 K Q J A 10 9 8 7 6 5 4 3 2。",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "打出 Q♠. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2 获胜。 最终比分为 0 – 7。"
       },
       "client_strings": {
         "hand_label": "你的手牌",
@@ -4845,7 +4850,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "तीन या चार बाज़ियाँ जीतने पर 1 अंक, और पाँचों बाज़ियाँ — यानी triomphe — जीतने पर 5 अंक मिलते हैं। 7 अंकों तक पहुँचने वाला पहला खिलाड़ी मैच जीतता है।",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 4♠ खेलें. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "खिलाड़ी 2 · 8♠ खेलें. हो सके तो उसी रंग का पत्ता खेलें; न हो सके तो तुरुप खेलना होगा, और यदि खुला पत्ता तुरुप हो और आप बड़ा खेल सकें तो बड़ा ही खेलें।",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "खिलाड़ी 2 · 2♣ खेलें. पत्तों का क्रम K Q J A 10 9 8 7 6 5 4 3 2 है।"
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "खिलाड़ी 2 · 2♣ खेलें. पत्तों का क्रम K Q J A 10 9 8 7 6 5 4 3 2 है।",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "Q♠ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2 जीतेंगे। अंतिम स्कोर 0 – 7 होगा।"
       },
       "client_strings": {
         "hand_label": "आपके पत्ते",
@@ -4901,7 +4907,8 @@
         "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "اربح ثلاث أو أربع جولات لتسجيل نقطة واحدة، أو الجولات الخمس كلها — أي التريومف — لتسجيل 5 نقاط. أول لاعب يصل إلى 7 نقاط يفوز بالمباراة.",
         "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 4♠. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة.",
         "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "اللاعب 2 · العب 8♠. اتبع اللون إن استطعت؛ وإن لم تستطع، عليك أن تلعب ورقة رابحة، وأن تتجاوز الورقة الرابحة المفتوحة إن استطعت.",
-        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "اللاعب 2 · العب 2♣. ترتيب البطاقات K Q J A 10 9 8 7 6 5 4 3 2."
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "اللاعب 2 · العب 2♣. ترتيب البطاقات K Q J A 10 9 8 7 6 5 4 3 2.",
+        "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7.": "العب Q♠. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 0 – 7."
       },
       "client_strings": {
         "hand_label": "يدك",
@@ -5059,22 +5066,163 @@
         "text": "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match."
       },
       {
-        "text": "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
         "move": {
           "card": "4S"
+        },
+        "text": "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up."
+      },
+      {
+        "move": {
+          "card": "8S"
+        },
+        "text": "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can."
+      },
+      {
+        "move": {
+          "card": "2C"
+        },
+        "text": "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2."
+      },
+      {
+        "move": {
+          "card": "10C"
         }
       },
       {
-        "text": "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.",
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
         "move": {
           "card": "8S"
         }
       },
       {
-        "text": "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.",
         "move": {
-          "card": "2C"
+          "card": "QH"
         }
+      },
+      {
+        "move": {
+          "rob": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        },
+        "text": "Play Q♠. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 0 – 7."
       }
     ]
   }

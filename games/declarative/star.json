@@ -1220,7 +1220,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star (Ea Ea, 1983): llena el tablero hexagonal en forma de estrella; los grupos conectados que toquen al menos tres casillas de borde puntúan.",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "Jugador 1 · Colocar una piedra en la casilla de borde A1. Comience un grupo de borde porque un grupo debe alcanzar suficientes celdas de borde para anotar. Una piedra en el centro no tocaría ningún borde. Negras jugaron en A1.",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "Jugador 2 · Cambiar de bando. Utilice el intercambio de una sola vez para tomar el lado de la primera piedra. Esta opción equilibra el valor de una fuerte colocación de apertura. Blancas tomaron la primera ficha en A1.",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Jugador 1 · Colocar una piedra en la casilla de borde F1. En tu turno, coloca una piedra de tu color en cualquier casilla vacía."
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Jugador 1 · Colocar una piedra en la casilla de borde F1. En tu turno, coloca una piedra de tu color en cualquier casilla vacía.",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "Llenar la plaza para terminar el tablero. Puntuación de grupos conectados en la frontera favorecerá al jugador 1. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Star",
@@ -1285,7 +1286,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star (Ea Ea, 1983) : remplissez le plateau hexagonal en étoile ; les groupes connectés touchant au moins trois cases de bordure marquent.",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "Joueur 1 · Placer une pierre sur la case de bordure A1. Commencer un groupe de bords parce qu'un groupe doit atteindre suffisamment de cellules frontières pour marquer. Une pierre profonde au centre ne toucherait aucune bordure. Noir a joué en A1.",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "Joueur 2 · Échanger les camps. Utilisez l'échange unique pour prendre le premier côté de pierre. Cette option équilibre la valeur d'un placement d'ouverture fort. Blanc a repris la première pierre en A1.",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Joueur 1 · Placer une pierre sur la case de bordure F1. À votre tour, placez une pierre de votre couleur sur n'importe quelle case vide."
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Joueur 1 · Placer une pierre sur la case de bordure F1. À votre tour, placez une pierre de votre couleur sur n'importe quelle case vide.",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "Remplissez le carré pour terminer le tableau. La notation des groupes connectés à la frontière favorisera le joueur 1. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Star",
@@ -1350,7 +1352,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star (Ea Ea, 1983): Fülle das sternförmige Hexagon-Brett; verbundene Gruppen, die mindestens drei Randfelder berühren, punkten.",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "Spieler 1 · Einen Stein auf das Randfeld A1 setzen. Starten Sie eine Randgruppe, weil eine Gruppe genügend Randzellen erreichen muss, um zu punkten. Ein Stein tief in der Mitte würde keine Grenze berühren. Schwarz hat auf A1 gesetzt.",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "Spieler 2 · Seiten tauschen. Verwenden Sie den einmaligen Swap, um die erste Stein-Seite zu nehmen. Diese Option balanciert den Wert einer starken Öffnung Platzierung. Weiß hat den ersten Stein auf A1 übernommen.",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Spieler 1 · Einen Stein auf das Randfeld F1 setzen. In deinem Zug setzt du einen Stein deiner Farbe auf ein beliebiges leeres Feld."
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Spieler 1 · Einen Stein auf das Randfeld F1 setzen. In deinem Zug setzt du einen Stein deiner Farbe auf ein beliebiges leeres Feld.",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "Füllen Sie das Quadrat, um das Board zu beenden. Scoring angeschlossene Gruppen an der Grenze wird Spieler 1 bevorzugen."
       },
       "client_strings": {
         "title": "Star",
@@ -1415,7 +1418,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star (Ea Ea, 1983): preencha o tabuleiro hexagonal em forma de estrela; grupos conectados que toquem pelo menos três casas de borda pontuam.",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "Jogador 1 · Colocar uma pedra na casa de borda A1. Comece um grupo de borda porque um grupo deve alcançar células de fronteira suficientes para marcar. Uma pedra no centro não tocaria em nenhuma fronteira. Pretas jogaram em A1.",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "Jogador 2 · Trocar de lado. Use a swap única para tomar o primeiro lado da pedra. Esta opção equilibra o valor de uma posição de abertura forte. Brancas ficaram com a primeira peça em A1.",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Jogador 1 · Colocar uma pedra na casa de borda F1. Na sua vez, coloque uma pedra da sua cor em qualquer casa vazia."
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "Jogador 1 · Colocar uma pedra na casa de borda F1. Na sua vez, coloque uma pedra da sua cor em qualquer casa vazia.",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "Preencha o quadrado para terminar o quadro. Marcar grupos conectados na fronteira irá favorecer o jogador 1. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Star",
@@ -1480,7 +1484,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star（Ea Ea，1983）：填满星形六边形棋盘；接触至少三个边缘格的连通棋群得分。",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "玩家 1 · 在边缘格 A1 放一枚棋子. 启动边缘组, 因为一个组必须到达足够多的边框单元格来得分 。 中心深处的石头不会触动任何边框 。 黑方落子于 A1。",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "玩家 2 · 交换阵营. 使用一次性交换来取代第一块石头。 这个选项平衡了强大的开场位置的价值。 白方接管了 A1 的首颗棋子。",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "玩家 1 · 在边缘格 F1 放一枚棋子. 轮到你时，在任意空格放一枚你的棋子。"
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "玩家 1 · 在边缘格 F1 放一枚棋子. 轮到你时，在任意空格放一枚你的棋子。",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "填满广场以完成棋盘。 在边界上搜索连接的组将有利于玩家 1 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "Star",
@@ -1545,7 +1550,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star (Ea Ea, 1983): तारे के आकार के षट्भुज बोर्ड को भरें; कम से कम तीन किनारे खानों को छूने वाले जुड़े समूह अंक पाते हैं।",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "खिलाड़ी 1 · किनारे खाने A1 पर मोहरा रखें. किनारा समूह प्रारंभ करें क्योंकि समूह को अधिकतम करने के लिए पर्याप्त किनारा कक्षों तक पहुँचना होगा. केंद्र में एक गहरा पत्थर किसी किनारा को नहीं छूता. काले ने A1 पर मोहरा रखा।",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "खिलाड़ी 2 · पक्ष बदलें. पहले पत्थर के पक्ष में लेने के लिए एक समय उनपर लगाएँ. यह विकल्प एक मजबूत खोलने के मूल्य को बदलता है. सफ़ेद ने A1 पर पहला मोहरा ले लिया।",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "खिलाड़ी 1 · किनारे खाने F1 पर मोहरा रखें. अपनी बारी पर, किसी भी खाली खाने पर अपने रंग का मोहरा रखें।"
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "खिलाड़ी 1 · किनारे खाने F1 पर मोहरा रखें. अपनी बारी पर, किसी भी खाली खाने पर अपने रंग का मोहरा रखें।",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "बोर्डपरपर आधारित समूह को भरने के लिये वर्ग भरें. किनारे पर जुड़े समूह 1 प्लेयर के पक्ष में होंगे."
       },
       "client_strings": {
         "title": "Star",
@@ -1610,7 +1616,8 @@
         "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score.": "Star (Ea Ea، 1983): املأ اللوحة السداسية على شكل نجمة؛ المجموعات المتصلة التي تلمس ثلاث خلايا حافة على الأقل تسجل نقاطًا.",
         "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.": "اللاعب 1 · ضع حجرًا على خلية الحافة A1. ابدأ مجموعة حافة لأن المجموعة يجب أن تصل إلى خلايا حدودية كافية للتسجيل. لن يلمس الحجر في عمق المركز أي حدود. لعب الأسود في A1.",
         "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.": "اللاعب 2 · تبديل الجانبين. استخدم المقايضة لمرة واحدة لأخذ جانب الحجر الأول. يوازن هذا الخيار قيمة موضع فتح قوي. أخذ الأبيض الحجر الأول في A1.",
-        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "اللاعب 1 · ضع حجرًا على خلية الحافة F1. في دورك، ضع حجرًا بلونك على أي خلية فارغة."
+        "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.": "اللاعب 1 · ضع حجرًا على خلية الحافة F1. في دورك، ضع حجرًا بلونك على أي خلية فارغة.",
+        "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win.": "ملء مربع لإنهاء المجلس. تسجيل المجموعات المتصلة على الحدود سوف تفضل لاعب 1. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Star",
@@ -1784,22 +1791,388 @@
         "text": "Star (Ea Ea, 1983): fill the star-shaped hex board; connected groups touching at least three border cells score."
       },
       {
-        "text": "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1.",
         "move": {
           "at": 0
-        }
+        },
+        "text": "Player 1 · Place a stone on edge cell A1. Start an edge group because a group must reach enough border cells to score. A stone deep in the center would not touch any border. Black played at A1."
       },
       {
-        "text": "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1.",
         "move": {
           "swap": true
+        },
+        "text": "Player 2 · Swap sides. Use the one-time swap to take the first stone’s side. This option balances the value of a strong opening placement. White took the opening stone at A1."
+      },
+      {
+        "move": {
+          "at": 5
+        },
+        "text": "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell."
+      },
+      {
+        "move": {
+          "at": 38
         }
       },
       {
-        "text": "Player 1 · Place a stone on edge cell F1. On your turn, place one stone of your colour on any empty cell.",
         "move": {
-          "at": 5
+          "at": 30
         }
+      },
+      {
+        "move": {
+          "at": 39
+        }
+      },
+      {
+        "move": {
+          "at": 70
+        }
+      },
+      {
+        "move": {
+          "at": 35
+        }
+      },
+      {
+        "move": {
+          "at": 74
+        }
+      },
+      {
+        "move": {
+          "at": 1
+        }
+      },
+      {
+        "move": {
+          "at": 4
+        }
+      },
+      {
+        "move": {
+          "at": 25
+        }
+      },
+      {
+        "move": {
+          "at": 3
+        }
+      },
+      {
+        "move": {
+          "at": 2
+        }
+      },
+      {
+        "move": {
+          "at": 12
+        }
+      },
+      {
+        "move": {
+          "at": 32
+        }
+      },
+      {
+        "move": {
+          "at": 20
+        }
+      },
+      {
+        "move": {
+          "at": 6
+        }
+      },
+      {
+        "move": {
+          "at": 21
+        }
+      },
+      {
+        "move": {
+          "at": 34
+        }
+      },
+      {
+        "move": {
+          "at": 13
+        }
+      },
+      {
+        "move": {
+          "at": 29
+        }
+      },
+      {
+        "move": {
+          "at": 40
+        }
+      },
+      {
+        "move": {
+          "at": 48
+        }
+      },
+      {
+        "move": {
+          "at": 49
+        }
+      },
+      {
+        "move": {
+          "at": 56
+        }
+      },
+      {
+        "move": {
+          "at": 57
+        }
+      },
+      {
+        "move": {
+          "at": 63
+        }
+      },
+      {
+        "move": {
+          "at": 64
+        }
+      },
+      {
+        "move": {
+          "at": 69
+        }
+      },
+      {
+        "move": {
+          "at": 71
+        }
+      },
+      {
+        "move": {
+          "at": 42
+        }
+      },
+      {
+        "move": {
+          "at": 72
+        }
+      },
+      {
+        "move": {
+          "at": 73
+        }
+      },
+      {
+        "move": {
+          "at": 7
+        }
+      },
+      {
+        "move": {
+          "at": 61
+        }
+      },
+      {
+        "move": {
+          "at": 8
+        }
+      },
+      {
+        "move": {
+          "at": 68
+        }
+      },
+      {
+        "move": {
+          "at": 9
+        }
+      },
+      {
+        "move": {
+          "at": 66
+        }
+      },
+      {
+        "move": {
+          "at": 14
+        }
+      },
+      {
+        "move": {
+          "at": 10
+        }
+      },
+      {
+        "move": {
+          "at": 11
+        }
+      },
+      {
+        "move": {
+          "at": 47
+        }
+      },
+      {
+        "move": {
+          "at": 15
+        }
+      },
+      {
+        "move": {
+          "at": 16
+        }
+      },
+      {
+        "move": {
+          "at": 17
+        }
+      },
+      {
+        "move": {
+          "at": 43
+        }
+      },
+      {
+        "move": {
+          "at": 18
+        }
+      },
+      {
+        "move": {
+          "at": 19
+        }
+      },
+      {
+        "move": {
+          "at": 22
+        }
+      },
+      {
+        "move": {
+          "at": 65
+        }
+      },
+      {
+        "move": {
+          "at": 23
+        }
+      },
+      {
+        "move": {
+          "at": 24
+        }
+      },
+      {
+        "move": {
+          "at": 26
+        }
+      },
+      {
+        "move": {
+          "at": 28
+        }
+      },
+      {
+        "move": {
+          "at": 27
+        }
+      },
+      {
+        "move": {
+          "at": 31
+        }
+      },
+      {
+        "move": {
+          "at": 33
+        }
+      },
+      {
+        "move": {
+          "at": 54
+        }
+      },
+      {
+        "move": {
+          "at": 36
+        }
+      },
+      {
+        "move": {
+          "at": 37
+        }
+      },
+      {
+        "move": {
+          "at": 41
+        }
+      },
+      {
+        "move": {
+          "at": 52
+        }
+      },
+      {
+        "move": {
+          "at": 44
+        }
+      },
+      {
+        "move": {
+          "at": 45
+        }
+      },
+      {
+        "move": {
+          "at": 46
+        }
+      },
+      {
+        "move": {
+          "at": 62
+        }
+      },
+      {
+        "move": {
+          "at": 50
+        }
+      },
+      {
+        "move": {
+          "at": 51
+        }
+      },
+      {
+        "move": {
+          "at": 53
+        }
+      },
+      {
+        "move": {
+          "at": 59
+        }
+      },
+      {
+        "move": {
+          "at": 55
+        }
+      },
+      {
+        "move": {
+          "at": 58
+        }
+      },
+      {
+        "move": {
+          "at": 60
+        }
+      },
+      {
+        "move": {
+          "at": 67
+        },
+        "text": "Fill the square to finish the board. Scoring connected groups at the border will favor Player 1. Player 1 will win."
       }
     ]
   }

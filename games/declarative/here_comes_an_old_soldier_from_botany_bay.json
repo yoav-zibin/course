@@ -2277,7 +2277,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "يفوز آخر لاعب يبقى؛ وإذا بلغ النشيد 7 حروف يتشارك الفوز جميع اللاعبين الباقين.",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "تذكّر اللاعب 1 حرفًا صحيحًا. في دورك تكرر النشيد كاملًا بالترتيب بلمس حرف في كل مرة؛ واللمسة الخاطئة تُقصيك.",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "أضاف اللاعب 1 الحرف A. وعندما تنتهي تضيف حرفًا جديدًا إلى النهاية ويكمل اللاعب التالي.",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "تذكّر اللاعب 2 حرفًا صحيحًا. لا يظهر إلا آخر حرف أُضيف، فاحفظ النشيد."
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "تذكّر اللاعب 2 حرفًا صحيحًا. لا يظهر إلا آخر حرف أُضيف، فاحفظ النشيد.",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. كرّر نشيد الحروف المتنامي من الذاكرة وأضف حرفًا؛ يفوز آخر لاعب لم يخطئ. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "add_item": "أضف عنصرًا جديدًا إلى التسلسل (حتى الآن {count}).",
@@ -2333,7 +2334,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "Der letzte verbliebene Spieler gewinnt; bei 7 Buchstaben teilen sich alle, die noch dabei sind, den Sieg.",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "Spieler 1 hat sich richtig an einen Buchstaben erinnert. Wer am Zug ist, wiederholt den ganzen Singsang der Reihe nach, indem er einen Buchstaben nach dem anderen antippt; ein falsches Antippen scheidet dich aus.",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "Spieler 1 hat A hinzugefügt. Hast du alles wiederholt, fügst du am Ende einen neuen Buchstaben hinzu und der nächste Spieler macht weiter.",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Spieler 2 hat sich richtig an einen Buchstaben erinnert. Angezeigt wird nur der zuletzt hinzugefügte Buchstabe, merke dir den Singsang also."
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Spieler 2 hat sich richtig an einen Buchstaben erinnert. Angezeigt wird nur der zuletzt hinzugefügte Buchstabe, merke dir den Singsang also.",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. Wiederhole den wachsenden Buchstabensingsang auswendig und füge einen hinzu; wer als Letzter keinen Fehler macht, gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "add_item": "Füge der Folge ein neues Element hinzu (bisher {count}).",
@@ -2389,7 +2391,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "Gana el último jugador que quede; si llega a 7 letras, todos los que sigan comparten la victoria.",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "Jugador 1 recordó una letra. En tu turno repites toda la cantinela en orden, tocando una letra cada vez; un toque equivocado te elimina.",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "Jugador 1 añadió la letra A. Cuando la has repetido entera añades una letra nueva al final y continúa el siguiente jugador.",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Jugador 2 recordó una letra. Solo se muestra la última letra añadida, así que memoriza la cantinela."
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Jugador 2 recordó una letra. Solo se muestra la última letra añadida, así que memoriza la cantinela.",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. Repite de memoria la cantinela creciente de letras y añade una más; gana el último jugador sin fallos. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "add_item": "Añade un elemento nuevo a la secuencia (van {count}).",
@@ -2445,7 +2448,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "Le dernier joueur restant gagne ; si elle atteint 7 lettres, tous les joueurs encore en jeu partagent la victoire.",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "Joueur 1 a retrouvé une lettre. À votre tour, vous répétez toute la comptine dans l'ordre, en touchant une lettre à la fois ; un mauvais choix vous élimine.",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "Joueur 1 a ajouté la lettre A. Quand vous l'avez entièrement répétée, vous ajoutez une nouvelle lettre à la fin et le joueur suivant continue.",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Joueur 2 a retrouvé une lettre. Seule la dernière lettre ajoutée est affichée, retenez donc la comptine."
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Joueur 2 a retrouvé une lettre. Seule la dernière lettre ajoutée est affichée, retenez donc la comptine.",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. Répétez de mémoire la comptine croissante de lettres et ajoutez-en une ; le dernier joueur sans faute gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "add_item": "Ajoutez un nouvel élément à la séquence ({count} pour l'instant).",
@@ -2501,7 +2505,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "आख़िर में बचा खिलाड़ी जीतता है; अगर धुन 7 अक्षरों तक पहुँचे तो खेल में बचे सभी खिलाड़ी जीत साझा करते हैं।",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "खिलाड़ी 1 ने एक अक्षर सही याद किया।. अपनी बारी पर आप पूरी धुन क्रम से दोहराते हैं, एक-एक अक्षर छूकर; ग़लत छूने पर आप बाहर हो जाते हैं।",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "खिलाड़ी 1 ने A जोड़ा।. पूरी दोहराने के बाद आप अंत में एक नया अक्षर जोड़ते हैं और अगला खिलाड़ी आगे बढ़ता है।",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "खिलाड़ी 2 ने एक अक्षर सही याद किया।. सिर्फ़ आख़िरी जोड़ा गया अक्षर दिखता है, इसलिए धुन याद रखें।"
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "खिलाड़ी 2 ने एक अक्षर सही याद किया।. सिर्फ़ आख़िरी जोड़ा गया अक्षर दिखता है, इसलिए धुन याद रखें।",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. बढ़ती हुई अक्षरों की धुन को याद से दोहराएँ और एक और जोड़ें; बिना चूक वाला आख़िरी खिलाड़ी जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "add_item": "क्रम में एक नया तत्व जोड़ें (अब तक {count})।",
@@ -2557,7 +2562,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "Ganha o último jogador que restar; se chegar a 7 letras, todos os que ainda estiverem em jogo partilham a vitória.",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "Jogador 1 lembrou uma letra. Na sua vez repete toda a cantilena por ordem, tocando numa letra de cada vez; um toque errado elimina-o.",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "Jogador 1 adicionou a letra A. Quando a tiver repetido toda, acrescenta uma nova letra no fim e o jogador seguinte continua.",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Jogador 2 lembrou uma letra. Só é mostrada a última letra acrescentada, por isso memorize a cantilena."
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "Jogador 2 lembrou uma letra. Só é mostrada a última letra acrescentada, por isso memorize a cantilena.",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. Repita de memória a cantilena crescente de letras e acrescente uma; ganha o último jogador sem falhas. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "add_item": "Acrescente um novo elemento à sequência ({count} até agora).",
@@ -2613,7 +2619,8 @@
         "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win.": "最后留下的玩家获胜；如果歌谣达到7个字母，仍在场的所有玩家共同获胜。",
         "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.": "玩家 1 正确回忆了一个字母。 轮到你时，按顺序重复整段歌谣，一次点一个字母；点错就被淘汰。",
         "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.": "玩家 1 添加了字母 A。 全部重复完后，在末尾添加一个新字母，由下一位玩家继续。",
-        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "玩家 2 正确回忆了一个字母。 界面只显示最近添加的字母，所以要记住歌谣。"
+        "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.": "玩家 2 正确回忆了一个字母。 界面只显示最近添加的字母，所以要记住歌谣。",
+        "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win.": "B. 凭记忆重复越来越长的字母歌谣，再添加一个；最后一个没出错的玩家获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "add_item": "给序列添加一个新元素（目前 {count} 个）。",
@@ -2666,22 +2673,28 @@
         "text": "The last player left wins; if the chant reaches 7 letters, everyone still in shares the win."
       },
       {
-        "text": "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you.",
         "move": {
           "item": 1
-        }
+        },
+        "text": "Player 1 recalled a letter. On your turn you repeat the whole chant in order, tapping one letter at a time; a wrong tap eliminates you."
       },
       {
-        "text": "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues.",
         "move": {
           "item": 0
-        }
+        },
+        "text": "Player 1 added A. When you have repeated all of it you add one new letter to the end and the next player continues."
       },
       {
-        "text": "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant.",
         "move": {
           "item": 1
-        }
+        },
+        "text": "Player 2 recalled a letter. Only the last letter added is shown, so remember the chant."
+      },
+      {
+        "move": {
+          "item": 1
+        },
+        "text": "B. Repeat the growing chant of letters from memory and add one more; the last player without a slip wins. This move will give P1 the win."
       }
     ]
   }

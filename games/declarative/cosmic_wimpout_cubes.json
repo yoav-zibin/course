@@ -919,7 +919,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "بلغ 500 نقطة وحافظ على الصدارة بعد الدور الأخير للآخرين. ارم خمسة نرود. تُحسب الخمسات والعشرات المنفردة والثلاثيات وخمس قيم متطابقة. تكمل الشمس الثلاثية إن أمكن. لتثبيت الثلاثية سجّل مجددًا دون ظهور وجهها. إذا سجلت كل النرود فأعد رمي الخمسة. الرمية بلا نقاط تلغي نقاط الدور. ثبّت 35 نقطة على الأقل للدخول. خمس خمسات تفوز فورًا وخمس عشرات تقصي اللاعب.",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "تهدف إلى 500 نقطة مصرفية. يمكن أن تجبرك مجموعة التسجيل أيضًا على الدوران مرة أخرى.",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "اللفة الأولى تجعل ومضة من اثنين تساوي عشرين. ضع مكعبات التهديف جانبا.",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "لفة مكعبين المتبقية لمسح فلاش. آخر اثنين من القوات هذه المكعبات ليتم تدحرجت مرة أخرى."
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "لفة مكعبين المتبقية لمسح فلاش. آخر اثنين من القوات هذه المكعبات ليتم تدحرجت مرة أخرى.",
+        "Roll again to clear the scoring combination before you can bank the points.": "ارمِ ثانيةً لإكمال شرط المجموعة المسجّلة قبل أن تتمكن من تثبيت النقاط.",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "احفظ 30 نقطة. بتثبيت هذه النقاط ستُحتسب في النتيجة النهائية. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 270 – 525."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -962,7 +964,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "Erreiche 500 Punkte und bleibe nach dem letzten Zug der anderen vorn. Wirf fünf Würfel. Einzelne Fünfen und Zehnen, Drillinge und fünf Gleiche zählen. Die Sonne ergänzt wenn möglich einen Drilling. Bestätige den Drilling mit einem weiteren Treffer ohne seine Augenzahl. Zählen alle Würfel, wirf alle fünf erneut. Ein Fehlwurf löscht die Zugpunkte. Sichere mindestens 35 Punkte für den Einstieg. Fünf Fünfen gewinnen sofort. Fünf Zehnen scheiden aus.",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "Ziel für 500 Punkte. Eine Scoring-Kombination kann auch zwingen, wieder zu rollen.",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "Die erste Rolle macht einen Blitz von zweien im Wert von zwanzig. Stellen Sie die Punkte Würfel beiseite.",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Rollen Sie die beiden verbleibenden Würfel, um den Blitz zu löschen. Weitere zwei Kräfte diese Würfel wieder gerollt werden."
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Rollen Sie die beiden verbleibenden Würfel, um den Blitz zu löschen. Weitere zwei Kräfte diese Würfel wieder gerollt werden.",
+        "Roll again to clear the scoring combination before you can bank the points.": "Würfle erneut, um die Kombination aufzulösen, bevor du die Punkte sichern kannst.",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "30 Punkte sichern. Durch Sichern gehen diese Punkte in die Endwertung ein. Mit diesem Zug gewinnt P2. Endstand: 270 – 525."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1005,7 +1009,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "Llega a 500 puntos y conserva la ventaja tras el último turno de los demás. Tira cinco dados. Puntúan los cincos y dieces sueltos, los tríos y cinco iguales. El Sol comodín completa un trío si es posible. Para confirmar un trío, puntúa otra vez sin repetir su cara. Si todos los dados puntúan, vuelve a tirar los cinco. Si no puntúas, pierdes los puntos del turno. Guarda al menos 35 puntos para entrar. Cinco cincos ganan de inmediato. Cinco dieces eliminan al jugador.",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "Apunta a 500 puntos bancarios. Una combinación de puntuación también puede obligarte a rodar de nuevo.",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "El primer rollo hace un flash de dos vale veinte.",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Enrolle los dos cubos restantes para limpiar el flash. Otros dos fuerzan a estos cubos a ser rodados de nuevo."
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Enrolle los dos cubos restantes para limpiar el flash. Otros dos fuerzan a estos cubos a ser rodados de nuevo.",
+        "Roll again to clear the scoring combination before you can bank the points.": "Vuelve a tirar para resolver la combinación antes de poder guardar los puntos.",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "Guardar 30 puntos. Guardar los puntos los asegurará para el resultado final. Esta jugada dará la victoria a P2. Marcador final: 270 – 525."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1048,7 +1054,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "Atteignez 500 points et gardez la tête après le dernier tour des autres. Lancez cinq dés. Les cinq et dix seuls, les brelans et les cinq dés identiques rapportent des points. Le Soleil joker complète un brelan si possible. Pour valider un brelan, marquez à nouveau sans retrouver sa face. Si tous les dés marquent, relancez les cinq. Un lancer sans points annule les gains du tour. Validez au moins 35 points pour entrer. Cinq cinq gagnent immédiatement. Cinq dix éliminent le joueur.",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "Visez 500 points en banque. Une combinaison de notation peut également vous forcer à rouler à nouveau.",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "Le premier rouleau fait un flash de deux vaut vingt. Mettez de côté ces cubes de marquer.",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Roulez les deux cubes restants pour effacer le flash. Un autre deux oblige ces cubes à être roulés à nouveau."
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Roulez les deux cubes restants pour effacer le flash. Un autre deux oblige ces cubes à être roulés à nouveau.",
+        "Roll again to clear the scoring combination before you can bank the points.": "Relancez pour résoudre la combinaison avant de pouvoir encaisser les points.",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "Mettre 30 points en banque. Encaisser ces points les ajoutera définitivement au score final. Ce coup donnera la victoire à P2. Score final : 270 – 525."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1091,7 +1099,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "500 अंक तक पहुँचें और बाकी खिलाड़ियों की अंतिम बारी के बाद आगे रहें। पाँच पासे फेंकें। अकेले पाँच और दस, तिकड़ी और पाँच समान अंक स्कोर देते हैं। सूर्य संभव होने पर तिकड़ी पूरी करता है। तिकड़ी पक्की करने के लिए उसका अंक दोहराए बिना फिर स्कोर करें। सभी पासे स्कोर दें तो पाँचों फिर फेंकें। बिना स्कोर का फेंक उस बारी के अंक मिटाता है। प्रवेश के लिए कम से कम 35 अंक जमा करें। पाँच पाँच तुरंत जीतते हैं। पाँच दस खिलाड़ी को बाहर करते हैं।",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "500 बैंक के मुद्दों का लक्ष्य रखिए ।",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "पहले रोल में दो मूल्य बीस की कौंध होती है. उन रपिंग घनों को एक तरफ तय करें.",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "दो शेष घनों को फ्लैश साफ करने के लिए रोल. एक और दो सेना इन घनों को फिर से फेंक दिया जाएगा."
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "दो शेष घनों को फ्लैश साफ करने के लिए रोल. एक और दो सेना इन घनों को फिर से फेंक दिया जाएगा.",
+        "Roll again to clear the scoring combination before you can bank the points.": "अंक जमा करने से पहले इस स्कोरिंग समूह की शर्त पूरी करने के लिए फिर से फेंकें।",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "30 अंक जमा करें. अंक जमा करने से वे अंतिम स्कोर में जुड़ जाएँगे। इस चाल से P2 जीतेंगे। अंतिम स्कोर 270 – 525 होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1134,7 +1144,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "Chega aos 500 pontos e mantém a liderança após o último turno dos outros. Lança cinco dados. Cincos e dez isolados, trios e cinco iguais pontuam. O Sol curinga completa um trio quando possível. Para validar um trio, pontua novamente sem repetir a sua face. Se todos os dados pontuarem, lança os cinco novamente. Uma jogada sem pontos perde o total do turno. Guarda pelo menos 35 pontos para entrar. Cinco cincos vencem de imediato. Cinco dez eliminam o jogador.",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "Apontar 500 pontos em banco. Uma combinação de pontuação também pode obrigá-lo a rodar novamente.",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "O primeiro rolo faz um flash de dois vale vinte. Coloque os cubos de pontuação de lado.",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Role os dois cubos restantes para limpar o flash. Mais dois força estes cubos a ser rolados novamente."
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "Role os dois cubos restantes para limpar o flash. Mais dois força estes cubos a ser rolados novamente.",
+        "Roll again to clear the scoring combination before you can bank the points.": "Role de novo para resolver a combinação antes de poder guardar os pontos.",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "Guardar 30 pontos. Guardar esses pontos os incluirá no placar final. Esta jogada dará a vitória a P2. Placar final: 270 – 525."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1177,7 +1189,9 @@
         "Reach 500 points and stay ahead after the other players take their final turn. Roll five cubes. Single fives and tens score, as do triples and five of a kind. The wild Sun completes a triple when possible. Clear triples with another scoring roll without matching the triple face. If all cubes score, roll all five again. A bust loses the turn points. Bank at least 35 points to enter. Five fives win instantly. Five tens eliminate the roller.": "达到 500 分后，其他玩家各有最后一轮，最终领先者获胜。掷五颗骰子。单独的五和十、三同点和五同点都能得分。太阳是万能点，能凑三同点时必须凑。三同点后要再次掷出得分骰，若出现同一点数就重掷。所有骰子都计分时，必须重掷全部五颗。掷不出得分骰会丢掉本轮积分。首次至少要存入 35 分。五个五立即获胜，五个十淘汰。",
         "Aim for 500 banked points. A scoring combination can also force you to roll again.": "瞄准500个银行点, 得分组合也可以迫使你再次滚动。",
         "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.": "第一卷的闪光点是两块20块 把这些评分立方放一边",
-        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "滚动剩下的两个立方体来清除闪光。 另外两个使这些立方体再次滚动。"
+        "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.": "滚动剩下的两个立方体来清除闪光。 另外两个使这些立方体再次滚动。",
+        "Roll again to clear the scoring combination before you can bank the points.": "必须再掷一次解除这组计分组合的限制，才能收下分数。",
+        "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525.": "存入 30 分. 选择收下，将把这些分数计入最终成绩。 这一步将让 P2 获胜。 最终比分为 270 – 525。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1323,17 +1337,536 @@
         "text": "Aim for 500 banked points. A scoring combination can also force you to roll again."
       },
       {
-        "text": "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside.",
+        "move": {
+          "roll": true
+        },
+        "text": "The first roll makes a flash of twos worth twenty. Set those scoring cubes aside."
+      },
+      {
+        "move": {
+          "roll": true
+        },
+        "text": "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again."
+      },
+      {
+        "move": {
+          "roll": true
+        },
+        "text": "Roll again to clear the scoring combination before you can bank the points."
+      },
+      {
         "move": {
           "roll": true
         }
       },
       {
-        "text": "Roll the two remaining cubes to clear the flash. Another two forces these cubes to be rolled again.",
         "move": {
           "roll": true
         }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "move": {
+          "bank": true
+        },
+        "text": "Bank 30 points. Banking will lock these points into the final score. This move will give P2 the win. Final score: 270 – 525."
       }
-    ]
+    ],
+    "seed": 82838,
+    "vary_seed": true
   }
 }

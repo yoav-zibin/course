@@ -6111,7 +6111,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "قم بتوصيل المدن على تذاكرك وطرق النقاط. احتفظ فقط بالوجهات التي يمكنك الانضمام إليها بشكل واقعي.",
         "Draw destination tickets to look for routes that might share track.": "ارسم تذاكر الوجهة للبحث عن الطرق التي قد تشترك في المسار.",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "احتفظ بتذكرتين. يصبح كل زوج محتفظ به فرصة للتسجيل ، ولكن نقاط تكلفة التذاكر غير المكتملة.",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "الخصم يرسم تذاكر أيضا. وجهاتهم تبقى خاصة ، وبالتالي فإن الخريطة العامة هي دليلك على خططهم."
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "الخصم يرسم تذاكر أيضا. وجهاتهم تبقى خاصة ، وبالتالي فإن الخريطة العامة هي دليلك على خططهم.",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "المجموعة: 11 بطاقات → المجموعة: 11 بطاقات. في النهاية، كل تذكرة وجهة مكتملة تضيف نقاطها وكل تذكرة غير مكتملة تخصم نقاطها. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 24 – 28."
       },
       "client_strings": {
         "card_black": "أسود",
@@ -6223,7 +6224,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Verbinden Sie die Städte auf Ihren Tickets und Punkterouten. Halten Sie nur Ziele, die Sie realistisch beitreten können.",
         "Draw destination tickets to look for routes that might share track.": "Zeichnen Sie Zielkarten, um nach Routen zu suchen, die Track teilen könnten.",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Halten Sie zwei Tickets. Jedes beibehaltene Paar wird eine Scoring-Möglichkeit, aber unvollendete Tickets Kosten Punkte.",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "Der Gegner zieht auch Tickets. Ihre Ziele bleiben privat, so dass die öffentliche Karte ist Ihr Hinweis auf ihre Pläne."
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "Der Gegner zieht auch Tickets. Ihre Ziele bleiben privat, so dass die öffentliche Karte ist Ihr Hinweis auf ihre Pläne.",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "Stapel: 11 Karten → Stapel: 11 Karten. Am Ende bringt jede erfüllte Zielkarte ihre Punkte und jede unerfüllte Zielkarte zieht ihre Punkte ab. Mit diesem Zug gewinnt P2. Endstand: 24 – 28."
       },
       "client_strings": {
         "card_black": "Schwarz",
@@ -6335,7 +6337,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Conecta las ciudades en tus entradas y puntúa rutas. Mantén sólo los destinos que puedas unirte de forma realista.",
         "Draw destination tickets to look for routes that might share track.": "Dibuja los billetes de destino para buscar rutas que puedan compartir pista.",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Cada pareja retenida se convierte en una oportunidad de puntuación, pero los tickets sin terminar cuestan puntos.",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "El oponente también dibuja boletos. Sus destinos permanecen privados, por lo que el mapa público es su pista para sus planes."
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "El oponente también dibuja boletos. Sus destinos permanecen privados, por lo que el mapa público es su pista para sus planes.",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "Mazo: 11 cartas → Mazo: 11 cartas. Al final, cada billete de destino completado suma sus puntos y cada billete sin completar resta sus puntos. Esta jugada dará la victoria a P2. Marcador final: 24 – 28."
       },
       "client_strings": {
         "card_black": "Negro",
@@ -6447,7 +6450,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Connectez les villes sur vos billets et scorez les itinéraires. Gardez seulement les destinations que vous pouvez rejoindre de façon réaliste.",
         "Draw destination tickets to look for routes that might share track.": "Dessinez des billets de destination pour rechercher des itinéraires qui pourraient partager des pistes.",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Gardez deux billets. Chaque paire retenue devient une occasion de marquer, mais les billets inachevés coûtent des points.",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "L'adversaire tire aussi des billets. Leurs destinations restent privées, donc la carte publique est votre indice de leurs plans."
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "L'adversaire tire aussi des billets. Leurs destinations restent privées, donc la carte publique est votre indice de leurs plans.",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "Pioche : 11 cartes → Pioche : 11 cartes. À la fin, chaque billet de destination complété ajoute ses points et chaque billet non complété les retranche. Ce coup donnera la victoire à P2. Score final : 24 – 28."
       },
       "client_strings": {
         "card_black": "Noir",
@@ -6559,7 +6563,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "टिकटों और अंक मार्गों पर शहरों को जोड़े. सिर्फ गंतव्यों को ही रखिए जो आप वास्तव में शामिल हो सकते हैं.",
         "Draw destination tickets to look for routes that might share track.": "रास्ते देखने के लिए गंतव्य टिकट आरेखित करें जो ट्रैक को साझा कर सकते हैं.",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "दो टिकटों को रखे रहें ।",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "विरोधी टिकट भी खींच लेते हैं ।"
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "विरोधी टिकट भी खींच लेते हैं ।",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "डेक: 11 कार्ड → डेक: 11 कार्ड. अंत में, प्रत्येक पूरा हुआ गंतव्य टिकट अपने अंक जोड़ता है और प्रत्येक अधूरा टिकट अपने अंक घटाता है। इस चाल से P2 जीतेंगे। अंतिम स्कोर 24 – 28 होगा।"
       },
       "client_strings": {
         "card_black": "काला",
@@ -6671,7 +6676,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Conecte as cidades nos seus bilhetes e marque rotas. Mantenha apenas destinos que você pode participar realistamente.",
         "Draw destination tickets to look for routes that might share track.": "Desenhe bilhetes de destino para procurar rotas que possam compartilhar a pista.",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Manter dois tickets. Cada par retido torna-se uma oportunidade de pontuação, mas os tickets inacabados custam pontos.",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "O adversário também tira bilhetes. Os destinos permanecem privados, por isso o mapa público é a sua pista para os seus planos."
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "O adversário também tira bilhetes. Os destinos permanecem privados, por isso o mapa público é a sua pista para os seus planos.",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "Baralho: 11 cartas → Baralho: 11 cartas. No final, cada bilhete de destino concluído soma seus pontos e cada bilhete não concluído subtrai seus pontos. Esta jogada dará a vitória a P2. Placar final: 24 – 28."
       },
       "client_strings": {
         "card_black": "Preto",
@@ -6783,7 +6789,8 @@
         "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "将城市连接到票上 并分数路线 只能保留目的地",
         "Draw destination tickets to look for routes that might share track.": "绘制目的地机票, 寻找可能共享路径 。",
         "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "保留两张票,每张留任的一对成为打分的机会,但未完成的票价点。",
-        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "对手也画票,他们的目的地是私密的 所以公共地图是你们计划线索"
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "对手也画票,他们的目的地是私密的 所以公共地图是你们计划线索",
+        "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28.": "牌堆：11 张牌 → 牌堆：11 张牌. 结束时，每张完成的目的地车票加上相应分数，每张未完成的车票减去相应分数。 这一步将让 P2 获胜。 最终比分为 24 – 28。"
       },
       "client_strings": {
         "card_black": "黑色",
@@ -6889,13 +6896,28 @@
         "text": "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join."
       },
       {
-        "text": "Draw destination tickets to look for routes that might share track.",
         "move": {
           "action": "tickets"
-        }
+        },
+        "text": "Draw destination tickets to look for routes that might share track."
       },
       {
-        "text": "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.",
+        "move": {
+          "action": "keep",
+          "keep": [
+            0,
+            1
+          ]
+        },
+        "text": "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points."
+      },
+      {
+        "move": {
+          "action": "tickets"
+        },
+        "text": "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans."
+      },
+      {
         "move": {
           "action": "keep",
           "keep": [
@@ -6905,10 +6927,336 @@
         }
       },
       {
-        "text": "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.",
         "move": {
           "action": "tickets"
         }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "keep": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "tickets"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "keep": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 4,
+          "color": 4
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 7,
+          "color": 7
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 5,
+          "color": 2
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 6,
+          "color": 6
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 10,
+          "color": 5
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 9,
+          "color": 1
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 2,
+          "color": 3
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 11,
+          "color": 3,
+          "extra": 0
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 1,
+          "color": 0
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 0,
+          "color": 1
+        }
+      },
+      {
+        "move": {
+          "action": "claim",
+          "route": 3,
+          "color": 5
+        }
+      },
+      {
+        "move": {
+          "action": "draw",
+          "picks": [
+            -1,
+            -1
+          ]
+        },
+        "text": "Deck: 11 cards → Deck: 11 cards. At the end, each completed destination ticket adds its points and each uncompleted ticket subtracts its points. This move will give P2 the win. Final score: 24 – 28."
       }
     ]
   }

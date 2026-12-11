@@ -456,10 +456,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "Jugador 1 · Añadir 1. Comience en uno. Si usted puede terminar las vueltas futuras a cuatro y siete, el otro jugador no puede llegar a diez primero.",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "Jugador 2 · Añadir 2. Sumando dos se eleva a tres, justo debajo del siguiente objetivo útil.",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "Jugador 1 · Añadir 1. Añada uno para reclamar cuatro. Sea lo que sea que el oponente añada, uno o dos, puede completar el siguiente grupo de tres.",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "Jugador 2 · Añadir 2. El oponente elige dos, elevando el total a seis.",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "Jugador 1 · Añadir 1. Añadir uno a siete. A partir de aquí una respuesta de uno o dos siempre deja diez al alcance de la mano.",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "Jugador 2 · Añadir 2. Sumando dos trae el contador a nueve, pero no puede terminar el juego.",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "Jugador 1 · Añadir 1. Uno más alcanza diez. Planeando alrededor de uno, cuatro y siete dio al primer jugador el movimiento final."
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "Añadir uno para llevar el total compartido a diez. Alcanzar diez ganará inmediatamente. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -486,10 +483,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "Joueur 1 · Ajouter 1. Commencez à un. Si vous pouvez terminer les tours futurs à quatre et sept, l'autre joueur ne peut pas atteindre dix premiers.",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "Joueur 2 · Ajouter 2. L'ajout de deux amène le total à trois, juste en dessous de la prochaine cible utile.",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "Joueur 1 · Ajouter 1. Ajoutez un pour réclamer quatre. Quoi que l'adversaire ajoute, un ou deux, vous pouvez compléter le prochain groupe de trois.",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "Joueur 2 · Ajouter 2. L'adversaire en choisit deux, portant le total à six.",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "Joueur 1 · Ajouter 1. Ajouter un pour laisser sept. D'ici une réponse d'un ou deux laisse toujours dix à portée de main.",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "Joueur 2 · Ajouter 2. L'ajout de deux amène le compteur à neuf, mais ne peut pas terminer le jeu.",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "Joueur 1 · Ajouter 1. Une autre a atteint dix. La planification autour d'un, quatre et sept a donné au premier joueur le dernier coup."
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "Ajouter un pour prendre le total partagé à dix. Atteindre dix gagnera immédiatement. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -516,10 +510,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "Spieler 1 · 1 hinzufügen. Starten Sie bei einem. Wenn Sie die zukünftigen Runden mit vier und sieben beenden können, kann der andere Spieler nicht zehn zuerst erreichen.",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "Spieler 2 · 2 hinzufügen. Zwei addieren bringt die Summe auf drei, knapp unter dem nächsten nützlichen Ziel.",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "Spieler 1 · 1 hinzufügen. Fügen Sie eine zu Anspruch vier. Was der Gegner fügt, ein oder zwei, können Sie die nächste Gruppe von drei abzuschließen.",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "Spieler 2 · 2 hinzufügen. Der Gegner wählt zwei, die Summe auf sechs erhöhen.",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "Spieler 1 · 1 hinzufügen. Fügen Sie eine zu verlassen sieben. Von hier aus eine Antwort von ein oder zwei immer zehn Blätter in Reichweite.",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "Spieler 2 · 2 hinzufügen. Zwei Punkte bringen den Zähler auf neun, können aber das Spiel nicht beenden.",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "Spieler 1 · 1 hinzufügen. Ein weiterer erreicht zehn. Planung um eins, vier und sieben gab dem ersten Spieler den letzten Zug."
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "Fügen Sie eine, um die gemeinsame Summe auf zehn. Erreichen zehn wird sofort gewinnen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -546,10 +537,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "Jogador 1 · Adicionar 1. Comece em um. Se você pode terminar as voltas futuras em quatro e sete, o outro jogador não pode alcançar dez primeiro.",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "Jogador 2 · Adicionar 2. A adição de dois traz o total para três, logo abaixo do próximo alvo útil.",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "Jogador 1 · Adicionar 1. Adicione um para reclamar quatro. Seja lá o que o adversário adiciona, um ou dois, você pode completar o próximo grupo de três.",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "Jogador 2 · Adicionar 2. O oponente escolhe dois, elevando o total para seis.",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "Jogador 1 · Adicionar 1. Adicione um para deixar sete. A partir daqui uma resposta de um ou dois deixa sempre dez ao alcance.",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "Jogador 2 · Adicionar 2. Adição de dois traz o contador para nove, mas não pode terminar o jogo.",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "Jogador 1 · Adicionar 1. Mais um atinge dez. Planejar em torno de um, quatro e sete deu ao primeiro jogador o movimento final."
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "Adicione um para levar o total compartilhado para dez. Alcançando dez vai ganhar imediatamente. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -576,10 +564,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "玩家 1 · 增加 1 个. 开始于一。 如果您可以结束未来四和七的转折, 另一个玩家不能先达到十。",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "玩家 2 · 增加 2 个. 加二使总数达到3,仅低于下一个有用目标。",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "玩家 1 · 增加 1 个. 加上一个,再加四个,不管对手加一个或两个,你可以完成下一个三组。",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "玩家 2 · 增加 2 个. 对手选择了两个, 使总数增加到6个。",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "玩家 1 · 增加 1 个. 加一个到7,从这里,一到二个答复 总是有10个可以找到",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "玩家 2 · 增加 2 个. 加二让反面为九,但无法完成游戏。",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "玩家 1 · 增加 1 个. 计划一、四、七 给第一个球员最后一击"
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "加上一个,共享总数将增加到10。 达到10将马上赢。 玩家1将赢。"
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -606,10 +591,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "खिलाड़ी 1 · 1 जोड़ें. एक से शुरू कीजिए ।",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "खिलाड़ी 2 · 2 जोड़ें. दो जोड़ते हुए कुल तीन को, सिर्फ अगले उपयोगी लक्ष्य के नीचे.",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "खिलाड़ी 1 · 1 जोड़ें. विरोधी चाहे जो भी आगे बढ़ें, आप अगले तीन समूह के अगले समूह को पूरा कर सकते हैं ।",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "खिलाड़ी 2 · 2 जोड़ें. विरोधी दो चुनता है, कुल 6 को जन्म देता है.",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "खिलाड़ी 1 · 1 जोड़ें. 7 में से एक को यहाँ से एक या दो जवाब में हमेशा दस पत्ते तक पहुँचते हैं ।",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "खिलाड़ी 2 · 2 जोड़ें. दो जोड़ते हुए नौ में से नौ को लाता है, लेकिन खेल खत्म नहीं कर सकता.",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "खिलाड़ी 1 · 1 जोड़ें. एक और दस तक पहुँच जाता है. एक पर प्लानिंग, चार और सात ने पहली चाल ली."
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "साझा को 10 में लेने के लिए एक जोड़िए. दस तक पहुँचने पर दस प्राप्त करना तत्काल जीते. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -636,10 +618,7 @@
         "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.": "اللاعب 1 · أضف 1. ابدأ من واحد. إذا كان بإمكانك إنهاء المنعطفات المستقبلية في الرابعة والسابعة ، فلن يتمكن اللاعب الآخر من الوصول إلى عشرة أولاً.",
         "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.": "اللاعب 2 · أضف 2. جمع اثنين يجعل المجموع ثلاثة، أقل بقليل من الهدف المفيد التالي.",
         "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.": "اللاعب 1 · أضف 1. أضف واحد للمطالبة بأربعة. مهما كان الخصم يضيف ، واحد أو اثنين ، يمكنك إكمال المجموعة التالية من ثلاثة.",
-        "Player 2 · Add 2. The opponent chooses two, raising the total to six.": "اللاعب 2 · أضف 2. يختار الخصم اثنين ، مما يرفع المجموع إلى ستة.",
-        "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.": "اللاعب 1 · أضف 1. من هنا، جواب واحد أو اثنين دائماً ما يترك عشرة في متناول اليد",
-        "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.": "اللاعب 2 · أضف 2. إضافة اثنين يجلب العداد إلى تسعة ، ولكن لا يمكن إنهاء المباراة.",
-        "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.": "اللاعب 1 · أضف 1. واحد أكثر يصل إلى عشرة. التخطيط حوالي واحد وأربعة وسبعة أعطى اللاعب الأول الخطوة النهائية."
+        "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win.": "أضف واحدًا إلى المجموع المشترك إلى عشرة. الوصول إلى عشرة سيفوز على الفور. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Dragonimo",
@@ -662,46 +641,43 @@
         "text": "The player who reaches ten or more wins."
       },
       {
-        "text": "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first.",
         "move": {
           "add": 1
-        }
+        },
+        "text": "Player 1 · Add 1. Start at one. If you can end future turns at four and seven, the other player cannot reach ten first."
       },
       {
-        "text": "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target.",
+        "move": {
+          "add": 2
+        },
+        "text": "Player 2 · Add 2. Adding two brings the total to three, just below the next useful target."
+      },
+      {
+        "move": {
+          "add": 1
+        },
+        "text": "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three."
+      },
+      {
         "move": {
           "add": 2
         }
       },
       {
-        "text": "Player 1 · Add 1. Add one to claim four. Whatever the opponent adds, one or two, you can complete the next group of three.",
         "move": {
           "add": 1
         }
       },
       {
-        "text": "Player 2 · Add 2. The opponent chooses two, raising the total to six.",
         "move": {
           "add": 2
         }
       },
       {
-        "text": "Player 1 · Add 1. Add one to leave seven. From here a reply of one or two always leaves ten within reach.",
         "move": {
           "add": 1
-        }
-      },
-      {
-        "text": "Player 2 · Add 2. Adding two brings the counter to nine, but cannot finish the game.",
-        "move": {
-          "add": 2
-        }
-      },
-      {
-        "text": "Player 1 · Add 1. One more reaches ten. Planning around one, four and seven gave the first player the final move.",
-        "move": {
-          "add": 1
-        }
+        },
+        "text": "Add one to take the shared total to ten. Reaching ten will win immediately. Player 1 will win."
       }
     ]
   }

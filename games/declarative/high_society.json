@@ -1562,7 +1562,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "زايد ببطاقات المال للحصول على الرفاهية والمكانة أو لتجنب العار. تنتهي اللعبة بالبطاقة الخضراء الرابعة. يُستبعد الأفقر ويفوز من تبقى وله أعلى مكانة.",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "شراء الكماليات للهيبة ، ولكن تجنب الانتهاء بأقل المال. هذا اللاعب لا يمكن أن يفوز.",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "يفتح مع ملاحظة صغيرة. عرض منخفض يحافظ على الرفاهية في متناول اليد مع الحفاظ على النقد للمزادات اللاحقة.",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "الملاحظة التالية تتفوق على العرض الافتتاحي. البقاء في المزاد الآن يجب أن يكون يستحق النفقات الإضافية."
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "الملاحظة التالية تتفوق على العرض الافتتاحي. البقاء في المزاد الآن يجب أن يكون يستحق النفقات الإضافية.",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "زد العرض بأوراق نقدية أخرى للبقاء في المزاد، فيتبقى مال أقل للمعروضات التالية.",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "مرر. البطاقة الخضراء الرابعة ستنهي المزاد. لاعبين اثنين لم يبق لديهم المال وسيتم القضاء عليها. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -1613,7 +1615,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Biete mit Geldkarten auf Luxus und Prestige oder um eine Schande zu vermeiden. Die vierte grüne Karte beendet das Spiel. Die Ärmsten scheiden aus. Der höchste verbleibende Status gewinnt.",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "Kaufen Sie Luxus für Prestige, aber vermeiden Sie das Ende mit dem geringsten Geld. Dieser Spieler kann nicht gewinnen.",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "Mit einer kleinen Note geöffnet. Ein niedriges Gebot hält den Luxus in Reichweite und bewahrt Bargeld für spätere Auktionen.",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "Der nächste Hinweis schlägt das Eröffnungsgebot. Der Aufenthalt in der Auktion muss jetzt die zusätzlichen Kosten wert sein."
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "Der nächste Hinweis schlägt das Eröffnungsgebot. Der Aufenthalt in der Auktion muss jetzt die zusätzlichen Kosten wert sein.",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "Erhöhe mit weiteren Scheinen, um im Rennen zu bleiben. Für spätere Lose bleibt dann weniger Geld.",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "Passen. Die vierte grüne Karte beendet die Auktion. Zwei Spieler haben kein Geld mehr und werden eliminiert. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -1664,7 +1668,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Puja con cartas de dinero por lujo y prestigio o para evitar la desgracia. La cuarta carta verde termina la partida. Se elimina a los más pobres. Gana el mayor estatus entre los demás.",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "Compra lujos por prestigio, pero evita terminar con el menor dinero. Ese jugador no puede ganar.",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "Abrir con una pequeña nota. Una oferta baja mantiene el lujo al alcance de la mano mientras conserva dinero en efectivo para subastas posteriores.",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "La siguiente nota supera la oferta de apertura. Permanecer en la subasta ahora tiene que valer la pena el gasto adicional."
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "La siguiente nota supera la oferta de apertura. Permanecer en la subasta ahora tiene que valer la pena el gasto adicional.",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "Sube la oferta con más billetes para seguir en la subasta, aunque quedará menos dinero para otros lotes.",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "Pasar. La cuarta tarjeta verde terminará la subasta. Dos jugadores no tienen dinero y serán eliminados. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -1715,7 +1721,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Enchérissez avec vos cartes d’argent pour le luxe et le prestige ou pour éviter la disgrâce. La quatrième carte verte met fin à la partie. Les plus pauvres sont éliminés. Le meilleur statut restant gagne.",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "Achetez des luxes pour le prestige, mais évitez de finir avec le moins d'argent. Ce joueur ne peut pas gagner.",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "Ouvert avec une petite note. Une offre basse garde le luxe à portée de main tout en préservant l'argent pour les enchères ultérieures.",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "La note suivante bat l'offre d'ouverture. Rester dans les enchères doit maintenant valoir la dépense supplémentaire."
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "La note suivante bat l'offre d'ouverture. Rester dans les enchères doit maintenant valoir la dépense supplémentaire.",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "Ajoutez des billets pour rester dans l’enchère, au prix de moins d’argent pour les lots suivants.",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "Passer. La quatrième carte verte mettra fin aux enchères. Deux joueurs n'ont plus d'argent et seront éliminés. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -1766,7 +1774,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "विलास और प्रतिष्ठा के लिए धन के पत्तों से बोली लगाएँ या अपमान से बचें। चौथे हरे पत्ते पर खेल समाप्त होता है। सबसे कम धन वाले बाहर होते हैं। बाकी में सर्वोच्च प्रतिष्ठा जीतती है।",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "मगर यह खिलाड़ी अपने मालिक की नज़रों में कम - से - कम पैसे से नहीं बच सकता ।",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "कम से कम इस बात को ध्यान में रखते हुए कि बाद में सुख - विलास के लिए पैसा ही सीमित रखें ।",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "अब तक, इस बात पर ध्यान देना ज़रूरी है कि आप खर्चे के लायक हैं ।"
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "अब तक, इस बात पर ध्यान देना ज़रूरी है कि आप खर्चे के लायक हैं ।",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "और नोट लगाकर बोली बढ़ाएँ ताकि नीलामी में बने रहें। आगे के लिए कम पैसा बचेगा।",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "पास. चौथा हरा पत्ता, अविभ्यता को समाप्त करेगा । इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -1817,7 +1827,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Licita com cartas de dinheiro por luxo e prestígio ou para evitar desgraças. A quarta carta verde termina o jogo. Os mais pobres são eliminados. Vence quem tiver mais prestígio entre os restantes.",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "Compre luxos de prestígio, mas evite terminar com o menor dinheiro.",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "Aberto com uma pequena nota. Uma oferta baixa mantém o luxo ao alcance, preservando o dinheiro para leilões posteriores.",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "A próxima nota bate a oferta inicial. Manter-se no leilão agora tem que valer a despesa extra."
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "A próxima nota bate a oferta inicial. Manter-se no leilão agora tem que valer a despesa extra.",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "Aumente a oferta com mais notas para continuar no leilão, deixando menos dinheiro para lotes futuros.",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "Passar. O quarto cartão verde vai terminar o leilão. Dois jogadores não têm dinheiro e será eliminado. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -1868,7 +1880,9 @@
         "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "用金钱牌竞拍奢侈品和声望，或出价躲避耻辱牌。第四张绿牌出现时结束。剩余金钱最少者淘汰，其余人中地位最高者获胜。",
         "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win.": "买奢侈品是为了威望,但避免用最少的钱来结束比赛。这个玩家不能赢。",
         "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.": "低价可以让奢侈品在日后拍卖时保留现金。",
-        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "下一张注比开标要好。 留在拍卖场现在必须值得额外开支。"
+        "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.": "下一张注比开标要好。 留在拍卖场现在必须值得额外开支。",
+        "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots.": "加更多纸币抬价可以继续竞拍，但留给以后拍品的钱会减少。",
+        "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win.": "退出竞拍. 第四张绿卡将结束拍卖,两场比赛没有钱了, 将会被淘汰。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2030,16 +2044,173 @@
         "text": "Buy luxuries for prestige, but avoid finishing with the least money. That player cannot win."
       },
       {
-        "text": "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions.",
+        "move": {
+          "bid": 1
+        },
+        "text": "Open with a small note. A low bid keeps the luxury in reach while preserving cash for later auctions."
+      },
+      {
+        "move": {
+          "bid": 2
+        },
+        "text": "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense."
+      },
+      {
+        "move": {
+          "bid": 543
+        },
+        "text": "Raise the offer with more notes to stay in the auction, while leaving less cash for later lots."
+      },
+      {
+        "move": {
+          "bid": 462
+        }
+      },
+      {
+        "move": {
+          "bid": 1012
+        }
+      },
+      {
+        "move": {
+          "bid": 1472
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1032
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1960
+        }
+      },
+      {
+        "move": {
+          "bid": 2040
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "The next note beats the opening bid. Staying in the auction now has to be worth the extra expense.",
         "move": {
-          "bid": 2
+          "pass": true
         }
+      },
+      {
+        "move": {
+          "bid": 1930
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 117
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "discard": 10
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Pass. The fourth green card will end the auction. Two players have no money left and will be eliminated. This move will give P1 the win."
       }
     ]
   }

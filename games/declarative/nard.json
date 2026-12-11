@@ -3112,7 +3112,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "أحضر جميع الداما الخمسة عشر إلى المنزل وحملهم. يمكن ضرب الداما الوحيد ، لذلك يمكن أن تأتي السرعة على حساب السلامة.",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "أنفقي الإثنان للانتقال من النقطة 19 إلى 21، وبقي موت واحد ليستخدم",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "أنفق واحد على نفس المدقق للوصول إلى اثنين وعشرين. تقدمت بسرعة ولكن يجلس هناك وحده.",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "يستخدم الخصم اثنين من أربعة وعشرين لضرب المدقق الوحيد في اثنين وعشرين. يجب أن يعود المدقق الضارب من البار."
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "يستخدم الخصم اثنين من أربعة وعشرين لضرب المدقق الوحيد في اثنين وعشرين. يجب أن يعود المدقق الضارب من البار.",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "قطعة عند 20 → 20→19 [1]. هذه هي الحركة رقم 360، الحد الأقصى للمباراة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "bar_word": "الحاجز",
@@ -3151,7 +3152,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Bringt alle 15 Dame nach Hause und gebt sie ab. Ein einzelner Dame kann getroffen werden, so dass Geschwindigkeit auf Kosten der Sicherheit kommen kann.",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Verbringen Sie die beiden, um von Punkt neunzehn auf einundzwanzig zu bewegen.",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Verbringen Sie das eine auf dem gleichen Checker zu erreichen zweiundzwanzig. Es hat sich schnell weiterentwickelt, aber sitzt dort allein.",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "Der Gegner benutzt zwei von vierundzwanzig, um den Einzelchecker auf zweiundzwanzig zu treffen. Der Trefferchecker muss von der Bar zurückkehren."
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "Der Gegner benutzt zwei von vierundzwanzig, um den Einzelchecker auf zweiundzwanzig zu treffen. Der Trefferchecker muss von der Bar zurückkehren.",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "Stein auf 20 → 20→19 [1]. Das ist Zug 360, die Zuggrenze für diese Partie. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "bar_word": "Bar",
@@ -3190,7 +3192,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Lleva a las quince damas a casa y quítatelas. Una sola puede ser golpeada, así que la velocidad puede llegar a costa de la seguridad.",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Gasta los dos para pasar del punto diecinueve a veintiuno.",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Gasta el uno en la misma chequera para alcanzar veintidós. Ha avanzado rápidamente pero está sentado allí solo.",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "El oponente utiliza un dos de veinticuatro para golpear el solitario de la verificación en veintidós. El hit checker debe volver de la barra."
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "El oponente utiliza un dos de veinticuatro para golpear el solitario de la verificación en veintidós. El hit checker debe volver de la barra.",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "Ficha en 20 → 20→19 [1]. Esta es la jugada 360, el límite de la partida. La partida terminará en empate."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -3229,7 +3232,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Un seul caissier peut être touché, donc la vitesse peut venir au prix de la sécurité.",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Dépensez les deux pour passer du point 19 à 21 et il reste un mort à utiliser.",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Dépensez celui sur le même checker pour atteindre vingt-deux. Il a progressé rapidement mais est assis là seul.",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "L'adversaire utilise un deux de vingt-quatre pour frapper le seul cocker sur vingt-deux. Le cocker doit revenir de la barre."
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "L'adversaire utilise un deux de vingt-quatre pour frapper le seul cocker sur vingt-deux. Le cocker doit revenir de la barre.",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "Pion sur 20 → 20→19 [1]. Ce sera le coup 360, la limite prévue pour la partie. La partie se terminera par un match nul."
       },
       "client_strings": {
         "bar_word": "barre",
@@ -3268,7 +3272,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "एक अकेला चेक चेकर मारा जा सकता है, तो गति सुरक्षा की कीमत पर आ सकती है.",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "अब तक के दो भाग को उसपर निर्भर करें. एक मर जाता है उपयोग करने के लिए.",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "एक ही चेक में दो भाग तक पहुँचने के लिए खर्च करे. यह जल्दी बढ़ गया है लेकिन अकेले बैठे हैं.",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "विरोधी 24 से एक दो का उपयोग करके उसे दो बार मारा. हिट चेक चेकर से वापस जाना चाहिए."
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "विरोधी 24 से एक दो का उपयोग करके उसे दो बार मारा. हिट चेक चेकर से वापस जाना चाहिए.",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "20 पर गोटा → 20→19 [1]. यह चाल संख्या 360 होगी, जो खेल की चाल-सीमा है। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "bar_word": "बार",
@@ -3307,7 +3312,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Traga os quinze damas para casa e agüente-os. Um dama solitário pode ser atingido, para que a velocidade possa vir ao custo da segurança.",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Passa os dois para passar do ponto 19 para 21.",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Gaste o um no mesmo dama para atingir vinte e dois. Ele avança rapidamente, mas está sentado lá sozinho.",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "O oponente usa um dois de vinte e quatro para bater o solitário da verificação em vinte e dois. O batedor deve voltar da barra."
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "O oponente usa um dois de vinte e quatro para bater o solitário da verificação em vinte e dois. O batedor deve voltar da barra.",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "Peça em 20 → 20→19 [1]. Esta é a jogada 360, o limite da partida. A partida terminará empatada."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -3346,7 +3352,8 @@
         "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "15个棋手都带回家,然后把它们都打下来。单打棋手可以被击中,这样速度可以以安全为代价。",
         "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "花两块从十九点到二十一点,一个死一个还用",
         "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "在同一张支票上花一块钱, 才能达到22。 它已经快速前进, 却独自坐在那。",
-        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "对手用24的2打22打单打单打单打,打对打必须从酒吧回来"
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "对手用24的2打22打单打单打单打,打对打必须从酒吧回来",
+        "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw.": "20上的棋子 → 20→19 [1]. 这是第 360 步，达到对局步数上限。 对局将以平局结束。"
       },
       "client_strings": {
         "bar_word": "栏",
@@ -3382,7 +3389,93 @@
         "text": "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety."
       },
       {
-        "text": "Spend the two to move from point nineteen to twenty-one. One die remains to use.",
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        },
+        "text": "Spend the two to move from point nineteen to twenty-one. One die remains to use."
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        },
+        "text": "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone."
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        },
+        "text": "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar."
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
         "move": {
           "from": 18,
           "to": 20,
@@ -3390,7 +3483,6 @@
         }
       },
       {
-        "text": "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.",
         "move": {
           "from": 20,
           "to": 21,
@@ -3398,12 +3490,2427 @@
         }
       },
       {
-        "text": "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.",
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
         "move": {
           "from": 0,
           "to": 2,
           "die": 2
         }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        },
+        "text": "Checker at 20 → 20→19 [1]. This is move 360, the game's move limit. The game will end in a draw."
       }
     ]
   }

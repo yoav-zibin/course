@@ -820,7 +820,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "هزيمة الأعداء كفريق واحد قبل أن يطغى الضرر عليك.",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "اللاعب 1 · هجوم (+1–2 تقدم)\nهجوم لإضافة التقدم ضد العدو. كل هجوم يساعد كل لاعب نحو الهدف المشترك.",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "اللاعب 2 · هجوم (+1–2 تقدم)\nهجوم ثان يقرب الحزب من أقرب ، لكن الطرف غير المحمي يمكن أن يتضرر.",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "اللاعب 1 · رفع الدروع (+2)\nرفع الدروع لامتصاص الضرر. يمكن أن يحافظ التقدم والحماية على استمرار الحزب بأكمله في اللعب."
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "اللاعب 1 · رفع الدروع (+2)\nرفع الدروع لامتصاص الضرر. يمكن أن يحافظ التقدم والحماية على استمرار الحزب بأكمله في اللعب.",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "اللاعب 1 · هجوم (+1–2 تقدم)\nسيحقق الفريق هدفه المشترك بهذه الحركة. سيفوز اللاعبون 1 و2 معًا."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -860,7 +861,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "Besiege die Feinde als Team, bevor ihr Schaden dich überwältigt.",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Spieler 1 · Angreifen (+1–2 Fortschritt)\nAngriff, um Fortschritt gegen den Feind hinzuzufügen. Jeder Angriff hilft jedem Spieler, das gemeinsame Ziel zu erreichen.",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Spieler 2 · Angreifen (+1–2 Fortschritt)\nEin zweiter Angriff bringt die Partei näher, aber eine ungeschützte Partei kann Schaden anrichten.",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Spieler 1 · Schilde heben (+2)\nSchilde aufheben, um Schäden aufzunehmen. Fortschritt und Schutz abgleichen können die ganze Party im Spiel halten."
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Spieler 1 · Schilde heben (+2)\nSchilde aufheben, um Schäden aufzunehmen. Fortschritt und Schutz abgleichen können die ganze Party im Spiel halten.",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Spieler 1 · Angreifen (+1–2 Fortschritt)\nDas Team wird damit sein gemeinsames Ziel erreichen. Die Spieler 1 und 2 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -900,7 +902,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "Derrota a los enemigos como equipo antes de que su daño te abrume.",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Jugador 1 · Atacar (+1–2 de progreso)\nAtaque para añadir progreso contra el enemigo. Cada ataque ayuda a cada jugador hacia la meta compartida.",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Jugador 2 · Atacar (+1–2 de progreso)\nUn segundo ataque acerca al partido, pero un partido desprotegido puede recibir daños.",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Jugador 1 · Alzar escudos (+2)\nLevantar escudos para absorber daños. Alternar el progreso y la protección puede mantener a todo el partido en juego."
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Jugador 1 · Alzar escudos (+2)\nLevantar escudos para absorber daños. Alternar el progreso y la protección puede mantener a todo el partido en juego.",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Jugador 1 · Atacar (+1–2 de progreso)\nCon esto el equipo cumplirá su objetivo. Ganarán juntos los jugadores 1 y 2."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -940,7 +943,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "Vaincre les ennemis en équipe avant que leurs dégâts ne vous écrasent.",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Joueur 1 · Attaquer (+1–2 progression)\nAttaque pour ajouter des progrès contre l'ennemi. Chaque attaque aide chaque joueur à atteindre le but commun.",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Joueur 2 · Attaquer (+1–2 progression)\nUne seconde attaque rapproche le parti, mais un parti non protégé peut endommager.",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Joueur 1 · Lever les boucliers (+2)\nÉlever les boucliers pour absorber les dommages. Alterner le progrès et la protection peut maintenir toute la partie en jeu."
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Joueur 1 · Lever les boucliers (+2)\nÉlever les boucliers pour absorber les dommages. Alterner le progrès et la protection peut maintenir toute la partie en jeu.",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Joueur 1 · Attaquer (+1–2 progression)\nL’équipe atteindra ainsi son objectif commun. Les joueurs 1 et 2 gagneront ensemble."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -980,7 +984,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "एक टीम के रूप में दुश्मनों को हराएं, इससे पहले कि उनके नुकसान आप पर विजय प्राप्त करें।",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "खिलाड़ी 1 · हमला (+1–2 प्रगति)\nदुश्मन के खिलाफ आगे बढ़ने के लिए हमला करें। प्रत्येक हमला हर खिलाड़ी को साझा लक्ष्य की ओर मदद करता है।",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "खिलाड़ी 2 · हमला (+1–2 प्रगति)\nदूसरा हमला पार्टी को करीब लाता है, लेकिन एक असुरक्षित पार्टी को नुकसान हो सकता है।",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "खिलाड़ी 1 · ढाल उठाएँ (+2)\nनुकसान को अवशोषित करने के लिए ढाल उठाएं। परिवर्तन प्रगति और संरक्षण पूरे पार्टी को खेल में रख सकते हैं।"
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "खिलाड़ी 1 · ढाल उठाएँ (+2)\nनुकसान को अवशोषित करने के लिए ढाल उठाएं। परिवर्तन प्रगति और संरक्षण पूरे पार्टी को खेल में रख सकते हैं।",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "खिलाड़ी 1 · हमला (+1–2 प्रगति)\nइस चाल से टीम का लक्ष्य पूरा हो जाएगा। खिलाड़ी 1 और 2 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1020,7 +1025,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "Derrote os inimigos como uma equipa antes que os danos o assobran.",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Jogador 1 · Atacar (+1–2 de progresso)\nAtaque para adicionar progresso contra o inimigo. Cada ataque ajuda cada jogador para o objetivo compartilhado.",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Jogador 2 · Atacar (+1–2 de progresso)\nUm segundo ataque aproxima a festa, mas uma parte desprotegida pode sofrer danos.",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Jogador 1 · Erguer escudos (+2)\nLevante escudos para absorver danos. Alternando progresso e proteção pode manter toda a parte em jogo."
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Jogador 1 · Erguer escudos (+2)\nLevante escudos para absorver danos. Alternando progresso e proteção pode manter toda a parte em jogo.",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "Jogador 1 · Atacar (+1–2 de progresso)\nAssim a equipe cumprirá seu objetivo. Os jogadores 1 e 2 vencerão juntos."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1060,7 +1066,8 @@
         "Defeat the enemies as a team before their damage overwhelms you.": "在敌人的破坏压倒你之前 打败敌人",
         "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "玩家 1 · 进攻（进度 +1–2）\n攻击是为了增加对抗敌人的进展。每次攻击都有助于每个参与者实现共同目标。",
         "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "玩家 2 · 进攻（进度 +1–2）\n第二次攻击使当事方更接近,但无保护一方可以造成破坏。",
-        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "玩家 1 · 举盾（+2）\n将防护罩升起以吸收破坏。 不同的进步和保护可以让整个政党都参与其中。"
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "玩家 1 · 举盾（+2）\n将防护罩升起以吸收破坏。 不同的进步和保护可以让整个政党都参与其中。",
+        "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together.": "玩家 1 · 进攻（进度 +1–2）\n这将完成全队的共同目标。 玩家1和2将共同获胜。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1094,8 +1101,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Defeat the enemies as a team before their damage overwhelms you.",
-        "move": null
+        "text": "Defeat the enemies as a team before their damage overwhelms you."
       },
       {
         "text": "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.",
@@ -1114,6 +1120,37 @@
         "move": {
           "defend": 1
         }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "defend": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "move": {
+          "attack": 1
+        },
+        "text": "Player 1 · Attack (+1–2 progress)\nThis will complete the team’s objective. Players 1 and 2 will win together."
       }
     ]
   }

@@ -2893,7 +2893,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Alinee tres piezas para hacer un molino y quitar una pieza contraria. Gana reduciendo o bloqueando al oponente.",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Jugador 1 · Colocar en D2\nColocar en D2 para empezar a construir a lo largo de las líneas marcadas.",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Jugador 2 · Colocar en D1\nEl oponente toma D1, vigilando un punto cercano antes de que se pueda formar un molino.",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Jugador 1 · Colocar en F2\nColoque en F2 junto a la primera pieza. Mire a lo largo de esa línea para el tercer punto necesario para un molino."
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Jugador 1 · Colocar en F2\nColoque en F2 junto a la primera pieza. Mire a lo largo de esa línea para el tercer punto necesario para un molino.",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Colocar en D3\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -2979,7 +2980,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Disposer trois pièces pour faire un moulin et enlever une pièce adverse. Gagnez en réduisant ou en bloquant l'adversaire.",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Joueur 1 · Poser en D2\nPlacez sur D2 pour commencer à construire le long des lignes marquées.",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Joueur 2 · Poser en D1\nL'adversaire prend D1, en train de prendre un point à proximité avant qu'un moulin puisse se former.",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Joueur 1 · Poser en F2\nPlacez sur F2 à côté de la première pièce. Regardez le long de cette ligne pour le troisième point nécessaire pour un moulin."
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Joueur 1 · Poser en F2\nPlacez sur F2 à côté de la première pièce. Regardez le long de cette ligne pour le troisième point nécessaire pour un moulin.",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Poser en D3\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3065,7 +3067,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Drei Stücke aufreihen, um eine Mühle zu machen und ein gegnerisches Stück zu entfernen. Gewinnen Sie, indem Sie den Gegner reduzieren oder blockieren.",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Spieler 1 · Auf D2 setzen\nPlatzieren Sie auf D2, um entlang der markierten Linien zu bauen.",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Spieler 2 · Auf D1 setzen\nDer Gegner nimmt D1, indem er einen nahe gelegenen Punkt herausnimmt, bevor sich eine Mühle bilden kann.",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Spieler 1 · Auf F2 setzen\nPlatzieren Sie auf F2 neben dem ersten Stück. Schauen Sie entlang dieser Linie für den dritten Punkt für eine Mühle benötigt."
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Spieler 1 · Auf F2 setzen\nPlatzieren Sie auf F2 neben dem ersten Stück. Schauen Sie entlang dieser Linie für den dritten Punkt für eine Mühle benötigt.",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Auf D3 setzen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3151,7 +3154,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Alinhar três peças para fazer um moinho e remover uma peça oposta. Ganhar reduzindo ou bloqueando o adversário.",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Jogador 1 · Colocar em D2\nColoque no D2 para começar a construir nas linhas marcadas.",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Jogador 2 · Colocar em D1\nO oponente leva D1, vigiando um ponto próximo antes de um moinho pode se formar.",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Jogador 1 · Colocar em F2\nColoque no F2 ao lado da primeira peça. Olhe ao longo dessa linha para o terceiro ponto necessário para um moinho."
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Jogador 1 · Colocar em F2\nColoque no F2 ao lado da primeira peça. Olhe ao longo dessa linha para o terceiro ponto necessário para um moinho.",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Colocar em D3\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3237,7 +3241,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "排成三队,做一个磨坊,拿掉一个对立的碎片。通过缩小或阻断对手赢得胜利。",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "玩家 1 · 落在 D2\n将按标记线开始构建 。",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "玩家 2 · 落在 D1\n对手取D1,在磨坊形成前 拍下附近一个点",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "玩家 1 · 落在 F2\n放在第一块F2旁边。 沿着这条线看一个磨坊需要的第三点。"
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "玩家 1 · 落在 F2\n放在第一块F2旁边。 沿着这条线看一个磨坊需要的第三点。",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 落在 D3\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3323,7 +3328,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "तीन टुकड़ों को लाइन करें ताकि एक मील बनाया जा सके और विपरीत टुकड़े को हटा दिया जा सके। विजेता को कम या अवरुद्ध करके जीतना।",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "खिलाड़ी 1 · D2 पर रखें\nD2 पर स्थान करें और चिह्नित लाइनों के साथ निर्माण शुरू करें।",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "खिलाड़ी 2 · D1 पर रखें\nविरोधी D1 लेता है, एक मील बनने से पहले निकटतम बिंदु को बाहर निकालता है।",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "खिलाड़ी 1 · F2 पर रखें\nF2 पर पहला टुकड़ा के बगल में रखें। एक मील के लिए आवश्यक तीसरे बिंदु के लिए उस लाइन के साथ देखें।"
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "खिलाड़ी 1 · F2 पर रखें\nF2 पर पहला टुकड़ा के बगल में रखें। एक मील के लिए आवश्यक तीसरे बिंदु के लिए उस लाइन के साथ देखें।",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · D3 पर रखें\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3409,7 +3415,8 @@
         "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "اصطف ثلاث قطع لجعل مطحنة وإزالة قطعة معارضة. الفوز عن طريق الحد من أو منع الخصم.",
         "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "اللاعب 1 · ضعها على D2\nمكان على D2 لبدء البناء على طول الخطوط ملحوظ.",
         "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "اللاعب 2 · ضعها على D1\nالخصم يأخذ D1، ستاكينج خارج نقطة قريبة قبل مطحنة يمكن أن تشكل.",
-        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "اللاعب 1 · ضعها على F2\nضع على F2 بجانب القطعة الأولى. انظر على طول هذا الخط للنقطة الثالثة اللازمة لطاحونة."
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "اللاعب 1 · ضعها على F2\nضع على F2 بجانب القطعة الأولى. انظر على طول هذا الخط للنقطة الثالثة اللازمة لطاحونة.",
+        "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · ضعها على D3\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3675,8 +3682,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.",
-        "move": null
+        "text": "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent."
       },
       {
         "text": "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.",
@@ -3695,6 +3701,119 @@
         "move": {
           "to": 12
         }
+      },
+      {
+        "move": {
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "take": 8
+        }
+      },
+      {
+        "move": {
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "take": 16
+        }
+      },
+      {
+        "move": {
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "take": 9
+        }
+      },
+      {
+        "move": {
+          "to": 21
+        },
+        "text": "Player 2 · Place on D3\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

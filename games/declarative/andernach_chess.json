@@ -297,7 +297,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Jaque mate el rey enemigo. Una pieza de captura cambia de lado a menos que sea un rey.",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Jugador 1 · Seleccionar peón Blancas en e2 → Mover a e4\nWhite avanza el e-pawn dos cuadrados para disputar el centro.",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Jugador 2 · Seleccionar peón Negras en d7 → Mover a d5\nEl negro empuja el p-p al lado, ofreciendo a Blanco una captura diagonal.",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Jugador 1 · Seleccionar peón Blancas en e4 → Capturar en d5 y cambiar de bando\nEl blanco toma el peón en d5. El peón capturado ahora pertenece al negro, por lo que el blanco debe contarlo como un enemigo en la nueva posición."
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Jugador 1 · Seleccionar peón Blancas en e4 → Capturar en d5 y cambiar de bando\nEl blanco toma el peón en d5. El peón capturado ahora pertenece al negro, por lo que el blanco debe contarlo como un enemigo en la nueva posición.",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "Jugador 1 · Seleccionar rey Blancas en f1 → Mover a e2\nEsta jugada repetirá una posición por tercera vez. La partida terminará en empate."
       },
       "client_strings": {
         "white": "Blancas",
@@ -355,7 +356,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Checkmate le roi ennemi. Un morceau de capture change de côté à moins qu'il ne soit un roi.",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Joueur 1 · Choisir pion Blancs en e2 → Aller en e4\nWhite avance le pion électronique deux places pour contester le centre.",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Joueur 2 · Choisir pion Noirs en d7 → Aller en d5\nLe noir pousse le pion-d à côté, offrant à White une capture diagonale.",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Joueur 1 · Choisir pion Blancs en e4 → Prendre en d5 et changer de camp\nWhite prend le pion sur d5. Le pion de capture appartient maintenant à Black, donc White doit le compter comme un ennemi dans la nouvelle position."
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Joueur 1 · Choisir pion Blancs en e4 → Prendre en d5 et changer de camp\nWhite prend le pion sur d5. Le pion de capture appartient maintenant à Black, donc White doit le compter comme un ennemi dans la nouvelle position.",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "Joueur 1 · Choisir roi Blancs en f1 → Aller en e2\nCe coup fera apparaître la même position pour la troisième fois. La partie se terminera par un match nul."
       },
       "client_strings": {
         "white": "Blancs",
@@ -413,7 +415,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Schachmat der feindliche König. Ein Fangstück ändert Seiten, es sei denn, es ist ein König.",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Spieler 1 · Weiß: Bauer auf e2 wählen → Nach e4 ziehen\nWhite bringt die E-Pawn zwei Quadrate, um das Zentrum zu konkurrieren.",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Spieler 2 · Schwarz: Bauer auf d7 wählen → Nach d5 ziehen\nSchwarz schiebt die d-pawn daneben und bietet White eine diagonale Erfassung.",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Spieler 1 · Weiß: Bauer auf e4 wählen → Auf d5 schlagen und die Farbe wechseln\nWeiß nimmt die Spielfigur auf d5. Die Spielfigur gehört jetzt zu Schwarz, so dass White sie als Feind in der neuen Position zählen muss."
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Spieler 1 · Weiß: Bauer auf e4 wählen → Auf d5 schlagen und die Farbe wechseln\nWeiß nimmt die Spielfigur auf d5. Die Spielfigur gehört jetzt zu Schwarz, so dass White sie als Feind in der neuen Position zählen muss.",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "Spieler 1 · Weiß: König auf f1 wählen → Nach e2 ziehen\nNach diesem Zug wird dieselbe Stellung zum dritten Mal auftreten. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "white": "Weiß",
@@ -471,7 +474,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Checkmate o rei inimigo. Uma peça capturadora muda de lado a menos que seja um rei.",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Jogador 1 · Escolher peão Brancas em e2 → Mover para e4\nWhite avança os dois quadrados e-pawn para contestar o centro.",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Jogador 2 · Escolher peão Pretas em d7 → Mover para d5\nPreto empurra o peão d ao lado dele, oferecendo White uma captura diagonal.",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Jogador 1 · Escolher peão Brancas em e4 → Capturar em d5 e mudar de lado\nWhite pega no peão em D5. O peão capturador agora pertence a Black, então White deve contá-lo como um inimigo na nova posição."
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Jogador 1 · Escolher peão Brancas em e4 → Capturar em d5 e mudar de lado\nWhite pega no peão em D5. O peão capturador agora pertence a Black, então White deve contá-lo como um inimigo na nova posição.",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "Jogador 1 · Escolher rei Brancas em f1 → Mover para e2\nEsta jogada repetirá uma posição pela terceira vez. A partida terminará empatada."
       },
       "client_strings": {
         "white": "Brancas",
@@ -529,7 +533,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "将敌人的国王关起来捕捉的碎片会改变两面 除非它是国王",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "玩家 1 · 选择 e2 的白方兵 → 走到 e4\n白种人推进电子手关两方格 来竞争中心",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "玩家 2 · 选择 d7 的黑方兵 → 走到 d5\n黑手推着大腿 给白手拿对角捕捉",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "玩家 1 · 选择 e4 的白方兵 → 在d5吃子并转换阵营\n白方拿下D5的当子捕捉的棋子现在属于黑手党 所以白仔必须算作新位置上的敌人"
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "玩家 1 · 选择 e4 的白方兵 → 在d5吃子并转换阵营\n白方拿下D5的当子捕捉的棋子现在属于黑手党 所以白仔必须算作新位置上的敌人",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "玩家 1 · 选择 f1 的白方王 → 走到 e2\n这一步将让同一局面第三次出现。 这局将以平局结束。"
       },
       "client_strings": {
         "white": "白方",
@@ -587,7 +592,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "दुश्मन के राजा की जांच करें। एक पकड़ने वाला टुकड़ा पक्षों को बदलता है, जब तक कि यह एक राजा नहीं है।",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "खिलाड़ी 1 · e2 पर सफ़ेद प्यादा चुनें → e4 तक चलें\nसफेद केंद्र को प्रतिस्पर्धा करने के लिए ई-पाउंड दो वर्गों को आगे बढ़ाता है।",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "खिलाड़ी 2 · d7 पर काला प्यादा चुनें → d5 तक चलें\nब्लैक इसके बगल में डी-पाउन को धक्का देता है, व्हाइट को एक डायगॉनल पकड़ प्रदान करता है।",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "खिलाड़ी 1 · e4 पर सफ़ेद प्यादा चुनें → d5 पर मारें और पक्ष बदलें\nसफेद डी 5 पर पाउंड लेता है। पकड़ने वाला पाउंड अब काले के स्वामित्व में है, इसलिए व्हाइट को इसे नई स्थिति में एक दुश्मन के रूप में गिनना होगा।"
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "खिलाड़ी 1 · e4 पर सफ़ेद प्यादा चुनें → d5 पर मारें और पक्ष बदलें\nसफेद डी 5 पर पाउंड लेता है। पकड़ने वाला पाउंड अब काले के स्वामित्व में है, इसलिए व्हाइट को इसे नई स्थिति में एक दुश्मन के रूप में गिनना होगा।",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "खिलाड़ी 1 · f1 पर सफ़ेद राजा चुनें → e2 तक चलें\nइस चाल से वही स्थिति तीसरी बार बनेगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "white": "सफ़ेद",
@@ -645,7 +651,8 @@
         "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "كش ملك العدو. قطعة التقاط يتغير الجانبين إلا إذا كان ملكا.",
         "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "اللاعب 1 · اختر بيدق الأبيض في e2 → انتقل إلى e4\nوايت يتقدم في مربعين e-pawn لمنافسة المركز.",
         "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "اللاعب 2 · اختر بيدق الأسود في d7 → انتقل إلى d5\nالأسود يدفع د-الثعبان بجانبه، وتقدم الأبيض التقاط قطري.",
-        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "اللاعب 1 · اختر بيدق الأبيض في e4 → الأسر في d5 وتغيير الجانب\nالأبيض يأخذ البيدق على d5. البيدق القبض ينتمي الآن إلى الأسود، لذلك يجب أن الأبيض عدها كعدو في الموقف الجديد."
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "اللاعب 1 · اختر بيدق الأبيض في e4 → الأسر في d5 وتغيير الجانب\nالأبيض يأخذ البيدق على d5. البيدق القبض ينتمي الآن إلى الأسود، لذلك يجب أن الأبيض عدها كعدو في الموقف الجديد.",
+        "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw.": "اللاعب 1 · اختر ملك الأبيض في f1 → انتقل إلى e2\nستتكرر الوضعية نفسها للمرة الثالثة بهذه النقلة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "white": "الأبيض",
@@ -3652,8 +3659,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Checkmate the enemy king. A capturing piece changes sides unless it is a king.",
-        "move": null
+        "text": "Checkmate the enemy king. A capturing piece changes sides unless it is a king."
       },
       {
         "text": "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.",
@@ -3681,6 +3687,2764 @@
           "tr": 3,
           "tc": 3
         }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 4,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 6,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 3,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 5,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 7,
+          "tr": 7,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 3,
+          "tr": 4,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 5,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 2,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 0,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 3,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 5,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 5,
+          "tr": 5,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 4,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 2,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 0,
+          "tr": 0,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 5,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 3,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 1,
+          "tr": 3,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 2,
+          "tr": 4,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 3,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 5,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 2,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 5,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 4,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 5,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 0,
+          "tr": 7,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 5,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 0,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 0,
+          "tr": 4,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 1,
+          "tr": 5,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 0,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 0,
+          "tr": 3,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 0,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 5,
+          "tr": 3,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 1,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 3,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 6,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 1,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 3,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 4,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 0,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 2,
+          "tr": 4,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 0,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 7,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 0,
+          "tr": 1,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 6,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 0,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 7,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 4,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 5,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 2,
+          "tr": 5,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 7,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 5,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 5,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 2,
+          "tr": 4,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 7,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 1,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 6,
+          "tr": 3,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 0,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 7,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 7,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 0,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 0,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 6,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 7,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 2,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 1,
+          "tr": 4,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 6,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 7,
+          "tr": 4,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 7,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 3,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 6,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 7,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 0,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 6,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 0,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 5,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 3,
+          "tr": 4,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 1,
+          "tr": 5,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 6,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 1,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 5,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 7,
+          "tc": 1,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 0,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 7,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 7,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 3,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 6,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 7,
+          "tr": 7,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 3,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 0,
+          "tc": 3,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 5,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 5,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 6,
+          "tr": 4,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 6,
+          "tr": 5,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 6,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 3,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 7,
+          "tc": 6,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 0,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 6,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 7,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 5,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 7,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 5,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 6,
+          "tr": 7,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 7,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 1,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 7,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 0,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 0,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 3,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 0,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 0,
+          "tr": 0,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 1,
+          "tr": 7,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 2,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 1,
+          "tr": 1,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 6,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 0,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 6,
+          "tr": 6,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 5,
+          "tr": 3,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 4,
+          "tr": 3,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 3,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 0,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 1,
+          "tr": 4,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 2,
+          "tr": 4,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 5,
+          "tr": 0,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 5,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 2,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 7,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 1,
+          "tr": 3,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 3,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 7,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 3,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 6,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 3,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 2,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 2,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 2,
+          "tr": 4,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 4,
+          "fc": 2,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 5,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 1,
+          "tr": 5,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 0,
+          "tc": 2,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 1,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 1,
+          "tr": 2,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 0,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 2,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 1,
+          "tr": 5,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 0,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 4,
+          "tr": 2,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 3,
+          "tr": 0,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 7,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 4,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 1,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 1,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 2,
+          "tr": 0,
+          "tc": 2,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 5,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 1,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 3,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 2,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 3,
+          "fc": 2,
+          "tr": 5,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 2,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 2,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 2,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 7,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 1,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 5,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 5,
+          "tr": 2,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 0,
+          "tr": 6,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 6,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 0,
+          "tr": 2,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 3,
+          "tr": 1,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 1,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 4,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 0,
+          "tr": 5,
+          "tc": 0
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 0,
+          "tr": 5,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 1,
+          "tr": 6,
+          "tc": 1
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 1,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 7,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 7,
+          "tr": 2,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 2,
+          "tr": 6,
+          "tc": 2
+        }
+      },
+      {
+        "move": {
+          "fr": 2,
+          "fc": 7,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 2,
+          "tr": 5,
+          "tc": 3
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 5,
+          "fc": 3,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 1,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 7,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 4,
+          "tr": 6,
+          "tc": 4
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 7,
+          "tr": 0,
+          "tc": 6
+        }
+      },
+      {
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 7,
+          "tc": 5
+        }
+      },
+      {
+        "move": {
+          "fr": 0,
+          "fc": 6,
+          "tr": 0,
+          "tc": 7
+        }
+      },
+      {
+        "move": {
+          "fr": 7,
+          "fc": 5,
+          "tr": 6,
+          "tc": 4
+        },
+        "text": "Player 1 · Select White king on f1 → Move to e2\nThis move will repeat a position for the third time. The game will end in a draw."
       }
     ]
   }

@@ -2940,7 +2940,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Una carrera de cuadrigas romanas para 2 a 6 aurigas: juega cartas numeradas para avanzar exactamente esa distancia, pasa por los estrechamientos, saluda al emperador y completa tres vueltas primero.",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Jugador 2 · Carta 6 → Saludo · carril 1. Use los seis para viajar lejos y saludar mientras el carro está en una vuelta temprana elegible.",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Jugador 1 · Carta 4 → Saludo · carril 2. El segundo carro toma su propia oportunidad de saludo. Terminar sin saludar deshacería una carrera rápida de otra manera.",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Jugador 2 · Carta 3 → Carril 1. Juega una carta y avanza exactamente esas casillas, recto o en diagonal al carril vecino."
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Jugador 2 · Carta 3 → Carril 1. Juega una carta y avanza exactamente esas casillas, recto o en diagonal al carril vecino.",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "Utilice la tarjeta de movimiento final en el carril interior. El carro llegará a la meta primero. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Cuadrigas de Laurel",
@@ -3003,7 +3004,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Une course de chars romains pour 2 à 6 auriges : jouez des cartes numérotées pour avancer exactement d'autant, passez les goulets, saluez l'empereur et bouclez trois tours en premier.",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Joueur 2 · Carte 6 → Salut · couloir 1. Utilisez les six pour voyager loin et saluer pendant que le chariot est sur un tour tôt admissible.",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Joueur 1 · Carte 4 → Salut · couloir 2. Le second char prend sa propre occasion de salut. Terminer sans saluer défaireait une course par ailleurs rapide.",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Joueur 2 · Carte 3 → Couloir 1. Jouez une carte et avancez d'exactement autant de cases, tout droit ou en diagonale vers le couloir voisin."
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Joueur 2 · Carte 3 → Couloir 1. Jouez une carte et avancez d'exactement autant de cases, tout droit ou en diagonale vers le couloir voisin.",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "Utilisez la carte de mouvement finale dans la voie intérieure. Le chariot atteindra l'arrivée en premier. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Chars de Laurier",
@@ -3066,7 +3068,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Ein römisches Wagenrennen für 2 bis 6 Lenker: Spiele Zahlenkarten, um genau so weit zu fahren, zwänge dich durch Engstellen, grüße den Kaiser und fahre als Erster drei Runden.",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Spieler 2 · Karte 6 → Gruß · Spur 1. Verwenden Sie die sechs weit zu reisen und salutieren, während der Wagen auf einer förderfähigen frühen Runde ist.",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Spieler 1 · Karte 4 → Gruß · Spur 2. Der zweite Wagen nimmt seine eigene Salut-Möglichkeit. Finishing ohne saluting würde ein ansonsten schnelles Rennen rückgängig machen.",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Spieler 2 · Karte 3 → Spur 1. Spiele eine Karte und fahre genau so viele Felder, geradeaus oder schräg in die Nachbarspur."
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Spieler 2 · Karte 3 → Spur 1. Spiele eine Karte und fahre genau so viele Felder, geradeaus oder schräg in die Nachbarspur.",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "Verwenden Sie die letzte Bewegungskarte in der Innenspur. Der Wagen erreicht zuerst das Ziel. Spieler 1 gewinnt."
       },
       "client_strings": {
         "title": "Lorbeerwagen",
@@ -3129,7 +3132,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Uma corrida de bigas romanas para 2 a 6 aurigas: jogue cartas numeradas para andar exatamente essa distância, passe pelos estreitamentos, saúde o imperador e complete três voltas primeiro.",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Jogador 2 · Carta 6 → Saudação · faixa 1. Use os seis para viajar longe e saudar enquanto o carro está em um volta cedo elegível.",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Jogador 1 · Carta 4 → Saudação · faixa 2. O segundo carro aproveita a sua própria oportunidade de saudação. Acabar sem saudação desfaria uma corrida de outra forma rápido.",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Jogador 2 · Carta 3 → Faixa 1. Jogue uma carta e avance exatamente essa quantidade de casas, em frente ou na diagonal para a faixa vizinha."
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Jogador 2 · Carta 3 → Faixa 1. Jogue uma carta e avance exatamente essa quantidade de casas, em frente ou na diagonal para a faixa vizinha.",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "Use a carta de movimento final na faixa interna. O carro vai chegar primeiro ao fim. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Bigas de Louro",
@@ -3192,7 +3196,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "2 至 6 名御者的罗马战车赛：打出数字牌，正好前进那么多格，穿过狭窄路段，途中向皇帝致敬，率先跑完三圈。",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "玩家 2 · 6 点牌 → 致敬 · 第 1 车道. 乘车时用六人远足和敬礼 车厢在符合资格的早期大腿上",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "玩家 1 · 4 点牌 → 致敬 · 第 2 车道. 第二辆车利用自己的敬礼机会,不敬礼就完成比赛,否则会破坏快速赛。",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "玩家 2 · 3 点牌 → 第 1 车道. 打出一张牌，正好前进那么多格，可以直行或斜行到相邻车道。"
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "玩家 2 · 3 点牌 → 第 1 车道. 打出一张牌，正好前进那么多格，可以直行或斜行到相邻车道。",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "车厢会先到达终点 球员一号会赢"
       },
       "client_strings": {
         "title": "桂冠战车",
@@ -3255,7 +3260,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "2 से 6 सारथियों की रोमन रथ दौड़: संख्या वाले पत्ते चलकर ठीक उतना आगे बढ़िए, संकरी जगहों से निकलिए, रास्ते में सम्राट को सलाम कीजिए और सबसे पहले तीन चक्कर पूरे कीजिए।",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "खिलाड़ी 2 · कार्ड 6 → सलामी · लेन 1. अब तक की सबसे छोटी - सी गोद में सफर करने और उसे सलामी देने के लिए छः का इस्तेमाल कीजिए ।",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "खिलाड़ी 1 · कार्ड 4 → सलामी · लेन 2. दूसरा रथ अपने ही अभिवादन अवसर लेता है ।",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "खिलाड़ी 2 · कार्ड 3 → लेन 1. एक पत्ता चलिए और ठीक उतने खाने आगे बढ़िए, सीधे या बगल की लेन में तिरछे।"
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "खिलाड़ी 2 · कार्ड 3 → लेन 1. एक पत्ता चलिए और ठीक उतने खाने आगे बढ़िए, सीधे या बगल की लेन में तिरछे।",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "खेल के भीतर अंतिम आंदोलन कार्ड का प्रयोग करें. रथ पहले तक पहुँचता है. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "लॉरेल रथ",
@@ -3318,7 +3324,8 @@
         "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "سباق عربات روماني من 2 إلى 6 سائقين: العب بطاقات مرقّمة لتتقدم المسافة نفسها تمامًا، واعبر المضائق، وحيِّ الإمبراطور في الطريق، وأكمل ثلاث دورات أولًا.",
         "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "اللاعب 2 · بطاقة 6 → تحية · مسار 1. استخدم الستة للسفر بعيدًا والتحية بينما تكون العربة في اللفة المبكرة المؤهلة.",
         "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "اللاعب 1 · بطاقة 4 → تحية · مسار 2. العربة الثانية تأخذ فرصة التحية الخاصة بها. الانتهاء من دون تحية من شأنه أن التراجع عن سباق سريع خلاف ذلك.",
-        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "اللاعب 2 · بطاقة 3 → مسار 1. العب بطاقة وتقدّم بعددها من الخانات تمامًا، مباشرة أو قطريًا إلى المسار المجاور."
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "اللاعب 2 · بطاقة 3 → مسار 1. العب بطاقة وتقدّم بعددها من الخانات تمامًا، مباشرة أو قطريًا إلى المسار المجاور.",
+        "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win.": "استخدم بطاقة الحركة النهائية في الممر الداخلي. ستصل العربة إلى النهاية أولاً. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "عربات الغار",
@@ -3551,25 +3558,230 @@
         "text": "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first."
       },
       {
-        "text": "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.",
         "move": {
           "card": 6,
+          "lane": 0
+        },
+        "text": "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap."
+      },
+      {
+        "move": {
+          "card": 4,
+          "lane": 1
+        },
+        "text": "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race."
+      },
+      {
+        "move": {
+          "card": 3,
+          "lane": 0
+        },
+        "text": "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane."
+      },
+      {
+        "move": {
+          "card": 4,
           "lane": 0
         }
       },
       {
-        "text": "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.",
+        "move": {
+          "card": 5,
+          "lane": 1
+        }
+      },
+      {
         "move": {
           "card": 4,
           "lane": 1
         }
       },
       {
-        "text": "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.",
         "move": {
           "card": 3,
           "lane": 0
         }
+      },
+      {
+        "move": {
+          "card": 6,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "lane": 1
+        }
+      },
+      {
+        "move": {
+          "card": 6,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 6,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "lane": 1
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 1
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 6,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 6,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "lane": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "lane": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "lane": 0
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "lane": 0
+        },
+        "text": "Use the final movement card in the inside lane. The chariot will reach the finish first. Player 1 will win."
       }
     ]
   }

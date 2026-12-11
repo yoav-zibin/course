@@ -838,7 +838,7 @@
         "Naming the rival's exact word wins.": "تسمية كلمة المنافس بدقة تفوز.",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "اللاعب 1. اختر سرًا من خمسة أحرف بدون رسائل متكررة. ستحسب التعليقات المستقبلية الرسائل المشتركة دون إظهار مواقعها.",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "اللاعب 2. ختم الكلمة الأخرى أيضا. كل لاعب سوف تستخدم فقط عدد عاد لتضييق كلمة المنافس.",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "اللاعب 1 · التخمين · ASIDE. ثم يتناوبون على تخمين كلمة المنافس؛ والإجابة الوحيدة رقم: كم حرفًا يشترك فيه التخمين والكلمة السرية."
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "تخمين الجانب. مطابقة الكلمة السرية بالضبط سوف تسوي اللعبة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "all_words": "اعرض كل الكلمات",
@@ -885,7 +885,7 @@
         "Naming the rival's exact word wins.": "Wer das genaue Wort des Rivalen nennt, gewinnt.",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Spieler 1. Wählen Sie ein Fünf-Buchstaben-Geheimnis ohne wiederholte Buchstaben. Künftige Rückmeldungen zählen geteilte Buchstaben, ohne ihre Positionen anzuzeigen.",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Spieler 2. Versiegeln Sie auch das andere Wort. Jeder Spieler verwendet nur die zurückgegebene Zählung, um das rivalisierende Wort zu verengen.",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Spieler 1 · Tipp · ASIDE. Danach raten sie abwechselnd das Wort des Rivalen; die einzige Antwort ist eine Zahl: wie viele Buchstaben Tipp und Geheimwort teilen."
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "Raten Sie ASIDE. Passend zu dem geheimen Wort genau wird das Spiel zu regeln. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "all_words": "Alle Wörter zeigen",
@@ -932,7 +932,7 @@
         "Naming the rival's exact word wins.": "Nombrar la palabra exacta del rival gana.",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Jugador 1. Elija un secreto de cinco letras sin cartas repetidas. Los futuros comentarios contarán las cartas compartidas sin mostrar sus posiciones.",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Jugador 2. Sella la otra palabra también. Cada jugador utilizará sólo el conteo devuelto para reducir la palabra del rival.",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Jugador 1 · Intento · ASIDE. Después se turnan para adivinar la palabra rival; la única respuesta es un número: cuántas letras comparten el intento y la palabra secreta."
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "Adivina ASI. Coincidiendo con la palabra secreta exactamente se resolverá el juego. Jugador 1 ganará."
       },
       "client_strings": {
         "all_words": "Ver todas las palabras",
@@ -979,7 +979,7 @@
         "Naming the rival's exact word wins.": "Nommer le mot exact du rival fait gagner.",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Joueur 1. Choisissez un secret de cinq lettres sans lettres répétées. Les commentaires futurs compteront les lettres partagées sans montrer leur position.",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Joueur 2. Scellez l'autre mot aussi. Chaque joueur utilisera seulement le compte retourné pour réduire le mot rival.",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Joueur 1 · Proposition · ASIDE. Puis ils devinent à tour de rôle le mot du rival ; la seule réponse est un nombre : combien de lettres la proposition et le mot secret partagent."
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "Devinez ASIDE. La correspondance du mot secret va régler le jeu. Le joueur 1 va gagner."
       },
       "client_strings": {
         "all_words": "Voir tous les mots",
@@ -1026,7 +1026,7 @@
         "Naming the rival's exact word wins.": "प्रतिद्वंद्वी का ठीक शब्द बता देना जीत है।",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "खिलाड़ी 1. बिना दोहरा अक्षर के पांच-ट-ट्टर चुनें. भविष्य फ़ीडबैक इन अक्षरों को बिना अपने पदों को दिखाए गिने",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "खिलाड़ी 2. हर खिलाड़ी सिर्फ एक - दूसरे के वचन को ही सीमित करने के लिए ही लौटाता है ।",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "खिलाड़ी 1 · अनुमान · ASIDE. फिर बारी-बारी से प्रतिद्वंद्वी के शब्द का अनुमान लगाते हैं; एकमात्र जवाब एक संख्या है: अनुमान और गुप्त शब्द कितने अक्षर साझा करते हैं।"
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "अनुमानित. गुप्त शब्द को ठीक से हल करने पर खेल को ठीक से स्थापित होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "all_words": "सभी शब्द देखें",
@@ -1073,7 +1073,7 @@
         "Naming the rival's exact word wins.": "Dizer a palavra exata do rival vence.",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Jogador 1. Escolha um segredo de cinco letras sem cartas repetidas. O feedback futuro contará cartas compartilhadas sem mostrar suas posições.",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Jogador 2. Sele a outra palavra também. Cada jogador vai usar apenas a contagem devolvida para reduzir a palavra rival.",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Jogador 1 · Palpite · ASIDE. Depois alternam palpites sobre a palavra rival; a única resposta é um número: quantas letras o palpite e a palavra secreta compartilham."
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "Adivinhem ASIDE. A correspondência da palavra secreta exactamente vai resolver o jogo. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "all_words": "Ver todas as palavras",
@@ -1120,7 +1120,7 @@
         "Naming the rival's exact word wins.": "准确说出对方的单词即获胜。",
         "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "玩家 1. 选择一个五字母秘密, 但不重复字母。 未来反馈会计数共享信件而不显示它们的立场 。",
         "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "玩家 2. 封封另一个字。 每个玩家将只使用返回的数来缩小对手的字眼。",
-        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "玩家 1 · 猜测 · ASIDE. 然后双方轮流猜测对方的单词；唯一的反馈是一个数字：猜测与秘密单词共有的字母数。"
+        "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win.": "猜AIDE,匹配秘密字 就能解决游戏。玩家一将获胜。"
       },
       "client_strings": {
         "all_words": "查看全部单词",
@@ -1164,22 +1164,22 @@
         "text": "Naming the rival's exact word wins."
       },
       {
-        "text": "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.",
         "move": {
           "secret": "ASIDE"
-        }
+        },
+        "text": "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions."
       },
       {
-        "text": "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.",
         "move": {
           "secret": "ASIDE"
-        }
+        },
+        "text": "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word."
       },
       {
-        "text": "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.",
         "move": {
           "guess": "ASIDE"
-        }
+        },
+        "text": "Guess ASIDE. Matching the secret word exactly will settle the game. Player 1 will win."
       }
     ]
   }

@@ -1874,7 +1874,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "التقاط أو تجميد القطع المعارضة. قد تزيل القفزة قطعة عدو ثانية كمكافأة.",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "مكان في b4. وضع رجل على متن الطائرة يعطيها خطوة ممكنة أو القفز على يتحول في وقت لاحق.",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "يضع الخصم في c4. هذا يترك عدو بجانب b4 ومربع فارغ مباشرة وراءه.",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "القفز إلى d4 أكثر من c4. قطعة قفزت يخرج; لا يوجد أي قطعة العدو الأخرى على متن لإزالة كمكافأة."
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "القفز إلى d4 أكثر من c4. قطعة قفزت يخرج; لا يوجد أي قطعة العدو الأخرى على متن لإزالة كمكافأة.",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "حدد القطعة على f2 → اقفز إلى d2 → أزل القطعة على b5. واللاعب الذي لا يستطيع التحرك إطلاقاً في دوره — لا شيء يضعه ولا قطعة قادرة على الحركة — يخسر. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1920,7 +1921,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Erfassen oder immobilisieren Sie die gegnerischen Stücke. Ein Sprung kann ein zweites feindliches Stück als Bonus entfernen.",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Platz bei b4. Ein Mann auf das Brett zu setzen gibt ihm einen möglichen Schritt oder Sprung auf spätere Drehungen.",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "Der Gegner platziert bei c4. Dies lässt einen Feind neben b4 und ein leeres Quadrat direkt darüber hinaus.",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Springe zu d4 über c4. Das gesprungene Stück kommt ab; es gibt kein anderes feindliches Stück auf dem Brett, das als Bonus entfernt werden kann."
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Springe zu d4 über c4. Das gesprungene Stück kommt ab; es gibt kein anderes feindliches Stück auf dem Brett, das als Bonus entfernt werden kann.",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "Figur auf f2 auswählen → Springe nach d2 → Stein auf b5 entfernen. Wer in seinem Zug gar nicht ziehen kann — nichts zu setzen und kein Stein beweglich — verliert. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1966,7 +1968,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Capturar o inmovilizar las piezas opuestas. Un salto puede eliminar una segunda pieza enemiga como un bono.",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Colocar en b4. Poner un hombre en la tabla le da un posible paso o saltar en vueltas posteriores.",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "El oponente se coloca en c4. Esto deja un enemigo junto a b4 y un cuadrado vacío directamente más allá.",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Saltar a d4 sobre c4. La pieza saltó se deshace; no hay otra pieza enemiga en el tablero para quitar como un bono."
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Saltar a d4 sobre c4. La pieza saltó se deshace; no hay otra pieza enemiga en el tablero para quitar como un bono.",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "Seleccionar pieza en f2 → Salta a d2 → Retirar la ficha de b5. Quien no pueda mover en su turno — nada que colocar y ninguna pieza capaz de moverse — pierde. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2012,7 +2015,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Capturer ou immobiliser les pièces adverses. Un saut peut enlever une deuxième pièce ennemie comme un bonus.",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Placez à b4. Mettre un homme sur le tableau lui donne une étape possible ou sauter sur les tours plus tard.",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "L'adversaire place à c4. Cela laisse un ennemi à côté de b4 et un carré vide directement au-delà.",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Sauter à d4 sur c4. La pièce sautée s'enlève; il n'y a pas d'autre pièce ennemie sur le tableau à retirer en bonus."
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Sauter à d4 sur c4. La pièce sautée s'enlève; il n'y a pas d'autre pièce ennemie sur le tableau à retirer en bonus.",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "Choisir la pièce en f2 → Sautez en d2 → Retirer la pièce en b5. Un joueur qui ne peut pas du tout jouer à son tour — rien à placer et aucune pièce mobile — perd. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2058,7 +2062,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "विरोधी टुकड़े कैप्चर या स्थिर. एक कूद एक दूसरे दुश्मन टुकड़े को एक stonus के रूप में हटा सकता है.",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "B4 पर एक आदमी को रखना. बोर्ड पर एक आदमी को रखना यह एक संभव कदम देता है या बाद में मोड़ पर कूद.",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "विरोधी स्थान जो सी4 में हैं. यह एक दुश्मन के अगले 4 को छोड़ देता है और एक खाली वर्ग सीधे बाहर.",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "D4 पर जाएँ. कूद गया टुकड़ा बंद हो जाता है; कोई अन्य दुश्मन टुकड़ा एक bonus के रूप में हटाने के लिए बोर्ड पर नहीं है."
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "D4 पर जाएँ. कूद गया टुकड़ा बंद हो जाता है; कोई अन्य दुश्मन टुकड़ा एक bonus के रूप में हटाने के लिए बोर्ड पर नहीं है.",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "f2 की गोटी चुनें → d2 पर छलाँग लगाएँ → b5 की गोटी हटाएँ. जो खिलाड़ी अपनी बारी पर बिल्कुल नहीं चल सकता — रखने को कुछ नहीं और कोई मोहरा चलने योग्य नहीं — वह हारता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2104,7 +2109,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Capture ou imobilize as peças opostas. Um salto pode remover uma segunda peça inimiga como um bônus.",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Coloque um homem no quadro, dá-lhe um possível passo ou pule em voltas posteriores.",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "O oponente coloca em c4. Isto deixa um inimigo ao lado de b4 e um quadrado vazio diretamente além.",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Salte para d4 sobre c4. A peça saltou sai; não há outra peça inimiga no quadro para remover como um bônus."
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Salte para d4 sobre c4. A peça saltou sai; não há outra peça inimiga no quadro para remover como um bônus.",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "Selecionar peça em f2 → Salte para d2 → Retirar a peça em b5. Quem não conseguir mover na sua vez — nada para colocar e nenhuma peça capaz de se mover — perde. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2150,7 +2156,8 @@
         "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "跳跃可以将第二个敌人的碎片除去作为奖金",
         "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "将一个人放在板上, 可能给它一个步骤或跳跃在后转。",
         "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "对手将位置为 C4。 这样会留下一个敌人在 b4 旁边, 并且直径外方空方形 。",
-        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "跳到 4 的 D4 上。 跳跃的碎片掉下来; 棋盘上没有其他敌人的碎片可以作为奖金删除 。"
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "跳到 4 的 D4 上。 跳跃的碎片掉下来; 棋盘上没有其他敌人的碎片可以作为奖金删除 。",
+        "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win.": "选择 f2 上的棋子 → 跳到 d2 → 移除 b5 上的棋子. 轮到某位玩家完全无法行动时——无子可放且无子可动——该玩家落败。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2347,23 +2354,221 @@
         "text": "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus."
       },
       {
-        "text": "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.",
+        "move": {
+          "place": 7
+        },
+        "text": "Place at b4. Putting a man on the board gives it a possible step or jump on later turns."
+      },
+      {
+        "move": {
+          "place": 8
+        },
+        "text": "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9
+        },
+        "text": "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus."
+      },
+      {
+        "move": {
+          "place": 25
+        }
+      },
+      {
+        "move": {
+          "place": 20
+        }
+      },
+      {
+        "move": {
+          "place": 22
+        }
+      },
+      {
+        "move": {
+          "place": 24
+        }
+      },
+      {
+        "move": {
+          "place": 18
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 12,
+          "remove": 22
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "place": 29
+        }
+      },
+      {
+        "move": {
+          "place": 26
+        }
+      },
+      {
+        "move": {
+          "place": 16
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 14,
+          "remove": 12
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "place": 23
+        }
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
+        "move": {
+          "place": 17
+        }
+      },
+      {
+        "move": {
+          "place": 13
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 12,
+          "remove": 9
+        }
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
         "move": {
           "place": 7
         }
       },
       {
-        "text": "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.",
         "move": {
           "place": 8
         }
       },
       {
-        "text": "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.",
         "move": {
           "from": 7,
-          "to": 9
+          "to": 9,
+          "remove": 16
         }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "place": 11
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 23,
+          "remove": 29
+        }
+      },
+      {
+        "move": {
+          "place": 11
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 17,
+          "remove": 3
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 21,
+          "remove": 1
+        },
+        "text": "Select piece on f2 → Jump to d2 → Remove the piece on b5. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. This move will give P2 the win."
       }
     ]
   }

@@ -3934,7 +3934,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "Haga conjuntos y corridas para que las cartas que quedan tengan el menor valor de madera muerta posible.",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Recoge el cuatro visible de tazas. A diferencia de un sorteo a ciegas, esta opción le permite juzgar si la tarjeta se ajusta a una combinación por adelantado.",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Deseche el diez de tazas para traer la mano de nuevo en tamaño. Una tarjeta alta sin igual es caro de mantener.",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "El otro jugador dibuja una carta de stock oculta. La carta desconocida puede completar una fusión sin recoger el descarte visible."
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "El otro jugador dibuja una carta de stock oculta. La carta desconocida puede completar una fusión sin recoger el descarte visible.",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · Espadas, permite cerrar → Cerrar con la 5 · Espadas. Ganan las cartas muertas menores; el empate es para el defensor — salvo que cierres con cero cartas muertas. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4026,7 +4027,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "Faites des jeux et des pistes pour que les cartes restantes aient la valeur de bois mort la plus faible possible.",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Prenez les quatre tasses visibles. Contrairement à un dessin aveugle, ce choix vous permet de juger si la carte correspond à une combinaison à l'avance.",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Jeter les dix tasses pour ramener la main en bas de la taille. Une carte haute non assortie est coûteux à conserver.",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "L'autre joueur dessine une carte de stock cachée. La carte inconnue peut compléter une mélèze sans ramasser la défausse visible."
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "L'autre joueur dessine une carte de stock cachée. La carte inconnue peut compléter une mélèze sans ramasser la défausse visible.",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · Épées, clôture possible → Fermer avec la 5 · Épées. Le plus petit bois mort gagne ; l'égalité va au défenseur — sauf si vous avez fermé à zéro bois mort. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4118,7 +4120,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "Stellen Sie Sätze und läuft, so dass die Karten übrig haben so wenig Totholz Wert wie möglich.",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Nimm die sichtbaren vier Tassen auf. Im Gegensatz zu einem Blinden-Draw kannst du anhand dieser Wahl beurteilen, ob die Karte im Voraus zu einer Kombination passt.",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Verwerfen Sie die zehn Tassen, um die Hand wieder in der Größe. Eine hohe unerreichte Karte ist teuer zu halten.",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "Der andere Spieler zieht eine verdeckte Aktienkarte. Die unbekannte Karte könnte eine Meldung abschließen, ohne den sichtbaren Abwurf zu erfassen."
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "Der andere Spieler zieht eine verdeckte Aktienkarte. Die unbekannte Karte könnte eine Meldung abschließen, ohne den sichtbaren Abwurf zu erfassen.",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · Schwerter, Schließen möglich → Mit der 5 · Schwerter schließen. Das kleinere tote Holz gewinnt; Gleichstand geht an den Verteidiger — außer Sie haben mit null totem Holz geschlossen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4210,7 +4213,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "Faça conjuntos e rodas para que as cartas sobrassem têm o menor valor de madeira morta possível.",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Pegue o visível quatro de copos. Ao contrário de um empate cego, esta escolha permite-lhe julgar se o cartão se encaixa numa combinação com antecedência.",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Descarte os dez copos para trazer a mão de volta para baixo em tamanho. Um cartão alto incomparável é caro de manter.",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "O outro jogador desenhar um cartão de estoque escondido. O cartão desconhecido pode completar uma mistura sem pegar a descarte visível."
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "O outro jogador desenhar um cartão de estoque escondido. O cartão desconhecido pode completar uma mistura sem pegar a descarte visível.",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · Espadas, pode fechar → Fechar com a 5 · Espadas. As cartas mortas menores ganham; o empate é do defensor — exceto se fechar com zero cartas mortas. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4302,7 +4306,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "制作和运行,这样剩下的卡片 尽可能少的枯木价值。",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "拾起可见的四杯杯。 与盲画不同, 此选择可以让您判断卡片是否符合预先组合 。",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "丢弃十杯杯子, 使手缩回大小。 高不匹配的卡片要保存昂贵 。",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "另一个玩家绘制隐藏的股票卡。 未知的牌可以完成焊接, 而不采集可见的丢弃 。"
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "另一个玩家绘制隐藏的股票卡。 未知的牌可以完成焊接, 而不采集可见的丢弃 。",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · 宝剑，可收局 → 用5 · 宝剑收牌. 废牌较少者获胜；平局时防守方获胜——除非您以零废牌收牌。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "title": "钦琼",
@@ -4394,7 +4399,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "सेट करें और चलाता है ताकि ताश के ऊपर छोड़ दिया है छोटे से अधिक मृतवुड मूल्य के रूप में संभव है.",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "एक अंधे आकर्षित से विपरीत, यह चुनाव आपको निर्णय करने देता है कि कार्ड पहले से ही कैसे लागू होता है ।",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "एक ऊँची - सी कार्ड रखना बहुत महँगा होता है ।",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "अन्य खिलाड़ी ने एक छुपे स्टॉक कार्ड खींचा है. अज्ञात पत्ता बिना दिखाई दिए अदृश्य हो सकता है."
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "अन्य खिलाड़ी ने एक छुपे स्टॉक कार्ड खींचा है. अज्ञात पत्ता बिना दिखाई दिए अदृश्य हो सकता है.",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · तलवारें, बाज़ी बंद कर सकते हैं → 5 · तलवारें से बंद करें. कम डेडवुड जीतता है; बराबरी रक्षक को जाती है — सिवाय तब जब आपने शून्य डेडवुड के साथ बंद किया हो। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "title": "चिंचोन",
@@ -4486,7 +4492,8 @@
         "Make sets and runs so the cards left over have as little deadwood value as possible.": "جعل مجموعات وتشغيل بحيث بطاقات تركت لديها أقل قيمة الخشب الميت ممكن.",
         "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "التقط أربعة أكواب مرئية. على عكس السحب الأعمى ، يتيح لك هذا الخيار الحكم على ما إذا كانت البطاقة تناسب تركيبة مقدما.",
         "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "تخلص من عشرة أكواب لإعادة اليد إلى الحجم. بطاقة لا مثيل لها عالية مكلفة للحفاظ عليها.",
-        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "اللاعب الآخر يرسم بطاقة مخزون مخفية. قد تكمل البطاقة المجهولة عملية الخلط دون التقاط التجاهل المرئي."
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "اللاعب الآخر يرسم بطاقة مخزون مخفية. قد تكمل البطاقة المجهولة عملية الخلط دون التقاط التجاهل المرئي.",
+        "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win.": "5 · السيوف، يمكن الإغلاق → أغلق بالـ5 · السيوف. الأوراق الميتة الأقل تربح؛ والتساوي للمدافع — إلا إذا أغلقت بصفر أوراق ميتة. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "title": "تشينتشون",
@@ -4715,23 +4722,107 @@
         "text": "Make sets and runs so the cards left over have as little deadwood value as possible."
       },
       {
-        "text": "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.",
+        "move": {
+          "action": "draw_discard"
+        },
+        "text": "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance."
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "10C"
+        },
+        "text": "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep."
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        },
+        "text": "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard."
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "10B"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "10E"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "11O"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "11B"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "7C"
+        }
+      },
+      {
         "move": {
           "action": "draw_discard"
         }
       },
       {
-        "text": "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.",
         "move": {
           "action": "discard",
-          "card": "10C"
+          "card": "6O"
         }
       },
       {
-        "text": "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.",
         "move": {
           "action": "draw_stock"
         }
+      },
+      {
+        "move": {
+          "action": "discard",
+          "card": "4E"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "close",
+          "card": "5E"
+        },
+        "text": "5 · Swords, can close → Close with the 5 · Swords. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. This move will give P2 the win."
       }
     ]
   }

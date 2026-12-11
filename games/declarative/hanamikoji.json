@@ -6292,7 +6292,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "توجد 21 بطاقة أدوات في 7 أنواع. قيمة سحر النوع تساوي عدد بطاقاته: ثلاثة أنواع بقيمة 2، ونوعان بقيمة 3، ونوع بقيمة 4، ونوع بقيمة 5. اربح رضا غيشا بأن تنهي الجولة ولديك في جانبك بطاقات منها أكثر من خصمك.",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "اربح المباراة بـ 11 نقطة سحر أو أكثر أو بـ 4 غيشا؛ وإن لم يصل أحد إلى ذلك في خمس جولات، يفوز صاحب السحر الأعلى.",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "اللاعب 1 · اعرض زوجين. تقسيم أربعة عناصر إلى زوجين. الخصم يختار زوج أولا، لذلك كل عرض يجب أن أترك لكم شيئا مفيدا.",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "اللاعب 2 · A · زوج: المروحة الصفراء ودبوس الشعر الأخضر. اختر الزوج الذي يساعد الغيشا التي تريد التأثير عليها. الزوج الذي خلفه يذهب إلى اللاعب الذي قدم العرض."
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "اللاعب 2 · A · زوج: المروحة الصفراء ودبوس الشعر الأخضر. اختر الزوج الذي يساعد الغيشا التي تريد التأثير عليها. الزوج الذي خلفه يذهب إلى اللاعب الذي قدم العرض.",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "ضع جانبا دبوس الشعر الأخضر كبطاقة سرية. وسوف تحسب للجيشا الخضراء في الكشف دون إعطاء الخصم خيار.",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "اختر البطاقة لحل العرض النهائي. ستمنح علامات الأفضلية الناتجة اللاعب 1 التأثير الفائز. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "act_competition": "منافسة",
@@ -6382,7 +6384,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "Es gibt 21 Gegenstandskarten in 7 Typen. Der Charmewert eines Typs entspricht der Anzahl seiner Karten: Drei Typen sind 2 wert, zwei sind 3 wert, einer ist 4 wert und einer ist 5 wert. Gewinne die Gunst einer Geisha, indem du eine Runde mit mehr ihrer Karten auf deiner Seite beendest als dein Gegner.",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "Gewinne die Partie mit 11 oder mehr Charme oder 4 Geishas; schafft es in fünf Runden niemand, gewinnt der höhere Charme.",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "Spieler 1 · Zwei Paare anbieten. Vier Elemente in zwei Paare teilen. Der Gegner wählt zuerst ein Paar, so dass jedes Angebot Ihnen etwas Nützliches hinterlassen sollte.",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Spieler 2 · A · Paar: Gelber Fächer und Grüne Haarnadel. Wählen Sie das Paar, das den Geishas hilft, die Sie beeinflussen möchten. Das Paar, das zurückgelassen wird, geht an den Spieler, der das Angebot gemacht hat."
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Spieler 2 · A · Paar: Gelber Fächer und Grüne Haarnadel. Wählen Sie das Paar, das den Geishas hilft, die Sie beeinflussen möchten. Das Paar, das zurückgelassen wird, geht an den Spieler, der das Angebot gemacht hat.",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "Legt die grüne Haarnadel als Geheimkarte beiseite. Sie zählt für die grüne Geisha an der Enthüllung, ohne dem Gegner eine Wahl zu geben.",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "Wählen Sie die Karte, um das endgültige Angebot zu lösen. Die resultierenden Bevorzugungsmarker geben Spieler 1 den Gewinn Einfluss. Spieler 1 gewinnt."
       },
       "client_strings": {
         "act_competition": "Wettbewerb",
@@ -6472,7 +6476,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "Hay 21 cartas de objetos en 7 tipos. El valor de encanto de un tipo es igual a cuántas cartas de ese tipo existen: tres tipos valen 2, dos valen 3, uno vale 4 y uno vale 5. Gana el favor de una geisha terminando una ronda con más cartas suyas en tu lado que tu oponente.",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "Gana la partida con 11 o más de encanto o 4 geishas; si nadie lo logra en cinco rondas, gana quien tenga más encanto.",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "Jugador 1 · Ofrecer dos pares. Dividir cuatro elementos en dos pares. El oponente elige un par primero, por lo que cada oferta debe dejar algo útil.",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Jugador 2 · A · Pareja: Abanico amarillo y Horquilla verde. Elige el par que ayuda a las geishas que quieres influir. El par que queda atrás va al jugador que hizo la oferta."
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Jugador 2 · A · Pareja: Abanico amarillo y Horquilla verde. Elige el par que ayuda a las geishas que quieres influir. El par que queda atrás va al jugador que hizo la oferta.",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "Deja de lado la horquilla verde como la tarjeta secreta. Contará para la geisha verde en la revelación sin dar al oponente una opción.",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "Elige la carta para resolver la oferta final. Los marcadores de favor resultantes le darán al Jugador 1 la influencia ganadora. El Jugador 1 ganará."
       },
       "client_strings": {
         "act_competition": "Competición",
@@ -6562,7 +6568,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "Il y a 21 cartes d'objets en 7 types. La valeur de charme d'un type égale le nombre de cartes de ce type : trois types valent 2, deux valent 3, un vaut 4 et un vaut 5. Gagnez la faveur d'une geisha en terminant une manche avec plus de ses cartes de votre côté que votre adversaire.",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "Gagnez la partie avec 11 de charme ou plus ou 4 geishas ; si personne n'y arrive en cinq manches, le plus grand charme gagne.",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "Joueur 1 · Proposer deux paires. Divisez quatre éléments en deux paires. L'adversaire choisit une paire en premier, donc chaque offre devrait vous laisser quelque chose d'utile.",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Joueur 2 · A · Paire : Éventail jaune et Épingle verte. Choisissez la paire qui aide les geishas que vous voulez influencer. La paire laissée derrière va au joueur qui a fait l'offre."
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Joueur 2 · A · Paire : Éventail jaune et Épingle verte. Choisissez la paire qui aide les geishas que vous voulez influencer. La paire laissée derrière va au joueur qui a fait l'offre.",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "Réserver l'épingle verte comme carte secrète. Il comptera pour la geisha verte à la révélation sans donner à l'adversaire un choix.",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "Choisissez la carte pour résoudre l'offre finale. Les marqueurs de faveur résultants donnera au joueur 1 l'influence gagnante. Le joueur 1 gagnera."
       },
       "client_strings": {
         "act_competition": "Concours",
@@ -6652,7 +6660,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "7 प्रकारों में 21 वस्तु पत्ते हैं। किसी प्रकार का आकर्षण मान उस प्रकार के पत्तों की संख्या के बराबर है: तीन प्रकार 2 के, दो प्रकार 3 के, एक प्रकार 4 का और एक प्रकार 5 का है। किसी राउंड के अंत में अपने पक्ष में गीशा के अधिक पत्ते रखकर उसकी कृपा जीतें।",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "11 या अधिक आकर्षण या 4 गीशाओं के साथ खेल जीतें; यदि पाँच राउंड में कोई न पहुँचे, तो अधिक आकर्षण वाला जीतता है।",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "खिलाड़ी 1 · दो जोड़े दें. दो जोड़े जोड़े में विभाजित करें. विरोधी पहले एक जोड़े को चुनता है, इसलिए प्रत्येक पेशकश को आपको कुछ उपयोगी छोड़ना चाहिए.",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "खिलाड़ी 2 · A · जोड़ी: पीला पंखा और हरी हेयरपिन. जो जोड़े आपको अपने प्रभाव में मदद करता है उसे चुनें ।"
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "खिलाड़ी 2 · A · जोड़ी: पीला पंखा और हरी हेयरपिन. जो जोड़े आपको अपने प्रभाव में मदद करता है उसे चुनें ।",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "गुप्त कार्ड के रूप में हरा बाल-पिंजा को अलग रखिए ।",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "अंतिम प्रस्ताव को हल करने के लिए कार्ड चुनें. परिणामी मार्कर 1 खिलाड़ी को जीतने का प्रभाव देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "act_competition": "प्रतियोगिता",
@@ -6742,7 +6752,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "Há 21 cartas de itens em 7 tipos. O valor de charme de um tipo é igual a quantas cartas dele existem: três tipos valem 2, dois valem 3, um vale 4 e um vale 5. Conquiste o favor de uma gueixa terminando uma rodada com mais cartas dela do seu lado do que o oponente.",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "Vença a partida com 11 ou mais de charme ou 4 gueixas; se ninguém conseguir em cinco rodadas, vence o maior charme.",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "Jogador 1 · Oferecer dois pares. Divida quatro itens em dois pares. O adversário escolhe primeiro um par, por isso cada oferta deve deixar-lhe algo útil.",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Jogador 2 · A · Par: Leque amarelo e Grampo verde. Escolha o par que ajuda as geishas que você quer influenciar. O par deixado para trás vai para o jogador que fez a oferta."
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "Jogador 2 · A · Par: Leque amarelo e Grampo verde. Escolha o par que ajuda as geishas que você quer influenciar. O par deixado para trás vai para o jogador que fez a oferta.",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "Coloque de lado a alfinete verde como o cartão secreto. Ele vai contar para a geisha verde na revelação sem dar ao oponente uma escolha.",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "Escolha a carta para resolver a oferta final. Os marcadores de favores resultantes darão ao Jogador 1 a influência vencedora. O Jogador 1 irá ganhar."
       },
       "client_strings": {
         "act_competition": "Competição",
@@ -6832,7 +6844,9 @@
         "There are 21 item cards in 7 types. A type's charm value equals how many cards of it exist: three types are worth 2, two are worth 3, one is worth 4 and one is worth 5. Win a geisha's favor by ending a round with more of her cards on your side than your opponent.": "共有 21 张物品牌，分为 7 种类型。一种类型的魅力值等于该类型的牌数：三种类型值 2 点，两种值 3 点，一种值 4 点，一种值 5 点。在一轮结束时，你一侧某位艺伎的牌比对手多，即可赢得她的青睐。",
         "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins.": "以 11 点或以上魅力或 4 位艺伎赢得比赛；若五轮内无人达成，则魅力更高者获胜。",
         "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.": "玩家 1 · 提供两组牌. 将四个项目分成两对。 对手先选择一对, 所以每个报价都应该给你一些有用的东西 。",
-        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "玩家 2 · A · 一对：黄色扇子 与 绿色发簪. 选择有助于您想要影响艺妓的对。 剩下的对由出价的玩家来决定 。"
+        "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.": "玩家 2 · A · 一对：黄色扇子 与 绿色发簪. 选择有助于您想要影响艺妓的对。 剩下的对由出价的玩家来决定 。",
+        "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice.": "将绿色发型作为秘密卡片, 将视其为公开的绿色艺伎, 而不给对手选择。",
+        "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win.": "选择解决最终报价的牌。 由此产生的优惠标记将给予玩家 1 赢得的影响力。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "act_competition": "竞赛",
@@ -7360,7 +7374,6 @@
         "text": "Win the match with 11 or more charm or 4 geishas; if neither happens in five rounds, the higher charm wins."
       },
       {
-        "text": "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful.",
         "move": {
           "action": "competition",
           "pairs": [
@@ -7373,14 +7386,100 @@
               0
             ]
           ]
+        },
+        "text": "Player 1 · Offer two pairs. Split four items into two pairs. The opponent chooses a pair first, so each offer should leave you something useful."
+      },
+      {
+        "move": {
+          "action": "choose",
+          "pair": 0
+        },
+        "text": "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer."
+      },
+      {
+        "move": {
+          "action": "secret",
+          "card": 5
+        },
+        "text": "Set aside the green hairpin as the secret card. It will count for the green geisha at the reveal without giving the opponent a choice."
+      },
+      {
+        "move": {
+          "action": "gift",
+          "cards": [
+            2,
+            5,
+            6
+          ]
         }
       },
       {
-        "text": "Player 2 · A · Pair: Yellow fan and Green hairpin. Choose the pair that helps the geishas you want to influence. The pair left behind goes to the player who made the offer.",
+        "move": {
+          "action": "choose",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "action": "tradeoff",
+          "cards": [
+            0,
+            6
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "secret",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "action": "competition",
+          "pairs": [
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        }
+      },
+      {
         "move": {
           "action": "choose",
           "pair": 0
         }
+      },
+      {
+        "move": {
+          "action": "tradeoff",
+          "cards": [
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "gift",
+          "cards": [
+            5,
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": 3
+        },
+        "text": "Choose the card to resolve the final offer. The resulting favor markers will give Player 1 the winning influence. Player 1 will win."
       }
     ]
   }

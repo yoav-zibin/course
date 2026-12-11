@@ -4888,7 +4888,10 @@
     "Most points after three rounds wins.": "Gana quien tenga más puntos tras tres rondas.",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Jugador 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Llenar cada categoría con una respuesta que comienza con la carta de la ronda. Las respuestas válidas inusuales tienen una mejor oportunidad de ser únicos.",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Jugador 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. El siguiente jugador responde de forma independiente. Compare respuestas duplicadas cuando se anote la ronda: igualar a otro jugador puede costar el punto. Resultado de la ronda 1 · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Jugador 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Las respuestas vacías no valen nada."
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Jugador 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Las respuestas vacías no valen nada.",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "Enviar las respuestas F, incluyendo higos y abetos. Cada respuesta tiene que ajustarse a su propia categoría, así como comenzar con la carta de la ronda.",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "Enviar las respuestas N, incluyendo Nápoles. Elija una ciudad distinta para esa categoría para que una respuesta duplicada no cancele el punto.",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "Enviar la lista de categorías final. Contar respuestas válidas dejará a ambos jugadores en 16. El juego terminará en un empate."
    },
    "client_strings": {
     "turn_player": "Turno del jugador {n}",
@@ -4962,7 +4965,10 @@
     "Most points after three rounds wins.": "Le plus de points après trois manches gagne.",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Joueur 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Remplissez chaque catégorie avec une réponse commençant par la lettre round. Les réponses non habituelles valides ont une meilleure chance d'être uniques.",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Joueur 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. Le joueur suivant répond de façon indépendante. Comparez les réponses dupliquées lorsque le tour est marqué : la correspondance avec un autre joueur peut coûter le point. Score de la manche 1 · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Joueur 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Les réponses vides ne valent rien."
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Joueur 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Les réponses vides ne valent rien.",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "Soumettre les réponses F, y compris figues et sapins. Chaque réponse doit correspondre à sa propre catégorie ainsi que commencer par la lettre round.",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "Soumettre les réponses N, y compris Naples. Choisissez une ville distincte pour cette catégorie, donc une réponse dupliquée ne résoudra pas le point.",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "Soumettre la liste de la catégorie finale. Compter les réponses valides laissera les deux joueurs sur 16. Le jeu se terminera par un tirage au sort."
    },
    "client_strings": {
     "turn_player": "Au joueur {n} de répondre",
@@ -5036,7 +5042,10 @@
     "Most points after three rounds wins.": "Die meisten Punkte nach drei Runden gewinnen.",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Spieler 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Füllen Sie jede Kategorie mit einer Antwort beginnend mit dem runden . Ungewöhnliche gültige Antworten haben eine bessere Chance, einzigartig zu sein.",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Spieler 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. Der nächste Spieler antwortet unabhängig. Vergleichen Sie doppelte Antworten, wenn die Runde gepunktet wird: Ein anderer Spieler kann den Punkt kosten. Wertung für Runde 1 · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Spieler 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Leere Antworten zählen nichts."
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Spieler 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Leere Antworten zählen nichts.",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "Senden Sie die F-Antworten, einschließlich Feigen und Tannen. Jede Antwort muss seine eigene Kategorie passen sowie mit dem runden Brief beginnen.",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "Senden Sie die Antworten N, einschließlich Neapel. Wählen Sie eine bestimmte Stadt für diese Kategorie, so dass eine doppelte Antwort nicht den Punkt stornieren.",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "Senden Sie die endgültige Kategorieliste. Zählen gültige Antworten verlassen beide Spieler auf 16. Das Spiel endet in einer Auslosung."
    },
    "client_strings": {
     "turn_player": "Spieler {n} antwortet",
@@ -5110,7 +5119,10 @@
     "Most points after three rounds wins.": "Mais pontos após três rodadas vence.",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Jogador 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Preencha cada categoria com uma resposta começando com a carta redonda. As respostas válidas incomum têm uma melhor chance de ser único.",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Jogador 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. O próximo jogador responde independentemente. Compare respostas duplicadas quando a rodada é marcada: igualar outro jogador pode custar o ponto. Pontos da rodada 1 · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Jogador 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Respostas vazias não valem nada."
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Jogador 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Respostas vazias não valem nada.",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "Envie as respostas F, incluindo figo e abeto. Cada resposta tem que caber a sua própria categoria, bem como começar com a carta redonda.",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "Envie as respostas N, incluindo Nápoles. Escolha uma cidade distinta para essa categoria para que uma resposta duplicada não cancele o ponto.",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "Envie a lista final de categorias. Contar respostas válidas deixará ambos os jogadores em 16. O jogo terminará em um empate."
    },
    "client_strings": {
     "turn_player": "Jogador {n} responde",
@@ -5184,7 +5196,10 @@
     "Most points after three rounds wins.": "三轮后分数最高者获胜。",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "玩家 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. 以该回合字母开始的答案填充每个类别。 异常有效的答案更有可能成为独一无二的答案。",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "玩家 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. 下一个玩家独立回答。 当回合得分时比较重复的答案: 匹配另一个玩家可以计算点 。 第 1 轮得分 · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "玩家 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. 空答案不得分。"
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "玩家 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. 空答案不得分。",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "提交F类答案,包括无花果和fir。 每个答案必须适合自己的类别,并且从该回合的信件开始。",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "提交 N 答案, 包括 Naples 。 为该类别选择一个不同的城市, 这样重复的回答不会取消点 。",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "提交最后分类列表。 计算有效答案将使两个玩家都留在 16 上, 游戏将结束 。"
    },
    "client_strings": {
     "turn_player": "玩家{n}作答",
@@ -5258,7 +5273,10 @@
     "Most points after three rounds wins.": "तीन राउंड के बाद सबसे अधिक अंक जीतते हैं।",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "खिलाड़ी 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. हर वर्ग को एक साथ मिलकर एक साथ एक साथ मिलकर भरें ।",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "खिलाड़ी 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. अगला खिलाड़ी स्वतंत्र रूप से उत्तर देता है. जब दौर अंक रखे हों तो दोहरे उत्तरों की तुलना करें: अन्य खिलाड़ी से जोड़ना बिंदु को ख़र्च करेगा. राउंड 1 के अंक · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "खिलाड़ी 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. खाली उत्तरों का कोई अंक नहीं।"
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "खिलाड़ी 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. खाली उत्तरों का कोई अंक नहीं।",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "हर जवाब को अपनी श्रेणी के साथ साथ साथ साथ ही साथ साथ साथ साथ साथ साथ साथ साथ ही साथ साथ साथ साथ साथ साथ साथ साथ साथ साथ ही साथ साथ साथ साथ साथ साथ साथ साथ साथ साथ साथ के पत्र से भी मेल खाता है ।",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "इस वर्ग के लिए एक अलग शहर चुनें ताकि दोहरा जवाब इस मुद्दे को रद्द न कर दे ।",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "अंतिम वर्ग सूची जमा करें. वैध उत्तर क्रमांक क्रमांक लगाने से दोनों ही हल हो जाएँगे."
    },
    "client_strings": {
     "turn_player": "खिलाड़ी {n} उत्तर दे",
@@ -5332,7 +5350,10 @@
     "Most points after three rounds wins.": "الأعلى نقاطًا بعد ثلاث جولات يفوز.",
     "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "اللاعب 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. املأ كل فئة بإجابة تبدأ بحرف الجولة. الإجابات الصالحة غير العادية لديها فرصة أفضل لتكون فريدة من نوعها.",
     "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "اللاعب 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. اللاعب التالي يجيب بشكل مستقل. قارن الإجابات المكررة عندما يتم تسجيل الجولة: مطابقة لاعب آخر يمكن أن تكلف النقطة. نقاط الجولة 1 · J.",
-    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "اللاعب 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. الإجابات الفارغة لا تسجل شيئًا."
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "اللاعب 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. الإجابات الفارغة لا تسجل شيئًا.",
+    "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter.": "تقديم إجابات F، بما في ذلك التين والتنوب. كل إجابة يجب أن تناسب فئتها الخاصة وكذلك تبدأ مع رسالة الجولة.",
+    "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point.": "إرسال N إجابات, بما في ذلك نابولي. اختيار مدينة متميزة لتلك الفئة حتى إجابة مكررة لن إلغاء نقطة.",
+    "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw.": "إرسال قائمة الفئة النهائية. عد الإجابات الصحيحة سيترك كلا اللاعبين في 16. ستنتهي اللعبة بالتعادل."
    },
    "client_strings": {
     "turn_player": "اللاعب {n} يجيب",
@@ -5397,7 +5418,6 @@
     "text": "Most points after three rounds wins."
    },
    {
-    "text": "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.",
     "move": {
      "type": "answer",
      "answers": [
@@ -5408,10 +5428,10 @@
       "Jurassic Park",
       "Jordan"
      ]
-    }
+    },
+    "text": "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique."
    },
    {
-    "text": "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.",
     "move": {
      "type": "answer",
      "answers": [
@@ -5422,10 +5442,10 @@
       "Jaws",
       "James"
      ]
-    }
+    },
+    "text": "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J."
    },
    {
-    "text": "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.",
     "move": {
      "type": "answer",
      "answers": [
@@ -5436,7 +5456,50 @@
       "fir",
       "finger puppet"
      ]
-    }
+    },
+    "text": "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing."
+   },
+   {
+    "move": {
+     "type": "answer",
+     "answers": [
+      "foot",
+      "fruit juice",
+      "Florence Nightingale",
+      "fig",
+      "fir",
+      "fidget spinner"
+     ]
+    },
+    "text": "Submit the F answers, including fig and fir. Each answer has to fit its own category as well as begin with the round’s letter."
+   },
+   {
+    "move": {
+     "type": "answer",
+     "answers": [
+      "new potato",
+      "ney",
+      "Naples",
+      "numeracy",
+      "Never Let Me Go",
+      "Nanga Parbat"
+     ]
+    },
+    "text": "Submit the N answers, including Naples. Choose a distinct city for that category so a duplicate answer will not cancel the point."
+   },
+   {
+    "move": {
+     "type": "answer",
+     "answers": [
+      "napa cabbage",
+      "nose flute",
+      "Nairobi",
+      "nutrition",
+      "Northanger Abbey",
+      "Nevado del Ruiz"
+     ]
+    },
+    "text": "Submit the final category list. Counting valid answers will leave both players on 16. The game will end in a draw."
    }
   ]
  }

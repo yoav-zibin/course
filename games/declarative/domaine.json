@@ -4775,7 +4775,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "نقاط من الأراضي المغلقة في المجالات الخاصة بك. القلاع والفرسان والحدود تقرر المناطق التي تسيطر عليها.",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "ضع قلعة في A5 مع فارس بجانبها. هذا هو مرساة حول الحدود في وقت لاحق يمكن أن تحيط المجال.",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "الخصم يؤسس قلعة المجاورة والفارس. مجالاتهم المحتملة سوف تتنافس على المساحات المحيطة بها.",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "ضع قلعة أخرى أبعد. تمنحك مواقع البدء المتعددة أكثر من فرصة لإحاطة أرض قيمة."
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "ضع قلعة أخرى أبعد. تمنحك مواقع البدء المتعددة أكثر من فرصة لإحاطة أرض قيمة.",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "وسّع قلعة F1 إلى D3. البطاقة الأخيرة سوف تستنفد العرض وتحريك المقارنة النهائية لمجالات اللاعبين. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 28 – 16."
       },
       "client_strings": {
         "all_cards": "كل البطاقات",
@@ -4895,7 +4896,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Ergebnis aus Land in Ihrem Gebiet eingeschlossen. Schlösser, Ritter und Grenzen entscheiden, welche Bereiche Sie kontrollieren.",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Legen Sie ein Schloss an der A5 mit einem Ritter daneben. Dies ist ein Anker, um den später Grenzen können eine Domäne umschließen.",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "Der Gegner errichtet ein benachbartes Schloss und Ritter. Ihre potenziellen Domänen werden über die umliegenden Räume konkurrieren.",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Legen Sie ein anderes Schloss weiter weg. Mehrere Start-Sites geben Ihnen mehr als eine Gelegenheit, wertvolles Land zu umschließen."
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Legen Sie ein anderes Schloss weiter weg. Mehrere Start-Sites geben Ihnen mehr als eine Gelegenheit, wertvolles Land zu umschließen.",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "Burg F1 nach D3 erweitern. Die letzte Karte wird die Versorgung erschöpfen und den letzten Vergleich der Spieler auslösen . Mit diesem Zug gewinnt P1. Endstand: 28 – 16."
       },
       "client_strings": {
         "all_cards": "Alle Karten",
@@ -5015,7 +5017,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Puntuación de la tierra encerrada en sus dominios. Castillos, caballeros y fronteras deciden qué áreas que controla.",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Coloca un castillo en A5 con un caballero a su lado. Este es un ancla alrededor del cual más tarde los bordes pueden encerrar un dominio.",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "El oponente establece un castillo y un caballero vecinos. Sus dominios potenciales competirán sobre los espacios circundantes.",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Coloca otro castillo más lejos. Múltiples sitios de partida le dan más de una oportunidad de encerrar tierras valiosas."
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Coloca otro castillo más lejos. Múltiples sitios de partida le dan más de una oportunidad de encerrar tierras valiosas.",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "Expandir Castillo F1 a D3. La última carta agotará el suministro y desencadenará la comparación final de los dominios de los jugadores. Esta jugada dará la victoria a P1. Marcador final: 28 – 16."
       },
       "client_strings": {
         "all_cards": "Todas las cartas",
@@ -5135,7 +5138,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Score sur des terres enfermées dans vos domaines. Les châteaux, les chevaliers et les frontières décident quelles zones vous contrôlez.",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Placez un château à A5 avec un chevalier à côté. C'est une ancre autour de laquelle les frontières plus tard peuvent enfermer un domaine.",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "L'adversaire établit un château et un chevalier voisins. Leurs domaines potentiels seront en compétition sur les espaces environnants.",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Placez un autre château plus loin. Plusieurs sites de départ vous donnent plus d'une occasion d'enfermer des terres précieuses."
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Placez un autre château plus loin. Plusieurs sites de départ vous donnent plus d'une occasion d'enfermer des terres précieuses.",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "Étendre Château F1 en D3. La dernière carte va épuiser l'alimentation et déclencher la comparaison finale des domaines des joueurs. Ce coup donnera la victoire à P1. Score final : 28 – 16."
       },
       "client_strings": {
         "all_cards": "Toutes les cartes",
@@ -5255,7 +5259,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "आपके क्षेत्र में क्षेत्र के क्षेत्र . हम कर सकते हैं, घोड़े और सीमा तय करते हैं कि आप किन क्षेत्रों पर नियंत्रण रखते हैं.",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "एक घोड़े के साथ एक महल रखें. यह एक लंगर है जिसके चारों ओर किनारा बाद में एक डोमेन को हटा सकते हैं.",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "विरोधी पड़ोसी को एक महल और घोड़े की तरह खड़ा करता है ।",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "एक और महल को आगे रखिए ।"
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "एक और महल को आगे रखिए ।",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "महल F1 को D3 तक बढ़ाएँ. आखिरी कार्ड में खिलाड़ियों के डोमेन की अंतिम तुलना की जाती है । इस चाल से P1 जीतेंगे। अंतिम स्कोर 28 – 16 होगा।"
       },
       "client_strings": {
         "all_cards": "सभी पत्ते",
@@ -5375,7 +5380,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Pontuação de terra fechada em seus domínios. Castelos, cavaleiros e fronteiras decidir quais áreas você controla.",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Coloque um castelo na A5 com um cavaleiro ao seu lado. Esta é uma âncora em torno da qual fronteiras posteriores podem encerrar um domínio.",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "O oponente estabelece um castelo e cavaleiro vizinhos. Seus domínios potenciais competirão sobre os espaços circundantes.",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Coloque outro castelo mais longe. Vários locais de partida dar-lhe mais de uma oportunidade de encerrar terra valiosa."
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Coloque outro castelo mais longe. Vários locais de partida dar-lhe mais de uma oportunidade de encerrar terra valiosa.",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "Expandir Castelo F1 a D3. A última carta vai esgotar a oferta e desencadear a comparação final dos domínios dos jogadores. Esta jogada dará a vitória a P1. Placar final: 28 – 16."
       },
       "client_strings": {
         "all_cards": "Todas as cartas",
@@ -5495,7 +5501,8 @@
         "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "城堡、骑士和边界决定了你们控制的地区",
         "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "城堡在A5旁边摆放骑士,这是一个锚,边界后面可以围着一个区域。",
         "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "对手建立邻近城堡和骑士, 其潜在领域将争夺周围空间。",
-        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "多个起点给你不止一个机会 来包围宝贵的土地"
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "多个起点给你不止一个机会 来包围宝贵的土地",
+        "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16.": "将城堡F1扩张至D3. 最后一张卡片将耗尽供应,并引发对玩家域的最后比较。 这一步将让 P1 获胜。 最终比分为 28 – 16。"
       },
       "client_strings": {
         "all_cards": "全部手牌",
@@ -5988,22 +5995,763 @@
         "text": "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control."
       },
       {
-        "text": "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.",
         "move": {
           "choice": 59
-        }
+        },
+        "text": "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain."
       },
       {
-        "text": "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.",
         "move": {
           "choice": 34
+        },
+        "text": "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces."
+      },
+      {
+        "move": {
+          "choice": 109
+        },
+        "text": "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land."
+      },
+      {
+        "move": {
+          "choice": 70
         }
       },
       {
-        "text": "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.",
         "move": {
-          "choice": 109
+          "choice": 3
         }
+      },
+      {
+        "move": {
+          "choice": 63
+        }
+      },
+      {
+        "move": {
+          "choice": 7
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 76
+        }
+      },
+      {
+        "move": {
+          "choice": 45
+        }
+      },
+      {
+        "move": {
+          "choice": 76
+        }
+      },
+      {
+        "move": {
+          "choice": 52
+        }
+      },
+      {
+        "move": {
+          "choice": 20
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 281
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 28
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 39
+        }
+      },
+      {
+        "move": {
+          "choice": 49
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 149
+        }
+      },
+      {
+        "move": {
+          "choice": 121
+        }
+      },
+      {
+        "move": {
+          "choice": 121
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 67
+        }
+      },
+      {
+        "move": {
+          "choice": 141
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 168
+        }
+      },
+      {
+        "move": {
+          "choice": 152
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 395
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 154
+        }
+      },
+      {
+        "move": {
+          "choice": 176
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 12
+        }
+      },
+      {
+        "move": {
+          "choice": 5
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 12
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 173
+        }
+      },
+      {
+        "move": {
+          "choice": 173
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 2
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 5
+        }
+      },
+      {
+        "move": {
+          "choice": 4
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 12
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 298
+        }
+      },
+      {
+        "move": {
+          "choice": 83
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 263
+        }
+      },
+      {
+        "move": {
+          "choice": 53
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 103
+        }
+      },
+      {
+        "move": {
+          "choice": 100
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 208
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 8
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 60
+        }
+      },
+      {
+        "move": {
+          "choice": 61
+        }
+      },
+      {
+        "move": {
+          "choice": 70
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 8
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 84
+        }
+      },
+      {
+        "move": {
+          "choice": 146
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 393
+        }
+      },
+      {
+        "move": {
+          "choice": 164
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 162
+        }
+      },
+      {
+        "move": {
+          "choice": 4
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 187
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 2
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 14
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 195
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 23
+        }
+      },
+      {
+        "move": {
+          "choice": 96
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 195
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 121
+        }
+      },
+      {
+        "move": {
+          "choice": 96
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 19
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 2
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 4
+        }
+      },
+      {
+        "move": {
+          "choice": 204
+        }
+      },
+      {
+        "move": {
+          "choice": 10
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 52
+        }
+      },
+      {
+        "move": {
+          "choice": 24
+        }
+      },
+      {
+        "move": {
+          "choice": 0
+        }
+      },
+      {
+        "move": {
+          "choice": 1
+        }
+      },
+      {
+        "move": {
+          "choice": 2
+        },
+        "text": "Expand Castle F1 to D3. The last card will exhaust the supply and trigger the final comparison of the players’ domains. This move will give P1 the win. Final score: 28 – 16."
       }
     ]
   }

@@ -1515,7 +1515,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "اربح أكثر الحيل في صفقة البطاقات الخمس. البطاقة التي تحولت تحدد ترامب ، والملك يحتل مرتبة عالية بينما الآس يحتل مرتبة منخفضة.",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "اللاعب 1 · العب J♠\nقيادة جاك البستوني. البستوني هي الآن الدعوى لمتابعة إذا كان ذلك ممكنا.",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "اللاعب 2 · العب 9♠\nتسعة البستوني يتبع ولكن لا يمكن التغلب على جاك.",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "اللاعب 3 · العب A♠\nالآس يتبع البستوني أيضا. هنا الآس منخفض ، لذلك يفوز جاك الخدعة الأولى."
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "اللاعب 3 · العب A♠\nالآس يتبع البستوني أيضا. هنا الآس منخفض ، لذلك يفوز جاك الخدعة الأولى.",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "اللاعب 2 · العب 10♣\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 2 / 2 / 1 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1548,7 +1549,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "Gewinnen Sie die meisten Tricks in der Fünf-Karten-Deal. Die geturnte Karte setzt Trumpf, und der König rangiert hoch, während das Ass rangiert niedrig.",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "Spieler 1 · J♠ spielen\nFühren Sie den Pik-Buben. Pik sind jetzt der Anzug, der, wenn möglich, folgen.",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "Spieler 2 · 9♠ spielen\nDie Pik-Neun folgen, können aber den Buben nicht schlagen.",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Spieler 3 · A♠ spielen\nDas Ass folgt auch Pik. Hier ist das Ass niedrig, so dass der Bube den ersten Stich gewinnt."
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Spieler 3 · A♠ spielen\nDas Ass folgt auch Pik. Hier ist das Ass niedrig, so dass der Bube den ersten Stich gewinnt.",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "Spieler 2 · 10♣ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 2 / 2 / 1 betragen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1581,7 +1583,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "Ganar la mayoría de trucos en el acuerdo de cinco cartas. La carta vuelta se pone triunfo, y el rey se clasifica en alto mientras que el as se clasifica en bajo.",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "Jugador 1 · Jugar J♠\nLleva la jota de picas. Las picas son ahora el juego a seguir si es posible.",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "Jugador 2 · Jugar 9♠\nEl nueve de picas sigue pero no puede vencer al gato.",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Jugador 3 · Jugar A♠\nEl as también sigue picas. Aquí el as es bajo, por lo que el gato gana el primer truco."
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Jugador 3 · Jugar A♠\nEl as también sigue picas. Aquí el as es bajo, por lo que el gato gana el primer truco.",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "Jugador 2 · Jugar 10♣\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 2 / 2 / 1, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1614,7 +1617,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "Gagnez le plus de tours dans l'accord de cinq cartes. Les jeux de cartes tournés ont la prime, et le roi se classe haut tandis que l'as se classe bas.",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "Joueur 1 · Jouer J♠\nDirigez le jack de piques. Les piques sont maintenant le costume à suivre si possible.",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "Joueur 2 · Jouer 9♠\nLe neuf de pique suit mais ne peut pas battre le jack.",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Joueur 3 · Jouer A♠\nL'as suit également les piques. Ici l'as est faible, donc le jack gagne le premier tour."
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Joueur 3 · Jouer A♠\nL'as suit également les piques. Ici l'as est faible, donc le jack gagne le premier tour.",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "Joueur 2 · Jouer 10♣\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 2 / 2 / 1, dans l’ordre des joueurs. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1647,7 +1651,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "पांच-कार्ड लेनदेन में सबसे अधिक चाल जीतें। रिवर्स कार्ड ट्रम्प को स्थापित करता है, और राजा उच्च रैंक करता है जबकि एसी कम रैंक करता है।",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "खिलाड़ी 1 · J♠ खेलें\nस्पाइड्स के जैक का नेतृत्व करें। अब स्पाइड्स यदि संभव हो तो अनुसरण करने के लिए उपयुक्त हैं।",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "खिलाड़ी 2 · 9♠ खेलें\nनौ स्पाइड्स का अनुसरण किया जाता है, लेकिन जैक को हरा नहीं सकता।",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "खिलाड़ी 3 · A♠ खेलें\nएसीओ भी स्पाइड्स का अनुसरण करता है। यहां एसी कम है, इसलिए जैक पहला चाल जीतता है।"
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "खिलाड़ी 3 · A♠ खेलें\nएसीओ भी स्पाइड्स का अनुसरण करता है। यहां एसी कम है, इसलिए जैक पहला चाल जीतता है।",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "खिलाड़ी 2 · 10♣ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 2 / 2 / 1 होंगे। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1680,7 +1685,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "Ganhar a maioria dos truques no acordo de cinco cartas. Os sets de cartas virados trunfo, e o rei se classifica alto enquanto o ás se classifica baixo.",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "Jogador 1 · Jogar J♠\nLeve o valete de espadas. Agora as espadas são o fato a seguir se possível.",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "Jogador 2 · Jogar 9♠\nO nove de espadas segue mas não pode vencer o valete.",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Jogador 3 · Jogar A♠\nO ás também segue espadas. Aqui o ás é baixo, então o jack ganha o primeiro truque."
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "Jogador 3 · Jogar A♠\nO ás também segue espadas. Aqui o ás é baixo, então o jack ganha o primeiro truque.",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "Jogador 2 · Jogar 10♣\nIsso decidirá a última vaza da distribuição. Os placares finais serão 2 / 2 / 1, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1713,7 +1719,8 @@
         "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.": "赢得五张牌交易中最顶尖的把戏。转牌打王牌,国王高位,王牌低位。",
         "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.": "玩家 1 · 打出 J♠\n领导黑桃 J。 黑桃是现在的套件, 如果可能的话。",
         "Player 2 · Play 9♠\nThe nine of spades follows but cannot beat the jack.": "玩家 2 · 打出 9♠\n黑桃九跟着,但打不过插头",
-        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "玩家 3 · 打出 A♠\n一张牌也跟着黑桃。这里的一张牌低, 所以杰克赢得了第一个把戏。"
+        "Player 3 · Play A♠\nThe ace also follows spades. Here the ace is low, so the jack wins the first trick.": "玩家 3 · 打出 A♠\n一张牌也跟着黑桃。这里的一张牌低, 所以杰克赢得了第一个把戏。",
+        "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw.": "玩家 2 · 打出 10♣\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为2 / 2 / 1。 这局将以平局结束。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1741,8 +1748,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low.",
-        "move": null
+        "text": "Win the most tricks in the five-card deal. The turned card sets trump, and the king ranks high while the ace ranks low."
       },
       {
         "text": "Player 1 · Play J♠\nLead the jack of spades. Spades are now the suit to follow if possible.",
@@ -1761,6 +1767,67 @@
         "move": {
           "card": 51
         }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        },
+        "text": "Player 2 · Play 10♣\nThis will settle the last trick of the deal. The final scores will be 2 / 2 / 1 in seat order. The game will end in a draw."
       }
     ]
   }

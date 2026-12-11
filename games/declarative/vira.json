@@ -4924,7 +4924,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Jugador 2 · Begär → Pujar · Cualquier palo. Ofrecer un contrato que se adapte a la mano. Ganar la oferta determina lo que debe ser logrado y expone al postor a la pena del contrato.",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Jugador 3 · Paso. Pase en lugar de nombrar un contrato más exigente. Los jugadores restantes todavía tienen su oportunidad de aumentar.",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Jugador 1 · Paso. Elige entre 40 contratos, cambia cartas del talón y liquida el registro tras una vuelta de reparto.",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "Jugador 2 · Triunfo ♥. Asiste al palo si puedes."
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "Entregar el contrato. El jugador declarante concederá la mano a ambos defensores. Los jugadores 1 y 3 ganarán juntos."
       },
       "client_strings": {
         "deal": "Reparto {n}",
@@ -5025,7 +5025,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Joueur 2 · Begär → Enchérir · Toute couleur. Offrez un contrat qui convient à la main. Gagner l'offre détermine ce qui doit être réalisé et expose le soumissionnaire à la pénalité du contrat.",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Joueur 3 · Passe. Passons plutôt que de nommer un contrat plus exigeant. Les joueurs restants ont encore leur chance de soulever.",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Joueur 1 · Passe. Choisissez parmi 40 contrats, échangez des cartes au talon et arrêtez les comptes après un tour complet de donne.",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "Joueur 2 · Atout ♥. Fournissez à la couleur si possible."
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "Le joueur déclarant concédera la main aux deux défenseurs. Les joueurs 1 et 3 gagneront ensemble."
       },
       "client_strings": {
         "deal": "Donne {n}",
@@ -5126,7 +5126,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Spieler 2 · Begär → Bieten · Beliebige Farbe. Bieten Sie einen Vertrag, der der Hand entspricht. Gewinnen des Angebots bestimmt, was erreicht werden muss und setzt den Bieter der Vertragsstrafe aus.",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Spieler 3 · Passen. Pass statt Namen eines anspruchsvolleren Vertrag. Die restlichen Spieler haben noch ihre Chance, zu erhöhen.",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Spieler 1 · Passen. Wähle aus 40 Verträgen, tausche Karten aus dem Talon und rechne nach einer vollen Geberrunde ab.",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "Spieler 2 · Trumpf ♥. Bediene die Farbe nach Möglichkeit."
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "Geben Sie den Vertrag ab. Der deklarierende Spieler gibt die Hand an beide Verteidiger. Spieler 1 und 3 gewinnen zusammen."
       },
       "client_strings": {
         "deal": "Runde {n}",
@@ -5227,7 +5227,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Jogador 2 · Begär → Lance · Qualquer naipe. Oferecer um contrato que se adapte à mão. Ganhar a oferta determina o que deve ser alcançado e expõe o licitante à pena contratual.",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Jogador 3 · Passar. Passar em vez de nomear um contrato mais exigente. Os jogadores restantes ainda têm a sua chance de levantar.",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Jogador 1 · Passar. Escolha entre 40 contratos, troque cartas do talão e acerte o placar após uma volta completa de distribuição.",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "Jogador 2 · Trunfo ♥. Siga o naipe de saída se puder."
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "Entregue o contrato. O jogador declarante vai conceder a mão a ambos os defensores. Jogadores 1 e 3 vai ganhar juntos."
       },
       "client_strings": {
         "deal": "Rodada {n}",
@@ -5328,7 +5328,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "玩家 2 · Begär → 叫牌 · 任意花色. 提供适合对方的合约。 中标决定了必须实现什么,并让投标人面临合同惩罚。",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "玩家 3 · 不叫. 剩下的球员还有机会升官",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "玩家 1 · 不叫. 挑战40种定约，从底牌交换手牌，轮流发牌一整轮后结算。",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "玩家 2 · 以♥为主. 能跟首出花色时请跟牌。"
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "交出合约 声明者会把双手 交给两位辩护人"
       },
       "client_strings": {
         "deal": "第{n}局",
@@ -5429,7 +5429,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "खिलाड़ी 2 · Begär → बोली · कोई भी सूट. इस तरह के फैसले कीजिए जिससे पता चलता है कि क्या हासिल किया जाना चाहिए और यह तय करता है कि क्या किया जाना चाहिए और इस मामले में कानून के मुताबिक कदम उठाना चाहिए ।",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "खिलाड़ी 3 · पास. शेष खिलाड़ी को आज भी अपने जीवन में बड़ा होने का मौका मिलता है ।",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "खिलाड़ी 1 · पास. 40 अनुबंधों में से चुनें, तालोन से पत्ते बदलें और एक पूरा बँटवारा चक्र होने पर हिसाब करें।",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "खिलाड़ी 2 · तुरुप ♥. वही अनुबंध चुनें जिसे पूरा कर सकें। फिर तुरुप या मिसेर चुनें। संभव हो तो शुरू का सूट खेलें। अधिकतम अंतिम अंक वाला जीतता है।"
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "अनुबंध का पालन करें. घोषणा खिलाड़ी दोनों रक्षकों को हाथ सौंपेगा. खिलाड़ी 1 और 3 एक साथ जीतेंगे."
       },
       "client_strings": {
         "deal": "दौर {n}",
@@ -5530,7 +5530,7 @@
         "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "اللاعب 2 · Begär → زايد · أي نوع. عرض عقد يناسب اليد. الفوز بالعطاء يحدد ما يجب تحقيقه ويعرض مقدم العرض لعقوبة العقد.",
         "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "اللاعب 3 · تمرير. تمرير بدلا من تسمية عقد أكثر تطلبا. لا يزال لدى اللاعبين المتبقين فرصتهم لرفع.",
         "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "اللاعب 1 · تمرير. اختر من 40 عقدًا، واستبدل الأوراق من الرزمة الاحتياطية، وسوِّ الحساب بعد دورة توزيع كاملة.",
-        "Player 2 · Trump ♥. Follow the led suit when you can.": "اللاعب 2 · الحكم ♥. اتبع النوع المفتتح إن أمكن."
+        "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together.": "تسليم العقد. اللاعب المعلن سوف يتنازل عن اليد لكلا المدافعين. سيفوز اللاعبون 1 و 3 معًا."
       },
       "client_strings": {
         "deal": "الجولة {n}",
@@ -5627,7 +5627,298 @@
         "text": "The highest final ledger wins."
       },
       {
-        "text": "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.",
+        "move": {
+          "kind": "bid",
+          "contract": 1,
+          "tier": 0
+        },
+        "text": "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty."
+      },
+      {
+        "move": {
+          "kind": "pass"
+        },
+        "text": "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise."
+      },
+      {
+        "move": {
+          "kind": "pass"
+        },
+        "text": "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit."
+      },
+      {
+        "move": {
+          "kind": "trump",
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "exchange",
+          "cards": [
+            27,
+            15
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "start"
+        }
+      },
+      {
+        "move": {
+          "kind": "exchange",
+          "cards": [
+            1,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "exchange",
+          "cards": [
+            39,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "card",
+          "card": 6
+        }
+      },
+      {
         "move": {
           "kind": "bid",
           "contract": 1,
@@ -5635,23 +5926,111 @@
         }
       },
       {
-        "text": "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.",
         "move": {
           "kind": "pass"
         }
       },
       {
-        "text": "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.",
+        "move": {
+          "kind": "bid",
+          "contract": 7,
+          "tier": 0
+        }
+      },
+      {
         "move": {
           "kind": "pass"
         }
       },
       {
-        "text": "Player 2 · Trump ♥. Follow the led suit when you can.",
         "move": {
           "kind": "trump",
           "suit": 2
         }
+      },
+      {
+        "move": {
+          "kind": "exchange",
+          "cards": [
+            15,
+            35,
+            12,
+            2,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "rebuy"
+        }
+      },
+      {
+        "move": {
+          "kind": "trump",
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "exchange",
+          "cards": [
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "surrender"
+        }
+      },
+      {
+        "move": {
+          "kind": "bid",
+          "contract": 1,
+          "tier": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "bid",
+          "contract": 12,
+          "tier": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "trump",
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "kind": "exchange",
+          "cards": [
+            17,
+            14,
+            39,
+            44,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "surrender"
+        },
+        "text": "Surrender the contract. The declaring player will concede the hand to both defenders. Players 1 and 3 will win together."
       }
     ]
   }

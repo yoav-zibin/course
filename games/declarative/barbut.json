@@ -915,8 +915,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "اللاعب 1 · ارمِ\n2 و 4 محايد. لا لاعب يسجل ويمر النرد.",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "اللاعب 2 · ارمِ\nواحد و أربعة أيضاً محايدان. هذا هو المزيج الدقيق الذي يهم.",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "اللاعب 1 · ارمِ\nستة وثلاثة يمر النرد مرة أخرى دون تسجيل.",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "اللاعب 2 · ارمِ\nأربعة مزدوجة يفقد الجولة للدحرجة، وإعطاء الخصم نقطة.",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "اللاعب 1 · ارمِ\nستة انتصارات مزدوجة للبكرات. الفائز يتدحرج مرة أخرى والآن لديه نقطتين."
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "اللاعب 1 · ارمِ مع Vari\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 2 / 3 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -953,8 +952,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Spieler 1 · Würfeln\nEin Zwei und Vier ist neutral. Weder Spieler punktet und die Würfel passieren.",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Spieler 2 · Würfeln\nEin Eins und vier ist ebenfalls neutral. Es ist die exakte Kombination, die zählt.",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Spieler 1 · Würfeln\nSechs und drei gehen wieder die Würfel ohne Punkte.",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Spieler 2 · Würfeln\nDie Runde verliert die Doppel Vier für die Rolle, was dem Gegner einen Punkt gibt.",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Spieler 1 · Würfeln\nDoppelt sechs gewinnt für die Rolle. Der Gewinner rollt wieder und hat jetzt zwei Punkte."
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "Spieler 1 · Mit Vari würfeln\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 2 / 3 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -991,8 +989,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Jugador 1 · Lanzar\nUn dos y cuatro es neutral. Ninguno de los dos resultados y los dados pasan.",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Jugador 2 · Lanzar\nUn uno y cuatro también son neutrales. Es la combinación exacta lo que importa.",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Jugador 1 · Lanzar\nSeis y tres pasan de nuevo los dados sin anotar.",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Jugador 2 · Lanzar\nEl doble cuatro pierde la ronda por el rodillo, dando al oponente un punto.",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Jugador 1 · Lanzar\nDoble seis victorias para el rodillo. El ganador vuelve a rodar y ahora tiene dos puntos."
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "Jugador 1 · Tirar con Vari\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 2 / 3, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -1029,8 +1026,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Joueur 1 · Lancer\nUn deux et quatre est neutre. Ni les scores des joueurs ni le passe des dés.",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Joueur 2 · Lancer\nUn et quatre sont également neutres. C'est la combinaison exacte qui compte.",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Joueur 1 · Lancer\nSix et trois passe encore les dés sans marquer.",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Joueur 2 · Lancer\nLe double quatre perd le round pour le rouleau, donnant un point à l'adversaire.",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Joueur 1 · Lancer\nDouble six victoires pour le rouleau. Le gagnant roule encore et a maintenant deux points."
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "Joueur 1 · Lancer avec Vari\nCe coup déclenchera le décompte final. Les scores finaux seront de 2 / 3, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -1067,8 +1063,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "खिलाड़ी 1 · फेंकें\n2 और 4 तटस्थ हैं। कोई भी खिलाड़ी स्कोर नहीं करता है और डीजल पारित होता है।",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "खिलाड़ी 2 · फेंकें\nएक और चार भी तटस्थ हैं। यह सटीक संयोजन है जो महत्वपूर्ण है।",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "खिलाड़ी 1 · फेंकें\nछह और तीन बार फिर से बिना स्कोर किए गेंद को पार करते हैं।",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "खिलाड़ी 2 · फेंकें\nडबल चार रोलर के लिए रेंज खो देता है, प्रतिद्वंद्वी को एक बिंदु देता है।",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "खिलाड़ी 1 · फेंकें\nरॉलर के लिए दोगुना छह जीतें। विजेता फिर से रोल कर रहे हैं और अब दो अंक है।"
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "खिलाड़ी 1 · Vari के साथ फेंकें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 2 / 3 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -1105,8 +1100,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Jogador 1 · Lançar\nUm dois e quatro é neutro. Nenhum dos jogadores marca e os dados passam.",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Jogador 2 · Lançar\nUm e quatro também são neutros. É a combinação exata que importa.",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Jogador 1 · Lançar\nSeis e três passam os dados sem marcar.",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Jogador 2 · Lançar\nDuplo quatro perde a rodada para o rolo, dando ao oponente um ponto.",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Jogador 1 · Lançar\nDuplo seis vitórias para o rolo. O vencedor roda novamente e agora tem dois pontos."
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "Jogador 1 · Rolar com Vari\nEsta jogada dará início à contagem final. Os placares finais serão 2 / 3, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1143,8 +1137,7 @@
         "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "玩家 1 · 掷骰\nA2和4是中立的。玩家的分数和骰子球都没有",
         "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "玩家 2 · 掷骰\nA和4也是中立的。重要的是两者的完全结合。",
         "Player 1 · Roll\nSix and three again passes the dice without scoring.": "玩家 1 · 掷骰\n六和三 再一次通过骰子 而不得分",
-        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "玩家 2 · 掷骰\n双倍四分让滚轮输掉回合 给对手一个点",
-        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "玩家 1 · 掷骰\n滚轮队双赢六胜赢家再次滚动 现在有两分"
+        "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win.": "玩家 1 · 使用 Vari 掷骰\n这一步将触发最终计分。 按座位顺序，最终得分将为2 / 3。 玩家2将获胜。"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1174,8 +1167,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.",
-        "move": null
+        "text": "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll."
       },
       {
         "text": "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.",
@@ -1199,18 +1191,137 @@
         }
       },
       {
-        "text": "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.",
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
         "move": {
           "a": "roll",
           "n": 0
         }
       },
       {
-        "text": "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.",
         "move": {
           "a": "roll",
           "n": 0
         }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 1
+        },
+        "text": "Player 1 · Roll with Vari\nThis play will trigger final scoring. The final scores will be 2 / 3 in seat order. Player 2 will win."
       }
     ]
   }

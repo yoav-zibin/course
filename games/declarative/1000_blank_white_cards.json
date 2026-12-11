@@ -2686,7 +2686,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "اللاعب 1 · 4. لا توجد طريقة لمعرفة أي بطاقة أفضل قبل تسليمها. العدد المكشوف الآن يحسب نحو المجموع الخاص بك. P1 (أنت): -2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "اللاعب 2 · 3. لقد اختفت هذه البطاقة ، لذا اختر من البطاقات المتبقية التي يتم عرضها. يمكن للسحب السلبي محو النقاط التي كسبتها بالفعل. P2: -1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "اللاعب 3 · 5. عند أخذها كلها يفوز اللاعب ذو أعلى مجموع؛ وفي التعادل يتشارك اللاعبون الفوز."
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "اللاعب 3 · 5. عند أخذها كلها يفوز اللاعب ذو أعلى مجموع؛ وفي التعادل يتشارك اللاعبون الفوز.",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "العب البطاقة الأخيرة لتسجيل تأثيرها. ستكون الدرجات النهائية 0 و  ⁇ 2 و 3. سيفوز اللاعب 3."
       },
       "client_strings": {
         "cards_title": "البطاقات الفارغة: اسحب واحدة",
@@ -2723,7 +2724,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "Spieler 1 · 4. Es gibt keine Möglichkeit zu sagen, welche Karte am besten ist, bevor Sie sie umdrehen. Die offenbarte Zahl zählt jetzt in Richtung Ihrer Summe. P1 (du): -2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "Spieler 2 · 3. Diese Karte ist weg, also wähle aus den restlichen verdeckten Karten. Ein negativer Ziehungspunkt kann Punkte löschen, die du bereits verdient hast. P2: -1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Spieler 3 · 5. Sind alle genommen, gewinnt der Spieler mit der höchsten Summe; bei Gleichstand teilen sich die Spieler den Sieg."
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Spieler 3 · 5. Sind alle genommen, gewinnt der Spieler mit der höchsten Summe; bei Gleichstand teilen sich die Spieler den Sieg.",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "Spielen Sie die letzte Karte, um ihren Effekt zu erzielen. Die Endwerte werden 0, −2 und 3. Spieler 3 gewinnen."
       },
       "client_strings": {
         "cards_title": "Leere Karten: zieh eine",
@@ -2760,7 +2762,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "Jugador 1 · 4. No hay manera de saber qué tarjeta es mejor antes de entregarla. El número revelado ahora cuenta hacia su total. P1 (tú): -2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "Jugador 2 · 3. Esa carta se ha ido, así que elige entre las cartas boca abajo restantes. Un sorteo negativo puede borrar los puntos que ya has ganado. P2: -1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Jugador 3 · 5. Cuando se han tomado todos gana el jugador con el total más alto; los empates comparten la victoria."
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Jugador 3 · 5. Cuando se han tomado todos gana el jugador con el total más alto; los empates comparten la victoria.",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "Juega la última carta para marcar su efecto. Las puntuaciones finales serán 0, −2 y 3. Ganará el jugador 3."
       },
       "client_strings": {
         "cards_title": "Cartas en blanco: roba una",
@@ -2797,7 +2800,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "Joueur 1 · 4. Il n'y a aucun moyen de dire quelle carte est la meilleure avant de la retourner. Le nombre révélé compte maintenant vers votre total. P1 (vous) : -2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "Joueur 2 · 3. Cette carte est partie, alors choisissez parmi les autres cartes face-à-face. Un tirage négatif peut effacer des points que vous avez déjà gagnés. P2 : -1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Joueur 3 · 5. Quand tous sont pris, le joueur au total le plus élevé gagne ; les égalités partagent la victoire."
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Joueur 3 · 5. Quand tous sont pris, le joueur au total le plus élevé gagne ; les égalités partagent la victoire.",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "Jouez la dernière carte pour marquer son effet. Les scores finals seront 0, -2 et 3. Le joueur 3 gagnera."
       },
       "client_strings": {
         "cards_title": "Cartes vierges : piochez-en une",
@@ -2834,7 +2838,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "खिलाड़ी 1 · 4. यह बताने का कोई तरीका नहीं कि कौन सा कार्ड लेने से पहले सबसे अच्छा है. प्रकट संख्या अब आपके कुल के लिए मायने रखती है. P1 (आप): -2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "खिलाड़ी 2 · 3. वह कार्ड चला गया है, इसलिए बचे हुए चेहरे के नीचे के पत्ते से चुनें. एक नकारात्मक चित्र जो आप पहले से ही कमाया जा सकता है. P2: -1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "खिलाड़ी 3 · 5. सब ले लिए जाने पर सबसे ऊँचे कुल वाला खिलाड़ी जीतता है; बराबरी पर जीत साझा होती है।"
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "खिलाड़ी 3 · 5. सब ले लिए जाने पर सबसे ऊँचे कुल वाला खिलाड़ी जीतता है; बराबरी पर जीत साझा होती है।",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "इसके प्रभाव में अंतिम कार्ड खेले. अंतिम अंक 0, उदा."
       },
       "client_strings": {
         "cards_title": "खाली पत्ते: एक उठाएँ",
@@ -2871,7 +2876,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "Jogador 1 · 4. Não há como dizer qual é o cartão melhor antes de virá-lo. O número revelado agora conta para o seu total. P1 (você): -2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "Jogador 2 · 3. Esse cartão desapareceu, então escolha entre os cartões face para baixo restantes. Um empate negativo pode apagar pontos que você já ganhou. P2: -1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Jogador 3 · 5. Quando todos forem tirados ganha o jogador com o total mais alto; os empates partilham a vitória."
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "Jogador 3 · 5. Quando todos forem tirados ganha o jogador com o total mais alto; os empates partilham a vitória.",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "Jogue a última carta para marcar o seu efeito. Os escores finais serão 0, −2 e 3. O jogador 3 vai ganhar."
       },
       "client_strings": {
         "cards_title": "Cartas em branco: compre uma",
@@ -2908,7 +2914,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.": "玩家 1 · 4. 在翻开牌前,无法知道哪张牌最好。 披露的数字现在算在你总数中。 P1（你）：-2.",
         "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.": "玩家 2 · 3. 这张卡片已经不见了, 所以从剩下的脸下卡片中选择。 负的抽取可以抹去您已经赚到的点数 。 P2：-1.",
-        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "玩家 3 · 5. 全部拿完后，总数最高的玩家获胜；平局时共同获胜。"
+        "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.": "玩家 3 · 5. 全部拿完后，总数最高的玩家获胜；平局时共同获胜。",
+        "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win.": "播放最后一张牌来得分效果。 最终得分将是 0, ~ 2 和 3 。 玩家 3 将获胜 。"
       },
       "client_strings": {
         "cards_title": "空白卡牌：抽一张",
@@ -2941,22 +2948,68 @@
         "text": "Draw cards invented on the spot: each reveals a good or bad value. The highest total after all cards are drawn wins."
       },
       {
-        "text": "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2.",
         "move": {
           "slot": 3
-        }
+        },
+        "text": "Player 1 · 4. There is no way to tell which card is best before turning it over. The revealed number now counts toward your total. P1 (you): -2."
       },
       {
-        "text": "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1.",
         "move": {
           "slot": 2
+        },
+        "text": "Player 2 · 3. That card is gone, so choose from the remaining face-down cards. A negative draw can erase points you already earned. P2: -1."
+      },
+      {
+        "move": {
+          "slot": 4
+        },
+        "text": "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win."
+      },
+      {
+        "move": {
+          "slot": 8
         }
       },
       {
-        "text": "Player 3 · 5. When all are taken the player with the highest total wins; ties share the win.",
         "move": {
-          "slot": 4
+          "slot": 10
         }
+      },
+      {
+        "move": {
+          "slot": 9
+        }
+      },
+      {
+        "move": {
+          "slot": 5
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 11
+        }
+      },
+      {
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "move": {
+          "slot": 7
+        }
+      },
+      {
+        "move": {
+          "slot": 6
+        },
+        "text": "Play the last card to score its effect. The final scores will be 0, −2 and 3. Player 3 will win."
       }
     ]
   }

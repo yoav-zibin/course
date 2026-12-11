@@ -850,7 +850,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "جمع المجوهرات والتاج مع تجنب الحلقة السوداء.",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "اللاعب 1 · أدِر\nتدور للعثور على الفضاء المقبل. تأثيره يحدد أي قطعة من المجوهرات يتغير اليدين.",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "اللاعب 2 · أدِر\nيدور اللاعب التالي لمجموعته الخاصة. التاج وحده لا يكمل مجموعة.",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "اللاعب 1 · أدِر\nتدور مرة أخرى وتحقق من الحلبة السوداء. لاعب يرتديه لا يمكن أن يدعي النصر."
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "اللاعب 1 · أدِر\nتدور مرة أخرى وتحقق من الحلبة السوداء. لاعب يرتديه لا يمكن أن يدعي النصر.",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "اللاعب 2 · أدِر\nبهذه الحركة ستُضاف القطعة الأخيرة الناقصة إلى المجموعة الفائزة. سيفوز اللاعب 2."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -887,7 +888,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "Sammeln Sie den Schmuck und die Krone, während Sie den schwarzen Ring vermeiden.",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Spieler 1 · Drehen\nDrehen Sie sich, um den nächsten Raum zu finden. Seine Wirkung bestimmt, welches Stück Schmuck Hände wechselt.",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Spieler 2 · Drehen\nDer nächste Spieler dreht sich um seine eigene Sammlung. Die Krone allein schließt kein Set ab.",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Spieler 1 · Drehen\nDrehen Sie sich wieder und überprüfen Sie den schwarzen Ring. Ein Spieler, der ihn trägt, kann keinen Sieg beanspruchen."
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Spieler 1 · Drehen\nDrehen Sie sich wieder und überprüfen Sie den schwarzen Ring. Ein Spieler, der ihn trägt, kann keinen Sieg beanspruchen.",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Spieler 2 · Drehen\nDamit kommt das letzte fehlende Stück zur siegreichen Sammlung hinzu. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -924,7 +926,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "Recoger las joyas y la corona, evitando el anillo negro.",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Jugador 1 · Girar\nGira para encontrar el siguiente espacio. Su efecto determina qué pieza de joyería cambia de manos.",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Jugador 2 · Girar\nEl siguiente jugador gira para su propia colección. La corona por sí sola no completa un conjunto.",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Jugador 1 · Girar\nGira otra vez y comprueba el anillo negro. Un jugador que lo lleva no puede reclamar la victoria."
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Jugador 1 · Girar\nGira otra vez y comprueba el anillo negro. Un jugador que lo lleva no puede reclamar la victoria.",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Jugador 2 · Girar\nAsí se añadirá la última pieza que falta en la colección ganadora. Ganará el jugador 2."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -961,7 +964,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "Recueillir les bijoux et la couronne tout en évitant l'anneau noir.",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Joueur 1 · Tourner\nTourner pour trouver l'espace suivant. Son effet détermine quel bijou change de mains.",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Joueur 2 · Tourner\nLe prochain joueur tourne pour sa propre collection. La couronne seule ne remplit pas un ensemble.",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Joueur 1 · Tourner\nTourner encore et vérifier l'anneau noir. Un joueur portant il ne peut pas réclamer la victoire."
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Joueur 1 · Tourner\nTourner encore et vérifier l'anneau noir. Un joueur portant il ne peut pas réclamer la victoire.",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Joueur 2 · Tourner\nCela ajoutera la dernière pièce manquante à la collection gagnante. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -998,7 +1002,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "काले अंगूठे से बचने के दौरान गहने और क्राउन को इकट्ठा करें।",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "खिलाड़ी 1 · घुमाएँ\nअगले स्थान को खोजने के लिए स्पिन करें। इसका प्रभाव यह निर्धारित करता है कि गहने का कौन सा टुकड़ा हाथ बदलता है।",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "खिलाड़ी 2 · घुमाएँ\nअगले खिलाड़ी अपने स्वयं के संग्रह के लिए स्पिन करते हैं। अकेले सिंहासन एक सेट को पूरा नहीं करता है।",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "खिलाड़ी 1 · घुमाएँ\nफिर से घूमना और काले अंगूठे की जांच करें। एक खिलाड़ी जो इसे पहनता है वह जीत का दावा नहीं कर सकता।"
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "खिलाड़ी 1 · घुमाएँ\nफिर से घूमना और काले अंगूठे की जांच करें। एक खिलाड़ी जो इसे पहनता है वह जीत का दावा नहीं कर सकता।",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "खिलाड़ी 2 · घुमाएँ\nइससे जीतने वाले संग्रह का आखिरी हिस्सा जुड़ जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1035,7 +1040,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "Colete as jóias e coroa enquanto evita o anel preto.",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Jogador 1 · Girar\nGire para encontrar o próximo espaço. Seu efeito determina qual peça de jóia muda de mãos.",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Jogador 2 · Girar\nO próximo jogador gira para a sua própria coleção. A coroa por si só não completa um conjunto.",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Jogador 1 · Girar\nGire novamente e verifique o anel preto. Um jogador que o usa não pode reivindicar a vitória."
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Jogador 1 · Girar\nGire novamente e verifique o anel preto. Um jogador que o usa não pode reivindicar a vitória.",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Jogador 2 · Girar\nIsso acrescentará a última peça que falta à coleção vencedora. O jogador 2 vencerá."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1072,7 +1078,8 @@
         "Collect the jewelry and crown while avoiding the black ring.": "收集珠宝和皇冠 避免黑环。",
         "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "玩家 1 · 转盘\n旋转以找到下一个空间。 它的效果决定了哪个首饰会改变手。",
         "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "玩家 2 · 转盘\n下一个玩家会为自己的收藏旋转。仅靠王冠无法完成一组 。",
-        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "玩家 1 · 转盘\n再转一圈 检查黑环身穿它的人不能声称胜利"
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "玩家 1 · 转盘\n再转一圈 检查黑环身穿它的人不能声称胜利",
+        "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win.": "玩家 2 · 转盘\n这将补齐获胜所需收藏中的最后一件。 玩家2将获胜。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1191,8 +1198,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect the jewelry and crown while avoiding the black ring.",
-        "move": null
+        "text": "Collect the jewelry and crown while avoiding the black ring."
       },
       {
         "text": "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.",
@@ -1211,7 +1217,174 @@
         "move": {
           "go": true
         }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 2 · Spin\nThis will add the last missing piece to the winning collection. Player 2 will win."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

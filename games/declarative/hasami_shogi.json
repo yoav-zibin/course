@@ -5822,7 +5822,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Capturar atrapando piezas opuestas entre las suyas a lo largo de una fila o columna. Reducir el oponente a un hombre para ganar.",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Deslice a un hombre a lo largo de un archivo abierto. Se convierte en un posible final de un sándwich futuro.",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "El oponente también utiliza una larga diapositiva recta. Una pieza puede viajar lejos sin capturar nada simplemente por el aterrizaje.",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Avanzar a un segundo hombre en otro archivo. Para capturar, utilice las dos piezas amistosas para cerrar ambos extremos de una línea enemiga."
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Avanzar a un segundo hombre en otro archivo. Para capturar, utilice las dos piezas amistosas para cerrar ambos extremos de una línea enemiga.",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "Selecciona la posición 8 → Juega en la posición 62. Ganas capturando a todos menos uno de los hombres de tu oponente: un jugador al que le queda un solo hombre pierde. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5857,7 +5858,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Capturez en piégeant des pièces opposées entre les vôtres le long d'une rangée ou d'une colonne. Réduisez l'adversaire à un seul homme pour gagner.",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Faites glisser un homme loin sur un fichier ouvert. Il devient une fin possible d'un futur sandwich.",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "L'adversaire utilise également une longue diapositive droite. Une pièce peut voyager loin sans capturer quoi que ce soit simplement en atterrissant.",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Pour capturer, utilisez les deux pièces amicales pour fermer les deux extrémités d'une ligne ennemie."
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Pour capturer, utilisez les deux pièces amicales pour fermer les deux extrémités d'une ligne ennemie.",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "Choisir la position 8 → Jouer en position 62. Vous gagnez en capturant tous les hommes de votre adversaire sauf un : un joueur réduit à un seul homme perd. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5892,7 +5894,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Erfassen Sie durch Einfangen von gegnerischen Stücken zwischen Ihren entlang einer Reihe oder Spalte. Reduzieren Sie den Gegner auf einen Mann zu gewinnen.",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Schieben Sie einen Mann weit entlang einer offenen Datei. Es wird ein mögliches Ende eines zukünftigen Sandwich.",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "Der Gegner verwendet auch einen langen geraden Rutsch. Ein Stück kann weit reisen, ohne einfach durch Landung etwas einzufangen.",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Einen zweiten Mann auf eine andere Datei vorrücken. Um die beiden freundlichen Teile zu erfassen, verwenden Sie beide Enden einer feindlichen Linie zu schließen."
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Einen zweiten Mann auf eine andere Datei vorrücken. Um die beiden freundlichen Teile zu erfassen, verwenden Sie beide Enden einer feindlichen Linie zu schließen.",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "Feld 8 auswählen → Auf Feld 62 spielen. Du gewinnst, indem du alle Männer deines Gegners bis auf einen schlägst: Ein Spieler, dem nur ein Mann bleibt, verliert. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -5927,7 +5930,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Capture por armadilhas de peças opostas entre as suas ao longo de uma linha ou coluna. Reduzir o adversário para um homem para ganhar.",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Deslize um homem ao longo de um arquivo aberto. Torna-se um possível fim de uma sanduíche futura.",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "O oponente também usa um longo slide reto. Uma peça pode viajar longe sem capturar nada simplesmente aterrissando.",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Avançar um segundo homem em outro arquivo. Para capturar, use as duas peças amigáveis para fechar ambas as extremidades de uma linha inimiga."
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Avançar um segundo homem em outro arquivo. Para capturar, use as duas peças amigáveis para fechar ambas as extremidades de uma linha inimiga.",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "Selecionar a posição 8 → Jogar na posição 62. Você vence capturando todos os homens do oponente, exceto um: um jogador reduzido a um único homem perde. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5962,7 +5966,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "将对手减为一人以赢得胜利 。",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "一个人在开放文件上滑动 成为未来三明治的一个可能结局",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "对手还使用长长的直滑滑块。 一块可以远行, 而不光靠着陆就能捕捉到任何东西 。",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "利用两块友好的碎片关闭敌线两端"
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "利用两块友好的碎片关闭敌线两端",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "选择位置 8 → 在位置 62 落子. 把对手的棋子吃到只剩一个即可获胜：只剩一个棋子的玩家判负。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5997,7 +6002,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "एक पंक्ति या स्तम्भ के बीच विरोधी टुकड़े का सामना करने के लिए कैप्चर करें. विरोधी को एक आदमी को कम करें.",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "एक आदमी को खुला फ़ाइल के साथ दूर से स्लाइड. यह एक भविष्य के सैंडविच का एक संभव अंत हो जाता है.",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "विरोधी एक लंबी स्लाइड भी इस्तेमाल करता है ।",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "दूसरी फ़ाइल में दूसरे आदमी को पहले से ही पता चलता है ।"
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "दूसरी फ़ाइल में दूसरे आदमी को पहले से ही पता चलता है ।",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "स्थान 8 चुनें → स्थान 62 पर खेलें. आप अपने प्रतिद्वंद्वी के सभी मोहरे, एक को छोड़कर, पकड़कर जीतते हैं: जिसके पास केवल एक मोहरा रह जाए, वह हारता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -6032,7 +6038,8 @@
         "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "القبض عن طريق محاصرة القطع المتعارضة بين يدكم على طول صف أو عمود. تقليل الخصم إلى رجل واحد للفوز.",
         "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "انزلق رجل على طول ملف مفتوح. يصبح أحد النهاية المحتملة لشطيرة المستقبل.",
         "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "يستخدم الخصم أيضا شريحة مستقيمة طويلة. يمكن لقطعة السفر بعيدا دون التقاط أي شيء ببساطة عن طريق الهبوط.",
-        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "تقدم رجل ثان على ملف آخر. لالتقاط, استخدام قطعتين ودية لإغلاق كلا طرفي خط العدو."
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "تقدم رجل ثان على ملف آخر. لالتقاط, استخدام قطعتين ودية لإغلاق كلا طرفي خط العدو.",
+        "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win.": "حدد الموضع 8 → العب في الموضع 62. تفوز بأخذ جميع رجال خصمك ما عدا واحدًا: فاللاعب الذي يتبقى له رجل واحد يخسر. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -6062,25 +6069,182 @@
         "text": "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win."
       },
       {
-        "text": "Slide a man far along an open file. It becomes one possible end of a future sandwich.",
         "move": {
           "from": 2,
           "to": 65
-        }
+        },
+        "text": "Slide a man far along an open file. It becomes one possible end of a future sandwich."
       },
       {
-        "text": "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.",
         "move": {
           "from": 75,
           "to": 12
+        },
+        "text": "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing."
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 68
+        },
+        "text": "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line."
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 66
         }
       },
       {
-        "text": "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.",
+        "move": {
+          "from": 68,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 71
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 9
+        }
+      },
+      {
         "move": {
           "from": 5,
           "to": 68
         }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 69
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 74
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 63
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 70
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 74
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 79
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 68
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 61
+        },
+        "text": "Select position 8 → Play at position 62. You win by capturing all but one of your opponent's men: a player left with a single man loses. This move will give P1 the win."
       }
     ]
   }

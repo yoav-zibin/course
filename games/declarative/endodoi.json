@@ -2226,7 +2226,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "Siembra semillas alrededor de los hoyos y captura semillas del lado opuesto.",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Jugador 1 · Siembra 4 semillas del hoyo 3\nVacíe un hoyo y siembre sus semillas una por una. El hoyo de aterrizaje determina si la siembra continúa.",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Jugador 2 · Siembra 6 semillas del hoyo 3\nEl otro jugador elige un hoyo de partida diferente. Cuenta hacia delante antes de levantar las semillas para predecir dónde aterriza el último.",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jugador 1 · Siembra 8 semillas del hoyo 6\nSiembra de nuevo desde el tablero cambiado. Apunta a un aterrizaje que te permita recoger semillas a través de él."
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jugador 1 · Siembra 8 semillas del hoyo 6\nSiembra de nuevo desde el tablero cambiado. Apunta a un aterrizaje que te permita recoger semillas a través de él.",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "Jugador 2 · Siembra 1 semillas del hoyo 5\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 31 / 17, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2266,7 +2267,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "Semer les graines autour des fosses et capturer les graines du côté opposé.",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Joueur 1 · Semez les 4 graines de la case 3\nVidez une fosse et semez ses graines une par une. La fosse d'atterrissage détermine si les semis continuent.",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Joueur 2 · Semez les 6 graines de la case 3\nL'autre joueur choisit une fosse de départ différente. Comptez avant de lever les graines pour prédire où le dernier atterrit.",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Joueur 1 · Semez les 8 graines de la case 6\nSemer à nouveau de la carte changée. Visez un atterrissage qui vous permet de recueillir des graines en face de lui."
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Joueur 1 · Semez les 8 graines de la case 6\nSemer à nouveau de la carte changée. Visez un atterrissage qui vous permet de recueillir des graines en face de lui.",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "Joueur 2 · Semez les 1 graines de la case 5\nCe coup déclenchera le décompte final. Les scores finaux seront de 31 / 17, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2306,7 +2308,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "Samen um die Gruben säen und Samen von der gegenüberliegenden Seite einfangen.",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Spieler 1 · Säe 4 Samen aus Mulde 3\nLeeren Sie eine Grube und säen Sie ihre Samen eins nach dem anderen. Die Landegrube bestimmt, ob die Aussaat weitergeht.",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Spieler 2 · Säe 6 Samen aus Mulde 3\nDer andere Spieler wählt eine andere Startgrube. Zählt vorwärts, bevor er die Samen hebt, um vorherzusagen, wo der letzte landet.",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Spieler 1 · Säe 8 Samen aus Mulde 6\nSäen Sie wieder vom veränderten Brett. Ziel für eine Landung, die Sie Samen über sie sammeln können."
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Spieler 1 · Säe 8 Samen aus Mulde 6\nSäen Sie wieder vom veränderten Brett. Ziel für eine Landung, die Sie Samen über sie sammeln können.",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "Spieler 2 · Säe 1 Samen aus Mulde 5\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 31 / 17 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2346,7 +2349,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "Semeie sementes em torno dos poços e capture sementes do lado oposto.",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Jogador 1 · Semeie 4 sementes da casa 3\nEsvaziar um poço e semear as suas sementes um por um. O poço de pouso determina se a sementeira continua.",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Jogador 2 · Semeie 6 sementes da casa 3\nO outro jogador escolhe um poço de partida diferente. Contar para a frente antes de levantar as sementes para prever onde o último aterrissado.",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jogador 1 · Semeie 8 sementes da casa 6\nSemeie novamente da placa mudada. Aponte para uma aterragem que lhe permita recolher sementes ao longo dela."
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jogador 1 · Semeie 8 sementes da casa 6\nSemeie novamente da placa mudada. Aponte para uma aterragem que lhe permita recolher sementes ao longo dela.",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "Jogador 2 · Semeie 1 sementes da casa 5\nEsta jogada dará início à contagem final. Os placares finais serão 31 / 17, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2386,7 +2390,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "围绕坑种种子,从对面种种子。",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "玩家 1 · 播下坑 3 中的 4 粒种子\n空洞的坑,一个一个地种种子。着陆坑决定播种是否继续。",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "玩家 2 · 播下坑 3 中的 6 粒种子\n另一个玩家选择不同的起始坑。 在拔出种子前先向前倒数, 以预测最后一个种子落到哪里 。",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "玩家 1 · 播下坑 6 中的 8 粒种子\n又从换板上种了瞄准着陆 让你从那里收集种子"
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "玩家 1 · 播下坑 6 中的 8 粒种子\n又从换板上种了瞄准着陆 让你从那里收集种子",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "玩家 2 · 播下坑 5 中的 1 粒种子\n这一步将触发最终计分。 按座位顺序，最终得分将为31 / 17。 玩家1将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2426,7 +2431,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "बीजों के चारों ओर सब्जियां उगाएं और विपरीत तरफ से सब्जियों को पकड़ें।",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "खिलाड़ी 1 · गड्ढे 3 के 4 बीज बोएँ\nएक कटोरे को खाली करें और अपने बीजों को एक-एक करके साफ करें। लैंडिंग पिट यह निर्धारित करता है कि क्या फसल जारी है या नहीं।",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "खिलाड़ी 2 · गड्ढे 3 के 6 बीज बोएँ\nदूसरे खिलाड़ी एक अलग प्रारंभिक पिट चुनता है। बीज उठाने से पहले आगे की गिनती करें और भविष्यवाणी करें कि अंतिम एक जमीन कहां है।",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "खिलाड़ी 1 · गड्ढे 6 के 8 बीज बोएँ\nफिर से बदले हुए बोर्ड से बाहर निकलने के लिए। एक लैंडिंग के लिए तैयार करें जिससे आप उसमें से सब्जियों को इकट्ठा कर सकते हैं।"
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "खिलाड़ी 1 · गड्ढे 6 के 8 बीज बोएँ\nफिर से बदले हुए बोर्ड से बाहर निकलने के लिए। एक लैंडिंग के लिए तैयार करें जिससे आप उसमें से सब्जियों को इकट्ठा कर सकते हैं।",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "खिलाड़ी 2 · गड्ढे 5 के 1 बीज बोएँ\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 31 / 17 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -2466,7 +2472,8 @@
         "Sow seeds around the pits and capture seeds from the opposite side.": "زرع البذور حول الحفر والتقاط البذور من الجانب الآخر.",
         "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "اللاعب 1 · ازرع 4 بذور من الحفرة 3\nافرغ حفرة وازرع بذورها واحدة تلو الأخرى. تحدد حفرة الهبوط ما إذا كان البذر مستمرًا.",
         "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "اللاعب 2 · ازرع 6 بذور من الحفرة 3\nيختار اللاعب الآخر حفرة انطلاق مختلفة. عد إلى الأمام قبل رفع البذور للتنبؤ حيث آخر واحد يهبط.",
-        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "اللاعب 1 · ازرع 8 بذور من الحفرة 6\nانثر مرة أخرى من اللوحة التي تم تغييرها. تهدف إلى الهبوط الذي يتيح لك جمع البذور عبر منه."
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "اللاعب 1 · ازرع 8 بذور من الحفرة 6\nانثر مرة أخرى من اللوحة التي تم تغييرها. تهدف إلى الهبوط الذي يتيح لك جمع البذور عبر منه.",
+        "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win.": "اللاعب 2 · ازرع 1 بذور من الحفرة 5\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 31 / 17 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2497,8 +2504,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Sow seeds around the pits and capture seeds from the opposite side.",
-        "move": null
+        "text": "Sow seeds around the pits and capture seeds from the opposite side."
       },
       {
         "text": "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.",
@@ -2517,6 +2523,42 @@
         "move": {
           "pit": 5
         }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 6
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        },
+        "text": "Player 2 · Sow pit 5 with 1 seeds\nThis play will trigger final scoring. The final scores will be 31 / 17 in seat order. Player 1 will win."
       }
     ]
   }

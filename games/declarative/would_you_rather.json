@@ -2411,7 +2411,8 @@
         "Earn points by choosing the answer that most players pick.": "كسب النقاط عن طريق اختيار الإجابة التي يختارها معظم اللاعبين.",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. كلب. اختر الإجابة الأولى في السر. قيمتها تعتمد على كيفية تصويت الآخرين.",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. كلب. هناك تصويت آخر يذهب إلى نفس الخيار. لا أحد يستطيع رؤية النتيجة حتى يتم التصويت.",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. كلب. التصويت الثالث يكمل الجولة. قارن الإجابات التي تم الكشف عنها لمعرفة أي جانب سجل."
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. كلب. التصويت الثالث يكمل الجولة. قارن الإجابات التي تم الكشف عنها لمعرفة أي جانب سجل.",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. رقائق الحبوب. بعد 6 جولات تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز. ستمنح هذه الحركة الفوز لـ P3. النتيجة النهائية: 5 – 4 – 6."
       },
       "client_strings": {
         "over_none": "انتهت المباراة.",
@@ -2471,7 +2472,8 @@
         "Earn points by choosing the answer that most players pick.": "Verdienen Sie Punkte, indem Sie die Antwort, die die meisten Spieler wählen.",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Einen Hund. Wählen Sie die erste Antwort im Geheimen. Ihr Wert hängt davon ab, wie die anderen wählen.",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Einen Hund. Eine weitere Abstimmung geht auf dieselbe Option. Niemand kann das Ergebnis sehen, bis jede Abstimmung erfolgt ist.",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Einen Hund. Die dritte Stimme rundet die Runde ab. Vergleichen Sie die offenbarten Antworten, um zu sehen, welche Seite punktet."
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Einen Hund. Die dritte Stimme rundet die Runde ab. Vergleichen Sie die offenbarten Antworten, um zu sehen, welche Seite punktet.",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. Müsli. Nach 6 Runden gewinnt die höchste Punktzahl; bei Gleichstand teilen sich die Spieler den Sieg. Mit diesem Zug gewinnt P3. Endstand: 5 – 4 – 6."
       },
       "client_strings": {
         "over_none": "Die Partie ist beendet.",
@@ -2531,7 +2533,8 @@
         "Earn points by choosing the answer that most players pick.": "Gana puntos eligiendo la respuesta que la mayoría de los jugadores elijan.",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Un perro. Escoja la primera respuesta en secreto. Su valor depende de cómo voten los demás.",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Un perro. Otra votación va a la misma opción, nadie puede ver el resultado hasta que cada votación esté en.",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Un perro. El tercer voto completa la ronda. Compare las respuestas reveladas para ver qué lado anotó."
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Un perro. El tercer voto completa la ronda. Compare las respuestas reveladas para ver qué lado anotó.",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. Cereales. Tras 6 rondas gana la puntuación más alta; los empates comparten la victoria. Esta jugada dará la victoria a P3. Marcador final: 5 – 4 – 6."
       },
       "client_strings": {
         "over_none": "La partida terminó.",
@@ -2591,7 +2594,8 @@
         "Earn points by choosing the answer that most players pick.": "Gagnez des points en choisissant la réponse que la plupart des joueurs choisissent.",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Un chien. Choisissez la première réponse en secret. Sa valeur dépend de la façon dont les autres votent.",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Un chien. Un autre vote est soumis à la même option, et personne ne peut voir le résultat tant que chaque vote n'est pas terminé.",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Un chien. La troisième voix complète le tour. Comparez les réponses révélées pour voir quel côté a marqué."
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Un chien. La troisième voix complète le tour. Comparez les réponses révélées pour voir quel côté a marqué.",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. Céréales. Après 6 manches, le meilleur score gagne ; les égalités partagent la victoire. Ce coup donnera la victoire à P3. Score final : 5 – 4 – 6."
       },
       "client_strings": {
         "over_none": "La partie est terminée.",
@@ -2651,7 +2655,8 @@
         "Earn points by choosing the answer that most players pick.": "अधिकांश खिलाड़ियों के चुनाव के द्वारा कान वाले बिन्दुओं को चुनने के लिए पास्तर.",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. कुत्ता. गुप्त में पहला जवाब चुनें. इसका मूल्य यह निर्भर करता है कि दूसरे वोट कैसे देते हैं.",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. कुत्ता. एक और वोट एक ही विकल्प पर जाता है. कोई भी परिणाम देख नहीं सकता जब तक कि हर वोट शामिल है.",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. कुत्ता. तीसरा वोट गोल पूरा होता है. प्रकट उत्तर देखने के लिए कि कौन सा पहलू अंक रखा है की तुलना करें."
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. कुत्ता. तीसरा वोट गोल पूरा होता है. प्रकट उत्तर देखने के लिए कि कौन सा पहलू अंक रखा है की तुलना करें.",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. अनाज. 6 राउंड के बाद सबसे ऊँचा अंक जीतता है; बराबरी पर जीत साझा होती है। इस चाल से P3 जीतेंगे। अंतिम स्कोर 5 – 4 – 6 होगा।"
       },
       "client_strings": {
         "over_none": "खेल समाप्त हो गया।",
@@ -2711,7 +2716,8 @@
         "Earn points by choosing the answer that most players pick.": "Ganhe pontos escolhendo a resposta que a maioria dos jogadores escolher.",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Um cão. Escolha a primeira resposta em segredo. O seu valor depende de como os outros votam.",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Um cão. Uma outra votação é feita na mesma opção, e ninguém pode ver o resultado até que cada votação esteja pronta.",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Um cão. O terceiro voto completa a rodada. Compare as respostas reveladas para ver qual lado marcou."
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Um cão. O terceiro voto completa a rodada. Compare as respostas reveladas para ver qual lado marcou.",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. Cereais. Após 6 rondas ganha a pontuação mais alta; os empates partilham a vitória. Esta jogada dará a vitória a P3. Placar final: 5 – 4 – 6."
       },
       "client_strings": {
         "over_none": "A partida terminou.",
@@ -2771,7 +2777,8 @@
         "Earn points by choosing the answer that most players pick.": "选择多数球员选择的答案 来赢得收益",
         "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. 狗. 秘密选择第一个答案。 其值取决于其他人如何投票 。",
         "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. 狗. 另一票投到同一个选项上,在每次投票之前,没有人能看到结果。",
-        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. 狗. 第三张选票完成回合。比较所披露的答案,看哪一边得分。"
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. 狗. 第三张选票完成回合。比较所披露的答案,看哪一边得分。",
+        "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6.": "B. 麦片. 6轮后得分最高者获胜；平局时共同获胜。 这一步将让 P3 获胜。 最终比分为 5 – 4 – 6。"
       },
       "client_strings": {
         "over_none": "比赛已结束。",
@@ -2828,22 +2835,98 @@
         "text": "Earn points by choosing the answer that most players pick."
       },
       {
-        "text": "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.",
+        "move": {
+          "pick": 0
+        },
+        "text": "A. A dog. Choose the first answer in secret. Its value depends on how the others vote."
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in."
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored."
+      },
+      {
         "move": {
           "pick": 0
         }
       },
       {
-        "text": "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.",
         "move": {
           "pick": 0
         }
       },
       {
-        "text": "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.",
         "move": {
           "pick": 0
         }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        },
+        "text": "B. Cereal. After 6 rounds the highest score wins; ties share the win. This move will give P3 the win. Final score: 5 – 4 – 6."
       }
     ]
   }

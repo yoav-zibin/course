@@ -787,7 +787,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "توقع وجه يموت والانتهاء مع أكبر عدد من النقاط. حصة أكبر يضخم كل من الفوز والخسارة.",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "اختيار اثنين وحصة نقطتين. يموت الأراضي على اثنين، وبالتالي فإن التنبؤ الصحيح يكسب ثماني نقاط صافية.",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "اللاعب الثاني يجعل نفس التنبؤ ويفوز أيضا على هذه اللفة. ترتفع النتيجة من عشرين إلى ثمانية وعشرين.",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "حاول مرة أخرى. لا تجعل الانتصارات السابقة أكثر احتمالاً في لفة الموت المستقبلية ، لذلك لا تزال حصة نقطتين مهمة."
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "حاول مرة أخرى. لا تجعل الانتصارات السابقة أكثر احتمالاً في لفة الموت المستقبلية ، لذلك لا تزال حصة نقطتين مهمة.",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "رهان 3 → العدد 2 → ارمِ على 2 · الرهان 3. الرهان الأخير سوف يستقر ضد لفة أو التعادل. الأرصدة المتبقية تقرر الفائز. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 40 – 41."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -827,7 +828,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "Vorhersage der sterben Gesicht und Ziel mit den meisten Punkten. Ein größerer Einsatz vergrößert sowohl einen Sieg und einen Verlust.",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "Wählen Sie zwei und setzen zwei Punkte. Die sterben landet auf zwei, so dass die richtige Vorhersage verdient acht Nettopunkte.",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "Der zweite Spieler macht die gleiche Vorhersage und gewinnt auch auf dieser Rolle. Die Punktzahl steigt von zwanzig bis achtundzwanzig.",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Versuchen Sie es noch mal. Die früheren Siege machen nicht zwei ähnliche auf einem zukünftigen sterben Rolle, so dass der Zwei-Punkte-Stake noch zählt."
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Versuchen Sie es noch mal. Die früheren Siege machen nicht zwei ähnliche auf einem zukünftigen sterben Rolle, so dass der Zwei-Punkte-Stake noch zählt.",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "Einsatz 3 → Zahl 2 → Würfeln auf 2 · Einsatz 3. Die letzte Wette wird gegen die Rolle oder Ziehen. Die restlichen Salden entscheiden den Gewinner. Mit diesem Zug gewinnt P2. Endstand: 40 – 41."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -867,7 +869,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "Predecir la cara de la matriz y terminar con la mayoría de los puntos. Una apuesta más grande magnifica tanto una victoria y una pérdida.",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "Elige dos y apuesta dos puntos. El dado cae en dos, por lo que la predicción correcta gana ocho puntos netos.",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "El segundo jugador hace la misma predicción y también gana en este rollo. La puntuación sube de veinte a veintiocho.",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Intenta dos de nuevo. Las victorias anteriores no hacen dos más probables en un futuro troquelado, por lo que la apuesta de dos puntos sigue importando."
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Intenta dos de nuevo. Las victorias anteriores no hacen dos más probables en un futuro troquelado, por lo que la apuesta de dos puntos sigue importando.",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "Apuesta de 3 → Número 2 → Tirar al 2 · apuesta 3. La última apuesta se liquidará contra el rollo o el sorteo. Los saldos restantes deciden el ganador. Esta jugada dará la victoria a P2. Marcador final: 40 – 41."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -907,7 +910,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "Prévoyez le visage de la mort et terminez avec le plus de points. Un plus grand pieu grossit à la fois une victoire et une perte.",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "Choisissez deux points et placez deux points. Les die atterrissent sur deux, donc la prédiction correcte gagne huit points nets.",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "Le deuxième joueur fait la même prédiction et gagne également sur ce rouleau. Le score passe de vingt à vingt-huit.",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Essayez encore deux. Les victoires précédentes ne font pas deux plus semblables sur un futur jeu, donc le jeu à deux points compte toujours."
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Essayez encore deux. Les victoires précédentes ne font pas deux plus semblables sur un futur jeu, donc le jeu à deux points compte toujours.",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "Mise de 3 → Numéro 2 → Lancer pour le 2 · mise 3. Le dernier pari se réglera contre le rouleau ou le tirage. Les soldes restants décident du gagnant. Ce coup donnera la victoire à P2. Score final : 40 – 41."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -947,7 +951,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "एक बड़े स्तंभ की बड़ाई एक जीत और एक हानि दोनों को सूचित करती है ।",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "दो बिन्दु चुनें और दो बिन्दु चुनें. दो देशों में मरते हैं, इसलिए सही भविष्यवाणी आठ जाल को अंजाम देती है.",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "दूसरे खिलाड़ी में भी वही भविष्यवाणी होती है और यह भी कि इस रोल पर जीत हासिल करे. अंक बीस से 28 तक का होता है.",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "दो बार फिर कोशिश करें. पहले जीत एक भविष्य रोल पर दो बेहतर तरह के रूप में नहीं बना है, तो दो बिन्दु सूली पर अब भी मामले है."
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "दो बार फिर कोशिश करें. पहले जीत एक भविष्य रोल पर दो बेहतर तरह के रूप में नहीं बना है, तो दो बिन्दु सूली पर अब भी मामले है.",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "दाँव 3 → संख्या 2 → 2 के लिए फेंकें · दाँव 3. अंतिम वेतन जो रोल या ड्रा पर चलेगा । इस चाल से P2 जीतेंगे। अंतिम स्कोर 40 – 41 होगा।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -987,7 +992,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "Prevê o rosto e termina com mais pontos. Uma aposta maior aumenta tanto uma vitória quanto uma perda.",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "Escolha dois e acerte dois pontos. O die aterrissado em dois, então a previsão correta ganha oito pontos líquidos.",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "O segundo jogador faz a mesma previsão e também ganha neste rolo. A pontuação aumenta de vinte para vinte e oito.",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Tente duas vezes mais. As vitórias anteriores não fazem duas mais parecidas em um futuro rolamento de morrer, então a estaca de dois pontos ainda importa."
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "Tente duas vezes mais. As vitórias anteriores não fazem duas mais parecidas em um futuro rolamento de morrer, então a estaca de dois pontos ainda importa.",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "Aposta de 3 → Número 2 → Rolar para 2 · aposta 3. A última aposta vai se ajustar contra o rolo ou sorteio. Os saldos restantes decidir o vencedor. Esta jogada dará a vitória a P2. Placar final: 40 – 41."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1027,7 +1033,8 @@
         "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss.": "预测死亡的面部和结束以大多数点结束。 更大的利害关系既会增加赢,也会增加损失。",
         "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.": "选择两个点, 并赌注两个点。 死亡者在两个点上着陆, 所以正确的预测能赚到八个净点。",
         "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.": "第二个玩家作出同样的预测, 并赢得了这个球。 得分从二十八分上升到二十八分 。",
-        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "再试两次。先赢后输后赢后,未来死期不会比以往更像两个,所以两点的赌注仍然重要。"
+        "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.": "再试两次。先赢后输后赢后,未来死期不会比以往更像两个,所以两点的赌注仍然重要。",
+        "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41.": "下注 3 分 → 数字 2 → 猜 2 · 押 3 分并掷骰. 最后的赌注将按滚动或提款方式解决。剩余余额决定赢家。 这一步将让 P2 获胜。 最终比分为 40 – 41。"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1064,7 +1071,51 @@
         "text": "Predict the die face and finish with the most points. A larger stake magnifies both a win and a loss."
       },
       {
-        "text": "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points.",
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 2
+        },
+        "text": "Choose two and stake two points. The die lands on two, so the correct prediction earns eight net points."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 2
+        },
+        "text": "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 2
+        },
+        "text": "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "n": 1,
@@ -1072,20 +1123,68 @@
         }
       },
       {
-        "text": "The second player makes the same prediction and also wins on this roll. The score rises from twenty to twenty-eight.",
+        "move": {
+          "a": "bet",
+          "n": 3,
+          "w": 3
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "n": 1,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
           "w": 2
         }
       },
       {
-        "text": "Try two again. The earlier wins do not make two likelier on a future die roll, so the two-point stake still matters.",
         "move": {
           "a": "bet",
           "n": 1,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 3,
           "w": 2
         }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 4,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 3
+        },
+        "text": "Stake 3 → Number 2 → Roll for 2 · stake 3. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 40 – 41."
       }
     ]
   }

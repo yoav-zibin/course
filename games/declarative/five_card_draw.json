@@ -7132,7 +7132,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "اللاعب 1 · حدّد 6♣ → حدّد K♣ → حدّد 3♠ → بدّل 3. احتفظ ببطاقتين واستبدل الستة والملك وثلاثة. الرسم ثلاثة يعطي هذا اللاعب عدة فرص لتحسين البطاقات المحتفظ بها.",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "اللاعب 2 · حدّد Q♥ → بدّل 1. استبدال الملكة فقط والحفاظ على البطاقات الأربع الأخرى. بطاقة واحدة رسم مخاطر أقل اضطراب في يد كاملة تقريبا.",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "اللاعب 1 · راهن. الرهان بعد التعادل للضغط على اللاعب الآخر. مكالمة سوف تأخذ اليدين إلى المواجهة.",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "اللاعب 2 · عادل. اتصل لمقارنة الأيدي الخمس بطاقات النهائية. أول لاعب يفوز المواجهة."
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "دعوة للكشف عن كلتا اليدين الانتهاء. لاعب 1 سيكون أقوى مزيج من خمس بطاقات. لاعب 1 سيفوز."
       },
       "client_strings": {
         "bet_button": "راهن",
@@ -7210,7 +7210,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "Spieler 1 · 6♣ markieren → K♣ markieren → 3♠ markieren → 3 tauschen. Halten Sie zwei Karten und ersetzen Sie die sechs, König und drei. Das Zeichnen von drei gibt diesem Spieler mehrere Chancen, die erhaltenen Karten zu verbessern.",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "Spieler 2 · Q♥ markieren → 1 tauschen. Ersetzen Sie nur die Königin und bewahren Sie die anderen vier Karten. Eine Karte ziehen weniger Gefahr, Unterbrechungen zu einer fast vollständigen Hand.",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "Spieler 1 · Setzen. Wette nach dem Zug, um Druck auf den anderen Spieler. Ein Anruf wird die Hände zu einem Showdown.",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "Spieler 2 · Mitgehen. Rufen Sie an, um die letzten fünf Kartenhände zu vergleichen."
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "Aufruf, um beide abgeschlossenen Hände zu offenbaren. Spieler 1 wird die stärkere Fünf-Karten-Kombination haben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bet_button": "Setzen",
@@ -7288,7 +7288,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "Jugador 1 · Marcar 6♣ → Marcar K♣ → Marcar 3♠ → Cambiar 3. Mantenga dos cartas y reemplazar el seis, rey y tres. El dibujo tres da a este jugador varias oportunidades de mejorar las cartas retenidas.",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "Jugador 2 · Marcar Q♥ → Cambiar 1. Reemplazar sólo a la reina y conservar las otras cuatro cartas. Un sorteo de una sola carta se arriesga a menos interrupción a una mano casi completa.",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "Jugador 1 · Apostar. Apuesta después del sorteo para presionar al otro jugador. Una llamada llevará las manos a un enfrentamiento.",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "Jugador 2 · Igualar. Llamada para comparar las últimas manos de cinco cartas. El primer jugador gana el enfrentamiento."
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "Llamar para revelar ambas manos completas. El jugador 1 tendrá la combinación de cinco cartas más fuerte. Jugador 1 ganará."
       },
       "client_strings": {
         "bet_button": "Apostar",
@@ -7366,7 +7366,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "Joueur 1 · Marquer 6♣ → Marquer K♣ → Marquer 3♠ → Échanger 3. Gardez deux cartes et remplacez les six, roi et trois. Dessin trois donne à ce joueur plusieurs chances d'améliorer les cartes conservées.",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "Joueur 2 · Marquer Q♥ → Échanger 1. Remplacer seulement la reine et conserver les quatre autres cartes. Une carte dessine risque moins de perturber une main presque complète.",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "Joueur 1 · Miser. Parier après le tirage pour mettre la pression sur l'autre joueur. Un appel prendra les mains pour un showdown.",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "Joueur 2 · Suivre. Appeler pour comparer les dernières mains de cinq cartes. Le premier joueur gagne la mise en avant."
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "Appel pour révéler les deux mains terminées. Le joueur 1 aura la combinaison plus forte de cinq cartes. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bet_button": "Miser",
@@ -7444,7 +7444,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "खिलाड़ी 1 · 6♣ चिह्नित करें → K♣ चिह्नित करें → 3♠ चिह्नित करें → 3 बदलें. दो कार्ड रखे और छह, राजा और तीन बदलें. तीन को चित्र देने से इस खिलाड़ी को पास ले जाने का मौका मिलता है जो बचे हुए कार्ड को सुधारता है.",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "खिलाड़ी 2 · Q♥ चिह्नित करें → 1 बदलें. रानी को केवल बदलें और अन्य चार कार्ड सुरक्षित रखें. एक-एककार्ड जोखिम को कम कर देता है लगभग पूर्ण हाथ के लिए.",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "खिलाड़ी 1 · दांव. अन्य खिलाड़ी पर दबाव डालने के लिए ड्रा करने के बाद झुक जाइए ।",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "खिलाड़ी 2 · कॉल. अंतिम पांचकार्ड हाथ की तुलना करने के लिए कॉल करें. प्रथम खिलाड़ी को शो डाउन नीचे जीता है."
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "दोनों पूर्ण हाथों को बताने के लिए काल करें. खिलाड़ी 1 में पांच-कार्ड संयोजन होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "bet_button": "दांव",
@@ -7522,7 +7522,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "Jogador 1 · Marcar 6♣ → Marcar K♣ → Marcar 3♠ → Trocar 3. Manter duas cartas e substituir o seis, rei e três. Desenho três dá a este jogador várias chances de melhorar as cartas retidas.",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "Jogador 2 · Marcar Q♥ → Trocar 1. Substitua apenas a rainha e preserva as outras quatro cartas. Um cartão-desenha risco menos perturbação para uma mão quase completa.",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "Jogador 1 · Apostar. Apostar depois do empate para colocar pressão no outro jogador. Uma chamada vai levar as mãos para um confronto.",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "Jogador 2 · Pagar. Chame para comparar as mãos finais de cinco cartas. O primeiro jogador ganha o confronto."
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "Chamada para revelar ambas as mãos completadas. Jogador 1 terá a combinação de cinco cartas mais forte. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "bet_button": "Apostar",
@@ -7600,7 +7600,7 @@
         "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.": "玩家 1 · 标记 6♣ → 标记 K♣ → 标记 3♠ → 换 3 张. 保留两张牌, 替换六张牌, K和三张。 绘制三张牌让这个玩家有好几次机会改进保留牌 。",
         "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.": "玩家 2 · 标记 Q♥ → 换 1 张. 仅替换女王并保存其他四张卡片。单张卡片的干扰风险小于几乎完整的手。",
         "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.": "玩家 1 · 下注. 下注后打赌要对另一个玩家施压。 电话会把双手拖到摊牌上。",
-        "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.": "玩家 2 · 跟注. 拨打以比较最后的五张牌手。 第一位玩家赢得了决胜。"
+        "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win.": "播放器一号将配有更强的五卡组合。"
       },
       "client_strings": {
         "bet_button": "下注",
@@ -7800,46 +7800,46 @@
         "text": "Make a stronger five-card poker hand than the opponent, or get the opponent to fold. You can replace unwanted cards between betting rounds."
       },
       {
-        "text": "Player 1 · Check. Check to see the draw without increasing the stake. With no bet outstanding, folding is unnecessary.",
         "move": {
           "action": "check"
-        }
+        },
+        "text": "Player 1 · Check. Check to see the draw without increasing the stake. With no bet outstanding, folding is unnecessary."
       },
       {
-        "text": "Player 2 · Check. Checking back finishes this betting round without adding chips. The players can now replace unwanted cards.",
         "move": {
           "action": "check"
-        }
+        },
+        "text": "Player 2 · Check. Checking back finishes this betting round without adding chips. The players can now replace unwanted cards."
       },
       {
-        "text": "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards.",
         "move": {
           "discard": [
             0,
             1,
             3
           ]
-        }
+        },
+        "text": "Player 1 · Mark 6♣ → Mark K♣ → Mark 3♠ → Replace 3. Keep two cards and replace the six, king and three. Drawing three gives this player several chances to improve the retained cards."
       },
       {
-        "text": "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand.",
         "move": {
           "discard": [
             2
           ]
-        }
+        },
+        "text": "Player 2 · Mark Q♥ → Replace 1. Replace only the queen and preserve the other four cards. A one-card draw risks less disruption to an almost-complete hand."
       },
       {
-        "text": "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown.",
         "move": {
           "action": "bet"
-        }
+        },
+        "text": "Player 1 · Bet. Bet after the draw to put pressure on the other player. A call will take the hands to a showdown."
       },
       {
-        "text": "Player 2 · Call. Call to compare the final five-card hands. The first player wins the showdown.",
         "move": {
           "action": "call"
-        }
+        },
+        "text": "Call to reveal both completed hands. Player 1 will have the stronger five-card combination. Player 1 will win."
       }
     ]
   }

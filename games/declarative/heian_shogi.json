@@ -2292,7 +2292,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "أسر الملك أو اتركه وحده.",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "اللاعب 1 · اختر البيدق في a3 → انتقل إلى a4. تقدم بيدق لإفساح المجال وراء ذلك والاقتراب من منطقة الترويج.",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "اللاعب 2 · اختر الرمح في a8 → انتقل إلى a7. تطوير لانس على طول ملفه. القطع الملتقطة تبقى خارج اللوحة ، لذلك التبادل المهمل دائم.",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "اللاعب 1 · اختر البيدق في b3 → انتقل إلى b4. القطع المأسورة لا تعود."
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "اللاعب 1 · اختر البيدق في b3 → انتقل إلى b4. القطع المأسورة لا تعود.",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "القبض على ملك العدو. القطع الملتقطة تبقى خارج اللوحة ، لذلك هذا الهجوم سينهي اللعبة على الفور. لاعب 1 سيفوز."
       }
     },
     "de": {
@@ -2333,7 +2334,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "Schlage den König oder lasse ihn allein.",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Spieler 1 · Bauer auf a3 auswählen → Nach a4 ziehen. Vorrücken einer Pfand, um Platz hinter ihm zu machen und nähern sich der Förderzone.",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Spieler 2 · Lanze auf a8 auswählen → Nach a7 ziehen. Entwickeln Sie die Lanze entlang seiner Akte. Gefangene Stücke bleiben vom Brett, so dass ein sorgloser Austausch dauerhaft ist.",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Spieler 1 · Bauer auf b3 auswählen → Nach b4 ziehen. Geschlagene Figuren bleiben draußen."
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Spieler 1 · Bauer auf b3 auswählen → Nach b4 ziehen. Geschlagene Figuren bleiben draußen.",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "Erobern Sie den feindlichen König. Gefangene Stücke bleiben vom Brett weg, so dass dieser Angriff das Spiel sofort beendet. Spieler 1 wird gewinnen."
       }
     },
     "es": {
@@ -2374,7 +2376,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "Captura al rey o deja al rival solo con él.",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Jugador 1 · Elige Peón en a3 → Mover a a4. Avanzar un peón para hacer espacio detrás de él y acercarse a la zona de promoción.",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Jugador 2 · Elige Lanza en a8 → Mover a a7. Desarrolle la lanza a lo largo de su archivo. Las piezas capturadas se mantienen fuera del tablero, por lo que un intercambio descuidado es permanente.",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Jugador 1 · Elige Peón en b3 → Mover a b4. Las capturas son permanentes."
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Jugador 1 · Elige Peón en b3 → Mover a b4. Las capturas son permanentes.",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "Capturar al rey enemigo. Piezas capturadas se mantienen fuera del tablero, por lo que este ataque terminará el juego inmediatamente. Jugador 1 ganará."
       }
     },
     "fr": {
@@ -2415,7 +2418,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "Capturez le roi ou laissez-le seul.",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Joueur 1 · Sélectionner Pion en a3 → Déplacer en a4. Faire avancer un pion pour faire place derrière et approcher la zone de promotion.",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Joueur 2 · Sélectionner Lance en a8 → Déplacer en a7. Développez la lance le long de son dossier. Les pièces capturées restent hors du plateau, donc un échange négligent est permanent.",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Joueur 1 · Sélectionner Pion en b3 → Déplacer en b4. Les prises sont définitives."
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Joueur 1 · Sélectionner Pion en b3 → Déplacer en b4. Les prises sont définitives.",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "Capturer le roi ennemi. Les pièces capturées restent hors du plateau, donc cette attaque va mettre fin au jeu immédiatement. Le joueur 1 va gagner."
       }
     },
     "hi": {
@@ -2456,7 +2460,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "राजा को लें या उसे अकेला छोड़ें।",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "खिलाड़ी 1 · a3 पर प्यादा चुनें → a4 पर चलें. एक पैदल को उसके पीछे कक्ष बनाने और प्रक्षेपित क्षेत्र के पास आने के लिए उन्नत करता है.",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "खिलाड़ी 2 · a8 पर लांस चुनें → a7 पर चलें. इसके फ़ाइल के साथ धातु विकसित करें. चोरी के टुकड़े बोर्ड से दूर रहें, इसलिए एक लापरवाह विनिमय स्थायी है.",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "खिलाड़ी 1 · b3 पर प्यादा चुनें → b4 पर चलें. पकड़े मोहरे वापस नहीं आते।"
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "खिलाड़ी 1 · b3 पर प्यादा चुनें → b4 पर चलें. पकड़े मोहरे वापस नहीं आते।",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "शत्रु राजा कैप्चर करें. बोर्डपर कैप्चर किए टुकड़े खत्म हो गए, इस हमले का खेल तत्काल खत्म हो जाएगा. खिलाड़ी 1 जीता."
       }
     },
     "pt": {
@@ -2497,7 +2502,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "Captura o rei ou deixa-o sozinho.",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Jogador 1 · Selecione Peão em a3 → Mover para a4. Avance um peão para fazer espaço atrás dele e aproximar-se da zona de promoção.",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Jogador 2 · Selecione Lança em a8 → Mover para a7. Desenvolve a lança ao longo do seu arquivo. Peças capturadas permanecem fora do quadro, por isso uma troca descuidada é permanente.",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Jogador 1 · Selecione Peão em b3 → Mover para b4. As capturas são permanentes."
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Jogador 1 · Selecione Peão em b3 → Mover para b4. As capturas são permanentes.",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "Capture o rei inimigo. Peças capturadas ficar fora do tabuleiro, para que este ataque termina o jogo imediatamente. Jogador 1 vai ganhar."
       }
     },
     "zh": {
@@ -2538,7 +2544,8 @@
         "Capture the enemy king or leave the opponent with only a king.": "吃掉对方的王或让对方只剩王即可获胜。",
         "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "玩家 1 · 选择a3上的步兵 → 移到 a4. 推到一个棋子 在那里放个位子 然后接近提升区",
         "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "玩家 2 · 选择a8上的香车 → 移到 a7. 沿着文件发展长长的绳索。 被捕获的碎片不能进入板块, 所以不小心的交换是永久性的。",
-        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "玩家 1 · 选择b3上的步兵 → 移到 b4. 被吃的棋子不再入场。"
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "玩家 1 · 选择b3上的步兵 → 移到 b4. 被吃的棋子不再入场。",
+        "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win.": "抓捕敌人国王。 抓获的碎片留在板子上, 这样这次攻击会立即结束游戏。 玩家一将获胜 。"
       }
     }
   },
@@ -2549,28 +2556,281 @@
         "text": "Capture the enemy king or leave the opponent with only a king."
       },
       {
-        "text": "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.",
         "move": {
           "from": 45,
           "to": 36,
           "promote": false
+        },
+        "text": "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone."
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": false
+        },
+        "text": "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent."
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 37,
+          "promote": false
+        },
+        "text": "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board."
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 16,
+          "promote": false
         }
       },
       {
-        "text": "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.",
         "move": {
-          "from": 0,
+          "from": 47,
+          "to": 38,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 13,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 39,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 35,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 40,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 12,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 41,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 42,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 30,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 30,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 28,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 28,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 14,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 19,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 2,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 19,
           "to": 9,
           "promote": false
         }
       },
       {
-        "text": "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.",
         "move": {
-          "from": 46,
-          "to": 37,
+          "from": 2,
+          "to": 12,
           "promote": false
         }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 1,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 27,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 27,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 29,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 18,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 21,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 21,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 29,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 31,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 31,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 44,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 44,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 22,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 34,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 14,
+          "promote": false
+        },
+        "text": "Capture the enemy king. Captured pieces stay off the board, so this attack will end the game immediately. Player 1 will win."
       }
     ]
   }

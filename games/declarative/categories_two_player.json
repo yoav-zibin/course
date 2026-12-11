@@ -788,7 +788,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "استسلم إن لم تجد آخر معتمدًا؛ الآخر يفوز.",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "اللاعب 1 · “alligator”. التمساح هو حيوان يبدأ بـ A ، لذلك يرضي كلا القيدين. النتيجة 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "اللاعب 2 · “alpaca”. يستخدم الألبكة نفس الحرف الأولي ولكنه حيوان مختلف. تكرار الإجابة السابقة لن يكون قانونيًا. النتيجة 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "اللاعب 1 · “albatross”. لا تكرار. النتيجة 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "اللاعب 1 · “albatross”. لا تكرار. النتيجة 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "كوندي الفئة الأخيرة. سيحصل اللاعب 1 على النقطة الحاسمة وينهي أمام تسعة إلى ثمانية. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "bank": "احتفظ وأنهِ الدور",
@@ -857,7 +858,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "Wer kein weiteres anerkanntes Tier nennt, gibt auf; der andere gewinnt.",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "Spieler 1 · “alligator”. Alligator ist ein Tier, das mit A beginnt, also erfüllt es beide Einschränkungen. Punktestand 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "Spieler 2 · “alpaca”. Alpaca verwendet die gleiche Initiale, ist aber ein anderes Tier. Wiederholen der vorherigen Antwort wäre nicht legal. Punktestand 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Spieler 1 · “albatross”. Keine Wiederholung. Punktestand 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Spieler 1 · “albatross”. Keine Wiederholung. Punktestand 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "Verzögern Sie die letzte Kategorie. Spieler 1 wird den entscheidenden Punkt und beenden Sie neun bis acht. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bank": "Behalten und Zug beenden",
@@ -926,7 +928,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "Ríndete si no puedes nombrar otro aceptado; gana el rival.",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "Jugador 1 · “alligator”. El cocodrilo es un animal que comienza con A, por lo que satisface ambas restricciones. Puntuación 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "Jugador 2 · “alpaca”. Alpaca utiliza la misma inicial, pero es un animal diferente. Repetir la respuesta anterior no sería legal. Puntuación 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Jugador 1 · “albatross”. No repitas. Puntuación 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Jugador 1 · “albatross”. No repitas. Puntuación 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "Concede la última categoría. El jugador 1 obtendrá el punto decisivo y terminar por delante de nueve a ocho. El jugador 1 ganará."
       },
       "client_strings": {
         "bank": "Guardar y terminar turno",
@@ -995,7 +998,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "Abandonnez si vous ne trouvez plus ; l’autre gagne.",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "Joueur 1 · “alligator”. L'alligator est un animal qui commence par A, donc il satisfait les deux restrictions. Score 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "Joueur 2 · “alpaca”. Alpaca utilise le même initial mais est un animal différent. Répéter la réponse précédente ne serait pas légal. Score 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Joueur 1 · “albatross”. Pas de répétitions. Score 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Joueur 1 · “albatross”. Pas de répétitions. Score 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "Concédez la dernière catégorie. Le joueur 1 obtiendra le point de décision et terminera devant neuf à huit. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bank": "Garder et terminer le tour",
@@ -1064,7 +1068,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "और मान्य पशु न बता पाएँ तो हार मानें; दूसरा जीतता है।",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "खिलाड़ी 1 · “alligator”. सभी प्राणी एक जानवर की शुरूआत ए से होती है, इसलिए यह दोनों प्रतिबंधों को संतुष्ट करती है । स्कोर 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "खिलाड़ी 2 · “alpaca”. अब तक की सबसे पुरानी बात यह है कि सा. यु. स्कोर 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "खिलाड़ी 1 · “albatross”. दोहराव नहीं। स्कोर 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "खिलाड़ी 1 · “albatross”. दोहराव नहीं। स्कोर 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "अंतिम वर्ग को नोट करें. 1 खिलाड़ी को निर्णय करने की बात मिलेगी और 9 से 8 तक पूरा होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "bank": "रखें और बारी समाप्त करें",
@@ -1133,7 +1138,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "Desista se não puder nomear outro; o rival vence.",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "Jogador 1 · “alligator”. O jacaré é um animal que começa por A, por isso satisfaz ambas as restrições. Pontuação 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "Jogador 2 · “alpaca”. Alpaca usa a mesma inicial, mas é um animal diferente. Repetir a resposta anterior não seria legal. Pontuação 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Jogador 1 · “albatross”. Não repita. Pontuação 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "Jogador 1 · “albatross”. Não repita. Pontuação 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "Concede a última categoria. O jogador 1 vai obter o ponto de decisão e terminar à frente de nove a oito. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "bank": "Guardar e encerrar turno",
@@ -1202,7 +1208,8 @@
         "Concede when you cannot name another accepted animal; the remaining player wins.": "双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。",
         "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.": "玩家 1 · “alligator”. 鳄鱼是动物,从A开始, 所以它满足了两个限制。 得分 1 · 0.",
         "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.": "玩家 2 · “alpaca”. Alpaca 使用相同的初始, 但是一个不同的动物。 重复前一个答案不合法 。 得分 1 · 1.",
-        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "玩家 1 · “albatross”. 双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。 得分 2 · 1."
+        "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.": "玩家 1 · “albatross”. 双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。 得分 2 · 1.",
+        "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win.": "解开最后一类。 玩家 1 将获得决定点, 并提前完成 9到 8 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "bank": "保留并结束回合",
@@ -1374,25 +1381,115 @@
         "text": "Concede when you cannot name another accepted animal; the remaining player wins."
       },
       {
-        "text": "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0.",
         "move": {
           "a": "word",
           "text": "alligator"
-        }
+        },
+        "text": "Player 1 · “alligator”. Alligator is an animal beginning with A, so it satisfies both restrictions. Score 1 · 0."
       },
       {
-        "text": "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1.",
         "move": {
           "a": "word",
           "text": "alpaca"
-        }
+        },
+        "text": "Player 2 · “alpaca”. Alpaca uses the same initial but is a different animal. Repeating the previous answer would not be legal. Score 1 · 1."
       },
       {
-        "text": "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1.",
         "move": {
           "a": "word",
           "text": "albatross"
+        },
+        "text": "Player 1 · “albatross”. Repeated answers are unavailable. Score 2 · 1."
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "anteater"
         }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "axolotl"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "aphid"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "anchovy"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "angelfish"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "ant"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "antelope"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "aardvark"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "adder"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "anaconda"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "auk"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "abalone"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "ape"
+        }
+      },
+      {
+        "move": {
+          "a": "word",
+          "text": "armadillo"
+        }
+      },
+      {
+        "move": {
+          "a": "concede"
+        },
+        "text": "Concede the last category. Player 1 will get the deciding point and finish ahead nine to eight. Player 1 will win."
       }
     ]
   }

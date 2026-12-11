@@ -1995,7 +1995,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "أمسك بملك الخصم. يمكن للقطع الملتقطة العودة إلى اللوحة كقطرات.",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "اللاعب 1 · P1 · RK في e1 → انتقل إلى e4\nأرسل الغراب ملف مفتوح. وصولها على الخط المستقيم يتيح لها الهجوم من بعيد.",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "اللاعب 2 · P2 · RK في a5 → انتقل إلى a2\nيتقدم الخصم على غراب على طول ملف آخر ، مما يخلق تهديدًا خاصًا به.",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "اللاعب 1 · P1 · RK في e4 → انتقل إلى e5 → احتفظ بالرتبة الحالية\nحرك الغراب الأول إلى المرتبة الخلفية. تحقق من خيارات الالتقاط والترويج عند دخول أراضي العدو."
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "اللاعب 1 · P1 · RK في e4 → انتقل إلى e5 → احتفظ بالرتبة الحالية\nستأسر هذه النقلة ملك الخصم. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2037,7 +2037,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "Fangen Sie den König des Gegners. Gefangene Stücke können als Tropfen zurück auf das Brett.",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "Spieler 1 · P1 · RK auf e1 → Nach e4 ziehen\nSchicken Sie dem Hahn eine offene Datei. Seine gerade Linie Reichweite lässt es von weit weg angreifen.",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "Spieler 2 · P2 · RK auf a5 → Nach a2 ziehen\nDer Gegner rückt einen Hahn entlang einer anderen Datei, wodurch eine eigene Bedrohung.",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "Spieler 1 · P1 · RK auf e4 → Nach e5 ziehen → Aktuellen Rang behalten\nSchieben Sie den ersten Hahn in den hinteren Rang. Überprüfen Sie die Aufnahme-und Förderung Optionen beim Betreten feindlichen Territorium."
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "Spieler 1 · P1 · RK auf e4 → Nach e5 ziehen → Aktuellen Rang behalten\nDieser Zug wird den gegnerischen König schlagen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2079,7 +2079,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "Atrapa al rey del oponente. Las piezas capturadas pueden volver al tablero como gotas.",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "Jugador 1 · P1 · RK en e1 → Mover a e4\nEnvíale a la torre un archivo abierto. Su alcance en línea recta le permite atacar desde lejos.",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "Jugador 2 · P2 · RK en a5 → Mover a a2\nEl oponente avanza una torre a lo largo de otro archivo, creando una amenaza propia.",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "Jugador 1 · P1 · RK en e4 → Mover a e5 → Mantener el rango actual\nDeslice la primera torre hasta el rango de atrás. Compruebe las opciones de captura y promoción al entrar en territorio enemigo."
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "Jugador 1 · P1 · RK en e4 → Mover a e5 → Mantener el rango actual\nEsta jugada capturará al rey rival. Ganará el jugador 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2121,7 +2121,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "Attrapez le roi de l'adversaire. Les morceaux capturés peuvent revenir sur le plateau comme gouttes.",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "Joueur 1 · P1 · RK en e1 → Déplacer en e4\nEnvoyez le fichier ouvert. Sa portée en ligne droite lui permet d'attaquer de loin.",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "Joueur 2 · P2 · RK en a5 → Déplacer en a2\nL'adversaire avance un rook sur un autre fichier, créant une menace de leur propre.",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "Joueur 1 · P1 · RK en e4 → Déplacer en e5 → Garder le rang actuel\nFaites glisser le premier rook vers le rang arrière. Vérifiez les options de capture et de promotion lors de l'entrée sur le territoire ennemi."
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "Joueur 1 · P1 · RK en e4 → Déplacer en e5 → Garder le rang actuel\nCe coup capturera le roi adverse. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2163,7 +2163,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "विरोधी के राजा को पकड़ो। पकड़े गए टुकड़े को ड्रॉप के रूप में बोर्ड पर वापस कर सकते हैं।",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "खिलाड़ी 1 · P1 · e1 पर RK → e4 पर चलें\nएक खुला फ़ाइल भेजें। इसकी सीधी लाइन पहुंच इसे दूर से हमला करने की अनुमति देती है।",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "खिलाड़ी 2 · P2 · a5 पर RK → a2 पर चलें\nविरोधी दूसरे फ़ाइल के साथ एक छत को आगे बढ़ाता है, अपने स्वयं के खतरे का निर्माण करता है।",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "खिलाड़ी 1 · P1 · e4 पर RK → e5 पर चलें → मौजूदा श्रेणी रखें\nपहली छत को पीछे की रैंक में स्लाइड करें। दुश्मन के क्षेत्र में प्रवेश करते समय पकड़ और प्रचार विकल्पों की जांच करें।"
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "खिलाड़ी 1 · P1 · e4 पर RK → e5 पर चलें → मौजूदा श्रेणी रखें\nइस चाल से प्रतिद्वंद्वी का राजा पकड़ा जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2205,7 +2205,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "Pega o rei do oponente. Peças capturadas podem voltar para o tabuleiro como gotas.",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "Jogador 1 · P1 · RK em e1 → Mover para e4\nEnvie um arquivo aberto ao rook. O seu alcance em linha reta permite que ataque de longe.",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "Jogador 2 · P2 · RK em a5 → Mover para a2\nO oponente avança uma torre ao longo de outro arquivo, criando uma ameaça própria.",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "Jogador 1 · P1 · RK em e4 → Mover para e5 → Manter o valor atual\nDeslize o primeiro torre para o nível de trás. Verifique as opções de captura e promoção ao entrar no território inimigo."
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "Jogador 1 · P1 · RK em e4 → Mover para e5 → Manter o valor atual\nEsta jogada capturará o rei adversário. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2247,7 +2247,7 @@
         "Catch the opponent's king. Captured pieces can return to the board as drops.": "抓住对手的国王被捕获的碎片可以作为滴子回到板上。",
         "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.": "玩家 1 · P1 · e1 上的 RK → 移到 e4\n发送 Rook 显示一个打开的文件 。直线直线直达,让它从远处进攻。",
         "Player 2 · P2 · RK on a5 → Move to a2\nThe opponent advances a rook along another file, creating a threat of their own.": "玩家 2 · P2 · a5 上的 RK → 移到 a2\n对手在另一个文件上推开一个轮子 造成他们自己的威胁",
-        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.": "玩家 1 · P1 · e4 上的 RK → 移到 e5 → 保留当前等级\n向后排第一辆车滑过去进入敌国领土时检查抓获和晋升的选择。"
+        "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win.": "玩家 1 · P1 · e4 上的 RK → 移到 e5 → 保留当前等级\n这一步将吃掉对方的王。 玩家1将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2283,8 +2283,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Catch the opponent's king. Captured pieces can return to the board as drops.",
-        "move": null
+        "text": "Catch the opponent's king. Captured pieces can return to the board as drops."
       },
       {
         "text": "Player 1 · P1 · RK on e1 → Move to e4\nSend the rook up an open file. Its straight-line reach lets it attack from far away.",
@@ -2305,13 +2304,13 @@
         }
       },
       {
-        "text": "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nSlide the first rook to the back rank. Check capture and promotion options when entering enemy territory.",
         "move": {
           "from": 9,
           "to": 4,
           "piece": null,
           "promote": false
-        }
+        },
+        "text": "Player 1 · P1 · RK on e4 → Move to e5 → Keep current rank\nThis move will capture the opposing king. Player 1 will win."
       }
     ]
   }

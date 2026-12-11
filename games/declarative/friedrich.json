@@ -1700,7 +1700,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "تنتهي المباراة عند فناء أحد الجيشين أو بعد 30 إجراءات؛ ثم يفوز الجيش ذو القوة الإجمالية الأكبر، وعند التساوي تنتهي المباراة بالتعادل.",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "نقل وحدة قوية إلى الأمام. يمكن أن تتصل بالعدو عاجلاً ، لكن الوحدة المعارضة يمكنها تحديها في المقابل.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "يتقدم الخصم على نفس الطريق. قارن نقاط القوة المعروضة قبل أن تقرر ما إذا كنت ستقاتل أو تنتقل إلى مكان آخر.",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "أدخل المربع المحتل للهجوم. يتم حل الصدام على الفور ، وبالتالي فإن النتيجة أكثر أهمية من الوجهة المقصودة."
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "أدخل المربع المحتل للهجوم. يتم حل الصدام على الفور ، وبالتالي فإن النتيجة أكثر أهمية من الوجهة المقصودة.",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "الجيش A، القوة 2، الخانة D4 → مهاجمة D3. ستتم إزالة كلتا الوحدتين القتاليتين. فقط الجانب المقابل سيظل لديه جيش على اللوحة. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1746,7 +1747,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "Die Partie endet, wenn eine Armee ausgelöscht ist oder nach 30 Aktionen; dann gewinnt die Armee mit der größeren Gesamtstärke, bei Gleichstand endet die Partie unentschieden.",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Bewegen Sie eine starke Einheit nach vorne. Es kann den Feind früher kontaktieren, aber die gegnerische Einheit kann sie im Gegenzug herausfordern.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "Der Gegner rückt auf der gleichen Route. Vergleichen Sie ihre angezeigten Stärken, bevor Sie entscheiden, ob Sie kämpfen oder sich woanders bewegen.",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Betreten Sie das belegte Quadrat zum Angriff. Der Kampf löst sich sofort, so dass das Ergebnis mehr zählt als das beabsichtigte Ziel."
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Betreten Sie das belegte Quadrat zum Angriff. Der Kampf löst sich sofort, so dass das Ergebnis mehr zählt als das beabsichtigte Ziel.",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Armee A, Stärke 2, Feld D4 → Feld D3 angreifen. Beide Kampfeinheiten werden entfernt, nur die gegnerische Seite wird noch eine Armee auf dem Brett haben. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1792,7 +1794,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "La partida termina cuando un ejército queda aniquilado o tras 30 acciones; entonces gana el ejército con mayor fuerza total, y si hay igualdad, la partida acaba en empate.",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mueve una unidad fuerte hacia adelante. Puede contactar con el enemigo antes, pero la unidad contraria puede desafiarlo a cambio.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "El oponente avanza en la misma ruta. Compare sus puntos fuertes mostrados antes de decidir si luchar o moverse a otro lugar.",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entra en la plaza ocupada para atacar. El choque se resuelve inmediatamente, por lo que el resultado importa más que el destino previsto."
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entra en la plaza ocupada para atacar. El choque se resuelve inmediatamente, por lo que el resultado importa más que el destino previsto.",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Ejército A, fuerza 2, casilla D4 → Atacar D3. Las dos unidades de combate serán removidas, sólo el lado opuesto tendrá un ejército en la junta. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1838,7 +1841,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "La partie se termine quand une armée est anéantie ou après 30 actions ; l'armée de plus grande force totale gagne, et en cas d’égalité, la partie est nulle.",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Déplacez une unité forte vers l'avant. Elle peut contacter l'ennemi plus tôt, mais l'unité adverse peut la contester en retour.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "L'adversaire avance sur la même route. Comparez leurs forces affichées avant de décider s'il faut se battre ou déménager ailleurs.",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entrez sur la place occupée pour attaquer. Le choc se résout immédiatement, donc le résultat compte plus que la destination prévue."
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entrez sur la place occupée pour attaquer. Le choc se résout immédiatement, donc le résultat compte plus que la destination prévue.",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Armée A, force 2, case D4 → Attaquer la case D3. Les deux unités de combat seront enlevées, seule la partie adverse aura encore une armée au conseil. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1884,7 +1888,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "खेल तब ख़त्म होता है जब एक सेना मिट जाए या 30 कार्रवाइयों के बाद; तब ज़्यादा कुल ताक़त वाली सेना जीतती है और बराबरी पर खेल ड्रॉ होता है।",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "एक मज़बूत इकाई आगे बढ़ते हैं ।",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "एक ही मार्ग पर विरोधी प्रगति करता है ।",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "हमला करने के लिए व्यस्त वर्ग भरें. संघर्ष तुरंत खत्म हो जाता है, इसलिए परिणामी गंतव्य से ज़्यादा होता है."
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "हमला करने के लिए व्यस्त वर्ग भरें. संघर्ष तुरंत खत्म हो जाता है, इसलिए परिणामी गंतव्य से ज़्यादा होता है.",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "सेना A, शक्ति 2, खाना D4 → D3 पर हमला करें. दोनों ही लड़ाई इकाइयों को हटा दिया जाएगा । इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1930,7 +1935,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "A partida termina quando um exército é aniquilado ou após 30 ações; então ganha o exército com maior força total, e em caso de igualdade, a partida termina empatada.",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mova uma unidade forte para a frente, pode contactar o inimigo mais cedo, mas a unidade oposta pode desafia-lo em troca.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "O adversário avança na mesma rota. Compare os seus pontos fortes exibidos antes de decidir se lutar ou se mover em outro lugar.",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entre no quadrado ocupado para atacar. O choque resolve imediatamente, por isso o resultado importa mais do que o destino pretendido."
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entre no quadrado ocupado para atacar. O choque resolve imediatamente, por isso o resultado importa mais do que o destino pretendido.",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Exército A, força 2, casa D4 → Atacar D3. As duas unidades de combate serão removidas, só o lado oposto terá um exército no tabuleiro. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1976,7 +1982,8 @@
         "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "当一方军队被全歼或进行30次行动后比赛结束；总强度较大的军队获胜，总强度相等则为平局。",
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "能够更快地与敌人联系 但对方可以以挑战回报",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "对手在同一条路线上前进。 在决定是否战斗或迁移之前, 比较他们显示的强项 。",
-        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "输入要攻击的被占领广场。冲突立即解决,结果比预定目的地更重要。"
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "输入要攻击的被占领广场。冲突立即解决,结果比预定目的地更重要。",
+        "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "A 方，战力 2，位于 D4 → 攻击 D3. 两支战斗部队将被撤除 只有对立方的机上还有军队 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -2019,25 +2026,86 @@
         "text": "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw."
       },
       {
-        "text": "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.",
         "move": {
           "from": 12,
           "to": 8
-        }
+        },
+        "text": "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return."
       },
       {
-        "text": "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.",
         "move": {
           "from": 0,
           "to": 4
-        }
+        },
+        "text": "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere."
       },
       {
-        "text": "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.",
         "move": {
           "from": 8,
           "to": 4
+        },
+        "text": "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination."
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
         }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 11
+        },
+        "text": "Army A, strength 2, square D4 → Attack D3. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win."
       }
     ]
   }

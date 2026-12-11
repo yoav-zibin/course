@@ -5349,7 +5349,8 @@
         "The first to 101 points wins at once.": "El primero en llegar a 101 puntos gana al instante.",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Jugador 1 · Jugar 7♣. Liderar un club bajo para disputar un truco sin arriesgar un as o diez. Esas cartas son valiosas cuando son capturadas.",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Jugador 2 · Jugar 7♠. El jugador puede responder con otro palo. Compruebe si es triunfo para ver qué carta gana y quién gana primero. Ganó P1.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Jugador 1 · Pareja ♦ +40 → Jugar K♠. Al salir, una vez que hayas ganado una baza, puedes declarar un rey y una reina del mismo palo: un matrimonio vale 20, o 40 en triunfo."
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Jugador 1 · Pareja ♦ +40 → Jugar K♠. Al salir, una vez que hayas ganado una baza, puedes declarar un rey y una reina del mismo palo: un matrimonio vale 20, o 40 en triunfo.",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "Juega el diez de picas para resolver el truco. Las cartas capturadas pondrán al jugador 1 por encima del umbral ganador. El jugador 1 ganará."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5453,7 +5454,8 @@
         "The first to 101 points wins at once.": "Le premier à 101 points gagne immédiatement.",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Joueur 1 · Jouer 7♣. Dirigez un club à faible niveau pour contester un truc sans risquer un as ou dix. Ces cartes sont précieuses quand elles sont capturées.",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Joueur 2 · Jouer 7♠. Le joueur peut répondre avec un autre costume. Vérifiez si c'est un atout pour voir quelle carte gagne et qui tire en premier. Pli à P1.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Joueur 1 · Couple ♦ +40 → Jouer K♠. En entamant, après avoir gagné une levée, vous pouvez déclarer un roi et une dame de la même couleur : un mariage vaut 20, ou 40 à l'atout."
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Joueur 1 · Couple ♦ +40 → Jouer K♠. En entamant, après avoir gagné une levée, vous pouvez déclarer un roi et une dame de la même couleur : un mariage vaut 20, ou 40 à l'atout.",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "Jouez le dix de piques pour régler le tour. Les cartes capturées placeront le joueur 1 au-dessus du seuil de victoire. Le joueur 1 gagnera."
       },
       "client_strings": {
         "cards_score": "Cartes : {mine} – {theirs}",
@@ -5557,7 +5559,8 @@
         "The first to 101 points wins at once.": "Wer zuerst 101 Punkte erreicht, gewinnt sofort.",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Spieler 1 · 7♣ spielen. Führen Sie einen niedrigen Club, um einen Stich zu konkurrieren, ohne ein Ass oder zehn. Diese Karten sind wertvoll, wenn sie gefangen.",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Spieler 2 · 7♠ spielen. Der Spieler kann mit einer anderen Farbe antworten. Prüfen Sie, ob es Trumpf ist, um zu sehen, welche Karte gewinnt und wer zuerst zieht. Stich an P1.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Spieler 1 · Paar ♦ +40 → K♠ spielen. Beim Ausspielen darfst du, sobald du einen Stich gewonnen hast, einen König und eine Dame derselben Farbe ansagen: Eine Hochzeit zählt 20, in Trumpf 40."
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Spieler 1 · Paar ♦ +40 → K♠ spielen. Beim Ausspielen darfst du, sobald du einen Stich gewonnen hast, einen König und eine Dame derselben Farbe ansagen: Eine Hochzeit zählt 20, in Trumpf 40.",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "Spielen Sie die Pik-Zehn, um den Stich zu begleichen. Die gefangenen Karten setzen Spieler 1 über die Gewinnschwelle. Spieler 1 gewinnt."
       },
       "client_strings": {
         "cards_score": "Karten: {mine} – {theirs}",
@@ -5661,7 +5664,8 @@
         "The first to 101 points wins at once.": "O primeiro a chegar a 101 pontos vence na hora.",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Jogador 1 · Jogar 7♣. Leve um clube baixo para disputar um truque sem arriscar um ás ou dez.",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Jogador 2 · Jogar 7♠. O jogador pode responder com outro fato. Verifique se é trunfo para ver que carta ganha e quem empata primeiro. P1 levou a vaza.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Jogador 1 · Par ♦ +40 → Jogar K♠. Ao sair, depois de ganhar uma vaza, você pode declarar um rei e uma dama do mesmo naipe: um casamento vale 20, ou 40 em trunfo."
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Jogador 1 · Par ♦ +40 → Jogar K♠. Ao sair, depois de ganhar uma vaza, você pode declarar um rei e uma dama do mesmo naipe: um casamento vale 20, ou 40 em trunfo.",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "Jogue o dez de espadas para resolver o truque. As cartas capturadas colocarão o jogador 1 acima do limiar de vitória. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5765,7 +5769,8 @@
         "The first to 101 points wins at once.": "先达到101分的人立即获胜。",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "玩家 1 · 打出 7♣. 低级俱乐部领队在不冒A或A10风险的情况下 与骗局比赛。这些卡片在被俘时很值钱。",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "玩家 2 · 打出 7♠. 玩家可以用另一套西装回答。 检查一下看哪张牌赢谁先画谁先画谁先。 P1 赢得此墩.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "玩家 1 · 配对 ♦ +40 → 打出 K♠. 领出时，只要你赢过一墩，就可以宣告同花色的国王和王后：婚配得20分，主花色婚配得40分。"
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "玩家 1 · 配对 ♦ +40 → 打出 K♠. 领出时，只要你赢过一墩，就可以宣告同花色的国王和王后：婚配得20分，主花色婚配得40分。",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "玩黑桃 10 来解谜。 抓获的牌将把玩家 1 置于胜负门槛之上。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "cards_score": "牌分：{mine} – {theirs}",
@@ -5869,7 +5874,8 @@
         "The first to 101 points wins at once.": "जो पहले 101 अंक पहुँचता है, वह तुरंत जीतता है।",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "खिलाड़ी 1 · 7♣ खेलें. एक कम क्लब को एक चाल जीतने के लिए नेतृत्व एक इक्का या दस को बिना जोखिम के. वे कार्ड मूल्यवान हैं जब जीत लिया.",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "खिलाड़ी 2 · 7♠ खेलें. खिलाड़ी को अन्य सूट के साथ जवाब दे सकता है. जाँचें कि कौन सा कार्ड जीता है और कौन सा पहले आकर्षित करता है. P1 ने बाज़ी जीती.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "खिलाड़ी 1 · जोड़ी ♦ +40 → K♠ खेलें. शुरुआत करते समय, एक चाल जीतने के बाद, आप एक ही रंग के राजा और रानी की घोषणा कर सकते हैं: विवाह के 20 अंक, ट्रम्प में 40।"
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "खिलाड़ी 1 · जोड़ी ♦ +40 → K♠ खेलें. शुरुआत करते समय, एक चाल जीतने के बाद, आप एक ही रंग के राजा और रानी की घोषणा कर सकते हैं: विवाह के 20 अंक, ट्रम्प में 40।",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "चाल को रखने के लिए हुकुम का दहला खेलें. ले ली गई ताश के खेल 1 को जीतने की सीमा पर लेके 1 खिलाड़ी को नष्ट कर देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "cards_score": "कार्ड: {mine} – {theirs}",
@@ -5973,7 +5979,8 @@
         "The first to 101 points wins at once.": "أول من يصل إلى 101 نقطة يفوز فوراً.",
         "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "اللاعب 1 · العب 7♣. يؤدي نادي منخفض لمنافسة خدعة دون المخاطرة الآس أو عشرة. هذه البطاقات ذات قيمة عند القبض عليها.",
         "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "اللاعب 2 · العب 7♠. يمكن للاعب الإجابة ببدلة أخرى. تحقق مما إذا كان ترامب هو معرفة أي بطاقة يفوز ومن الذي يرسم أولاً. أخذها P1.",
-        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "اللاعب 1 · زوج ♦ +40 → العب K♠. عند بدء الجولة، وبعد أن تفوز بجولة، يمكنك إعلان ملك وملكة من نفس اللون: الزواج بـ20 نقطة، أو 40 في لون الرابح."
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "اللاعب 1 · زوج ♦ +40 → العب K♠. عند بدء الجولة، وبعد أن تفوز بجولة، يمكنك إعلان ملك وملكة من نفس اللون: الزواج بـ20 نقطة، أو 40 في لون الرابح.",
+        "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win.": "لعب عشرة البستوني لتسوية خدعة. سوف بطاقات القبض وضع لاعب 1 فوق عتبة الفوز. لاعب 1 سيفوز."
       },
       "client_strings": {
         "cards_score": "البطاقات: {mine} – {theirs}",
@@ -6227,26 +6234,141 @@
         "text": "The first to 101 points wins at once."
       },
       {
-        "text": "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.",
         "move": {
           "type": "play",
           "card": "7C"
-        }
+        },
+        "text": "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured."
       },
       {
-        "text": "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.",
         "move": {
           "type": "play",
           "card": "7S"
-        }
+        },
+        "text": "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it."
       },
       {
-        "text": "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.",
         "move": {
           "type": "play",
           "marry": "D",
           "card": "KS"
+        },
+        "text": "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps."
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7D"
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "10S"
+        },
+        "text": "Play the ten of spades to settle the trick. The captured cards will put Player 1 above the winning threshold. Player 1 will win."
       }
     ]
   }

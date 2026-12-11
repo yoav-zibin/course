@@ -1919,7 +1919,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "قيادة ملك البستوني. بطاقة الرائدة يحدد التحدي الأول لكل من يتبع.",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "الإجابة مع ملك القلوب. قارنها مع البطاقة الفائزة باستخدام الدعاوى المختارة ؛ مطابقة الرتبة وحدها لا تسوي الخدعة.",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "يضيف اللاعب الثالث ثلاثة من الأندية. يمكن للجميع لعب أي بطاقة ، لذلك وفر القوى النادرة لخدعة تحتاجها شراكتك.",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "اللعبة الرابعة تكمل الخدعة. يقود الفائز اللعبة التالية ، مما يمنح تلك الشراكة فرصة أخرى لاختيار البطاقة الافتتاحية."
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "العب 9♥. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة P1, P3 فوزاً مشتركاً. النتيجة النهائية: 2 – 1 – 3 – 1."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1956,7 +1956,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "Führen Sie den König der Pik. Die führende Karte setzt die erste Herausforderung für alle, die folgen.",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "Antwort mit dem Herzkönig. Vergleichen Sie es mit der Gewinnkarte mit den gewählten Anzügen; der Rang allein zu stimmen, löst den Stich nicht.",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "Der dritte Spieler fügt eine drei von Vereinen. Jeder kann jede Karte spielen, so sparen Sie knappe Kräfte für einen Trick Ihre Partnerschaft braucht.",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "Das vierte Spiel beendet den Stich. Der Gewinner führt den nächsten, so dass die Partnerschaft eine weitere Chance, die Eröffnungskarte zu wählen."
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "9♥ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnen P1, P3 gemeinsam. Endstand: 2 – 1 – 3 – 1."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1993,7 +1993,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "Liderar al rey de picas. La carta de liderazgo establece el primer desafío para todos los que siguen.",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "Contesta con el rey de corazones. Compáralo con la carta ganadora usando los palos elegidos; igualar el rango por sí solo no resuelve el truco.",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "El tercer jugador añade un tres de clubes. Todo el mundo puede jugar cualquier carta, por lo que ahorrar poderes escasos para un truco que su asociación necesita.",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "El cuarto juego completa el truco. El ganador lidera el siguiente, dando a esa asociación otra oportunidad de elegir la carta de apertura."
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "Jugar 9♥. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria compartida a P1, P3. Marcador final: 2 – 1 – 3 – 1."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2030,7 +2030,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "Dirigez le roi des piques. La carte de tête pose le premier défi pour tous ceux qui suivent.",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "Répondez avec le roi des cœurs. Comparez-le avec la carte gagnante en utilisant les costumes choisis; en adéquation avec le grade seul ne règle pas le tour.",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "Le troisième joueur ajoute trois clubs. Tout le monde peut jouer n'importe quelle carte, alors gardez les pouvoirs rares pour un tour de votre partenariat besoins.",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "La quatrième pièce complète le tour. Le gagnant mène la prochaine, donnant à ce partenariat une autre chance de choisir la carte d'ouverture."
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "Jouer 9♥. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera une victoire commune à P1, P3. Score final : 2 – 1 – 3 – 1."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2067,7 +2067,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "इस तरह की बातचीत से लोगों को फायदा होता है ।",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "लाल पान के राजा के साथ जवाब दीजिए. इसे चुना हुआ ताश के प्रयोग से तुलना करें; अकेले रैंक से जोड़िए, चाल को क़ाबू में नहीं करता.",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "तीसरे खिलाड़ी तीन क्लब जोड़ता है. हर कोई कार्ड खेल सकता है, तो अपने साझेदारी की आवश्यकताओं को बचाने के लिए कमी की क्षमता को सहेजें.",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "चौथी खेल पूरी तरह से चाल - चलन को पूरा करता है ।"
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "9♥ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P1, P3 साथ जीतेंगे। अंतिम स्कोर 2 – 1 – 3 – 1 होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2104,7 +2104,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "Liderar o rei de espadas. A carta principal estabelece o primeiro desafio para todos os que seguem.",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "Responda com o rei de corações. Compare-o com o cartão vencedor usando os fatos escolhidos; combinar com o ranking sozinho não resolve o truque.",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "O terceiro jogador adiciona um três de clubes. Todos podem jogar qualquer carta, então economize poderes escassos para um truque que sua parceria necessita.",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "A quarta jogada completa o truque. O vencedor lidera o próximo, dando a essa parceria outra oportunidade de escolher a carta de abertura."
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "Jogar 9♥. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória conjunta a P1, P3. Placar final: 2 – 1 – 3 – 1."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2141,7 +2141,7 @@
         "Lead the king of spades. The leading card sets the first challenge for everyone who follows.": "领头黑桃王。 领先牌为跟随者设定了第一个挑战。",
         "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.": "回答红心王的问题。 用选中的西装比对胜牌; 匹配级别并不能解决游戏问题 。",
         "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.": "第三玩家添加了三张梅花。 每个人都可以玩牌, 所以省下稀缺的权力来骗你的伙伴关系需要。",
-        "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.": "第四场戏完成了戏法。 获胜者领导下一场比赛,给了合作者另一个选择开张卡的机会。"
+        "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1.": "打出 9♥. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P1, P3 共同获胜。 最终比分为 2 – 1 – 3 – 1。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2175,28 +2175,148 @@
         "text": "Take five tricks with your partner. Chosen suits and special ranks change which card can beat the current leader."
       },
       {
-        "text": "Lead the king of spades. The leading card sets the first challenge for everyone who follows.",
         "move": {
           "card": 50
-        }
+        },
+        "text": "Lead the king of spades. The leading card sets the first challenge for everyone who follows."
       },
       {
-        "text": "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick.",
         "move": {
           "card": 37
-        }
+        },
+        "text": "Answer with the king of hearts. Compare it against the winning card using the chosen suits; matching the rank alone does not settle the trick."
       },
       {
-        "text": "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs.",
         "move": {
           "card": 1
-        }
+        },
+        "text": "The third player adds a three of clubs. Everyone may play any card, so save scarce powers for a trick your partnership needs."
       },
       {
-        "text": "The fourth play completes the trick. The winner leads the next one, giving that partnership another chance to choose the opening card.",
         "move": {
           "card": 48
         }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        },
+        "text": "Play 9♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 2 – 1 – 3 – 1."
       }
     ]
   }

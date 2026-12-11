@@ -6998,7 +6998,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "اللاعب 1 · يبدأ P1. اختر المستكشف البداية. كل مسار له تكلفة بدء 20 نقطة ، لذلك تحتاج البعثة إلى بطاقات كافية لدفع ثمنها.",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "اللاعب 1 · الصحراء · رهان → العب الصحراء · رهان → اسحب من الكومة المغلقة. العب رهانًا قبل أي بطاقة صحراوية مرقمة. إنه يضاعف الربح أو الخسارة النهائية للبعثة ، لذلك فهو التزام وفرصة.",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "اللاعب 2 · الصحراء · 6 → العب الصحراء · 6 → اسحب من الكومة المغلقة. يبدأ المنافس رحلة صحراوية منفصلة بستة. لم يعد من الممكن إضافة بطاقات صحراوية أقل عددًا إلى مسار هذا اللاعب.",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "اللاعب 1 · الصحراء · 9 → العب الصحراء · 9 → اسحب من الكومة المغلقة. العب التسعة أعلاه. هذا يضيف قيمة كبيرة ، ولكن فقط عشرة أو بطاقة أعلى مؤهلة أخرى يمكن أن تتبع ذلك."
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "تخلص من البطاقة واسحب لإغلاق الحملة الثالثة. ستكون الدرجات التراكمية 25 و 161."
       },
       "client_strings": {
         "blue": "البحر · أزرق",
@@ -7094,7 +7094,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "Spieler 1 · P1 beginnt. Wählen Sie den Start-Explorer. Jede Route hat einen 20-Punkte-Startkosten, so dass eine Expedition braucht genug Karten, um sich selbst zu bezahlen.",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "Spieler 1 · Wüste · Wette → Wüste · Wette anlegen → Vom verdeckten Stapel ziehen. Spielen Sie eine Wette vor einer nummerierten Wüste Karte. Es multipliziert die Expedition , schließlich Gewinn oder Verlust, so ist es eine Verpflichtung sowie eine Gelegenheit.",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "Spieler 2 · Wüste · 6 → Wüste · 6 anlegen → Vom verdeckten Stapel ziehen. Der Rivale startet eine separate Wüstenexpedition mit einer sechs. Unternummerierte Wüstenkarten können nicht mehr zu dieser Spielerroute hinzugefügt werden.",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "Spieler 1 · Wüste · 9 → Wüste · 9 anlegen → Vom verdeckten Stapel ziehen. Spielen Sie die neun über der Wette. Dies fügt erheblichen Wert, aber nur eine zehn oder andere berechtigte höhere Karte kann es folgen."
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "Verwerfen Sie die Karte und ziehen Sie, um die dritte Expedition zu schließen. Die kumulativen Punktzahlen werden 25 und 161 sein."
       },
       "client_strings": {
         "blue": "Meer · blau",
@@ -7190,7 +7190,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "Jugador 1 · Empieza P1. Elija el explorador de partida. Cada ruta tiene un costo de salida de veinte puntos, por lo que una expedición necesita suficientes cartas para pagar por sí misma.",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "Jugador 1 · Desierto · Apuesta → Jugar Desierto · Apuesta → Robar del mazo boca abajo. Juega una apuesta antes de cualquier carta desértica numerada. Multiplica las ganancias o pérdidas eventuales de la expedición, por lo que es un compromiso, así como una oportunidad.",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "Jugador 2 · Desierto · 6 → Jugar Desierto · 6 → Robar del mazo boca abajo. El rival comienza una expedición separada del desierto con un seis. Las cartas del desierto numeradas más bajas ya no se pueden añadir a la ruta de ese jugador.",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "Jugador 1 · Desierto · 9 → Jugar Desierto · 9 → Robar del mazo boca abajo. Juega los nueve por encima de la apuesta. Esto añade un valor sustancial, pero sólo un diez u otra carta más alta elegible puede seguirlo."
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "Deseche la tarjeta y tire para cerrar la tercera expedición. Los puntajes acumulados serán 25 y 161."
       },
       "client_strings": {
         "blue": "Mar · azul",
@@ -7286,7 +7286,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "Joueur 1 · P1 commence. Choisissez l'explorateur de départ. Chaque itinéraire a un coût de départ de vingt points, donc une expédition a besoin de suffisamment de cartes pour se payer.",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "Joueur 1 · Désert · Pari → Poser Désert · Pari → Piocher dans la pile cachée. Jouer un pari avant toute carte de désert numérotée. Il multiplie l'expédition en profit ou perte éventuelle, donc c'est un engagement ainsi qu'une opportunité.",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "Joueur 2 · Désert · 6 → Poser Désert · 6 → Piocher dans la pile cachée. Le rival commence une expédition désertique séparée avec un six. Des cartes désertiques numérotées inférieures ne peuvent plus être ajoutées à ce parcours joueur.",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "Joueur 1 · Désert · 9 → Poser Désert · 9 → Piocher dans la pile cachée. Jouez les neuf au-dessus du pari. Cela ajoute une valeur substantielle, mais seulement une dizaine ou une autre carte plus élevée admissible peut le suivre."
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "Jetez la carte et tirez pour clôturer la troisième expédition. Les scores cumulatifs seront de 25 et 161."
       },
       "client_strings": {
         "blue": "Mer · bleu",
@@ -7382,7 +7382,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "खिलाड़ी 1 · P1 शुरू करें. शुरू किए हुए खोजकर्ता चुनें. हर रास्ते में 20- बिन्दुओं से शुरू खर्च होता है, इसलिए एक अभियान के लिए पर्याप्त कार्ड की जरूरत है अपने लिए भुगतान करने के लिए.",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "खिलाड़ी 1 · रेगिस्तान · निवेश → रेगिस्तान · निवेश लगाएँ → बंद गड्डी से पत्ता लें. यह अभियान को आगे बढ़ाने या हानि पहुँचाने के लिए बढ़ा देता है, इसलिए यह एक ऐसा बंधन है जो एक मौक़ा है ।",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "खिलाड़ी 2 · रेगिस्तान · 6 → रेगिस्तान · 6 लगाएँ → बंद गड्डी से पत्ता लें. लेकिन, यह एक और समस्या है कि एक व्यक्‍ति को अपने साथ काम करने के लिए क्या करना चाहिए ।",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "खिलाड़ी 1 · रेगिस्तान · 9 → रेगिस्तान · 9 लगाएँ → बंद गड्डी से पत्ता लें. इस लिंक को अच्छे से ऊपर खेले. यह बहुत मूल्य देता है, लेकिन केवल एक दस या अधिक अधिक अधिक योग्य ताश ही इसके पीछे हो सकता है."
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "कार्ड को छोड़ें और तीसरे अभियान को बंद करने के लिए ड्रा करें. एकत्रित अंक 25 और 161 होगा."
       },
       "client_strings": {
         "blue": "समुद्र · नीला",
@@ -7478,7 +7478,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "Jogador 1 · Começa P1. Escolha o explorador inicial. Cada rota tem um custo inicial de vinte pontos, então uma expedição precisa de cartões suficientes para pagar por si mesma.",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "Jogador 1 · Deserto · Aposta → Jogar Deserto · Aposta → Comprar do baralho fechado. Jogue uma aposta antes de qualquer carta numerada do deserto. Ele multiplica o lucro ou perda eventual expedição, então é um compromisso, bem como uma oportunidade.",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "Jogador 2 · Deserto · 6 → Jogar Deserto · 6 → Comprar do baralho fechado. O rival inicia uma expedição do deserto separada com um seis. cartas do deserto menos numeradas não podem mais ser adicionadas a essa rota jogador.",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "Jogador 1 · Deserto · 9 → Jogar Deserto · 9 → Comprar do baralho fechado. Jogue o nove acima da aposta. Isto adiciona um valor substancial, mas apenas um dez ou outro cartão superior elegível pode segui-lo."
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "Descarte o cartão e sorteie para fechar a terceira expedição. Os escores cumulativos serão 25 e 161."
       },
       "client_strings": {
         "blue": "Mar · azul",
@@ -7574,7 +7574,7 @@
         "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.": "玩家 1 · P1 先手. 选择开始探索者。 每条路线都有二十点启动成本, 因此远征需要足够的卡片来支付自己。",
         "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.": "玩家 1 · 沙漠 · 投资 → 打出 沙漠 · 投资 → 从暗牌堆补牌. 任何编号的沙漠卡之前都打赌。 它会乘以远征的最终利润或损失,因此既是一种承诺,也是一种机会。",
         "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.": "玩家 2 · 沙漠 · 6 → 打出 沙漠 · 6 → 从暗牌堆补牌. 对手用六张单行沙漠探险车开始。 低编号的沙漠卡不能再加入到玩家的路线上。",
-        "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.": "玩家 1 · 沙漠 · 9 → 打出 沙漠 · 9 → 从暗牌堆补牌. 赌注上方的九张牌。这增加了相当大价值,但只有10张或10张符合资格的更高牌才能跟随。"
+        "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161.": "丢弃牌并打出棋子结束第三次探险 累计分数是25和161"
       },
       "client_strings": {
         "blue": "海洋 · 蓝",
@@ -7914,23 +7914,927 @@
         "text": "Earn more expedition points over three rounds. Each route starts with a twenty-point cost, so open a color only if its cards can justify the investment."
       },
       {
-        "text": "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself.",
         "move": {
           "type": "starter",
           "seat": 0
-        }
+        },
+        "text": "Player 1 · P1 starts. Choose the starting explorer. Each route has a twenty-point starting cost, so an expedition needs enough cards to pay for itself."
       },
       {
-        "text": "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity.",
         "move": {
           "type": "turn",
           "operation": "play",
           "card": 1,
           "pile": -1
+        },
+        "text": "Player 1 · Desert · Wager → Play Desert · Wager → Draw from the face-down deck. Play a wager before any numbered desert card. It multiplies the expedition’s eventual profit or loss, so it is a commitment as well as an opportunity."
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 7,
+          "pile": -1
+        },
+        "text": "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route."
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 10,
+          "pile": -1
         }
       },
       {
-        "text": "Player 2 · Desert · 6 → Play Desert · 6 → Draw from the face-down deck. The rival starts a separate desert expedition with a six. Lower numbered desert cards can no longer be added to that player’s route.",
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 57,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 27,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 42,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 40,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 25,
+          "pile": 2
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 6,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 27,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 39,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 29,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 45,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 33,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 2,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 35,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 37,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 3,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 31,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 12,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 54,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 14,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 52,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 19,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 51,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 21,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 9,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 23,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 43,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 9,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 36,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 20,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 44,
+          "pile": 1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 5,
+          "pile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 13,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 38,
+          "pile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 15,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 36,
+          "pile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 16,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 41,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 17,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 43,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 20,
+          "pile": 4
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 44,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 22,
+          "pile": 4
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 46,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 11,
+          "pile": 4
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 47,
+          "pile": 4
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 49,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 50,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 51,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 48,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 52,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 53,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 22,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 50,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 19,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 16,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 21,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 2,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 15,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 4,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 41,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 9,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 52,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 10,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 54,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 42,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 55,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 30,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 58,
+          "pile": 2
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 8,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 25,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 7,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 30,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 28,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 31,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 27,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 33,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 11,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 34,
+          "pile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 26,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 59,
+          "pile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 44,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 37,
+          "pile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 56,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 41,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 24,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 42,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 53,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 43,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 48,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 44,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 49,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 45,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 32,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 46,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 39,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 57,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 1,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 29,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 20,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 53,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 31,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 54,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 24,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 56,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 5,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 58,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 38,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 5,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 40,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 6,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 42,
+          "pile": -1
+        }
+      },
+      {
         "move": {
           "type": "turn",
           "operation": "play",
@@ -7939,13 +8843,309 @@
         }
       },
       {
-        "text": "Player 1 · Desert · 9 → Play Desert · 9 → Draw from the face-down deck. Play the nine above the wager. This adds substantial value, but only a ten or another eligible higher card can follow it.",
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 45,
+          "pile": -1
+        }
+      },
+      {
         "move": {
           "type": "turn",
           "operation": "play",
           "card": 10,
           "pile": -1
         }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 46,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 9,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 15,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 4,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 17,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 48,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 18,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 0,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 19,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 44,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 21,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 26,
+          "pile": 2
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 0,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 24,
+          "pile": 2
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 4,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 27,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 8,
+          "pile": 4
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 30,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 9,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 31,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 11,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 32,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 48,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 33,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 49,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 34,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 50,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 29,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 51,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 3,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 52,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 2,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 55,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 43,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "play",
+          "card": 57,
+          "pile": -1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "operation": "discard",
+          "card": 36,
+          "pile": -1
+        },
+        "text": "Discard the card and draw to close the third expedition. The cumulative scores will be 25 and 161."
       }
     ]
   }

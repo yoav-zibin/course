@@ -1078,7 +1078,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "لفة لمعرفة المسافة. لفة وحدها لا تتحرك حتى الآن قطعة.",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "قضاء لفة على قطعة الأولى ودفع اثنين من المساحات. انها تحتل الآن مساحة الهبوط التي يمكن أن تصل منافس.",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "المنافس يلف اثنين أيضاً، يمكن أن تصل القطعة إلى المربع الذي أخذته للتو",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "تحرك إلى المربع المحتل. يتم إرسال القطعة المنافسة مرة أخرى ، مما يدل على سبب أهمية مساحة الهبوط بقدر المسافة."
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. ستوصل هذه الحركة آخر قطعة مطلوبة إلى خط النهاية. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "move_status": "حصلت على {die}: اختر قطعة لتحريكها.",
@@ -1121,7 +1121,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "Roll, um die Distanz zu lernen. Eine Rolle allein bewegt das Stück noch nicht.",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Verbringen Sie die Rolle auf dem ersten Stück und zwei Räume vor. Es nimmt jetzt einen Landeplatz, den ein Rivale treffen könnte.",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "Der Rivale rollt auch zwei. Sein Stück kann den Platz erreichen, den Sie gerade genommen haben.",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "Das rivalisierende Stück wird zurückgeschickt, was zeigt, warum der Landeplatz so wichtig ist wie die Distanz."
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. Mit diesem Zug erreicht der letzte benötigte Stein das Ziel. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "move_status": "Du hast {die} gewürfelt: wähle eine Figur.",
@@ -1164,7 +1164,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "Rollo para aprender la distancia. Un rollo solo todavía no mueve la pieza.",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Gasta el rollo en la primera pieza y avanza dos espacios. Ahora ocupa un espacio de aterrizaje que un rival podría golpear.",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "El rival también rueda un dos. Su pieza puede alcanzar la plaza que acaba de tomar.",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "La pieza rival es enviada de vuelta, mostrando por qué el espacio de aterrizaje importa tanto como la distancia."
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. Esta jugada llevará a la meta la última ficha necesaria. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "move_status": "Sacaste {die}: elige una pieza para mover.",
@@ -1207,7 +1207,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "Roulez pour apprendre la distance. Un rouleau seul ne déplace pas encore la pièce.",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Déplacez le rouleau sur la première pièce et avancez deux espaces. Il occupe maintenant un espace d'atterrissage qu'un rival pourrait frapper.",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "Le rival roule aussi deux fois. Sa pièce peut atteindre la place que vous venez de prendre.",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "Déplacez-vous sur ce carré occupé. La pièce rivale est renvoyée, montrant pourquoi l'espace d'atterrissage compte autant que la distance."
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. Ce déplacement fera entrer la dernière pièce nécessaire à l’arrivée. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "move_status": "Vous avez fait {die} : choisissez un pion à déplacer.",
@@ -1250,7 +1250,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "दूरी जानने के लिए पाँसा फेंकें. एक रोल अभी तक टुकड़ा नहीं खिसकाता.",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "पहले भाग में रोल को डालो और दो जगह से पहले रखिए ।",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "विरोधी एक दो साथ साथ साथ साथ ही रोल. इसके टुकड़ा आप सिर्फ ले लिया वर्ग तक पहुँच सकते हैं.",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "यह दिखाने के लिए कि तला हुआ वर्ग कहाँ है, विरोधी टुकड़ा वापस भेज दिया जाता है, यह दिखाता है कि समुद्र के बीच की दूरी के जितना दूरी है, वह क्यों तय है."
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. इस चाल से जीत के लिए ज़रूरी आखिरी गोटी मंज़िल तक पहुँचेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "move_status": "आपने {die} फेंका: चलने के लिए मोहरा चुनें।",
@@ -1293,7 +1293,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "Rola para aprender a distância. Um rolo sozinho ainda não move a peça.",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Passa o rolo na primeira peça e avança dois espaços. Agora ocupa um espaço de aterragem que um rival poderia bater.",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "O rival também roda um dois. Sua peça pode alcançar o quadrado que você acabou de pegar.",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "Mova para aquele quadrado ocupado. A peça rival é enviada de volta, mostrando por que o espaço de aterragem importa tanto quanto a distância."
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. Esta jogada levará a última peça necessária até a chegada. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "move_status": "Tirou {die}: escolha uma peça para mover.",
@@ -1336,7 +1336,7 @@
         "Roll to learn the distance. A roll alone does not yet move the piece.": "滚动以学习距离。 单是滚动还不能移动部件 。",
         "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "将第一块的滚动花在第一块上, 并推进两个空间。 它现在占据着一个着陆空间, 对手可以击中它。",
         "The rival rolls a two as well. Its piece can reach the square you just took.": "对手也翻了两圈 一块可以到达你刚拿的广场",
-        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "移动到那个正方形上。 竞争对手的一块被送回去, 显示着陆空间 为何与距离一样重要。"
+        "P2. This move will take the last piece needed across the finish. This move will give P2 the win.": "P2. 这步会让获胜所需的最后一枚棋子到达终点。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "move_status": "你掷出了 {die}：选择要移动的棋子。",
@@ -1373,29 +1373,131 @@
         "text": "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home."
       },
       {
-        "text": "Roll to learn the distance. A roll alone does not yet move the piece.",
         "move": {
           "roll": 1
-        }
+        },
+        "text": "Roll to learn the distance. A roll alone does not yet move the piece."
       },
       {
-        "text": "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.",
+        "move": {
+          "piece": 0
+        },
+        "text": "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit."
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "The rival rolls a two as well. Its piece can reach the square you just took."
+      },
+      {
         "move": {
           "piece": 0
         }
       },
       {
-        "text": "The rival rolls a two as well. Its piece can reach the square you just took.",
         "move": {
           "roll": 1
         }
       },
       {
-        "text": "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.",
         "move": {
           "piece": 0
         }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        },
+        "text": "P2. This move will take the last piece needed across the finish. This move will give P2 the win."
       }
-    ]
+    ],
+    "seed": 51,
+    "vary_seed": true
   }
 }

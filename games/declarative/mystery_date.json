@@ -905,7 +905,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "الموعد الغامض: اسحب أوراقاً لتستعد لواحد من أربعة مواعيد — فإذا حصلت على ثلاث أوراق متطابقة، فافتح الباب وآمل أن يكون موعدك.",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "اللاعب 1 · اسحب ورقة. معه ورقتان متماثلتان ويحتاج إلى ثالثة لفتح الباب، فيسحب على أمل الحصول عليها.",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "اللاعب 2 · اسحب ورقة. ظهرت ورقة خائبة فخسر اللاعب آخر ورقة كان قد أخذها.",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "اللاعب 1 · اسحب ورقة. كوّنت الورقة الجديدة زوجاً ثانياً، وبات من الممكن إكمال أي من الزوجين بثالثة مطابقة."
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "اللاعب 1 · اسحب ورقة. كوّنت الورقة الجديدة زوجاً ثانياً، وبات من الممكن إكمال أي من الزوجين بثالثة مطابقة.",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "افتح الباب · الشاطئ. ستفتح الأوراق الثلاث المتطابقة الباب على الموعد المناسب. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "cards_label": "{name}: {n} ورقة",
@@ -947,7 +948,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date: Ziehe Karten, um dich auf eines von vier Dates vorzubereiten — hast du drei gleiche Karten, öffne die Tür und hoffe, dass es dein Date ist.",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "Spieler 1 · Eine Karte ziehen. Dem Paar fehlt eine passende Karte zum Öffnen der Tür. Beim Ziehen kann sie kommen.",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "Spieler 2 · Eine Karte ziehen. Die gezogene Niete kostet den Spieler die zuletzt aufgenommene Karte.",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Spieler 1 · Eine Karte ziehen. Die neue Karte bildet ein zweites Paar. Aus jedem der Paare kann nun ein Drilling werden."
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Spieler 1 · Eine Karte ziehen. Die neue Karte bildet ein zweites Paar. Aus jedem der Paare kann nun ein Drilling werden.",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "Tür öffnen · Strand. Die drei passenden Karten öffnen die Tür zum passenden Date. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "cards_label": "{name}: {n} Karten",
@@ -989,7 +991,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date: roba cartas para prepararte para una de cuatro citas — cuando tengas tres cartas iguales, abre la puerta y espera que sea tu cita.",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "Jugador 1 · Robar una carta. A la pareja le falta una carta igual para abrir la puerta. Robar da la oportunidad de conseguirla.",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "Jugador 2 · Robar una carta. Sale una carta fallida y el jugador pierde la última carta que había recogido.",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Jugador 1 · Robar una carta. La nueva carta forma otra pareja. Ahora cualquiera de las dos puede convertirse en trío."
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Jugador 1 · Robar una carta. La nueva carta forma otra pareja. Ahora cualquiera de las dos puede convertirse en trío.",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "Abrir la puerta · Playa. Las tres cartas iguales abrirán la puerta a la cita correspondiente. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "cards_label": "{name}: {n} cartas",
@@ -1031,7 +1034,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date : piochez des cartes pour vous préparer à un rendez-vous parmi quatre — quand vous tenez trois cartes pareilles, ouvrez la porte et espérez que ce soit votre rendez-vous.",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "Joueur 1 · Piocher une carte. Avec une paire, il manque une carte identique pour ouvrir la porte. Piocher donne une chance de la trouver.",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "Joueur 2 · Piocher une carte. La pioche donne une mauvaise carte qui fait perdre la dernière carte ramassée.",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Joueur 1 · Piocher une carte. La nouvelle carte forme une deuxième paire. Chacune peut maintenant devenir un brelan."
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Joueur 1 · Piocher une carte. La nouvelle carte forme une deuxième paire. Chacune peut maintenant devenir un brelan.",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "Ouvrir la porte · Plage. Les trois cartes identiques ouvriront la porte sur le rendez-vous correspondant. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "cards_label": "{name} : {n} cartes",
@@ -1073,7 +1077,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "मिस्ट्री डेट: चार डेट्स में से एक के लिए तैयार होने के लिए पत्ते खींचें — जब आपके पास तीन एक-जैसे पत्ते हों, तो दरवाज़ा खोलें और उम्मीद करें कि वह आपकी डेट है।",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "खिलाड़ी 1 · एक पत्ता खींचें. दरवाज़ा खोलने के लिए जोड़ी के साथ एक और वैसा ही पत्ता चाहिए। खींचने पर वह मिल सकता है।",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "खिलाड़ी 2 · एक पत्ता खींचें. खराब पत्ता निकलने से खिलाड़ी को पिछली बार उठाया पत्ता छोड़ना पड़ता है।",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "खिलाड़ी 1 · एक पत्ता खींचें. नया पत्ता दूसरी जोड़ी बनाता है। अब किसी भी जोड़ी से तीन एक जैसे पत्ते बन सकते हैं।"
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "खिलाड़ी 1 · एक पत्ता खींचें. नया पत्ता दूसरी जोड़ी बनाता है। अब किसी भी जोड़ी से तीन एक जैसे पत्ते बन सकते हैं।",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "दरवाज़ा खोलें · समुद्र तट. तीन एक जैसे पत्ते दरवाज़ा खोलेंगे और सही साथी मिलेगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "cards_label": "{name}: {n} पत्ते",
@@ -1115,7 +1120,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date: compre cartas para se preparar para um de quatro encontros — quando tiver três cartas iguais, abra a porta e espere que seja o seu encontro.",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "Jogador 1 · Comprar uma carta. Falta uma carta igual ao par para abrir a porta. Comprar dá a chance de encontrá-la.",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "Jogador 2 · Comprar uma carta. Sai uma carta ruim e o jogador perde a última carta que tinha pegado.",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Jogador 1 · Comprar uma carta. A nova carta forma um segundo par. Agora qualquer um dos pares pode virar uma trinca."
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "Jogador 1 · Comprar uma carta. A nova carta forma um segundo par. Agora qualquer um dos pares pode virar uma trinca.",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "Abrir a porta · Praia. As três cartas iguais abrirão a porta para o encontro correspondente. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "cards_label": "{name}: {n} cartas",
@@ -1157,7 +1163,8 @@
         "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "神秘约会：抽牌为四种约会之一做准备——当你集齐三张相同的牌时，开门并祈祷那正是你的约会对象。",
         "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.": "玩家 1 · 抽一张牌. 已有一对，再来一张相同的牌就能开门，所以选择抽牌。",
         "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.": "玩家 2 · 抽一张牌. 抽到一张倒霉牌，必须丢掉上一次拿到的那张牌。",
-        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "玩家 1 · 抽一张牌. 新牌凑出第二对。任意一对再配上一张，就有三张相同的牌。"
+        "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.": "玩家 1 · 抽一张牌. 新牌凑出第二对。任意一对再配上一张，就有三张相同的牌。",
+        "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win.": "开门 · 海滩. 三张相同的牌将打开门，门后正是相配的约会对象。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "cards_label": "{name}：{n}张牌",
@@ -1287,25 +1294,110 @@
         "text": "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date."
       },
       {
-        "text": "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow.",
+        "move": {
+          "go": true,
+          "date": -1
+        },
+        "text": "Player 1 · Draw a card. A pair is one card short of opening the door, so drawing gives the pair a chance to grow."
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        },
+        "text": "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up."
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        },
+        "text": "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three."
+      },
+      {
         "move": {
           "go": true,
           "date": -1
         }
       },
       {
-        "text": "Player 2 · Draw a card. The draw turns up a dud and costs the player the last card they picked up.",
         "move": {
           "go": true,
           "date": -1
         }
       },
       {
-        "text": "Player 1 · Draw a card. The new card makes a second pair, giving the player two ways to complete a set of three.",
         "move": {
           "go": true,
           "date": -1
         }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": false,
+          "date": 1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "move": {
+          "go": false,
+          "date": 0
+        },
+        "text": "Open the door · Beach. The three matching cards will open the door to the matching date. This move will give P1 the win."
       }
     ]
   }

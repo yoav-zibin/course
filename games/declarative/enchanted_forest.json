@@ -963,7 +963,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "تعلم أين الكنوز المخفية ، ثم أعلن الموقع المطلوب في القلعة.",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "فقط اللاعب الذي هبط هناك يحصل على دليل الموقع",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "اللاعب الآخر يزور نفس الشجرة. يمكنهم الآن معرفة سرها لخريطة الذاكرة الخاصة بهم.",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "زيارة شجرة مختلفة للحصول على فكرة أخرى. في القلعة ، استخدم ما تتذكره بدلاً من تخمين شجرة عمياء."
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "زيارة شجرة مختلفة للحصول على فكرة أخرى. في القلعة ، استخدم ما تتذكره بدلاً من تخمين شجرة عمياء.",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "ارمِ. هذه هي الحركة رقم 400، الحد الأقصى للمباراة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "announce_label": "أعلن الشجرة عند {n}",
@@ -1007,7 +1008,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "Erfahren Sie, wo die versteckten Schätze sind, dann geben Sie die gewünschte Lage auf der Burg.",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "Roll auf den ersten Baum und gucke. Nur der Spieler, der dort gelandet ist, bekommt diesen Ort Hinweis.",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "Der andere Spieler besucht denselben Baum. Er kann nun sein Geheimnis für seine eigene Erinnerungskarte lernen.",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Besuchen Sie einen anderen Baum, um einen weiteren Hinweis zu erhalten. Im Schloss, verwenden Sie, was Sie sich erinnern, anstatt einen Baum blind zu erraten."
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Besuchen Sie einen anderen Baum, um einen weiteren Hinweis zu erhalten. Im Schloss, verwenden Sie, was Sie sich erinnern, anstatt einen Baum blind zu erraten.",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "Würfeln. Das ist Zug 400, die Zuggrenze für diese Partie. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "announce_label": "Den Baum bei {n} ansagen",
@@ -1051,7 +1053,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "Aprenda dónde están los tesoros ocultos, luego anuncie la ubicación solicitada en el castillo.",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "Sólo el jugador que aterrizó allí obtiene esa pista de ubicación.",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "El otro jugador visita el mismo árbol. Ahora pueden aprender su secreto para su propio mapa de memoria.",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Visita un árbol diferente para obtener otra pista. En el castillo, utiliza lo que recuerdas en lugar de adivinar un árbol ciegamente."
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Visita un árbol diferente para obtener otra pista. En el castillo, utiliza lo que recuerdas en lugar de adivinar un árbol ciegamente.",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "Tirar. Esta es la jugada 400, el límite de la partida. La partida terminará en empate."
       },
       "client_strings": {
         "announce_label": "Anuncia el árbol en {n}",
@@ -1095,7 +1098,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "Découvrez où se trouvent les trésors cachés, puis annoncez l'emplacement demandé au château.",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "Roulez sur le premier arbre et regardez. Seul le joueur qui a atterri là-bas obtient cet indice de localisation.",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "L'autre joueur visite le même arbre. Il peut maintenant apprendre son secret pour sa propre carte mémoire.",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Visitez un arbre différent pour obtenir un autre indice. Au château, utilisez ce dont vous vous souvenez plutôt que de deviner un arbre aveuglément."
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Visitez un arbre différent pour obtenir un autre indice. Au château, utilisez ce dont vous vous souvenez plutôt que de deviner un arbre aveuglément.",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "Lancer. Ce sera le coup 400, la limite prévue pour la partie. La partie se terminera par un match nul."
       },
       "client_strings": {
         "announce_label": "Annoncer l'arbre en {n}",
@@ -1139,7 +1143,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "जानिए कि छिपे हुए खज़ाने कहाँ हैं, फिर राजसी स्थान की घोषणा कीजिए ।",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "पहले पेड़ और pee.OWN को रोल. केवल खिलाड़ी ही वहाँ पहुंचता है कि स्थान सुराग.",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "अन्य खिलाड़ी एक ही पेड़ से मिलता है ।",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "एक और सुराग पाने के लिए एक अलग पेड़ की भेंट कीजिए ।"
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "एक और सुराग पाने के लिए एक अलग पेड़ की भेंट कीजिए ।",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "पासा फेंकें. यह चाल संख्या 400 होगी, जो खेल की चाल-सीमा है। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "announce_label": "{n} पर पेड़ की घोषणा करें",
@@ -1183,7 +1188,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "Saiba onde os tesouros escondidos estão, em seguida, anunciar a localização solicitada no castelo.",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "Role para a primeira árvore e espreite. Só o jogador que aterrou lá tem a pista de localização.",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "O outro jogador visita a mesma árvore. Agora eles podem aprender seu segredo para o seu próprio mapa de memória.",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Visite uma árvore diferente para obter outra pista. No castelo, use o que você se lembra em vez de adivinhar uma árvore cegamente."
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "Visite uma árvore diferente para obter outra pista. No castelo, use o que você se lembra em vez de adivinhar uma árvore cegamente.",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "Rolar. Esta é a jogada 400, o limite da partida. A partida terminará empatada."
       },
       "client_strings": {
         "announce_label": "Anunciar a árvore em {n}",
@@ -1227,7 +1233,8 @@
         "Learn where the hidden treasures are, then announce the requested location at the castle.": "了解藏藏宝藏的位置 然后宣布城堡的指定位置",
         "Roll onto the first tree and peek. Only the player who landed there gets that location clue.": "翻到第一棵树上偷看 只有降落在那里的玩家才能找到定位线索",
         "The other player visits the same tree. They can now learn its secret for their own memory map.": "另一个玩家访问同一棵树。 他们现在可以学习自己记忆图中的秘密。",
-        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "城堡里,用你记得的东西 而不是盲目猜树"
+        "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.": "城堡里,用你记得的东西 而不是盲目猜树",
+        "Roll. This is move 400, the game's move limit. The game will end in a draw.": "掷骰. 这是第 400 步，达到对局步数上限。 对局将以平局结束。"
       },
       "client_strings": {
         "announce_label": "宣布{n}号树",
@@ -1401,25 +1408,2408 @@
         "text": "Learn where the hidden treasures are, then announce the requested location at the castle."
       },
       {
-        "text": "Roll onto the first tree and peek. Only the player who landed there gets that location clue.",
+        "move": {
+          "go": true,
+          "announce": -1
+        },
+        "text": "Roll onto the first tree and peek. Only the player who landed there gets that location clue."
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        },
+        "text": "The other player visits the same tree. They can now learn its secret for their own memory map."
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        },
+        "text": "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly."
+      },
+      {
         "move": {
           "go": true,
           "announce": -1
         }
       },
       {
-        "text": "The other player visits the same tree. They can now learn its secret for their own memory map.",
         "move": {
           "go": true,
           "announce": -1
         }
       },
       {
-        "text": "Visit a different tree to gain another clue. At the castle, use what you remember rather than guessing a tree blindly.",
         "move": {
           "go": true,
           "announce": -1
         }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        }
+      },
+      {
+        "move": {
+          "go": true,
+          "announce": -1
+        },
+        "text": "Roll. This is move 400, the game's move limit. The game will end in a draw."
       }
     ]
   }

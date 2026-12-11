@@ -1821,7 +1821,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "جعل أربعة في خط مستقيم على لوحة من أربع طبقات. يمكن أن خطوط الفوز عبر طبقات وكذلك تشغيل عبر طبقة واحدة.",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "خذ مربع ثمانية عشر على الطبقة الثانية. هذه النقطة يمكن أن تشارك في أكثر من سطر واحد ممكن.",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "الخصم يأخذ المربع 17 المجاور هذا الجانب من نفس الصف مغلق الآن",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "مكان في تسعة عشر بجانب القطعة الأولى. اثنين في صف واحد يخلق تهديدا، ولكن مشاهدة نهايات وطبقات أخرى أيضا."
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "مكان في تسعة عشر بجانب القطعة الأولى. اثنين في صف واحد يخلق تهديدا، ولكن مشاهدة نهايات وطبقات أخرى أيضا.",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "المستوى 4، المربع 51. ستكتمل بهذه الحركة سلسلة الفوز. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "blue": "الأزرق: اللاعب 2",
@@ -1876,7 +1877,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "Vier in einer geraden Linie auf einem Vier-Schicht-Board. Gewinnlinien können Schichten sowie über eine einzige Ebene laufen.",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "Nehmen Sie Platz achtzehn auf der zweiten Ebene. Dieser Punkt kann in mehr als einer möglichen Linie teilnehmen.",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "Der Gegner nimmt das angrenzende Quadrat siebzehn. Diese Seite der gleichen Reihe ist nun blockiert.",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Platzieren Sie um neunzehn neben dem ersten Stück. Zwei in einer Reihe schafft eine Bedrohung, aber beobachten Sie die Enden und die anderen Schichten auch."
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Platzieren Sie um neunzehn neben dem ersten Stück. Zwei in einer Reihe schafft eine Bedrohung, aber beobachten Sie die Enden und die anderen Schichten auch.",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "Ebene 4, Feld 51. Damit ist die Gewinnreihe vollständig. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "blue": "Blau: Spieler 2",
@@ -1931,7 +1933,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "Hacer cuatro en línea recta en un tablero de cuatro capas. Las líneas ganadoras pueden cruzar capas, así como correr a través de una sola capa.",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "Tome el cuadrado dieciocho en la segunda capa. Este punto puede participar en más de una línea posible.",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "El oponente toma el cuadrado adyacente diecisiete. Ese lado de la misma fila está ahora bloqueado.",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Colocar a diecinueve al lado de la primera pieza. Dos en una fila crea una amenaza, pero ver los extremos y las otras capas también."
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Colocar a diecinueve al lado de la primera pieza. Dos en una fila crea una amenaza, pero ver los extremos y las otras capas también.",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "Nivel 4, casilla 51. Así se completará la línea ganadora. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "blue": "Azul: jugador 2",
@@ -1986,7 +1989,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "Faites quatre en ligne droite sur une planche à quatre couches. Les lignes gagnantes peuvent traverser des couches ainsi que de traverser une seule couche.",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "Prenez la case 18 sur la deuxième couche. Ce point peut participer à plus d'une ligne possible.",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "L'adversaire prend la place voisine de dix-sept. Le côté de la même rangée est maintenant bloqué.",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Placez à dix-neuf à côté de la première pièce. Deux dans une rangée crée une menace, mais regardez les extrémités et les autres couches aussi."
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Placez à dix-neuf à côté de la première pièce. Deux dans une rangée crée une menace, mais regardez les extrémités et les autres couches aussi.",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "Niveau 4, case 51. Ce coup complétera la ligne gagnante. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "blue": "Bleu : joueur 2",
@@ -2041,7 +2045,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "चार इंच के बोर्ड पर एक सीधी लाइन बनाओ. कवर लाइन में परतें परतों को पार कर सकती हैं साथ ही एक परत पार कर सकती हैं.",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "दूसरी परत पर अठारह वर्ग को हासिल कीजिए ।",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "विरोधी किनारे के किनारे के भाग पर 17वाँ लेता है. उसी पंक्ति के उस तरफ अब बंद है.",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "पहले भाग के पास उन्नीस स्थान. एक पंक्ति में दो खतरा पैदा करता है, लेकिन अंत और अन्य परतों को भी."
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "पहले भाग के पास उन्नीस स्थान. एक पंक्ति में दो खतरा पैदा करता है, लेकिन अंत और अन्य परतों को भी.",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "स्तर 4, खाना 51. इससे जीत की कतार पूरी होगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "blue": "नीला: खिलाड़ी 2",
@@ -2096,7 +2101,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "Faça quatro em linha reta numa placa de quatro camadas. As linhas vencedoras podem cruzar camadas e correr através de uma única camada.",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "Tome o quadrado 18 na segunda camada. Este ponto pode participar em mais de uma linha possível.",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "O oponente toma o quadrado adjacente dezessete. Esse lado da mesma linha está agora bloqueado.",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Coloque a dezenove ao lado da primeira peça. Dois em linha cria uma ameaça, mas observe as extremidades e as outras camadas também."
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "Coloque a dezenove ao lado da primeira peça. Dois em linha cria uma ameaça, mas observe as extremidades e as outras camadas também.",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "Nível 4, casa 51. Isso completará a linha vencedora. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "blue": "Azul: jogador 2",
@@ -2151,7 +2157,8 @@
         "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer.": "胜选线可以横跨层层,也可以跨过一层。",
         "Take square eighteen on the second layer. This point can participate in more than one possible line.": "第二层的方形 18 。 此点可以以多个可能的行参与 。",
         "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.": "对手取近旁的十七号广场 同一行的那一面现在被堵住了",
-        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "位于第一块旁的十九处, 连续两行造成威胁, 但看端和其他层 。"
+        "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.": "位于第一块旁的十九处, 连续两行造成威胁, 但看端和其他层 。",
+        "Level 4, square 51. This will complete the winning line. This move will give P2 the win.": "第 4 层，第 51 格. 这一步将连成获胜的一线。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "blue": "蓝色：玩家2",
@@ -2352,28 +2359,204 @@
         "text": "Make four in a straight line on a four-layer board. Winning lines can cross layers as well as run across a single layer."
       },
       {
-        "text": "Take square eighteen on the second layer. This point can participate in more than one possible line.",
         "move": {
           "a": -1,
           "b": 17,
           "c": 0
-        }
+        },
+        "text": "Take square eighteen on the second layer. This point can participate in more than one possible line."
       },
       {
-        "text": "The opponent takes the adjacent square seventeen. That side of the same row is now blocked.",
         "move": {
           "a": -1,
           "b": 16,
           "c": 0
-        }
+        },
+        "text": "The opponent takes the adjacent square seventeen. That side of the same row is now blocked."
       },
       {
-        "text": "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too.",
         "move": {
           "a": -1,
           "b": 18,
           "c": 0
+        },
+        "text": "Place at nineteen beside the first piece. Two in a row creates a threat, but watch the ends and the other layers too."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 58,
+          "c": 0
         }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 40,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 37,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 22,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 55,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 54,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 51,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 30,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 13,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 7,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 43,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 45,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 63,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 44,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 62,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 53,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 48,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 33,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 11,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 20,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 57,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 25,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 50,
+          "c": 0
+        },
+        "text": "Level 4, square 51. This will complete the winning line. This move will give P2 the win."
       }
     ]
   }

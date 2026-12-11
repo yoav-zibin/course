@@ -2700,7 +2700,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "اكتب تخمينًا واقرأ الثيران والأبقار لتضييق الخناق على الشفرة السرية.",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "العثور على جميع الرسائل السرية الأربعة بالترتيب. الثيران هي مباريات بالضبط والأبقار هي الحروف الصحيحة في مواقع مختلفة.",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "اللاعب 1 · استخدم ABLE → إرسال التخمين\nجرب ABLE. بقرة ولا الثيران يعني اثنين من رسائلها تحدث في مكان آخر في الإجابة.",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "اللاعب 2\nجرب DEARE. لقد تحرك A و E ، وأكد أربعة ثيران الكلمة الدقيقة. يفوز اللاعب الثاني."
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "اللاعب 2\nجرّب DEAL. ثلاثة ثيران تعني أن ثلاثة أحرف في مواضعها الصحيحة. بدّل حرفًا واحدًا لاختبار الموضع المتبقي.",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "اللاعب 1\nستطابق الإجابة DEAR الهدف المخفي تمامًا. سيفوز اللاعب 1."
       },
       "client_strings": {
         "your_turn": "دورك",
@@ -2741,7 +2742,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "Tippe einen Tipp und lies Bullen und Kühe, um den geheimen Code einzukreisen.",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Finden Sie alle vier geheimen Buchstaben in Ordnung. Bullen sind exakte Übereinstimmungen und Kühe sind korrekte Buchstaben in verschiedenen Positionen.",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Spieler 1 · ABLE verwenden → Wort abgeben\nVersuchen Sie es. Zwei Kühe und keine Bullen bedeuten, dass zwei seiner Buchstaben irgendwo anders in der Antwort vorkommen.",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Spieler 2\nVersuch DEAR. A und E sind umgezogen, und vier Bullen bestätigen das genaue Wort. Der zweite Spieler gewinnt."
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "Spieler 2\nProbiere DEAL. Drei Bullen stehen für drei richtig platzierte Buchstaben. Ändere einen Buchstaben, um die fehlende Stelle zu prüfen.",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "Spieler 1\nDie Antwort DEAR wird genau mit der verborgenen Lösung übereinstimmen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "your_turn": "Du bist dran",
@@ -2782,7 +2784,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "Escribe un intento y lee los toros y las vacas para acorralar el código secreto.",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Buscar las cuatro letras secretas en orden. Los toros son cerillas exactas y las vacas son letras correctas en diferentes posiciones.",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Jugador 1 · Usar ABLE → Enviar palabra\nPrueba con Sable. Dos vacas y ningún toro significan que dos de sus letras ocurren en otro lugar de la respuesta.",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Jugador 2\nPrueba querida. Los A y E se han movido, y cuatro toros confirman la palabra exacta. El segundo jugador gana."
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "Jugador 2\nPrueba DEAL. Tres toros indican tres letras en su posición correcta. Cambia una letra para averiguar qué posición falta.",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "Jugador 1\nLa respuesta DEAR coincidirá exactamente con la solución oculta. Ganará el jugador 1."
       },
       "client_strings": {
         "your_turn": "Tu turno",
@@ -2823,7 +2826,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "Tapez une proposition et lisez les taureaux et les vaches pour cerner le code secret.",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Trouvez les quatre lettres secrètes dans l'ordre. Les taureaux sont des allumettes exactes et les vaches sont des lettres correctes dans différentes positions.",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Joueur 1 · Utiliser ABLE → Valider le mot\nEssaie d'être capable. Deux vaches et aucun taureau signifient que deux de ses lettres se trouvent ailleurs dans la réponse.",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Joueur 2\nEssayez DEAR. Les A et E ont bougé, et quatre taureaux confirment le mot exact. Le deuxième joueur gagne."
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "Joueur 2\nEssayez DEAL. Trois taureaux indiquent que trois lettres sont bien placées. Changez une lettre pour tester la dernière position.",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "Joueur 1\nLa réponse DEAR correspondra exactement à la solution cachée. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "your_turn": "À vous de jouer",
@@ -2864,7 +2868,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "अनुमान लिखें और बुल व काउ पढ़कर गुप्त कोड को घेरें।",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "चार गुप्त पत्रों को क्रम में ढूंढें। बुल सटीक मैच हैं और गाय अलग-अलग पदों पर सही पत्र हैं।",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "खिलाड़ी 1 · ABLE भरें → अनुमान भेजें\nअब्दुल की कोशिश करें। दो गाय और कोई बकरियां का मतलब है कि उनके पत्रों में से दो कहीं और जवाब में दिखाई देते हैं।",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "खिलाड़ी 2\nकोशिश करें प्रिय A और E चल रहे हैं, और चार बकरियां सटीक शब्द की पुष्टि करती हैं। दूसरा खिलाड़ी जीतता है।"
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "खिलाड़ी 2\nDEAL आज़माएँ। तीन बुल का मतलब है कि तीन अक्षर सही जगह पर हैं। बची हुई जगह जाँचने के लिए एक अक्षर बदलें।",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "खिलाड़ी 1\nजवाब DEAR छिपे हुए लक्ष्य से पूरी तरह मिलेगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "your_turn": "आपकी बारी",
@@ -2905,7 +2910,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "Digite um palpite e leia touros e vacas para cercar o código secreto.",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Encontra as quatro letras secretas em ordem. Os touros são correspondências exatas e as vacas são letras corretas em diferentes posições.",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Jogador 1 · Usar ABLE → Enviar palpite\nTente a abilitação. Duas vacas e nenhum touro significam que duas de suas cartas ocorrem em outro lugar na resposta.",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Jogador 2\nTente DEAR. O A e E se moveram, e quatro touros confirmam a palavra exata. O segundo jogador ganha."
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "Jogador 2\nTente DEAL. Três touros indicam três letras nas posições certas. Troque uma letra para testar a posição que falta.",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "Jogador 1\nA resposta DEAR coincidirá exatamente com a solução oculta. O jogador 1 vencerá."
       },
       "client_strings": {
         "your_turn": "Sua vez",
@@ -2946,7 +2952,8 @@
         "Type a guess and read the bulls and cows to corner the secret code.": "输入猜测，阅读公牛和母牛，逐步锁定秘密密码。",
         "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "把所有四封秘密信件都按顺序找公牛是精确的火柴 牛是正确字母 在不同的位置。",
         "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "玩家 1 · 使用 ABLE → 提交猜词\n试试可以。两头牛和两只牛 都表示两封信 发生在答案的其他地方",
-        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "玩家 2\n试试亲爱的。A和E已经移动了 四头公牛证实了准确的字眼第二个球员赢了"
+        "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains.": "玩家 2\n试猜DEAL。三个公牛表示已有三个字母的位置正确，下一次只需换一个字母来测试剩下的位置。",
+        "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win.": "玩家 1\n答案DEAR将与隐藏的目标完全吻合。 玩家1将获胜。"
       },
       "client_strings": {
         "your_turn": "轮到你了",
@@ -2982,8 +2989,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.",
-        "move": null
+        "text": "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions."
       },
       {
         "text": "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.",
@@ -2992,10 +2998,16 @@
         }
       },
       {
-        "text": "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.",
+        "move": {
+          "guess": "DEAL"
+        },
+        "text": "Player 2\nTry DEAL. Three bulls mean three letters are now in the right positions. Change one letter to test which position remains."
+      },
+      {
         "move": {
           "guess": "DEAR"
-        }
+        },
+        "text": "Player 1\nThe answer DEAR will match the hidden target exactly. Player 1 will win."
       }
     ]
   }

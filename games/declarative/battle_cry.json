@@ -1825,7 +1825,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "إبقاء الجيش أقوى على متن الطائرة. مقارنة الأرقام على وحدات قبل الانتقال إلى مربع العدو.",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "اللاعب 1 · اختر A3 في A1 → انتقل إلى A2\nتقدم وحدة مربع واحد على طول الملف المفتوح للاقتراب من القوة المعارضة.",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "اللاعب 2 · اختر B3 في A4 → انتقل إلى A3\nالوحدة المعارضة تدخل في نفس الملف. تواجه الوحدتان بعضهما البعض الآن.",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "اللاعب 1 · اختر A3 في A2 → هاجم A3: تسقط الوحدتان\nانتقل إلى المربع المحتل لحل القتال. إزالة نقاط القوة المتساوية كلا الوحدتين ، في حين أن وحدة أقوى البقاء على قيد الحياة."
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "اللاعب 1 · اختر A3 في A2 → هاجم A3: تسقط الوحدتان\nانتقل إلى المربع المحتل لحل القتال. إزالة نقاط القوة المتساوية كلا الوحدتين ، في حين أن وحدة أقوى البقاء على قيد الحياة.",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "اللاعب 2 · اختر B2 في B4 → هاجم B3: تسقط الوحدتان\nللوحدتين الأخيرتين قوة متساوية. ستُرفعان كلتاهما ويخلو اللوح. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "over_none": "انتهت المباراة.",
@@ -1873,7 +1874,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Die stärkere Armee auf dem Brett halten. Vergleichen Sie die Zahlen auf Einheiten, bevor Sie in ein feindliches Quadrat.",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "Spieler 1 · A3 auf A1 wählen → Nach A2 ziehen\nVorrücken einer Einheit ein Quadrat entlang der offenen Datei, um die gegnerische Kraft zu nähern.",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "Spieler 2 · B3 auf A4 wählen → Nach A3 ziehen\nDie gegnerische Einheit tritt in die gleiche Datei. Die beiden Einheiten stehen jetzt einander gegenüber.",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Spieler 1 · A3 auf A2 wählen → A3 angreifen: Beide Einheiten fallen\nBewegen Sie sich in das besetzte Quadrat, um Kampf zu lösen. Gleiche Stärken entfernen beide Einheiten, während eine stärkere Einheit überlebt."
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Spieler 1 · A3 auf A2 wählen → A3 angreifen: Beide Einheiten fallen\nBewegen Sie sich in das besetzte Quadrat, um Kampf zu lösen. Gleiche Stärken entfernen beide Einheiten, während eine stärkere Einheit überlebt.",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "Spieler 2 · B2 auf B4 wählen → B3 angreifen: Beide Einheiten fallen\nDie letzten beiden Einheiten sind gleich stark. Beide werden entfernt und das Brett bleibt leer. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "over_none": "Die Partie ist beendet.",
@@ -1921,7 +1923,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Mantenga el ejército más fuerte en el tablero. Compare los números en las unidades antes de moverse a un cuadrado enemigo.",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "Jugador 1 · Elige A3 en A1 → Mover a A2\nAvanzar una unidad un cuadrado a lo largo del archivo abierto para acercarse a la fuerza contraria.",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "Jugador 2 · Elige B3 en A4 → Mover a A3\nLa unidad contraria entra en el mismo archivo. Las dos unidades ahora se enfrentan.",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Jugador 1 · Elige A3 en A2 → Atacar A3: caen ambas unidades\nMuevase a la plaza ocupada para resolver el combate. Las fuerzas iguales eliminan ambas unidades, mientras que una unidad más fuerte sobrevive."
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Jugador 1 · Elige A3 en A2 → Atacar A3: caen ambas unidades\nMuevase a la plaza ocupada para resolver el combate. Las fuerzas iguales eliminan ambas unidades, mientras que una unidad más fuerte sobrevive.",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "Jugador 2 · Elige B2 en B4 → Atacar B3: caen ambas unidades\nLas dos últimas unidades tienen la misma fuerza. Ambas se retirarán y el tablero quedará vacío. La partida terminará en empate."
       },
       "client_strings": {
         "over_none": "La partida terminó.",
@@ -1969,7 +1972,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Gardez l'armée plus forte sur le tableau. Comparez les nombres sur les unités avant de vous déplacer dans un carré ennemi.",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "Joueur 1 · Choisir A3 en A1 → Aller en A2\nAvancer une unité un carré le long du fichier ouvert pour approcher la force adverse.",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "Joueur 2 · Choisir B3 en A4 → Aller en A3\nL'unité adverse entre dans le même fichier. Les deux unités se font maintenant face.",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Joueur 1 · Choisir A3 en A2 → Attaquer A3 : les deux unités tombent\nDéplacez-vous dans la place occupée pour résoudre le combat. Les forces égales éliminent les deux unités, tandis qu'une unité plus forte survit."
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Joueur 1 · Choisir A3 en A2 → Attaquer A3 : les deux unités tombent\nDéplacez-vous dans la place occupée pour résoudre le combat. Les forces égales éliminent les deux unités, tandis qu'une unité plus forte survit.",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "Joueur 2 · Choisir B2 en B4 → Attaquer B3 : les deux unités tombent\nLes deux dernières unités sont de même force. Elles seront retirées et le plateau sera vide. La partie se terminera par un match nul."
       },
       "client_strings": {
         "over_none": "La partie est terminée.",
@@ -2017,7 +2021,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "जहाज पर मजबूत सेना रखें। एक दुश्मन वर्ग में जाने से पहले इकाइयों पर संख्याओं की तुलना करें।",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "खिलाड़ी 1 · A1 पर A3 चुनें → A2 पर जाएँ\nविपरीत बल के करीब पहुंचने के लिए खुले फ़ाइल के साथ एक इकाई एक वर्ग आगे बढ़ें।",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "खिलाड़ी 2 · A4 पर B3 चुनें → A3 पर जाएँ\nविपरीत इकाई एक ही फ़ाइल में कदम उठाती है। अब दोनों दल एक-दूसरे का सामना कर रहे हैं।",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "खिलाड़ी 1 · A2 पर A3 चुनें → A3 पर हमला: दोनों इकाइयाँ हटेंगी\nलड़ाई को हल करने के लिए कब्जे वाले मैदान में जाने के लिए। समान ताकतें दोनों इकाइयों को हटाती हैं, जबकि एक मजबूत इकाई जीवित रहती है।"
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "खिलाड़ी 1 · A2 पर A3 चुनें → A3 पर हमला: दोनों इकाइयाँ हटेंगी\nलड़ाई को हल करने के लिए कब्जे वाले मैदान में जाने के लिए। समान ताकतें दोनों इकाइयों को हटाती हैं, जबकि एक मजबूत इकाई जीवित रहती है।",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "खिलाड़ी 2 · B4 पर B2 चुनें → B3 पर हमला: दोनों इकाइयाँ हटेंगी\nआखिरी दोनों इकाइयों की ताकत बराबर है। दोनों हटेंगी और बोर्ड खाली हो जाएगा। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "over_none": "खेल समाप्त हो गया।",
@@ -2065,7 +2070,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Mantenha o exército mais forte no tabuleiro. Compare os números em unidades antes de se mover para um quadrado inimigo.",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "Jogador 1 · Escolher A3 em A1 → Mover para A2\nAvance uma unidade um quadrado ao longo do arquivo aberto para se aproximar da força oposta.",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "Jogador 2 · Escolher B3 em A4 → Mover para A3\nA unidade oposta passa para o mesmo arquivo. As duas unidades agora se enfrentam.",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Jogador 1 · Escolher A3 em A2 → Atacar A3: as duas unidades caem\nMova para o quadrado ocupado para resolver o combate. Forças iguais removam ambas as unidades, enquanto uma unidade mais forte sobrevive."
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Jogador 1 · Escolher A3 em A2 → Atacar A3: as duas unidades caem\nMova para o quadrado ocupado para resolver o combate. Forças iguais removam ambas as unidades, enquanto uma unidade mais forte sobrevive.",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "Jogador 2 · Escolher B2 em B4 → Atacar B3: as duas unidades caem\nAs duas últimas unidades têm a mesma força. Ambas serão retiradas e o tabuleiro ficará vazio. A partida terminará empatada."
       },
       "client_strings": {
         "over_none": "A partida terminou.",
@@ -2113,7 +2119,8 @@
         "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "保持更强大的军队在董事会上。移动到敌国广场之前比较单位的数字 。",
         "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.": "玩家 1 · 选择 A1 的 A3 → 移动到 A2\n沿着开放文件 向对方部队前进",
         "Player 2 · Select B3 at A4 → Move to A3\nThe opposing unit steps into the same file. The two units now face each other.": "玩家 2 · 选择 A4 的 B3 → 移动到 A3\n对方部队进入同一档案两支部队现在正对着彼此",
-        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "玩家 1 · 选择 A2 的 A3 → 攻击 A3：双方单位同归于尽\n移动到被占领广场解决战斗。同等优势消除了两个单位,而一个更强大的单位生存下来。"
+        "Player 1 · Select A3 at A2 → Attack A3: both units fall\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "玩家 1 · 选择 A2 的 A3 → 攻击 A3：双方单位同归于尽\n移动到被占领广场解决战斗。同等优势消除了两个单位,而一个更强大的单位生存下来。",
+        "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw.": "玩家 2 · 选择 B4 的 B2 → 攻击 B3：双方单位同归于尽\n最后两个单位实力相同。它们将同归于尽，棋盘上不再有任何单位。 这局将以平局结束。"
       },
       "client_strings": {
         "over_none": "比赛已结束。",
@@ -2155,8 +2162,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.",
-        "move": null
+        "text": "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square."
       },
       {
         "text": "Player 1 · Select A3 at A1 → Move to A2\nAdvance a unit one square along the open file to approach the opposing force.",
@@ -2178,6 +2184,61 @@
           "from": 10,
           "to": 5
         }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6
+        },
+        "text": "Player 2 · Select B2 at B4 → Attack B3: both units fall\nThe last two units have equal strength. Both will be removed, leaving the board empty. The game will end in a draw."
       }
     ]
   }

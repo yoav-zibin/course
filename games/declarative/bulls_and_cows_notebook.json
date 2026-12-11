@@ -1623,7 +1623,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "اللاعب 1. أربعة أرقام مميزة تحدد اللغز. ترتيبهم مهم ، وقد يأتي الصفر أولاً.",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "اللاعب 2. يبقى الرمز الثاني خاصًا أيضًا. يتم تصنيف التخمينات بشكل منفصل ضد رمز الخصم.",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "اللاعب 1 · استخدم التخمين المقترح → أرسل التخمين. الثور رقم صحيح في مكانه، والبقرة رقم صحيح في مكان آخر.",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · استخدم التخمين المقترح → أرسل التخمين. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة."
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · استخدم التخمين المقترح → أرسل التخمين. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة.",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "تخمين 1456 لاختبار ترتيب جديد. استخدام الثيران لتحديد المواقف الدقيقة والأبقار للاحتفاظ بالأرقام في المواقف الأخرى.",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "حاول 0124. أربعة مواقف مطابقة سوف تحل التعليمات البرمجية على الفور. لاعب 2 سيفوز."
       },
       "client_strings": {
         "attempts": "{count} تخمينات",
@@ -1715,7 +1717,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "Spieler 1. Vier verschiedene Ziffern definieren das Puzzle. Ihre Reihenfolge zählt, und eine Null kann zuerst kommen.",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "Spieler 2. Der zweite Code bleibt auch privat. Schätzungen werden separat gegen den Gegner gewertet.",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "Spieler 1 · Vorschlag verwenden → Tipp abgeben. Bulle: richtige Ziffer, richtiger Platz. Kuh: richtige Ziffer, falscher Platz.",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Vorschlag verwenden → Tipp abgeben. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten."
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Vorschlag verwenden → Tipp abgeben. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten.",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "Erraten Sie 1456, um eine neue Anordnung zu testen. Verwenden Sie die Bullen, um genaue Positionen zu identifizieren und die Kühe, um Ziffern in anderen Positionen zu behalten.",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "Versuchen Sie 0124. Vier passende Positionen lösen den Code sofort. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "attempts": "{count} Versuche",
@@ -1807,7 +1811,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "Jugador 1. Cuatro dígitos distintos definen el rompecabezas. Su orden importa, y un cero puede venir primero.",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "Jugador 2. El segundo código se mantiene privado también. Supongo que se clasifican por separado en contra del código del oponente.",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "Jugador 1 · Usar sugerencia → Enviar intento. Toro: dígito y lugar correctos. Vaca: dígito correcto en otro lugar.",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Usar sugerencia → Enviar intento. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles."
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Usar sugerencia → Enviar intento. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles.",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "Adivina 1456 para probar un nuevo arreglo. Utilice los toros para identificar posiciones exactas y las vacas para retener dígitos en otras posiciones.",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "Prueba 0124. Cuatro posiciones iguales resolverán el código inmediatamente. Jugador 2 ganará."
       },
       "client_strings": {
         "attempts": "{count} intentos",
@@ -1899,7 +1905,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "Joueur 1. Quatre chiffres distincts définissent le puzzle. Leur ordre compte, et un zéro peut venir en premier.",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "Joueur 2. Le second code reste privé aussi. Les estimations sont notées séparément contre le code adverse.",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "Joueur 1 · Utiliser la suggestion → Valider l’essai. Taureau : bon chiffre, bonne place. Vache : bon chiffre, mauvaise place.",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Utiliser la suggestion → Valider l’essai. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles."
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Utiliser la suggestion → Valider l’essai. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles.",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "Utilisez les taureaux pour identifier les positions exactes et les vaches pour retenir les chiffres dans d'autres positions.",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "Essayez 0124. Quatre positions correspondantes résoudront le code immédiatement. Le joueur 2 gagnera."
       },
       "client_strings": {
         "attempts": "{count} essais",
@@ -1991,7 +1999,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "खिलाड़ी 1. चार अलग - अलग अंक पहेली को परिभाषित करते हैं ।",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "खिलाड़ी 2. दूसरा कोड निजी भी रहता है ।",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "खिलाड़ी 1 · सुझाव इस्तेमाल करें → अनुमान भेजें. बैल: सही अंक, सही स्थान। गाय: सही अंक, गलत स्थान।",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · सुझाव इस्तेमाल करें → अनुमान भेजें. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।"
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · सुझाव इस्तेमाल करें → अनुमान भेजें. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "156 का पता लगाने के लिए एक नया इंतज़ाम का अंदाजा लगाइए. बैल का प्रयोग सही पदों और गायों को अन्य पदों पर रखने के लिए करें.",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "0124 कोशिश करें. चार मेल खाने वाले स्थिति सही कोड को हल कर लेगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "attempts": "{count} अनुमान",
@@ -2083,7 +2093,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "Jogador 1. Quatro dígitos distintos definem o quebra-cabeça. Sua ordem importa, e um zero pode vir primeiro.",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "Jogador 2. O segundo código permanece privado também. As suposições são classificadas separadamente contra o código do adversário.",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "Jogador 1 · Usar sugestão → Enviar tentativa. Touro: dígito e lugar certos. Vaca: dígito certo noutro lugar.",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Usar sugestão → Enviar tentativa. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis."
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Usar sugestão → Enviar tentativa. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis.",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "Suponho que 1456 teste um novo arranjo. Use os touros para identificar posições exatas e as vacas para reter dígitos em outras posições.",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "Tente 0124. Quatro posições correspondentes resolverão o código imediatamente. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "attempts": "{count} tentativas",
@@ -2175,7 +2187,9 @@
         "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.": "玩家 1. 四个不同的位数定义谜题。 它们的顺序要紧, 可能第一个是零。",
         "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.": "玩家 2. 第二个代码也保持私人身份。 猜数与对手代码分开划分。 与对手代码不同,他们可以选择不同的代码。",
         "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.": "玩家 1 · 使用猜测建议 → 提交猜测. 公牛：数字与位置均正确。母牛：数字正确但位置错误。",
-        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 使用猜测建议 → 提交猜测. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。"
+        "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 使用猜测建议 → 提交猜测. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。",
+        "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions.": "假设1456年测试新安排。 使用牛来识别准确位置, 牛来保留其他位置的位数 。",
+        "Try 0124. Four matching positions will solve the code immediately. Player 2 will win.": "试一下0124,四个匹配的位置 就能马上解开代码,二号球员会赢"
       },
       "client_strings": {
         "attempts": "{count}次猜测",
@@ -2394,32 +2408,46 @@
         "text": "A complete two-player secret-code duel: choose four unique digits, follow every clue and be first to four bulls."
       },
       {
-        "text": "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first.",
         "move": {
           "type": "secret",
           "code": "0124"
-        }
+        },
+        "text": "Player 1. Four distinct digits define the puzzle. Their order matters, and a zero may come first."
       },
       {
-        "text": "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code.",
         "move": {
           "type": "secret",
           "code": "2697"
-        }
+        },
+        "text": "Player 2. The second code stays private too. Guesses are graded separately against the opponent’s code."
       },
       {
-        "text": "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place.",
         "move": {
           "type": "guess",
           "code": "0123"
-        }
+        },
+        "text": "Player 1 · Use suggested guess → Submit guess. A bull is right digit, right place. A cow is right digit, wrong place."
       },
       {
-        "text": "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.",
         "move": {
           "type": "guess",
           "code": "0123"
-        }
+        },
+        "text": "Player 2 · Use suggested guess → Submit guess. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both."
+      },
+      {
+        "move": {
+          "type": "guess",
+          "code": "1456"
+        },
+        "text": "Guess 1456 to test a new arrangement. Use the bulls to identify exact positions and the cows to retain digits in other positions."
+      },
+      {
+        "move": {
+          "type": "guess",
+          "code": "0124"
+        },
+        "text": "Try 0124. Four matching positions will solve the code immediately. Player 2 will win."
       }
     ]
   }

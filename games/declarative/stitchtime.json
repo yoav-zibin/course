@@ -9981,7 +9981,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "تغطية لحاف الخاص بك وكسب الأزرار. الساحات الفارغة نقطة التكلفة في النهاية.",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "اللاعب 1 · اختر هذه الرقعة: 1 أزرار، وقت 4، دخل +1 → ضع الرقعة\nشراء التصحيح الذي يضيف دخل واحد. تكلفته الزمنية تحرك اللاعب على طول المسار الزمني.",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "اللاعب 2\nضع رقعة أخرى بإحكام على النسيج الموجود. يمكن أن تصبح الفجوات مكلفة إذا لم تتمكن الأشكال اللاحقة من ملئها.",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "اللاعب 2 · اختر هذه الرقعة: 3 أزرار، وقت 2، دخل +1 → ضع الرقعة\nشراء التصحيح مع تكلفة الوقت صغيرة والمزيد من الدخل. السعر والوقت والشكل كلها تؤثر على قيمته."
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "اللاعب 2 · اختر هذه الرقعة: 3 أزرار، وقت 2، دخل +1 → ضع الرقعة\nشراء التصحيح مع تكلفة الوقت صغيرة والمزيد من الدخل. السعر والوقت والشكل كلها تؤثر على قيمته.",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "اللاعب 2 · تقدّم بعد خصمك مقابل 2 أزرار\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 8 / 32 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "title": "غرزة ووقت",
@@ -10047,7 +10048,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "Bedecken Sie Ihre Steppdecke und verdienen Sie Schaltflächen. Leere Quadrate Kostenpunkte am Ende.",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "Spieler 1 · Diesen Flicken wählen: 1 Knöpfe, 4 Zeit, +1 Einkommen → Flicken legen\nKaufen Sie einen Patch, der ein Einkommen hinzufügt. Seine Zeitkosten bewegt den Spieler entlang der Zeitstrecke.",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "Spieler 2\nPassen Sie ein weiteres Pflaster fest an den vorhandenen Stoff. Lücken können teuer werden, wenn spätere Formen sie nicht füllen können.",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Spieler 2 · Diesen Flicken wählen: 3 Knöpfe, 2 Zeit, +1 Einkommen → Flicken legen\nKaufen Sie den Patch mit einer kleinen Zeitkosten und mehr Einkommen. Preis, Zeit und Form beeinflussen alle seinen Wert."
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Spieler 2 · Diesen Flicken wählen: 3 Knöpfe, 2 Zeit, +1 Einkommen → Flicken legen\nKaufen Sie den Patch mit einer kleinen Zeitkosten und mehr Einkommen. Preis, Zeit und Form beeinflussen alle seinen Wert.",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "Spieler 2 · Am Gegner vorbei für 2 Knöpfe\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 8 / 32 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Stich & Zeit",
@@ -10113,7 +10115,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "Cubra su edredón y gane botones. Los cuadrados vacíos cuestan puntos al final.",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "Jugador 1 · Elegir este parche: 1 botones, 4 de tiempo, +1 de ingresos → Colocar parche\nCompra un parche que añada un ingreso. Su costo de tiempo mueve al jugador a lo largo de la pista de tiempo.",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "Jugador 2\nColocar otro parche firmemente contra la tela existente. Las brechas pueden ser costosas si las formas posteriores no pueden llenarlas.",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Jugador 2 · Elegir este parche: 3 botones, 2 de tiempo, +1 de ingresos → Colocar parche\nCompra el parche con un pequeño costo de tiempo y más ingresos. Precio, tiempo y forma todos afectan su valor."
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Jugador 2 · Elegir este parche: 3 botones, 2 de tiempo, +1 de ingresos → Colocar parche\nCompra el parche con un pequeño costo de tiempo y más ingresos. Precio, tiempo y forma todos afectan su valor.",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "Jugador 2 · Avanzar más allá de tu rival por 2 botones\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 8 / 32, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "title": "Puntada y Tiempo",
@@ -10179,7 +10182,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "Couvrez votre courtepointe et gagnez des boutons. Les carrés vides coûtent des points à la fin.",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "Joueur 1 · Choisir cette pièce : 1 boutons, 4 de temps, +1 de revenu → Poser la pièce\nAchetez un patch qui ajoute un revenu. Son coût de temps déplace le joueur sur la piste temporelle.",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "Joueur 2\nAdapter un autre patch étroitement contre le tissu existant. Les gaps peuvent devenir coûteux si les formes ultérieures ne peuvent pas les remplir.",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Joueur 2 · Choisir cette pièce : 3 boutons, 2 de temps, +1 de revenu → Poser la pièce\nAchetez le patch avec un petit coût de temps et plus de revenus. Le prix, le temps et la forme affectent tous sa valeur."
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Joueur 2 · Choisir cette pièce : 3 boutons, 2 de temps, +1 de revenu → Poser la pièce\nAchetez le patch avec un petit coût de temps et plus de revenus. Le prix, le temps et la forme affectent tous sa valeur.",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "Joueur 2 · Avancer devant votre rival pour 2 boutons\nCe coup déclenchera le décompte final. Les scores finaux seront de 8 / 32, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "title": "Point & Temps",
@@ -10245,7 +10249,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "अपने कवर को कवर करें और बटन कमाएं। अंत में खाली वर्ग लागत बिंदु।",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "खिलाड़ी 1 · यह पैबंद चुनें: 1 बटन, 4 समय, +1 आय → पैबंद रखें\nएक पैच खरीदें जो एक आय जोड़ता है। इसके समय की लागत खिलाड़ी को समय ट्रैक के साथ स्थानांतरित करती है।",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "खिलाड़ी 2\nएक और पैच को मौजूदा कपड़े के विपरीत ठोस रूप से फिट करें। अंतराल महंगे हो सकते हैं यदि बाद के आकार उन्हें भर नहीं सकते हैं।",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "खिलाड़ी 2 · यह पैबंद चुनें: 3 बटन, 2 समय, +1 आय → पैबंद रखें\nएक छोटे समय की लागत और अधिक आय के साथ पैच खरीदें। मूल्य, समय और आकार सभी इसके मूल्य को प्रभावित करते हैं।"
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "खिलाड़ी 2 · यह पैबंद चुनें: 3 बटन, 2 समय, +1 आय → पैबंद रखें\nएक छोटे समय की लागत और अधिक आय के साथ पैच खरीदें। मूल्य, समय और आकार सभी इसके मूल्य को प्रभावित करते हैं।",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "खिलाड़ी 2 · विरोधी से आगे बढ़ें, 2 बटन लें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 8 / 32 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "टाँका और समय",
@@ -10311,7 +10316,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "Cubra a colcha e ganhe botões. quadrados vazios custam pontos no final.",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "Jogador 1 · Escolher este retalho: 1 botões, 4 de tempo, +1 de renda → Colocar retalho\nCompre um patch que adiciona uma renda. Seu custo de tempo move o jogador ao longo da faixa de tempo.",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "Jogador 2\nEncaixe outro patch firmemente contra o tecido existente. Gaps pode tornar-se caro se formas posteriores não podem preenchê-los.",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Jogador 2 · Escolher este retalho: 3 botões, 2 de tempo, +1 de renda → Colocar retalho\nCompre o patch com um pequeno custo de tempo e mais renda. Preço, tempo e forma todos afetam seu valor."
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "Jogador 2 · Escolher este retalho: 3 botões, 2 de tempo, +1 de renda → Colocar retalho\nCompre o patch com um pequeno custo de tempo e mais renda. Preço, tempo e forma todos afetam seu valor.",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "Jogador 2 · Avançar além do rival por 2 botões\nEsta jogada dará início à contagem final. Os placares finais serão 8 / 32, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "title": "Ponto & Tempo",
@@ -10377,7 +10383,8 @@
         "Cover your quilt and earn buttons. Empty squares cost points at the end.": "盖上你的被子和挣钱按钮。 结尾处的空方形成本点 。",
         "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.": "玩家 1 · 选择这块补丁：1 纽扣，时间 4，收入 +1 → 放置补丁\n购买一个补丁,增加一个收入。它的时间成本会让玩家沿着时间轨迹移动。",
         "Player 2\nFit another patch tightly against the existing fabric. Gaps can become costly if later shapes cannot fill them.": "玩家 2\n与现有结构紧密相对的另外一块缝隙。 如果后形状无法填补,差距就会变得昂贵。",
-        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "玩家 2 · 选择这块补丁：3 纽扣，时间 2，收入 +1 → 放置补丁\n购买时费小且收入高的补丁。价格、时间和形状都影响其价值。"
+        "Player 2 · Choose this patch: 3 buttons, 2 time, +1 income → Place patch\nBuy the patch with a small time cost and more income. Price, time and shape all affect its value.": "玩家 2 · 选择这块补丁：3 纽扣，时间 2，收入 +1 → 放置补丁\n购买时费小且收入高的补丁。价格、时间和形状都影响其价值。",
+        "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win.": "玩家 2 · 越过对手，获得 2 颗纽扣\n这一步将触发最终计分。 按座位顺序，最终得分将为8 / 32。 玩家2将获胜。"
       },
       "client_strings": {
         "title": "针线与时光",
@@ -10437,8 +10444,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Cover your quilt and earn buttons. Empty squares cost points at the end.",
-        "move": null
+        "text": "Cover your quilt and earn buttons. Empty squares cost points at the end."
       },
       {
         "text": "Player 1 · Choose this patch: 1 buttons, 4 time, +1 income → Place patch\nBuy a patch that adds one income. Its time cost moves the player along the time track.",
@@ -10466,6 +10472,274 @@
           "x": 0,
           "y": 3
         }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 5,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 0,
+          "x": 0,
+          "y": 4
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "buy": 2,
+          "o": 0,
+          "x": 0,
+          "y": 5
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 7,
+          "x": 5,
+          "y": 0
+        }
+      },
+      {
+        "move": {
+          "buy": 2,
+          "o": 1,
+          "x": 2,
+          "y": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 1,
+          "x": 7,
+          "y": 1
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "leather": 54
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 0,
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 0,
+          "x": 7,
+          "y": 4
+        }
+      },
+      {
+        "move": {
+          "leather": 62
+        }
+      },
+      {
+        "move": {
+          "buy": 2,
+          "o": 2,
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 2,
+          "x": 6,
+          "y": 5
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 1,
+          "x": 0,
+          "y": 6
+        }
+      },
+      {
+        "move": {
+          "leather": 39
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 3,
+          "x": 7,
+          "y": 2
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 1,
+          "x": 6,
+          "y": 4
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 1,
+          "x": 6,
+          "y": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 1,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "move": {
+          "buy": 2,
+          "o": 0,
+          "x": 2,
+          "y": 3
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 0,
+          "x": 3,
+          "y": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 0,
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "move": {
+          "leather": 47
+        }
+      },
+      {
+        "move": {
+          "buy": 0,
+          "o": 2,
+          "x": 4,
+          "y": 1
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 0,
+          "x": 6,
+          "y": 1
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 1,
+          "x": 4,
+          "y": 3
+        }
+      },
+      {
+        "move": {
+          "leather": 23
+        }
+      },
+      {
+        "move": {
+          "buy": 1,
+          "o": 5,
+          "x": 0,
+          "y": 7
+        }
+      },
+      {
+        "move": {
+          "buy": 2,
+          "o": 3,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "move": {
+          "buy": 2,
+          "o": 4,
+          "x": 5,
+          "y": 3
+        }
+      },
+      {
+        "move": {
+          "advance": true
+        },
+        "text": "Player 2 · Advance past your rival for 2 buttons\nThis play will trigger final scoring. The final scores will be 8 / 32 in seat order. Player 2 will win."
       }
     ]
   }

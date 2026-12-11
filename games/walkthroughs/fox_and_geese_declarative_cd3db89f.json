@@ -30,63 +30,369 @@
         }
       },
       {
-        "text": "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.",
         "move": {
           "from": 23,
           "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 31
+        }
+      },
+      {
+        "text": "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.",
+        "move": {
+          "from": 27,
+          "to": 30
         }
       }
     ]
   },
   "tutorial_strings": {
-    "zh": {
+    "es": {
       "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
-      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "鹅先行动 向狐狸推进鹅肉 开始缩小逃跑路线",
-      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "狐狸踏入开放的空间 保持移动使羊群更难包围",
-      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "与第一只鹅相比,第二只鹅的进取率。两个邻居可以覆盖更多的路线,而不是一个孤立的鹅。",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "狐狸又离开,在再推一只鹅之前,先检查狐狸能否跳过它,然后降落到它后面"
-    },
-    "ar": {
-      "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
-      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "تحرك الأوز أولاً، تقدم بإوزة نحو الثعلب لتبدأ بتضييق طرق هروبها",
-      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "الثعلب يخطو إلى الفضاء المفتوح. البقاء على الهاتف المحمول يجعل من الصعب على القطيع أن يحيط به.",
-      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "أوزة ثانية تتقدم بجانب الأولى. يمكن لجارين تغطية طرق أكثر من أوزة معزولة واحدة.",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "الثعلب خطوات بعيدا مرة أخرى. قبل دفع أوزة أخرى ، تحقق مما إذا كان الثعلب يمكن أن يقفز ويهبط مباشرة وراء ذلك."
+      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "Los gansos se mueven primero. Avancen un ganso hacia el zorro para comenzar a estrechar sus rutas de escape.",
+      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "El zorro entra en el espacio abierto. Mantenerse móvil hace que sea más difícil para el rebaño rodearlo.",
+      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "Un segundo ganso avanza junto al primero. Dos vecinos pueden cubrir más rutas que un ganso aislado.",
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "Desliza este ganso en la apertura. Cerrará la última ruta de escape del zorro, ganando el partido para los gansos."
     },
     "fr": {
       "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
       "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "Les oies se déplacent d'abord. Avancez une oie vers le renard pour commencer à rétrécir ses voies d'évasion.",
       "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "Le renard entre dans l'espace libre. Rester mobile rend plus difficile pour le troupeau de l'entourer.",
       "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "Une seconde oie avance à côté de la première. Deux voisins peuvent couvrir plus de routes qu'une oie isolée.",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "Avant de faire avancer une autre oie, vérifiez si le renard pouvait sauter et atterrir immédiatement au-delà."
-    },
-    "hi": {
-      "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
-      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "भू - दृश्‍य - स्थान में, यह एक जाल है जो अपने बचाव के मार्ग को सकना शुरू करता है ।",
-      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "इसके अलावा, अगर हम मोबाइल पर काम करते हैं, तो हम अपनी ज़िंदगी में बदलाव कर सकते हैं ।",
-      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "एक और तरीका है, पहले के अलावा कई जगहों पर तरक्की करना ।",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "एक और तरह से आगे बढ़ने से पहले, जाँच कीजिए कि क्या कचरा उसे कूद सकता है और उसके पार ज़मीन को तुरंत कूद सकता है ।"
-    },
-    "pt": {
-      "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
-      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "Os gansos movem-se primeiro. Avancem um ganso em direção à raposa para começar a estreitar as suas rotas de fuga.",
-      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "A raposa entra no espaço aberto. Ficar móvel torna mais difícil para o rebanho rodeá-lo.",
-      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "Um segundo ganso avança ao lado do primeiro. Dois vizinhos podem cobrir mais rotas do que um ganso isolado.",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "Antes de avançar outro ganso, verifique se a raposa pode pulá-lo e pousar imediatamente além dele."
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "Glissez cette oie dans l'ouverture. Il fermera la dernière voie d'évasion du renard, gagnant le match pour les oies."
     },
     "de": {
       "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
       "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "Die Gänse bewegen sich zuerst. Vorrücken einer Gans auf den Fuchs, um zu beginnen, ihre Fluchtwege zu verengen.",
       "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "Der Fuchs tritt in den offenen Raum. Beweglich zu bleiben macht es schwieriger für die Herde, es zu umgeben.",
       "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "Eine zweite Gans geht neben der ersten. Zwei Nachbarn können mehr Routen als eine isolierte Gans befahren.",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "Bevor der Fuchs eine andere Gans vorrückt, sollte er überprüfen, ob er sie springen und sofort darüber landen kann."
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "Schieben Sie diese Gans in die Öffnung. Es wird die letzte Fluchtroute des Fuchses schließen, gewinnen das Spiel für die Gänse."
     },
-    "es": {
+    "pt": {
       "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
-      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "Los gansos se mueven primero. Avancen un ganso hacia el zorro para comenzar a estrechar sus rutas de escape.",
-      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "El zorro entra en el espacio abierto. Mantenerse móvil hace que sea más difícil para el rebaño rodearlo.",
-      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "Un segundo ganso avanza junto al primero. Dos vecinos pueden cubrir más rutas que un ganso aislado.",
-      "The fox steps away again. Before advancing another goose, check whether the fox could jump it and land immediately beyond it.": "El zorro se aleja de nuevo. Antes de avanzar otro ganso, compruebe si el zorro puede saltar y aterrizar inmediatamente más allá de él."
+      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "Os gansos movem-se primeiro. Avancem um ganso em direção à raposa para começar a estreitar as suas rotas de fuga.",
+      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "A raposa entra no espaço aberto. Ficar móvel torna mais difícil para o rebanho rodeá-lo.",
+      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "Um segundo ganso avança ao lado do primeiro. Dois vizinhos podem cobrir mais rotas do que um ganso isolado.",
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "Deslize este ganso para a abertura. Ele vai fechar a última rota de fuga raposa, ganhando o jogo para os gansos."
+    },
+    "zh": {
+      "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
+      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "鹅先行动 向狐狸推进鹅肉 开始缩小逃跑路线",
+      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "狐狸踏入开放的空间 保持移动使羊群更难包围",
+      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "与第一只鹅相比,第二只鹅的进取率。两个邻居可以覆盖更多的路线,而不是一个孤立的鹅。",
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "将这只鹅滑入开场。 它将关闭狐狸最后的逃生路线,赢得鹅的比赛。"
+    },
+    "hi": {
+      "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
+      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "भू - दृश्‍य - स्थान में, यह एक जाल है जो अपने बचाव के मार्ग को सकना शुरू करता है ।",
+      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "इसके अलावा, अगर हम मोबाइल पर काम करते हैं, तो हम अपनी ज़िंदगी में बदलाव कर सकते हैं ।",
+      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "एक और तरीका है, पहले के अलावा कई जगहों पर तरक्की करना ।",
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "यह रद्दी को खोलने के लिए एक रास्ता होगा, गॉइई के लिए प्रतियोगिता जीतने का ।"
+    },
+    "ar": {
+      "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.": "The fox moves one orthogonal step or jumps over a goose to capture it. Geese move forward or sideways to trap the fox; the fox wins by capturing enough geese or the geese win by blocking it.",
+      "The geese move first. Advance a goose toward the fox to begin narrowing its escape routes.": "تحرك الأوز أولاً، تقدم بإوزة نحو الثعلب لتبدأ بتضييق طرق هروبها",
+      "The fox steps into open space. Staying mobile makes it harder for the flock to surround it.": "الثعلب يخطو إلى الفضاء المفتوح. البقاء على الهاتف المحمول يجعل من الصعب على القطيع أن يحيط به.",
+      "A second goose advances beside the first. Two neighbors can cover more routes than one isolated goose.": "أوزة ثانية تتقدم بجانب الأولى. يمكن لجارين تغطية طرق أكثر من أوزة معزولة واحدة.",
+      "Slide this goose into the opening. It will close the fox’s last escape route, winning the match for the geese.": "حرك هذه الأوزة في الافتتاح. وسوف تغلق طريق الهروب الثعلب الماضي، والفوز في المباراة للأوز."
     }
   }
 }

@@ -1113,7 +1113,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Nueve cajas comparten una cuadrícula de cuatro por cuatro puntos. Une dos puntos vecinos. Si cierras una caja, la ganas y vuelves a jugar.",
         "The most boxes wins.": "Nueve cajas comparten una cuadrícula de cuatro por cuatro puntos. Une dos puntos vecinos. Si cierras una caja, la ganas y vuelves a jugar.",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Jugador 1 · Lado vertical, fila 1, columna 1. Marca un lado compartido por dos cajas. Crea oportunidades potenciales de puntuación en el futuro por ambos lados.",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Jugador 2 · Lado vertical, fila 2, columna 1. Reclama otro borde y cuenta los lados abiertos. Dejando a un oponente el cuarto lado regala una caja y un giro extra."
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Jugador 2 · Lado vertical, fila 2, columna 1. Reclama otro borde y cuenta los lados abiertos. Dejando a un oponente el cuarto lado regala una caja y un giro extra.",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "Dibuja el borde vertical en la tercera fila y tercera columna. Marque las casillas vecinas antes de añadir un lado que podría dejar que el oponente cierre uno.",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "Dibuja el último borde. Las casillas restantes se reclamarán y el conteo final de cajas favorecerá al jugador 2. Jugador 2 ganará."
       },
       "client_strings": {
         "finished": "Terminado",
@@ -1137,7 +1139,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Neuf carrés partagent une grille de quatre points par quatre. Reliez deux points voisins. Fermer un carré le remporte et donne un autre tour.",
         "The most boxes wins.": "Neuf carrés partagent une grille de quatre points par quatre. Reliez deux points voisins. Fermer un carré le remporte et donne un autre tour.",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Joueur 1 · Côté vertical, ligne 1, colonne 1. Marquez un côté partagé par deux boîtes. Il crée des possibilités de notation futures potentielles des deux côtés.",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Joueur 2 · Côté vertical, ligne 2, colonne 1. Déclarez un autre bord et comptez les côtés ouverts. Laisser un adversaire le quatrième côté donne une boîte et un tour supplémentaire."
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Joueur 2 · Côté vertical, ligne 2, colonne 1. Déclarez un autre bord et comptez les côtés ouverts. Laisser un adversaire le quatrième côté donne une boîte et un tour supplémentaire.",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "Dessinez le bord vertical dans la troisième rangée et la troisième colonne. Cochez les cases voisines avant d'ajouter un côté qui pourrait laisser l'adversaire en fermer une.",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "Dessiner le dernier bord. Les autres cases seront réclamées et le nombre final de cases favorisera le joueur 2. Le joueur 2 gagnera."
       },
       "client_strings": {
         "finished": "Terminé",
@@ -1161,7 +1165,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Neun Kästchen teilen ein Gitter aus vier mal vier Punkten. Verbinde benachbarte Punkte. Ein geschlossenes Kästchen gibt einen Punkt und einen weiteren Zug.",
         "The most boxes wins.": "Neun Kästchen teilen ein Gitter aus vier mal vier Punkten. Verbinde benachbarte Punkte. Ein geschlossenes Kästchen gibt einen Punkt und einen weiteren Zug.",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Spieler 1 · Senkrechte Seite, Zeile 1, Spalte 1. Markieren Sie eine Seite geteilt durch zwei Boxen. Es schafft mögliche zukünftige Scoring-Möglichkeiten auf beiden Seiten.",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Spieler 2 · Senkrechte Seite, Zeile 2, Spalte 1. Beanspruchen Sie einen anderen Rand und zählen Sie die offenen Seiten. Hinter einem Gegner die vierte Seite gibt eine Box und eine zusätzliche Wendung."
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Spieler 2 · Senkrechte Seite, Zeile 2, Spalte 1. Beanspruchen Sie einen anderen Rand und zählen Sie die offenen Seiten. Hinter einem Gegner die vierte Seite gibt eine Box und eine zusätzliche Wendung.",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "Ziehen Sie die vertikale Kante in der dritten Reihe und der dritten Spalte. Überprüfen Sie die benachbarten Kästchen, bevor Sie eine Seite, die den Gegner schließen lassen könnte.",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "Ziehen Sie die letzte Kante. Die restlichen Boxen werden beansprucht und die letzte Box zählt wird für Spieler 2 bevorzugt. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "finished": "Beendet",
@@ -1185,7 +1191,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Nove quadrados dividem uma grade de quatro por quatro pontos. Ligue pontos vizinhos. Fechar um quadrado dá um ponto e outra jogada.",
         "The most boxes wins.": "Nove quadrados dividem uma grade de quatro por quatro pontos. Ligue pontos vizinhos. Fechar um quadrado dá um ponto e outra jogada.",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Jogador 1 · Lado vertical, linha 1, coluna 1. Marcar um lado compartilhado por duas caixas. Cria oportunidades futuras de pontuação em ambos os lados.",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Jogador 2 · Lado vertical, linha 2, coluna 1. Reclamar outra borda e contar os lados abertos. Deixando um oponente o quarto lado dá uma caixa e uma virada extra."
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Jogador 2 · Lado vertical, linha 2, coluna 1. Reclamar outra borda e contar os lados abertos. Deixando um oponente o quarto lado dá uma caixa e uma virada extra.",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "Desenhe a borda vertical na terceira linha e na terceira coluna. Verifique as caixas vizinhas antes de adicionar um lado que pode deixar o oponente fechar um.",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "Desenhe a última borda. As caixas restantes serão reivindicadas e a contagem final irá favorecer o jogador 2. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "finished": "Terminado",
@@ -1209,7 +1217,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "4×4 的点阵包含九个方格。连接相邻两点，封闭方格即可得分并再走一步。占格多者获胜。",
         "The most boxes wins.": "4×4 的点阵包含九个方格。连接相邻两点，封闭方格即可得分并再走一步。占格多者获胜。",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "玩家 1 · 竖边，第 1 行，第 1 列. 标记一面,两盒共有,为双方创造潜在的未来评分机会。",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "玩家 2 · 竖边，第 2 行，第 1 列. 要求另一边, 计数开阔的两边。 离开对手的第四边, 给对方一个盒子和额外的转折 。"
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "玩家 2 · 竖边，第 2 行，第 1 列. 要求另一边, 计数开阔的两边。 离开对手的第四边, 给对方一个盒子和额外的转折 。",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "在第三行和第三列中绘制垂直边缘。在添加一个让对手关闭一边的侧面之前,先检查邻近框 。",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "绘制最后边缘。 剩下的框将被标定, 最后的框数将会有利于玩家 2 。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "finished": "已结束",
@@ -1233,7 +1243,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "चार गुणा चार बिंदुओं में नौ खाने हैं। पड़ोसी बिंदु जोड़ें। खाना पूरा करने पर अंक और एक अतिरिक्त चाल मिलती है। सबसे अधिक खाने वाला जीतता है।",
         "The most boxes wins.": "सबसे अधिक खाने वाला जीतता है।",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "खिलाड़ी 1 · खड़ा किनारा, पंक्ति 1, स्तंभ 1. दोनों तरफ से मिलनेवाले अवसरों पर यह संभव भविष्य में होनेवाली कमी पैदा करता है ।",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "खिलाड़ी 2 · खड़ा किनारा, पंक्ति 2, स्तंभ 1. एक और किनारे की छोर को नाप कर गिन ले, चौथे तरफ का विरोधी एक बॉक्स और एक अतिरिक्त मोड़ देता है।"
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "खिलाड़ी 2 · खड़ा किनारा, पंक्ति 2, स्तंभ 1. एक और किनारे की छोर को नाप कर गिन ले, चौथे तरफ का विरोधी एक बॉक्स और एक अतिरिक्त मोड़ देता है।",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "तीसरे पंक्ति तथा तीसरे स्तम्भ में अनुलंब किनारा खींचें. विरोधी के पास जोड़ने से पहले पड़ोसी के बॉक्स जाँचें.",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "अंतिम किनारा ड्रा. बाकी बक्से का दावा किया जाएगा और अंतिम बॉक्स गिनती खिलाड़ी 2 का पक्ष लेगा."
       },
       "client_strings": {
         "finished": "समाप्त",
@@ -1257,7 +1269,9 @@
         "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "تتشارك تسعة مربعات شبكة من أربع في أربع نقاط. صِل نقطتين متجاورتين. يمنحك إغلاق مربع نقطة ودورًا آخر. يفوز من يغلق أكثر المربعات.",
         "The most boxes wins.": "يفوز من يغلق أكثر المربعات.",
         "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "اللاعب 1 · ضلع عمودي، الصف 1، العمود 1. ضع علامة على جانب مشترك بين صندوقين. يخلق فرص تسجيل مستقبلية محتملة على كلا الجانبين.",
-        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "اللاعب 2 · ضلع عمودي، الصف 2، العمود 1. المطالبة حافة أخرى وعد الجانبين مفتوحة. ترك الخصم الجانب الرابع يعطي بعيدا مربع ومنعطف إضافي."
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "اللاعب 2 · ضلع عمودي، الصف 2، العمود 1. المطالبة حافة أخرى وعد الجانبين مفتوحة. ترك الخصم الجانب الرابع يعطي بعيدا مربع ومنعطف إضافي.",
+        "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one.": "ارسم الحافة العمودية في الصف الثالث والعمود الثالث. تحقق من المربعات المجاورة قبل إضافة جانب قد يسمح للخصم بإغلاق واحد.",
+        "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win.": "ارسم الحافة الأخيرة. سيتم المطالبة بالمربعات المتبقية وسيفضل عدد المربعات النهائي اللاعب 2. سيفوز اللاعب 2."
       },
       "client_strings": {
         "finished": "انتهت",
@@ -1279,16 +1293,128 @@
         "text": "The most boxes wins."
       },
       {
-        "text": "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.",
         "move": {
           "edge": 12
+        },
+        "text": "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides."
+      },
+      {
+        "move": {
+          "edge": 16
+        },
+        "text": "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn."
+      },
+      {
+        "move": {
+          "edge": 22
+        },
+        "text": "Draw the vertical edge in the third row and third column. Check the neighboring boxes before adding a side that might let the opponent close one."
+      },
+      {
+        "move": {
+          "edge": 11
         }
       },
       {
-        "text": "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.",
         "move": {
-          "edge": 16
+          "edge": 9
         }
+      },
+      {
+        "move": {
+          "edge": 15
+        }
+      },
+      {
+        "move": {
+          "edge": 19
+        }
+      },
+      {
+        "move": {
+          "edge": 10
+        }
+      },
+      {
+        "move": {
+          "edge": 5
+        }
+      },
+      {
+        "move": {
+          "edge": 4
+        }
+      },
+      {
+        "move": {
+          "edge": 1
+        }
+      },
+      {
+        "move": {
+          "edge": 20
+        }
+      },
+      {
+        "move": {
+          "edge": 0
+        }
+      },
+      {
+        "move": {
+          "edge": 17
+        }
+      },
+      {
+        "move": {
+          "edge": 2
+        }
+      },
+      {
+        "move": {
+          "edge": 14
+        }
+      },
+      {
+        "move": {
+          "edge": 13
+        }
+      },
+      {
+        "move": {
+          "edge": 3
+        }
+      },
+      {
+        "move": {
+          "edge": 6
+        }
+      },
+      {
+        "move": {
+          "edge": 21
+        }
+      },
+      {
+        "move": {
+          "edge": 7
+        }
+      },
+      {
+        "move": {
+          "edge": 18
+        }
+      },
+      {
+        "move": {
+          "edge": 8
+        }
+      },
+      {
+        "move": {
+          "edge": 23
+        },
+        "text": "Draw the last edge. The remaining boxes will be claimed and the final box count will favor Player 2. Player 2 will win."
       }
     ]
   }

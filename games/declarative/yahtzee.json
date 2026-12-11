@@ -2198,7 +2198,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "Llenar la tarjeta de puntuación con la mayoría de los puntos. Cada categoría puede ser anotada una sola vez.",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Jugador 1 · Lanza\nTira los cinco dados antes de elegir qué caras guardar.",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Jugador 1 · Conservar dado 2 con 1 → Conservar dado 4 con 1 → Volver a tirar\nSostenga los dos y reroll los otros. Mantener un par da a los dados restantes la oportunidad de completar una casa llena.",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Jugador 1 · Anotar 25 en Full\nMarca la casa llena por veinticinco. Esa categoría se utiliza ahora, por lo que los rollos posteriores necesitan una casa diferente."
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Jugador 1 · Anotar 25 en Full\nMarca la casa llena por veinticinco. Esa categoría se utiliza ahora, por lo que los rollos posteriores necesitan una casa diferente.",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "Jugador 2 · Anotar 2 en Unos\nEsta jugada dará paso al recuento final. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2259,7 +2260,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "Remplissez la carte de pointage avec le plus de points. Chaque catégorie ne peut être notée qu'une seule fois.",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Joueur 1 · Lancer\nRoulez les cinq dés avant de choisir les visages à conserver.",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Joueur 1 · Garder le dé 2 indiquant 1 → Garder le dé 4 indiquant 1 → Relancer\nTenez les deux et reroulez les autres. Garder une paire donne aux dés restants une chance de compléter une maison complète.",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Joueur 1 · Inscrire 25 dans Full\nNoter la maison complète pour vingt-cinq. Cette catégorie est maintenant utilisée, donc les rouleaux plus tard ont besoin d'une maison différente."
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Joueur 1 · Inscrire 25 dans Full\nNoter la maison complète pour vingt-cinq. Cette catégorie est maintenant utilisée, donc les rouleaux plus tard ont besoin d'une maison différente.",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "Joueur 2 · Inscrire 2 dans As\nCe coup déclenchera le décompte final. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2320,7 +2322,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "Füllen Sie die Scorecard mit den meisten Punkten. Jede Kategorie kann nur einmal gewertet werden.",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Spieler 1 · Würfeln\nRollen Sie alle fünf Würfel, bevor Sie wählen, welche Gesichter zu halten.",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Spieler 1 · Würfel 2 mit 1 behalten → Würfel 4 mit 1 behalten → Neu würfeln\nHalten Sie die beiden und reroll die anderen. Halten Sie ein Paar gibt den restlichen Würfeln eine Chance, ein volles Haus zu vervollständigen.",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Spieler 1 · 25 in Full House eintragen\nZählen Sie das volle Haus für fünfundzwanzig. Diese Kategorie wird jetzt verwendet, so später Rollen brauchen ein anderes Zuhause."
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Spieler 1 · 25 in Full House eintragen\nZählen Sie das volle Haus für fünfundzwanzig. Diese Kategorie wird jetzt verwendet, so später Rollen brauchen ein anderes Zuhause.",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "Spieler 2 · 2 in Einser eintragen\nMit diesem Zug beginnt die Schlusswertung. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2381,7 +2384,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "Preencha o marcador com mais pontos. Cada categoria pode ser marcada apenas uma vez.",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Jogador 1 · Rolar\nRole os cinco dados antes de escolher quais caras para manter.",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Jogador 1 · Guardar dado 2 com 1 → Guardar dado 4 com 1 → Rolar de novo\nSegure os dois e reroll os outros. Mantendo um par dá os dados restantes uma chance de completar uma casa cheia.",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Jogador 1 · Marcar 25 em Full house\nMarcar a casa completa para vinte e cinco. Essa categoria é agora usada, então mais tarde rolos precisam de uma casa diferente."
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Jogador 1 · Marcar 25 em Full house\nMarcar a casa completa para vinte e cinco. Essa categoria é agora usada, então mais tarde rolos precisam de uma casa diferente.",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "Jogador 2 · Marcar 2 em Uns\nEsta jogada dará início à contagem final. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2442,7 +2446,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "将大多数分数填入计分卡。 每一类别只能得一次分。",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "玩家 1 · 掷骰子\n全部五骰子滚动 然后再选择要保留的面孔",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "玩家 1 · 保留第 2 颗骰子（1 点） → 保留第 4 颗骰子（1 点） → 重掷\n保持两个,重新卷起其他的。保持一个对,剩下的骰子就有机会完成一个完整的房子。",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "玩家 1 · 在葫芦栏记 25 分\n得全垒打25分现在使用这一类别,因此以后的卷卷需要不同的家。"
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "玩家 1 · 在葫芦栏记 25 分\n得全垒打25分现在使用这一类别,因此以后的卷卷需要不同的家。",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "玩家 2 · 在一点栏记 2 分\n这一步将触发最终计分。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2503,7 +2508,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "सबसे अधिक अंक के साथ स्कोरकार्ड भरें। प्रत्येक श्रेणी को केवल एक बार रिकॉर्ड किया जा सकता है।",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "खिलाड़ी 1 · पासा फेंकें\nयह चुनने से पहले सभी पांच डिक को रोल करें कि कौन सा चेहरा रखना है।",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "खिलाड़ी 1 · पासा 2 रोकें, मान 1 → पासा 4 रोकें, मान 1 → फिर से रोल\nदोनों को पकड़ो और दूसरे को फिर से पकड़ो। एक जोड़ी रखने से शेष डोजी को एक पूर्ण घर पूरा करने का मौका मिलता है।",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "खिलाड़ी 1 · फुल हाउस में 25 अंक दर्ज करें\nपूरे घर को 25 के लिए स्कोर करें। यह श्रेणी अब उपयोग की जाती है, इसलिए बाद में रोल को एक अलग घर की आवश्यकता होती है।"
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "खिलाड़ी 1 · फुल हाउस में 25 अंक दर्ज करें\nपूरे घर को 25 के लिए स्कोर करें। यह श्रेणी अब उपयोग की जाती है, इसलिए बाद में रोल को एक अलग घर की आवश्यकता होती है।",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "खिलाड़ी 2 · एक में 2 अंक दर्ज करें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2564,7 +2570,8 @@
         "Fill the scorecard with the most points. Each category can be scored only once.": "املأ بطاقة النتائج بأكبر عدد من النقاط. يمكن تسجيل كل فئة مرة واحدة فقط.",
         "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "اللاعب 1 · ارمِ\nلف كل النرد الخمسة قبل اختيار أي الوجوه للحفاظ عليها.",
         "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "اللاعب 1 · احتفظ بالنرد 2 وقيمته 1 → احتفظ بالنرد 4 وقيمته 1 → أعد الرمي\nعقد اثنين من واحد وإعادة لفة الآخرين. الاحتفاظ بزوج يعطي النرد المتبقي فرصة لإكمال منزل كامل.",
-        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "اللاعب 1 · سجّل 25 في فول هاوس\nسجل المنزل الكامل لمدة خمسة وعشرين. يتم استخدام هذه الفئة الآن ، لذلك تحتاج اللفات اللاحقة إلى منزل مختلف."
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "اللاعب 1 · سجّل 25 في فول هاوس\nسجل المنزل الكامل لمدة خمسة وعشرين. يتم استخدام هذه الفئة الآن ، لذلك تحتاج اللفات اللاحقة إلى منزل مختلف.",
+        "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win.": "اللاعب 2 · سجّل 2 في الآحاد\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2740,8 +2747,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Fill the scorecard with the most points. Each category can be scored only once.",
-        "move": null
+        "text": "Fill the scorecard with the most points. Each category can be scored only once."
       },
       {
         "text": "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.",
@@ -2768,6 +2774,282 @@
           "action": "score",
           "category": "full_house"
         }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "small_straight"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "yahtzee"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "twos"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "ones"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "fours"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "three_of_a_kind"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "chance"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "fours"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "yahtzee"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "four_of_a_kind"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "three_of_a_kind"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "small_straight"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "four_of_a_kind"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "threes"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "fives"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "fives"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "full_house"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "sixes"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "large_straight"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "large_straight"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "sixes"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "twos"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "threes"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "chance"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "score",
+          "category": "ones"
+        },
+        "text": "Player 2 · Score 2 in Ones\nThis play will trigger final scoring. Player 1 will win."
       }
     ]
   }

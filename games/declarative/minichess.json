@@ -1360,7 +1360,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "كش ملك الملك على لوحة خمسة من خمسة. مع مساحة صغيرة جدا ، يمكن أن تبدأ عمليات الالتقاط واستعادة على الفور.",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "تقدم مربع واحد البيدق. يمكن لبيدق العدو المجاور الوصول إليه بالفعل قطريا.",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "يلتقط الأسود من b4 إلى a3. التقاط ملفات التغييرات وإزالة البيدق الأبيض الأول.",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "البيدق الأبيض يستعيد على a3. البيدق الداعم القريب يسمح لـ White باستعادة المادة."
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "البيدق الأبيض يستعيد على a3. البيدق الداعم القريب يسمح لـ White باستعادة المادة.",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "اختر رخ في b5 → انتقل إلى a5. سيؤدي تكرار الوضعية إلى إنهاء المباراة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1405,7 +1406,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Schachmat der König auf dem Fünf-für-fünf-Brett. Mit so wenig Platz, fängt fängt sofort an und fängt wieder an.",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Vorrücken der a-pawn ein Quadrat. Der Nachbarfeind Bauer kann es bereits diagonal erreichen.",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Schwarz fängt von b4 zu a3. Capturing ändert Dateien und entfernt die erste weiße Bauer.",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "Whites B-Pawn-Rekapitulationen auf a3. Ein nahegelegener Stützpfahl lässt White das Material wiederherstellen."
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "Whites B-Pawn-Rekapitulationen auf a3. Ein nahegelegener Stützpfahl lässt White das Material wiederherstellen.",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "Turm auf b5 wählen → Nach a5 ziehen. Die Wiederholung der Stellung beendet die Partie. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1450,7 +1452,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Jaque mate el rey en la tabla de cinco por cinco. Con tan poco espacio, capturas y retoques pueden comenzar inmediatamente.",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Avance el bostezo de un cuadrado. El peón enemigo vecino ya puede alcanzarlo diagonalmente.",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Capturas negras de b4 a a3. Capturar cambia los archivos y elimina el primer peón blanco.",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "White vuelve a capturar el b-pawn en el a3. Un peón cercano de apoyo permite a White recuperar el material."
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "White vuelve a capturar el b-pawn en el a3. Un peón cercano de apoyo permite a White recuperar el material.",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "Seleccionar torre en b5 → Mover a a5. Repetir la posición pondrá fin a la partida. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1495,7 +1498,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Vérifiez le roi sur le plateau cinq sur cinq. Avec si peu d'espace, les captures et les reprises peuvent commencer immédiatement.",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Avancez le pion un carré. Le pion ennemi voisin peut déjà l'atteindre en diagonale.",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Captures noires de b4 à a3. Capturer modifie les fichiers et supprime le premier pion blanc.",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "White recapture b-pawn sur a3. Un pion support voisin permet à White de récupérer le matériel."
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "White recapture b-pawn sur a3. Un pion support voisin permet à White de récupérer le matériel.",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "Sélectionner tour en b5 → Déplacer en a5. Répéter la position mettra fin à la partie. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1540,7 +1544,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "पांच सौ बोर्ड पर राजा की जांच करें. इतने छोटे अंतरिक्ष के साथ, टाइटे और फिर दोबारा शुरू कर सकते हैं.",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "एक वर्ग में आगे बढ़ते हैं. पड़ोसी दुश्मनी पैदल पहले से ही यह पहुँच सकता है.",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "ब4 से 3 में काला कैप्चर्स को लगें. सेलेप्स किए गए परिवर्तनों को मिटा देगा तथा प्रथम सफेद पैदल को हटा देगा.",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "सफेद के सफेद-पिल फिर एक3 पर . एक पास का समर्थन प्यादा व्हाइट को भौतिक वापस दे देता है."
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "सफेद के सफेद-पिल फिर एक3 पर . एक पास का समर्थन प्यादा व्हाइट को भौतिक वापस दे देता है.",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "b5 पर हाथी चुनें → a5 पर चलें. स्थिति दोहराने से खेल समाप्त होगा। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1585,7 +1590,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Com tão pouco espaço, capturas e recapturas podem começar imediatamente.",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Avance o a-pawn um quadrado. O peão inimigo vizinho já pode alcançá-lo diagonalmente.",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Preto capturas de b4 para a3. Capturar muda arquivos e remove o primeiro peão branco.",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "O peão b do White recupera o material em A3."
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "O peão b do White recupera o material em A3.",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "Selecionar torre em b5 → Mover para a5. Repetir a posição encerrará a partida. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1630,7 +1636,8 @@
         "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "5乘5机板上将国王将军将军 空间太小 抓捕和抓捕可以立即开始",
         "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "推进一个单打独斗的方形 邻近的敌人当子已经可以对角到达它",
         "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "黑色捕获从 b4 到 a3. 获取更改文件并删除第一个白当 。",
-        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "白兔的b -bawn回收了A3. 附近一个支持小卒让白兔回收了材料"
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "白兔的b -bawn回收了A3. 附近一个支持小卒让白兔回收了材料",
+        "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw.": "选择b5的车 → 移到 a5. 这步将重复局面，触发终局。 对局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1673,28 +1680,176 @@
         "text": "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately."
       },
       {
-        "text": "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.",
         "move": {
           "from": 15,
           "to": 10,
           "promote": 0
-        }
+        },
+        "text": "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally."
       },
       {
-        "text": "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.",
         "move": {
           "from": 6,
           "to": 10,
           "promote": 0
-        }
+        },
+        "text": "Black captures from b4 to a3. Capturing changes files and removes the first white pawn."
       },
       {
-        "text": "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.",
         "move": {
           "from": 16,
           "to": 10,
           "promote": 0
+        },
+        "text": "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 12,
+          "promote": 0
         }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 12,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 2,
+          "promote": 5
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 14,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        },
+        "text": "Select rook on b5 → Move to a5. Repeating the position will end the game. The game will end in a draw."
       }
     ]
   }

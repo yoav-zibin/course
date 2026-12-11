@@ -1970,7 +1970,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "إغلاق الصفقة عن طريق ترتيب جميع البطاقات العشرة المتبقية في مجموعات أو أشواط مناسبة. ارسم بطاقة واحدة وتجاهل واحدة كل بدوره لتشكيل اليد.",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "اللاعب 1 · اسحب بطاقة. ارسم من المخزون للبحث عن بطاقة تمتد مجموعة أو مناسبة المدى دون اتخاذ التخلص منها المعروفة.",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "اللاعب 1 · اختر J♠ → ارمِ J♠. تخلص من جاك البستوني. إزالة بطاقة معزولة يساعد على تركيبات عشرة تناسب المتبقية.",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "اللاعب 2 · اسحب بطاقة. اسحب من الكومة المغلقة أو خذ الورقة العليا من كومة الرمي، ثم ارمِ ورقة."
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "اللاعب 2 · اسحب بطاقة. اسحب من الكومة المغلقة أو خذ الورقة العليا من كومة الرمي، ثم ارمِ ورقة.",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "أغلق اليد مع البطاقة المشار إليها. المجموعات والركض سوف تلبي حالة الفوز. لاعب 1 سيفوز."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
@@ -2025,7 +2026,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "Schließen Sie den Deal, indem Sie alle zehn verbleibenden Karten in Sätze oder geeignete Ausläufe arrangieren. Ziehen Sie eine Karte und werfen Sie eine Runde, um die Hand zu formen.",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "Spieler 1 · Ziehen. Ziehen Sie aus dem Vorrat, um nach einer Karte zu suchen, die ein Set oder einen geeigneten Lauf verlängert, ohne einen bekannten Abwurf zu nehmen.",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "Spieler 1 · J♠ auswählen → J♠ ablegen. Verwerfen Sie den Pik-Buben. Das Entfernen einer isolierten Karte hilft den restlichen zehn Fit-Kombinationen.",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Spieler 2 · Ziehen. Ziehe vom Nachziehstapel oder nimm die oberste Ablagekarte und lege dann eine Karte ab."
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Spieler 2 · Ziehen. Ziehe vom Nachziehstapel oder nimm die oberste Ablagekarte und lege dann eine Karte ab.",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "Schließen Sie die Hand mit der angegebenen Karte. Die Sets und Runs werden den Gewinnzustand erfüllen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
@@ -2080,7 +2082,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "Cierre el reparto organizando las diez cartas restantes en juegos o carreras adecuadas. Dibuje una carta y descarte una vez cada turno para dar forma a la mano.",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "Jugador 1 · Robar. Dibuja del montón para buscar una carta que extienda un conjunto o una carrera adecuada sin tener que tomar un descarte conocido.",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "Jugador 1 · Seleccionar J♠ → Descartar J♠. Desechar la jota de picas. Quitar una tarjeta aislada ayuda a las diez combinaciones restantes.",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Jugador 2 · Robar. Roba del mazo o toma el último descarte y luego descarta una carta."
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Jugador 2 · Robar. Roba del mazo o toma el último descarte y luego descarta una carta.",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "Cierre la mano con la carta indicada. Los juegos y las carreras cumplirán con la condición ganadora. Jugador 1 ganará."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
@@ -2135,7 +2138,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "Fermez l'affaire en arrangeant les dix cartes restantes en jeux ou en pistes adaptées. Dessinez une carte et jetez une carte chaque tour pour façonner la main.",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "Joueur 1 · Piocher. Tirez du stock pour chercher une carte qui prolonge un jeu ou une course adaptée sans prendre une décharge connue.",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "Joueur 1 · Sélectionner J♠ → Défausser J♠. Jeter la prise de pique. Enlever une carte isolée aide les dix combinaisons restantes.",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Joueur 2 · Piocher. Prenez une carte de la pioche ou la première de la défausse, puis défaussez une carte."
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Joueur 2 · Piocher. Prenez une carte de la pioche ou la première de la défausse, puis défaussez une carte.",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "Fermez la main avec la carte indiquée. Les jeux et les courses répondront à la condition gagnante. Le joueur 1 gagnera."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
@@ -2190,7 +2194,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "दस शेष ताशों को सेट करने के द्वारा सौदा बंद करें या अनुकूल दौड़िए. एक कार्ड बनाएं और हाथ को एक बदल दें.",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "खिलाड़ी 1 · पत्ता खींचें. एक कार्ड की तलाश करने के लिए चीज़ें बनाइए, जो एक ऐसे कार्ड की तरह है जो बिना किसी ज्ञात फेंके बिना एक सेट या अनुकूल दौड़ता है ।",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "खिलाड़ी 1 · J♠ चुनें → J♠ छोड़ें. हुकुम के गुलाम को फेंक दीजिए. एक अलग कार्ड को हटाना शेष दस जोड़ों को योग देता है.",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "खिलाड़ी 2 · पत्ता खींचें. बंद ढेर या खुले ढेर के ऊपर से पत्ता लें, फिर एक पत्ता छोड़ें।"
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "खिलाड़ी 2 · पत्ता खींचें. बंद ढेर या खुले ढेर के ऊपर से पत्ता लें, फिर एक पत्ता छोड़ें।",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "इंगित कार्ड के साथ हाथ बंद करें. सेट है और चलता है कि जीत की स्थिति पूरा होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
@@ -2245,7 +2250,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "Fechar o negócio organizando os dez cartões restantes em conjuntos ou corridas adequadas. Desenhar um cartão e descartar um de cada volta para moldar a mão.",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "Jogador 1 · Comprar. Desenhe a partir de estoque para procurar um cartão que estende um conjunto ou corrida adequada sem tomar uma descarte conhecida.",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "Jogador 1 · Selecionar J♠ → Descartar J♠. Descarte o valete de espadas. Remover uma carta isolada ajuda as dez combinações de ajuste restantes.",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Jogador 2 · Comprar. Compre do monte ou pegue o último descarte e depois descarte uma carta."
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "Jogador 2 · Comprar. Compre do monte ou pegue o último descarte e depois descarte uma carta.",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "Fecha a mão com a carta indicada. Os conjuntos e corridas irão cumprir a condição vencedora. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
@@ -2300,7 +2306,8 @@
         "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand.": "将剩余的十张牌排列成一组或适合的运行。 绘制一张牌, 丢掉一张, 每一转一转来塑造手形 。",
         "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.": "玩家 1 · 摸牌. 从库存中提取来寻找一张卡片,该卡片可以扩展一套或合适的运行,而不使用已知的弃鱼。",
         "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.": "玩家 1 · 选择 J♠ → 弃掉 J♠. 丢弃黑桃 J。 删除孤立的卡片有助于其余的10个匹配组合。",
-        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "玩家 2 · 摸牌. 先从摸牌堆或弃牌堆顶拿一张，再弃一张。"
+        "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.": "玩家 2 · 摸牌. 先从摸牌堆或弃牌堆顶拿一张，再弃一张。",
+        "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win.": "手关上指定牌。 比赛和赛跑将符合获胜条件。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
@@ -2479,22 +2486,178 @@
         "text": "Close the deal by arranging all ten remaining cards into sets or suited runs. Draw one card and discard one each turn to shape the hand."
       },
       {
-        "text": "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard.",
         "move": {
           "draw": 0
-        }
+        },
+        "text": "Player 1 · Draw stock. Draw from stock to look for a card that extends a set or suited run without taking a known discard."
       },
       {
-        "text": "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations.",
         "move": {
           "discard": 100
+        },
+        "text": "Player 1 · Select J♠ → Discard J♠. Discard the jack of spades. Removing an isolated card helps the remaining ten fit combinations."
+      },
+      {
+        "move": {
+          "draw": 0
+        },
+        "text": "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card."
+      },
+      {
+        "move": {
+          "discard": 41
         }
       },
       {
-        "text": "Player 2 · Draw stock. Draw from the stock or take the top discard, then discard one card.",
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 16
+        }
+      },
+      {
         "move": {
           "draw": 0
         }
+      },
+      {
+        "move": {
+          "discard": 44
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 20
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 83
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 76
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 34
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 90
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 64
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 64
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 4
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "discard": 63
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 90
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 22
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 17
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "close": 6
+        },
+        "text": "Close the hand with the indicated card. The sets and runs will meet the winning condition. Player 1 will win."
       }
     ]
   }

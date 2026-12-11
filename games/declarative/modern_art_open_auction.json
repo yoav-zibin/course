@@ -2189,7 +2189,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "عرض لوحة. فإنه يحسب نحو شعبية الفنان بغض النظر عمن يشتريها.",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "فتح العطاءات في واحد. سعر منخفض يحد من المخاطر إذا فشل الفنان في وضع.",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "اللاعب التالي يقدم اثنين. يزيد العرض الأعلى من فرصة الحصول على اللوحة ولكنه يقلل من الربح المحتمل.",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "البائع يزايد ثلاثة. قارن تلك التكلفة مع القيمة المحتملة عندما يتم ترتيب الفنانين في الجولة."
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "أنه الجولة باللوحة ◆. Most cash after two rounds wins. ستمنح هذه الحركة الفوز لـ P3."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -2229,7 +2229,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Bieten Sie ein Gemälde. Es zählt zur Popularität seines Künstlers, egal wer es kauft.",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Öffnen Sie das Gebot auf einen. Ein niedriger Preis begrenzt das Risiko, wenn der Künstler nicht platziert.",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "Der nächste Spieler bietet zwei. Ein höheres Gebot verbessert die Chance, das Gemälde zu erwerben, aber schneidet den möglichen Gewinn.",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "Der Verkäufer bietet drei. Vergleichen Sie diese Kosten mit dem möglichen Wert, wenn die Künstler der Runde in Rangfolge stehen."
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "Beende die Runde mit ◆. Most cash after two rounds wins. Mit diesem Zug gewinnt P3."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -2269,7 +2269,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Ofrecer un cuadro. Cuenta hacia la popularidad de su artista independientemente de quién lo compre.",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Abrir la oferta a la una. Un precio bajo limita el riesgo si el artista no se coloca.",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "El siguiente jugador ofrece dos. Una oferta más alta mejora la posibilidad de adquirir la pintura, pero reduce las posibles ganancias.",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "El vendedor ofrece tres. Compare ese costo con el valor posible cuando los artistas de la ronda se clasifican."
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "Cierra la ronda con ◆. Most cash after two rounds wins. Esta jugada dará la victoria a P3."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -2309,7 +2309,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Offrez une peinture. Elle compte pour la popularité de son artiste, peu importe qui l'achète.",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Ouvrir l'enchère à un prix bas limite le risque si l'artiste ne place pas.",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "Le joueur suivant en offre deux. Une offre plus élevée améliore les chances d'acquérir la peinture mais coupe le bénéfice possible.",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "Le vendeur en offre trois. Comparez ce coût avec la valeur possible lorsque les artistes de la ronde sont classés."
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "Terminez la manche avec ◆. Most cash after two rounds wins. Ce coup donnera la victoire à P3."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -2349,7 +2349,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "एक पेंटिंग बनाओ. यह अपने कलाकार की लोकप्रियता के प्रति मायने रखता है, चाहे जो भी इसे खरीदे.",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "एक ही कमांड खोलें. कम मूल्य सीमा यदि कलाकार जगह पर नहीं रह पाता है तो जोखिम सीमा.",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "अगला खिलाड़ी दो सुझाव देता है ।",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "विक्रेता तीन का आदेश देते हैं। उस मूल्य के साथ कि जब दौर के कलाकार शामिल होते हैं तब कीमत की तुलना करें।"
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "◆ से दौर समाप्त करें. Most cash after two rounds wins. इस चाल से P3 जीतेंगे।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -2389,7 +2389,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Ofereça uma pintura. Conta para a popularidade do seu artista independentemente de quem a compra.",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Abrir o lance em um. Um preço baixo limita o risco se o artista falhar.",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "O próximo jogador oferece dois. Uma oferta maior melhora a chance de adquirir a pintura, mas corta o possível lucro.",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "O vendedor oferece três. Compare esse custo com o valor possível quando os artistas da rodada são classificados."
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "Encerre a rodada com ◆. Most cash after two rounds wins. Esta jogada dará a vitória a P3."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -2429,7 +2429,7 @@
         "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "提供一幅画,它会让艺术家受欢迎 不管谁买它",
         "Open the bidding at one. A low price limits the risk if the artist fails to place.": "低价限制艺术家没有投放的风险",
         "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "下一个玩家出价为两张。更高的出价会增加获得画的几率,但会削减利润。",
-        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "卖方出价三,将这一成本与该回合艺术家排名时可能的价值作比较。"
+        "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win.": "用 ◆ 结束本轮. Most cash after two rounds wins. 这一步将让 P3 获胜。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2565,28 +2565,218 @@
         "text": "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters."
       },
       {
-        "text": "Offer a painting. It counts toward its artist's popularity regardless of who buys it.",
         "move": {
           "card": 44
-        }
+        },
+        "text": "Offer a painting. It counts toward its artist's popularity regardless of who buys it."
       },
       {
-        "text": "Open the bidding at one. A low price limits the risk if the artist fails to place.",
         "move": {
           "bid": 1
-        }
+        },
+        "text": "Open the bidding at one. A low price limits the risk if the artist fails to place."
       },
       {
-        "text": "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.",
         "move": {
           "bid": 2
-        }
+        },
+        "text": "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit."
       },
       {
-        "text": "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.",
         "move": {
           "bid": 3
         }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 7
+        }
+      },
+      {
+        "move": {
+          "card": 56
+        }
+      },
+      {
+        "move": {
+          "bid": 7
+        }
+      },
+      {
+        "move": {
+          "bid": 14
+        }
+      },
+      {
+        "move": {
+          "bid": 18
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 57
+        }
+      },
+      {
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "move": {
+          "bid": 12
+        }
+      },
+      {
+        "move": {
+          "bid": 20
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 8
+        }
+      },
+      {
+        "move": {
+          "bid": 15
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "move": {
+          "bid": 8
+        }
+      },
+      {
+        "move": {
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 10
+        }
+      },
+      {
+        "move": {
+          "bid": 15
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 11
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "bid": 9
+        }
+      },
+      {
+        "move": {
+          "bid": 17
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "move": {
+          "bid": 12
+        }
+      },
+      {
+        "move": {
+          "bid": 18
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        },
+        "text": "End the round with ◆. Most cash after two rounds wins. This move will give P3 the win."
       }
     ]
   }

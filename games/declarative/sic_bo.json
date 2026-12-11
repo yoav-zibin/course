@@ -3433,7 +3433,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "Elija una apuesta antes de la tirada de tres dados. El resultado decide el pago.",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "Jugador 1 · Grande (11–17) · 1:1 → Selección · Apostar y tirar\nApuesta a Big, que cubre los totales de once a diecisiete con las exclusiones declaradas.",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "Jugador 2 · Grande (11–17) · 1:1 → Selección · Apostar y tirar\nLa próxima apuesta también cubre Big. Varios totales pueden ganar esta apuesta de dinero uniforme.",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Jugador 1 · Grande (11–17) · 1:1 → Selección · Apostar y tirar\nVuelve a Big y compara los tres dados con la cobertura. Un triple tiene su propia regla."
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Jugador 1 · Grande (11–17) · 1:1 → Selección · Apostar y tirar\nVuelve a Big y compara los tres dados con la cobertura. Un triple tiene su propia regla.",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "Jugador 2 · Grande (11–17) · 1:1 → Apuesta de 2 pts → Selección · Apostar y tirar\nEsta jugada decidirá el bote. Las puntuaciones finales serán 22 / 14, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "bet_value": "{label} · apuesta {n}",
@@ -3487,7 +3488,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "Choisissez un pari avant de rouler trois dés. Le résultat décide du paiement.",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "Joueur 1 · Grand (11–17) · 1:1 → Sélection · Miser et lancer\nParier sur Big, qui couvre des totaux de onze à dix-sept avec les exclusions déclarées.",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "Joueur 2 · Grand (11–17) · 1:1 → Sélection · Miser et lancer\nLe prochain pari couvre également Big. Plusieurs totaux peuvent gagner ce pari d'argent pair.",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Joueur 1 · Grand (11–17) · 1:1 → Sélection · Miser et lancer\nRetour Big encore et comparer les trois dés avec la couverture. Un triple a sa propre règle."
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Joueur 1 · Grand (11–17) · 1:1 → Sélection · Miser et lancer\nRetour Big encore et comparer les trois dés avec la couverture. Un triple a sa propre règle.",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "Joueur 2 · Grand (11–17) · 1:1 → Mise de 2 pts → Sélection · Miser et lancer\nCe coup décidera de l’attribution du pot. Les scores finaux seront de 22 / 14, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "bet_value": "{label} · mise {n}",
@@ -3541,7 +3543,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "Wählen Sie eine Wette vor dem Rollen drei Würfel. Das Ergebnis entscheidet über die Auszahlung.",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "Spieler 1 · Groß (11–17) · 1:1 → Ausgewählt · Wetten und würfeln\nBet on Big, das insgesamt von elf bis siebzehn mit den angegebenen Ausschlüssen umfasst.",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "Spieler 2 · Groß (11–17) · 1:1 → Ausgewählt · Wetten und würfeln\nDie nächste Wette deckt auch Big. Mehrere Gesamtwerte können diese Gleichwertigkeitswette gewinnen.",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Spieler 1 · Groß (11–17) · 1:1 → Ausgewählt · Wetten und würfeln\nZurück Big wieder und vergleichen Sie die drei Würfel mit der Abdeckung. Ein Dreifach hat seine eigene Regel."
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Spieler 1 · Groß (11–17) · 1:1 → Ausgewählt · Wetten und würfeln\nZurück Big wieder und vergleichen Sie die drei Würfel mit der Abdeckung. Ein Dreifach hat seine eigene Regel.",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "Spieler 2 · Groß (11–17) · 1:1 → Einsatz 2 Pkt. → Ausgewählt · Wetten und würfeln\nMit diesem Zug wird der Pot entschieden. Die Endstände werden in Sitzreihenfolge 22 / 14 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bet_value": "{label} · Einsatz {n}",
@@ -3595,7 +3598,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "Escolha uma aposta antes de rodar três dados. O resultado decide o pagamento.",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "Jogador 1 · Grande (11–17) · 1:1 → Seleção · Apostar e lançar\nAposta no Big, que cobre os totais de 11 a 17 com as exclusões declaradas.",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "Jogador 2 · Grande (11–17) · 1:1 → Seleção · Apostar e lançar\nA próxima aposta também cobre Big. Vários totais podem ganhar esta aposta de dinheiro uniforme.",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Jogador 1 · Grande (11–17) · 1:1 → Seleção · Apostar e lançar\nVoltar Grande novamente e comparar os três dados com a cobertura. Um triplo tem a sua própria regra."
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "Jogador 1 · Grande (11–17) · 1:1 → Seleção · Apostar e lançar\nVoltar Grande novamente e comparar os três dados com a cobertura. Um triplo tem a sua própria regra.",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "Jogador 2 · Grande (11–17) · 1:1 → Aposta de 2 pts → Seleção · Apostar e lançar\nEsta jogada decidirá o pote. Os placares finais serão 22 / 14, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "bet_value": "{label} · aposta {n}",
@@ -3649,7 +3653,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "在滚动三骰子前选择一个赌注。结果决定了支付。",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "玩家 1 · 大（11–17） · 1:1 → 已选 · 下注并掷骰\n赌注在Big上, 总共从11到17个 加上上面所说的排除。",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "玩家 2 · 大（11–17） · 1:1 → 已选 · 下注并掷骰\n下一场赌注也涵盖大赌注。 数个总额可以赢得这个双赢赌注。",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "玩家 1 · 大（11–17） · 1:1 → 已选 · 下注并掷骰\n重回大局,比对三骰子和覆盖。三骰子有它自己的规则。"
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "玩家 1 · 大（11–17） · 1:1 → 已选 · 下注并掷骰\n重回大局,比对三骰子和覆盖。三骰子有它自己的规则。",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "玩家 2 · 大（11–17） · 1:1 → 押2分 → 已选 · 下注并掷骰\n这一步将决定底池的归属。 按座位顺序，最终得分将为22 / 14。 玩家1将获胜。"
       },
       "client_strings": {
         "bet_value": "{label} · 投入 {n}",
@@ -3703,7 +3708,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "तीन डोज़ को रोल करने से पहले एक प्रतिस्पर्धा चुनें। परिणाम भुगतान का फैसला करता है।",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "खिलाड़ी 1 · बड़ा (11–17) · 1:1 → चुना · दाँव लगाएँ और पासे फेंकें\nबड़े पर प्रतिस्पर्धा, जो उल्लिखित अपवादों के साथ 11 से 17 तक की कुल संख्या को कवर करता है।",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "खिलाड़ी 2 · बड़ा (11–17) · 1:1 → चुना · दाँव लगाएँ और पासे फेंकें\nअगला जुआ भी बड़ा कवर करता है। कई कुल इस समान पैसे के बजाय जीत सकते हैं।",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "खिलाड़ी 1 · बड़ा (11–17) · 1:1 → चुना · दाँव लगाएँ और पासे फेंकें\nफिर से बड़ा वापस और कवर के साथ तीन डोज की तुलना करें। एक त्रिकोण का अपना नियम है।"
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "खिलाड़ी 1 · बड़ा (11–17) · 1:1 → चुना · दाँव लगाएँ और पासे फेंकें\nफिर से बड़ा वापस और कवर के साथ तीन डोज की तुलना करें। एक त्रिकोण का अपना नियम है।",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "खिलाड़ी 2 · बड़ा (11–17) · 1:1 → 2 अंक का दाँव → चुना · दाँव लगाएँ और पासे फेंकें\nइस चाल से दाँव की रकम का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 22 / 14 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "bet_value": "{label} · दांव {n}",
@@ -3757,7 +3763,8 @@
         "Choose a bet before rolling three dice. The result decides the payout.": "اختر رهانًا قبل أن تتدحرج ثلاثة نرد. النتيجة تقرر دفع تعويضات.",
         "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.": "اللاعب 1 · كبير (11–17) · 1:1 → محدد · راهن وارمِ النرد\nالرهان على Big ، الذي يغطي المجاميع من أحد عشر إلى سبعة عشر مع الاستثناءات المذكورة.",
         "Player 2 · Big (11–17) · 1:1 → Selected · Place bet & roll\nThe next wager also covers Big. Several totals can win this even-money bet.": "اللاعب 2 · كبير (11–17) · 1:1 → محدد · راهن وارمِ النرد\nالرهان التالي يغطي أيضا كبير. يمكن أن يفوز العديد من المجاميع بهذا الرهان المتساوي.",
-        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "اللاعب 1 · كبير (11–17) · 1:1 → محدد · راهن وارمِ النرد\nمرة أخرى كبيرة ومقارنة النرد الثلاثة مع التغطية. الثلاثي له قاعدة خاصة به."
+        "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBack Big again and compare the three dice with the coverage. A triple has its own rule.": "اللاعب 1 · كبير (11–17) · 1:1 → محدد · راهن وارمِ النرد\nمرة أخرى كبيرة ومقارنة النرد الثلاثة مع التغطية. الثلاثي له قاعدة خاصة به.",
+        "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win.": "اللاعب 2 · كبير (11–17) · 1:1 → رهان 2 نقطة → محدد · راهن وارمِ النرد\nستحسم هذه الحركة مصير الرهان. ستكون النقاط النهائية 22 / 14 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "bet_value": "{label} · رهان {n}",
@@ -3805,8 +3812,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Choose a bet before rolling three dice. The result decides the payout.",
-        "move": null
+        "text": "Choose a bet before rolling three dice. The result decides the payout."
       },
       {
         "text": "Player 1 · Big (11–17) · 1:1 → Selected · Place bet & roll\nBet on Big, which covers totals from eleven to seventeen with the stated exclusions.",
@@ -3831,6 +3837,98 @@
           "n": 1,
           "w": 1
         }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 3,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 3,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 2
+        },
+        "text": "Player 2 · Big (11–17) · 1:1 → Stake 2 pts → Selected · Place bet & roll\nThis play will settle the pot. The final scores will be 22 / 14 in seat order. Player 1 will win."
       }
     ]
   }

@@ -6211,7 +6211,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "Rummy en once rondas para 2 a 6 jugadores: las manos crecen de 3 a 13 cartas, el comodín cambia cada ronda y gana el total más bajo.",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "Jugador 2 · Robar del mazo. Tome una tarjeta de stock para buscar grupos o carreras. En la primera ronda, los tres son comodines y pueden llenar las posiciones que faltan.",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "Jugador 2 · Descartar el 8 de tréboles → Descartar el 8 de tréboles. Deseche el ocho de tréboles. Mantenga la combinación con la mejor posibilidad de utilizar cada tarjeta restante.",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Jugador 1 · Robar del mazo. En cada ronda el comodín es el valor igual al número de cartas repartidas: treses en la ronda 1, cuatros en la 2 … jotas, reinas y reyes en las rondas 9, 10 y 11."
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Jugador 1 · Robar del mazo. En cada ronda el comodín es el valor igual al número de cartas repartidas: treses en la ronda 1, cuatros en la 2 … jotas, reinas y reyes en las rondas 9, 10 y 11.",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "Desechar el diez de diamantes en la ronda final. Contando las penalidades restantes favorecerá al jugador 2. Jugador 2 ganará."
       },
       "client_strings": {
         "title": "Tres Trece",
@@ -6288,7 +6289,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "Un rami en onze manches pour 2 à 6 joueurs : les mains passent de 3 à 13 cartes, le joker change à chaque manche et le plus petit total gagne.",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "Joueur 2 · Piocher dans la pioche. Prenez une carte de stock pour chercher des groupes ou des courses. Au premier tour, trois sont sauvages et peuvent remplir des positions manquantes.",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "Joueur 2 · Défausser le 8 de trèfle → Défausser le 8 de trèfle. Jetez les huit de clubs. Gardez la combinaison avec la meilleure chance d'utiliser chaque carte restante.",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Joueur 1 · Piocher dans la pioche. À chaque manche, la carte joker est le rang égal au nombre de cartes distribuées : les trois à la manche 1, les quatre à la 2 … valets, dames et rois aux manches 9, 10 et 11."
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Joueur 1 · Piocher dans la pioche. À chaque manche, la carte joker est le rang égal au nombre de cartes distribuées : les trois à la manche 1, les quatre à la 2 … valets, dames et rois aux manches 9, 10 et 11.",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "Jeter les dix diamants dans la dernière manche. Compter les pénalités restantes favorisera le joueur 2. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Trois Treize",
@@ -6365,7 +6367,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "Rommé in elf Runden für 2 bis 6 Spieler: Die Hände wachsen von 3 auf 13 Karten, die Joker-Karte wechselt jede Runde, die niedrigste Summe gewinnt.",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "Spieler 2 · Vom Stapel ziehen. Nehmen Sie eine Karte, um nach Gruppen oder Ausläufen zu suchen. In der ersten Runde sind drei wild und können fehlende Positionen füllen.",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "Spieler 2 · Kreuz 8 abwerfen → Kreuz 8 abwerfen. Verwerfen Sie die acht Clubs. Halten Sie die Kombination mit der besten Chance, jede verbleibende Karte zu verwenden.",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Spieler 1 · Vom Stapel ziehen. In jeder Runde ist der Rang gleich der Zahl der ausgeteilten Karten wild: Dreien in Runde 1, Vieren in Runde 2 … Buben, Damen und Könige in den Runden 9, 10 und 11."
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Spieler 1 · Vom Stapel ziehen. In jeder Runde ist der Rang gleich der Zahl der ausgeteilten Karten wild: Dreien in Runde 1, Vieren in Runde 2 … Buben, Damen und Könige in den Runden 9, 10 und 11.",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "Verwerfen Sie die zehn Diamanten in der letzten Runde. Zählen die restlichen Strafen wird Spieler 2 bevorzugen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Drei Dreizehn",
@@ -6442,7 +6445,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "Rummy em onze rodadas para 2 a 6 jogadores: as mãos crescem de 3 a 13 cartas, o curinga muda a cada rodada e vence o menor total.",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "Jogador 2 · Comprar do monte. Pegue um cartão de estoque para procurar grupos ou corridas. Na primeira rodada, três são selvagens e podem preencher as posições faltantes.",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "Jogador 2 · Descartar o 8 de paus → Descartar o 8 de paus. Descarte o oito de paus. Mantenha a combinação com a melhor chance de usar cada cartão restante.",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Jogador 1 · Comprar do monte. Em cada rodada o curinga é o valor igual ao número de cartas dadas: os três na rodada 1, os quatro na 2 … valetes, damas e reis nas rodadas 9, 10 e 11."
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "Jogador 1 · Comprar do monte. Em cada rodada o curinga é o valor igual ao número de cartas dadas: os três na rodada 1, os quatro na 2 … valetes, damas e reis nas rodadas 9, 10 e 11.",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "Descarte o dez de diamantes na rodada final. Contando as penalidades restantes irá favorecer o jogador 2. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Três Treze",
@@ -6519,7 +6523,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "2 到 6 人的十一轮拉米牌：手牌从 3 张增加到 13 张，每轮的百搭牌都不同，总分最低者获胜。",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "玩家 2 · 从牌堆摸牌. 使用股票卡寻找群落或运行。 在第一轮中, 三个是野性的, 可以填补空缺职位 。",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "玩家 2 · 弃掉梅花8 → 弃掉梅花8. 丢弃梅花 8 。 保留组合并保持使用剩余每张卡片的最大机会 。",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "玩家 1 · 从牌堆摸牌. 每轮的百搭牌是点数等于发牌张数的牌：第 1 轮是 3，第 2 轮是 4 …… 第 9、10、11 轮分别是 J、Q、K。"
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "玩家 1 · 从牌堆摸牌. 每轮的百搭牌是点数等于发牌张数的牌：第 1 轮是 3，第 2 轮是 4 …… 第 9、10、11 轮分别是 J、Q、K。",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "最后一回合中丢弃十块钻石。 计算剩余罚款将会有利于玩家 2 。 2 玩家 2 将获胜 。"
       },
       "client_strings": {
         "title": "三到十三",
@@ -6596,7 +6601,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "2 से 6 खिलाड़ियों के लिए ग्यारह दौर का रमी: हाथ 3 से 13 पत्तों तक बढ़ता है, हर दौर में जोकर बदलता है, और सबसे कम कुल जीतता है।",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "खिलाड़ी 2 · गड्डी से लें. पहले गोल में तीन जंगली होते हैं और कुछ पद नहीं होते ।",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "खिलाड़ी 2 · चिड़ी का 8 फेंकें → चिड़ी का 8 फेंकें. चिड़ी के अट्ठा को फेंक दें. हर शेष कार्ड का उपयोग करने की उत्तम संभावना के साथ संयोजन को रखें.",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "खिलाड़ी 1 · गड्डी से लें. हर दौर में वाइल्ड पत्ता वह अंक है जो बाँटे गए पत्तों की संख्या के बराबर है: दौर 1 में तिक्की, दौर 2 में चौका … दौर 9, 10, 11 में गुलाम, बेगम, बादशाह।"
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "खिलाड़ी 1 · गड्डी से लें. हर दौर में वाइल्ड पत्ता वह अंक है जो बाँटे गए पत्तों की संख्या के बराबर है: दौर 1 में तिक्की, दौर 2 में चौका … दौर 9, 10, 11 में गुलाम, बेगम, बादशाह।",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "अंतिम दौर में ईंट का दहला फेंक दो. शेष सज़ा को गिनना खिलाड़ी 2 खिलाड़ी जीता."
       },
       "client_strings": {
         "title": "थ्री थर्टीन",
@@ -6673,7 +6679,8 @@
         "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins.": "رامي من إحدى عشرة جولة لـ 2 إلى 6 لاعبين: تكبر اليد من 3 إلى 13 ورقة، وتتغير الورقة الجامحة كل جولة، والمجموع الأقل يفوز.",
         "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.": "اللاعب 2 · اسحب من الكومة. خذ بطاقة الأسهم للبحث عن مجموعات أو أشواط. في الجولة الأولى ، تكون ثلاثية البراري ويمكن أن تملأ المواقف المفقودة.",
         "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.": "اللاعب 2 · ارمِ 8 السباتي → ارمِ 8 السباتي. تجاهل ثمانية من الأندية. احتفظ بالمزيج مع أفضل فرصة لاستخدام كل بطاقة متبقية.",
-        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "اللاعب 1 · اسحب من الكومة. في كل جولة تكون الورقة الجامحة هي الرتبة المساوية لعدد الأوراق الموزعة: الثلاثات في الجولة 1، والأربعات في 2 … والأولاد والبنات والملوك في الجولات 9 و10 و11."
+        "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.": "اللاعب 1 · اسحب من الكومة. في كل جولة تكون الورقة الجامحة هي الرتبة المساوية لعدد الأوراق الموزعة: الثلاثات في الجولة 1، والأربعات في 2 … والأولاد والبنات والملوك في الجولات 9 و10 و11.",
+        "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win.": "تخلص من عشرة من الماس في الجولة النهائية. عد العقوبات المتبقية سوف يفضل اللاعب 2. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "ثلاثة ثلاثة عشر",
@@ -6747,22 +6754,1538 @@
         "text": "Rummy over eleven rounds for 2 to 6 players: hands grow from 3 to 13 cards, the wild card changes every round, and the lowest total wins."
       },
       {
-        "text": "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions.",
+        "move": {
+          "draw": "stock"
+        },
+        "text": "Player 2 · Draw from the stock. Take a stock card to look for groups or runs. In the first round, threes are wild and can fill missing positions."
+      },
+      {
+        "move": {
+          "discard": "8C"
+        },
+        "text": "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card."
+      },
+      {
+        "move": {
+          "draw": "stock"
+        },
+        "text": "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11."
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
         "move": {
           "draw": "stock"
         }
       },
       {
-        "text": "Player 2 · Discard the 8 of clubs → Discard the 8 of clubs. Discard the eight of clubs. Keep the combination with the best chance of using every remaining card.",
+        "move": {
+          "discard": "6H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
         "move": {
           "discard": "8C"
         }
       },
       {
-        "text": "Player 1 · Draw from the stock. In each round the wild card is the rank equal to the number of cards dealt: threes in round 1, fours in round 2 … jacks, queens and kings in rounds 9, 10 and 11.",
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "3H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "2C"
+        }
+      },
+      {
         "move": {
           "draw": "stock"
         }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "6D"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4D"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "3C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "AC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KS"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3D"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "7C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KS"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KS"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "4H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "2C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "4H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "AC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "AC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "4C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "KC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KS"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3D"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "6S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "AH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "QH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "QC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7D"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "5S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "6H"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "4D"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "AH"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KD"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "7C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TD"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "KH"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "6S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9H"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "8C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "AC"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "7S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JD"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "TS"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6S"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9C"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "3C"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7S"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "AC"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "TD"
+        },
+        "text": "Discard the ten of diamonds in the final round. Counting the remaining penalties will favor Player 2. Player 2 will win."
       }
     ]
   }

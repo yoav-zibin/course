@@ -223,7 +223,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "حرك جميع الخمسة عشر لعبة الداما إلى المنزل واحملهم قبل الخصم. الهبوط على مدقق واحد معارض دبابيس في مكانه.",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "اللاعب 1 · P1: عدد القطع 15 عند النقطة 1 → تحرك 2 إلى النقطة 3. نقل مدقق واحد بعيدا عن كومة البداية لفتح مسار حول اللوحة. يمكن تثبيت مدقق واحد معارض بدلاً من إرساله إلى شريط.",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "اللاعب 1 · P1: عدد القطع 14 عند النقطة 1 → تحرك 1 إلى النقطة 2. استخدام يموت الآخر على المدقق الثاني. الانتشار يخلق المزيد من الخيارات ولكن يمكن أن يترك مدقق وحيد يتعرض لدبابيس."
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "اللاعب 1 · P1: عدد القطع 14 عند النقطة 1 → تحرك 1 إلى النقطة 2. استخدام يموت الآخر على المدقق الثاني. الانتشار يخلق المزيد من الخيارات ولكن يمكن أن يترك مدقق وحيد يتعرض لدبابيس.",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "استخدم الاثنين لنقل المدقق من النقطة 24 إلى النقطة 22. هذا يجعله أقرب إلى اللوحة الرئيسية ويترك القالب الآخر متاحًا.",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "استخدم واحد لتحمل المدقق الأخير. اللاعب 1 سوف يزيل جميع الخمسة عشر. اللاعب 1 سيفوز."
       }
     },
     "de": {
@@ -273,7 +275,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben.",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Bewegt alle fünfzehn Dame nach Hause und gebt sie vor dem Gegner ab. Landung auf einem einsamen gegnerischen Dame pins it in place.",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Spieler 1 · P1: 15 auf Feld 1 → Mit 2 auf Feld 3 ziehen. Bewegen Sie einen Checker vom Startstapel weg, um eine Route um das Board zu öffnen. Ein einsamer gegnerischer Checker kann statt an eine Bar gepinnt werden.",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Spieler 1 · P1: 14 auf Feld 1 → Mit 1 auf Feld 2 ziehen. Verwenden Sie den anderen sterben auf einem zweiten Checker. Ausbreiten schafft mehr Möglichkeiten, aber kann eine einsame Checker einem Pin ausgesetzt lassen."
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Spieler 1 · P1: 14 auf Feld 1 → Mit 1 auf Feld 2 ziehen. Verwenden Sie den anderen sterben auf einem zweiten Checker. Ausbreiten schafft mehr Möglichkeiten, aber kann eine einsame Checker einem Pin ausgesetzt lassen.",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "Mit den beiden wird ein Checker von Punkt 24 auf Punkt 22 verschoben.Damit wird der Checker näher an die Startseite gebracht und der andere Stempel bleibt verfügbar.",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "Verwenden Sie den einen, um den letzten Checker zu tragen. Spieler 1 wird alle fünfzehn entfernt haben. Spieler 1 wird gewinnen."
       }
     },
     "es": {
@@ -323,7 +327,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba.",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Mueva las quince damas a casa y llévelos a cabo antes de que el oponente. Aterrizando en un solitario contra el damas pins en su lugar.",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Jugador 1 · P1: 15 en el punto 1 → Avanza 2 al punto 3. Aleja una ficha de la pila de inicio para abrir una ruta alrededor del tablero. Una sola contrapuesta puede ser clavada en lugar de ser enviada a una barra.",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Jugador 1 · P1: 14 en el punto 1 → Avanza 1 al punto 2. Usar el otro morir en una segunda verificación. Extenderse crea más opciones, pero puede dejar un solo chequeo expuesto a un alfiler."
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Jugador 1 · P1: 14 en el punto 1 → Avanza 1 al punto 2. Usar el otro morir en una segunda verificación. Extenderse crea más opciones, pero puede dejar un solo chequeo expuesto a un alfiler.",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "Utilice los dos para mover un verificador del punto 24 al punto 22. Esto lo acerca al tablero de casa y deja el otro dado disponible.",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "Utilice el uno para soportar el último jugador. Jugador 1 habrá eliminado todos los quince. Jugador 1 ganará."
       }
     },
     "fr": {
@@ -373,7 +379,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut.",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Déplacez les quinze checkers à la maison et les supporter avant l'adversaire. Débarquer sur un seul checker adverse les épingles en place.",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Joueur 1 · P1 : 15 sur la flèche 1 → Avancer de 2 vers la flèche 3. Déplacez un vérificateur loin de la pile de départ pour ouvrir une route autour du tableau. Un vérificateur seul adverse peut être épinglé plutôt que envoyé à une barre.",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Joueur 1 · P1 : 14 sur la flèche 1 → Avancer de 1 vers la flèche 2. Utilisez l'autre matrice sur un second vérificateur. La propagation crée plus de choix, mais peut laisser un vérificateur seul exposé à une broche."
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Joueur 1 · P1 : 14 sur la flèche 1 → Avancer de 1 vers la flèche 2. Utilisez l'autre matrice sur un second vérificateur. La propagation crée plus de choix, mais peut laisser un vérificateur seul exposé à une broche.",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "Utilisez les deux pour déplacer un vérificateur du point 24 au point 22. Cela le rapproche du tableau d'accueil et laisse l'autre matrice disponible.",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "Utilisez celui-ci pour supporter le dernier cocheur. Le joueur 1 aura enlevé les quinze. Le joueur 1 gagnera."
       }
     },
     "hi": {
@@ -423,7 +431,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "एक अकेला चेक पिन पर ज़मीन डालना",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "खिलाड़ी 1 · P1: खाने 1 पर 15 गोटियाँ → 2 चलकर खाने 3 पर जाएँ. एक चेक चेक बोर्ड के चारों ओर एक मार्ग खोलने के लिए एक रास्ते से दूसरे को हटाता है. एक अकेला चेक का विरोध किया जा सकता है, बजाय एक बार में भेजे जाने के बजाय.",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "खिलाड़ी 1 · P1: खाने 1 पर 14 गोटियाँ → 1 चलकर खाने 2 पर जाएँ. दूसरे जाँच - पड़ताल के लिए दूसरे जाँच का इस्तेमाल कीजिए ।"
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "खिलाड़ी 1 · P1: खाने 1 पर 14 गोटियाँ → 1 चलकर खाने 2 पर जाएँ. दूसरे जाँच - पड़ताल के लिए दूसरे जाँच का इस्तेमाल कीजिए ।",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "दो जाँचों का इस्तेमाल करके 24 से 22 तक की उम्र तक जाँच कीजिए ।",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "अंतिम चेकर बन्द करने के लिए एकही प्रयोग करें. खिलाड़ी 1 को 15 से हटा दिया जाएगा. खिलाड़ी 1 जीता."
       }
     },
     "pt": {
@@ -473,7 +483,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo.",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Mova todos os quinze damas para casa e levá-los fora antes do oponente. Aterrissando em um solitário damas oposto pins no lugar.",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Jogador 1 · P1: 15 na casa 1 → Avance 2 até à casa 3. Mova um verificador para longe da pilha inicial para abrir uma rota ao redor do quadro. Um verificador solitário oposto pode ser pinned em vez de enviado para uma barra.",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Jogador 1 · P1: 14 na casa 1 → Avance 1 até à casa 2. Use o outro morrer em um segundo checker. Espalhar cria mais opções, mas pode deixar um checker solitário exposto a um pino."
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Jogador 1 · P1: 14 na casa 1 → Avance 1 até à casa 2. Use o outro morrer em um segundo checker. Espalhar cria mais opções, mas pode deixar um checker solitário exposto a um pino.",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "Use os dois para mover um dame do ponto 24 para o ponto 22. Isto o aproxima da placa de casa e deixa o outro die disponível.",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "Use o que suportar fora do último daqueiro. O jogador 1 terá removido todos os quinze. O jogador 1 vai ganhar."
       }
     },
     "zh": {
@@ -523,7 +535,9 @@
         "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。",
         "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "将所有十五个棋手都带回家,在对手面前把它们拿下来。 滑到一个单人对决的棋手的针上, 将它固定在位置上。",
         "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "玩家 1 · P1在第1点有15枚棋子 → 用2走到第3点. 将一个棋盘移出起始堆栈, 打开棋盘周围的路线。 单对棋盘可以被钉住, 而不是被寄到酒吧 。",
-        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "玩家 1 · P1在第1点有14枚棋子 → 用1走到第2点. 使用另一个在第二个检查器上死亡。 分散出来可以创造更多选择, 但可以让单人检查器暴露在针上 。"
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "玩家 1 · P1在第1点有14枚棋子 → 用1走到第2点. 使用另一个在第二个检查器上死亡。 分散出来可以创造更多选择, 但可以让单人检查器暴露在针上 。",
+        "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available.": "用两张牌把一个格子从24点移到22点, 使它更接近家用板, 使另一个牌子可以死亡。",
+        "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win.": "用一个来抵消上次的棋子。 玩家 1 将删除所有 15 个。 玩家 1 将获胜 。"
       }
     }
   },
@@ -4358,18 +4372,2594 @@
         "text": "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place."
       },
       {
-        "text": "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.",
+        "move": {
+          "from": 0,
+          "die": 2
+        },
+        "text": "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar."
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 1
+        },
+        "text": "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin."
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        },
+        "text": "Use the two to move a checker from point 24 to point 22. This brings it closer to the home board and leaves the other die available."
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
         "move": {
           "from": 0,
           "die": 2
         }
       },
       {
-        "text": "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.",
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
         "move": {
           "from": 0,
           "die": 1
         }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "die": 1
+        },
+        "text": "Use the one to bear off the last checker. Player 1 will have removed all fifteen. Player 1 will win."
       }
     ]
   }

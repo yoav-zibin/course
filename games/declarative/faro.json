@@ -1974,7 +1974,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "إنهاء ثلاثة عشر جولات مع معظم رقائق من خلال التنبؤ رتبة البطاقة التالية.",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "اللاعب 1 · راهن على 5. 5 (تبقى 4)\nالرهان على خمسة بينما كل أربعة خمسة لا تزال متاحة. مباراة يفوز رقاقة.",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "اللاعب 2 · راهن على 5. 5 (تبقى 4)\nاللاعب الآخر يدعم أيضا خمسة. يمكن للجميع استخدام التهم المتبقية مرئية لمقارنة فرصهم.",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "اللاعب 1 · راهن على 4. 4 (تبقى 4)\nالتبديل إلى أربعة. تحقق من عدد النسخ المتبقية قبل ارتكاب رقاقة."
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "اللاعب 1 · راهن على 4. 4 (تبقى 4)\nالتبديل إلى أربعة. تحقق من عدد النسخ المتبقية قبل ارتكاب رقاقة.",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "اللاعب 1 · راهن على 9. 9 (تبقى 4)\nستحسم هذه الحركة مصير الرهان. ستكون النقاط النهائية 3 / 6 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "card_label": "{rank} من {suit}",
@@ -2021,7 +2022,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Beenden Sie dreizehn Runden mit den meisten Chips, indem Sie den Rang der nächsten Karte vorhersagen.",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Spieler 1 · Auf 5 setzen. 5 (4 übrig)\nWetten Sie auf fünf, während alle vier Fünfen noch verfügbar sind. Ein Spiel gewinnt einen Chip.",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Spieler 2 · Auf 5 setzen. 5 (4 übrig)\nDer andere Spieler gibt auch fünf zurück. Jeder kann die sichtbaren Restzahlen verwenden, um seine Chancen zu vergleichen.",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Spieler 1 · Auf 4 setzen. 4 (4 übrig)\nUmschalten auf 4. Prüfen Sie, wie viele Kopien noch übrig sind, bevor Sie einen Chip besetzen."
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Spieler 1 · Auf 4 setzen. 4 (4 übrig)\nUmschalten auf 4. Prüfen Sie, wie viele Kopien noch übrig sind, bevor Sie einen Chip besetzen.",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "Spieler 1 · Auf 9 setzen. 9 (4 übrig)\nMit diesem Zug wird der Pot entschieden. Die Endstände werden in Sitzreihenfolge 3 / 6 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "card_label": "{rank} von {suit}",
@@ -2068,7 +2070,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Finaliza trece rondas con la mayoría de fichas prediciendo el rango de la siguiente carta.",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Jugador 1 · Apostar por 5. 5 (quedan 4)\nApuesta a cinco mientras que los cuatro cincos están todavía disponibles. Un partido gana un chip.",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Jugador 2 · Apostar por 5. 5 (quedan 4)\nEl otro jugador también respalda cinco. Todos pueden usar los conteos visibles restantes para comparar sus oportunidades.",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Jugador 1 · Apostar por 4. 4 (quedan 4)\nCambie a cuatro. Compruebe cuántas copias quedan antes de enviar un chip."
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Jugador 1 · Apostar por 4. 4 (quedan 4)\nCambie a cuatro. Compruebe cuántas copias quedan antes de enviar un chip.",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "Jugador 1 · Apostar por 9. 9 (quedan 4)\nEsta jugada decidirá el bote. Las puntuaciones finales serán 3 / 6, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "card_label": "{rank} de {suit}",
@@ -2115,7 +2118,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Terminez treize tours avec le plus de jetons en prédisant le rang de la prochaine carte.",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Joueur 1 · Parier sur 5. 5 (4 restantes)\nPari sur cinq alors que les quatre cinq sont toujours disponibles. Un match gagne une puce.",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Joueur 2 · Parier sur 5. 5 (4 restantes)\nL'autre joueur aussi en dos cinq. Tout le monde peut utiliser les comptes restants visibles pour comparer leurs chances.",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Joueur 1 · Parier sur 4. 4 (4 restantes)\nPassez à quatre. Vérifiez combien de copies restent avant de commettre une puce."
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Joueur 1 · Parier sur 4. 4 (4 restantes)\nPassez à quatre. Vérifiez combien de copies restent avant de commettre une puce.",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "Joueur 1 · Parier sur 9. 9 (4 restantes)\nCe coup décidera de l’attribution du pot. Les scores finaux seront de 3 / 6, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "card_label": "{rank} de {suit}",
@@ -2162,7 +2166,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "अगले कार्ड के रैंकिंग की भविष्यवाणी करके सबसे अधिक चिप्स के साथ 13 दौरों को समाप्त करें।",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "खिलाड़ी 1 · 5 पर दांव लगाएं. 5 (4 बचे हैं)\n5 पर प्रतिस्पर्धा करें, जबकि सभी 4 फीस अभी भी उपलब्ध हैं। एक मैच एक चिप जीतता है।",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "खिलाड़ी 2 · 5 पर दांव लगाएं. 5 (4 बचे हैं)\nदूसरा खिलाड़ी भी पांच पीछे है। हर कोई अपनी संभावनाओं की तुलना करने के लिए दिखाई देने वाले शेष गिनती का उपयोग कर सकता है।",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "खिलाड़ी 1 · 4 पर दांव लगाएं. 4 (4 बचे हैं)\nचार में स्विच करें। एक चिप को संभालने से पहले कितने प्रतियां बनी रहती हैं, देखें।"
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "खिलाड़ी 1 · 4 पर दांव लगाएं. 4 (4 बचे हैं)\nचार में स्विच करें। एक चिप को संभालने से पहले कितने प्रतियां बनी रहती हैं, देखें।",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "खिलाड़ी 1 · 9 पर दांव लगाएं. 9 (4 बचे हैं)\nइस चाल से दाँव की रकम का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 3 / 6 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "card_label": "{suit} का {rank}",
@@ -2209,7 +2214,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Termine treze rodadas com a maioria de fichas, previndo a classificação do próximo cartão.",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Jogador 1 · Apostar em 5. 5 (restam 4)\nAposto em cinco enquanto os quatro cincos ainda estão disponíveis. Um jogo ganha um chip.",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Jogador 2 · Apostar em 5. 5 (restam 4)\nO outro jogador também apoia cinco. Todos podem usar as contagens visível para comparar suas chances.",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Jogador 1 · Apostar em 4. 4 (restam 4)\nMude para quatro. Verifique quantas cópias ainda existem antes de enviar um chip."
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Jogador 1 · Apostar em 4. 4 (restam 4)\nMude para quatro. Verifique quantas cópias ainda existem antes de enviar um chip.",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "Jogador 1 · Apostar em 9. 9 (restam 4)\nEsta jogada decidirá o pote. Os placares finais serão 3 / 6, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "card_label": "{rank} de {suit}",
@@ -2256,7 +2262,8 @@
         "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "以预测下一张卡片的等级 完成13轮 以最多芯片完成",
         "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "玩家 1 · 押5. 5（还剩4张）\n赌五,而所有四五仍然可用。火柴赢得芯片",
         "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "玩家 2 · 押5. 5（还剩4张）\n另一个玩家也支持 5 。 每个人可以使用可见的剩余计数来比较他们的机会 。",
-        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "玩家 1 · 押4. 4（还剩4张）\n切换到四个。 在投入芯片之前, 请先检查还有多少副本 。"
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "玩家 1 · 押4. 4（还剩4张）\n切换到四个。 在投入芯片之前, 请先检查还有多少副本 。",
+        "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win.": "玩家 1 · 押9. 9（还剩4张）\n这一步将决定底池的归属。 按座位顺序，最终得分将为3 / 6。 玩家2将获胜。"
       },
       "client_strings": {
         "card_label": "{suit}{rank}",
@@ -2422,8 +2429,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Finish thirteen rounds with the most chips by predicting the rank of the next card.",
-        "move": null
+        "text": "Finish thirteen rounds with the most chips by predicting the rank of the next card."
       },
       {
         "text": "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.",
@@ -2442,6 +2448,57 @@
         "move": {
           "rank": 2
         }
+      },
+      {
+        "move": {
+          "rank": 10
+        }
+      },
+      {
+        "move": {
+          "rank": 9
+        }
+      },
+      {
+        "move": {
+          "rank": 6
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 0
+        }
+      },
+      {
+        "move": {
+          "rank": 2
+        }
+      },
+      {
+        "move": {
+          "rank": 8
+        }
+      },
+      {
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "move": {
+          "rank": 7
+        },
+        "text": "Player 1 · Bet on 9. 9 (4 left)\nThis play will settle the pot. The final scores will be 3 / 6 in seat order. Player 2 will win."
       }
     ]
   }

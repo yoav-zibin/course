@@ -5756,8 +5756,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "ادفع مربعي c-pawn. المسافة الإضافية لفتح مساحة المطالبات على اللوحة الأوسع.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "يجيب الأسود مع ج-الفرس، ومنع تقدم الأبيض مباشرة على هذا الملف.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "يطور الأبيض بيدق آخر على ملف j ، مما يخلق مساحة للقطع وراءه.",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "الأسود يدفع مربعين d-pawn. تهبط قطريا بجانب c-pawn الأبيض.",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "يلتقط الأبيض من c4 إلى d5. يلتقط البيدق ملفات التغيير ، بحيث يمكن لبيدق محظور التحرك إلى الأمام مرة أخرى عندما يظهر عدو قطريا."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "حدد القطعة على j3 → انتقل إلى i4. الهجوم على الملك سيترك الجانب المدافع بدون هروب قانوني ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5789,8 +5788,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Drücken Sie die c-pawn zwei Quadrate. Die zusätzliche Öffnung Abstand beansprucht Platz auf der breiteren Platine.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "Schwarz antwortet mit seinem c-pawn, Whites direkten Fortschritt auf dieser Akte zu blockieren.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White entwickelt einen weiteren Bauer auf der j-Datei, der Raum für die dahinter liegenden Stücke schafft.",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "Schwarz drückt die d-pawn zwei Quadrate. Es landet diagonal neben der weißen c-pawn.",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Weiß fängt von c4 zu d5. Pawn fängt Dateien ändern, so dass ein blockierter Bauer kann sich wieder vorwärts bewegen, wenn ein Feind diagonal erscheint."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Figur auf j3 auswählen → Nach i4 ziehen. Der Angriff auf den König wird die Verteidigung verlassen, ohne dass es legal ist. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5822,8 +5820,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "La distancia de apertura extra reclama espacio en el tablero más amplio.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "El negro responde con su bostezo c, bloqueando el avance directo de White en ese archivo.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White desarrolla otro peón en el archivo j, creando espacio para las piezas detrás de él.",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "El negro empuja el p-p-p-d dos cuadrados. Aterriza diagonalmente al lado del p-p-p-c-blanco.",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Capturas blancas de c4 a d5. Peón captura archivos de cambio, por lo que un peón bloqueado puede moverse hacia adelante de nuevo cuando un enemigo aparece diagonalmente."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Seleccionar pieza en j3 → Mover a i4. El ataque al rey dejará al lado defensor sin una salida legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5855,8 +5852,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Poussez le c-pawn deux carrés. La distance d'ouverture supplémentaire réclame de l'espace sur le tableau plus large.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "Black répond avec son c-pawn, bloquant l'avance directe de White sur ce fichier.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White développe un autre pion sur le fichier j, créant de la place pour les pièces derrière.",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "Le noir pousse le d-pawn deux carrés. Il atterrit en diagonale à côté du c-pawn blanc.",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Les captures blanches de c4 à d5. Pawn capture des fichiers de changement, de sorte qu'un pion bloqué peut avancer à nouveau quand un ennemi apparaît diagonalement."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Choisir la pièce en j3 → Déplacer en i4. L'attaque du roi laissera le côté défendant sans évasion légale. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5888,8 +5884,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "C-plol दो वर्ग को दबाएँ. अतिरिक्त दूरी का दावा है कि व्यापक बोर्ड पर स्थान है.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "ब्लैक उत्तर उनके Caphs के साथ, सफेद के सीधे आगे उस फ़ाइल पर.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "सफेद पैदल एक अन्य पैदल को J- फ़ाइल पर डालता है, उसके पीछे के टुकड़ों के लिए कमरा बनाता है.",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "काला दो वर्ग को ढकेलता है. यह देश सफेद सफेद समुद्री जलसा के बगल में है.",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "C4 से D5 तक सफेद कैप्चर करता है. P आयत 4 से D5. Prol फ़ाइलों को कैप्चर करता है, इसलिए एक बंद पैदल फिर से आगे बढ़ सकता है जब दुश्मनी दिखायी देता है."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "j3 की गोटी चुनें → i4 पर चलें. राजा पर हमला बिना कानूनी बचाव के बचाव - पक्ष छोड़ देगा । इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5921,8 +5916,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Empurre o c-pawn dois quadrados. A distância extra de abertura reivindica espaço na placa mais ampla.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "Preto responde com o seu c-pawn, bloqueando o avanço directo do White sobre aquele arquivo.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White desenvolve outro peão no arquivo j, criando espaço para as peças atrás dele.",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "Preto empurra o peão-d dois quadrados. Aterriza diagonalmente ao lado do peão-c branco.",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Capturas brancas de c4 para d5. Peão capturas mudar arquivos, para que um peão bloqueado pode avançar novamente quando um inimigo aparece diagonalmente."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Selecionar peça em j3 → Mover para i4. O ataque ao rei deixará o lado defensor sem uma fuga legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5954,8 +5948,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "推开C -bawn两个方形 额外的开口距离要求空间在更大的板上",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "黑人用C -bawn回答 阻止White直接推进那份文件",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "白的在J文件上又开发了另一个棋子 给后面的碎片创造空间",
-        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "黑色将 d-bawn 推向两个方形。 它在白色 c-bawn 旁边的对角 。",
-        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "白捕获从 C4 到 d5. 。 虾捕获会改变文件, 这样被封住的当面可以再次移动 当敌人出现对角时 。"
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "选择 j3 上的棋子 → 移到 i4. 国王的进攻 将离开防卫方 无法合法逃脱 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5983,31 +5976,30 @@
         "text": "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important."
       },
       {
-        "text": "Push the c-pawn two squares. The extra opening distance claims space on the wider board.",
         "move": {
           "from": 14,
           "to": 38,
           "promo": ""
-        }
+        },
+        "text": "Push the c-pawn two squares. The extra opening distance claims space on the wider board."
       },
       {
-        "text": "Black answers with its c-pawn, blocking White's direct advance on that file.",
         "move": {
           "from": 74,
           "to": 50,
           "promo": ""
-        }
+        },
+        "text": "Black answers with its c-pawn, blocking White's direct advance on that file."
       },
       {
-        "text": "White develops another pawn on the j-file, creating room for the pieces behind it.",
         "move": {
           "from": 21,
           "to": 33,
           "promo": ""
-        }
+        },
+        "text": "White develops another pawn on the j-file, creating room for the pieces behind it."
       },
       {
-        "text": "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.",
         "move": {
           "from": 75,
           "to": 51,
@@ -6015,12 +6007,453 @@
         }
       },
       {
-        "text": "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.",
         "move": {
           "from": 38,
           "to": 51,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 78,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 69,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 86,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 71,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 81,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 70,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 70,
+          "to": 83,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 84,
+          "to": 85,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 67,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 79,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 64,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 87,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 86,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 85,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 68,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 44,
+          "promo": ""
+        },
+        "text": "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win."
       }
     ]
   }

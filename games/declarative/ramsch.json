@@ -1479,7 +1479,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "تجنب أعلى مجموع نقاط بطاقة، إلا إذا كنت تستطيع أن تأخذ كل خدعة للفوز صريح.",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "اللاعب 1 · العب 7♦\nيؤدي الماس منخفضة للحفاظ على خدعة الأولى غير مكلفة.",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "اللاعب 2 · العب K♦\nيتبع ملك الماس حذوه ويهدد بجمع الخدعة.",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "اللاعب 3 · العب 8♦\nالثمانية يبقون تحت الملك. بطاقة منخفضة يمكن تجنب أخذ النقاط بالفعل في الوسط."
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "اللاعب 3 · العب 8♦\nالثمانية يبقون تحت الملك. بطاقة منخفضة يمكن تجنب أخذ النقاط بالفعل في الوسط.",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "اللاعب 3 · العب A♣\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 79 / 27 / 14 بحسب ترتيب المقاعد. سيفوز اللاعبون 2 و3 معًا."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1521,7 +1522,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Vermeiden Sie den höchsten Kartenpunkt insgesamt, es sei denn, Sie können jeden Stich für einen direkten Gewinn nehmen.",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Spieler 1 · 7♦ spielen\nFühren Sie einen niedrigen Diamanten, um den ersten Trick kostengünstig zu halten.",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Spieler 2 · K♦ spielen\nDer König der Diamanten folgt dem Anzug und droht, den Trick zu sammeln.",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Spieler 3 · 8♦ spielen\nDie acht bleibt unter dem König. Eine niedrige Karte kann die Punkte schon in der Mitte vermeiden."
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Spieler 3 · 8♦ spielen\nDie acht bleibt unter dem König. Eine niedrige Karte kann die Punkte schon in der Mitte vermeiden.",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "Spieler 3 · A♣ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 79 / 27 / 14 betragen. Die Spieler 2 und 3 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1563,7 +1565,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Evite el máximo total de puntos de cartas, a menos que pueda tomar cada truco para una victoria absoluta.",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Jugador 1 · Jugar 7♦\nLleva un diamante bajo para mantener el primer truco barato.",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Jugador 2 · Jugar K♦\nEl rey de diamantes sigue el ejemplo y amenaza con recoger el truco.",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Jugador 3 · Jugar 8♦\nLos ocho se quedan debajo del rey. Una carta baja puede evitar tomar los puntos ya en el medio."
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Jugador 3 · Jugar 8♦\nLos ocho se quedan debajo del rey. Una carta baja puede evitar tomar los puntos ya en el medio.",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "Jugador 3 · Jugar A♣\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 79 / 27 / 14, en orden de asiento. Ganarán juntos los jugadores 2 y 3."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1605,7 +1608,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Évitez le plus haut nombre de points de carte, à moins que vous puissiez prendre chaque tour pour une victoire pure et simple.",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Joueur 1 · Jouer 7♦\nMenez un diamant bas pour garder le premier tour peu coûteux.",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Joueur 2 · Jouer K♦\nLe roi des diamants suit la même voie et menace de recueillir l'astuce.",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Joueur 3 · Jouer 8♦\nLes huit restent en dessous du roi. Une carte basse peut éviter de prendre les points déjà au milieu."
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Joueur 3 · Jouer 8♦\nLes huit restent en dessous du roi. Une carte basse peut éviter de prendre les points déjà au milieu.",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "Joueur 3 · Jouer A♣\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 79 / 27 / 14, dans l’ordre des joueurs. Les joueurs 2 et 3 gagneront ensemble."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1647,7 +1651,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "सबसे अधिक कार्ड-पॉइंट कुल से बचें, जब तक कि आप एक उचित जीत के लिए हर चाल ले सकते हैं।",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "खिलाड़ी 1 · 7♦ खेलें\nपहली चाल को कम महंगा रखने के लिए एक कम हीरे ले लो।",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "खिलाड़ी 2 · K♦ खेलें\nडायमंड के राजा अनुसरण करता है और चाल को इकट्ठा करने की धमकी देता है।",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "खिलाड़ी 3 · 8♦ खेलें\nआठ लोग राजा के नीचे रहते हैं। एक कम कार्ड पहले से ही मध्य में अंक लेने से बच सकता है।"
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "खिलाड़ी 3 · 8♦ खेलें\nआठ लोग राजा के नीचे रहते हैं। एक कम कार्ड पहले से ही मध्य में अंक लेने से बच सकता है।",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "खिलाड़ी 3 · A♣ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 79 / 27 / 14 होंगे। खिलाड़ी 2 और 3 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1689,7 +1694,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Evite o total mais alto de pontos de cartas, a menos que você possa aceitar cada truque para uma vitória total.",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Jogador 1 · Jogar 7♦\nLeve um diamante baixo para manter o primeiro truque barato.",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Jogador 2 · Jogar K♦\nO rei dos diamantes segue o fato e ameaça recolher o truque.",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Jogador 3 · Jogar 8♦\nOs oito ficam abaixo do rei. Um cartão baixo pode evitar tomar os pontos já no meio."
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Jogador 3 · Jogar 8♦\nOs oito ficam abaixo do rei. Um cartão baixo pode evitar tomar os pontos já no meio.",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "Jogador 3 · Jogar A♣\nIsso decidirá a última vaza da distribuição. Os placares finais serão 79 / 27 / 14, na ordem dos assentos. Os jogadores 2 e 3 vencerão juntos."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1731,7 +1737,8 @@
         "Avoid the highest card-point total, unless you can take every trick for an outright win.": "避免最高卡点总数,除非你能为彻底胜利 采取所有手段。",
         "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "玩家 1 · 打出 7♦\n带领低金刚钻石 以保持第一个花招便宜。",
         "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "玩家 2 · 打出 K♦\n钻石王追着西装 威胁要收集诡计",
-        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "玩家 3 · 打出 8♦\n国王下方的八人留下低卡可以避免在中间取分。"
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "玩家 3 · 打出 8♦\n国王下方的八人留下低卡可以避免在中间取分。",
+        "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together.": "玩家 3 · 打出 A♣\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为79 / 27 / 14。 玩家2和3将共同获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1768,8 +1775,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Avoid the highest card-point total, unless you can take every trick for an outright win.",
-        "move": null
+        "text": "Avoid the highest card-point total, unless you can take every trick for an outright win."
       },
       {
         "text": "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.",
@@ -1788,6 +1794,142 @@
         "move": {
           "card": 19
         }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        },
+        "text": "Player 3 · Play A♣\nThis will settle the last trick of the deal. The final scores will be 79 / 27 / 14 in seat order. Players 2 and 3 will win together."
       }
     ]
   }

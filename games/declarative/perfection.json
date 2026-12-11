@@ -2833,7 +2833,8 @@
         "Find matching shapes and collect more pairs than the other player.": "العثور على الأشكال المطابقة وجمع المزيد من أزواج من لاعب آخر.",
         "Turn over the fourth tile to learn its shape and remember the position.": "بدوره على البلاط الرابع لمعرفة شكله وتذكر الموقف.",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "تحقق من البلاط الثالث لشريكها. تختلف الأشكال ، لذلك لا عشرات البلاط ويمر بدوره.",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "اللاعب التالي يكشف البلاط الرابع مرة أخرى. شكل يتذكر يجعل من السهل لاختبار شريك مختلف."
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "اللاعب التالي يكشف البلاط الرابع مرة أخرى. شكل يتذكر يجعل من السهل لاختبار شريك مختلف.",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. سيكشف ذلك آخر زوج متطابق. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 4 – 2."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -2871,7 +2872,8 @@
         "Find matching shapes and collect more pairs than the other player.": "Finde passende Formen und sammle mehr Paare als der andere Spieler.",
         "Turn over the fourth tile to learn its shape and remember the position.": "Drehen Sie die vierte Kachel, um ihre Form zu lernen und erinnern Sie sich an die Position.",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "Überprüfen Sie die dritte Kachel für seinen Partner. Die Formen unterscheiden sich, so dass weder Kachel punktet und die Kurve geht.",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "Der nächste Spieler entdeckt wieder die vierte Kachel. Eine erinnerte Form macht es einfacher, einen anderen Partner zu testen."
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "Der nächste Spieler entdeckt wieder die vierte Kachel. Eine erinnerte Form macht es einfacher, einen anderen Partner zu testen.",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. Damit wird das letzte Paar aufgedeckt. Mit diesem Zug gewinnt P1. Endstand: 4 – 2."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -2909,7 +2911,8 @@
         "Find matching shapes and collect more pairs than the other player.": "Encuentra formas que coincidan y recoge más pares que el otro jugador.",
         "Turn over the fourth tile to learn its shape and remember the position.": "Gire la cuarta ficha para aprender su forma y recordar la posición.",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "Compruebe la tercera ficha para su pareja. Las formas difieren, por lo que ni las puntuaciones de la ficha y el turno pasa.",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "El siguiente jugador descubre el cuarto azulejo de nuevo. Una forma recordada hace más fácil probar a un socio diferente."
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "El siguiente jugador descubre el cuarto azulejo de nuevo. Una forma recordada hace más fácil probar a un socio diferente.",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. Así se descubrirá la última pareja. Esta jugada dará la victoria a P1. Marcador final: 4 – 2."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2947,7 +2950,8 @@
         "Find matching shapes and collect more pairs than the other player.": "Trouvez des formes correspondantes et collectez plus de paires que l'autre joueur.",
         "Turn over the fourth tile to learn its shape and remember the position.": "Retournez la quatrième tuile pour en apprendre la forme et rappelez-vous la position.",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "Vérifiez la troisième tuile pour son partenaire. Les formes diffèrent, donc ni les scores de tuile et le tour passe.",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "Le prochain joueur découvre à nouveau la quatrième tuile. Une forme rappelée facilite le test d'un autre partenaire."
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "Le prochain joueur découvre à nouveau la quatrième tuile. Une forme rappelée facilite le test d'un autre partenaire.",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. Cela révélera la dernière paire. Ce coup donnera la victoire à P1. Score final : 4 – 2."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -2985,7 +2989,8 @@
         "Find matching shapes and collect more pairs than the other player.": "अन्य खिलाड़ी से मिलते हुए आकार मिलान करे तथा ज्यादा जोड़ें.",
         "Turn over the fourth tile to learn its shape and remember the position.": "चौथा टाइल जिससे उसका आकार सीख सके और स्थान याद आए.",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "उसके साथी के लिये तीसरी टाइलें जाँचें. आकार अलग अलग होते हैं, वैसे ही अंक और बारी पास भी नही है.",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "अगला खिलाड़ी चौथे टाइल को फिर से प्रदर्शित करता है. याद रखने का आकार एक भिन्न साथी को जाँचने में आसान होता है."
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "अगला खिलाड़ी चौथे टाइल को फिर से प्रदर्शित करता है. याद रखने का आकार एक भिन्न साथी को जाँचने में आसान होता है.",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. इससे आखिरी मिलती जोड़ी खुल जाएगी। इस चाल से P1 जीतेंगे। अंतिम स्कोर 4 – 2 होगा।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -3023,7 +3028,8 @@
         "Find matching shapes and collect more pairs than the other player.": "Encontre formas compatíveis e recolha mais pares do que o outro jogador.",
         "Turn over the fourth tile to learn its shape and remember the position.": "Vire o quarto azulejo para aprender a sua forma e lembrar a posição.",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "Verifique o terceiro azulejo para o seu parceiro. As formas diferem, por isso, nenhum azulejo pontua e o giro passa.",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "O próximo jogador descobre o quarto azulejo novamente. Uma forma lembrada torna mais fácil testar um parceiro diferente."
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "O próximo jogador descobre o quarto azulejo novamente. Uma forma lembrada torna mais fácil testar um parceiro diferente.",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. Isso revelará o último par. Esta jogada dará a vitória a P1. Placar final: 4 – 2."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -3061,7 +3067,8 @@
         "Find matching shapes and collect more pairs than the other player.": "查找匹配形状并收集比其他玩家更多的配对。",
         "Turn over the fourth tile to learn its shape and remember the position.": "翻过第四张牌 学习它的形状 记住位置",
         "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.": "检查第三个牌的伴侣。形状不同,没有牌分和转弯。",
-        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "下一个玩家再次发现第四个瓷砖。 被记住的形状可以更容易测试另一个伴侣 。"
+        "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.": "下一个玩家再次发现第四个瓷砖。 被记住的形状可以更容易测试另一个伴侣 。",
+        "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2.": "?. 这步将翻出最后一对相同的牌。 这一步将让 P1 获胜。 最终比分为 4 – 2。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -3094,22 +3101,168 @@
         "text": "Find matching shapes and collect more pairs than the other player."
       },
       {
-        "text": "Turn over the fourth tile to learn its shape and remember the position.",
         "move": {
           "flip": 3
+        },
+        "text": "Turn over the fourth tile to learn its shape and remember the position."
+      },
+      {
+        "move": {
+          "flip": 2
+        },
+        "text": "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes."
+      },
+      {
+        "move": {
+          "flip": 3
+        },
+        "text": "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner."
+      },
+      {
+        "move": {
+          "flip": 10
         }
       },
       {
-        "text": "Check the third tile for its partner. The shapes differ, so neither tile scores and the turn passes.",
+        "move": {
+          "flip": 7
+        }
+      },
+      {
+        "move": {
+          "flip": 6
+        }
+      },
+      {
+        "move": {
+          "flip": 1
+        }
+      },
+      {
+        "move": {
+          "flip": 4
+        }
+      },
+      {
+        "move": {
+          "flip": 10
+        }
+      },
+      {
+        "move": {
+          "flip": 9
+        }
+      },
+      {
+        "move": {
+          "flip": 9
+        }
+      },
+      {
+        "move": {
+          "flip": 5
+        }
+      },
+      {
         "move": {
           "flip": 2
         }
       },
       {
-        "text": "The next player uncovers the fourth tile again. A remembered shape makes it easier to test a different partner.",
+        "move": {
+          "flip": 1
+        }
+      },
+      {
+        "move": {
+          "flip": 8
+        }
+      },
+      {
+        "move": {
+          "flip": 9
+        }
+      },
+      {
+        "move": {
+          "flip": 11
+        }
+      },
+      {
+        "move": {
+          "flip": 8
+        }
+      },
+      {
+        "move": {
+          "flip": 0
+        }
+      },
+      {
+        "move": {
+          "flip": 11
+        }
+      },
+      {
+        "move": {
+          "flip": 10
+        }
+      },
+      {
+        "move": {
+          "flip": 8
+        }
+      },
+      {
+        "move": {
+          "flip": 7
+        }
+      },
+      {
+        "move": {
+          "flip": 4
+        }
+      },
+      {
+        "move": {
+          "flip": 5
+        }
+      },
+      {
+        "move": {
+          "flip": 10
+        }
+      },
+      {
+        "move": {
+          "flip": 6
+        }
+      },
+      {
+        "move": {
+          "flip": 9
+        }
+      },
+      {
+        "move": {
+          "flip": 8
+        }
+      },
+      {
+        "move": {
+          "flip": 6
+        }
+      },
+      {
         "move": {
           "flip": 3
         }
+      },
+      {
+        "move": {
+          "flip": 9
+        },
+        "text": "?. This will reveal the final matching pair. This move will give P1 the win. Final score: 4 – 2."
       }
     ]
   }

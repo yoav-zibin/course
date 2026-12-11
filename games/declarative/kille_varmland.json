@@ -5120,7 +5120,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "احتفظ ببطاقة نهائية منخفضة وتجنب نقاط الجزاء على الصفقات.",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "اللاعب 2 · اختر Husu · المرتبة 18/21 · 15 نقاط → استبدل 1 بطاقات مختارة\nبطاقة هوسو للصرافة، بطاقة عالية القيمة. الاحتفاظ ببطاقة نهائية مكلفة سيعرضك لعقوبة أكبر.",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "اللاعب 1 · اختر Kuku · المرتبة 20/21 · 17 نقاط → استبدل 1 بطاقات مختارة\nاللاعب التالي يحل محل كوكو لنفس السبب. فقط البطاقة المحددة تترك اليد.",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "اللاعب 2 · ابدأ بـ12 · المرتبة 15/21 · 12 نقاط\nيؤدي اثني عشر للحصول عليه من اليد مع الحفاظ على خيارات أقل في وقت لاحق."
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "اللاعب 2 · ابدأ بـ12 · المرتبة 15/21 · 12 نقاط\nيؤدي اثني عشر للحصول عليه من اليد مع الحفاظ على خيارات أقل في وقت لاحق.",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "اللاعب 2 · أعلن أن ورقتي الأدنى\nسيحسم مجموع نقاط الجزاء الأقل الفوز. ستكون النقاط النهائية 8 / 51 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "between_prompt": "حُسب التوزيع وكُشفت البطاقات الأخيرة. يبدأ الموزع التالي الباقي توزيعًا جديدًا.",
@@ -5249,7 +5250,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "Halten Sie eine niedrige letzte Karte und vermeiden Strafpunkte über die Angebote.",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Spieler 2 · Husu · Rang 18/21 · 15 Punkte auswählen → 1 gewählte Karten tauschen\nTauschen Sie Husu, eine hochwertige Karte. Eine kostspielige endgültige Karte zu halten würde Sie einer größeren Strafe aussetzen.",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Spieler 1 · Kuku · Rang 20/21 · 17 Punkte auswählen → 1 gewählte Karten tauschen\nDer nächste Spieler ersetzt Kuku aus dem gleichen Grund. Nur die ausgewählte Karte verlässt die Hand.",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Spieler 2 · 12 · Rang 15/21 · 12 Punkte ausspielen\nFühren Sie die zwölf, um es aus der Hand zu bekommen, während die Beibehaltung niedrigerer Optionen für später."
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Spieler 2 · 12 · Rang 15/21 · 12 Punkte ausspielen\nFühren Sie die zwölf, um es aus der Hand zu bekommen, während die Beibehaltung niedrigerer Optionen für später.",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "Spieler 2 · Niedrigste Karte ansagen\nDie niedrigere Strafpunktzahl wird entscheiden. Die Endstände werden in Sitzreihenfolge 8 / 51 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "between_prompt": "Hand gewertet, letzte Karten offen. Der nächste überlebende Geber beginnt.",
@@ -5378,7 +5380,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "Mantenga una carta final baja y evite puntos de penalización sobre las ofertas.",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Jugador 2 · Elegir Husu · rango 18/21 · 15 puntos → Cambia 1 cartas elegidas\nIntercambio Husu, una tarjeta de alto valor. Mantener una costosa tarjeta final te expondría a una pena más grande.",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Jugador 1 · Elegir Kuku · rango 20/21 · 17 puntos → Cambia 1 cartas elegidas\nEl siguiente jugador reemplaza a Kuku por la misma razón. Sólo la carta seleccionada deja la mano.",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Jugador 2 · Salir con 12 · rango 15/21 · 12 puntos\nLidera a los doce para sacarlo de la mano mientras conserva las opciones más bajas para más tarde."
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Jugador 2 · Salir con 12 · rango 15/21 · 12 puntos\nLidera a los doce para sacarlo de la mano mientras conserva las opciones más bajas para más tarde.",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "Jugador 2 · Declarar la más baja\nEl menor total de penalizaciones decidirá la victoria. Las puntuaciones finales serán 8 / 51, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "between_prompt": "Reparto puntuado y cartas finales públicas. El siguiente repartidor superviviente empieza.",
@@ -5507,7 +5510,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "Gardez une carte finale basse et évitez les points de pénalité sur les offres.",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Joueur 2 · Choisir Husu · rang 18/21 · 15 points → Échanger les 1 cartes choisies\nÉchangez Husu, une carte de grande valeur. Garder une carte finale coûteuse vous exposerait à une pénalité plus grande.",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Joueur 1 · Choisir Kuku · rang 20/21 · 17 points → Échanger les 1 cartes choisies\nLe joueur suivant remplace Kuku pour la même raison. Seule la carte sélectionnée laisse la main.",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Joueur 2 · Mener avec 12 · rang 15/21 · 12 points\nConduisez les douze pour le sortir de la main tout en préservant les options inférieures pour plus tard."
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Joueur 2 · Mener avec 12 · rang 15/21 · 12 points\nConduisez les douze pour le sortir de la main tout en préservant les options inférieures pour plus tard.",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "Joueur 2 · Déclarer la plus basse\nLe total de pénalités le plus bas déterminera le gagnant. Les scores finaux seront de 8 / 51, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "between_prompt": "Donne comptée, cartes finales révélées. Le prochain donneur en jeu commence.",
@@ -5636,7 +5640,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "एक निचले अंतिम कार्ड रखें और सौदे पर जुर्माना बिंदुओं से बचें।",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "खिलाड़ी 2 · Husu · क्रम 18/21 · 15 अंक चुनें → चुने 1 पत्ते बदलें\nएक्सचेंज हाउस, एक उच्च मूल्य कार्ड। एक महंगा अंतिम कार्ड रखने से आपको एक बड़ा जुर्माना का सामना करना पड़ेगा।",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "खिलाड़ी 1 · Kuku · क्रम 20/21 · 17 अंक चुनें → चुने 1 पत्ते बदलें\nअगले खिलाड़ी एक ही कारण से कुकू को बदल देता है। केवल चुने हुए कार्ड हाथ छोड़ देता है।",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "खिलाड़ी 2 · 12 · क्रम 15/21 · 12 अंक से शुरुआत\nइसे हाथ से बाहर निकालने के लिए 12 का नेतृत्व करें, जबकि बाद में कम विकल्पों को बनाए रखें।"
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "खिलाड़ी 2 · 12 · क्रम 15/21 · 12 अंक से शुरुआत\nइसे हाथ से बाहर निकालने के लिए 12 का नेतृत्व करें, जबकि बाद में कम विकल्पों को बनाए रखें।",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "खिलाड़ी 2 · सबसे छोटा होने का दावा\nसबसे कम दंड अंक विजेता तय करेंगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 8 / 51 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "between_prompt": "हाथ के अंक जुड़ गए, अंतिम पत्ते खुले हैं। अगला बचा हुआ बाँटने वाला नया हाथ शुरू करे।",
@@ -5765,7 +5770,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "Mantenha um cartão final baixo e evite pontos de penalização sobre as ofertas.",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Jogador 2 · Selecionar Husu · posição 18/21 · 15 pontos → Troque 1 cartas escolhidas\nTroca Husu, um cartão de alto valor. Manter um cartão final caro expôs-lo a uma penalidade maior.",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Jogador 1 · Selecionar Kuku · posição 20/21 · 17 pontos → Troque 1 cartas escolhidas\nO próximo jogador substitui o Kuku pela mesma razão. Apenas a carta seleccionada deixa a mão.",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Jogador 2 · Abra com 12 · posição 15/21 · 12 pontos\nLeve os doze para tirá-lo da mão, preservando opções mais baixas para mais tarde."
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Jogador 2 · Abra com 12 · posição 15/21 · 12 pontos\nLeve os doze para tirá-lo da mão, preservando opções mais baixas para mais tarde.",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "Jogador 2 · Declarar a mais baixa\nO menor total de penalidades decidirá a vitória. Os placares finais serão 8 / 51, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "between_prompt": "Mão pontuada, cartas finais públicas. O próximo distribuidor sobrevivente começa.",
@@ -5894,7 +5900,8 @@
         "Keep a low final card and avoid penalty points over the deals.": "保持低最后卡 避免罚款点 交易。",
         "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "玩家 2 · 选择 Husu · 级别 18/21 · 15 分 → 替换所选1张牌\n交换胡苏,高价值卡保留昂贵的最后一张卡片 会使你面临更大的处罚",
         "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "玩家 1 · 选择 Kuku · 级别 20/21 · 17 分 → 替换所选1张牌\n下一个玩家以同样的理由替换 Kuku。 只有选中的牌才能离开手 。",
-        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "玩家 2 · 领出12 · 级别 15/21 · 12 分\n12号船先引出它 让它从手边上消失 然后再保留较低的选择"
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "玩家 2 · 领出12 · 级别 15/21 · 12 分\n12号船先引出它 让它从手边上消失 然后再保留较低的选择",
+        "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win.": "玩家 2 · 宣告最低\n罚分较低的一方将获胜。 按座位顺序，最终得分将为8 / 51。 玩家1将获胜。"
       },
       "client_strings": {
         "between_prompt": "本手已计分，最终牌全部公开。下一位存活庄家开始下一手。",
@@ -6189,8 +6196,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Keep a low final card and avoid penalty points over the deals.",
-        "move": null
+        "text": "Keep a low final card and avoid penalty points over the deals."
       },
       {
         "text": "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.",
@@ -6216,6 +6222,254 @@
           "type": "lead",
           "card": 29
         }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "declare"
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            4,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "declare"
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": []
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            34,
+            32,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "declare"
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            41,
+            40,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            11
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            4,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "swap",
+          "cards": [
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "type": "lead",
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "type": "declare"
+        },
+        "text": "Player 2 · Declare lowest\nThe lower penalty total will decide the winner. The final scores will be 8 / 51 in seat order. Player 1 will win."
       }
     ]
   }

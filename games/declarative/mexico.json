@@ -1179,7 +1179,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "اللاعب 1 · ارمِ النرد. لفة اثنين من النرد لإنشاء النتيجة. A 21 يتفوق حتى يتضاعف، لذلك الحكم على لفة يستخدم ترتيب اللعبة بدلا من مبلغ عادي. الرميات: 1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "اللاعب 1 · أعد رمي النردين. أعد تدوير كلا النردين لمحاولة التحسين. يتم احتساب النتيجة الأخيرة فقط ، لذلك لا يمكن استعادة النتيجة السابقة. الرميات: 2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "اللاعب 1 · أعد رمي النردين. الترتيب21 ثم المزدوجات66 إلى11 ثم الأعداد بالأكبر أولًا.",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "اللاعب 1 · احتفظ بالرمية. الأدنى يخسر قطعة، قطعتين إذا ظهر21 نهائي؛ التعادل يعاد."
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "البنك هذا النرد النتيجة. اللاعب الآخر سوف ينفد من الأرواح. لاعب 1 سيفوز."
       },
       "client_strings": {
         "dice_value": "النرد {n}: {value}",
@@ -1220,7 +1220,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "Spieler 1 · Würfeln. Rollen Sie zwei Würfel, um eine Punktzahl zu etablieren. Ein 21-Platzierungen sogar verdoppelt, so die Bewertung der Rolle verwendet das Spiel .s Ranking statt einer gewöhnlichen Summe. Würfe genutzt: 1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "Spieler 1 · Beide erneut würfeln. Reroll beide Würfel zu versuchen, zu verbessern. Nur das letzte Ergebnis zählt, so dass die frühere Punktzahl nicht zurückgefordert werden kann. Würfe genutzt: 2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "Spieler 1 · Beide erneut würfeln. Rang:21, Pasche66–11, sonst größere Zahl zuerst.",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "Spieler 1 · Wurf behalten. Der Schwächere verliert einen Chip, zwei bei finaler21; Gleichstand wiederholt."
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "Bankieren Sie dieses Würfelergebnis. Der andere Spieler wird das Leben verlassen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "dice_value": "Würfel {n}: {value}",
@@ -1261,7 +1261,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "Jugador 1 · Tirar dados. Tira dos dados para establecer una puntuación. Un 21 supera incluso los dobles, por lo que juzgar el rollo utiliza el ranking del juego en lugar de una suma ordinaria. Tiradas usadas: 1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "Jugador 1 · Volver a tirar ambos. Retirar ambos dados para tratar de mejorar. Sólo el último resultado cuenta, por lo que la puntuación anterior no puede ser recuperado. Tiradas usadas: 2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "Jugador 1 · Volver a tirar ambos. Orden: 21, dobles 66–11, otros números con dado mayor primero.",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "Jugador 1 · Guardar tirada. El menor pierde una ficha, dos si un resultado final es21; empates repiten."
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "Banco de este resultado dados. El otro jugador se quedará sin vidas. Jugador 1 ganará."
       },
       "client_strings": {
         "dice_value": "Dado {n}: {value}",
@@ -1302,7 +1302,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "Joueur 1 · Lancer les dés. Roulez deux dés pour établir un score. Un 21 dépasse même les doubles, donc juger le roll utilise le classement du jeu plutôt qu'une somme ordinaire. Lancers utilisés : 1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "Joueur 1 · Relancer les deux dés. Reroller les deux dés pour essayer d'améliorer. Seul le dernier résultat compte, donc le score antérieur ne peut pas être récupéré. Lancers utilisés : 2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "Joueur 1 · Relancer les deux dés. Rang :21, doubles66–11, autres nombres avec grand dé devant.",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "Joueur 1 · Garder le lancer. Le plus faible perd un jeton, deux si un résultat est21 ; égalités rejouent."
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "Déterminez ce résultat. L'autre joueur va manquer de vies. Le joueur 1 va gagner."
       },
       "client_strings": {
         "dice_value": "Dé {n} : {value}",
@@ -1343,7 +1343,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "खिलाड़ी 1 · पासे फेंकें. अंक स्थापित करने के लिए दो पाँसा फेंकें. एक 21 बार दो बार दो बार दो बार दो बार का दबाव आता है, इसलिए रोल का इस्तेमाल एक साधारण योग के बजाय किया जाता है. फेंक: 1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "खिलाड़ी 1 · दोनों फिर फेंकें. दोनो उचितता के लिए बारी बारी से बारी से क्लिक करें. सिर्फ अंतिम परिणाम संख्या को ध्यान में रखते हुए,इसलिए पहले अंक को फिर से निकाला नहीं जा सकता. फेंक: 2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "खिलाड़ी 1 · दोनों फिर फेंकें. क्रम:21, जोड़े66 से11, फिर बड़े पासे को पहले रखकर संख्या।",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "खिलाड़ी 1 · अंक रखें. छोटा एक चिप खोता है, किसी अंतिम21 परदो; बराबरी दोहराएँ।"
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "इस पाँसा फेंकने का परिणाम होगा. अन्य खिलाड़ी जीवन से बाहर निकल जाएँगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "dice_value": "पासा {n}: {value}",
@@ -1384,7 +1384,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "Jogador 1 · Rolar dados. Role dois dados para estabelecer uma pontuação. A 21 supera mesmo dupla, então julgar o rolo usa o game .s ranking em vez de uma soma comum. Lançamentos usados: 1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "Jogador 1 · Rolar os dois de novo. Rerolar ambos os dados para tentar melhorar. Apenas o último resultado conta, por isso a pontuação anterior não pode ser recuperada. Lançamentos usados: 2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "Jogador 1 · Rolar os dois de novo. Ordem:21, duplos66–11, outros com maior dado primeiro.",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "Jogador 1 · Guardar jogada. O menor perde uma ficha, duas se houver21 final; empate repete."
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "Banco este resultado dados. O outro jogador vai ficar sem vidas. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "dice_value": "Dado {n}: {value}",
@@ -1425,7 +1425,7 @@
         "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.": "玩家 1 · 掷骰子. 滚动两张骰子以确立得分。 21位高手甚至翻了一倍,因此判断滚动时使用的是游戏的排名而不是普通的金额。 已掷次数：1 / 3.",
         "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.": "玩家 1 · 重掷两颗骰子. 将两张骰子重滚, 以便试图改进。 只有最后的结果才算数, 所以不能收回前一个分数 。 已掷次数：2 / 3.",
         "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.": "玩家 1 · 重掷两颗骰子. 每人四枚筹码。两骰最多掷三次，以最后结果为准；先手次数限制后手。21最大，其次66到11对子，再按大点在前比较。较低者失一枚；任一最终结果为21则失两枚，平局重来。输者下局先手，最后有筹码者赢。",
-        "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.": "玩家 1 · 保留点数. 每人四枚筹码。两骰最多掷三次，以最后结果为准；先手次数限制后手。21最大，其次66到11对子，再按大点在前比较。较低者失一枚；任一最终结果为21则失两枚，平局重来。输者下局先手，最后有筹码者赢。"
+        "Bank this dice result. The other player will run out of lives. Player 1 will win.": "将骰子结果银行。 另一个玩家将失去生命。 玩家一将获胜 。"
       },
       "client_strings": {
         "dice_value": "骰子 {n}：{value}",
@@ -1462,28 +1462,118 @@
         "text": "Last player with chips wins."
       },
       {
-        "text": "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3.",
         "move": {
           "a": "roll"
-        }
+        },
+        "text": "Player 1 · Roll dice. Roll two dice to establish a score. A 21 outranks even doubles, so judging the roll uses the game’s ranking rather than an ordinary sum. Rolls used: 1 / 3."
       },
       {
-        "text": "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3.",
         "move": {
           "a": "roll"
-        }
+        },
+        "text": "Player 1 · Roll both again. Reroll both dice to try to improve. Only the last result counts, so the earlier score cannot be reclaimed. Rolls used: 2 / 3."
       },
       {
-        "text": "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first.",
         "move": {
           "a": "roll"
-        }
+        },
+        "text": "Player 1 · Roll both again. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first."
       },
       {
-        "text": "Player 1 · Keep roll. The lower result loses a chip, or two if either final result is 21; ties replay.",
         "move": {
           "a": "bank"
         }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        },
+        "text": "Bank this dice result. The other player will run out of lives. Player 1 will win."
       }
     ]
   }

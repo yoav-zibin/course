@@ -5664,7 +5664,8 @@
         "After 4 rounds the richest player wins.": "بعد 4 جولات يفوز أغنى لاعب.",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "اللاعب 1 · شراء سند النمسا-المجر بقيمة 9 دولارًا. إن شراء السندات النمساوية يعطي المستثمر مصلحة مالية في تلك السلطة. كما تمنح قيمة السندات الكافية السيطرة على تصرفاتها.",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "اللاعب 2 · ● فرنسا → شراء سند فرنسا بقيمة 9 دولارًا. استثمر في فرنسا بدلاً من ذلك. يمكن للاعبين الآن الاستفادة من ثروات القوى المختلفة.",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "اللاعب 1 · شراء سند النمسا-المجر بقيمة 6 دولارًا. في نهاية كل جولة يدفع كل سند فائدة."
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "اللاعب 1 · شراء سند النمسا-المجر بقيمة 6 دولارًا. في نهاية كل جولة يدفع كل سند فائدة.",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "شراء السندات على بدوره الاستثمار الماضي. سوف المحافظ النهائية يستحق نفس المبلغ. اللعبة ستنتهي في التعادل."
       },
       "client_strings": {
         "bond_owned_by": "سند {power} بقيمة {value} دولارًا: يملكه {name}",
@@ -5752,7 +5753,8 @@
         "After 4 rounds the richest player wins.": "Nach 4 Runden gewinnt der reichste Spieler.",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "Spieler 1 · Österreich-Ungarn-Anleihe kaufen (9 $). Der Kauf der österreichischen Anleihe gibt dem Investor ein finanzielles Interesse an dieser Macht. Genug Anleihewert gewährt auch die Kontrolle über seine Handlungen.",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "Spieler 2 · ● Frankreich → Frankreich-Anleihe kaufen (9 $). Investieren Sie stattdessen in Frankreich. Die beiden Spieler können jetzt von den Vermögen verschiedener Mächte profitieren.",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Spieler 1 · Österreich-Ungarn-Anleihe kaufen (6 $). Am Ende jeder Runde zahlt jede Anleihe Zinsen."
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Spieler 1 · Österreich-Ungarn-Anleihe kaufen (6 $). Am Ende jeder Runde zahlt jede Anleihe Zinsen.",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "Kaufen Sie die Anleihe auf der letzten Anlage-Drehung. Die endgültigen Portfolios werden den gleichen Betrag wert sein. Das Spiel wird in einer Ziehung enden."
       },
       "client_strings": {
         "bond_owned_by": "{power}-Anleihe über {value} $: im Besitz von {name}",
@@ -5840,7 +5842,8 @@
         "After 4 rounds the richest player wins.": "Después de 4 rondas gana el jugador más rico.",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "Jugador 1 · Comprar bono de Austria-Hungría ($9). La compra de la fianza austríaca da al inversor un interés financiero en ese poder. El valor de la fianza suficiente también otorga control de sus acciones.",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "Jugador 2 · ● Francia → Comprar bono de Francia ($9). Invierte en Francia en su lugar. Los dos jugadores ahora pueden beneficiarse de la fortuna de diferentes poderes.",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Jugador 1 · Comprar bono de Austria-Hungría ($6). Al final de cada ronda cada bono paga intereses."
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Jugador 1 · Comprar bono de Austria-Hungría ($6). Al final de cada ronda cada bono paga intereses.",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "Comprar el bono en el último turno de inversión. Las carteras finales serán valoradas en la misma cantidad. El juego terminará en un sorteo."
       },
       "client_strings": {
         "bond_owned_by": "Bono de {power} de ${value}: en poder de {name}",
@@ -5928,7 +5931,8 @@
         "After 4 rounds the richest player wins.": "Après 4 tours, le joueur le plus riche gagne.",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "Joueur 1 · Acheter une obligation de Autriche-Hongrie (9 $). L'achat de l'obligation autrichienne donne à l'investisseur un intérêt financier dans ce pouvoir.",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "Joueur 2 · ● France → Acheter une obligation de France (9 $). Investissez en France. Les deux joueurs peuvent maintenant profiter des fortunes de puissances différentes.",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Joueur 1 · Acheter une obligation de Autriche-Hongrie (6 $). À la fin de chaque tour, chaque obligation rapporte des intérêts."
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Joueur 1 · Acheter une obligation de Autriche-Hongrie (6 $). À la fin de chaque tour, chaque obligation rapporte des intérêts.",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "Achetez l'obligation au dernier tour d'investissement. Les portefeuilles finaux seront de la même valeur. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "bond_owned_by": "Obligation de {power} de {value} $ : détenue par {name}",
@@ -6016,7 +6020,8 @@
         "After 4 rounds the richest player wins.": "4 राउंड के बाद सबसे अमीर खिलाड़ी जीतता है।",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "खिलाड़ी 1 · ऑस्ट्रिया-हंगरी का 9 डॉलर का बॉन्ड खरीदें. इस तरह के बंधन को खरीदने से वह पैसे की चीज़ों का मालिक बन जाता है ।",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "खिलाड़ी 2 · ● फ़्रांस → फ़्रांस का 9 डॉलर का बॉन्ड खरीदें. इसके बजाय फ्रांस में दो खिलाड़ी अलग - अलग शक्‍तियों के लाभों से लाभ उठा सकते हैं ।",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "खिलाड़ी 1 · ऑस्ट्रिया-हंगरी का 6 डॉलर का बॉन्ड खरीदें. हर राउंड के अंत में हर बॉन्ड पर ब्याज मिलता है।"
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "खिलाड़ी 1 · ऑस्ट्रिया-हंगरी का 6 डॉलर का बॉन्ड खरीदें. हर राउंड के अंत में हर बॉन्ड पर ब्याज मिलता है।",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "अंतिम पोर्टेज के मूल्य समान होंगे. खेल खत्म हो जाएगा."
       },
       "client_strings": {
         "bond_owned_by": "{power} का {value} डॉलर का बॉन्ड: {name} के पास है",
@@ -6104,7 +6109,8 @@
         "After 4 rounds the richest player wins.": "Após 4 rodadas, vence o jogador mais rico.",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "Jogador 1 · Comprar título de Áustria-Hungria ($9). A compra da obrigação austríaca dá ao investidor um interesse financeiro nesse poder. O valor suficiente da obrigação também concede o controlo das suas acções.",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "Jogador 2 · ● França → Comprar título de França ($9). Investir na França, os dois jogadores podem agora beneficiar das fortunas de diferentes poderes.",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Jogador 1 · Comprar título de Áustria-Hungria ($6). Ao final de cada rodada, cada título paga juros."
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "Jogador 1 · Comprar título de Áustria-Hungria ($6). Ao final de cada rodada, cada título paga juros.",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "Compre a obrigação na última curva de investimento. As carteiras finais valerão o mesmo valor. O jogo terminará em empate."
       },
       "client_strings": {
         "bond_owned_by": "Título de {power} de ${value}: em poder de {name}",
@@ -6192,7 +6198,8 @@
         "After 4 rounds the richest player wins.": "4 轮后，最富有的玩家获胜。",
         "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.": "玩家 1 · 购买奥匈帝国的 9 美元债券. 购买奥地利债券使投资者在这种权力中拥有经济利益,足够的债券价值也赋予了对其行动的控制权。",
         "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.": "玩家 2 · ● 法国 → 购买法国的 9 美元债券. 这两家球员现在可以从不同力量的财富中获利",
-        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "玩家 1 · 购买奥匈帝国的 6 美元债券. 每轮结束时，每支债券支付利息。"
+        "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.": "玩家 1 · 购买奥匈帝国的 6 美元债券. 每轮结束时，每支债券支付利息。",
+        "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw.": "购买最后投资回合的债券。 最后的投资组合价值将相同。 游戏将结束一个提款。"
       },
       "client_strings": {
         "bond_owned_by": "{power}的 {value} 美元债券：由{name}持有",
@@ -6491,28 +6498,64 @@
         "text": "After 4 rounds the richest player wins."
       },
       {
-        "text": "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions.",
         "move": {
           "action": "buy",
           "power": 0,
           "bond": 3
-        }
+        },
+        "text": "Player 1 · Buy Austria-Hungary $9 bond. Buying the Austrian bond gives the investor a financial interest in that power. Enough bond value also grants control of its actions."
       },
       {
-        "text": "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers.",
         "move": {
           "action": "buy",
           "power": 1,
           "bond": 3
-        }
+        },
+        "text": "Player 2 · ● France → Buy France $9 bond. Invest in France instead. The two players can now profit from the fortunes of different powers."
       },
       {
-        "text": "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest.",
         "move": {
           "action": "buy",
           "power": 0,
           "bond": 2
+        },
+        "text": "Player 1 · Buy Austria-Hungary $6 bond. At the end of each round every bond pays interest."
+      },
+      {
+        "move": {
+          "action": "buy",
+          "power": 1,
+          "bond": 2
         }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "power": 2,
+          "bond": 2
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "power": 3,
+          "bond": 2
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "power": 2,
+          "bond": 3
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "power": 3,
+          "bond": 3
+        },
+        "text": "Buy the bond on the last investment turn. The final portfolios will be worth the same amount. The game will end in a draw."
       }
     ]
   }

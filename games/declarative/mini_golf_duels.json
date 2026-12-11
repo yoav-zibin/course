@@ -3352,7 +3352,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Finalizar los cursos en menos golpes. Apuntar y la potencia determinar dónde se detiene la bola.",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Jugador 1\nUtilice un tiro poderoso casi derecho adelante. La distancia importa más mientras que el agujero está lejos.",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Jugador 2\nEl oponente también apunta hacia el curso. Compare donde las bolas se detienen después de que el terreno los afecta.",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Jugador 1\nGire hacia el agujero y reduzca la potencia. Un enfoque más corto es más fácil de controlar que otro largo impulso."
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Jugador 1\nGire hacia el agujero y reduzca la potencia. Un enfoque más corto es más fácil de controlar que otro largo impulso.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "Jugador 2\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 20 / 27, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "wins": "Gana {name}",
@@ -3390,7 +3391,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Terminer les parcours en moins de coups. But et puissance déterminer où la balle s'arrête.",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Joueur 1\nUtilisez un tir puissant presque tout droit. La distance compte le plus alors que le trou est loin.",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Joueur 2\nL'adversaire vise également le parcours. Comparez où les balles s'arrêtent après le terrain les affecte.",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Joueur 1\nTourner vers le trou et réduire la puissance. Une approche plus courte est plus facile à contrôler qu'un autre long entraînement."
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Joueur 1\nTourner vers le trou et réduire la puissance. Une approche plus courte est plus facile à contrôler qu'un autre long entraînement.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "Joueur 2\nCe coup déclenchera le décompte final. Les scores finaux seront de 20 / 27, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "wins": "{name} gagne",
@@ -3428,7 +3430,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Beenden Sie die Kurse in weniger Strichen. Ziel und Leistung bestimmen, wo der Ball stoppt.",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Spieler 1\nVerwenden Sie einen starken Schuss fast geradeaus. Distanz zählt am meisten, während das Loch weit weg ist.",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Spieler 2\nDer Gegner zielt auch den Kurs ab. Vergleichen Sie, wo die Bälle nach dem Gelände stoppen.",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Spieler 1\nDrehen Sie sich in Richtung Loch und reduzieren Sie die Leistung. Eine kürzere Annäherung ist einfacher zu kontrollieren als eine andere lange Fahrt."
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Spieler 1\nDrehen Sie sich in Richtung Loch und reduzieren Sie die Leistung. Eine kürzere Annäherung ist einfacher zu kontrollieren als eine andere lange Fahrt.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "Spieler 2\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 20 / 27 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "wins": "{name} gewinnt",
@@ -3466,7 +3469,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Termine os cursos em menos golpes. Mire e poder determinar onde a bola para.",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Jogador 1\nUse um tiro poderoso quase em frente. A distância importa mais enquanto o buraco está longe.",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Jogador 2\nO oponente também aponta para baixo o curso. Compare onde as bolas param depois que o terreno os afeta.",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Jogador 1\nVire para o buraco e reduza a potência. Uma aproximação mais curta é mais fácil de controlar do que outra unidade longa."
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Jogador 1\nVire para o buraco e reduza a potência. Uma aproximação mais curta é mais fácil de controlar do que outra unidade longa.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "Jogador 2\nEsta jogada dará início à contagem final. Os placares finais serão 20 / 27, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "wins": "{name} vence",
@@ -3504,7 +3508,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "完成课程的中风减少。瞄准和能量决定球停在哪里",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "玩家 1\n使用一个强大的射击 几乎直走。距离最重要,但洞很远。",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "玩家 2\n对手也向下瞄准相比于球在地形影响后停止的球。",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "玩家 1\n转向洞洞并减少电能。 较短的距离比另一长的航道更容易控制。"
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "玩家 1\n转向洞洞并减少电能。 较短的距离比另一长的航道更容易控制。",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "玩家 2\n这一步将触发最终计分。 按座位顺序，最终得分将为20 / 27。 玩家1将获胜。"
       },
       "client_strings": {
         "wins": "{name} 获胜",
@@ -3542,7 +3547,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "कक्षाओं को कम धड़कनों में समाप्त करें। ताकत और शक्ति यह निर्धारित करती है कि गेंद कहां रुकती है।",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "खिलाड़ी 1\nएक शक्तिशाली शॉट का उपयोग करें, लगभग सीधे आगे। दूरी ज्यादातर महत्वपूर्ण है जबकि छेद दूर है।",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "खिलाड़ी 2\nविरोधी भी मार्ग को खत्म कर रहे हैं। तुलना करें जहां गेंदें उन्हें प्रभावित करने के बाद रुकती हैं।",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "खिलाड़ी 1\nछेद की ओर मुड़ें और शक्ति को कम करें। एक छोटा दृष्टिकोण किसी अन्य लंबी ड्राइव की तुलना में नियंत्रित करना आसान है।"
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "खिलाड़ी 1\nछेद की ओर मुड़ें और शक्ति को कम करें। एक छोटा दृष्टिकोण किसी अन्य लंबी ड्राइव की तुलना में नियंत्रित करना आसान है।",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "खिलाड़ी 2\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 20 / 27 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "wins": "{name} जीते",
@@ -3580,7 +3586,8 @@
         "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "إنهاء الدورات في عدد أقل من السكتات الدماغية. الهدف والسلطة تحديد أين تتوقف الكرة.",
         "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "اللاعب 1\nاستخدم طلقة قوية للأمام مباشرة تقريبًا. المسافة أكثر أهمية بينما الثقب بعيد.",
         "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "اللاعب 2\nالخصم يهدف أيضا أسفل الدورة. قارن حيث تتوقف الكرات بعد التضاريس يؤثر عليها.",
-        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "اللاعب 1\nاستدر نحو الفتحة وقلل الطاقة. من الأسهل التحكم في النهج الأقصر من القيادة الطويلة الأخرى."
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "اللاعب 1\nاستدر نحو الفتحة وقلل الطاقة. من الأسهل التحكم في النهج الأقصر من القيادة الطويلة الأخرى.",
+        "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win.": "اللاعب 2\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 20 / 27 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "wins": "فاز {name}",
@@ -3612,8 +3619,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Finish the courses in fewer strokes. Aim and power determine where the ball stops.",
-        "move": null
+        "text": "Finish the courses in fewer strokes. Aim and power determine where the ball stops."
       },
       {
         "text": "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.",
@@ -3635,6 +3641,271 @@
           "angle": 50.6,
           "power": 3.25
         }
+      },
+      {
+        "move": {
+          "angle": 97.9,
+          "power": 3
+        }
+      },
+      {
+        "move": {
+          "angle": 345.1,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 341.6,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 335.9,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 350.1,
+          "power": 10.5
+        }
+      },
+      {
+        "move": {
+          "angle": 331.6,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 1,
+          "power": 10.5
+        }
+      },
+      {
+        "move": {
+          "angle": 355.3,
+          "power": 8
+        }
+      },
+      {
+        "move": {
+          "angle": 9.8,
+          "power": 8.75
+        }
+      },
+      {
+        "move": {
+          "angle": 5.1,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 2.3,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 343.9,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 359.1,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 335.2,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 4.2,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 332.6,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 330.2,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 18.2,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 21.6,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 28.9,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 33,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 35.3,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 13.5,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 13.1,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 37.9,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 35.3,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 43.6,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 16.2,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 16.5,
+          "power": 11.75
+        }
+      },
+      {
+        "move": {
+          "angle": 41.2,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 359.5,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 12.5,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 2.3,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 332.8,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 341.3,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 351.1,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 358.4,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 311.4,
+          "power": 10.25
+        }
+      },
+      {
+        "move": {
+          "angle": 331.7,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 331,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 328.9,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 336.4,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 324.9,
+          "power": 12
+        }
+      },
+      {
+        "move": {
+          "angle": 338.8,
+          "power": 12
+        },
+        "text": "Player 2\nThis play will trigger final scoring. The final scores will be 20 / 27 in seat order. Player 1 will win."
       }
     ]
   }

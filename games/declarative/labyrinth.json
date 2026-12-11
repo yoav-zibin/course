@@ -9149,7 +9149,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "اجمع أهدافك السرية بالترتيب ، ثم عد إلى المنزل. الممرات تحول كل منعطف.",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "اللاعب 1 · أدخل من الأسفل · العمود 2 بدوران 0°\nأدخل البلاط الغيار من أسفل. هذا يدفع عمود ويغير الممرات المتصلة.",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "اللاعب 1 · انتقل إلى الصف 3، العمود 3\nالمشي إلى مربع يمكن الوصول إليه على طول الممر الجديد. تأتي الحركة بعد تحولات المجلس.",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "اللاعب 2 · أدخل من اليمين · الصف 6 بدوران 0°\nيدفع اللاعب الآخر من اليمين. إعادة فحص مسارات كل بدوره لأن مسار مفتوح يمكن إغلاق."
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "اللاعب 2 · أدخل من اليمين · الصف 6 بدوران 0°\nيدفع اللاعب الآخر من اليمين. إعادة فحص مسارات كل بدوره لأن مسار مفتوح يمكن إغلاق.",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "اللاعب 2 · انتقل إلى الصف 7، العمود 7\nبهذه الحركة سيتحقق الهدف الأخير. سيفوز اللاعب 2."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9231,7 +9232,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "Sammeln Sie Ihre geheimen Ziele in Ordnung, dann nach Hause zurückkehren. Die Korridore verschieben sich immer wieder.",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Spieler 1 · Bei Unten · Spalte 2 einschieben, um 0° gedreht\nLegen Sie die Ersatzfliese von unten. Dies drückt eine Spalte und ändert die angeschlossenen Passagen.",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Spieler 1 · Zu Zeile 3, Spalte 3 ziehen\nGehen Sie zu einem erreichbaren Platz entlang des neuen Korridors. Bewegung kommt nach dem Brettwechsel.",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Spieler 2 · Bei Rechts · Zeile 6 einschieben, um 0° gedreht\nDer andere Spieler drückt von rechts. Überprüfen Sie Routen jeden Zug, weil ein offener Pfad schließen kann."
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Spieler 2 · Bei Rechts · Zeile 6 einschieben, um 0° gedreht\nDer andere Spieler drückt von rechts. Überprüfen Sie Routen jeden Zug, weil ein offener Pfad schließen kann.",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "Spieler 2 · Zu Zeile 7, Spalte 7 ziehen\nDamit wird das letzte Ziel erfüllt. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9313,7 +9315,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "Recoge tus objetivos secretos en orden, y luego regresa a casa. Los pasillos cambian cada vez.",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Jugador 1 · Introducir por Abajo · columna 2, giro de 0°\nInserte la ficha de repuesto desde abajo. Esto empuja una columna y cambia los pasajes conectados.",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Jugador 1 · Ir a fila 3, columna 3\nCaminar a una plaza accesible a lo largo del nuevo pasillo. Movimiento viene después de los turnos de la tabla.",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Jugador 2 · Introducir por Derecha · fila 6, giro de 0°\nEl otro jugador empuja por la derecha. Recomprueba las rutas cada turno porque una ruta abierta puede cerrarse."
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Jugador 2 · Introducir por Derecha · fila 6, giro de 0°\nEl otro jugador empuja por la derecha. Recomprueba las rutas cada turno porque una ruta abierta puede cerrarse.",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "Jugador 2 · Ir a fila 7, columna 7\nAsí se completará el objetivo final. Ganará el jugador 2."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9395,7 +9398,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "Recueillez vos objectifs secrets dans l'ordre, puis rentrez chez vous. Les couloirs changent à chaque virage.",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Joueur 1 · Insérer par Bas · colonne 2, rotation de 0°\nInsérez la tuile de rechange du bas. Cela pousse une colonne et change les passages connectés.",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Joueur 1 · Aller ligne 3, colonne 3\nMarchez sur une place accessible le long du nouveau couloir. Le mouvement vient après les quarts de travail.",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Joueur 2 · Insérer par Droite · ligne 6, rotation de 0°\nL'autre joueur pousse à droite. Revérifiez les itinéraires à chaque tour parce qu'un chemin ouvert peut se fermer."
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Joueur 2 · Insérer par Droite · ligne 6, rotation de 0°\nL'autre joueur pousse à droite. Revérifiez les itinéraires à chaque tour parce qu'un chemin ouvert peut se fermer.",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "Joueur 2 · Aller ligne 7, colonne 7\nCe coup permettra de remplir le dernier objectif. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9477,7 +9481,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "अपने गुप्त लक्ष्यों को क्रम में इकट्ठा करें, फिर घर लौटें। गलियारे हर मोड़ में बदलते हैं।",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "खिलाड़ी 1 · नीचे · स्तंभ 2 से डालें, 0° घुमाकर\nनीचे से आरक्षण ट्रिगर डालें। यह एक स्तंभ को धक्का देता है और कनेक्ट किए गए पारगमन को बदलता है।",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 3 पर चलें\nनए गलियारे के साथ एक पहुंचने योग्य वर्ग तक चलना। बोर्ड बदलने के बाद आंदोलन आता है।",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "खिलाड़ी 2 · दाएँ · पंक्ति 6 से डालें, 0° घुमाकर\nदूसरा खिलाड़ी दाईं ओर से धक्का देता है। रेचकेक मार्ग प्रत्येक घूमते हैं क्योंकि एक खुला मार्ग बंद हो सकता है।"
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "खिलाड़ी 2 · दाएँ · पंक्ति 6 से डालें, 0° घुमाकर\nदूसरा खिलाड़ी दाईं ओर से धक्का देता है। रेचकेक मार्ग प्रत्येक घूमते हैं क्योंकि एक खुला मार्ग बंद हो सकता है।",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "खिलाड़ी 2 · पंक्ति 7, स्तंभ 7 पर चलें\nइससे आखिरी लक्ष्य पूरा हो जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9559,7 +9564,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "Recolha seus objetivos secretos em ordem, e depois volte para casa. Os corredores mudam de vez em quando.",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Jogador 1 · Inserir em Base · coluna 2, rotação de 0°\nInsira a peça de reposição a partir de abaixo. Isto empurra uma coluna e altera as passagens conectadas.",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Jogador 1 · Ir à linha 3, coluna 3\nCaminhe até uma praça acessível ao longo do novo corredor. Movimento vem depois de o quadro de turnos.",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Jogador 2 · Inserir em Direita · linha 6, rotação de 0°\nO outro jogador empurra pela direita. Reverifique as rotas de cada virada porque um caminho aberto pode fechar."
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Jogador 2 · Inserir em Direita · linha 6, rotação de 0°\nO outro jogador empurra pela direita. Reverifique as rotas de cada virada porque um caminho aberto pode fechar.",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "Jogador 2 · Ir à linha 7, coluna 7\nCom isso o último objetivo será cumprido. O jogador 2 vencerá."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9641,7 +9647,8 @@
         "Collect your secret goals in order, then return home. The corridors shift every turn.": "收集秘密目标,然后回家走廊每转一圈就转移",
         "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "玩家 1 · 从下方 · 第 2 列推入，旋转 0°\n从下面插入备用牌。 这推一列并更改连接的段落 。",
         "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "玩家 1 · 移动至第 3 行、第 3 列\n沿着新的走廊步行到可达的广场。轮班后运动就来了",
-        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "玩家 2 · 从右侧 · 第 6 行推入，旋转 0°\n其它玩家从右侧推动。 每一个转弯都检查路径, 因为打开路径可以关闭 。"
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "玩家 2 · 从右侧 · 第 6 行推入，旋转 0°\n其它玩家从右侧推动。 每一个转弯都检查路径, 因为打开路径可以关闭 。",
+        "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win.": "玩家 2 · 移动至第 7 行、第 7 列\n这一步将完成最后一个目标。 玩家2将获胜。"
       },
       "client_strings": {
         "angle": "{n}°",
@@ -10076,8 +10083,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect your secret goals in order, then return home. The corridors shift every turn.",
-        "move": null
+        "text": "Collect your secret goals in order, then return home. The corridors shift every turn."
       },
       {
         "text": "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.",
@@ -10101,6 +10107,377 @@
           "entry": 5,
           "rotation": 0
         }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 0,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 3,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 44
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 5,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 5,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 2,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 10,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 10,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 8,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 1,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 1,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 1,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 10,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 9,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 7,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 4,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 3,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 3,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 3,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 4,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 7,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 9,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 9,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 2,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 2,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 2,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 2,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 3,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "type": "push",
+          "entry": 8,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "type": "walk",
+          "to": 48
+        },
+        "text": "Player 2 · Walk to row 7, column 7\nThis will complete the final objective. Player 2 will win."
       }
     ]
   }

@@ -2204,7 +2204,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "كن أول من يفرغ يدك. قبل الاستغناء عن البطاقات الفردية ، ضع العقد الافتتاحي لمجموعتين من ثلاثة صفوف مطابقة.",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "اللاعب 1 · اسحب بطاقة. اسحب من المخزون للحصول على بطاقة قبل اتخاذ قرار بشأن ما إذا كان يمكن الوفاء بعقد الافتتاح.",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "اللاعب 1 · ضع مجموعة. الملوك و الاربعة يصنعون مجموعتين مختلفتين من ثلاثة ضعهم معاً للوفاء بعقد الافتتاح P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "اللاعب 1 · اختر 2♠ → ارمِ 2♠. Discard to end your turn."
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "اللاعب 1 · اختر 2♠ → ارمِ 2♠. Discard to end your turn.",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "ارسم عند حد الدوران. لن تخرج أي يد عندما تنتهي اللعبة. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
@@ -2251,7 +2252,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "Seien Sie der Erste, der Ihre Hand leert. Bevor Sie einzelne Karten ablegen, legen Sie den Eröffnungsvertrag von zwei Sätzen von drei passenden Rängen fest.",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "Spieler 1 · Ziehen. Ziehen Sie aus dem Vorrat, um eine Karte zu gewinnen, bevor Sie entscheiden, ob der Eröffnungsvertrag erfüllt werden kann.",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "Spieler 1 · Kombination auslegen. Die Könige und Vierer machen zwei verschiedene Sätze von drei. Legen Sie sie zusammen, um den Eröffnungsvertrag zu erfüllen. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Spieler 1 · 2♠ auswählen → 2♠ ablegen. Discard to end your turn."
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Spieler 1 · 2♠ auswählen → 2♠ ablegen. Discard to end your turn.",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "Ziehen Sie am Turn Limit. Keine Hand ist aus, wenn das Spiel endet. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
@@ -2298,7 +2300,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "Sé el primero en vaciar tu mano. Antes de despedir cartas individuales, establece el contrato de apertura de dos juegos de tres filas que coincidan.",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "Jugador 1 · Robar. Retira del stock para obtener una tarjeta antes de decidir si el contrato de apertura puede ser cumplido.",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "Jugador 1 · Bajar una combinación. Los reyes y los cuatro hacen dos juegos diferentes de tres. Recuéstelos juntos para cumplir el contrato de apertura. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Jugador 1 · Seleccionar 2♠ → Descartar 2♠. Discard to end your turn."
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Jugador 1 · Seleccionar 2♠ → Descartar 2♠. Discard to end your turn.",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "Dibuja en el límite de turno. Ninguna de las manos habrá salido cuando el juego termine. El juego terminará en un empate."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
@@ -2345,7 +2348,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "Soyez le premier à vider votre main. Avant de déposer les cartes individuelles, posez le contrat d'ouverture de deux séries de trois rangs correspondants.",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "Joueur 1 · Piocher. Tirez du stock pour obtenir une carte avant de décider si le contrat d'ouverture peut être respecté.",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "Joueur 1 · Poser une combinaison. Les rois et les quatre font deux séries de trois différentes, les mettent ensemble pour respecter le contrat d'ouverture. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Joueur 1 · Sélectionner 2♠ → Défausser 2♠. Discard to end your turn."
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Joueur 1 · Sélectionner 2♠ → Défausser 2♠. Discard to end your turn.",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "Dessiner à la limite de tour. Aucune main n'aura été sortie lorsque le jeu se termine. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
@@ -2392,7 +2396,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "पहले अपना हाथ खाली करने के लिये हो ।",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "खिलाड़ी 1 · पत्ता खींचें. इससे पहले कि शुरू में किए गए सौदा को पूरा किया जाए, क्रेडिट कार्ड हासिल करने के लिए कहिए ।",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "खिलाड़ी 1 · समूह बिछाएँ. राजा और चार तीन अलग - अलग सेट करते हैं । P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "खिलाड़ी 1 · 2♠ चुनें → 2♠ छोड़ें. Discard to end your turn."
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "खिलाड़ी 1 · 2♠ चुनें → 2♠ छोड़ें. Discard to end your turn.",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "चित्र निकालके किज्करीक की सीमापर आप हाथ नहीं उठा सकते. खेल ड्रा करने पर यह खेल खत्म होगा."
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
@@ -2439,7 +2444,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "Seja o primeiro a esvaziar a mão. Antes de demitir cartões individuais, deite o contrato de abertura de dois conjuntos de três filas correspondentes.",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "Jogador 1 · Comprar. Desenhe o estoque para ganhar um cartão antes de decidir se o contrato de abertura pode ser cumprido.",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "Jogador 1 · Baixar uma combinação. Os reis e quatros fazem dois conjuntos diferentes de três. Coloquem-nos juntos para cumprir o contrato de abertura. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Jogador 1 · Selecionar 2♠ → Descartar 2♠. Discard to end your turn."
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "Jogador 1 · Selecionar 2♠ → Descartar 2♠. Discard to end your turn.",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "Desenhar no limite de volta. Nenhuma das mãos terá saído quando o jogo termina. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
@@ -2486,7 +2492,8 @@
         "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks.": "在裁掉个人卡之前 规定两组三军的开标合同",
         "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.": "玩家 1 · 摸牌. 在决定是否能够满足开标合同之前,从库存中提取资金获得一张卡片。",
         "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.": "玩家 1 · 打出组合. 国王和四王 分别组成两组三组 一组集合 来迎合开业合同 P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
-        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "玩家 1 · 选择 2♠ → 弃掉 2♠. 玩首轮合约，两组三张同点牌。摸牌后同时摆出两组，之后可添牌或摆出同点组和顺子。弃牌结束回合，先出完牌者获胜。"
+        "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.": "玩家 1 · 选择 2♠ → 弃掉 2♠. 玩首轮合约，两组三张同点牌。摸牌后同时摆出两组，之后可添牌或摆出同点组和顺子。弃牌结束回合，先出完牌者获胜。",
+        "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw.": "向左转角线拉图。 游戏结束时, 双手都无法伸出来。 游戏将用平滑线结束 。"
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
@@ -2628,13 +2635,12 @@
         "text": "Be the first to empty your hand. Before laying off individual cards, lay down the opening contract of two sets of three matching ranks."
       },
       {
-        "text": "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met.",
         "move": {
           "draw": 0
-        }
+        },
+        "text": "Player 1 · Draw stock. Draw from stock to gain a card before deciding whether the opening contract can be met."
       },
       {
-        "text": "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣.",
         "move": {
           "cards": [
             63,
@@ -2644,13 +2650,506 @@
             54,
             2
           ]
+        },
+        "text": "Player 1 · Lay down a meld. The kings and fours make two different sets of three. Lay them down together to meet the opening contract. P1 · 1   K♣ K♦ K♥. P1 · 2   4♥ 4♣ 4♣."
+      },
+      {
+        "move": {
+          "discard": 39
+        },
+        "text": "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn."
+      },
+      {
+        "move": {
+          "draw": 0
         }
       },
       {
-        "text": "Player 1 · Select 2♠ → Discard 2♠. Discard to end your turn.",
         "move": {
-          "discard": 39
+          "discard": 79
         }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 30
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 85
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 91
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 50
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 46
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 19
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 94
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 43
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 88
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 82
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 35
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 49
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 8
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            106
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 100
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 3
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 71
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 73
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 52
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 87
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 36
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 69
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 59
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 68
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 92
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 32
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 60
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 103
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 47
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 31
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 29
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 55
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 105
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 12
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 72
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 25
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 18
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 97
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 96
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 104
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 40
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 58
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 84
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            107
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 37
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 99
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        },
+        "text": "Draw at the turn limit. Neither hand will have gone out when the game ends. The game will end in a draw."
       }
     ]
   }

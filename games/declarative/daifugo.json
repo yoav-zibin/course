@@ -2888,7 +2888,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "اسحب يدك أولاً بضرب اللعبة السابقة بنفس عدد البطاقات.",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "اللاعب 1 · اختر 3♠ → اختر 3♥ → العب الأوراق المحددة (2)\nيؤدي زوج من ثلاثات بما في ذلك ثلاثة من البستوني. يجب أن اللعب المقبل تغلب على زوج.",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "اللاعب 2 · اختر 4♠ → اختر 4♥ → العب الأوراق المحددة (2)\nفاز اثنان أربعة على اثنين من ثلاثة دون إنفاق أعلى البطاقات.",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "اللاعب 3 · اختر 5♠ → اختر ★ → العب الأوراق المحددة (2)\nخمسة و جوكر تشكل زوج أقوى. الجوكر يملأ الرتبة المفقودة."
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "اللاعب 3 · اختر 5♠ → اختر ★ → العب الأوراق المحددة (2)\nخمسة و جوكر تشكل زوج أقوى. الجوكر يملأ الرتبة المفقودة.",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "اللاعب 1 · اختر 9♠ → اختر 9♦ → اختر 9♣ → العب الأوراق المحددة (3)\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 3."
       },
       "client_strings": {
         "eight_info": "8: يقطع الطاولة وتقود من جديد",
@@ -2977,7 +2978,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "Biete deine Hand zuerst, indem du das vorherige Spiel mit der gleichen Anzahl Karten verprügelst.",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "Spieler 1 · 3♠ auswählen → 3♥ auswählen → Ausgewählte Karten spielen (2)\nFühren Sie ein Paar Dreier, einschließlich der Pik-Drei. Das nächste Spiel muss ein Paar schlagen.",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "Spieler 2 · 4♠ auswählen → 4♥ auswählen → Ausgewählte Karten spielen (2)\nZwei Vierer schlagen die beiden Dreier, ohne die höchsten Karten auszugeben.",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Spieler 3 · 5♠ auswählen → ★ auswählen → Ausgewählte Karten spielen (2)\nEine Fünf und der Joker bilden ein stärkeres Paar. Der Joker füllt den fehlenden Rang."
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Spieler 3 · 5♠ auswählen → ★ auswählen → Ausgewählte Karten spielen (2)\nEine Fünf und der Joker bilden ein stärkeres Paar. Der Joker füllt den fehlenden Rang.",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "Spieler 1 · 9♠ auswählen → 9♦ auswählen → 9♣ auswählen → Ausgewählte Karten spielen (3)\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "eight_info": "8: schneidet den Tisch, du legst erneut",
@@ -3066,7 +3068,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "Desliza tu mano primero batiendo la jugada anterior con el mismo número de cartas.",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "Jugador 1 · Seleccionar 3♠ → Seleccionar 3♥ → Jugar las cartas seleccionadas (2)\nLidera un par de tress incluyendo el tres de picas. La siguiente jugada debe vencer a un par.",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "Jugador 2 · Seleccionar 4♠ → Seleccionar 4♥ → Jugar las cartas seleccionadas (2)\nDos cuatros ganaron a los dos tress sin gastar las cartas más altas.",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Jugador 3 · Seleccionar 5♠ → Seleccionar ★ → Jugar las cartas seleccionadas (2)\nUn cinco y el comodín forman un par más fuerte. El comodín llena el rango perdido."
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Jugador 3 · Seleccionar 5♠ → Seleccionar ★ → Jugar las cartas seleccionadas (2)\nUn cinco y el comodín forman un par más fuerte. El comodín llena el rango perdido.",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "Jugador 1 · Seleccionar 9♠ → Seleccionar 9♦ → Seleccionar 9♣ → Jugar las cartas seleccionadas (3)\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 3."
       },
       "client_strings": {
         "eight_info": "8: corta la mesa y vuelves a salir",
@@ -3155,7 +3158,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "Il a d'abord pris la main en battant la pièce précédente avec le même nombre de cartes.",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "Joueur 1 · Sélectionner 3♠ → Sélectionner 3♥ → Jouer les cartes sélectionnées (2)\nMenez une paire de trois, dont trois de piques. La prochaine pièce doit battre une paire.",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "Joueur 2 · Sélectionner 4♠ → Sélectionner 4♥ → Jouer les cartes sélectionnées (2)\nDeux quatre battent les deux trois sans dépenser les cartes les plus élevées.",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Joueur 3 · Sélectionner 5♠ → Sélectionner ★ → Jouer les cartes sélectionnées (2)\nUn cinq et le joker forment une paire plus forte. Le joker remplit le rang manquant."
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Joueur 3 · Sélectionner 5♠ → Sélectionner ★ → Jouer les cartes sélectionnées (2)\nUn cinq et le joker forment une paire plus forte. Le joker remplit le rang manquant.",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "Joueur 1 · Sélectionner 9♠ → Sélectionner 9♦ → Sélectionner 9♣ → Jouer les cartes sélectionnées (3)\nCe coup videra la main du gagnant. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "eight_info": "8 : coupe la table, vous rejouez",
@@ -3244,7 +3248,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "पहले एक ही संख्या में कार्ड के साथ पिछले गेम को हराकर अपना हाथ फेंक दें।",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "खिलाड़ी 1 · 3♠ चुनें → 3♥ चुनें → चुनी हुई पत्तियाँ खेलें (2)\nएक जोड़ी तारों को ले लो, जिसमें तीन स्पाइड्स शामिल हैं। अगले खेल में एक जोड़े को हराना होगा।",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "खिलाड़ी 2 · 4♠ चुनें → 4♥ चुनें → चुनी हुई पत्तियाँ खेलें (2)\nदो फोर दो तारों को हराते हैं, उच्चतम कार्ड खर्च किए बिना।",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "खिलाड़ी 3 · 5♠ चुनें → ★ चुनें → चुनी हुई पत्तियाँ खेलें (2)\nएक पांच और जोकर एक मजबूत जोड़ी बनाते हैं। जॉकर खोए हुए रैंक को भरता है।"
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "खिलाड़ी 3 · 5♠ चुनें → ★ चुनें → चुनी हुई पत्तियाँ खेलें (2)\nएक पांच और जोकर एक मजबूत जोड़ी बनाते हैं। जॉकर खोए हुए रैंक को भरता है।",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "खिलाड़ी 1 · 9♠ चुनें → 9♦ चुनें → 9♣ चुनें → चुनी हुई पत्तियाँ खेलें (3)\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "eight_info": "8: मेज़ काटता है, फिर आप ही शुरू करते हैं",
@@ -3333,7 +3338,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "Abrir a mão primeiro batendo o jogo anterior com o mesmo número de cartas.",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "Jogador 1 · Selecionar 3♠ → Selecionar 3♥ → Jogar as cartas selecionadas (2)\nLevar um par de três, incluindo o três de espadas. O próximo jogo deve bater um par.",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "Jogador 2 · Selecionar 4♠ → Selecionar 4♥ → Jogar as cartas selecionadas (2)\nDois quatros batem os dois três sem gastar as cartas mais altas.",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Jogador 3 · Selecionar 5♠ → Selecionar ★ → Jogar as cartas selecionadas (2)\nUm cinco e o joker formam um par mais forte. O palhaço preenche a posição desaparecida."
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "Jogador 3 · Selecionar 5♠ → Selecionar ★ → Jogar as cartas selecionadas (2)\nUm cinco e o joker formam um par mais forte. O palhaço preenche a posição desaparecida.",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "Jogador 1 · Selecionar 9♠ → Selecionar 9♦ → Selecionar 9♣ → Jogar as cartas selecionadas (3)\nEsta jogada esvaziará a mão do vencedor. O jogador 3 vencerá."
       },
       "client_strings": {
         "eight_info": "8: corta a mesa e você joga de novo",
@@ -3422,7 +3428,8 @@
         "Shed your hand first by beating the previous play with the same number of cards.": "以同样的牌数打上一局打牌 将你的手先伸到前面",
         "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.": "玩家 1 · 选择 3♠ → 选择 3♥ → 打出所选牌（2）\n领头的是三对三 包括黑桃三下一出戏一定要赢一对",
         "Player 2 · Select 4♠ → Select 4♥ → Play selected cards (2)\nTwo fours beat the two threes without spending the highest cards.": "玩家 2 · 选择 4♠ → 选择 4♥ → 打出所选牌（2）\n两四击败了两三 却没花上最高牌",
-        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "玩家 3 · 选择 5♠ → 选择 ★ → 打出所选牌（2）\n5和小丑形成更强大的一对。小丑填补了失踪的军衔"
+        "Player 3 · Select 5♠ → Select ★ → Play selected cards (2)\nA five and the joker form a stronger pair. The joker fills the missing rank.": "玩家 3 · 选择 5♠ → 选择 ★ → 打出所选牌（2）\n5和小丑形成更强大的一对。小丑填补了失踪的军衔",
+        "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win.": "玩家 1 · 选择 9♠ → 选择 9♦ → 选择 9♣ → 打出所选牌（3）\n这一步将让胜者出完手牌。 玩家3将获胜。"
       },
       "client_strings": {
         "eight_info": "8：切牌，重新由你出牌",
@@ -3647,8 +3654,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Shed your hand first by beating the previous play with the same number of cards.",
-        "move": null
+        "text": "Shed your hand first by beating the previous play with the same number of cards."
       },
       {
         "text": "Player 1 · Select 3♠ → Select 3♥ → Play selected cards (2)\nLead a pair of threes including the three of spades. The next play must beat a pair.",
@@ -3679,6 +3685,362 @@
             "JK"
           ]
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "6S",
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "7H",
+            "7C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8H",
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "3D",
+            "3C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "6D",
+            "6C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "JH",
+            "JC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "KD",
+            "KC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2S",
+            "2H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "4D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "7S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "4C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "JS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "QS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "QH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "KH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "KS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AD"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "JD"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "9H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "QC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "9S",
+            "9D",
+            "9C"
+          ]
+        },
+        "text": "Player 1 · Select 9♠ → Select 9♦ → Select 9♣ → Play selected cards (3)\nThis play will empty the winning hand. Player 3 will win."
       }
     ]
   }

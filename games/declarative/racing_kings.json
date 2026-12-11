@@ -4324,7 +4324,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "الحصول على الملك الخاص بك إلى رتبة النهاية. قبل التقدم ، تحقق من المربعات الوجهة آمنة.",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "اللاعب 1 · اختر ملك في d1 → انتقل إلى d2\nأحضر الملك إلى الأمام من صف البداية.",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "اللاعب 2 · اختر ملك في d8 → انتقل إلى c7\nيتقدم الملك المنافس قطرياً ، ويحرز تقدماً أثناء اختيار طريق مختلف.",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "اللاعب 1 · اختر ملك في d2 → انتقل إلى d3\nتقدم رتبة أخرى. يمكن أن تساعد القطع التي تحمي مربعات الهبوط المستقبلية في الحفاظ على الطريق مفتوحًا."
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "اللاعب 1 · اختر ملك في d2 → انتقل إلى d3\nتقدم رتبة أخرى. يمكن أن تساعد القطع التي تحمي مربعات الهبوط المستقبلية في الحفاظ على الطريق مفتوحًا.",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "اللاعب 2 · اختر ملك في d4 → انتقل إلى d3\nستصل هذه القطعة إلى الحافة المقابلة. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4372,7 +4373,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Bringen Sie Ihren König in den Rang. Bevor Sie vorankommen, überprüfen Sie, welche Zielplätze sicher sind.",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Spieler 1 · König auf d1 wählen → Nach d2 ziehen\nBringt den König von seiner Startreihe her.",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Spieler 2 · König auf d8 wählen → Nach c7 ziehen\nDer gegnerische König schreitet diagonal voran und macht Fortschritte, während er eine andere Route wählt.",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Spieler 1 · König auf d2 wählen → Nach d3 ziehen\nNoch einen Rang vorrücken. Teile, die zukünftige Landeplätze schützen, können helfen, eine Route offen zu halten."
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Spieler 1 · König auf d2 wählen → Nach d3 ziehen\nNoch einen Rang vorrücken. Teile, die zukünftige Landeplätze schützen, können helfen, eine Route offen zu halten.",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "Spieler 2 · König auf d4 wählen → Nach d3 ziehen\nDiese Figur wird den gegenüberliegenden Rand erreichen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4420,7 +4422,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Lleve a su rey a la línea de meta. Antes de avanzar, compruebe qué plazas de destino están a salvo.",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Jugador 1 · Elige rey en d1 → Mover a d2\nTrae al rey hacia adelante desde su fila de inicio.",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Jugador 2 · Elige rey en d8 → Mover a c7\nEl rey contrario avanza diagonalmente, progresando mientras elige una ruta diferente.",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Jugador 1 · Elige rey en d2 → Mover a d3\nAvance otro rango. Piezas que protegen los futuros cuadrados de aterrizaje pueden ayudar a mantener una ruta abierta."
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Jugador 1 · Elige rey en d2 → Mover a d3\nAvance otro rango. Piezas que protegen los futuros cuadrados de aterrizaje pueden ayudar a mantener una ruta abierta.",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "Jugador 2 · Elige rey en d4 → Mover a d3\nEsta pieza llegará al borde opuesto. Ganará el jugador 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4468,7 +4471,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Amenez votre roi au rang d'arrivée. Avant d'avancer, vérifiez quelles places de destination sont sûres.",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Joueur 1 · Choisir roi en d1 → Déplacer en d2\nAmenez le roi de son rang de départ.",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Joueur 2 · Choisir roi en d8 → Déplacer en c7\nLe roi adverse avance en diagonale, faisant des progrès tout en choisissant une autre voie.",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Joueur 1 · Choisir roi en d2 → Déplacer en d3\nAvancez un autre grade. Les pièces qui protègent les futures places d'atterrissage peuvent aider à maintenir une route ouverte."
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Joueur 1 · Choisir roi en d2 → Déplacer en d3\nAvancez un autre grade. Les pièces qui protègent les futures places d'atterrissage peuvent aider à maintenir une route ouverte.",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "Joueur 2 · Choisir roi en d4 → Déplacer en d3\nCette pièce atteindra le bord opposé. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4516,7 +4520,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "अपने राजा को अंतिम रैंक में लाओ। आगे बढ़ने से पहले, जांचें कि कौन से डिलीवरी वर्ग सुरक्षित हैं।",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "खिलाड़ी 1 · d1 पर राजा चुनें → d2 पर चलें\nराजा को अपनी शुरुआती पंक्ति से आगे ले जाओ।",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "खिलाड़ी 2 · d8 पर राजा चुनें → c7 पर चलें\nविपरीत राजा डायगोनल रूप से आगे बढ़ता है, एक अलग मार्ग चुनते हुए प्रगति करता है।",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "खिलाड़ी 1 · d2 पर राजा चुनें → d3 पर चलें\nदूसरे रैंक को आगे बढ़ाएं। भविष्य के लैंडिंग वर्गों की रक्षा करने वाले टुकड़े एक मार्ग को खुला रखने में मदद कर सकते हैं।"
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "खिलाड़ी 1 · d2 पर राजा चुनें → d3 पर चलें\nदूसरे रैंक को आगे बढ़ाएं। भविष्य के लैंडिंग वर्गों की रक्षा करने वाले टुकड़े एक मार्ग को खुला रखने में मदद कर सकते हैं।",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "खिलाड़ी 2 · d4 पर राजा चुनें → d3 पर चलें\nयह मोहरा सामने वाले किनारे पर पहुँच जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4564,7 +4569,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Leve o seu rei para o posto final. Antes de avançar, verifique quais quadrados de destino são seguros.",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Jogador 1 · Selecione rei em d1 → Mover para d2\nTraga o rei para a frente desde a sua linha de partida.",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Jogador 2 · Selecione rei em d8 → Mover para c7\nO rei oposto avança diagonalmente, fazendo progresso enquanto escolhe uma rota diferente.",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Jogador 1 · Selecione rei em d2 → Mover para d3\nAvancem outra posição. Peças que protegem os futuros quadrados de aterragem podem ajudar a manter uma rota aberta."
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Jogador 1 · Selecione rei em d2 → Mover para d3\nAvancem outra posição. Peças que protegem os futuros quadrados de aterragem podem ajudar a manter uma rota aberta.",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "Jogador 2 · Selecione rei em d4 → Mover para d3\nEsta peça alcançará a borda oposta. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4612,7 +4618,8 @@
         "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "让你的国王到终点在前进之前,先检查哪个目的地广场是安全的。",
         "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "玩家 1 · 选择d1的王 → 移到 d2\n国王从头开始 将国王带往前",
         "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "玩家 2 · 选择d8的王 → 移到 c7\n对方国王在对立进取 取得进展 选择不同的路线",
-        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "玩家 1 · 选择d2的王 → 移到 d3\n再升一个军衔保护未来着陆方块的碎片 可以帮助保持航线畅通"
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "玩家 1 · 选择d2的王 → 移到 d3\n再升一个军衔保护未来着陆方块的碎片 可以帮助保持航线畅通",
+        "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win.": "玩家 2 · 选择d4的王 → 移到 d3\n这枚棋子将抵达对边。 玩家1将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4654,8 +4661,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Get your king to the finish rank. Before advancing, check which destination squares are safe.",
-        "move": null
+        "text": "Get your king to the finish rank. Before advancing, check which destination squares are safe."
       },
       {
         "text": "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.",
@@ -4680,6 +4686,434 @@
           "to": 19,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 19,
+          "promo": ""
+        },
+        "text": "Player 2 · Select king on d4 → Move to d3\nThis piece will reach the opposite edge. Player 1 will win."
       }
     ]
   }

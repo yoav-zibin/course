@@ -2144,7 +2144,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "يبدأ اللاعب الكهرماني على لوحة من 61 خانة، خمس خانات على كل ضلع. يضع اللاعبان بالتناوب حجرًا في خانة فارغة ويحتفظ كل لاعب بلونه طوال المباراة. تفوز بمجموعة متصلة من حجارتك تكوّن حلقة تحيط بخانة واحدة على الأقل (فارغة أو يشغلها أي لاعب)، أو جسرًا يصل بين زاويتين، أو تشعّبًا يصل بين ثلاثة أضلاع مختلفة. لا تُحسب خانات الزوايا ضمن الأضلاع عند تكوين التشعّب. إذا امتلأت اللوحة من دون فائز فالمباراة تعادل.",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "اللاعب 1 · الخلية 31. مكان بالقرب من الوسط لترك عدة اتجاهات ممكنة لمجموعة متصلة.",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "اللاعب 2 · الخلية 32. الحجر المجاور يتنافس في تلك المنطقة. إبقاء العين على المسارات المحتملة إلى الزوايا والجانبين وكذلك الحلقات.",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "اللاعب 1 · الخلية 30. هدّد بنهايتين معاً — حلقة أو جسر أو شوكة."
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "اللاعب 1 · الخلية 30. هدّد بنهايتين معاً — حلقة أو جسر أو شوكة.",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "ضع الحجر لربط زاويتين. هذا الجسر سيفوز دون الحاجة إلى حلقة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "cell_label": "الخلية {n}",
@@ -2175,7 +2176,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Zum Sieg braucht man einen Ring um mindestens ein Feld (frei oder von einer beliebigen Farbe besetzt), eine Brücke zwischen zwei Ecken oder eine Gabel zu drei verschiedenen Seiten.",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Spieler 1 · Feld 31. Platz in der Nähe der Mitte, um mehrere mögliche Richtungen für eine verbundene Gruppe zu verlassen.",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Spieler 2 · Feld 32. Der benachbarte Stein konkurriert diesen Bereich. Behalten Sie die möglichen Wege zu Ecken und Seiten sowie Ringe im Auge.",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Spieler 1 · Feld 30. Drohe mit zwei Enden zugleich — Ring, Brücke oder Gabel."
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Spieler 1 · Feld 30. Drohe mit zwei Enden zugleich — Ring, Brücke oder Gabel.",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "Platzieren Sie den Stein, um zwei Ecken zu verbinden. Diese Brücke wird gewinnen, ohne einen Ring zu erfordern. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "cell_label": "Feld {n}",
@@ -2206,7 +2208,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Gana quien forme un anillo que rodee al menos una celda (vacía u ocupada por cualquier jugador), un puente entre dos esquinas o una horquilla que una tres lados distintos.",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Jugador 1 · Celda 31. Colocar cerca del medio para dejar varias direcciones posibles para un grupo conectado.",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Jugador 2 · Celda 32. La piedra vecina disputa esa zona. Mantenga un ojo en posibles caminos a esquinas y lados, así como anillos.",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Jugador 1 · Celda 30. Amenaza dos finales a la vez — anillo, puente u horca."
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Jugador 1 · Celda 30. Amenaza dos finales a la vez — anillo, puente u horca.",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "Coloca la piedra para conectar dos esquinas. Este puente ganará sin requerir un anillo. Jugador 1 ganará."
       },
       "client_strings": {
         "cell_label": "Celda {n}",
@@ -2237,7 +2240,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Gagnez avec un anneau qui entoure au moins une case (vide ou occupée par l’un ou l’autre joueur), un pont qui relie deux coins ou une fourche qui relie trois côtés différents.",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Joueur 1 · Case 31. Placez près du milieu pour laisser plusieurs directions possibles pour un groupe connecté.",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Joueur 2 · Case 32. La pierre voisine conteste cette zone. Gardez un oeil sur les chemins possibles aux coins et aux côtés ainsi que les anneaux.",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Joueur 1 · Case 30. Menacez deux fins à la fois — anneau, pont ou fourche."
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Joueur 1 · Case 30. Menacez deux fins à la fois — anneau, pont ou fourche.",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "Placez la pierre pour relier deux coins. Ce pont gagnera sans avoir besoin d'une bague. Le joueur 1 gagnera."
       },
       "client_strings": {
         "cell_label": "Case {n}",
@@ -2268,7 +2272,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "खिलाड़ी बारी-बारी से किसी खाली खाने में एक गोटी रखते हैं और पूरे मैच में अपना रंग रखते हैं।",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "खिलाड़ी 1 · खाना 31. एक जुड़े समूह के लिए कई संभव निर्देशों को मध्य में रखें.",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "खिलाड़ी 2 · खाना 32. पड़ोसी पत्थर के बीच की प्रतियोगिता ।",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "खिलाड़ी 1 · खाना 30. एक साथ दो अंतों की धमकी दें — वलय, पुल या काँटा।"
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "खिलाड़ी 1 · खाना 30. एक साथ दो अंतों की धमकी दें — वलय, पुल या काँटा।",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "पत्थर को दो कोनों से कनेक्ट करने के लिए रखें. यह पुल बिना अंगूठी की जरूरत के जीता है. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "cell_label": "खाना {n}",
@@ -2299,7 +2304,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Vence quem formar um anel em torno de pelo menos uma casa (vazia ou ocupada por qualquer jogador), uma ponte entre dois cantos ou uma forquilha que ligue três lados diferentes.",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Jogador 1 · Casa 31. Coloque perto do meio para deixar várias direções possíveis para um grupo conectado.",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Jogador 2 · Casa 32. A pedra vizinha disputa essa área. Fique de olho em possíveis caminhos para cantos e lados, bem como anéis.",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Jogador 1 · Casa 30. Ameace dois finais de uma vez — anel, ponte ou garfo."
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Jogador 1 · Casa 30. Ameace dois finais de uma vez — anel, ponte ou garfo.",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "Coloque a pedra para conectar dois cantos. Esta ponte vai ganhar sem exigir um anel. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "cell_label": "Casa {n}",
@@ -2330,7 +2336,8 @@
         "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "棋盘有61格，每边5格。琥珀色先手，双方轮流在空格中放一枚棋子，整局颜色固定。率先用同一组相连的棋子完成以下任一棋形即可获胜：围住至少一格的环（环内可以是空格，也可以有任意一方的棋子）、连接两个角的桥，或连接三条不同边的叉。判定叉时，角格不计入任何一边。棋盘下满且无人获胜则为平局。",
         "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "玩家 1 · 第 31 格. 位于中间方,为连接的组留有多个可能的方向。",
         "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "玩家 2 · 第 32 格. 周围的石头与该地区竞争,",
-        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "玩家 1 · 第 30 格. 同时威胁两种终局——环、桥或叉。"
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "玩家 1 · 第 30 格. 同时威胁两种终局——环、桥或叉。",
+        "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win.": "将石头放在两个角落。 桥将赢得, 不需要戒指。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "cell_label": "第 {n} 格",
@@ -2795,22 +2802,153 @@
         "text": "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides."
       },
       {
-        "text": "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.",
         "move": {
           "cell": 30
-        }
+        },
+        "text": "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group."
       },
       {
-        "text": "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.",
         "move": {
           "cell": 31
+        },
+        "text": "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings."
+      },
+      {
+        "move": {
+          "cell": 29
+        },
+        "text": "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork."
+      },
+      {
+        "move": {
+          "cell": 35
         }
       },
       {
-        "text": "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.",
         "move": {
-          "cell": 29
+          "cell": 28
         }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 32
+        }
+      },
+      {
+        "move": {
+          "cell": 60
+        }
+      },
+      {
+        "move": {
+          "cell": 27
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 33
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 34
+        }
+      },
+      {
+        "move": {
+          "cell": 48
+        }
+      },
+      {
+        "move": {
+          "cell": 26
+        }
+      },
+      {
+        "move": {
+          "cell": 44
+        }
+      },
+      {
+        "move": {
+          "cell": 25
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 36
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 37
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 38
+        }
+      },
+      {
+        "move": {
+          "cell": 47
+        }
+      },
+      {
+        "move": {
+          "cell": 24
+        }
+      },
+      {
+        "move": {
+          "cell": 50
+        }
+      },
+      {
+        "move": {
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 22
+        },
+        "text": "Place the stone to connect two corners. This bridge will win without requiring a ring. Player 1 will win."
       }
     ]
   }

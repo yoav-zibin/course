@@ -986,7 +986,8 @@
         "The first to empty their hand wins.": "العب بترتيب تصاعدي من اثنين إلى الملك. المذنب بطاقة بديلة تنهي السلسلة مثل الملك. إذا مر الجميع فابدأ من جديد. يفوز أول من يفرغ يده.",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "اللاعب 1 · العب مجموعة 6. الافتتاح مع الستات يلقي المجموعة بأكملها ويحدد سبعة كالرتبة التالية. الرتبة التالية · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "اللاعب 1 · العب 7♣. السبعة من النوادي يواصلون الركض البدلة لا تقاطع هذا التسلسل الصاعد الرتبة التالية · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "اللاعب 1 · العب 8♥. العب بترتيب تصاعدي من اثنين إلى الملك. المذنب بطاقة بديلة تنهي السلسلة مثل الملك. إذا مر الجميع فابدأ من جديد. يفوز أول من يفرغ يده."
+        "Player 1 · Play 8♥. A king also ends a run.": "اللاعب 1 · العب 8♥. العب بترتيب تصاعدي من اثنين إلى الملك. المذنب بطاقة بديلة تنهي السلسلة مثل الملك. إذا مر الجميع فابدأ من جديد. يفوز أول من يفرغ يده.",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "لعب آخر بطاقة في التسلسل. هذا سوف يفرغ اليد قبل أن يتمكن المعارضون من الخروج. لاعب 1 سيفوز."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1016,7 +1017,8 @@
         "The first to empty their hand wins.": "Spiele aufsteigend von Zwei bis König. Der Komet ist ein Joker und beendet wie der König die Reihe. Passen alle anderen, beginne neu. Wer zuerst leer ist, gewinnt.",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "Spieler 1 · Gruppe mit 6 spielen. Die Eröffnung mit den Sechsen verschüttet die ganze Gruppe und setzt sieben als nächsten Rang. Nächster Rang · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "Spieler 1 · 7♣ spielen. Die Kreuz-Sieben setzen den Lauf fort. Anzug unterbricht diese aufsteigende Sequenz nicht. Nächster Rang · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "Spieler 1 · 8♥ spielen. Spiele aufsteigend von Zwei bis König. Der Komet ist ein Joker und beendet wie der König die Reihe. Passen alle anderen, beginne neu. Wer zuerst leer ist, gewinnt."
+        "Player 1 · Play 8♥. A king also ends a run.": "Spieler 1 · 8♥ spielen. Spiele aufsteigend von Zwei bis König. Der Komet ist ein Joker und beendet wie der König die Reihe. Passen alle anderen, beginne neu. Wer zuerst leer ist, gewinnt.",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "Spiel die letzte Karte in der Reihenfolge. Das wird die Hand leeren, bevor die Gegner gehen können. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1046,7 +1048,8 @@
         "The first to empty their hand wins.": "Juega valores ascendentes del dos al rey. El cometa es comodín y termina la serie, igual que el rey. Si todos pasan, vuelve a empezar. Gana quien vacíe su mano.",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "Jugador 1 · Jugar el grupo de 6. La apertura con los seises elimina todo el grupo y establece siete como el siguiente rango. Siguiente rango · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "Jugador 1 · Jugar 7♣. El siete de tréboles continúa la carrera. El traje no interrumpe esta secuencia ascendente. Siguiente rango · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "Jugador 1 · Jugar 8♥. Juega valores ascendentes del dos al rey. El cometa es comodín y termina la serie, igual que el rey. Si todos pasan, vuelve a empezar. Gana quien vacíe su mano."
+        "Player 1 · Play 8♥. A king also ends a run.": "Jugador 1 · Jugar 8♥. Juega valores ascendentes del dos al rey. El cometa es comodín y termina la serie, igual que el rey. Si todos pasan, vuelve a empezar. Gana quien vacíe su mano.",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "Juega la última carta en la secuencia. Eso vaciará la mano antes de que los oponentes puedan salir. Jugador 1 ganará."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1076,7 +1079,8 @@
         "The first to empty their hand wins.": "Jouez les rangs croissants du deux au roi. La comète est un joker qui termine la suite, comme le roi. Si tous passent, recommencez. La première main vide gagne.",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "Joueur 1 · Jouer le groupe de 6. L'ouverture avec les six évacue tout le groupe et en place sept comme rang suivant. Rang suivant · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "Joueur 1 · Jouer 7♣. Le sept des clubs continue la course. Le costume n'interrompt pas cette séquence ascendante. Rang suivant · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "Joueur 1 · Jouer 8♥. Jouez les rangs croissants du deux au roi. La comète est un joker qui termine la suite, comme le roi. Si tous passent, recommencez. La première main vide gagne."
+        "Player 1 · Play 8♥. A king also ends a run.": "Joueur 1 · Jouer 8♥. Jouez les rangs croissants du deux au roi. La comète est un joker qui termine la suite, comme le roi. Si tous passent, recommencez. La première main vide gagne.",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "Jouer la dernière carte dans la séquence. Cela videra la main avant que les adversaires puissent sortir. Le joueur 1 va gagner."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1106,7 +1110,8 @@
         "The first to empty their hand wins.": "दो से राजा तक बढ़ते क्रम में खेलें। धूमकेतु वाइल्ड है और राजा की तरह क्रम खत्म करता है। बाकी सभी पास करें तो फिर शुरू करें। पहला खाली हाथ जीतता है।",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "खिलाड़ी 1 · 6 का समूह खेलें. छक्का के साथ खोलना पूरे समूह को खोल देता है और अगले रैंक के रूप में सात सेट करता है. अगला रैंक · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "खिलाड़ी 1 · 7♣ खेलें. चिड़ी का सत्ता आगे भी चलता है । अगला रैंक · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "खिलाड़ी 1 · 8♥ खेलें. दो से राजा तक बढ़ते क्रम में खेलें। धूमकेतु वाइल्ड है और राजा की तरह क्रम खत्म करता है। बाकी सभी पास करें तो फिर शुरू करें। पहला खाली हाथ जीतता है।"
+        "Player 1 · Play 8♥. A king also ends a run.": "खिलाड़ी 1 · 8♥ खेलें. दो से राजा तक बढ़ते क्रम में खेलें। धूमकेतु वाइल्ड है और राजा की तरह क्रम खत्म करता है। बाकी सभी पास करें तो फिर शुरू करें। पहला खाली हाथ जीतता है।",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "अनुक्रम में अंतिम ताश खेलें. यह संभव है कि प्रतिद्वंद्वियों के बाहर जाने से पहले हाथ खाली कर देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1136,7 +1141,8 @@
         "The first to empty their hand wins.": "Joga valores crescentes de dois a rei. O cometa é curinga e termina a série, como o rei. Se todos passarem, começa outra vez. Vence quem esvaziar a mão.",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "Jogador 1 · Jogar o grupo de 6. A abertura com os seiss descarta todo o grupo e estabelece sete como o próximo ranking. Próximo valor · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "Jogador 1 · Jogar 7♣. O sete de clubes continua a corrida. O Suit não interrompe esta sequência ascendente. Próximo valor · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "Jogador 1 · Jogar 8♥. Joga valores crescentes de dois a rei. O cometa é curinga e termina a série, como o rei. Se todos passarem, começa outra vez. Vence quem esvaziar a mão."
+        "Player 1 · Play 8♥. A king also ends a run.": "Jogador 1 · Jogar 8♥. Joga valores crescentes de dois a rei. O cometa é curinga e termina a série, como o rei. Se todos passarem, começa outra vez. Vence quem esvaziar a mão.",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "Jogue a última carta na sequência. Isso vai esvaziar a mão antes que os adversários possam sair. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1166,7 +1172,8 @@
         "The first to empty their hand wins.": "按 2 到 K 递增出牌。彗星是万能牌，可以和 K 一样结束序列。其他人都跳过时可以重开。先出完牌者获胜。",
         "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.": "玩家 1 · 打出 6 组合. 6号开张 整个小组都倒下了 下一级设定7个 下一个点数 · 7.",
         "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.": "玩家 1 · 打出 7♣. 梅花 7 继续运行。 诉讼不会中断这个升序 。 下一个点数 · 8.",
-        "Player 1 · Play 8♥. A king also ends a run.": "玩家 1 · 打出 8♥. 按 2 到 K 递增出牌。彗星是万能牌，可以和 K 一样结束序列。其他人都跳过时可以重开。先出完牌者获胜。"
+        "Player 1 · Play 8♥. A king also ends a run.": "玩家 1 · 打出 8♥. 按 2 到 K 递增出牌。彗星是万能牌，可以和 K 一样结束序列。其他人都跳过时可以重开。先出完牌者获胜。",
+        "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win.": "播放此序列中的最后一张牌。 对手出局前, 手会空出来。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1378,22 +1385,198 @@
         "text": "The first to empty their hand wins."
       },
       {
-        "text": "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7.",
         "move": {
           "group": 4
-        }
+        },
+        "text": "Player 1 · Play the group of 6. Opening with the sixes sheds the whole group and sets seven as the next rank. Next rank · 7."
       },
       {
-        "text": "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8.",
         "move": {
           "card": 5
+        },
+        "text": "Player 1 · Play 7♣. The seven of clubs continues the run. Suit does not interrupt this ascending sequence. Next rank · 8."
+      },
+      {
+        "move": {
+          "card": 32
+        },
+        "text": "Player 1 · Play 8♥. A king also ends a run."
+      },
+      {
+        "move": {
+          "card": 33
         }
       },
       {
-        "text": "Player 1 · Play 8♥. A king also ends a run.",
         "move": {
-          "card": 32
+          "pass": true
         }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        },
+        "text": "Play the last card in the sequence. That will empty the hand before the opponents can go out. Player 1 will win."
       }
     ]
   }

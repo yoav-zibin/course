@@ -894,7 +894,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "كسب المزيد من النقاط من خلال العثور على الكلمات في الحروف المشتركة. الكلمات الأطول تستحق أكثر ، ويمكن المطالبة بكل كلمة مرة واحدة فقط.",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "صناعة المطالبة. ويستخدم جميع الرسائل ثمانية رف ويكسب أحد عشر نقطة، أكبر مكافأة طول.",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "يبقى الرف في مكانه. يأخذ الخصم DIRTI من نفس الحروف لنقطة ؛ الصناعة مطالبة بالفعل.",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "المطالبة دراسة لمدة سنتين أخرى. يمكنك إعادة ترتيب وإعادة استخدام الرف عبر المنعطفات ، ولكن لا يمكنك تكرار كلمة مُطالب بها."
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "المطالبة دراسة لمدة سنتين أخرى. يمكنك إعادة ترتيب وإعادة استخدام الرف عبر المنعطفات ، ولكن لا يمكنك تكرار كلمة مُطالب بها.",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "مرّر. مرّر دون إضافة كلمة. سينهي تمرير ثانٍ متتالٍ البحث عن الكلمات.",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "مرّر. ينتهي الصيد عندما يمرر الجميع على التوالي أو يملك الجميع عشر كلمات؛ وأعلى نتيجة تفوز والتعادل تعادل. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 13 – 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -950,7 +952,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Verdienen Sie mehr Punkte, indem Sie Wörter in den geteilten Buchstaben finden. Längere Wörter sind mehr wert, und jedes Wort kann nur einmal beansprucht werden.",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Anspruchs-INDUSTRIE. Es verwendet alle acht Rack-Buchstaben und verdient elf Punkte, die größte Länge Bonus.",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "Der Rack bleibt an seinem Platz. Der Gegner nimmt DIRTY aus den gleichen Buchstaben für zwei Punkte; die Industrie wird bereits beansprucht.",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Fordern Sie STUDY für zwei weitere. Sie können den Rack über Drehungen neu ordnen und wiederverwenden, aber kein beanspruchtes Wort wiederholen."
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Fordern Sie STUDY für zwei weitere. Sie können den Rack über Drehungen neu ordnen und wiederverwenden, aber kein beanspruchtes Wort wiederholen.",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "Passen. Passe ohne neues Wort. Zwei Pässe in Folge beenden die Wortsuche.",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "Passen. Die Jagd endet, wenn alle nacheinander passen oder alle zehn Wörter haben; die höchste Punktzahl gewinnt und Gleichstand ist unentschieden. Mit diesem Zug gewinnt P1. Endstand: 13 – 2."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1006,7 +1010,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Gana más puntos encontrando palabras en las letras compartidas. Las palabras más largas valen más, y cada palabra puede ser reclamada sólo una vez.",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Reclamación INDUSTRIA. Utiliza las ocho letras de rack y gana once puntos, el bono de longitud más grande.",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "El rack se mantiene en su lugar. El oponente toma DIRTY de las mismas letras durante dos puntos; INDUSTRIA ya se ha reclamado.",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Reclama ESTUDIO por dos más. Puedes reorganizar y reutilizar el rack a través de giros, pero no puedes repetir una palabra reclamada."
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Reclama ESTUDIO por dos más. Puedes reorganizar y reutilizar el rack a través de giros, pero no puedes repetir una palabra reclamada.",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "Pasar. Pasa sin añadir palabra. Otro pase seguido pondrá fin a la búsqueda.",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "Pasar. La caza termina cuando todos pasan seguidos o todos tienen diez palabras; gana la puntuación más alta y un empate es un empate. Esta jugada dará la victoria a P1. Marcador final: 13 – 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1062,7 +1068,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Gagnez plus de points en trouvant des mots dans les lettres partagées. Les mots plus longs valent plus, et chaque mot ne peut être réclamé qu'une seule fois.",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Réclamation INDUSTRIE. Il utilise les huit lettres rack et gagne onze points, le bonus de longueur le plus grand.",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "Le rack reste en place. L'adversaire prend DIRTY des mêmes lettres pour deux points; INDUSTRIE est déjà revendiquée.",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "ÉTUDE DE DEMANDE pour deux autres. Vous pouvez réarranger et réutiliser le rack à travers les virages, mais ne pouvez pas répéter un mot revendiqué."
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "ÉTUDE DE DEMANDE pour deux autres. Vous pouvez réarranger et réutiliser le rack à travers les virages, mais ne pouvez pas répéter un mot revendiqué.",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "Passer. Passez sans ajouter de mot. Une deuxième passe consécutive terminera la recherche.",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "Passer. La chasse finit quand tout le monde passe à la suite ou que chacun a dix mots ; le meilleur score gagne et une égalité est un match nul. Ce coup donnera la victoire à P1. Score final : 13 – 2."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1118,7 +1126,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "इन चिट्ठियों में लिखे शब्दों को ढूँढ़ने के लिए कान और भी मुद्दे हैं ।",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "यह आठ SICTIINES में चर्चा करता है और 11 बार काम करता है, जो कि सबसे बड़ी लंबाई तिबिरुस है ।",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "विरोधी दो मुद्दों के लिए उसी पत्र से ब्लूता लेता है; एनीतमीमी का दावा पहले ही किया जा चुका है ।",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "आप फिर से उस तनाव को फिर से ठीक कर सकते हैं, लेकिन एक दावा करनेवाले शब्द को दोहरा नहीं सकते ।"
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "आप फिर से उस तनाव को फिर से ठीक कर सकते हैं, लेकिन एक दावा करनेवाले शब्द को दोहरा नहीं सकते ।",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "पास. बिना शब्द जोड़े पास करें। लगातार दूसरा पास होने पर शब्दों की खोज खत्म होगी।",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "पास. शिकार तब खत्म होता है जब सब लगातार पास करें या सबके पास दस शब्द हों; सबसे ज़्यादा स्कोर जीतता है और बराबरी ड्रॉ होती है। इस चाल से P1 जीतेंगे। अंतिम स्कोर 13 – 2 होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1174,7 +1184,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Ganhe mais pontos encontrando palavras nas cartas compartilhadas. Palavras mais longas valem mais, e cada palavra pode ser reivindicada apenas uma vez.",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Reclamar INDUSTRIA. Usa todas as oito letras de rack e ganha onze pontos, o maior bônus de comprimento.",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "O rack permanece no lugar. O adversário tira o DIRTY das mesmas letras para dois pontos; INDUSTRIA já é reivindicado.",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Reclamar ESTUDO por mais dois. Você pode reorganizar e reutilizar o rack através de turnos, mas não pode repetir uma palavra reivindicada."
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Reclamar ESTUDO por mais dois. Você pode reorganizar e reutilizar o rack através de turnos, mas não pode repetir uma palavra reivindicada.",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "Passar. Passe sem acrescentar palavra. Dois passes seguidos encerrarão a busca.",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "Passar. A caça termina quando todos passam em sequência ou todos têm dez palavras; a maior pontuação vence e um empate é um empate. Esta jogada dará a vitória a P1. Placar final: 13 – 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1230,7 +1242,9 @@
         "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "换句话说,“在共同的信中找到词句,就能赚更多点。 ”更长的词句更值钱,每个词只能要求一次。",
         "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "工匠公司 使用所有八个书架字母",
         "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "架子保持原位。 对手从同一封信中取DIRTTY, 有两个点; 已经要求工业 。",
-        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "要求再修读两个。 您可以重新排列和重新使用架子, 但不能重复一个要求的单词 。"
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "要求再修读两个。 您可以重新排列和重新使用架子, 但不能重复一个要求的单词 。",
+        "Pass. Pass without adding a word. A second pass in a row will end the word hunt.": "跳过. 不添词，选择跳过。若下一人也跳过，找词即结束。",
+        "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.": "跳过. 当所有人连续跳过或所有人都认领满十个单词时结束；最高分获胜，平分则平局。 这一步将让 P1 获胜。 最终比分为 13 – 2。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1379,6 +1393,18 @@
         "text": "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.",
         "move": {
           "word": "STUDY"
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Pass. Pass without adding a word. A second pass in a row will end the word hunt."
+      },
+      {
+        "text": "Pass. The hunt ends when everyone passes in a row or everyone has ten words; the highest score wins and a tie is a draw. This move will give P1 the win. Final score: 13 – 2.",
+        "move": {
+          "pass": true
         }
       }
     ]

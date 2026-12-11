@@ -3512,7 +3512,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "اشتروا أسهم السكك الحديدية، ومدّوا القضبان بين 8 مدن، واجنوا الأرباح لتصبحوا أغنى بارون للسكك الحديدية.",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "اللاعب 1 · شراء C&O ($70). شراء أول سهم C & O لتأسيس الشركة. يمكن للمستثمر الاستفادة من الأرباح المستقبلية ، ولكن الشراء يقلل من النقد المتاح.",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "اللاعب 2 · شراء C&O ($70). لاعب آخر يشتري نفس الشركة. يمكن للاعبين المتعددين الاستفادة من سكة حديد واحدة حتى عندما يوجه واحد فقط عملياته.",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "اللاعب 1 · مدّ بوسطن – ألباني ($50). في جولة التشغيل، تمد كل شركة مقطعًا من القضبان مقابل 50 دولارًا ثم تدفع 5 دولارات للسهم الواحد عن كل مدينة يصل إليها خطها."
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "اللاعب 1 · مدّ بوسطن – ألباني ($50). في جولة التشغيل، تمد كل شركة مقطعًا من القضبان مقابل 50 دولارًا ثم تدفع 5 دولارات للسهم الواحد عن كل مدينة يصل إليها خطها.",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "ضع آخر خط سكة حديد. سوف تترك المقتنيات النهائية كلا اللاعبين بثروة متساوية. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "buy_button": "شراء {company} (${price})",
@@ -3595,7 +3596,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "Kauft Eisenbahnaktien, verlegt Gleise zwischen 8 Städten und kassiert Dividenden, um der reichste Eisenbahnbaron zu werden.",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "Spieler 1 · C&O kaufen (70 $). Kaufen Sie die erste C&O-Aktie, die das Unternehmen gegründet hat. Der Investor kann von künftigen Dividenden profitieren, aber der Kauf reduziert verfügbare Bargeld.",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "Spieler 2 · C&O kaufen (70 $). Ein anderer Spieler kauft das gleiche Unternehmen. Mehrere Spieler können von einer Eisenbahn profitieren, auch wenn nur einer seine Operationen leitet.",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Spieler 1 · Boston – Albany verlegen (50 $). In einer Betriebsrunde verlegt jede Gesellschaft ein Gleisstück für 50 $ und zahlt dann 5 $ pro Aktie für jede Stadt, die ihr Gleis verbindet."
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Spieler 1 · Boston – Albany verlegen (50 $). In einer Betriebsrunde verlegt jede Gesellschaft ein Gleisstück für 50 $ und zahlt dann 5 $ pro Aktie für jede Stadt, die ihr Gleis verbindet.",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "Legen Sie die letzte Schiene Verbindung. Die letzten Bestände werden beide Spieler mit gleichen Reichtum. Das Spiel endet in einer Ziehung."
       },
       "client_strings": {
         "buy_button": "{company} kaufen ({price} $)",
@@ -3678,7 +3680,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "Compra acciones de ferrocarriles, tiende vías entre 8 ciudades y cobra dividendos para convertirte en el barón ferroviario más rico.",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "Jugador 1 · Comprar C&O ($70). Comprar la primera acción de C&O para fundar la empresa. El inversor puede beneficiarse de futuros dividendos, pero la compra reduce el efectivo disponible.",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "Jugador 2 · Comprar C&O ($70). Otro jugador compra la misma compañía. Múltiples jugadores pueden beneficiarse de un ferrocarril incluso cuando sólo uno dirige sus operaciones.",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Jugador 1 · Tender Boston – Albany ($50). En una ronda de operaciones, cada compañía tiende un tramo de vía por $50 y luego paga $5 por acción por cada ciudad que conecta su vía."
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Jugador 1 · Tender Boston – Albany ($50). En una ronda de operaciones, cada compañía tiende un tramo de vía por $50 y luego paga $5 por acción por cada ciudad que conecta su vía.",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "Coloca el último enlace ferroviario. Las participaciones finales dejarán a ambos jugadores con igual riqueza. El juego terminará en un empate."
       },
       "client_strings": {
         "buy_button": "Comprar {company} (${price})",
@@ -3761,7 +3764,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "Achetez des actions de chemin de fer, posez des voies entre 8 villes et touchez des dividendes pour devenir le baron du rail le plus riche.",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "Joueur 1 · Acheter C&O (70 $). Achetez la première part de C&O à fonder la société. L'investisseur peut bénéficier de dividendes futurs, mais l'achat réduit l'encaisse disponible.",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "Joueur 2 · Acheter C&O (70 $). Un autre joueur achète la même compagnie. Plusieurs joueurs peuvent profiter d'un chemin de fer même quand un seul dirige ses opérations.",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Joueur 1 · Poser Boston – Albany (50 $). Pendant un tour d'exploitation, chaque compagnie pose un tronçon de voie pour 50 $ puis verse 5 $ par action pour chaque ville que sa voie relie."
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Joueur 1 · Poser Boston – Albany (50 $). Pendant un tour d'exploitation, chaque compagnie pose un tronçon de voie pour 50 $ puis verse 5 $ par action pour chaque ville que sa voie relie.",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "La dernière liaison ferroviaire. Les derniers fonds laisseront les deux joueurs avec la même richesse. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "buy_button": "Acheter {company} ({price} $)",
@@ -3844,7 +3848,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "रेलवे शेयर खरीदें, 8 शहरों के बीच पटरियाँ बिछाएँ और लाभांश कमाकर सबसे अमीर रेलवे बैरन बनें।",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "खिलाड़ी 1 · C&O खरीदें ($70). पहले सी.टि.ओ. कंपनी को खरीदने के लिए. निवेशकर्ता भविष्य में उत्पादन से लाभ उठा सकता है, लेकिन खरीद उपलब्ध पैसा कम कर देता है.",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "खिलाड़ी 2 · C&O खरीदें ($70). एक और खिलाड़ी एक ही कंपनी को खरीदता है. बहु खिलाड़ी एक रेलवे से भी लाभ उठा सकता है जब केवल एक ही बार अपने संचालन का निर्देश देता है.",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "खिलाड़ी 1 · बोस्टन – ऑल्बानी बिछाएँ ($50). परिचालन दौर में, प्रत्येक कंपनी $50 में पटरियों का एक खंड बिछाती है और फिर अपने ट्रैक से जुड़े प्रत्येक शहर के लिए प्रति शेयर $5 का भुगतान करती है।"
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "खिलाड़ी 1 · बोस्टन – ऑल्बानी बिछाएँ ($50). परिचालन दौर में, प्रत्येक कंपनी $50 में पटरियों का एक खंड बिछाती है और फिर अपने ट्रैक से जुड़े प्रत्येक शहर के लिए प्रति शेयर $5 का भुगतान करती है।",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "अंतिम बार की गई हुई कड़ी ले लो. अंतिम टंसाही समान धन के साथ दोनों समान खिलाड़ियों को छोड़ देगा. खेल खत्म हो जाएगा."
       },
       "client_strings": {
         "buy_button": "{company} खरीदें (${price})",
@@ -3927,7 +3932,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "Compre ações de ferrovias, construa trilhos entre 8 cidades e receba dividendos para se tornar o barão ferroviário mais rico.",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "Jogador 1 · Comprar C&O ($70). Compre a primeira ação C&O para fundar a empresa. O investidor pode beneficiar de dividendos futuros, mas a compra reduz o dinheiro disponível.",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "Jogador 2 · Comprar C&O ($70). Outro jogador compra a mesma empresa. Múltiplos jogadores podem lucrar com uma ferrovia mesmo quando apenas um dirige suas operações.",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Jogador 1 · Construir Boston – Albany ($50). Em uma rodada de operação, cada companhia constrói um trecho de trilho por $50 e depois paga $5 por ação para cada cidade que seu trilho conecta."
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "Jogador 1 · Construir Boston – Albany ($50). Em uma rodada de operação, cada companhia constrói um trecho de trilho por $50 e depois paga $5 por ação para cada cidade que seu trilho conecta.",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "Coloque a última ligação ferroviária. As posses finais deixarão ambos os jogadores com riqueza igual. O jogo terminará em empate."
       },
       "client_strings": {
         "buy_button": "Comprar {company} (${price})",
@@ -4010,7 +4016,8 @@
         "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron.": "购买铁路股票，在 8 座城市之间铺设轨道，赚取股息，成为最富有的铁路大亨。",
         "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.": "玩家 1 · 购买C&O（$70）. 投资者可以从未来的股息中获益,但购买后可减少可用现金。",
         "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.": "玩家 2 · 购买C&O（$70）. 另一家球员购买同一家公司。 多个球员可以从一条铁路上获利, 即使只有一家铁路指导其运作。",
-        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "玩家 1 · 铺设波士顿 – 奥尔巴尼（$50）. 在运营回合中，每家公司花 50 美元铺设一段轨道，然后为其轨道连接的每个城市按每股支付 5 美元。"
+        "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.": "玩家 1 · 铺设波士顿 – 奥尔巴尼（$50）. 在运营回合中，每家公司花 50 美元铺设一段轨道，然后为其轨道连接的每个城市按每股支付 5 美元。",
+        "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw.": "最终的股份将让两个对手都拥有同等的财富。游戏将结束于一个平局。"
       },
       "client_strings": {
         "buy_button": "购买{company}（${price}）",
@@ -4235,25 +4242,80 @@
         "text": "Buy railway stock, lay track across 8 cities, and earn dividends to become the richest railroad baron."
       },
       {
-        "text": "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash.",
         "move": {
           "action": "buy",
           "company": 3
-        }
+        },
+        "text": "Player 1 · Buy C&O ($70). Buy the first C&O share to found the company. The investor can benefit from future dividends, but the purchase reduces available cash."
       },
       {
-        "text": "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations.",
         "move": {
           "action": "buy",
           "company": 3
-        }
+        },
+        "text": "Player 2 · Buy C&O ($70). Another player buys the same company. Multiple players can profit from one railroad even when only one directs its operations."
       },
       {
-        "text": "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects.",
         "move": {
           "action": "lay",
           "link": 0
+        },
+        "text": "Player 1 · Lay Boston – Albany ($50). In an operating round, each company lays one track link for $50 and then pays $5 a share for every city its track connects."
+      },
+      {
+        "move": {
+          "action": "buy",
+          "company": 3
         }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "company": 3
+        }
+      },
+      {
+        "move": {
+          "action": "lay",
+          "link": 1
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "company": 3
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "company": 3
+        }
+      },
+      {
+        "move": {
+          "action": "lay",
+          "link": 2
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "company": 3
+        }
+      },
+      {
+        "move": {
+          "action": "buy",
+          "company": 3
+        }
+      },
+      {
+        "move": {
+          "action": "lay",
+          "link": 3
+        },
+        "text": "Lay the last rail link. The final holdings will leave both players with equal wealth. The game will end in a draw."
       }
     ]
   }

@@ -4928,7 +4928,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "حافظ على اليد الافتتاحية. هذا يقبل الصفقة حتى تتمكن من التحرك نحو المزاد.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "اللاعب التالي يحتفظ كذلك. يحصل كل لاعب على فحص يده قبل المزايدة.",
         "The third player keeps, completing this decision for the table.": "اللاعب الثالث يبقى ، واستكمال هذا القرار للجدول.",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "تمرير في المزاد. سوف تذهب مخاطر العقد إلى اللاعب الذي يختار المزايدة."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "بلا مطالبة بأوسمة. رفض المطالبة سوف يسوي الصفقة الثالثة. يفوز اللاعب الذي لديه أعلى إجمالي تشغيل. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "بلا إعلان باغات أو فالات",
@@ -5065,7 +5065,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Halten Sie die Öffnungshand. Dies akzeptiert den Deal, damit es sich auf die Auktion zu bewegen kann.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "Der nächste Spieler hält sich auch. Jeder Spieler darf seine eigene Hand vor dem Bieten inspizieren.",
         "The third player keeps, completing this decision for the table.": "Der dritte Spieler hält, Abschluss dieser Entscheidung für den Tisch.",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "Pass in der Auktion. Das Vertragsrisiko geht an einen Spieler, der sich für das Gebot entscheidet."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Keine Honneurs melden. Die Abwertung des Anspruchs wird den dritten Deal begleichen. Der Spieler mit der höchsten laufenden Gesamtgewinne. Mit diesem Zug gewinnt P2. Endstand: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Keine Pagat-/Valat-Ansage",
@@ -5202,7 +5202,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Mantenga la mano de apertura. Esto acepta el acuerdo para que pueda avanzar hacia la subasta.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "El siguiente jugador se mantiene así. Cada jugador consigue inspeccionar su propia mano antes de pujar.",
         "The third player keeps, completing this decision for the table.": "El tercer jugador se mantiene, completando esta decisión para la mesa.",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "Pase en la subasta. El riesgo del contrato irá a un jugador que elija pujar."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "No reclamar honores. La disminución de la reclamación resolverá el tercer trato. El jugador con el mayor total de ejecución gana. Esta jugada dará la victoria a P2. Marcador final: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Sin anuncio de Pagat o Valat",
@@ -5339,7 +5339,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Gardez la main d'ouverture. Cela accepte l'accord pour qu'il puisse avancer vers la vente aux enchères.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "Le joueur suivant se garde aussi. Chaque joueur peut inspecter sa propre main avant de faire des enchères.",
         "The third player keeps, completing this decision for the table.": "Le troisième joueur continue, complétant cette décision pour la table.",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "Passez à l'enchère. Le risque de contrat ira à un joueur qui choisit de soumissionner."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Ne réclamer aucun honneur. En déclinant la réclamation, vous réglerez la troisième affaire. Le joueur ayant le plus grand total de victoires. Ce coup donnera la victoire à P2. Score final : -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Aucune annonce Pagat ou Valat",
@@ -5476,7 +5476,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "यह सौदा स्वीकार करता है ताकि यह अविभ्यता की ओर बढ़ सके ।",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "अगला खिलाड़ी भी ऐसा ही रहता है ।",
         "The third player keeps, completing this decision for the table.": "तीसरे खिलाड़ी ने मेज़ के लिए इस निर्णय को पूरा किया है.",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "Plantion में पास. अनुबंध जोखिम एक ऐसे खिलाड़ी के लिए जाना जाएगा जो बोली का चयन करता है."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "सम्मान दावा न करें. वे इस दावे पर क्लिक करेंगे कि तीसरे डील को खड़ा करेगा. उच्चतम चाल के साथ खिलाड़ी कुल जीत का आनंद लेगा. इस चाल से P2 जीतेंगे। अंतिम स्कोर -15 – 21 – -6 होगा।"
       },
       "client_strings": {
         "announce_0": "पागाट या वलात की घोषणा नहीं",
@@ -5613,7 +5613,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Isto aceita o acordo para que possa avançar para o leilão.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "O próximo jogador mantém também. Cada jogador pode inspecionar a sua própria mão antes de licitar.",
         "The third player keeps, completing this decision for the table.": "O terceiro jogador mantém, completando esta decisão para a mesa.",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "Passar no leilão. O risco do contrato irá para um jogador que escolhe fazer a oferta."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Não declarar honras. Declinar a reivindicação vai resolver o terceiro negócio. O jogador com o maior total de corrida ganha. Esta jogada dará a vitória a P2. Placar final: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Sem anúncio de Pagat ou Valat",
@@ -5750,7 +5750,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "保持开张的手,这接受交易,这样它就可以走向拍卖",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "下一个玩家也保留。 每个玩家在投标前可以检查自己的手。",
         "The third player keeps, completing this decision for the table.": "第三玩家保留,完成此表格的决定。",
-        "Pass in the auction. The contract risk will go to a player who chooses to bid.": "合同风险会交给选择出价的玩家"
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "不申报荣誉分. 减让要求将解决第三个交易。 这一步将让 P2 获胜。 最终比分为 -15 – 21 – -6。"
       },
       "client_strings": {
         "announce_0": "不宣布帕加特或全胜",
@@ -6072,28 +6072,983 @@
         "text": "Bid for the right to play the contract, then take enough card points to fulfill it."
       },
       {
-        "text": "Keep the opening hand. This accepts the deal so it can move toward the auction.",
         "move": {
           "action": "keep"
-        }
+        },
+        "text": "Keep the opening hand. This accepts the deal so it can move toward the auction."
       },
       {
-        "text": "The next player keeps as well. Each player gets to inspect their own hand before bidding.",
         "move": {
           "action": "keep"
-        }
+        },
+        "text": "The next player keeps as well. Each player gets to inspect their own hand before bidding."
       },
       {
-        "text": "The third player keeps, completing this decision for the table.",
         "move": {
           "action": "keep"
-        }
+        },
+        "text": "The third player keeps, completing this decision for the table."
       },
       {
-        "text": "Pass in the auction. The contract risk will go to a player who chooses to bid.",
         "move": {
           "action": "pass"
         }
+      },
+      {
+        "move": {
+          "action": "bid:1"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "take:1"
+        }
+      },
+      {
+        "move": {
+          "action": "discard:WXo"
+        }
+      },
+      {
+        "move": {
+          "action": "announce:1"
+        }
+      },
+      {
+        "move": {
+          "action": "double:0"
+        }
+      },
+      {
+        "move": {
+          "action": "double:0"
+        }
+      },
+      {
+        "move": {
+          "action": "redouble:0"
+        }
+      },
+      {
+        "move": {
+          "action": "play:e"
+        }
+      },
+      {
+        "move": {
+          "action": "play:i"
+        }
+      },
+      {
+        "move": {
+          "action": "play:k"
+        }
+      },
+      {
+        "move": {
+          "action": "play:m"
+        }
+      },
+      {
+        "move": {
+          "action": "play:n"
+        }
+      },
+      {
+        "move": {
+          "action": "play:C"
+        }
+      },
+      {
+        "move": {
+          "action": "play:V"
+        }
+      },
+      {
+        "move": {
+          "action": "play:H"
+        }
+      },
+      {
+        "move": {
+          "action": "play:B"
+        }
+      },
+      {
+        "move": {
+          "action": "play:T"
+        }
+      },
+      {
+        "move": {
+          "action": "play:U"
+        }
+      },
+      {
+        "move": {
+          "action": "play:G"
+        }
+      },
+      {
+        "move": {
+          "action": "play:v"
+        }
+      },
+      {
+        "move": {
+          "action": "play:w"
+        }
+      },
+      {
+        "move": {
+          "action": "play:x"
+        }
+      },
+      {
+        "move": {
+          "action": "play:S"
+        }
+      },
+      {
+        "move": {
+          "action": "play:I"
+        }
+      },
+      {
+        "move": {
+          "action": "play:L"
+        }
+      },
+      {
+        "move": {
+          "action": "play:O"
+        }
+      },
+      {
+        "move": {
+          "action": "play:f"
+        }
+      },
+      {
+        "move": {
+          "action": "play:P"
+        }
+      },
+      {
+        "move": {
+          "action": "play:h"
+        }
+      },
+      {
+        "move": {
+          "action": "play:D"
+        }
+      },
+      {
+        "move": {
+          "action": "play:g"
+        }
+      },
+      {
+        "move": {
+          "action": "play:N"
+        }
+      },
+      {
+        "move": {
+          "action": "play:Z"
+        }
+      },
+      {
+        "move": {
+          "action": "play:R"
+        }
+      },
+      {
+        "move": {
+          "action": "play:u"
+        }
+      },
+      {
+        "move": {
+          "action": "play:z"
+        }
+      },
+      {
+        "move": {
+          "action": "play:0"
+        }
+      },
+      {
+        "move": {
+          "action": "play:p"
+        }
+      },
+      {
+        "move": {
+          "action": "play:s"
+        }
+      },
+      {
+        "move": {
+          "action": "play:E"
+        }
+      },
+      {
+        "move": {
+          "action": "play:K"
+        }
+      },
+      {
+        "move": {
+          "action": "play:r"
+        }
+      },
+      {
+        "move": {
+          "action": "play:M"
+        }
+      },
+      {
+        "move": {
+          "action": "play:j"
+        }
+      },
+      {
+        "move": {
+          "action": "play:F"
+        }
+      },
+      {
+        "move": {
+          "action": "play:c"
+        }
+      },
+      {
+        "move": {
+          "action": "play:J"
+        }
+      },
+      {
+        "move": {
+          "action": "play:d"
+        }
+      },
+      {
+        "move": {
+          "action": "play:Y"
+        }
+      },
+      {
+        "move": {
+          "action": "play:b"
+        }
+      },
+      {
+        "move": {
+          "action": "play:t"
+        }
+      },
+      {
+        "move": {
+          "action": "play:y"
+        }
+      },
+      {
+        "move": {
+          "action": "play:A"
+        }
+      },
+      {
+        "move": {
+          "action": "play:1"
+        }
+      },
+      {
+        "move": {
+          "action": "play:l"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "bid:1"
+        }
+      },
+      {
+        "move": {
+          "action": "take:0"
+        }
+      },
+      {
+        "move": {
+          "action": "discard:WYn"
+        }
+      },
+      {
+        "move": {
+          "action": "announce:1"
+        }
+      },
+      {
+        "move": {
+          "action": "double:0"
+        }
+      },
+      {
+        "move": {
+          "action": "double:0"
+        }
+      },
+      {
+        "move": {
+          "action": "redouble:0"
+        }
+      },
+      {
+        "move": {
+          "action": "play:e"
+        }
+      },
+      {
+        "move": {
+          "action": "play:l"
+        }
+      },
+      {
+        "move": {
+          "action": "play:k"
+        }
+      },
+      {
+        "move": {
+          "action": "play:u"
+        }
+      },
+      {
+        "move": {
+          "action": "play:0"
+        }
+      },
+      {
+        "move": {
+          "action": "play:x"
+        }
+      },
+      {
+        "move": {
+          "action": "play:V"
+        }
+      },
+      {
+        "move": {
+          "action": "play:D"
+        }
+      },
+      {
+        "move": {
+          "action": "play:F"
+        }
+      },
+      {
+        "move": {
+          "action": "play:T"
+        }
+      },
+      {
+        "move": {
+          "action": "play:K"
+        }
+      },
+      {
+        "move": {
+          "action": "play:U"
+        }
+      },
+      {
+        "move": {
+          "action": "play:v"
+        }
+      },
+      {
+        "move": {
+          "action": "play:1"
+        }
+      },
+      {
+        "move": {
+          "action": "play:M"
+        }
+      },
+      {
+        "move": {
+          "action": "play:f"
+        }
+      },
+      {
+        "move": {
+          "action": "play:G"
+        }
+      },
+      {
+        "move": {
+          "action": "play:I"
+        }
+      },
+      {
+        "move": {
+          "action": "play:R"
+        }
+      },
+      {
+        "move": {
+          "action": "play:S"
+        }
+      },
+      {
+        "move": {
+          "action": "play:L"
+        }
+      },
+      {
+        "move": {
+          "action": "play:g"
+        }
+      },
+      {
+        "move": {
+          "action": "play:P"
+        }
+      },
+      {
+        "move": {
+          "action": "play:B"
+        }
+      },
+      {
+        "move": {
+          "action": "play:Z"
+        }
+      },
+      {
+        "move": {
+          "action": "play:d"
+        }
+      },
+      {
+        "move": {
+          "action": "play:X"
+        }
+      },
+      {
+        "move": {
+          "action": "play:O"
+        }
+      },
+      {
+        "move": {
+          "action": "play:N"
+        }
+      },
+      {
+        "move": {
+          "action": "play:Q"
+        }
+      },
+      {
+        "move": {
+          "action": "play:m"
+        }
+      },
+      {
+        "move": {
+          "action": "play:p"
+        }
+      },
+      {
+        "move": {
+          "action": "play:q"
+        }
+      },
+      {
+        "move": {
+          "action": "play:h"
+        }
+      },
+      {
+        "move": {
+          "action": "play:w"
+        }
+      },
+      {
+        "move": {
+          "action": "play:C"
+        }
+      },
+      {
+        "move": {
+          "action": "play:J"
+        }
+      },
+      {
+        "move": {
+          "action": "play:a"
+        }
+      },
+      {
+        "move": {
+          "action": "play:y"
+        }
+      },
+      {
+        "move": {
+          "action": "play:E"
+        }
+      },
+      {
+        "move": {
+          "action": "play:i"
+        }
+      },
+      {
+        "move": {
+          "action": "play:b"
+        }
+      },
+      {
+        "move": {
+          "action": "play:s"
+        }
+      },
+      {
+        "move": {
+          "action": "play:t"
+        }
+      },
+      {
+        "move": {
+          "action": "play:r"
+        }
+      },
+      {
+        "move": {
+          "action": "play:j"
+        }
+      },
+      {
+        "move": {
+          "action": "play:c"
+        }
+      },
+      {
+        "move": {
+          "action": "play:A"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:1"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "bid:1"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "take:0"
+        }
+      },
+      {
+        "move": {
+          "action": "discard:Wfg"
+        }
+      },
+      {
+        "move": {
+          "action": "announce:0"
+        }
+      },
+      {
+        "move": {
+          "action": "double:0"
+        }
+      },
+      {
+        "move": {
+          "action": "double:0"
+        }
+      },
+      {
+        "move": {
+          "action": "redouble:0"
+        }
+      },
+      {
+        "move": {
+          "action": "play:U"
+        }
+      },
+      {
+        "move": {
+          "action": "play:V"
+        }
+      },
+      {
+        "move": {
+          "action": "play:E"
+        }
+      },
+      {
+        "move": {
+          "action": "play:m"
+        }
+      },
+      {
+        "move": {
+          "action": "play:q"
+        }
+      },
+      {
+        "move": {
+          "action": "play:t"
+        }
+      },
+      {
+        "move": {
+          "action": "play:M"
+        }
+      },
+      {
+        "move": {
+          "action": "play:Q"
+        }
+      },
+      {
+        "move": {
+          "action": "play:J"
+        }
+      },
+      {
+        "move": {
+          "action": "play:e"
+        }
+      },
+      {
+        "move": {
+          "action": "play:h"
+        }
+      },
+      {
+        "move": {
+          "action": "play:i"
+        }
+      },
+      {
+        "move": {
+          "action": "play:K"
+        }
+      },
+      {
+        "move": {
+          "action": "play:L"
+        }
+      },
+      {
+        "move": {
+          "action": "play:N"
+        }
+      },
+      {
+        "move": {
+          "action": "play:X"
+        }
+      },
+      {
+        "move": {
+          "action": "play:B"
+        }
+      },
+      {
+        "move": {
+          "action": "play:Z"
+        }
+      },
+      {
+        "move": {
+          "action": "play:I"
+        }
+      },
+      {
+        "move": {
+          "action": "play:R"
+        }
+      },
+      {
+        "move": {
+          "action": "play:O"
+        }
+      },
+      {
+        "move": {
+          "action": "play:u"
+        }
+      },
+      {
+        "move": {
+          "action": "play:w"
+        }
+      },
+      {
+        "move": {
+          "action": "play:1"
+        }
+      },
+      {
+        "move": {
+          "action": "play:H"
+        }
+      },
+      {
+        "move": {
+          "action": "play:S"
+        }
+      },
+      {
+        "move": {
+          "action": "play:P"
+        }
+      },
+      {
+        "move": {
+          "action": "play:n"
+        }
+      },
+      {
+        "move": {
+          "action": "play:r"
+        }
+      },
+      {
+        "move": {
+          "action": "play:o"
+        }
+      },
+      {
+        "move": {
+          "action": "play:a"
+        }
+      },
+      {
+        "move": {
+          "action": "play:C"
+        }
+      },
+      {
+        "move": {
+          "action": "play:b"
+        }
+      },
+      {
+        "move": {
+          "action": "play:v"
+        }
+      },
+      {
+        "move": {
+          "action": "play:0"
+        }
+      },
+      {
+        "move": {
+          "action": "play:z"
+        }
+      },
+      {
+        "move": {
+          "action": "play:s"
+        }
+      },
+      {
+        "move": {
+          "action": "play:T"
+        }
+      },
+      {
+        "move": {
+          "action": "play:p"
+        }
+      },
+      {
+        "move": {
+          "action": "play:c"
+        }
+      },
+      {
+        "move": {
+          "action": "play:G"
+        }
+      },
+      {
+        "move": {
+          "action": "play:D"
+        }
+      },
+      {
+        "move": {
+          "action": "play:j"
+        }
+      },
+      {
+        "move": {
+          "action": "play:l"
+        }
+      },
+      {
+        "move": {
+          "action": "play:d"
+        }
+      },
+      {
+        "move": {
+          "action": "play:A"
+        }
+      },
+      {
+        "move": {
+          "action": "play:x"
+        }
+      },
+      {
+        "move": {
+          "action": "play:k"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:1"
+        }
+      },
+      {
+        "move": {
+          "action": "claim:0"
+        },
+        "text": "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6."
       }
     ]
   }

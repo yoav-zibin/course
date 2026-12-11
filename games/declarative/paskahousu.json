@@ -1369,7 +1369,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "غض يدك عن طريق لعب صفوف متساوية أو أقوى. تجنب إجبارهم على جمع كومة.",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "اللاعب 1 · 6♠ → العب المختار (1)\nالعب البستوني الستة كبطاقة واحدة ، مع الاحتفاظ ببطاقات أعلى في وقت لاحق.",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "اللاعب 2 · 6♥ → العب المختار (1)\nستة من قلوب مباريات القيمة على رأس ويبقي كومة في اللعب.",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "اللاعب 1 · اسحب وجرّب\nارسم وجرب البطاقة العلوية. هذا يعطي فرصة أخرى للعب عندما تقدم اليد إجابة سيئة."
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "اللاعب 1 · اسحب وجرّب\nارسم وجرب البطاقة العلوية. هذا يعطي فرصة أخرى للعب عندما تقدم اليد إجابة سيئة.",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "اللاعب 2 · 8♣ → العب المختار (1)\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 2."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1426,7 +1427,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Verstecke deine Hand, indem du gleiche oder stärkere Ränge spielst. Vermeide, gezwungen zu werden, den Stapel zu sammeln.",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Spieler 1 · 6♠ → Auswahl spielen (1)\nSpielen Sie die Pik-Sechs als eine einzige Karte, wobei höhere Karten für später.",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Spieler 2 · 6♥ → Auswahl spielen (1)\nDie Herz-Sechs stimmen mit dem Wert oben überein und halten den Stapel im Spiel.",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Spieler 1 · Ziehen und versuchen\nZiehen und versuchen Sie die oberste Karte. Dies gibt eine weitere Chance zu spielen, wenn die Hand bietet eine schlechte Antwort."
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Spieler 1 · Ziehen und versuchen\nZiehen und versuchen Sie die oberste Karte. Dies gibt eine weitere Chance zu spielen, wenn die Hand bietet eine schlechte Antwort.",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "Spieler 2 · 8♣ → Auswahl spielen (1)\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1483,7 +1485,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Desliza tu mano jugando a filas iguales o más fuertes. Evita ser forzado a recoger la pila.",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Jugador 1 · 6♠ → Jugar selección (1)\nJuega el seis de picas como una carta, manteniendo cartas más altas para más tarde.",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Jugador 2 · 6♥ → Jugar selección (1)\nEl seis de corazones coincide con el valor en la parte superior y mantiene la pila en juego.",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Jugador 1 · Robar e intentar\nDibuja y prueba la carta de arriba. Esto da otra oportunidad de jugar cuando la mano ofrece una respuesta pobre."
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Jugador 1 · Robar e intentar\nDibuja y prueba la carta de arriba. Esto da otra oportunidad de jugar cuando la mano ofrece una respuesta pobre.",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "Jugador 2 · 8♣ → Jugar selección (1)\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 2."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1540,7 +1543,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Couvrez votre main en jouant des rangs égaux ou plus forts. Évitez d'être forcé de recueillir la pile.",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Joueur 1 · 6♠ → Jouer la sélection (1)\nJouer le six de piques comme une carte unique, en conservant des cartes plus élevées pour plus tard.",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Joueur 2 · 6♥ → Jouer la sélection (1)\nLe six de cœurs correspond à la valeur sur le dessus et maintient la pile en jeu.",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Joueur 1 · Piocher et tenter\nDessinez et essayez la carte supérieure. Cela donne une autre chance de jouer lorsque la main offre une réponse médiocre."
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Joueur 1 · Piocher et tenter\nDessinez et essayez la carte supérieure. Cela donne une autre chance de jouer lorsque la main offre une réponse médiocre.",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "Joueur 2 · 8♣ → Jouer la sélection (1)\nCe coup videra la main du gagnant. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1597,7 +1601,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "अपने हाथ को बराबर या मजबूत रैंकों में खेलकर फेंक दें। पैकेज को इकट्ठा करने के लिए मजबूर होने से बचें।",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "खिलाड़ी 1 · 6♠ → चयन खेलें (1)\nएक कार्ड के रूप में छह स्पाइड्स खेलें, बाद में उच्च कार्ड रखें।",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "खिलाड़ी 2 · 6♥ → चयन खेलें (1)\nछह दिल शीर्ष पर मूल्य से मेल खाते हैं और गेंद को खेल में रखते हैं।",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "खिलाड़ी 1 · पत्ता खींचकर आज़माएँ\nचलो और शीर्ष कार्ड की कोशिश करें। यह खेलने का एक और मौका देता है जब हाथ एक खराब जवाब प्रदान करता है।"
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "खिलाड़ी 1 · पत्ता खींचकर आज़माएँ\nचलो और शीर्ष कार्ड की कोशिश करें। यह खेलने का एक और मौका देता है जब हाथ एक खराब जवाब प्रदान करता है।",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "खिलाड़ी 2 · 8♣ → चयन खेलें (1)\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1654,7 +1659,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Recolher a mão jogando igual ou mais forte. Evite ser forçado a recolher a pilha.",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Jogador 1 · 6♠ → Jogar seleção (1)\nJogue o seis de espadas como uma única carta, mantendo cartas mais altas para mais tarde.",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Jogador 2 · 6♥ → Jogar seleção (1)\nO seis de corações combina com o valor no topo e mantém a pilha em jogo.",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Jogador 1 · Comprar e tentar\nDesenhe e tente a carta superior. Isto dá outra chance de jogar quando a mão oferece uma resposta ruim."
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Jogador 1 · Comprar e tentar\nDesenhe e tente a carta superior. Isto dá outra chance de jogar quando a mão oferece uma resposta ruim.",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "Jogador 2 · 8♣ → Jogar seleção (1)\nEsta jogada esvaziará a mão do vencedor. O jogador 2 vencerá."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1711,7 +1717,8 @@
         "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "以平等或更强的实力举起手来。避免被迫收集堆积物。",
         "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "玩家 1 · 6♠ → 打出所选牌（1）\n黑桃 6 以单张牌的形式播放,以后再保留更高的牌。",
         "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "玩家 2 · 6♥ → 打出所选牌（1）\n红桃 6 与上面的值相符,使堆叠在游戏中。",
-        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "玩家 1 · 抽牌试出\n绘制并尝试顶级卡。 这样会给手回答不方便时再提供一个播放机会 。"
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "玩家 1 · 抽牌试出\n绘制并尝试顶级卡。 这样会给手回答不方便时再提供一个播放机会 。",
+        "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win.": "玩家 2 · 8♣ → 打出所选牌（1）\n这一步将让胜者出完手牌。 玩家2将获胜。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1875,8 +1882,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.",
-        "move": null
+        "text": "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile."
       },
       {
         "text": "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.",
@@ -1899,6 +1905,615 @@
         "move": {
           "draw": true
         }
+      },
+      {
+        "move": {
+          "cards": [
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            31
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            6
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            41
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            8
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            6
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            9
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            2
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            48
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            6
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            4
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            9
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            48
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            15
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            13
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            7
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            11
+          ]
+        }
+      },
+      {
+        "move": {
+          "take": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            6
+          ]
+        },
+        "text": "Player 2 · 8♣ → Play selected (1)\nThis play will empty the winning hand. Player 2 will win."
       }
     ]
   }

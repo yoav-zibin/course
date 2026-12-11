@@ -6076,7 +6076,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "بناء لغز مرآة خفية، ثم إعادة بناء ترتيب الخصم من أدلة شعاع على حواف.",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "ضع مرآة بزاوية بالقرب من الحافة. يحدد اتجاهها الاتجاه الذي ستأخذه الحزمة بعد ضربها.",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "لاعب آخر يضع مرآة على لوحة خفية خاصة بهم. اللاعبين خلق الألغاز منفصلة، لا تضيف إلى نفس التخطيط.",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "إضافة مرآة ثانية. يمكن للشعاع الآن تغيير الاتجاه أكثر من مرة قبل أن يخرج ، مما يجعل من الصعب إعادة بناء أدلة الحافة."
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "إضافة مرآة ثانية. يمكن للشعاع الآن تغيير الاتجاه أكثر من مرة قبل أن يخرج ، مما يجعل من الصعب إعادة بناء أدلة الحافة.",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "مرآة مزدوجة · تبقى 1 → المربع 17. طابق جميع الأدلة العشرين باستخدام القطع الـ13 المخصصة بالضبط قبل أن يفعل خصمك ذلك، وستفوز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "build_hint": "ضع جميع القطع الـ13 على لوحك. لن يرى خصمك هذا اللوح أبدًا.",
@@ -6124,7 +6125,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "Baue ein verstecktes Spiegelpuzzle und rekonstruiere dann die Anordnung des Gegners aus den Balken-Anschlüssen an den Kanten.",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "Legen Sie einen abgewinkelten Spiegel in der Nähe der Kante. Seine Ausrichtung bestimmt die Richtung, die ein Strahl nach dem Schlagen nimmt.",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "Der andere Spieler setzt einen Spiegel auf sein eigenes verstecktes Brett. Die Spieler erstellen separate Rätsel, nicht das gleiche Layout hinzufügen.",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Fügen Sie einen zweiten Spiegel hinzu. Ein Strahl kann jetzt mehr als einmal die Richtung ändern, bevor er austritt, was die Randausdrücke erschwert."
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Fügen Sie einen zweiten Spiegel hinzu. Ein Strahl kann jetzt mehr als einmal die Richtung ändern, bevor er austritt, was die Randausdrücke erschwert.",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "Doppelspiegel · Noch 1 → Feld 17. Reproduziere alle 20 Hinweise mit exakt den 13 zugeteilten Objekten vor deinem Gegner und du gewinnst. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "build_hint": "Platziere alle 13 Objekte auf deinem Brett. Dein Gegner sieht dieses Brett nie.",
@@ -6172,7 +6174,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "Construye un rompecabezas de espejo oculto, luego reconstruye el arreglo del oponente a partir de las pistas de haz en los bordes.",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "Coloque un espejo en ángulo cerca del borde. Su orientación determina la dirección que tomará un haz después de golpearlo.",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "El otro jugador establece un espejo en su propio tablero oculto. Los jugadores están creando rompecabezas separados, no añadiendo al mismo diseño.",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Añadir un segundo espejo. Un haz puede cambiar de dirección más de una vez antes de salir, haciendo que las pistas de borde más difícil de reconstruir."
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Añadir un segundo espejo. Un haz puede cambiar de dirección más de una vez antes de salir, haciendo que las pistas de borde más difícil de reconstruir.",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "Espejo doble · Quedan 1 → Casilla 17. Reproduce las 20 pistas usando exactamente los 13 objetos asignados antes que tu oponente y ganarás. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "build_hint": "Coloca los 13 objetos en tu tablero. Tu oponente nunca verá este tablero.",
@@ -6220,7 +6223,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "Construire un puzzle miroir caché, puis reconstruire l'arrangement de l'adversaire à partir des indices de faisceau aux bords.",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "Placez un miroir incliné près du bord. Son orientation détermine la direction qu'un faisceau prendra après l'avoir heurté.",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "L'autre joueur met un miroir sur sa propre carte cachée. Les joueurs créent des puzzles séparés, ne ajoutant pas à la même disposition.",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Ajoutez un deuxième miroir. Un faisceau peut maintenant changer de direction plus d'une fois avant qu'il ne sorte, ce qui rend les indices de bord plus difficiles à reconstruire."
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Ajoutez un deuxième miroir. Un faisceau peut maintenant changer de direction plus d'une fois avant qu'il ne sorte, ce qui rend les indices de bord plus difficiles à reconstruire.",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "Miroir double · Encore 1 → Case 17. Reproduisez les 20 indices en utilisant exactement les 13 objets attribués avant votre adversaire, et vous gagnez. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "build_hint": "Placez les 13 objets sur votre plateau. Votre adversaire ne verra jamais ce plateau.",
@@ -6268,7 +6272,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "एक छुपा हुआ आई आई आई आई- आई आई आई आई- मेल पता लगाएँ, फिर किनारों पर से विरोधी के आदेश को दोबारा बनाएँ.",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "एक दर्पण किनारे के पास रखिए ।",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "दूसरे खिलाड़ी अपने ही छुपे बोर्ड पर एक दर्पण रखते हैं. खिलाड़ी अलग पहेली बना रहे हैं, एक ही खाका में जोड़ने के लिए नहीं.",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "एक बम्प अब एक बार फिर दिशा बदल सकता है, जिससे पता चलता है कि यह पुनःविद्वित करने में कठिन है ।"
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "एक बम्प अब एक बार फिर दिशा बदल सकता है, जिससे पता चलता है कि यह पुनःविद्वित करने में कठिन है ।",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "दोहरा दर्पण · 1 शेष → खाना 17. अपने प्रतिद्वंद्वी से पहले ठीक आवंटित 13 वस्तुओं का उपयोग करके सभी 20 संकेतों को मिलाएं, और आप जीत जाएंगे। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "build_hint": "सभी 13 वस्तुएं अपने बोर्ड पर रखें। आपका प्रतिद्वंद्वी यह बोर्ड कभी नहीं देखेगा।",
@@ -6316,7 +6321,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "Construa um quebra-cabeça espelho escondido, então reconstrua o arranjo do oponente a partir das pistas do feixe nas bordas.",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "Coloque um espelho ângulo perto da borda. Sua orientação determina a direção que um feixe tomará depois de atingi-lo.",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "O outro jogador coloca um espelho na sua própria placa oculta. Os jogadores estão criando puzzles separados, não adicionando ao mesmo layout.",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Adicione um segundo espelho. Um feixe agora pode mudar de direção mais de uma vez antes de sair, tornando as pistas de borda mais difíceis de reconstruir."
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "Adicione um segundo espelho. Um feixe agora pode mudar de direção mais de uma vez antes de sair, tornando as pistas de borda mais difíceis de reconstruir.",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "Espelho duplo · Restam 1 → Casa 17. Reproduza as 20 pistas usando exatamente os 13 objetos distribuídos antes do seu oponente e você vence. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "build_hint": "Coloque todos os 13 objetos no seu tabuleiro. Seu oponente nunca verá este tabuleiro.",
@@ -6364,7 +6370,8 @@
         "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges.": "构建一个隐藏的镜像拼图, 然后从边缘的梁线线索中重建对手的排列 。",
         "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.": "将角度镜像放在边缘附近。 它的方向决定了射线在撞击后将取的方向 。",
         "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.": "其它玩家在自己的隐藏版面上设置镜像。 玩家正在创建单独的谜题, 而不是添加到相同的布局 。",
-        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "添加第二面镜子。一个光束在离开之前可以不止一次改变方向,使边缘线索更难重建。"
+        "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.": "添加第二面镜子。一个光束在离开之前可以不止一次改变方向,使边缘线索更难重建。",
+        "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win.": "双面镜 · 还剩 1 → 第 17 格. 赶在对手之前，用恰好分配的 13 件物品重现全部 20 条线索，你就获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "build_hint": "把全部 13 件物品放在你的棋盘上。你的对手永远看不到这块棋盘。",
@@ -6541,31 +6548,424 @@
         "text": "Build a hidden mirror puzzle, then reconstruct the opponent's arrangement from the beam clues at the edges."
       },
       {
-        "text": "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it.",
         "move": {
           "action": "place",
           "cell": 19,
           "type": "angled",
           "rot": 1
-        }
+        },
+        "text": "Place an angled mirror near the edge. Its orientation determines the direction a beam will take after striking it."
       },
       {
-        "text": "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout.",
         "move": {
           "action": "place",
           "cell": 19,
           "type": "angled",
           "rot": 1
-        }
+        },
+        "text": "The other player sets a mirror on their own hidden board. The players are creating separate puzzles, not adding to the same layout."
       },
       {
-        "text": "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct.",
         "move": {
           "action": "place",
           "cell": 20,
           "type": "angled",
           "rot": 0
+        },
+        "text": "Add a second mirror. A beam can now change direction more than once before it exits, making the edge clues harder to reconstruct."
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 3,
+          "type": "hole",
+          "rot": 0
         }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 18,
+          "type": "double",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 4,
+          "type": "square",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 22,
+          "type": "double",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 11,
+          "type": "double",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 4,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 12,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 15,
+          "type": "square",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 21,
+          "type": "double",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 11,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 13,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 2,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 20,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 21,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 0,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 12,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 8,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 1,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 23,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 5,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 1,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 0,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 6,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "confirm"
+        }
+      },
+      {
+        "move": {
+          "action": "confirm"
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 20,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 18,
+          "type": "double",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 0,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 21,
+          "type": "square",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 4,
+          "type": "square",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 6,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 19,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 1,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 3,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 0,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 1,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 19,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 21,
+          "type": "double",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 15,
+          "type": "double",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 23,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 4,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 6,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 2,
+          "type": "hole",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 8,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 22,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 13,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "remove",
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 12,
+          "type": "angled",
+          "rot": 0
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 22,
+          "type": "angled",
+          "rot": 1
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 16,
+          "type": "double",
+          "rot": 0
+        },
+        "text": "Double mirror · 1 left → Square 17. Match all 20 clues using exactly the 13 allotted objects before your opponent does, and you win. This move will give P1 the win."
       }
     ]
   }

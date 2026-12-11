@@ -143,7 +143,8 @@
         "Get the whole trail right together before making four mistakes.": "Completad juntos el camino antes de cometer cuatro errores.",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Jugador 1 · Revelar el siguiente símbolo. Memorizar el primer símbolo junto con su posición. Recordar el conjunto por sí solo no resolverá el rastro. Revelados 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Jugador 2 · Revelar el siguiente símbolo. Agregue este símbolo después del primero en su secuencia mental. El grupo tendrá que reproducir ese orden una vez que el rastro esté oculto. Revelados 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Jugador 3 · Revelar el siguiente símbolo. Cuando se oculte el camino, turnaos para tocar los símbolos en el orden original."
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Jugador 3 · Revelar el siguiente símbolo. Cuando se oculte el camino, turnaos para tocar los símbolos en el orden original.",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "Elige la hoja para completar el camino antes de que el equipo se quede sin errores. Todos los jugadores compartirán la victoria."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -186,7 +187,8 @@
         "Get the whole trail right together before making four mistakes.": "Reconstituez le parcours ensemble avant quatre erreurs.",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Joueur 1 · Révéler le symbole suivant. Mémoriser le premier symbole avec sa position. Se souvenir de l'ensemble seul ne résoudra pas le sentier. Révélés 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Joueur 2 · Révéler le symbole suivant. Ajouter ce symbole après le premier dans votre séquence mentale. Le groupe devra reproduire cet ordre une fois que le sentier sera caché. Révélés 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Joueur 3 · Révéler le symbole suivant. Une fois la piste cachée, touchez chacun un symbole dans l’ordre d’origine."
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Joueur 3 · Révéler le symbole suivant. Une fois la piste cachée, touchez chacun un symbole dans l’ordre d’origine.",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "Choisissez la feuille pour compléter le parcours avant que l'équipe ne soit à court d'erreurs. Tous les joueurs partageront la victoire."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -229,7 +231,8 @@
         "Get the whole trail right together before making four mistakes.": "Schafft den ganzen Weg vor dem vierten Fehler.",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Spieler 1 · Nächstes Symbol aufdecken. Merken Sie sich das erste Symbol zusammen mit seiner Position. Das Andenken an das Set allein wird den Trail nicht lösen. Aufgedeckt 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Spieler 2 · Nächstes Symbol aufdecken. Fügen Sie dieses Symbol nach dem ersten in Ihrer geistigen Reihenfolge. Die Gruppe muss diese Reihenfolge nach dem Verstecken der Spur reproduzieren. Aufgedeckt 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Spieler 3 · Nächstes Symbol aufdecken. Sobald die Spur verborgen ist, tippt ihr abwechselnd in der ursprünglichen Reihenfolge auf die Symbole."
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Spieler 3 · Nächstes Symbol aufdecken. Sobald die Spur verborgen ist, tippt ihr abwechselnd in der ursprünglichen Reihenfolge auf die Symbole.",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "Wählen Sie das Blatt, um den Trail zu beenden, bevor das Team aus Fehlern läuft. Alle Spieler teilen den Sieg."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -272,7 +275,8 @@
         "Get the whole trail right together before making four mistakes.": "Completem o percurso juntos antes de quatro erros.",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Jogador 1 · Revelar o próximo símbolo. Memorize o primeiro símbolo junto com a sua posição. Lembrar o conjunto sozinho não resolverá a trilha. Revelados 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Jogador 2 · Revelar o próximo símbolo. Adicione este símbolo depois do primeiro na sua sequência mental. O grupo terá de reproduzir essa ordem uma vez que a trilha está escondida. Revelados 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Jogador 3 · Revelar o próximo símbolo. Quando o percurso ficar escondido, toquem à vez nos símbolos pela ordem original."
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Jogador 3 · Revelar o próximo símbolo. Quando o percurso ficar escondido, toquem à vez nos símbolos pela ordem original.",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "Escolha a folha para completar a trilha antes que a equipe fique sem erros. Todos os jogadores vão compartilhar a vitória."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -315,7 +319,8 @@
         "Get the whole trail right together before making four mistakes.": "团队在犯四次错误之前复原整条路径即获胜。",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "玩家 1 · 揭示下一个符号. 记住第一个符号及其位置。 仅记住集无法解开线索 。 已揭示 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "玩家 2 · 揭示下一个符号. 此符号将添加到您心理序列的第一个符号之后。 一旦线索隐藏, 组将不得不复制此顺序 。 已揭示 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "玩家 3 · 揭示下一个符号. 路径隐藏后，按原顺序轮流点击符号。"
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "玩家 3 · 揭示下一个符号. 路径隐藏后，按原顺序轮流点击符号。",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "选择完成足迹的叶子, 以免球队出错。 所有球员都会分享胜负 。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -358,7 +363,8 @@
         "Get the whole trail right together before making four mistakes.": "चार गलतियों से पहले मिलकर पूरा रास्ता दोहराएँ।",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "खिलाड़ी 1 · अगला चिह्न दिखाएँ. अकेले ही सेट को याद रखने से निशान को हल नहीं किया जाएगा । दिखे 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "खिलाड़ी 2 · अगला चिह्न दिखाएँ. इस चिह्न को अपने मानसिक अनुक्रम में पहले के चिह्न के बाद जोड़ें. समूह को फिर से प्रारंभ करना होगा जब निशान छुपाया जाए. दिखे 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "खिलाड़ी 3 · अगला चिह्न दिखाएँ. रास्ता छिपने पर मूल क्रम में एक-एक चिह्न टैप करें।"
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "खिलाड़ी 3 · अगला चिह्न दिखाएँ. रास्ता छिपने पर मूल क्रम में एक-एक चिह्न टैप करें।",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "टीम की ग़लतियों से बाहर निकलने से पहले पत्ते चुनें. सभी खिलाड़ियों को साझा कर लिया जाएगा."
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -401,7 +407,8 @@
         "Get the whole trail right together before making four mistakes.": "أكملوا المسار معًا قبل ارتكاب أربعة أخطاء.",
         "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "اللاعب 1 · اكشف الرمز التالي. حفظ الرمز الأول جنبا إلى جنب مع موقفها. تذكر مجموعة وحدها لن يحل درب. المكشوفة 1/7.",
         "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "اللاعب 2 · اكشف الرمز التالي. أضف هذا الرمز بعد الأول في تسلسلك العقلي. المجموعة سيكون عليها إعادة إنتاج هذا الترتيب بمجرد إخفاء المسار. المكشوفة 2/7.",
-        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "اللاعب 3 · اكشف الرمز التالي. بعد إخفاء المسار، اضغطوا الرموز بالتناوب حسب ترتيبها الأصلي."
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "اللاعب 3 · اكشف الرمز التالي. بعد إخفاء المسار، اضغطوا الرموز بالتناوب حسب ترتيبها الأصلي.",
+        "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win.": "اختر الورقة لإكمال المسار قبل أن ينفد الفريق من الأخطاء. سيشارك جميع اللاعبين الفوز."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1688,22 +1695,83 @@
         "text": "Get the whole trail right together before making four mistakes."
       },
       {
-        "text": "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.",
+        "move": {
+          "index": 0
+        },
+        "text": "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7."
+      },
+      {
+        "move": {
+          "index": 0
+        },
+        "text": "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7."
+      },
+      {
+        "move": {
+          "index": 0
+        },
+        "text": "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order."
+      },
+      {
         "move": {
           "index": 0
         }
       },
       {
-        "text": "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.",
         "move": {
           "index": 0
         }
       },
       {
-        "text": "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.",
         "move": {
           "index": 0
         }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 1
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 1
+        }
+      },
+      {
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        },
+        "text": "Choose the leaf to complete the trail before the team runs out of mistakes. All players will share the win."
       }
     ]
   }

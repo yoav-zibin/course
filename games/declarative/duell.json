@@ -7154,7 +7154,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "Captura la matriz de la llave o traer su propia matriz de la llave al cuadrado de blanco.",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "Jugador 1 · Casilla A1, dado del Sur que muestra 5 → B5, termina con 6\nGira el dado por una ruta doblada. Su cara superior determina su distancia de viaje, y la ruta cambia la cara izquierda en la parte superior.",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "Jugador 2 · Casilla F8, dado del Norte que muestra 6 → C5, termina con 5\nEl dado contrario también da vuelta a una esquina. Su nuevo rostro te dice hasta dónde podría llegar después.",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Jugador 1 · Casilla F1, dado del Sur que muestra 6 → E6, termina con 5\nDesarrolla otro dado. Compara sus siguientes posibles plazas de aterrizaje con el camino a la llave enemiga muere."
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Jugador 1 · Casilla F1, dado del Sur que muestra 6 → E6, termina con 5\nDesarrolla otro dado. Compara sus siguientes posibles plazas de aterrizaje con el camino a la llave enemiga muere.",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "Jugador 1 · Casilla B8, dado del Sur que muestra 4 → Captura en E7, termina con 5\nAl caer se capturará el dado clave del rival. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Duell",
@@ -7224,7 +7225,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "Capturez la clé adverse ou apportez votre propre clé à la case cible.",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "Joueur 1 · Case A1, dé du Sud montrant 5 → B5, termine sur 6\nRoulez la matrice le long d'un parcours courbé. Son sommet détermine sa distance de déplacement, et le parcours change le visage gauche sur le dessus.",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "Joueur 2 · Case F8, dé du Nord montrant 6 → C5, termine sur 5\nLe mort adverse tourne aussi un coin. Son nouveau visage vous indique jusqu'où il pourrait aller ensuite.",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Joueur 1 · Case F1, dé du Sud montrant 6 → E6, termine sur 5\nDéveloppez une autre mort. Comparez ses prochaines places d'atterrissage possibles avec le chemin menant à la clé ennemie."
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Joueur 1 · Case F1, dé du Sud montrant 6 → E6, termine sur 5\nDéveloppez une autre mort. Comparez ses prochaines places d'atterrissage possibles avec le chemin menant à la clé ennemie.",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "Joueur 1 · Case B8, dé du Sud montrant 4 → Prise en E7, termine sur 5\nCette arrivée capturera le dé clé adverse. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Duell",
@@ -7294,7 +7296,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "Erfassen Sie den gegnerischen Schlüssel sterben oder bringen Sie Ihren eigenen Schlüssel sterben auf das Ziel-Quadrat.",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "Spieler 1 · Feld A1, Süd-Würfel mit 5 oben → B5, danach liegt 6 oben\nRollen Sie den Würfel entlang einer gebogenen Route. Seine Oberseite bestimmt seine Reisestrecke, und die Route ändert das Gesicht links oben.",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "Spieler 2 · Feld F8, Nord-Würfel mit 6 oben → C5, danach liegt 5 oben\nDer gegnerische Tod dreht auch eine Ecke. Sein neues Gesicht sagt Ihnen, wie weit es als nächstes gehen könnte.",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Spieler 1 · Feld F1, Süd-Würfel mit 6 oben → E6, danach liegt 5 oben\nEntwickeln Sie einen weiteren sterben. Vergleichen Sie seine nächsten möglichen Landeplätze mit dem Weg zum feindlichen Schlüssel sterben."
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Spieler 1 · Feld F1, Süd-Würfel mit 6 oben → E6, danach liegt 5 oben\nEntwickeln Sie einen weiteren sterben. Vergleichen Sie seine nächsten möglichen Landeplätze mit dem Weg zum feindlichen Schlüssel sterben.",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "Spieler 1 · Feld B8, Süd-Würfel mit 4 oben → Schlagen auf E7, danach 5 oben\nAuf dem Zielfeld wird der gegnerische Schlüsselwürfel geschlagen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Duell",
@@ -7364,7 +7367,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "Capture a chave oposta morrer ou traga a sua própria chave morrer para o quadrado alvo.",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "Jogador 1 · Casa A1, dado do Sul a mostrar 5 → B5, termina com 6\nRole a rota dobrada. A sua face superior determina a sua distância de viagem, e a rota muda a face esquerda em cima.",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "Jogador 2 · Casa F8, dado do Norte a mostrar 6 → C5, termina com 5\nO óbito oposto também vira um canto. Sua nova cara diz-lhe até onde poderia ir a seguir.",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Jogador 1 · Casa F1, dado do Sul a mostrar 6 → E6, termina com 5\nDesenvolver outro morrer. Compare os seus próximos quadrados possíveis de aterragem com o caminho para a chave inimiga morrer."
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "Jogador 1 · Casa F1, dado do Sul a mostrar 6 → E6, termina com 5\nDesenvolver outro morrer. Compare os seus próximos quadrados possíveis de aterragem com o caminho para a chave inimiga morrer.",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "Jogador 1 · Casa B8, dado do Sul a mostrar 4 → Captura em E7, termina com 5\nA chegada capturará o dado-chave adversário. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Duell",
@@ -7434,7 +7438,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "截取对立键会死 或者把自己的钥匙带到目标方形",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "玩家 1 · 第A1格，南方的骰子，顶面为5 → B5，翻滚后为 6 点\n沿着弯曲的路线滚动死亡。它的顶部面貌决定了它的行走距离, 路线改变了上面的面部。",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "玩家 2 · 第F8格，北方的骰子，顶面为6 → C5，翻滚后为 5 点\n对方的死也转弯它的新面孔告诉你它接下来能走多远",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "玩家 1 · 第F1格，南方的骰子，顶面为6 → E6，翻滚后为 5 点\n开发另一个死区。 比较下一个可能降落的方块和敌人键的路径 。"
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "玩家 1 · 第F1格，南方的骰子，顶面为6 → E6，翻滚后为 5 点\n开发另一个死区。 比较下一个可能降落的方块和敌人键的路径 。",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "玩家 1 · 第B8格，南方的骰子，顶面为4 → 在 E7 吃子，翻滚后为 5 点\n落在这一格将吃掉对方的关键骰子。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "骰子决斗",
@@ -7504,7 +7509,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "विपरीत कुंजी को पकड़ो या लक्ष्य वर्ग में अपने स्वयं के कुंजी को मारो।",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "खिलाड़ी 1 · खाना A1, दक्षिण का पासा, ऊपर 5 → B5, अंत में ऊपर 6\nमरने वालों को एक बंट रास्ते पर चलना। इसका शीर्ष चेहरा इसकी यात्रा दूरी निर्धारित करता है, और मार्ग ऊपर के बाएं चेहरे को बदलता है।",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "खिलाड़ी 2 · खाना F8, उत्तर का पासा, ऊपर 6 → C5, अंत में ऊपर 5\nविपरीत मौत भी एक कोने बदलती है। उसका नया चेहरा आपको बताता है कि यह अगली दिशा में कितनी दूर जा सकता है।",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "खिलाड़ी 1 · खाना F1, दक्षिण का पासा, ऊपर 6 → E6, अंत में ऊपर 5\nएक और मरने की कोशिश करें दुश्मन की कुंजी मरने के लिए रास्ते के साथ अपने अगले संभावित लैंडिंग वर्गों की तुलना करें।"
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "खिलाड़ी 1 · खाना F1, दक्षिण का पासा, ऊपर 6 → E6, अंत में ऊपर 5\nएक और मरने की कोशिश करें दुश्मन की कुंजी मरने के लिए रास्ते के साथ अपने अगले संभावित लैंडिंग वर्गों की तुलना करें।",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "खिलाड़ी 1 · खाना B8, दक्षिण का पासा, ऊपर 4 → E7 पर पकड़ें, अंत में ऊपर 5\nइस खाने पर उतरते ही विरोधी का मुख्य पासा पकड़ा जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "पासा द्वंद्व",
@@ -7574,7 +7580,8 @@
         "Capture the opposing key die or bring your own key die to the target square.": "التقاط يموت مفتاح المعارضة أو جلب مفتاحك يموت إلى المربع المستهدف.",
         "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.": "اللاعب 1 · الخانة A1، حجر نرد الجنوب يظهر 5 → B5، ينتهي بوجه 6\nلفة يموت على طول مسار عازمة. يحدد الوجه العلوي مسافة السفر ، ويغير المسار الوجه الأيسر في الأعلى.",
         "Player 2 · Square F8, north die showing 6 → C5, ends showing 5\nThe opposing die also turns a corner. Its new face tells you how far it could go next.": "اللاعب 2 · الخانة F8، حجر نرد الشمال يظهر 6 → C5، ينتهي بوجه 5\nالخصم يموت أيضا يتحول الزاوية. وجهه الجديد يخبرك إلى أي مدى يمكن أن تذهب بعد ذلك.",
-        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "اللاعب 1 · الخانة F1، حجر نرد الجنوب يظهر 6 → E6، ينتهي بوجه 5\nتطوير يموت آخر. مقارنة الساحات الهبوط المحتملة المقبلة مع الطريق إلى مفتاح العدو يموت."
+        "Player 1 · Square F1, south die showing 6 → E6, ends showing 5\nDevelop another die. Compare its next possible landing squares with the path to the enemy key die.": "اللاعب 1 · الخانة F1، حجر نرد الجنوب يظهر 6 → E6، ينتهي بوجه 5\nتطوير يموت آخر. مقارنة الساحات الهبوط المحتملة المقبلة مع الطريق إلى مفتاح العدو يموت.",
+        "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win.": "اللاعب 1 · الخانة B8، حجر نرد الجنوب يظهر 4 → أسر في E7، ينتهي بوجه 5\nستأسر قطعة النرد عند وصولها نرد الخصم الرئيسي. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "مبارزة النرد",
@@ -7821,8 +7828,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture the opposing key die or bring your own key die to the target square.",
-        "move": null
+        "text": "Capture the opposing key die or bring your own key die to the target square."
       },
       {
         "text": "Player 1 · Square A1, south die showing 5 → B5, ends showing 6\nRoll the die along a bent route. Its top face determines its travel distance, and the route changes the face left on top.",
@@ -7847,6 +7853,59 @@
           "bend": 50,
           "to": 49
         }
+      },
+      {
+        "move": {
+          "from": 38,
+          "bend": 39,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "bend": 46,
+          "to": 64
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 68
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "bend": 39,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 59
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "bend": 55,
+          "to": 58
+        },
+        "text": "Player 1 · Square B8, south die showing 4 → Capture on E7, ends showing 5\nThe landing will capture the opponent’s key die. Player 1 will win."
       }
     ]
   }

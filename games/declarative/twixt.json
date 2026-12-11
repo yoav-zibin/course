@@ -3182,7 +3182,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "وأول لاعب يجمع حافتيه بسلسلة من الأوتاد المرتبطة يفوز.",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "اللاعب 1 · ضع وتدًا في A7. ضع ربطًا باتجاه الجزء من اللوحة الذي تريد عبوره. تتصل الأوتاد اللاحقة فقط عندما تكون تحرك فارس بعيدًا.",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "اللاعب 2 · ضع وتدًا في B7. الوتد المجاور يتنافس على الفضاء ولكن لا يرتبط بربط متعارض. ابحث عن الروابط المستقبلية التي تتجنب عبور الجسور الحالية.",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "اللاعب 1 · ضع وتدًا في L6. في دورك، ضع وتداً من لونك في أي ثقب فارغ عدا صفي أو عمودي الحدود الخاصين بحافتي خصمك."
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "اللاعب 1 · ضع وتدًا في L6. في دورك، ضع وتداً من لونك في أي ثقب فارغ عدا صفي أو عمودي الحدود الخاصين بحافتي خصمك.",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "ضع الوتد لإكمال سلسلة غير منقطعة من الروابط بين الجانبين المستهدفين. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -3211,7 +3212,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "Der erste Spieler, der seine zwei Ränder mit einer Kette verbundener Stifte verbindet, gewinnt.",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "Spieler 1 · Stift auf A7 setzen. Legen Sie einen Stift in Richtung des Teils des Brettes, das Sie überqueren möchten. Spätere Stifte verbinden sich nur, wenn sie ein Ritter sind, bewegen sich auseinander.",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "Spieler 2 · Stift auf B7 setzen. Der Nachbarpfahl konkurriert um den Raum, aber nicht mit einem Gegenpfahl. Suchen Sie nach zukünftigen Verbindungen, die das Überqueren bestehender Brücken vermeiden.",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Spieler 1 · Stift auf L6 setzen. Setze in deinem Zug einen Stift deiner Farbe in ein beliebiges leeres Loch, außer den zwei Randreihen oder -linien, die zu den Rändern deines Gegners gehören."
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Spieler 1 · Stift auf L6 setzen. Setze in deinem Zug einen Stift deiner Farbe in ein beliebiges leeres Loch, außer den zwei Randreihen oder -linien, die zu den Rändern deines Gegners gehören.",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "Platzieren Sie den Stift, um eine ununterbrochene Kette von Verbindungen zwischen den Zielseiten abzuschließen. Spieler 1 gewinnt."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -3240,7 +3242,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "El primer jugador que una sus dos bordes con una cadena de clavijas enlazadas gana.",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "Jugador 1 · Colocar clavija en A7. Colocar una estaca hacia la parte del tablero que desea cruzar. Las estacas posteriores se conectan sólo cuando son un caballero de movimiento aparte.",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "Jugador 2 · Colocar clavija en B7. La pegaña vecina compite por el espacio pero no se une a una pegaja opuesta. Busque futuros eslabones que eviten cruzar puentes existentes.",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Jugador 1 · Colocar clavija en L6. En tu turno, coloca una clavija de tu color en cualquier agujero vacío excepto las dos filas o columnas de borde que pertenecen a los bordes de tu rival."
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Jugador 1 · Colocar clavija en L6. En tu turno, coloca una clavija de tu color en cualquier agujero vacío excepto las dos filas o columnas de borde que pertenecen a los bordes de tu rival.",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "Colocar la clavija para completar una cadena ininterrumpida de eslabones entre los lados del objetivo. Jugador 1 ganará."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -3269,7 +3272,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "Le premier joueur à joindre ses deux bords par une chaîne de chevilles reliées gagne.",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "Joueur 1 · Poser une fiche en A7. Placez un peg vers la partie du plateau que vous voulez traverser. Les pegs plus tard se connectent seulement quand ils sont un chevalier , se déplacent à l'écart.",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "Joueur 2 · Poser une fiche en B7. Le peg voisin rivalise pour l'espace mais ne se relie pas à un peg adverse. Cherchez des liens futurs qui évitent de traverser les ponts existants.",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Joueur 1 · Poser une fiche en L6. À votre tour, placez une cheville de votre couleur dans n'importe quel trou vide, sauf les deux rangées ou colonnes de bord qui appartiennent aux bords adverses."
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Joueur 1 · Poser une fiche en L6. À votre tour, placez une cheville de votre couleur dans n'importe quel trou vide, sauf les deux rangées ou colonnes de bord qui appartiennent aux bords adverses.",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "Placez le peg pour compléter une chaîne ininterrompue de liens entre les côtés cibles. Le joueur 1 gagnera."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -3298,7 +3302,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "जो खिलाड़ी सबसे पहले जुड़े खूँटों की शृंखला से अपने दो किनारे मिला दे, वह जीतता है।",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "खिलाड़ी 1 · A7 पर खूंटी रखें. बोर्ड के एक हिस्से की ओर एक चूति रखें जिसे आप पार करना चाहते हैं ।",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "खिलाड़ी 2 · B7 पर खूंटी रखें. आस - पास की खौफनाक चट्टानों से बनी एक बड़ी - बड़ी दीवार है जो बीच में बहती है ।",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "खिलाड़ी 1 · L6 पर खूंटी रखें. अपनी बारी पर, अपने रंग का एक खूँटा किसी खाली छेद में लगाएँ, सिवाय उन दो किनारा पंक्तियों या स्तंभों के जो आपके प्रतिद्वंद्वी के किनारों से संबंधित हैं।"
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "खिलाड़ी 1 · L6 पर खूंटी रखें. अपनी बारी पर, अपने रंग का एक खूँटा किसी खाली छेद में लगाएँ, सिवाय उन दो किनारा पंक्तियों या स्तंभों के जो आपके प्रतिद्वंद्वी के किनारों से संबंधित हैं।",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "लक्ष्य पक्ष के बीच अटूटी मिली कड़ी को पूरा करने के लिए खट रखें. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -3327,7 +3332,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "O primeiro jogador a unir as suas duas bordas com uma cadeia de pinos ligados vence.",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "Jogador 1 · Colocar pino em A7. Coloque um pino para a parte da placa que você quer cruzar. Pisos mais tarde se conectam apenas quando eles são um cavaleiro se moverem.",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "Jogador 2 · Colocar pino em B7. O pio vizinho competi por espaço, mas não liga a um pio oposto. Procure por elos futuros que evitam atravessar pontes existentes.",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Jogador 1 · Colocar pino em L6. Na sua vez, coloque um pino da sua cor em qualquer buraco vazio, exceto as duas filas ou colunas de borda que pertencem às bordas do adversário."
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "Jogador 1 · Colocar pino em L6. Na sua vez, coloque um pino da sua cor em qualquer buraco vazio, exceto as duas filas ou colunas de borda que pertencem às bordas do adversário.",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "Coloque a pinça para completar uma cadeia ininterrupta de elos entre os lados do alvo. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -3356,7 +3362,8 @@
         "The first player to join their two edges with a chain of linked pegs wins.": "谁先用一串相连的钉子接通自己的两条边，谁获胜。",
         "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.": "玩家 1 · 在 A7 落子. 将一个比值定位在您想要交叉的棋盘部分。 后边比值只有在骑士移动时才能连接。",
         "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.": "玩家 2 · 在 B7 落子. 相邻的连接点与空间竞争, 但与对立的连接点没有联系。 寻找未来连接点, 避免穿越现有桥梁 。",
-        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "玩家 1 · 在 L6 落子. 轮到你时，在任意空孔（除对方两条边所在的两行或两列外）放一枚己方钉子。"
+        "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.": "玩家 1 · 在 L6 落子. 轮到你时，在任意空孔（除对方两条边所在的两行或两列外）放一枚己方钉子。",
+        "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win.": "将标签放在目标两侧之间完成一个未断开的链条链接。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -3476,22 +3483,273 @@
         "text": "The first player to join their two edges with a chain of linked pegs wins."
       },
       {
-        "text": "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart.",
         "move": {
           "cell": 72
-        }
+        },
+        "text": "Player 1 · Place peg at A7. Place a peg toward the part of the board you want to cross. Later pegs connect only when they are a knight’s move apart."
       },
       {
-        "text": "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges.",
         "move": {
           "cell": 73
+        },
+        "text": "Player 2 · Place peg at B7. The neighboring peg competes for space but does not link to an opposing peg. Look for future links that avoid crossing existing bridges."
+      },
+      {
+        "move": {
+          "cell": 71
+        },
+        "text": "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges."
+      },
+      {
+        "move": {
+          "cell": 134
         }
       },
       {
-        "text": "Player 1 · Place peg at L6. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges.",
         "move": {
-          "cell": 71
+          "cell": 87
         }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 64
+        }
+      },
+      {
+        "move": {
+          "cell": 68
+        }
+      },
+      {
+        "move": {
+          "cell": 104
+        }
+      },
+      {
+        "move": {
+          "cell": 130
+        }
+      },
+      {
+        "move": {
+          "cell": 79
+        }
+      },
+      {
+        "move": {
+          "cell": 137
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 55
+        }
+      },
+      {
+        "move": {
+          "cell": 60
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 99
+        }
+      },
+      {
+        "move": {
+          "cell": 92
+        }
+      },
+      {
+        "move": {
+          "cell": 111
+        }
+      },
+      {
+        "move": {
+          "cell": 101
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 86
+        }
+      },
+      {
+        "move": {
+          "cell": 75
+        }
+      },
+      {
+        "move": {
+          "cell": 63
+        }
+      },
+      {
+        "move": {
+          "cell": 29
+        }
+      },
+      {
+        "move": {
+          "cell": 61
+        }
+      },
+      {
+        "move": {
+          "cell": 44
+        }
+      },
+      {
+        "move": {
+          "cell": 102
+        }
+      },
+      {
+        "move": {
+          "cell": 83
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 47
+        }
+      },
+      {
+        "move": {
+          "cell": 25
+        }
+      },
+      {
+        "move": {
+          "cell": 67
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 36
+        }
+      },
+      {
+        "move": {
+          "cell": 100
+        }
+      },
+      {
+        "move": {
+          "cell": 46
+        }
+      },
+      {
+        "move": {
+          "cell": 126
+        }
+      },
+      {
+        "move": {
+          "cell": 42
+        }
+      },
+      {
+        "move": {
+          "cell": 21
+        }
+      },
+      {
+        "move": {
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "cell": 54
+        }
+      },
+      {
+        "move": {
+          "cell": 28
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 88
+        }
+      },
+      {
+        "move": {
+          "cell": 51
+        }
+      },
+      {
+        "move": {
+          "cell": 69
+        }
+      },
+      {
+        "move": {
+          "cell": 118
+        }
+      },
+      {
+        "move": {
+          "cell": 110
+        }
+      },
+      {
+        "move": {
+          "cell": 37
+        }
+      },
+      {
+        "move": {
+          "cell": 115
+        }
+      },
+      {
+        "move": {
+          "cell": 58
+        },
+        "text": "Place the peg to complete an unbroken chain of links between the target sides. Player 1 will win."
       }
     ]
   }

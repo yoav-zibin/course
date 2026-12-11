@@ -2234,7 +2234,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "يتناوب كطبيب نفسي ويتوقع إجابة الأغلبية للمجموعة. التنبؤ الصحيح يكسب نقطتين.",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "اللاعب 2 · كلب\nيختار المجيب سراً كلباً. يجب على الطبيب النفسي التنبؤ بهذه الإجابة دون رؤيتها.",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "اللاعب 1 · كلب\nالطبيب النفسي يخمن الكلب ويكسب نقطتين لمطابقة الاستجابة.",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "اللاعب 1 · في مدينة كبيرة\nتبديل الأدوار. يختار المستجيب الجديد مدينة كبيرة ، وسيقوم اللاعب الآخر بالتنبؤ."
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "اللاعب 1 · في مدينة كبيرة\nتبديل الأدوار. يختار المستجيب الجديد مدينة كبيرة ، وسيقوم اللاعب الآخر بالتنبؤ.",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "اللاعب 2 · في الصباح الباكر\nسيحسم الكشف الأخير نتيجة الجولة. ستكون النقاط النهائية 4 / 2 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2311,7 +2312,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Wechseln Sie sich als Psychiater und sagen die Mehrheit der Gruppe Antwort. Eine richtige Vorhersage verdient zwei Punkte.",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Spieler 2 · Einen Hund\nDer Befragte wählt heimlich einen Hund. Der Psychiater muss diese Antwort vorhersagen, ohne sie zu sehen.",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Spieler 1 · Einen Hund\nDer Psychiater erraten einen Hund und verdient zwei Punkte für die entsprechende Antwort.",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Spieler 1 · In einer Großstadt\nDie Rollen wechseln. Der neue Respondent wählt eine große Stadt, und der andere Spieler macht die Vorhersage."
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Spieler 1 · In einer Großstadt\nDie Rollen wechseln. Der neue Respondent wählt eine große Stadt, und der andere Spieler macht die Vorhersage.",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "Spieler 2 · Früh am Morgen\nDas letzte Aufdecken wird die Runde entscheiden. Die Endstände werden in Sitzreihenfolge 4 / 2 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2388,7 +2390,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Tome turnos como psiquiatra y prediga la respuesta mayoritaria del grupo. Una predicción correcta gana dos puntos.",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Jugador 2 · Un perro\nEl demandado elige en secreto un perro. El psiquiatra debe predecir esa respuesta sin verla.",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Jugador 1 · Un perro\nEl psiquiatra adivina un perro y gana dos puntos por igualar la respuesta.",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Jugador 1 · En una gran ciudad\nLos papeles cambian. El nuevo encuestado elige una gran ciudad, y el otro jugador hará la predicción."
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Jugador 1 · En una gran ciudad\nLos papeles cambian. El nuevo encuestado elige una gran ciudad, y el otro jugador hará la predicción.",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "Jugador 2 · Por la mañana temprano\nLa última revelación decidirá la ronda. Las puntuaciones finales serán 4 / 2, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2465,7 +2468,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Prenez tour à tour comme psychiatre et de prédire la réponse majoritaire du groupe. Une prédiction correcte gagne deux points.",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Joueur 2 · Un chien\nLe répondant choisit secrètement un chien. Le psychiatre doit prédire cette réponse sans la voir.",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Joueur 1 · Un chien\nLe psychiatre devine un chien et gagne deux points pour avoir assorti la réponse.",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Joueur 1 · Dans une grande ville\nLes rôles changent. Le nouveau répondant choisit une grande ville, et l'autre joueur fera la prédiction."
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Joueur 1 · Dans une grande ville\nLes rôles changent. Le nouveau répondant choisit une grande ville, et l'autre joueur fera la prédiction.",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "Joueur 2 · Tôt le matin\nLa dernière révélation décidera de la manche. Les scores finaux seront de 4 / 2, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2542,7 +2546,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "मनोचिकित्सक के रूप में मोड़ लें और समूह की बहुमत प्रतिक्रिया का भविष्यवाणी करें। एक सही भविष्यवाणी दो अंक प्राप्त करती है।",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "खिलाड़ी 2 · कुत्ता\nउत्तरदाता गुप्त रूप से एक कुत्ते का चयन करता है। मनोचिकित्सक को यह जवाब देखने के बिना भविष्यवाणी करनी चाहिए।",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "खिलाड़ी 1 · कुत्ता\nमनोचिकित्सक एक कुत्ते की कल्पना करता है और प्रतिक्रिया को संरेखित करने के लिए दो अंक कमाता है।",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "खिलाड़ी 1 · किसी बड़े शहर में\nभूमिकाएं बदलती हैं। नया उत्तरदाता एक बड़े शहर को पकड़ता है, और दूसरा खिलाड़ी भविष्यवाणी करेगा।"
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "खिलाड़ी 1 · किसी बड़े शहर में\nभूमिकाएं बदलती हैं। नया उत्तरदाता एक बड़े शहर को पकड़ता है, और दूसरा खिलाड़ी भविष्यवाणी करेगा।",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "खिलाड़ी 2 · सुबह-सुबह\nआखिरी खुलासे से इस दौर का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 4 / 2 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2619,7 +2624,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Voltar como psiquiatra e prever a resposta maioritária do grupo. Uma previsão correta ganha dois pontos.",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Jogador 2 · Um cão\nO respondente escolhe secretamente um cão. O psiquiatra deve prever essa resposta sem vê-la.",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Jogador 1 · Um cão\nO psiquiatra adivinha um cão e ganha dois pontos por corresponder à resposta.",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Jogador 1 · Numa grande cidade\nOs papéis mudam. O novo respondente escolhe uma cidade grande, e o outro jogador vai fazer a previsão."
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Jogador 1 · Numa grande cidade\nOs papéis mudam. O novo respondente escolhe uma cidade grande, e o outro jogador vai fazer a previsão.",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "Jogador 2 · De manhã cedo\nA última revelação decidirá a rodada. Os placares finais serão 4 / 2, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2696,7 +2702,8 @@
         "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "以心理医生的身份轮流,预测小组的多数回答。正确的预测可以得出两分。",
         "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "玩家 2 · 狗\n被告秘密地选择了一只狗心理医生必须预测答案而不见",
         "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "玩家 1 · 狗\n心理医生猜到狗 赚了两分 来匹配回应",
-        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "玩家 1 · 在大城市\n角色转换。新的被调查者选择一个大城市, 而另一个玩家会做出预测。"
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "玩家 1 · 在大城市\n角色转换。新的被调查者选择一个大城市, 而另一个玩家会做出预测。",
+        "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win.": "玩家 2 · 清晨\n最后一次揭晓将决定这一轮的结果。 按座位顺序，最终得分将为4 / 2。 玩家1将获胜。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2767,8 +2774,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.",
-        "move": null
+        "text": "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points."
       },
       {
         "text": "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.",
@@ -2787,6 +2793,32 @@
         "move": {
           "pick": 0
         }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "Player 2 · Early morning\nThe final reveal will settle the round. The final scores will be 4 / 2 in seat order. Player 1 will win."
       }
     ]
   }

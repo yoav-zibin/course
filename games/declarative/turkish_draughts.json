@@ -2946,7 +2946,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "الوصول إلى رتبة بعيدة لكسب الملك. الفوز عن طريق القبض أو عرقلة الجيش المعارض.",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "اللاعب 1 · حدد القطعة على c3 → انتقل إلى c4\nتقدم مدقق من الخط الأمامي ، مما يجعل مساحة لقطعة أخرى وراء ذلك.",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "اللاعب 2 · حدد القطعة على h6 → انتقل إلى h5\nالخصم يتقدم في الرد. ابحث عن ساحة هبوط شاغرة وراء مدقق العدو.",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "اللاعب 1 · حدد القطعة على g3 → انتقل إلى g4\nأحضر قطعة ثانية للأمام. الدعم مهم لأن المدقق الأيسر يمكن قفزه."
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "اللاعب 1 · حدد القطعة على g3 → انتقل إلى g4\nأحضر قطعة ثانية للأمام. الدعم مهم لأن المدقق الأيسر يمكن قفزه.",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "اللاعب 1 · حدد القطعة على b8 → اقفز إلى b5\nبعد هذا الأسر لن تبقى للخصم قطع كافية لمواصلة اللعب. سيفوز اللاعب 1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2988,7 +2989,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "Erreichen Sie den weiten Rang, um einen König zu verdienen. Gewinnen Sie, indem Sie die gegnerische Armee erfassen oder blockieren.",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "Spieler 1 · Figur auf c3 auswählen → Nach c4 ziehen\nVorrücken Sie einen Checker von der Frontlinie, so dass Platz für ein weiteres Stück dahinter.",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "Spieler 2 · Figur auf h6 auswählen → Nach h5 ziehen\nDer Gegner geht in der Antwort. Suchen Sie nach einem leeren Landeplatz jenseits eines feindlichen Checkers.",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Spieler 1 · Figur auf g3 auswählen → Nach g4 ziehen\nBringen Sie ein zweites Stück nach vorne. Unterstützung ist wichtig, weil ein Dame links ausgesetzt kann gesprungen werden."
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Spieler 1 · Figur auf g3 auswählen → Nach g4 ziehen\nBringen Sie ein zweites Stück nach vorne. Unterstützung ist wichtig, weil ein Dame links ausgesetzt kann gesprungen werden.",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Spieler 1 · Figur auf b8 auswählen → Springe nach b5\nNach diesem Schlag bleiben der Gegenseite zu wenige Steine zum Weiterspielen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -3030,7 +3032,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "Llegar al rango más lejano para ganar un rey. Ganar mediante la captura o bloqueo del ejército contrario.",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "Jugador 1 · Seleccionar pieza en c3 → Mover a c4\nAvanzar una ficha de la línea de frente, haciendo espacio para otra pieza detrás de ella.",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "Jugador 2 · Seleccionar pieza en h6 → Mover a h5\nEl oponente avanza en respuesta. Busque una plaza de aterrizaje vacante más allá de un verificador enemigo.",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Jugador 1 · Seleccionar pieza en g3 → Mover a g4\nLlevar una segunda pieza hacia adelante. El apoyo importa porque un chequero que queda expuesto puede saltar."
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Jugador 1 · Seleccionar pieza en g3 → Mover a g4\nLlevar una segunda pieza hacia adelante. El apoyo importa porque un chequero que queda expuesto puede saltar.",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Jugador 1 · Seleccionar pieza en b8 → Saltar a b5\nEsta captura dejará al rival con muy pocas piezas para seguir. Ganará el jugador 1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3072,7 +3075,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "Atteindre le rang lointain pour gagner un roi. Gagnez en capturant ou en bloquant l'armée adverse.",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "Joueur 1 · Choisir la pièce en c3 → Déplacer en c4\nAvancez un vérificateur de la ligne de front, ce qui fait de l'espace pour une autre pièce derrière.",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "Joueur 2 · Choisir la pièce en h6 → Déplacer en h5\nL'adversaire avance en réponse. Cherchez un carré d'atterrissage vacant au-delà d'un checker ennemi.",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Joueur 1 · Choisir la pièce en g3 → Déplacer en g4\nApportez une seconde pièce en avant. Le soutien est important parce qu'un vérificateur laissé exposé peut être sauté."
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Joueur 1 · Choisir la pièce en g3 → Déplacer en g4\nApportez une seconde pièce en avant. Le soutien est important parce qu'un vérificateur laissé exposé peut être sauté.",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Joueur 1 · Choisir la pièce en b8 → Sauter vers b5\nCette capture laissera trop peu de pièces à l’adversaire pour continuer. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -3114,7 +3118,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "एक राजा को कमाने के लिए दूर की रैंक तक पहुंचें। विजेता सेना को पकड़कर या अवरुद्ध करके जीतते हैं।",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "खिलाड़ी 1 · c3 की गोटी चुनें → c4 पर चलें\nसामने की रेखा से एक चेकर आगे बढ़ाएं, इसके पीछे एक और टुकड़े के लिए जगह बनाएं।",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "खिलाड़ी 2 · h6 की गोटी चुनें → h5 पर चलें\nविरोधी जवाब में आगे बढ़ते हैं। एक दुश्मन चेकर से परे खाली लैंडिंग वर्ग की तलाश करें।",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "खिलाड़ी 1 · g3 की गोटी चुनें → g4 पर चलें\nआगे एक दूसरा टुकड़ा लाओ। समर्थन महत्वपूर्ण है क्योंकि एक चेकर बाईं ओर जोड़ा जा सकता है।"
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "खिलाड़ी 1 · g3 की गोटी चुनें → g4 पर चलें\nआगे एक दूसरा टुकड़ा लाओ। समर्थन महत्वपूर्ण है क्योंकि एक चेकर बाईं ओर जोड़ा जा सकता है।",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "खिलाड़ी 1 · b8 की गोटी चुनें → b5 पर छलाँग लगाएँ\nइस कब्ज़े के बाद प्रतिद्वंद्वी के पास खेल जारी रखने लायक मोहरे नहीं बचेंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -3156,7 +3161,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "Alcance a posição mais distante para ganhar um rei. Ganhe capturando ou bloqueando o exército oposto.",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "Jogador 1 · Selecionar peça em c3 → Mover para c4\nAvance um dama da linha de frente, fazendo espaço para outra peça atrás dela.",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "Jogador 2 · Selecionar peça em h6 → Mover para h5\nO oponente avança em resposta. Procure um quadrado de aterragem vago para além de um verificador inimigo.",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Jogador 1 · Selecionar peça em g3 → Mover para g4\nTraga uma segunda peça para a frente. O apoio importa porque um verificador deixado exposto pode ser pulado."
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "Jogador 1 · Selecionar peça em g3 → Mover para g4\nTraga uma segunda peça para a frente. O apoio importa porque um verificador deixado exposto pode ser pulado.",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Jogador 1 · Selecionar peça em b8 → Saltar para b5\nEsta captura deixará o adversário com poucas peças demais para continuar. O jogador 1 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3198,7 +3204,8 @@
         "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.": "升到最远的阶梯 来赢得国王通过抓住或阻挡对立军队赢得胜利",
         "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.": "玩家 1 · 选择 c3 上的棋子 → 移到 c4\n前面的检查器 前面的检查器, 使空间 后面的另一块后面。",
         "Player 2 · Select piece on h6 → Move to h5\nThe opponent advances in reply. Look for a vacant landing square beyond an enemy checker.": "玩家 2 · 选择 h6 上的棋子 → 移到 h5\n对手在回应中前进。 寻找一个空着陆方块, 而不是敌人检查器 。",
-        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "玩家 1 · 选择 g3 上的棋子 → 移到 g4\n将第二段带往前方。 支持性事项是, 左侧的棋子可以跳跃。"
+        "Player 1 · Select piece on g3 → Move to g4\nBring a second piece forward. Support matters because a checker left exposed can be jumped.": "玩家 1 · 选择 g3 上的棋子 → 移到 g4\n将第二段带往前方。 支持性事项是, 左侧的棋子可以跳跃。",
+        "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "玩家 1 · 选择 b8 上的棋子 → 跳至 b5\n这一吃将让对方棋子所剩无几，无法继续比赛。 玩家1将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3234,8 +3241,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Reach the far rank to earn a king. Win by capturing or blocking the opposing army.",
-        "move": null
+        "text": "Reach the far rank to earn a king. Win by capturing or blocking the opposing army."
       },
       {
         "text": "Player 1 · Select piece on c3 → Move to c4\nAdvance a checker from the front line, making space for another piece behind it.",
@@ -3263,6 +3269,525 @@
             38
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            22,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            43,
+            27,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            31,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            31
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            39,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            55
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            22,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            29,
+            31
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            13,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            50,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            31,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            15,
+            31
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            27,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            50
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            13
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            52,
+            53
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            11,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            31,
+            47,
+            63
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            20,
+            4
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            63,
+            59
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            59,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            50,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            16,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            41,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            13,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            4,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            17,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            16,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            25
+          ]
+        },
+        "text": "Player 1 · Select piece on b8 → Jump to b5\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win."
       }
     ]
   }

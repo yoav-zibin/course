@@ -4884,7 +4884,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Descifra el código en 10 intentos para ganar; si te quedas sin intentos, gana el codificador.",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Jugador 1. El fabricante de códigos sella cuatro clavijas, con las repeticiones permitidas. El descifrador de códigos verá sólo la retroalimentación, nunca la fila oculta.",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Jugador 2 · Intento · 1333. La primera suposición establece una línea de base. Compare las clavijas negras para posiciones correctas con clavijas blancas para colores correctos en los lugares equivocados.",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Intento · 1121. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles."
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Intento · 1121. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles.",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "Prueba 1, 2, 5, 5 para comprobar si el color repetido pertenece a cualquiera de las dos últimas posiciones. Usa la respuesta para reducir la siguiente conjetura.",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "Cambiar a 1, 4, 1, 4. Mantener el primer color y cambiar los otros hace que la retroalimentación sea más fácil de comparar.",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "Adivina, 1, 0, 0. Cada clavija coincidirá con el color secreto en su posición exacta. Jugador 2 ganará."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4910,7 +4913,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Trouvez le code en 10 essais pour gagner ; à court d'essais, le codeur gagne.",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Joueur 1. Le codemaker scelle quatre pegs, avec des répétitions autorisées. Le codebreaker ne verra que des retours, jamais la ligne cachée.",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Joueur 2 · Proposition · 1333. La première hypothèse établit une base. Comparez les pics noirs pour les positions correctes avec des pics blancs pour les couleurs correctes dans les mauvais endroits.",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Proposition · 1121. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles."
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Proposition · 1121. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles.",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "Essayez 1, 2, 5, 5 pour vérifier si la couleur répétée appartient à l'une des deux dernières positions. Utilisez la réponse pour réduire la prochaine supposition.",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "Changer pour 1, 4, 1, 4. Garder la première couleur et changer les autres rend la rétroaction plus facile à comparer.",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "Chaque peg correspondra à la couleur secrète dans sa position exacte. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4936,7 +4942,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Knacke den Code in 10 Versuchen, um zu gewinnen; gehen die Versuche aus, gewinnt der Codierer.",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Spieler 1. Der Codemaker versiegelt vier Stifte, mit Wiederholungen erlaubt. Der Codebreaker wird nur Feedback sehen, nie die versteckte Zeile.",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Spieler 2 · Tipp · 1333. Die erste Vermutung stellt eine Basislösung dar. Vergleichen Sie schwarze Stifte für korrekte Positionen mit weißen Stiften für korrekte Farben an den falschen Stellen.",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Tipp · 1121. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten."
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Tipp · 1121. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten.",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "Versuchen Sie, 1, 2, 5, 5 zu testen, ob die wiederholte Farbe in einer der beiden letzten Positionen gehört. Verwenden Sie die Antwort, um die nächste Vermutung zu verengen.",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "Wechseln Sie zu 1, 4, 1, 4. Die erste Farbe zu behalten und die anderen zu ändern macht das Feedback einfacher zu vergleichen.",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "Erraten Sie 1, 0, 1, 0. Jeder Stift wird die geheime Farbe in seiner genauen Position entsprechen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4962,7 +4971,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Descubra o código em 10 tentativas para vencer; se as tentativas acabarem, vence o codificador.",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Jogador 1. O fabricante de códigos sela quatro pinos, com repetições permitidas. O quebra- códigos verá apenas feedback, nunca a linha oculta.",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Jogador 2 · Palpite · 1333. O primeiro palpite estabelece uma linha de base. Compare os pinos pretos para posições corretas com pinos brancos para cores corretas nos lugares errados.",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Palpite · 1121. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis."
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Palpite · 1121. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis.",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "Tente 1, 2, 5, 5 para testar se a cor repetida pertence a qualquer das duas últimas posições. Use a resposta para estreitar o próximo palpite.",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "Mudar para 1, 4, 1, 4. Mantendo a primeira cor e mudando os outros torna o feedback mais fácil de comparar.",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "Adivinha 1, 0, 1, 0. Cada pino irá coincidir com a cor secreta na sua posição exata. Jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4988,7 +5000,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "在10次内破解代码获胜；猜测用完则出码者获胜。",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "玩家 1. 代码制造者封存四个串, 允许重复。 代码破解者只看到反馈, 而不看到隐藏的行 。",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "玩家 2 · 猜测 · 1333. 第一个猜测会建立一个基线。 比较黑比值以得出正确位置, 比较错误位置的颜色, 比较黑比值和白色比值 。",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 猜测 · 1121. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。"
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 猜测 · 1121. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "试一、 二、 五、 五 、 测试重复颜色是否属于最后两个位置中的任何一个位置。 使用此回复缩小下一个猜测 。",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "将第一种颜色保留不变, 并改变其他颜色, 使得反馈更容易比较。",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "猜一,0,1,0。每个贝格将匹配其位置上的秘密颜色。玩家二将获胜。"
       },
       "client_strings": {
         "title": "密码大师",
@@ -5014,7 +5029,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "10 अनुमानों में कोड तोड़कर जीतें; अनुमान खत्म हों तो कोड बनाने वाला जीतता है।",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "खिलाड़ी 1. कोड निर्माता चार खटें, जो दोबारा तैयार करने की अनुमति से स्वीकार्य हैं. कोड ब्रेकर सिर्फ फ़ीडबैक ही देखेगा, कभी गुप्त पंक्ति नहीं.",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "खिलाड़ी 2 · अनुमान · 1333. पहली अनुमान एक आधार रेखा खड़ी करता है ।",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · अनुमान · 1121. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।"
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · अनुमान · 1121. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "यह जाँचने के लिए 1, 2, 5, 5 का इस्तेमाल कीजिए कि बार - बार रंग का अर्थ आखिरी दो पदों में से है या नहीं ।",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "पहले रंग को बदलना और दूसरों को बदलने से फ़ीडबैक की तुलना करना आसान हो जाता है ।",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "1 का अनुमान लगाएँ 1, 1, 0. हर एक खईटी अपने सटीक स्थान में गुप्त रंग मैच करेगी. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "मास्टरमाइंड",
@@ -5040,7 +5058,10 @@
         "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "اكسر الشفرة خلال 10 محاولات لتفوز؛ وإن نفدت المحاولات يفوز صانع الشفرة.",
         "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "اللاعب 1. يقوم صانع الكود بإغلاق أربعة أوتاد ، مع السماح بالتكرار. سوف يرى فك الشفرة فقط ردود الفعل ، وليس الصف المخفي.",
         "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "اللاعب 2 · التخمين · 1333. أول تخمين يضع خط الأساس. قارن أوتاد سوداء للمواقف الصحيحة مع أوتاد بيضاء للألوان الصحيحة في الأماكن الخاطئة.",
-        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · التخمين · 1121. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة."
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · التخمين · 1121. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة.",
+        "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess.": "جرب 1 ، 2 ، 5 ، 5 لاختبار ما إذا كان اللون المتكرر ينتمي إلى أي من الموضعين الأخيرين. استخدم الرد لتضييق التخمين التالي.",
+        "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare.": "تغيير إلى 1، 4، 1، 4. الحفاظ على اللون الأول وتغيير الآخرين يجعل ردود الفعل أسهل للمقارنة.",
+        "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win.": "خمن 1 ، 0 ، 1 ، 0. كل ربط سوف يطابق اللون السري في موضعه الدقيق. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "ماسترمايند",
@@ -5063,7 +5084,6 @@
         "text": "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins."
       },
       {
-        "text": "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.",
         "move": {
           "type": "setCode",
           "code": [
@@ -5072,10 +5092,10 @@
             1,
             0
           ]
-        }
+        },
+        "text": "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row."
       },
       {
-        "text": "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.",
         "move": {
           "type": "guess",
           "code": [
@@ -5084,10 +5104,10 @@
             3,
             3
           ]
-        }
+        },
+        "text": "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places."
       },
       {
-        "text": "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.",
         "move": {
           "type": "guess",
           "code": [
@@ -5096,7 +5116,44 @@
             2,
             1
           ]
-        }
+        },
+        "text": "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both."
+      },
+      {
+        "move": {
+          "type": "guess",
+          "code": [
+            1,
+            2,
+            5,
+            5
+          ]
+        },
+        "text": "Try 1, 2, 5, 5 to test whether the repeated color belongs in either of the last two positions. Use the reply to narrow the next guess."
+      },
+      {
+        "move": {
+          "type": "guess",
+          "code": [
+            1,
+            4,
+            1,
+            4
+          ]
+        },
+        "text": "Change to 1, 4, 1, 4. Keeping the first color and changing the others makes the feedback easier to compare."
+      },
+      {
+        "move": {
+          "type": "guess",
+          "code": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "text": "Guess 1, 0, 1, 0. Every peg will match the secret color in its exact position. Player 2 will win."
       }
     ]
   }

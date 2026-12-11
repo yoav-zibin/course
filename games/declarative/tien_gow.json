@@ -2105,7 +2105,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Gana el truco final y recoger columnas para mejorar su liquidación al final de la mano.",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Jugador 2 · Ficha 6–1 → Jugar boca arriba\nLidera el dominó seis-uno boca arriba como una sola baldosa. Los otros jugadores deben responder con una baldosa cada uno.",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Jugador 3 · Ficha 5–5 → Jugar boca arriba\nJuega un doble cinco boca arriba para competir por el truco. Compruebe el rango de la ficha dentro de su grupo.",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Jugador 4 · Ficha 3–1 → Jugar boca arriba\nRespuesta con el tres-uno. Tejas expuestas deben calificar contra el patrón principal."
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Jugador 4 · Ficha 3–1 → Jugar boca arriba\nRespuesta con el tres-uno. Tejas expuestas deben calificar contra el patrón principal.",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "Jugador 4 · Ficha 6–6 → Descartar boca abajo\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 20 / 3 / -14 / -9, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2154,7 +2155,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Gagnez le dernier tour et collectez des colonnes pour améliorer votre règlement à la fin de la main.",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Joueur 2 · Tuile 6–1 → Jouer à découvert\nDirigez le six-un domino face vers le haut en une seule tuile. Les autres joueurs doivent répondre avec une tuile chacun.",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Joueur 3 · Tuile 5–5 → Jouer à découvert\nJouez un double cinq face-haut pour participer à l'astuce. Vérifiez le rang de la tuile dans son groupe.",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Joueur 4 · Tuile 3–1 → Jouer à découvert\nRéponse avec les trois-un. Les tuiles exposées doivent être admissibles au modèle de tête."
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Joueur 4 · Tuile 3–1 → Jouer à découvert\nRéponse avec les trois-un. Les tuiles exposées doivent être admissibles au modèle de tête.",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "Joueur 4 · Tuile 6–6 → Défausser à couvert\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 20 / 3 / -14 / -9, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2203,7 +2205,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Gewinnen Sie den letzten Trick und sammeln Sie Spalten, um Ihre Siedlung am Ende der Hand zu verbessern.",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Spieler 2 · Stein 6–1 → Offen spielen\nFühren Sie die sechs-ein Domino-Blick als eine einzige Fliese. Die anderen Spieler müssen mit jeweils einer Fliese beantworten.",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Spieler 3 · Stein 5–5 → Offen spielen\nSpielen Sie eine offene Doppel-fünf, um für den Trick konkurrieren. Überprüfen Sie den Rang der Kachel in seiner Gruppe.",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Spieler 4 · Stein 3–1 → Offen spielen\nAntwort mit dem Dreier. Exponierte Fliesen müssen sich gegen das Leitbild qualifizieren."
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Spieler 4 · Stein 3–1 → Offen spielen\nAntwort mit dem Dreier. Exponierte Fliesen müssen sich gegen das Leitbild qualifizieren.",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "Spieler 4 · Stein 6–6 → Verdeckt abwerfen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 20 / 3 / -14 / -9 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2252,7 +2255,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Ganhe o truque final e colete colunas para melhorar seu acordo no final da mão.",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Jogador 2 · Peça 6–1 → Jogar à vista\nLeve o seis-um domino face para cima como uma única telha. Os outros jogadores devem responder com uma telha cada.",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Jogador 3 · Peça 5–5 → Jogar à vista\nJogue um duplo cinco face-up para competir pelo truque. Verifique a posição do azulejo dentro do seu grupo.",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Jogador 4 · Peça 3–1 → Jogar à vista\nResposta com o três-um. As telhas expostas devem se qualificar contra o padrão principal."
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Jogador 4 · Peça 3–1 → Jogar à vista\nResposta com o três-um. As telhas expostas devem se qualificar contra o padrão principal.",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "Jogador 4 · Peça 6–6 → Descartar oculto\nIsso decidirá a última vaza da distribuição. Os placares finais serão 20 / 3 / -14 / -9, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2301,7 +2305,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "赢得最后的把戏 收集柱子 改善你的定居 在手的尽头。",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "玩家 2 · 骨牌 6–1 → 明出\n领导六一多米诺的面孔 以一块瓷砖的形式出现其他球员必须各用一块瓷砖来回答",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "玩家 3 · 骨牌 5–5 → 明出\n玩一个双倍五的游戏来竞争这个把戏。 检查牌在它的组内的等级 。",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "玩家 4 · 骨牌 3–1 → 明出\n回答3 -1的问题暴露的瓷砖必须符合主要模式。"
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "玩家 4 · 骨牌 3–1 → 明出\n回答3 -1的问题暴露的瓷砖必须符合主要模式。",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "玩家 4 · 骨牌 6–6 → 盖牌\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为20 / 3 / -14 / -9。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "天九",
@@ -2350,7 +2355,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "अंतिम चाल जीतें और हाथ के अंत में अपनी व्यवस्था में सुधार करने के लिए स्तंभों को इकट्ठा करें।",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "खिलाड़ी 2 · टाइल 6–1 → खुला खेलें\nछह-एक डोमिनो को एक ही ट्रिप के रूप में चेहरा उठाएं। अन्य खिलाड़ियों को प्रत्येक के साथ एक टुकड़े के साथ जवाब देना होगा।",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "खिलाड़ी 3 · टाइल 5–5 → खुला खेलें\nएक चेहरा-अप डबल पांच खेलने के लिए चाल के लिए प्रतिस्पर्धा। अपने समूह के भीतर टाइल की रैंकिंग देखें।",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "खिलाड़ी 4 · टाइल 3–1 → खुला खेलें\nतीन-एक के साथ जवाब दें। प्रदर्शित टाइलों को प्रमुख पैटर्न के खिलाफ योग्य होना चाहिए।"
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "खिलाड़ी 4 · टाइल 3–1 → खुला खेलें\nतीन-एक के साथ जवाब दें। प्रदर्शित टाइलों को प्रमुख पैटर्न के खिलाफ योग्य होना चाहिए।",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "खिलाड़ी 4 · टाइल 6–6 → उलटी रखें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 20 / 3 / -14 / -9 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "तिएन गो",
@@ -2399,7 +2405,8 @@
         "Win the final trick and collect columns to improve your settlement at the end of the hand.": "اربح الخدعة النهائية وجمع الأعمدة لتحسين التسوية في نهاية اليد.",
         "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "اللاعب 2 · قطعة 6–1 → العب مكشوفًا\nيؤدي ستة واحد الدومينو وجها حتى كبلاط واحد. يجب على اللاعبين الآخرين الإجابة مع بلاط واحد لكل منهما.",
         "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "اللاعب 3 · قطعة 5–5 → العب مكشوفًا\nلعب الوجه حتى خمسة مزدوجة للتنافس على خدعة. تحقق من ترتيب البلاط داخل مجموعتها.",
-        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "اللاعب 4 · قطعة 3–1 → العب مكشوفًا\nالإجابة مع ثلاثة واحد. البلاط المكشوف يجب أن يتأهل ضد نمط الرائدة."
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "اللاعب 4 · قطعة 3–1 → العب مكشوفًا\nالإجابة مع ثلاثة واحد. البلاط المكشوف يجب أن يتأهل ضد نمط الرائدة.",
+        "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win.": "اللاعب 4 · قطعة 6–6 → اطرح مقلوبًا\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 20 / 3 / -14 / -9 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "تيين غو",
@@ -2442,8 +2449,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Win the final trick and collect columns to improve your settlement at the end of the hand.",
-        "move": null
+        "text": "Win the final trick and collect columns to improve your settlement at the end of the hand."
       },
       {
         "text": "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.",
@@ -2471,6 +2477,783 @@
           ],
           "covered": false
         }
+      },
+      {
+        "move": {
+          "tiles": [
+            21
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            4,
+            26
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            14,
+            17
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            12,
+            31
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            2,
+            24
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            20
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            16
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            29
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            10
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            9
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            5
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            0
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            30
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            15
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            27
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            7
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            18
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            3
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            28
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            13
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            25
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            1
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            23
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            11
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            22
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            20
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            18
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            16
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            21
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            14,
+            15
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            28,
+            29
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            17,
+            19
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            10,
+            11
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            5,
+            27
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            8,
+            13
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            24,
+            26
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            30,
+            31
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            12
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            6
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            25
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            3
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            9
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            7
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            4
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            22
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            0
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            23
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            1
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            2
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            14,
+            15
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            21,
+            29
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            19,
+            20
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            10,
+            11
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            5,
+            27
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            13,
+            16
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            26,
+            28
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            17,
+            31
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            18
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            8
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            24
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            3
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            30
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            12
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            6
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            25
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            22,
+            23
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            1,
+            9
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            2,
+            7
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            0,
+            4
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            24,
+            25
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            19,
+            20
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            12,
+            18
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            14,
+            16
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            22,
+            23
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            17,
+            31
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            10,
+            11
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            13,
+            15
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            21
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            9
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            7
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            4
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            8
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            29
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            3
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            27
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            30
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            5
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            6
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            28
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            26
+          ],
+          "covered": false
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            1
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            2
+          ],
+          "covered": true
+        }
+      },
+      {
+        "move": {
+          "tiles": [
+            0
+          ],
+          "covered": true
+        },
+        "text": "Player 4 · Domino 6–6 → Discard face down\nThis will settle the last trick of the deal. The final scores will be 20 / 3 / -14 / -9 in seat order. Player 1 will win."
       }
     ]
   }

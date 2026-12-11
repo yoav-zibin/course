@@ -2606,7 +2606,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "اللاعب 1 · زايد بـ 160. فتح في 160 لأن الشراكة على استعداد لاتخاذ على هذا الهدف نقطة. عقد ناجح يعتمد على ما يمكن للفريق الفوز في اللعب.",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "اللاعب 2 · مرّر. إذا استمر العرض، سيختار المزايد الأعلى ترامب.",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "اللاعب 3 · مرّر. يجلس الشريكان متقابلين: المقعدان 0 و2 ضد 1 و3.",
-        "Player 4 · Pass. The last bidder names trump.": "اللاعب 4 · مرّر. آخر مزايد يسمي الحكم."
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "لعب البطاقة الأخيرة لتسوية العقد. سوف تأخذ الشراكة الفائزة 160 نقطة. سيفوز اللاعبون 2 و 4 معًا."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2642,7 +2642,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Spieler 1 · 160 bieten. Eröffnet mit 160, weil die Partnerschaft bereit ist, dieses Ziel zu erreichen. Ein erfolgreicher Vertrag hängt davon ab, was das Team im Spiel gewinnen kann.",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Spieler 2 · Passen. Pass statt der Erhöhung der Verpflichtung. Wenn das Gebot steht, wird der Hochbietende Trumpf wählen.",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Spieler 3 · Passen. Partner sitzen sich gegenüber: Sitze 0 und 2 gegen 1 und 3.",
-        "Player 4 · Pass. The last bidder names trump.": "Spieler 4 · Passen. Der letzte Bieter nennt Trumpf."
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "Spielen Sie die letzte Karte, um den Vertrag zu begleichen. Die gewinnende Partnerschaft nimmt 160 Punkte ein. Spieler 2 und 4 gewinnen zusammen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2678,7 +2678,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Jugador 1 · Pujar 160. Abierto a 160 porque la asociación está dispuesta a asumir ese objetivo de punto. Un contrato exitoso depende de lo que el equipo puede ganar en el juego.",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Jugador 2 · Pasar. Pase en lugar de aumentar el compromiso. Si la oferta se mantiene, el alto postor elegirá triunfar.",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Jugador 3 · Pasar. Las parejas se sientan enfrente: los asientos 0 y 2 contra 1 y 3.",
-        "Player 4 · Pass. The last bidder names trump.": "Jugador 4 · Pasar. El último postor nombra el triunfo."
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "Juega la última carta para saldar el contrato. La asociación ganadora tomará 160 puntos. Los jugadores 2 y 4 ganarán juntos."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2714,7 +2714,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Joueur 1 · Enchère 160. Ouvert à 160 parce que le partenariat est prêt à prendre sur cette cible de point. Un contrat réussi dépend de ce que l'équipe peut gagner en jeu.",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Joueur 2 · Passer. Passons au lieu d'augmenter l'engagement. Si la soumission est maintenue, le soumissionnaire élevé choisira l'avantage.",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Joueur 3 · Passer. Les partenaires se font face : les places 0 et 2 contre 1 et 3.",
-        "Player 4 · Pass. The last bidder names trump.": "Joueur 4 · Passer. Le dernier enchérisseur nomme l'atout."
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "Jouez la dernière carte pour régler le contrat. Le partenariat gagnant prendra 160 points. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2750,7 +2750,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "खिलाड़ी 1 · 160 की बोली. 160 पर खोलें क्योंकि साझेदारी उस बिंदु लक्ष्य पर लेने के लिए तैयार है. एक सफल अनुबंध पर निर्भर करता है कि टीम क्या खेल में जीत सकते हैं.",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "खिलाड़ी 2 · पास. अगर यह कहा जाए कि यह फैसला सही है, तो ऊँची शिक्षा देनेवाले को अपनी मरज़ी के मुताबिक फैसला करना चाहिए ।",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "खिलाड़ी 3 · पास. साझेदार आमने-सामने बैठते हैं: सीट 0 और 2 बनाम 1 और 3।",
-        "Player 4 · Pass. The last bidder names trump.": "खिलाड़ी 4 · पास. आखिरी बोली वाला तुरुप चुनता है।"
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "अनुबंध को सुलझाने के लिए अंतिम कार्ड खेलें. जीतने वाले साझेदारी 160 बिन्दुयों को ले जाएगा. खिलाड़ी 2 और 4 एक साथ जीते."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2786,7 +2786,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Jogador 1 · Licitar 160. Aberto em 160 porque a parceria está disposta a assumir esse alvo ponto. Um contrato de sucesso depende do que a equipe pode ganhar em jogo.",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Jogador 2 · Passar. Passar em vez de aumentar o compromisso. Se a proposta se mantém, o alto licitador vai escolher trunfo.",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Jogador 3 · Passar. As parcerias sentam-se frente a frente: assentos 0 e 2 contra 1 e 3.",
-        "Player 4 · Pass. The last bidder names trump.": "Jogador 4 · Passar. O último licitante nomeia o trunfo."
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "Jogue a última carta para resolver o contrato. A parceria vencedora terá 160 pontos. Os jogadores 2 e 4 ganharão juntos."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2822,7 +2822,7 @@
         "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "玩家 1 · 叫牌 160. 160分开放,因为伙伴关系愿意接受这一点目标。 成功合同取决于团队在比赛中能赢多少。",
         "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "玩家 2 · 跳过. 高出价者将选择高出价者。",
         "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "玩家 3 · 跳过. 搭档对面而坐：0 号与 2 号对 1 号与 3 号。",
-        "Player 4 · Pass. The last bidder names trump.": "玩家 4 · 跳过. 最后叫牌者定主。"
+        "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together.": "玩最后一张牌来解决合同。 胜者合伙人将花费160分。 玩家 2 和 4 将一起赢 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2934,28 +2934,273 @@
         "text": "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points."
       },
       {
-        "text": "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.",
         "move": {
           "bid": 160
-        }
+        },
+        "text": "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play."
       },
       {
-        "text": "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.",
+        "move": {
+          "pass": true
+        },
+        "text": "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3."
+      },
+      {
         "move": {
           "pass": true
         }
       },
       {
-        "text": "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.",
         "move": {
-          "pass": true
+          "trump": 2
         }
       },
       {
-        "text": "Player 4 · Pass. The last bidder names trump.",
         "move": {
-          "pass": true
+          "card": 15
         }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        },
+        "text": "Play the last card to settle the contract. The winning partnership will take 160 points. Players 2 and 4 will win together."
       }
     ]
   }

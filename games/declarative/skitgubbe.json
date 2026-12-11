@@ -3407,7 +3407,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Recoger cartas en trucos en la primera fase, luego arrojar las cartas recogidas en la segunda. El último jugador que dejó una carta pierde.",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "En esta fase el rango determina si la respuesta puede vencerla.",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "El siete de picas es más alto, por lo que su jugador recoge ambas cartas. Estos entrarán en la mano de ese jugador en la fase de eliminación.",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Llevar el dos de corazones a continuación. Una ventaja barata puede cambiar que recoge el siguiente par de cartas."
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Llevar el dos de corazones a continuación. Una ventaja barata puede cambiar que recoge el siguiente par de cartas.",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "Jugar A♣. Quien se quede con cartas es el skitgubbe y pierde. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "hand_counts": "Cartas en mano: {mine} – {theirs}",
@@ -3492,7 +3493,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Recueillir des cartes en tours dans la première phase, puis jeter les cartes collectées dans la seconde. Le dernier joueur gauche tenant une carte perd.",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "Dirigez les trois de piques. Dans cette phase, le rang détermine si la réponse peut battre.",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "Le sept de pique est plus élevé, donc son joueur recueille les deux cartes. Ceux-ci entreront dans la main de ce joueur dans la phase de défrichement.",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Une avance bon marché peut changer qui recueille la prochaine paire de cartes."
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Une avance bon marché peut changer qui recueille la prochaine paire de cartes.",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "Jouer A♣. Le dernier joueur avec des cartes est le skitgubbe et perd. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "hand_counts": "Cartes en main : {mine} – {theirs}",
@@ -3577,7 +3579,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Sammeln Sie Karten in Stichen in der ersten Phase, dann vergossen die gesammelten Karten in der zweiten. Der letzte Spieler links, der eine Karte verliert.",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "Führen Sie die Pik-Drei. In dieser Phase der Rang bestimmt, ob die Antwort kann es schlagen.",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "Die Pik-Sieben sind höher, so dass sein Spieler beide Karten sammelt. Diese geben die Hand dieses Spielers in der Verschüttungsphase ein.",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Führen Sie die zwei Herzen als nächstes. Ein billiger Vorsprung kann ändern, wer die nächsten Karten sammelt."
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Führen Sie die zwei Herzen als nächstes. Ein billiger Vorsprung kann ändern, wer die nächsten Karten sammelt.",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "A♣ spielen. Wer zuletzt Karten hält, ist der Skitgubbe und verliert. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "hand_counts": "Karten auf der Hand: {mine} – {theirs}",
@@ -3662,7 +3665,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Recolha cartas em truques na primeira fase, depois solte as cartas coletadas na segunda. O último jogador deixando segurar uma carta perde.",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "Leve o três de espadas. Nesta fase, o ranking determina se a resposta pode vencê-lo.",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "O sete de espadas é mais alto, por isso o seu jogador coleta ambas as cartas. Estes vão entrar a mão do jogador na fase de despedimento.",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Leve os dois de corações a seguir. Um chumbo barato pode mudar quem coleta o próximo par de cartas."
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Leve os dois de corações a seguir. Um chumbo barato pode mudar quem coleta o próximo par de cartas.",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "Jogar A♣. Quem ficar com cartas é o skitgubbe e perde. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "hand_counts": "Cartas na mão: {mine} – {theirs}",
@@ -3747,7 +3751,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "第一阶段的收集卡片游戏, 第二阶段的收集卡片游戏, 第二阶段的清除。 最后一名玩家持有卡片丢失 。",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "领导黑桃 3。 在此阶段, 级别决定回复能否跳过它 。",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "黑桃 7 高, 所以它的玩家会收集两个牌。 这些牌会输入玩家在淡出阶段的手 。",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "将红桃 2 引向下一个方向。 廉价的铅可以改变谁收集下一对牌。"
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "将红桃 2 引向下一个方向。 廉价的铅可以改变谁收集下一对牌。",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "打出 A♣. 最后手里还有牌的人就是 skitgubbe,输掉比赛。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "hand_counts": "手牌:{mine} – {theirs}",
@@ -3832,7 +3837,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "पहले चरण में लेके कार्ड को ले जाएँ, फिर दूसरे में जमा किए गए कार्ड को फेंक दें. आखिरी खिलाड़ी अटकही है.",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "हुकुम की तिक्की को ले जाएँ. इस चरण में यह निर्धारित करता है कि जवाब उसे हरा सकता है या नहीं.",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "हुकुम का सत्ता उच्च है, अतः इसके खिलाड़ी दोनों कार्डस््स जमा होते हैं. ये उस खिलाड़ी के हाथ में ओं के लेव चरण में दाखिल होंगे.",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "एक खतरनाक अगुवाई कर सकती है जो अगले दो कार्ड इकट्ठा कर सकती है ।"
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "एक खतरनाक अगुवाई कर सकती है जो अगले दो कार्ड इकट्ठा कर सकती है ।",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "A♣ खेलें. जिसके पास अंत में कार्ड रह जाएँ, वही skitgubbe है और हारता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "hand_counts": "हाथ के कार्ड: {mine} – {theirs}",
@@ -3917,7 +3923,8 @@
         "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "جمع بطاقات في الحيل في المرحلة الأولى ، ثم التخلص من البطاقات التي تم جمعها في الثانية. آخر لاعب ترك عقد بطاقة يخسر.",
         "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "يؤدي ثلاثة البستوني. في هذه المرحلة ، تحدد الرتبة ما إذا كان الرد يمكن أن يتغلب عليه.",
         "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "السبعة البستوني أعلى ، لذلك لاعبه يجمع كلتا البطاقات. هذه سوف تدخل يد هذا اللاعب في مرحلة سفك.",
-        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "قد القلبين التاليين، خيط رخيص قد يغير من يجمع زوج البطاقات التالي"
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "قد القلبين التاليين، خيط رخيص قد يغير من يجمع زوج البطاقات التالي",
+        "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win.": "العب A♣. آخر لاعب تبقى لديه أوراق هو الـ skitgubbe ويخسر. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "hand_counts": "أوراق اليد: {mine} – {theirs}",
@@ -4123,22 +4130,508 @@
         "text": "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses."
       },
       {
-        "text": "Lead the three of spades. In this phase the rank determines whether the reply can beat it.",
+        "move": {
+          "card": "3S"
+        },
+        "text": "Lead the three of spades. In this phase the rank determines whether the reply can beat it."
+      },
+      {
+        "move": {
+          "card": "7S"
+        },
+        "text": "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase."
+      },
+      {
+        "move": {
+          "card": "2H"
+        },
+        "text": "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards."
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
         "move": {
           "card": "3S"
         }
       },
       {
-        "text": "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.",
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
         "move": {
           "card": "7S"
         }
       },
       {
-        "text": "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.",
         "move": {
-          "card": "2H"
+          "card": "2C"
         }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        },
+        "text": "Play A♣. The last player holding cards is the skitgubbe and loses. This move will give P2 the win."
       }
     ]
   }

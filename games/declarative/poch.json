@@ -1240,7 +1240,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "اربح عملات معدنية عبر مراحل المكافآت والرهان والسحب.",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "اللاعب 1 · راهن بقطعة واحدة\nمحاولة عملة واحدة على قوة مجموعة مطابقة رتبة.",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "اللاعب 2 · راهن بقطعة واحدة\nاللاعب التالي أيضا حصص واحدة. ينمو وعاء كما اللاعبين دعم مجموعاتهم.",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "اللاعب 3 · راهن بقطعة واحدة\nعرض آخر يبقي اللاعب في المنافسة. قارن الوعاء بتكلفة البقاء فيه."
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "اللاعب 3 · راهن بقطعة واحدة\nعرض آخر يبقي اللاعب في المنافسة. قارن الوعاء بتكلفة البقاء فيه.",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "اللاعب 2 · العب 8♣\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 4 / 16 / 9 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1287,7 +1288,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "Verdienen Sie Münzen über die Kartenprämien, Wetten und Vergießen Phasen.",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Spieler 1 · 1 Münze bieten\nBieten Sie eine Münze auf die Stärke einer passenden Gruppe.",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Spieler 2 · 1 Münze bieten\nDer nächste Spieler setzt auch einen. Der Pot wächst, als Spieler zurück ihre Gruppen.",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Spieler 3 · 1 Münze bieten\nEin anderes Gebot hält den Spieler in Streit. Vergleichen Sie den Pot mit den Kosten für den Aufenthalt in."
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Spieler 3 · 1 Münze bieten\nEin anderes Gebot hält den Spieler in Streit. Vergleichen Sie den Pot mit den Kosten für den Aufenthalt in.",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "Spieler 2 · 8♣ spielen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 4 / 16 / 9 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1334,7 +1336,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "Gana monedas en las etapas de recompensas, apuestas y desposesión de cartas.",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Jugador 1 · Pujar 1 moneda\nPilla una moneda a la fuerza de un grupo de rango igual.",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Jugador 2 · Pujar 1 moneda\nEl siguiente jugador también apuesta uno. El bote crece como jugadores de vuelta a sus grupos.",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Jugador 3 · Pujar 1 moneda\nOtra oferta mantiene al jugador en la contienda. Compare el bote con el costo de quedarse en."
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Jugador 3 · Pujar 1 moneda\nOtra oferta mantiene al jugador en la contienda. Compare el bote con el costo de quedarse en.",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "Jugador 2 · Jugar 8♣\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 4 / 16 / 9, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1381,7 +1384,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "Gagnez des pièces à travers les récompenses de carte, les paris et les étapes de défrichage.",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Joueur 1 · Miser 1 pièce\nOffrez une pièce sur la force d'un groupe de classement.",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Joueur 2 · Miser 1 pièce\nLe prochain joueur en a également un. Le pot grandit en arrière des joueurs de leurs groupes.",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Joueur 3 · Miser 1 pièce\nUne autre offre maintient le joueur en conflit. Comparez le pot avec le coût de rester dans."
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Joueur 3 · Miser 1 pièce\nUne autre offre maintient le joueur en conflit. Comparez le pot avec le coût de rester dans.",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "Joueur 2 · Jouer 8♣\nCe coup déclenchera le décompte final. Les scores finaux seront de 4 / 16 / 9, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1428,7 +1432,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "कार्ड पुरस्कारों, प्रतिस्पर्धा और फेंकने के चरणों के माध्यम से सिक्के कमाएं।",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "खिलाड़ी 1 · 1 सिक्के की बोली\nएक मैच-रैंक समूह की ताकत पर एक सिक्का दे।",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "खिलाड़ी 2 · 1 सिक्के की बोली\nअगले खिलाड़ी भी एक प्रतिस्पर्धा करता है। कटोरे बढ़ते हैं जैसे खिलाड़ी अपने समूहों को वापस करते हैं।",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "खिलाड़ी 3 · 1 सिक्के की बोली\nएक और प्रस्ताव खिलाड़ी को विवाद में रखता है। बोतल को रहने की लागत के साथ तुलना करें।"
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "खिलाड़ी 3 · 1 सिक्के की बोली\nएक और प्रस्ताव खिलाड़ी को विवाद में रखता है। बोतल को रहने की लागत के साथ तुलना करें।",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "खिलाड़ी 2 · 8♣ खेलें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 4 / 16 / 9 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1475,7 +1480,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "Ganhe moedas em todo o cartão recompensas, apostas e estágios de despedimento.",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Jogador 1 · Apostar 1 moeda\nOferece uma moeda na força de um grupo de igualamento-rank.",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Jogador 2 · Apostar 1 moeda\nO próximo jogador também aposta um. O pote cresce como jogadores de volta seus grupos.",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Jogador 3 · Apostar 1 moeda\nOutra oferta mantém o jogador em contenda. Compare o pote com o custo de ficar em."
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Jogador 3 · Apostar 1 moeda\nOutra oferta mantém o jogador em contenda. Compare o pote com o custo de ficar em.",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "Jogador 2 · Jogar 8♣\nEsta jogada dará início à contagem final. Os placares finais serão 4 / 16 / 9, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1522,7 +1528,8 @@
         "Earn coins across the card rewards, betting and shedding stages.": "赢牌、赌注和退出等阶段的 收入硬币",
         "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "玩家 1 · 下注 1 枚\n以一对一的配对组的实力 出一分钱",
         "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "玩家 2 · 下注 1 枚\n下一个玩家也赌注在其中。 锅子随着球员的队伍而增长。",
-        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "玩家 3 · 下注 1 枚\n另一幅出价让玩家陷入争议。 将锅和留在锅里的费用作比较。"
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "玩家 3 · 下注 1 枚\n另一幅出价让玩家陷入争议。 将锅和留在锅里的费用作比较。",
+        "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win.": "玩家 2 · 打出 8♣\n这一步将触发最终计分。 按座位顺序，最终得分将为4 / 16 / 9。 玩家2将获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1672,8 +1679,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Earn coins across the card rewards, betting and shedding stages.",
-        "move": null
+        "text": "Earn coins across the card rewards, betting and shedding stages."
       },
       {
         "text": "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.",
@@ -1692,6 +1698,327 @@
         "move": {
           "bid": 1
         }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        },
+        "text": "Player 2 · Play 8♣\nThis play will trigger final scoring. The final scores will be 4 / 16 / 9 in seat order. Player 2 will win."
       }
     ]
   }

@@ -1298,7 +1298,8 @@
         "Beat the other player's dice total to win the round.": "تغلب على مجموع النرد للاعب الآخر للفوز بالجولة.",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "لفة ثلاثة الزهر لتعيين مجموع البداية. واحد هو أضعف مساهم.",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "لفة فقط يموت أدنى. النرد أقوى آمنة ويمكن للمرء أن يبقى فقط نفسه أو تحسين.",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "يحصل الخصم على لفة جديدة ونفس الفرصة لتحسينها قبل مقارنة المجاميع."
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "يحصل الخصم على لفة جديدة ونفس الفرصة لتحسينها قبل مقارنة المجاميع.",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "احتفظ بالنرد. حفظ النرد سوف يسوي المقارنة النهائية. اللاعبين سوف ينتهي مع أربعة انتصارات الجولة وثلاثة. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "over_wins": "فاز {name}!",
@@ -1338,7 +1339,8 @@
         "Beat the other player's dice total to win the round.": "Schlagen Sie die Würfel des anderen Spielers insgesamt, um die Runde zu gewinnen.",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "Rollen Sie drei Würfel, um eine Startsumme. Der eine ist der schwächste Beitrag.",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Reroll nur die niedrigste sterben. Die stärkeren Würfel sind sicher und der eine kann nur die gleichen bleiben oder verbessern.",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "Der Gegner bekommt eine frische Rolle und die gleiche Chance, sie zu verbessern, bevor die Gesamtwerte verglichen werden."
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "Der Gegner bekommt eine frische Rolle und die gleiche Chance, sie zu verbessern, bevor die Gesamtwerte verglichen werden.",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "Würfel behalten. Die Würfel halten wird den letzten Vergleich zu regeln. Die Spieler werden mit vier Runden gewinnt und drei beenden. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "over_wins": "{name} gewinnt!",
@@ -1378,7 +1380,8 @@
         "Beat the other player's dice total to win the round.": "Batir el total de dados del otro jugador para ganar la ronda.",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "Tira tres dados para establecer un total inicial. El uno es el contribuyente más débil.",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Rerolla sólo el dado más bajo. Los dados más fuertes son seguros y el uno sólo puede permanecer igual o mejorar.",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "El oponente obtiene un nuevo rollo y la misma oportunidad de mejorarlo antes de que los totales se comparan."
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "El oponente obtiene un nuevo rollo y la misma oportunidad de mejorarlo antes de que los totales se comparan.",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "Conservar dados. Mantener los dados resolverá la comparación final. Los jugadores terminarán con cuatro victorias de ronda y tres. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "over_wins": "¡{name} gana!",
@@ -1418,7 +1421,8 @@
         "Beat the other player's dice total to win the round.": "Battre le total des dés de l'autre joueur pour gagner la ronde.",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "Roulez trois dés pour définir un total de départ. Celui-ci est le contributeur le plus faible.",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Reroller juste le plus bas mourir. Les dés plus forts sont sûrs et celui-ci ne peut rester que le même ou améliorer.",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "L'adversaire obtient un nouveau rouleau et la même chance de l'améliorer avant que les totaux soient comparés."
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "L'adversaire obtient un nouveau rouleau et la même chance de l'améliorer avant que les totaux soient comparés.",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "Garder les dés. Garder les dés réglera la comparaison finale. Les joueurs finiront par quatre victoires et trois victoires. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "over_wins": "{name} gagne !",
@@ -1458,7 +1462,8 @@
         "Beat the other player's dice total to win the round.": "अन्य खिलाड़ी के पाँसा फेंकने की कुल संख्या को खत्म करे.",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "कुल प्रारंभ करने के लिए तीन पाँसा फेंकें. एक है कमजोर सहयोग.",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "❍ पाँसे को दोबारा ठीक से कीजिए ।",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "विरोधी एक नया रोल हो जाता है और कुल की तुलना में इससे पहले कि वह सुधार कर सके."
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "विरोधी एक नया रोल हो जाता है और कुल की तुलना में इससे पहले कि वह सुधार कर सके.",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "पासे रखें. पाँसा रखना अंतिम तुलना को ठीक करेगा. खिलाड़ी चार दौर में चार मिलान से खत्म हो जाएगा. इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "over_wins": "{name} जीता!",
@@ -1498,7 +1503,8 @@
         "Beat the other player's dice total to win the round.": "Vence o total dos dados do outro jogador para ganhar a rodada.",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "Role três dados para definir um total inicial. O um é o contribuinte mais fraco.",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Rerolar apenas o mais baixo morre. Os dados mais fortes são seguros e o único pode apenas permanecer o mesmo ou melhorar.",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "O oponente recebe um novo rolo e a mesma chance de melhorá-lo antes dos totais são comparados."
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "O oponente recebe um novo rolo e a mesma chance de melhorá-lo antes dos totais são comparados.",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "Manter os dados. Manter os dados vai resolver a comparação final. Os jogadores vão terminar com quatro vitórias de rodada e três. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "over_wins": "{name} vence!",
@@ -1538,7 +1544,8 @@
         "Beat the other player's dice total to win the round.": "打赢对手的骰子 赢得比赛",
         "Roll three dice to set a starting total. The one is the weakest contributor.": "3号骰子设定起始总数。 是一个是最弱的捐献者。",
         "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "死得最少 越强的骰子是安全的 越强的骰子只能保持原样或改善",
-        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "对手得到新的卷子 并且有机会在比较总数之前 改进它"
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "对手得到新的卷子 并且有机会在比较总数之前 改进它",
+        "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win.": "保留骰子. 保持骰子能解决最后的比较 球员们将用四回合赢三回合 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "over_wins": "{name} 获胜！",
@@ -1575,22 +1582,188 @@
         "text": "Beat the other player's dice total to win the round."
       },
       {
-        "text": "Roll three dice to set a starting total. The one is the weakest contributor.",
+        "move": {
+          "roll": 1
+        },
+        "text": "Roll three dice to set a starting total. The one is the weakest contributor."
+      },
+      {
+        "move": {
+          "reroll": 1
+        },
+        "text": "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve."
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "The opponent gets a fresh roll and the same chance to improve it before the totals are compared."
+      },
+      {
+        "move": {
+          "keep": 1
+        }
+      },
+      {
         "move": {
           "roll": 1
         }
       },
       {
-        "text": "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.",
         "move": {
           "reroll": 1
         }
       },
       {
-        "text": "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.",
         "move": {
           "roll": 1
         }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "keep": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "keep": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "keep": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "keep": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "keep": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "keep": 1
+        },
+        "text": "Keep dice. Keeping the dice will settle the final comparison. The players will finish with four round wins and three. This move will give P1 the win."
       }
     ]
   }

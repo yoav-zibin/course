@@ -3289,7 +3289,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "Vacíe su mano haciendo coincidir las cartas en la fila central. Dos cartas de mano pueden combinarse para coincidir con un número de destino.",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "Usa dos cartas para hacer un número central. Una suma de partido puede arrojar dos cartas con un solo objetivo.",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "El siguiente jugador también hace una partida de dos cartas. Las opciones comodines pueden ayudar al par a alcanzar exactamente el número necesario.",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Dibuja cuando la siguiente mano no pueda hacer una coincidencia adecuada. Coincidir y dibujar son alternativas en un turno."
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Dibuja cuando la siguiente mano no pueda hacer una coincidencia adecuada. Coincidir y dibujar son alternativas en un turno.",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "Jugar Azul 10 → Carta central 4: Rojo 10 → Continuar. La mano se quedará sin cartas y terminará el reparto. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3420,7 +3421,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "Videz votre main en assortissant les cartes dans la rangée centrale. Deux cartes à main peuvent être combinées pour correspondre à un numéro cible.",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "Utilisez deux cartes pour faire un numéro de centre. Une somme peut verser deux cartes avec une seule cible.",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "Le joueur suivant fait également un match à deux cartes. Les choix sauvages peuvent aider la paire à atteindre exactement le nombre nécessaire.",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Dessiner quand la main suivante ne peut pas faire une correspondance appropriée. L'appariement et le dessin sont des alternatives sur un tour."
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Dessiner quand la main suivante ne peut pas faire une correspondance appropriée. L'appariement et le dessin sont des alternatives sur un tour.",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "Jouer Bleu 10 → Carte centrale 4 : Rouge 10 → Continuer. Ce coup videra la main et terminera la donne. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -3551,7 +3553,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "Leeren Sie Ihre Hand durch passende Karten in der Mittelreihe. Zwei Karten können sich kombinieren, um eine Zielzahl zu erreichen.",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "Verwenden Sie zwei Karten, um eine mittlere Zahl zu machen. Eine Summe Match kann zwei Karten mit nur einem Ziel vergießen.",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "Der nächste Spieler macht auch ein Zwei-Karten-Match. Wilde Entscheidungen können dem Paar helfen, genau die benötigte Zahl zu erreichen.",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Zeichnen, wenn die nächste Hand nicht eine geeignete Übereinstimmung machen kann. Matching und Zeichnung sind Alternativen auf einer Wendung."
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Zeichnen, wenn die nächste Hand nicht eine geeignete Übereinstimmung machen kann. Matching und Zeichnung sind Alternativen auf einer Wendung.",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "Blau 10 spielen → Mittelkarte 4: Rot 10 → Fortsetzen. Danach ist die Hand leer und die Runde beendet. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -3682,7 +3685,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "Esvazia a mão combinando cartas na linha central. Duas cartas podem combinar- se para corresponder a um número de alvo.",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "Use duas cartas para fazer um número central. Uma soma pode perder duas cartas com apenas um alvo.",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "O próximo jogador também faz uma partida de duas cartas. As opções selvagens podem ajudar o par a alcançar exatamente o número necessário.",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Desenhe quando a próxima mão não puder fazer uma correspondência adequada. A correspondência e o desenho são alternativas em uma virada."
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "Desenhe quando a próxima mão não puder fazer uma correspondência adequada. A correspondência e o desenho são alternativas em uma virada.",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "Jogar Azul 10 → Carta central 4: Vermelho 10 → Continuar. Com isso a mão ficará vazia e a rodada terminará. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3813,7 +3817,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "将您的手空空, 由 Central 列中的匹配牌来匹配。 两张手卡可以合并到匹配目标数字 。",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "用两张牌来做一个中间数字 一次匹配就能丢掉两张牌 只有一个目标",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "下一个玩家也会匹配双卡。 野性选择可以帮助对方达到所需的数字 。",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "当下手无法匹配时绘制。 匹配和绘图是旋转的替代 。"
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "当下手无法匹配时绘制。 匹配和绘图是旋转的替代 。",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "打出 蓝色 10 → 中央牌 4：红色 10 → 继续. 打完手里的牌，这一局便结束。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -3944,7 +3949,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "केंद्र पंक्ति में मिलान के द्वारा अपना हाथ खाली करें. दो हाथ के कार्ड एक लक्ष्य संख्या से जोड़ सकते हैं.",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "एक केंद्र संख्या बनाने के लिए दो कार्ड इस्तेमाल करें. एक योग का जोड़ सिर्फ एक लक्ष्य के साथ दो कार्ड फेंक सकता है.",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "अगला खिलाड़ी दो-कार्ड मिलान भी बनाता है. अ- सीधा चुनाव जोड़ा बिल्कुल आवश्यक संख्या तक पहुँचने में मदद कर सकता है.",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "जब अगला हाथ सही मिल सकता है तो चित्र निकाल लीजिए ।"
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "जब अगला हाथ सही मिल सकता है तो चित्र निकाल लीजिए ।",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "नीला 10 खेलें → बीच का पत्ता 4: लाल 10 → जारी रखें. इससे हाथ के सभी पत्ते खत्म होंगे और दौर पूरा होगा। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -4075,7 +4081,8 @@
         "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number.": "أفرغ يدك ببطاقات مطابقة في الصف الأوسط. قد تتحد بطاقتان يدويتان لتتناسب مع رقم مستهدف.",
         "Use two cards to make one center number. A sum match can shed two cards with just one target.": "استخدم بطاقتين لعمل رقم مركز واحد. يمكن أن تفقد مباراة مجموع بطاقتين مع هدف واحد فقط.",
         "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.": "اللاعب التالي أيضا يجعل مباراة من ورقتين. يمكن أن تساعد الخيارات البرية الزوج في الوصول إلى الرقم المطلوب بالضبط.",
-        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "ارسم عندما لا تتمكن اليد التالية من إجراء مباراة مناسبة. المطابقة والرسم هما بديلان على المنعطف."
+        "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.": "ارسم عندما لا تتمكن اليد التالية من إجراء مباراة مناسبة. المطابقة والرسم هما بديلان على المنعطف.",
+        "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win.": "العب أزرق 10 → ورقة الوسط 4: أحمر 10 → متابعة. ستنفد بذلك أوراق اليد وتنتهي الجولة. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -4430,7 +4437,6 @@
         "text": "Empty your hand by matching cards in the Center Row. Two hand cards may combine to match a target number."
       },
       {
-        "text": "Use two cards to make one center number. A sum match can shed two cards with just one target.",
         "move": {
           "type": "match",
           "placements": [
@@ -4447,10 +4453,10 @@
             }
           ],
           "bonus": []
-        }
+        },
+        "text": "Use two cards to make one center number. A sum match can shed two cards with just one target."
       },
       {
-        "text": "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number.",
         "move": {
           "type": "match",
           "placements": [
@@ -4469,13 +4475,322 @@
             }
           ],
           "bonus": []
+        },
+        "text": "The next player also makes a two-card match. Wild choices can help the pair reach exactly the needed number."
+      },
+      {
+        "move": {
+          "type": "draw"
+        },
+        "text": "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn."
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 1,
+              "cards": [
+                {
+                  "i": 3,
+                  "num": 1
+                }
+              ]
+            }
+          ],
+          "bonus": [
+            {
+              "i": 5,
+              "color": "R"
+            }
+          ]
         }
       },
       {
-        "text": "Draw when the next hand cannot make a suitable match. Matching and drawing are alternatives on a turn.",
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 1,
+              "cards": [
+                {
+                  "i": 1
+                },
+                {
+                  "i": 2
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
         "move": {
           "type": "draw"
         }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 0,
+              "cards": [
+                {
+                  "i": 3
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 1,
+              "cards": [
+                {
+                  "i": 1
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 3,
+              "cards": [
+                {
+                  "i": 2
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 4,
+              "cards": [
+                {
+                  "i": 1
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 1,
+              "cards": [
+                {
+                  "i": 3
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "add_center",
+          "card": {
+            "i": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 4,
+              "cards": [
+                {
+                  "i": 1
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 2,
+              "cards": [
+                {
+                  "i": 1
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 0,
+              "cards": [
+                {
+                  "i": 3,
+                  "color": "R"
+                }
+              ],
+              "centerColor": "R"
+            }
+          ],
+          "bonus": [
+            {
+              "i": 0
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "match",
+          "placements": [
+            {
+              "pile": 3,
+              "cards": [
+                {
+                  "i": 0
+                }
+              ]
+            }
+          ],
+          "bonus": []
+        },
+        "text": "Play Blue 10 → Center card 4: Red 10 → Continue. This will empty the hand and end the deal. This move will give P2 the win."
       }
     ]
   }

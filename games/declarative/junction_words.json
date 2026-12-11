@@ -2986,7 +2986,8 @@
         "High score wins.": "Gana la mayor puntuación.",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Jugador 1 · D1 ★ · 4 puntos → KOALA. Colocar KOALA en el carril marcado para ganar los puntos mostrados. Sus letras de cruce ahora limitan los carriles vecinos. J1 puso KOALA en D1 · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Jugador 2 · A2 · 4 puntos → APPLE. APLE encaja con los cruces existentes de este carril. Compruebe todas las intersecciones ocupadas antes de cometer una palabra de mercado. J2 puso APPLE en A2 · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Jugador 1 · D3 · 4 puntos → DREAM. El mercado se repone al colocar. Puntuación 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Jugador 1 · D3 · 4 puntos → DREAM. El mercado se repone al colocar. Puntuación 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "Pasa la última palabra de la ranura. Sin girar a la izquierda, las puntuaciones se quedarán en ocho y seis. Jugador 1 ganará."
       },
       "client_strings": {
         "turn": "Turno del jugador {n}",
@@ -3018,7 +3019,8 @@
         "High score wins.": "Le meilleur score gagne.",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Joueur 1 · D1 ★ · 4 points → KOALA. Placez KOALA dans la voie marquée pour gagner les points affichés. Ses lettres de croisement limitent maintenant les voies voisines. J1 a posé KOALA en D1 · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Joueur 2 · A2 · 4 points → APPLE. APPLE correspond à cette voie, c'est les passages à niveau existants. Vérifiez toutes les intersections occupées avant de lancer un mot de marché. J2 a posé APPLE en A2 · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Joueur 1 · D3 · 4 points → DREAM. Le marché se remplit après chaque pose. Score 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Joueur 1 · D3 · 4 points → DREAM. Le marché se remplit après chaque pose. Score 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "Passez sur la fente finale de mot. Sans tours à gauche, les scores resteront à huit et six. Le joueur 1 gagnera."
       },
       "client_strings": {
         "turn": "Au tour du joueur {n}",
@@ -3050,7 +3052,8 @@
         "High score wins.": "Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl.",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Spieler 1 · D1 ★ · 4 Punkte → KOALA. Platzieren Sie KOALA in der markierten Spur, um die angezeigten Punkte zu verdienen. S1 legte KOALA auf D1 · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Spieler 2 · A2 · 4 Punkte → APPLE. APPLES passt zu dieser Spur. Überprüfen Sie alle belegten Kreuzungen, bevor Sie ein Marktwort begehen. S2 legte APPLE auf A2 · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Spieler 1 · D3 · 4 Punkte → DREAM. Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl. Punktestand 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Spieler 1 · D3 · 4 Punkte → DREAM. Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl. Punktestand 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "Pass auf das letzte Wort slot. Ohne Drehungen links, die Punkte werden auf acht und sechs bleiben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "turn": "Spieler {n} ist am Zug",
@@ -3082,7 +3085,8 @@
         "High score wins.": "Vence a maior pontuação.",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Jogador 1 · D1 ★ · 4 pontos → KOALA. Coloque KOALA na faixa marcada para ganhar os pontos exibidos. Suas cartas cruzando agora limitam as faixas vizinhas. J1 jogou KOALA em D1 · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Jogador 2 · A2 · 4 pontos → APPLE. APLICAÇÃO se encaixa nesta pista de cruzamentos existentes. Verifique todas as intersecciones ocupadas antes de cometer uma palavra de mercado. J2 jogou APPLE em A2 · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Jogador 1 · D3 · 4 pontos → DREAM. O mercado é reabastecido após a jogada. Pontuação 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Jogador 1 · D3 · 4 pontos → DREAM. O mercado é reabastecido após a jogada. Pontuação 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "Passar na última slot da palavra. Sem viragens à esquerda, os pontos permanecerão em oito e seis. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "turn": "Vez do jogador {n}",
@@ -3114,7 +3118,8 @@
         "High score wins.": "选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "玩家 1 · D1 ★ · 4 分 → KOALA. KOALA在标记的通道上放置, 以赢得显示的点。 其交叉信件现在约束了邻近的通道 。 玩家 1 在 D1 放入 KOALA · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "玩家 2 · A2 · 4 分 → APPLE. APLE 符合这条通道现有的交叉点。 检查所有被占领的交叉点,然后输入市场单词。 玩家 2 在 A2 放入 APPLE · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "玩家 1 · D3 · 4 分 → DREAM. 选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。 得分 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "玩家 1 · D3 · 4 分 → DREAM. 选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。 得分 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "传到最后的单词档。 由于没有左转, 分数将保持在八和六分。 玩家一将获胜 。"
       },
       "client_strings": {
         "turn": "玩家 {n} 的回合",
@@ -3146,7 +3151,8 @@
         "High score wins.": "सबसे अधिक अंक जीतते हैं।",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "खिलाड़ी 1 · D1 ★ · 4 अंक → KOALA. अब यह गाड़ी अपने पड़ोसी के सफर पर टिकी है । खिलाड़ी 1 ने D1 में KOALA रखा · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "खिलाड़ी 2 · A2 · 4 अंक → APPLE. बाजार शब्द लेने से पहले सभी पर रोक लगा दी गयी है । खिलाड़ी 2 ने A2 में APPLE रखा · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "खिलाड़ी 1 · D3 · 4 अंक → DREAM. शब्द रखने पर बाज़ार भरता है। स्कोर 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "खिलाड़ी 1 · D3 · 4 अंक → DREAM. शब्द रखने पर बाज़ार भरता है। स्कोर 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "अंतिम शब्द स्लॉट पर पास. कोई बारी से नही, अंक 8 और 6 पर रहेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "turn": "खिलाड़ी {n} की बारी",
@@ -3178,7 +3184,8 @@
         "High score wins.": "يفوز أعلى رصيد.",
         "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "اللاعب 1 · D1 ★ · 4 نقاط → KOALA. ضع كوالا في حارة مميزة لكسب النقاط المعروضة. تقيد الحروف المعبرة الآن الممرات المجاورة. وضع اللاعب 1 كلمة KOALA في D1 · +4.",
         "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "اللاعب 2 · A2 · 4 نقاط → APPLE. APPLE يناسب المعابر الحالية لهذا الممر. تحقق من جميع التقاطعات المحتلة قبل ارتكاب كلمة السوق. وضع اللاعب 2 كلمة APPLE في A2 · +4.",
-        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "اللاعب 1 · D3 · 4 نقاط → DREAM. يُعاد ملء السوق بعد الوضع. النتيجة 8 · 4."
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "اللاعب 1 · D3 · 4 نقاط → DREAM. يُعاد ملء السوق بعد الوضع. النتيجة 8 · 4.",
+        "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win.": "تمرير على فتحة الكلمة الأخيرة. مع عدم وجود المنعطفات اليسار، وسوف تبقى عشرات في ثمانية وستة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "turn": "دور اللاعب {n}",
@@ -3208,25 +3215,56 @@
         "text": "High score wins."
       },
       {
-        "text": "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.",
         "move": {
           "slot": 4,
           "word": "KOALA"
-        }
+        },
+        "text": "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4."
       },
       {
-        "text": "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.",
         "move": {
           "slot": 1,
           "word": "APPLE"
-        }
+        },
+        "text": "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4."
       },
       {
-        "text": "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.",
         "move": {
           "slot": 6,
           "word": "DREAM"
+        },
+        "text": "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4."
+      },
+      {
+        "move": {
+          "slot": 3,
+          "word": "WATER"
         }
+      },
+      {
+        "move": {
+          "slot": -1,
+          "word": ""
+        }
+      },
+      {
+        "move": {
+          "slot": -1,
+          "word": ""
+        }
+      },
+      {
+        "move": {
+          "slot": -1,
+          "word": ""
+        }
+      },
+      {
+        "move": {
+          "slot": -1,
+          "word": ""
+        },
+        "text": "Pass on the final word slot. With no turns left, the scores will stay at eight and six. Player 1 will win."
       }
     ]
   }

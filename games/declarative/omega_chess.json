@@ -4475,9 +4475,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "جلب قطعة بيضاء من i1 إلى i2. فإنه يترك رتبة الظهر ويخلق مساحة لقطعة أخرى لتطوير.",
         "Black advances from c8 to c6, claiming space toward the middle.": "الأسود يتقدم من c8 إلى c6، مدعيا الفضاء نحو الوسط.",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "الأبيض يتطور من c1 إلى c2. على هذا المجلس واسعة، عدة قطع تحتاج إلى ترك المربعات البداية قبل أن يتمكنوا من التعاون.",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "تقدم الأسود على ملف g. تحقق من مدى وصول كل من القطع العادية والخاصة على اللوحة المتضخمة.",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "الأبيض يتحرك من a1 إلى a2. اللعبة لديها أيضا مربعات وراء الزوايا الظاهرة. مشاهدة الخطوة السوداء التالية.",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "يقفز الأسود من مربع المعالج w4 إلى a7. يمكن للمعالج دخول اللوحة الرئيسية بقفزة مختلفة من الفارس."
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "حدد القطعة على e8 → انتقل إلى e9. هذه هي الحركة رقم 160، الحد الأقصى للمباراة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4524,9 +4522,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Bringen Sie das weiße Stück von i1 zu i2. Es verlässt den hinteren Rank und schafft Raum für ein anderes Stück zu entwickeln.",
         "Black advances from c8 to c6, claiming space toward the middle.": "Schwarz rückt von c8 bis c6 vor, indem er Raum in die Mitte beansprucht.",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "Weiß entwickelt sich von c1 bis c2. Auf diesem breiten Brett müssen mehrere Stücke ihre Ausgangsplätze verlassen, bevor sie kooperieren können.",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Schwarz geht auf die g-Datei. Überprüfen Sie die Reichweite sowohl von gewöhnlichen als auch von speziellen Stücken auf der vergrößerten Platte.",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "Weiß bewegt sich von a1 zu a2. Das Spiel hat auch Quadrate jenseits der scheinbaren Ecken; beobachten Sie den nächsten schwarzen Zug.",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Schwarz springt vom Zauberer Quadrat w4 bis a7. Ein Zauberer kann mit einem anderen Sprung als ein Ritter in das Hauptbrett eintreten."
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "Figur auf e8 auswählen → Nach e9 ziehen. Das ist Zug 160, die Zuggrenze für diese Partie. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4573,9 +4569,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Llevar la pieza blanca de i1 a i2. Deja el rango de atrás y crea espacio para que otra pieza se desarrolle.",
         "Black advances from c8 to c6, claiming space toward the middle.": "Los avances negros de c8 a c6, reclamando espacio hacia el medio.",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "White se desarrolla de c1 a c2. En esta amplia tabla, varias piezas necesitan dejar sus cuadrados de partida antes de que puedan cooperar.",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Avances negros en el archivo g. Compruebe el alcance de las piezas ordinarias y especiales en el tablero ampliado.",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "Blanco se mueve de a1 a a2. El juego también tiene cuadrados más allá de las esquinas aparentes; ver el siguiente movimiento negro.",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Saltos negros desde el cuadrado w4 a a7. Un mago puede entrar en el tablero principal con un salto diferente de un caballero."
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "Seleccionar pieza en e8 → Mover a e9. Esta es la jugada 160, el límite de la partida. La partida terminará en empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4622,9 +4616,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Apportez la pièce blanche de i1 à i2. Elle laisse le rang arrière et crée de la place pour une autre pièce à développer.",
         "Black advances from c8 to c6, claiming space toward the middle.": "Les avances noires de c8 à c6, revendiquant de l'espace vers le milieu.",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "Le blanc se développe de c1 à c2. Sur cette large planche, plusieurs pièces doivent laisser leurs carrés de départ avant de pouvoir coopérer.",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Les avancées noires sur le fichier g. Vérifiez la portée des pièces ordinaires et spéciales sur la planche agrandie.",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "Le blanc se déplace de a1 à a2. Le jeu a aussi des carrés au-delà des coins apparents; regardez le prochain mouvement noir.",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Des sauts noirs du carré de l'assistant w4 à a7. Un magicien peut entrer dans la planche principale avec un saut différent d'un chevalier."
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "Choisir la pièce en e8 → Déplacer en e9. Ce sera le coup 160, la limite prévue pour la partie. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4671,9 +4663,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "I1 से आई2 तक सफेद टुकड़ा लाओ. यह पीठ किनारा छोड़कर दूसरे टुकड़े के लिए कमरे बनाता है.",
         "Black advances from c8 to c6, claiming space toward the middle.": "ब्लैक प्रेस से लेकर सी.6 तक की घटनाएँ",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "इस विस्तृत बोर्ड पर कई टुकड़ों को अपने प्रारंभ वर्ग को सहयोग देने से पहले छोड़ देना ज़रूरी है ।",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "g-file पर कालाप्रयोगक. विस्तृत बोर्ड पर दोनों साधारण और विशेष टुकड़े की पहुँच की जाँच करें.",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "एक1 से एक सफेद चाल. खेल के पास भी परोक्ष दृश्य के बाहर होता है; अगला काला चाल देखने वाला.",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "जादूगर वर्ग w4 से 74 कूदता है. एक जादूगर मुख्य बोर्ड में प्रवेश कर सकता है एक अलग घोड़े से एक अलग चाल."
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "e8 की गोटी चुनें → e9 पर चलें. यह चाल संख्या 160 होगी, जो खेल की चाल-सीमा है। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4720,9 +4710,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Traga a peça branca de i1 para i2. Deixa a posição de trás e cria espaço para outra peça para desenvolver.",
         "Black advances from c8 to c6, claiming space toward the middle.": "Preto avança de c8 para c6, reivindicando espaço para o meio.",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "Branco desenvolve-se de c1 a c2. Nesta placa larga, várias peças precisam deixar seus quadrados de partida antes de poderem cooperar.",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Preto avança no arquivo g. Verifique o alcance de peças comuns e especiais na placa ampliada.",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "White move de a1 para a2. O jogo também tem quadrados além dos cantos aparentes; assista ao próximo movimento preto.",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Saltos pretos do quadrado do mago w4 para a7. Um mago pode entrar na placa principal com um salto diferente de um cavaleiro."
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "Selecionar peça em e8 → Mover para e9. Esta é a jogada 160, o limite da partida. A partida terminará empatada."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4769,9 +4757,7 @@
         "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "将白片从i1带到i2, 留下后排, 为另一片开发创造空间 。",
         "Black advances from c8 to c6, claiming space toward the middle.": "黑色的从C8到C6, 向中间移动空间。",
         "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "白色从C1发展到C2. 在这个宽板上 几个碎片需要离开起点方块才能合作",
-        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "黑进G文件。 检查扩大版面上的普通和特殊部件的覆盖范围 。",
-        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "白从 a1 移动到 a2 。 游戏还有明显角以外的方形; 注意下一条黑移动 。",
-        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "黑跳从巫师广场 w4 跳到 a7 。 巫师可以进入主板, 与骑士的跳出不同。"
+        "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw.": "选择 e8 上的棋子 → 移到 e9. 这是第 160 步，达到对局步数上限。 对局将以平局结束。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4814,31 +4800,30 @@
         "text": "Checkmate the opposing king. The large board includes special corner squares used by the wizards."
       },
       {
-        "text": "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.",
         "move": {
           "from": 117,
           "to": 105,
           "promo": ""
-        }
+        },
+        "text": "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop."
       },
       {
-        "text": "Black advances from c8 to c6, claiming space toward the middle.",
         "move": {
           "from": 27,
           "to": 51,
           "promo": ""
-        }
+        },
+        "text": "Black advances from c8 to c6, claiming space toward the middle."
       },
       {
-        "text": "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.",
         "move": {
           "from": 111,
           "to": 99,
           "promo": ""
-        }
+        },
+        "text": "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate."
       },
       {
-        "text": "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.",
         "move": {
           "from": 31,
           "to": 43,
@@ -4846,7 +4831,6 @@
         }
       },
       {
-        "text": "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.",
         "move": {
           "from": 109,
           "to": 97,
@@ -4854,12 +4838,1090 @@
         }
       },
       {
-        "text": "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.",
         "move": {
           "from": 0,
           "to": 37,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 110,
+          "to": 86,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 113,
+          "to": 101,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 105,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 116,
+          "to": 105,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 112,
+          "to": 88,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 102,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 86,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 122,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 125,
+          "to": 112,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 112,
+          "to": 100,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 68,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 100,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 93,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 80,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 80,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 129,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 91,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 98,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 123,
+          "to": 98,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 121,
+          "to": 123,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 80,
+          "to": 68,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 123,
+          "to": 110,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 102,
+          "to": 90,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 128,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 143,
+          "to": 128,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 76,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 64,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 64,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 99,
+          "to": 87,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 110,
+          "to": 99,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 75,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 75,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 75,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 99,
+          "to": 75,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 68,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 127,
+          "to": 114,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 89,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 103,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 103,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 124,
+          "to": 98,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 90,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "promo": ""
+        },
+        "text": "Select piece on e8 → Move to e9. This is move 160, the game's move limit. The game will end in a draw."
       }
     ]
   }

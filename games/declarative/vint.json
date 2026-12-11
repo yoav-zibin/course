@@ -1894,7 +1894,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "اختر عقدًا يمكن أن يفي به جانبك ، ثم قم بإجراء عدد الحيل الموعود به.",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "اللاعب 1 · 7 أكلات\nافتح المزايدة بهدف خدعة. عد الفائزين المؤكدين قبل تقديم وعد.",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "اللاعب 2 · مرّر\nيمر اللاعب التالي بدلاً من الالتزام بهدف أعلى.",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "اللاعب 3 · مرّر\nتمريرة ثانية تبقي العقد الأصلي في المقدمة. سوف يلعب اختبار تقدير مقدم العرض."
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "اللاعب 3 · مرّر\nتمريرة ثانية تبقي العقد الأصلي في المقدمة. سوف يلعب اختبار تقدير مقدم العرض.",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "اللاعب 2 · العب 3♦\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. سيفوز اللاعبون 2 و4 معًا."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1939,7 +1940,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "Wählen Sie einen Vertrag, den Ihre Seite erfüllen kann, und machen Sie dann die versprochene Anzahl von Tricks.",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "Spieler 1 · 7 Stiche\nÖffne das Gebot mit einem Trickziel. Zählen Sie sicher Gewinner, bevor Sie ein Versprechen.",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "Spieler 2 · Passen\nDer nächste Spieler geht, anstatt sich einem höheren Ziel zu verpflichten.",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Spieler 3 · Passen\nEin zweiter Pass hält den ursprünglichen Vertrag vor. Spielen wird die Schätzung des Bieters testen."
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Spieler 3 · Passen\nEin zweiter Pass hält den ursprünglichen Vertrag vor. Spielen wird die Schätzung des Bieters testen.",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "Spieler 2 · 3♦ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Spieler 2 und 4 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1984,7 +1986,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "Elige un contrato que tu lado pueda cumplir, y luego haz el número prometido de trucos.",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "Jugador 1 · 7 bazas\nAbra la puja con un objetivo truco. Cuente con los ganadores seguros antes de hacer una promesa.",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "Jugador 2 · Pasar\nEl siguiente jugador pasa en lugar de comprometerse con un objetivo más alto.",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Jugador 3 · Pasar\nUna segunda pasada mantiene el contrato original en frente. Play pondrá a prueba el presupuesto del postor."
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Jugador 3 · Pasar\nUna segunda pasada mantiene el contrato original en frente. Play pondrá a prueba el presupuesto del postor.",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "Jugador 2 · Jugar 3♦\nAsí se resolverá la última baza del reparto. Ganarán juntos los jugadores 2 y 4."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2029,7 +2032,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "Choisissez un contrat que votre côté peut remplir, puis faites le nombre promis de tours.",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "Joueur 1 · 7 plis\nOuvrez les enchères avec une cible de piège. Comptez les gagnants sûrs avant de faire une promesse.",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "Joueur 2 · Passer\nLe joueur suivant passe au lieu de s'engager vers une cible plus élevée.",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Joueur 3 · Passer\nUn second passe maintient le contrat initial en avant. Play testera l'estimation du soumissionnaire."
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Joueur 3 · Passer\nUn second passe maintient le contrat initial en avant. Play testera l'estimation du soumissionnaire.",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "Joueur 2 · Jouer 3♦\nCela décidera de la dernière levée de la donne. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2074,7 +2078,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "एक अनुबंध चुनें आपका पक्ष पूरा कर सकता है, फिर वादा किए गए ट्रिक्स की संख्या बनाएं।",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "खिलाड़ी 1 · 7 चालें\nएक ट्रिक्स लक्ष्य के साथ प्रस्ताव खोलने के लिए। एक वादा करने से पहले विजेताओं की पुष्टि करें।",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "खिलाड़ी 2 · पास\nअगले खिलाड़ी एक उच्च लक्ष्य के लिए प्रतिबद्ध होने के बजाय पारित होता है।",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "खिलाड़ी 3 · पास\nदूसरा पास मूल अनुबंध को आगे रखता है। खेलने वाले के अनुमान का परीक्षण करेगा।"
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "खिलाड़ी 3 · पास\nदूसरा पास मूल अनुबंध को आगे रखता है। खेलने वाले के अनुमान का परीक्षण करेगा।",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "खिलाड़ी 2 · 3♦ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ी 2 और 4 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2119,7 +2124,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "Escolha um contrato que seu lado pode cumprir, então faça o número prometido de truques.",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "Jogador 1 · 7 vazas\nAbre a licitação com um alvo truque. Conta os vencedores certos antes de fazer uma promessa.",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "Jogador 2 · Passar\nO próximo jogador passa em vez de se comprometer com um alvo superior.",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Jogador 3 · Passar\nUm segundo passe mantém o contrato original à frente. O jogo vai testar a estimativa do licitante."
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "Jogador 3 · Passar\nUm segundo passe mantém o contrato original à frente. O jogo vai testar a estimativa do licitante.",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "Jogador 2 · Jogar 3♦\nIsso decidirá a última vaza da distribuição. Os jogadores 2 e 4 vencerão juntos."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2164,7 +2170,8 @@
         "Choose a contract your side can fulfill, then make the promised number of tricks.": "选择一份合同,你方可以完成 然后做承诺的花招",
         "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.": "玩家 1 · 叫 7 墩\n开标时有诡计目标许下诺言之前先算赢家",
         "Player 2 · Pass\nThe next player passes instead of committing to a higher target.": "玩家 2 · 跳过\n下一个播放器通过, 而不是承诺更高的目标 。",
-        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "玩家 3 · 跳过\n第二张通行证将原始合同保留在前面。 播放将测试投标人的估算。"
+        "Player 3 · Pass\nA second pass keeps the original contract in front. Play will test the bidder's estimate.": "玩家 3 · 跳过\n第二张通行证将原始合同保留在前面。 播放将测试投标人的估算。",
+        "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together.": "玩家 2 · 打出 3♦\n这将决定本副牌的最后一墩。 玩家2和4将共同获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2204,8 +2211,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Choose a contract your side can fulfill, then make the promised number of tricks.",
-        "move": null
+        "text": "Choose a contract your side can fulfill, then make the promised number of tricks."
       },
       {
         "text": "Player 1 · Bid 7 tricks\nOpen the bidding with a trick target. Count sure winners before making a promise.",
@@ -2224,6 +2230,322 @@
         "move": {
           "pass": true
         }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "trump": 2
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        },
+        "text": "Player 2 · Play 3♦\nThis will settle the last trick of the deal. Players 2 and 4 will win together."
       }
     ]
   }

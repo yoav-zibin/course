@@ -4957,7 +4957,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "El primer jugador que llegue a 101 puntos gana la mano al instante; si no, gana el total más alto tras la última baza.",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 8♣. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza.",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Jugador 2 · Jugar 7♣. Gana bazas para capturar cartas: los ases valen 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2.",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Jugador 1 · Jugar 9♣. Tras cada baza, el ganador roba primero una carta del mazo y luego el perdedor."
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Jugador 1 · Jugar 9♣. Tras cada baza, el ganador roba primero una carta del mazo y luego el perdedor.",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "Jugar 10♦. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P2. Marcador final: 73 – 112."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5053,7 +5054,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "Le premier joueur à atteindre 101 points gagne la donne aussitôt ; sinon, le total le plus élevé gagne après la dernière levée.",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 8♣. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit.",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Joueur 2 · Jouer 7♣. Remportez des levées pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3 et les valets 2.",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Joueur 1 · Jouer 9♣. Après chaque levée, le gagnant pioche une carte du talon en premier, puis le perdant."
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Joueur 1 · Jouer 9♣. Après chaque levée, le gagnant pioche une carte du talon en premier, puis le perdant.",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "Jouer 10♦. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P2. Score final : 73 – 112."
       },
       "client_strings": {
         "cards_score": "Cartes : {mine} – {theirs}",
@@ -5149,7 +5151,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "Wer zuerst 101 Punkte erreicht, gewinnt das Spiel sofort; sonst gewinnt nach dem letzten Stich die höhere Summe.",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 8♣ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich.",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Spieler 2 · 7♣ spielen. Gewinne Stiche, um Karten einzusammeln: Asse zählen 11, Zehner 10, Könige 4, Damen 3, Buben 2.",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Spieler 1 · 9♣ spielen. Nach jedem Stich zieht der Gewinner zuerst eine Stapelkarte, dann der Verlierer."
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Spieler 1 · 9♣ spielen. Nach jedem Stich zieht der Gewinner zuerst eine Stapelkarte, dann der Verlierer.",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "10♦ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P2. Endstand: 73 – 112."
       },
       "client_strings": {
         "cards_score": "Karten: {mine} – {theirs}",
@@ -5245,7 +5248,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "O primeiro jogador a chegar a 101 pontos vence a mão na hora; senão, o total mais alto vence após a última vaza.",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 8♣. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa.",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Jogador 2 · Jogar 7♣. Vença vazas para capturar cartas: ases valem 11, dez valem 10, reis 4, rainhas 3 e valetes 2.",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Jogador 1 · Jogar 9♣. Após cada vaza, o vencedor compra primeiro uma carta do monte e depois o perdedor."
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Jogador 1 · Jogar 9♣. Após cada vaza, o vencedor compra primeiro uma carta do monte e depois o perdedor.",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "Jogar 10♦. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P2. Placar final: 73 – 112."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5341,7 +5345,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "率先达到 101 分的玩家立即赢得本局；否则在最后一墩后总分更高者获胜。",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 8♣. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "玩家 2 · 打出 7♣. 赢下牌墩以抓取牌张：A 记 11 分，10 记 10 分，K 记 4 分，Q 记 3 分，J 记 2 分。",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "玩家 1 · 打出 9♣. 每墩之后，赢家先从牌堆摸一张牌，然后输家摸牌。"
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "玩家 1 · 打出 9♣. 每墩之后，赢家先从牌堆摸一张牌，然后输家摸牌。",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "打出 10♦. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2 获胜。 最终比分为 73 – 112。"
       },
       "client_strings": {
         "cards_score": "牌张：{mine} – {theirs}",
@@ -5437,7 +5442,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "101 अंक तक पहुँचने वाला पहला खिलाड़ी बाज़ी तुरंत जीतता है; अन्यथा अंतिम बाज़ी के बाद अधिक कुल अंक वाला जीतता है।",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 8♣ खेलें. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "खिलाड़ी 2 · 7♣ खेलें. पत्ते बटोरने के लिए बाज़ियाँ जीतें: इक्के 11, दस 10, राजा 4, रानी 3, गुलाम 2 अंक के होते हैं।",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "खिलाड़ी 1 · 9♣ खेलें. प्रत्येक बाज़ी के बाद विजेता पहले गड्डी से पत्ता उठाता है, फिर हारने वाला।"
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "खिलाड़ी 1 · 9♣ खेलें. प्रत्येक बाज़ी के बाद विजेता पहले गड्डी से पत्ता उठाता है, फिर हारने वाला।",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "10♦ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2 जीतेंगे। अंतिम स्कोर 73 – 112 होगा।"
       },
       "client_strings": {
         "cards_score": "पत्ते: {mine} – {theirs}",
@@ -5533,7 +5539,8 @@
         "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "أول لاعب يصل إلى 101 نقطة يفوز بالجولة فورًا؛ وإلا يفوز صاحب المجموع الأعلى بعد الجولة الأخيرة.",
         "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 8♣. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة.",
         "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "اللاعب 2 · العب 7♣. اربح الجولات لجمع البطاقات: الآس بـ11، والعشرة بـ10، والملك بـ4، والملكة بـ3، والولد بـ2.",
-        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "اللاعب 1 · العب 9♣. بعد كل جولة يسحب الفائز بطاقة من الرزمة أولًا، ثم الخاسر."
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "اللاعب 1 · العب 9♣. بعد كل جولة يسحب الفائز بطاقة من الرزمة أولًا، ثم الخاسر.",
+        "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112.": "العب 10♦. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 73 – 112."
       },
       "client_strings": {
         "cards_score": "البطاقات: {mine} – {theirs}",
@@ -5777,22 +5784,161 @@
         "text": "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick."
       },
       {
-        "text": "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
         "move": {
           "card": "8C"
-        }
+        },
+        "text": "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up."
       },
       {
-        "text": "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.",
         "move": {
           "card": "7C"
+        },
+        "text": "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2."
+      },
+      {
+        "move": {
+          "card": "9C"
+        },
+        "text": "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser."
+      },
+      {
+        "move": {
+          "card": "JD"
         }
       },
       {
-        "text": "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.",
         "move": {
-          "card": "9C"
+          "card": "KC"
         }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "meld": "S",
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "meld": "H",
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "meld": "amour",
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        },
+        "text": "Play 10♦. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 73 – 112."
       }
     ]
   }

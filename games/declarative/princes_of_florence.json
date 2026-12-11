@@ -2880,7 +2880,8 @@
         "Most prestige after 7 rounds wins.": "أكبر هيبة بعد 7 جولات تفوز.",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "اللاعب 1 · زايد بمبلغ 10 فلورين. فتح في عشرة فلورين للتنافس على ميزة المزاد دون إنفاق أكثر من اللازم.",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "اللاعب 2 · زايد بمبلغ 20 فلورين. رفع إلى عشرين للبقاء في الخلاف. يجب على أعلى مزايد دفع ، لذلك رفع الأموال الصفقات للحصول على فرصة للسيطرة على الكثير.",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "اللاعب 1 · زايد بمبلغ 30 فلورين. أعلى مزايد يدفع ويأخذ العنصر."
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "اللاعب 1 · زايد بمبلغ 30 فلورين. أعلى مزايد يدفع ويأخذ العنصر.",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "تمرير في نهاية الجولة الأخيرة. سوف مجموع هيبة تقف في 14 وعشرة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "bid_button": "زايد بمبلغ {amount} فلورين",
@@ -2962,7 +2963,8 @@
         "Most prestige after 7 rounds wins.": "Nach 7 Runden gewinnt, wer das meiste Prestige hat.",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Spieler 1 · 10 Florin bieten. Offen bei zehn Florinen, um um die Auktionsvorteile zu konkurrieren, ohne mehr als nötig.",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Spieler 2 · 20 Florin bieten. Der Meistbietende muss zahlen, also Geld für die Chance, das Los zu kontrollieren, sammeln.",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Spieler 1 · 30 Florin bieten. Der Höchstbietende zahlt und nimmt den Gegenstand."
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Spieler 1 · 30 Florin bieten. Der Höchstbietende zahlt und nimmt den Gegenstand.",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "Pass am Ende der letzten Runde. Die Prestigesummen stehen bei 14 und zehn. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bid_button": "{amount} Florin bieten",
@@ -3044,7 +3046,8 @@
         "Most prestige after 7 rounds wins.": "Gana quien tenga más prestigio tras 7 rondas.",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Jugador 1 · Pujar 10 florines. Abierto a diez florines para competir por el beneficio de la subasta sin gastar más de lo necesario.",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Jugador 2 · Pujar 20 florines. El mayor postor debe pagar, así que recauda dinero para la oportunidad de controlar el lote.",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Jugador 1 · Pujar 30 florines. El mayor postor paga y se queda el objeto."
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Jugador 1 · Pujar 30 florines. El mayor postor paga y se queda el objeto.",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "El total de prestigio será de 14 y 10 años. El jugador 1 ganará."
       },
       "client_strings": {
         "bid_button": "Pujar {amount} florines",
@@ -3126,7 +3129,8 @@
         "Most prestige after 7 rounds wins.": "Le plus de prestige après 7 manches gagne.",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Joueur 1 · Enchérir 10 florins. Ouvert à dix fleurons pour se battre pour l'avantage de l'enchère sans dépenser plus que nécessaire.",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Joueur 2 · Enchérir 20 florins. Le plus offrant doit payer, donc lever des trades d'argent pour la chance de contrôler le lot.",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Joueur 1 · Enchérir 30 florins. Le plus offrant paie et prend l'objet."
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Joueur 1 · Enchérir 30 florins. Le plus offrant paie et prend l'objet.",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "Passez à la fin du dernier tour. Les totaux de prestige se situent à 14 et dix. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bid_button": "Enchérir {amount} florins",
@@ -3208,7 +3212,8 @@
         "Most prestige after 7 rounds wins.": "7 दौर के बाद सबसे ज़्यादा प्रतिष्ठा वाला जीतता है।",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "खिलाड़ी 1 · 10 फ्लोरिन की बोली लगाएँ. दस मिनट में, जब आप इस बात को समझते हैं कि कामयाबी पाने के लिए मेहनत करना ज़रूरी नहीं है, तो सोचिए कि आप क्या करेंगे ।",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "खिलाड़ी 2 · 20 फ्लोरिन की बोली लगाएँ. सबसे ऊँची बोली देने के लिए 20 तक पैसा कमाना ज़रूरी है, इसलिए इससे लोगों को अपने काबू में रखने का मौका मिलता है ।",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "खिलाड़ी 1 · 30 फ्लोरिन की बोली लगाएँ. सबसे ऊँची बोली लगाने वाला भुगतान करता है और वस्तु लेता है।"
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "खिलाड़ी 1 · 30 फ्लोरिन की बोली लगाएँ. सबसे ऊँची बोली लगाने वाला भुगतान करता है और वस्तु लेता है।",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "अंतिम दौर के अंत में पास. प्रतिष्ठा कुल 14 और दस में खड़े होंगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "bid_button": "{amount} फ्लोरिन की बोली लगाएँ",
@@ -3290,7 +3295,8 @@
         "Most prestige after 7 rounds wins.": "Mais prestígio após 7 rodadas vence.",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Jogador 1 · Dar lance de 10 florins. Abrir em dez florins para competir para o benefício do leilão sem gastar mais do que necessário.",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Jogador 2 · Dar lance de 20 florins. Levante para vinte para permanecer em disputa. O licitante mais alto deve pagar, então levantar dinheiro de comércio para a chance de controlar o lote.",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Jogador 1 · Dar lance de 30 florins. O maior lance paga e fica com o item."
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Jogador 1 · Dar lance de 30 florins. O maior lance paga e fica com o item.",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "Passar no final da última rodada. O total de prestígio vai ficar em 14 e dez. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "bid_button": "Dar lance de {amount} florins",
@@ -3372,7 +3378,8 @@
         "Most prestige after 7 rounds wins.": "7 轮后声望最高者获胜。",
         "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "玩家 1 · 出价 10 弗罗林. 开放10弗罗林,以竞争拍卖利益,而无需花费超过必要的开支。",
         "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "玩家 2 · 出价 20 弗罗林. 高价者必须支付,因此为了获得控制货源的机会而募集交易资金。",
-        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "玩家 1 · 出价 30 弗罗林. 出价最高者付款并获得该物品。"
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "玩家 1 · 出价 30 弗罗林. 出价最高者付款并获得该物品。",
+        "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win.": "最后一回合结束 声望总数将维持14和10"
       },
       "client_strings": {
         "bid_button": "出价 {amount} 弗罗林",
@@ -3542,25 +3549,116 @@
         "text": "Most prestige after 7 rounds wins."
       },
       {
-        "text": "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.",
+        "move": {
+          "action": "bid",
+          "amount": 10
+        },
+        "text": "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary."
+      },
+      {
+        "move": {
+          "action": "bid",
+          "amount": 20
+        },
+        "text": "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot."
+      },
+      {
+        "move": {
+          "action": "bid",
+          "amount": 30
+        },
+        "text": "Player 1 · Bid 30 florins. The highest bidder pays and takes the item."
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
         "move": {
           "action": "bid",
           "amount": 10
         }
       },
       {
-        "text": "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.",
+        "move": {
+          "action": "bid",
+          "amount": 10
+        }
+      },
+      {
         "move": {
           "action": "bid",
           "amount": 20
         }
       },
       {
-        "text": "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.",
         "move": {
           "action": "bid",
           "amount": 30
         }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pass",
+          "amount": 0
+        },
+        "text": "Pass at the end of the last round. The prestige totals will stand at 14 and ten. Player 1 will win."
       }
     ]
   }

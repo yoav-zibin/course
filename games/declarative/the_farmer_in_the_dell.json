@@ -2414,7 +2414,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "اللاعب 1 · 3. مشروع حرف بقيمة ثلاثة. قارن لونه وكذلك قيمته المطبوعة لأن جمع الأسرة يمكن أن يضيف مكافأة. P1 (أنت): 3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "اللاعب 2 · 3. ثلاثة أخرى لها نفس القيمة الفورية. اختيار لون بالفعل في مجموعتك يمكن أن يجعل هذا الاختيار أكثر قيمة في وقت لاحق. P2: 3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "اللاعب 3 · 3. نتيجتك هي مجموع عناصرك مضافًا إليه 4 نقاط مكافأة عن كل لون تملكه كاملًا (3 عناصر)."
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "اللاعب 3 · 3. نتيجتك هي مجموع عناصرك مضافًا إليه 4 نقاط مكافأة عن كل لون تملكه كاملًا (3 عناصر).",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "مشروع الحرف النهائي. عد الشخصيات والمكافآت العائلية سوف يضع اللاعب 2 في المقدمة. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "characters_title": "الشخصيات: خذ واحدة (الرقم = النقاط)",
@@ -2451,7 +2452,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Spieler 1 · 3. Entwirf einen dreiwertigen Charakter. Vergleiche seine Farbe sowie seinen gedruckten Wert, weil das Sammeln einer Familie einen Bonus hinzufügen kann. P1 (du): 3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Spieler 2 · 3. Weitere drei haben den gleichen unmittelbaren Wert. Die Wahl einer Farbe bereits in Ihrer Sammlung kann diese Wahl später wertvoller machen. P2: 3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Spieler 3 · 3. Deine Punktzahl ist die Summe deiner Gegenstände plus 4 Bonuspunkte für jede Farbe, die du vollständig besitzt (3 Gegenstände)."
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Spieler 3 · 3. Deine Punktzahl ist die Summe deiner Gegenstände plus 4 Bonuspunkte für jede Farbe, die du vollständig besitzt (3 Gegenstände).",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "Entwirf den letzten Charakter. Zählen der Charaktere und Familienbonus wird Spieler 2 vor. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "characters_title": "Figuren: nimm eine (Zahl = Punkte)",
@@ -2488,7 +2490,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Jugador 1 · 3. Borra un personaje que valga tres. Compara su color así como su valor impreso porque recolectar una familia puede agregar un bono. P1 (tú): 3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Jugador 2 · 3. Otros tres tienen el mismo valor inmediato. Elegir un color ya en su colección puede hacer que esa elección sea más valiosa más tarde. P2: 3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Jugador 3 · 3. Tu puntuación es la suma de tus objetos más 4 puntos de bonificación por cada color que tengas completo (3 objetos)."
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Jugador 3 · 3. Tu puntuación es la suma de tus objetos más 4 puntos de bonificación por cada color que tengas completo (3 objetos).",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "Borra el carácter final. Contando los personajes y bonos familiares pondrá al jugador 2 por delante. El jugador 2 ganará."
       },
       "client_strings": {
         "characters_title": "Personajes: toma uno (número = puntos)",
@@ -2525,7 +2528,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Joueur 1 · 3. Dresser un personnage en valeur trois. Comparez sa couleur ainsi que sa valeur imprimée parce que la collecte d'une famille peut ajouter un bonus. P1 (vous) : 3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Joueur 2 · 3. Trois autres ont la même valeur immédiate. Choisir une couleur déjà dans votre collection peut rendre ce choix plus précieux plus tard. P2 : 3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Joueur 3 · 3. Votre score est le total de vos objets plus 4 points de bonus pour chaque couleur que vous possédez en entier (3 objets)."
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Joueur 3 · 3. Votre score est le total de vos objets plus 4 points de bonus pour chaque couleur que vous possédez en entier (3 objets).",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "Dresser le personnage final. Compter les personnages et les bonus de la famille mettra le joueur 2 en avant. Le joueur 2 gagnera."
       },
       "client_strings": {
         "characters_title": "Personnages : prenez-en un (nombre = points)",
@@ -2562,7 +2566,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "खिलाड़ी 1 · 3. इसके रंग और उसके मुद्रित मूल्य की तुलना करें क्योंकि परिवार को इकट्ठा करना एक बुआरस को जोड़ सकता है । P1 (आप): 3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "खिलाड़ी 2 · 3. एक और तीन के पास एक ही समान तुरन्त मूल्य है । P2: 3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "खिलाड़ी 3 · 3. आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (3 वस्तुएँ) पर 4 बोनस अंक मिलते हैं।"
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "खिलाड़ी 3 · 3. आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (3 वस्तुएँ) पर 4 बोनस अंक मिलते हैं।",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "अंतिम अक्षर का ड्राफ्ट. अक्षर और परिवार को स्वीकारें जो खिलाड़ी 2 आगे लेगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "characters_title": "पात्र: एक लें (संख्या = अंक)",
@@ -2599,7 +2604,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Jogador 1 · 3. Redigir um personagem que vale três. Compare a sua cor, bem como o seu valor impresso, porque coletar uma família pode adicionar um bônus. P1 (você): 3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Jogador 2 · 3. Outros três têm o mesmo valor imediato. Escolher uma cor já em sua coleção pode fazer essa escolha mais valiosa mais tarde. P2: 3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Jogador 3 · 3. A sua pontuação é o total dos seus objetos mais 4 pontos de bónus por cada cor que tenha completa (3 objetos)."
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Jogador 3 · 3. A sua pontuação é o total dos seus objetos mais 4 pontos de bónus por cada cor que tenha completa (3 objetos).",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "Redigir o personagem final. Contar os personagens e bónus familiares vai colocar o jogador 2 à frente. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "characters_title": "Personagens: tome um (número = pontos)",
@@ -2636,7 +2642,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "玩家 1 · 3. 起草一个值三元的字符。 比较它的颜色和印刷价值, 因为收集家庭可以增加奖金 。 P1（你）：3.",
         "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "玩家 2 · 3. 其它三个具有相同的直接价值。 选择一个已经在收藏中的颜色可以让这个选择在稍后更有价值 。 P2：3.",
-        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "玩家 3 · 3. 你的得分是你拿到的物品总分，再加上每集齐一种颜色（3件）的4分奖励。"
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "玩家 3 · 3. 你的得分是你拿到的物品总分，再加上每集齐一种颜色（3件）的4分奖励。",
+        "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win.": "起草最终字符。 计算字符和家庭奖金将会让玩家 2 领先。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "characters_title": "角色：拿一个（数字=分数）",
@@ -2669,22 +2676,68 @@
         "text": "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points."
       },
       {
-        "text": "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.",
         "move": {
           "take": 3
-        }
+        },
+        "text": "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3."
       },
       {
-        "text": "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.",
         "move": {
           "take": 7
+        },
+        "text": "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3."
+      },
+      {
+        "move": {
+          "take": 8
+        },
+        "text": "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items)."
+      },
+      {
+        "move": {
+          "take": 6
         }
       },
       {
-        "text": "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).",
         "move": {
-          "take": 8
+          "take": 9
         }
+      },
+      {
+        "move": {
+          "take": 10
+        }
+      },
+      {
+        "move": {
+          "take": 11
+        }
+      },
+      {
+        "move": {
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "take": 5
+        }
+      },
+      {
+        "move": {
+          "take": 4
+        }
+      },
+      {
+        "move": {
+          "take": 0
+        }
+      },
+      {
+        "move": {
+          "take": 2
+        },
+        "text": "Draft the final character. Counting the characters and family bonuses will put Player 2 ahead. Player 2 will win."
       }
     ]
   }

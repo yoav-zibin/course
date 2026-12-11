@@ -1234,7 +1234,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "الفوز بجولات من خلال الانتهاء مع مجموعة أقوى من النرد من منافسيك.",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "اللاعب 1 · ارمِ\nلفة يد البداية. قارن النرد قبل اختيار النتيجة التي تحتاج إلى تحسين.",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "اللاعب 1 · أعد رمي أقل نرد\nأعد تدوير أدنى يموت والحفاظ على وجوه أقوى. يمكن أن لا تزال إعادة إنتاج نتيجة أسوأ.",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "اللاعب 2 · ارمِ\nاللاعب التالي يد جديدة لتحدي هذا المجموع."
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "اللاعب 2 · ارمِ\nاللاعب التالي يد جديدة لتحدي هذا المجموع.",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "اللاعب 2 · أعد رمي أقل نرد\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيكون عدد الجولات التي فاز بها كل لاعب 0 / 0 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1276,7 +1277,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "Gewinnen Sie Runden, indem Sie mit einem stärkeren Satz Würfel als Ihre Rivalen beenden.",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Spieler 1 · Würfeln\nRollen Sie die Starthand. Vergleichen Sie die Würfel, bevor Sie wählen, welches Ergebnis verbessert werden muss.",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Spieler 1 · Niedrigsten Würfel neu würfeln\nReroll die niedrigste sterben und erhalten die stärkeren Gesichter. Ein Reroll kann noch ein schlechteres Ergebnis zu produzieren.",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Spieler 2 · Würfeln\nDer nächste Spieler rollt eine frische Hand, um diese insgesamt herauszufordern."
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Spieler 2 · Würfeln\nDer nächste Spieler rollt eine frische Hand, um diese insgesamt herauszufordern.",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Spieler 2 · Niedrigsten Würfel neu würfeln\nMit diesem Zug beginnt die Schlusswertung. In Sitzreihenfolge werden die Spieler 0 / 0 Rundensiege erreicht haben. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1318,7 +1320,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "Gana rondas al terminar con un juego de dados más fuerte que tus rivales.",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jugador 1 · Tirar\nHaga rodar la mano de partida. Compare los dados antes de elegir qué resultado necesita mejora.",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jugador 1 · Volver a tirar el dado más bajo\nRerollar la matriz más baja y preservar las caras más fuertes. Un reroll todavía puede producir un resultado peor.",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jugador 2 · Tirar\nEl siguiente jugador hace rodar una mano fresca para desafiar ese total."
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jugador 2 · Tirar\nEl siguiente jugador hace rodar una mano fresca para desafiar ese total.",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Jugador 2 · Volver a tirar el dado más bajo\nEsta jugada dará paso al recuento final. Los jugadores terminarán con 0 / 0 rondas ganadas, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1360,7 +1363,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "Gagnez des rounds en terminant avec un jeu de dés plus fort que vos rivaux.",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Joueur 1 · Lancer\nRoulez la main de départ. Comparez les dés avant de choisir le résultat qui doit être amélioré.",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Joueur 1 · Relancer le dé le plus bas\nReroulez le plus bas et conservez les visages plus forts. Un reroulement peut encore produire un résultat pire.",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Joueur 2 · Lancer\nLe prochain joueur roule une main fraîche pour défier ce total."
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Joueur 2 · Lancer\nLe prochain joueur roule une main fraîche pour défier ce total.",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Joueur 2 · Relancer le dé le plus bas\nCe coup déclenchera le décompte final. Les joueurs termineront avec 0 / 0 manches remportées, dans l’ordre des sièges. La partie se terminera par un match nul."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1402,7 +1406,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "अपने प्रतिद्वंद्वियों की तुलना में एक मजबूत सेट के साथ समाप्त करके दौर जीतें।",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "खिलाड़ी 1 · पासा फेंकें\nशुरुआती हाथ को मोड़ें। चुनने से पहले कटोरे की तुलना करें जिसके परिणाम में सुधार की आवश्यकता होती है।",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "खिलाड़ी 1 · सबसे छोटा पासा दोबारा फेंकें\nकम से कम मरने वाले को उतार दें और मजबूत चेहरे बनाए रखें। एक रिरोल अभी भी एक खराब परिणाम पैदा कर सकता है।",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "खिलाड़ी 2 · पासा फेंकें\nअगले खिलाड़ी उस कुल को चुनौती देने के लिए एक ताजा हाथ चलाता है।"
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "खिलाड़ी 2 · पासा फेंकें\nअगले खिलाड़ी उस कुल को चुनौती देने के लिए एक ताजा हाथ चलाता है।",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "खिलाड़ी 2 · सबसे छोटा पासा दोबारा फेंकें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के क्रम में जीते गए दौरों की संख्या 0 / 0 होगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1444,7 +1449,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "Ganhe rodadas terminando com um conjunto de dados mais forte do que os seus rivais.",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jogador 1 · Lançar\nRole a mão inicial. Compare os dados antes de escolher qual resultado precisa de melhoria.",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jogador 1 · Voltar a lançar o dado mais baixo\nRerolar o mais baixo morre e preservar os rostos mais fortes. Um rerolar ainda pode produzir um resultado pior.",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jogador 2 · Lançar\nO próximo jogador roda uma mão nova para desafiar esse total."
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jogador 2 · Lançar\nO próximo jogador roda uma mão nova para desafiar esse total.",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Jogador 2 · Voltar a lançar o dado mais baixo\nEsta jogada dará início à contagem final. Os jogadores terminarão com 0 / 0 rodadas vencidas, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1486,7 +1492,8 @@
         "Win rounds by finishing with a stronger set of dice than your rivals.": "胜出 以比对手更厉害的骰子结束",
         "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "玩家 1 · 掷骰\n滚动起始手。 比较骰子后再选择结果需要改进 。",
         "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "玩家 1 · 重掷最小的骰子\n将最低的死者重新复活,并保护更坚强的面孔。 重新复活仍能产生更糟糕的结果。",
-        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "玩家 2 · 掷骰\n下一个玩家会为挑战这个总数而重新伸出手。"
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "玩家 2 · 掷骰\n下一个玩家会为挑战这个总数而重新伸出手。",
+        "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "玩家 2 · 重掷最小的骰子\n这一步将触发最终计分。 按座位顺序，玩家最终分别赢得0 / 0轮。 这局将以平局结束。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1522,8 +1529,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Win rounds by finishing with a stronger set of dice than your rivals.",
-        "move": null
+        "text": "Win rounds by finishing with a stronger set of dice than your rivals."
       },
       {
         "text": "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.",
@@ -1542,6 +1548,172 @@
         "move": {
           "roll": 1
         }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "reroll": 1
+        },
+        "text": "Player 2 · Re-roll the lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw."
       }
     ]
   }

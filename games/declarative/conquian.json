@@ -1671,7 +1671,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "استخدم البطاقات المكشوفة على الفور في الخلطات. أول لاعب لوضع البطاقات المطلوبة يفوز.",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "اللاعب 1 · ادمج Q♥ J♥ K♥\nضعي جاك وملكة وملك القلوب معاً. تشكل الرتب المتتالية من نفس البدلة الركض.",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "اللاعب 1 · ارمِ 5♣\nتجاهل خمسة من الأندية لإنهاء. يحصل الخصم على فرصة لاستخدام هذه البطاقة على الفور.",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "اللاعب 2 · ادمج 5♥ 5♦ 5♣\nاجمعي تلك الخمسة مع خمستين أخريين. ثلاث بطاقات من رتبة واحدة تشكل نوعًا ثانيًا من الخلط."
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "اللاعب 2 · ادمج 5♥ 5♦ 5♣\nاجمعي تلك الخمسة مع خمستين أخريين. ثلاث بطاقات من رتبة واحدة تشكل نوعًا ثانيًا من الخلط.",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "اللاعب 2 · مرر\nستنفد كومة السحب، فلن يكون بالإمكان سحب أي ورقة إضافية. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
@@ -1703,7 +1704,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "Verwenden Sie die freigelegten Karten sofort in den Meldungen. Der erste Spieler, der die benötigten Karten legt, gewinnt.",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "Spieler 1 · Q♥ J♥ K♥ auslegen\nLege den Bube, die Königin und den Herzkönig zusammen. Konsekutive Reihen derselben Farbe bilden einen Lauf.",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "Spieler 1 · 5♣ ablegen\nVerwerfen Sie die Kreuze fünf, um zu beenden. Der Gegner erhält die Chance, diese Karte sofort zu verwenden.",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Spieler 2 · 5♥ 5♦ 5♣ auslegen\nKombinieren Sie diese fünf mit zwei weiteren Fünfen. Drei Karten eines Ranges bilden eine zweite Art von Meldung."
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Spieler 2 · 5♥ 5♦ 5♣ auslegen\nKombinieren Sie diese fünf mit zwei weiteren Fünfen. Drei Karten eines Ranges bilden eine zweite Art von Meldung.",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "Spieler 2 · Passen\nDer Nachziehstapel wird leer sein. Weitere Karten können nicht gezogen werden. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
@@ -1735,7 +1737,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "Utilice cartas expuestas inmediatamente en las melds. El primer jugador que ponga las cartas necesarias gana.",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "Jugador 1 · Combinar Q♥ J♥ K♥\nPon la jota, reina y rey de corazones juntos. Las filas consecutivas del mismo traje forman una carrera.",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "Jugador 1 · Descartar 5♣\nDeseche el cinco de tréboles para terminar. El oponente tiene la oportunidad de utilizar esta carta inmediatamente.",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Jugador 2 · Combinar 5♥ 5♦ 5♣\nCombinar ese cinco con otros dos cincos. Tres cartas de un rango forman un segundo tipo de fusión."
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Jugador 2 · Combinar 5♥ 5♦ 5♣\nCombinar ese cinco con otros dos cincos. Tres cartas de un rango forman un segundo tipo de fusión.",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "Jugador 2 · Pasar\nSe agotará el mazo y ya no se podrán robar cartas. La partida terminará en empate."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
@@ -1767,7 +1770,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "Utilisez les cartes exposées immédiatement dans les melds. Le premier joueur à poser les cartes nécessaires gagne.",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "Joueur 1 · Combiner Q♥ J♥ K♥\nRelâchez le valet, la reine et le roi des cœurs. Les rangs consécutifs du même costume forment une course.",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "Joueur 1 · Défausser 5♣\nJetez les cinq clubs pour finir. L'adversaire a la chance d'utiliser cette carte immédiatement.",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Joueur 2 · Combiner 5♥ 5♦ 5♣\nCombinez ce cinq avec deux autres cinq. Trois cartes d'un rang forment une deuxième sorte de fusion."
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Joueur 2 · Combiner 5♥ 5♦ 5♣\nCombinez ce cinq avec deux autres cinq. Trois cartes d'un rang forment une deuxième sorte de fusion.",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "Joueur 2 · Passer\nLa pioche sera épuisée et personne ne pourra plus piocher. La partie se terminera par un match nul."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
@@ -1799,7 +1803,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "तुरंत नोट्स में प्रदर्शित कार्ड का उपयोग करें। पहला खिलाड़ी जो आवश्यक कार्ड डालता है वह जीतता है।",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "खिलाड़ी 1 · Q♥ J♥ K♥ मिलाएँ\nजॉक, रानी और दिल के राजा को एक साथ रखें। एक ही सूट के लगातार रैंक एक दौड़ का गठन करते हैं।",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "खिलाड़ी 1 · 5♣ छोड़ें\nपांच क्लबों को समाप्त करने के लिए छोड़ दें। विरोधी को तुरंत इस कार्ड का उपयोग करने का मौका मिलता है।",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "खिलाड़ी 2 · 5♥ 5♦ 5♣ मिलाएँ\nइन पांच को दो अन्य मछलियों के साथ जोड़ें। एक रैंक के तीन कार्ड एक दूसरा प्रकार का मेल बनाते हैं।"
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "खिलाड़ी 2 · 5♥ 5♦ 5♣ मिलाएँ\nइन पांच को दो अन्य मछलियों के साथ जोड़ें। एक रैंक के तीन कार्ड एक दूसरा प्रकार का मेल बनाते हैं।",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "खिलाड़ी 2 · पास\nगड्डी खत्म हो जाएगी, इसलिए अब कोई पत्ता नहीं उठाया जा सकेगा। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
@@ -1831,7 +1836,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "Use as cartas expostas imediatamente em combinações. O primeiro jogador a colocar as cartas necessárias ganha.",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "Jogador 1 · Combinar Q♥ J♥ K♥\nColoquem juntos o valete, a rainha e o rei de corações. As fileiras consecutivas do mesmo fato formam uma corrida.",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "Jogador 1 · Descartar 5♣\nDescarte o cinco de paus para terminar. O adversário tem a chance de usar este cartão imediatamente.",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Jogador 2 · Combinar 5♥ 5♦ 5♣\nCombine isso cinco com outros cincos. Três cartas de um ranking formam um segundo tipo de mistura."
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "Jogador 2 · Combinar 5♥ 5♦ 5♣\nCombine isso cinco com outros cincos. Três cartas de um ranking formam um segundo tipo de mistura.",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "Jogador 2 · Passar\nO monte ficará vazio e ninguém poderá comprar mais cartas. A partida terminará empatada."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
@@ -1863,7 +1869,8 @@
         "Use exposed cards immediately in melds. The first player to lay the required cards wins.": "立即在焊接中使用暴露卡。 第一个打下所需卡片的玩家会赢。",
         "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.": "玩家 1 · 组合 Q♥ J♥ K♥\n将红桃之王、王后和王放在一起同一诉讼的接连排行 形成一个跑步。",
         "Player 1 · Discard 5♣\nDiscard the five of clubs to finish. The opponent gets a chance to use this card immediately.": "玩家 1 · 弃掉 5♣\n丢弃梅花 5 的完成。 对手有机会立即使用此卡片 。",
-        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "玩家 2 · 组合 5♥ 5♦ 5♣\n把那五个和另外两个五个合并起来三张牌一等形成第二类焊接"
+        "Player 2 · Meld 5♥ 5♦ 5♣\nCombine that five with two other fives. Three cards of one rank form a second kind of meld.": "玩家 2 · 组合 5♥ 5♦ 5♣\n把那五个和另外两个五个合并起来三张牌一等形成第二类焊接",
+        "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw.": "玩家 2 · 退出竞拍\n牌堆将耗尽，再也无牌可摸。 这局将以平局结束。"
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
@@ -1889,8 +1896,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Use exposed cards immediately in melds. The first player to lay the required cards wins.",
-        "move": null
+        "text": "Use exposed cards immediately in melds. The first player to lay the required cards wins."
       },
       {
         "text": "Player 1 · Meld Q♥ J♥ K♥\nLay the jack, queen and king of hearts together. Consecutive ranks of the same suit form a run.",
@@ -1917,6 +1923,136 @@
             3
           ]
         }
+      },
+      {
+        "move": {
+          "discard": 30
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            12,
+            51,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 42
+        }
+      },
+      {
+        "move": {
+          "extend": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 9
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 2 · Pass\nThe stock will be exhausted, so no more cards can be drawn. The game will end in a draw."
       }
     ]
   }

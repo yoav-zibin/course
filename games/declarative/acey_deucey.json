@@ -4480,11 +4480,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "اللاعب 1 · جهّز اللوح. جميع خمسة عشر لعبة الداما تبدأ في الاحتياطي. إعداد المجلس حتى يتمكن اللاعبون من لفة لأول منعطف.",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "اللاعب 1 · ارمِ نردًا واحدًا. يحدد الموت الأول الرقم الذي يحتاج اللاعب الآخر إلى التغلب عليه. نرد البداية: 5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "اللاعب 2 · ارمِ نردًا واحدًا. النرد الافتتاحي مربوط. لفة مرة أخرى قبل جلب المدقق على متن الطائرة.",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "اللاعب 1 · ارمِ نردًا واحدًا. هذه رمية افتتاحية. قارِن نرد اللاعبَين لتعرف من يبدأ.",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "اللاعب 2 · ارمِ نردًا واحدًا. جهّز اللوح ثم يرمي كل لاعب نردًا لتحديد من يبدأ.",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "اللاعب 1 · ارم النرد. ارم نردين لبدء هذا الدور.",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "اللاعب 1 · اختر الاحتياط → الاحتياط → 4 [4]. أدخل من الاحتياط أو حرك قطعة دخلت.",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "اللاعب 1 · اختر الاحتياط → الاحتياط → 1 [1]. استخدم نرداً لهذه الحركة ثم خطط للحركة التالية باستخدام ما تبقى."
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "استخدم الاثنين للتقدم في المدقق. سوف ينتهي حد الحركة دون أن يتحمل أي من الجانبين المدقق. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "bar_word": "الحاجز",
@@ -4543,11 +4539,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Spieler 1 · Brett vorbereiten. Alle fünfzehn Dames beginnen in Reserve. Stellen Sie das Brett auf, damit die Spieler für die erste Runde rollen können.",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Spieler 1 · Einen Würfel werfen. Der erste Würfel legt die Zahl fest, die der andere Spieler schlagen muss. Startwürfel: 5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Spieler 2 · Einen Würfel werfen. Die Öffnungswürfel werden gebunden. Rollen Sie wieder, bevor Sie einen Checker auf das Brett bringen.",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Spieler 1 · Einen Würfel werfen. Das ist ein Eröffnungswurf. Vergleiche beide Würfel, um zu sehen, wer beginnt.",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Spieler 2 · Einen Würfel werfen. Bereite das Brett vor. Dann würfelt jeder um den ersten Zug.",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Spieler 1 · Würfeln. Wirf zwei Würfel, um diesen Zug zu beginnen.",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Spieler 1 · Reserve wählen → Reserve → 4 [4]. Setze aus der Reserve ein oder bewege einen eingesetzten Stein.",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Spieler 1 · Reserve wählen → Reserve → 1 [1]. Verbrauche einen Würfel für diesen Zug. Plane dann mit den verbleibenden Würfeln weiter."
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "Verwenden Sie die beiden, um einen Checker zu fördern. Die Bewegung Grenze läuft ab, ohne dass eine Seite von einem Checker getragen. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "bar_word": "Bar",
@@ -4606,11 +4598,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Jugador 1 · Preparar el tablero. Las quince damas comienzan en reserva. Configure el tablero para que los jugadores puedan rodar para la primera vuelta.",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Jugador 1 · Tirar un dado. El primer dado establece el número que el otro jugador necesita para vencer. Dados iniciales: 5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Jugador 2 · Tirar un dado. Los dados de apertura están atados. Rodar de nuevo antes de llevar una chequera en el tablero.",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Jugador 1 · Tirar un dado. Esta es una tirada inicial. Compara los dados para ver quién mueve primero.",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Jugador 2 · Tirar un dado. Prepara el tablero; después cada jugador lanza para decidir quién empieza.",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Jugador 1 · Lanzar dados. Lanza dos dados para iniciar este turno.",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Jugador 1 · Elegir reserva → reserva → 4 [4]. Entra desde la reserva o mueve una ficha ya entrada.",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Jugador 1 · Elegir reserva → reserva → 1 [1]. Gasta un dado en este movimiento. Después, planea la siguiente jugada con los dados restantes."
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "Utilice los dos para avanzar en una verificación. El límite de movimiento expirará con ninguno de los lados que han llevado fuera de una verificación. El juego terminará en un empate."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -4669,11 +4657,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Joueur 1 · Préparer le plateau. Les quinze checkers commencent en réserve. Configurez le tableau pour que les joueurs puissent rouler au premier tour.",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Joueur 1 · Lancer un dé. La première matrice établit le nombre que l'autre joueur doit battre. Dés initiaux : 5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Joueur 2 · Lancer un dé. Les dés d'ouverture sont liés. Roulez encore avant d'apporter un checker sur le plateau.",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Joueur 1 · Lancer un dé. C’est un lancer d’ouverture. Comparez les dés pour savoir qui jouera en premier.",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Joueur 2 · Lancer un dé. Préparez le plateau, puis chaque joueur lance pour décider du premier tour.",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Joueur 1 · Lancer les dés. Lancez deux dés pour commencer ce tour.",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Joueur 1 · Choisir réserve → réserve → 4 [4]. Entrez de la réserve ou déplacez une dame entrée.",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Joueur 1 · Choisir réserve → réserve → 1 [1]. Utilisez un dé pour ce déplacement. Prévoyez ensuite le mouvement suivant avec les dés restants."
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "Utilisez les deux pour avancer un cocheur. La limite de déplacement expirera avec aucun des côtés ayant supporté un cocheur. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "bar_word": "barre",
@@ -4732,11 +4716,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "खिलाड़ी 1 · बोर्ड तैयार करें. सभी पंद्रह चेकर बची हुई प्रारंभ होते हैं. बोर्ड को पहले पलट कर वो बोर्डपर रख सकते है.",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "खिलाड़ी 1 · एक पासा फेंकें. पहले मर चुका है अन्य खिलाड़ी की संख्या को हरा करने की जरूरत है. शुरुआती पासे: 5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "खिलाड़ी 2 · एक पासा फेंकें. खोलने के लिये पाँसे का बांध दिया गया है. बोर्ड पर चेक लाने से पहले फिर से फेंकें.",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "खिलाड़ी 1 · एक पासा फेंकें. यह शुरुआती फेंक है। दोनों के पासे देखकर तय करें कि पहली चाल किसकी है।",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "खिलाड़ी 2 · एक पासा फेंकें. बोर्ड तैयार करें, फिर दोनों खिलाड़ी पहली बारी के लिए एक पासा फेंकें।",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "खिलाड़ी 1 · पासे फेंकें. यह बारी शुरू करने के लिए दो पासे फेंकें।",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "खिलाड़ी 1 · रिज़र्व चुनें → रिज़र्व → 4 [4]. रिज़र्व से प्रवेश करें या अंदर का मोहरा चलें।",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "खिलाड़ी 1 · रिज़र्व चुनें → रिज़र्व → 1 [1]. इस चाल पर एक पासा खर्च करें। फिर बचे पासों से अगली चाल सोचें।"
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "चेकर को आगे बढ़ाने के लिए दोनों का उपयोग करें. चाल सीमा ऐसी होगी कि चेकर से न तो आप हार मान से उठाए होंगे और न ही चेक किया जाएगा. खेल ड्रा में खत्म होगा."
       },
       "client_strings": {
         "bar_word": "बार",
@@ -4795,11 +4775,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Jogador 1 · Preparar o tabuleiro. Todos os quinze damas começam em reserva. Configurar o quadro para que os jogadores possam rolar para a primeira volta.",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Jogador 1 · Lançar um dado. O primeiro die estabelece o número que o outro jogador precisa bater. Dados iniciais: 5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Jogador 2 · Lançar um dado. Os dados de abertura estão empatados. Role novamente antes de trazer um dama para o tabuleiro.",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Jogador 1 · Lançar um dado. Esta é uma jogada de abertura. Compare os dados para ver quem começa.",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Jogador 2 · Lançar um dado. Prepare o tabuleiro; depois cada jogador lança para decidir quem começa.",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Jogador 1 · Lançar dados. Lance dois dados para começar esta vez.",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Jogador 1 · Escolher reserva → reserva → 4 [4]. Entre da reserva ou mova uma peça já entrada.",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Jogador 1 · Escolher reserva → reserva → 1 [1]. Use um dado neste movimento. Depois planeje a próxima jogada com os dados restantes."
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "Use os dois para avançar um verificador. O limite de movimento expirará com nenhum dos lados ter suportado um verificador. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -4858,11 +4834,7 @@
         "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "玩家 1 · 准备棋盘. 15个棋手都准备开始预备 设置棋盘让球员可以开始第一回合",
         "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "玩家 1 · 掷一颗骰子. 第一种死亡确定其他玩家需要击败的数 。 开局骰子：5 / —.",
         "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "玩家 2 · 掷一颗骰子. 开盘骰子是绑着的,再滚动,再把棋子带上板",
-        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "玩家 1 · 掷一颗骰子. 这是决定先手的掷骰。比较两人的点数，看谁先走。",
-        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "玩家 2 · 掷一颗骰子. 先准备棋盘，再由双方各掷一颗骰子决定先手。",
-        "Player 1 · Roll dice. Roll two dice to begin this turn.": "玩家 1 · 掷骰子. 掷两颗骰子开始本回合。",
-        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "玩家 1 · 选择 备用区 → 备用区 → 4 [4]. 可从备用区入场或移动已入场的子。",
-        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "玩家 1 · 选择 备用区 → 备用区 → 1 [1]. 本步使用一个骰子点数，再根据剩余骰子规划接下来的走法。"
+        "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw.": "使用两个两个来推进一个检查器。移动限制将到期, 任何一方都没有卸下检查器。 游戏将以抽取结束 。"
       },
       "client_strings": {
         "bar_word": "栏",
@@ -5035,43 +5007,39 @@
         "text": "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins."
       },
       {
-        "text": "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.",
         "move": {
           "prepare": true
-        }
+        },
+        "text": "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn."
       },
       {
-        "text": "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.",
+        "move": {
+          "roll": true
+        },
+        "text": "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —."
+      },
+      {
+        "move": {
+          "roll": true
+        },
+        "text": "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board."
+      },
+      {
         "move": {
           "roll": true
         }
       },
       {
-        "text": "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.",
         "move": {
           "roll": true
         }
       },
       {
-        "text": "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.",
         "move": {
           "roll": true
         }
       },
       {
-        "text": "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.",
-        "move": {
-          "roll": true
-        }
-      },
-      {
-        "text": "Player 1 · Roll dice. Roll two dice to begin this turn.",
-        "move": {
-          "roll": true
-        }
-      },
-      {
-        "text": "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.",
         "move": {
           "from": -2,
           "to": 3,
@@ -5079,12 +5047,1713 @@
         }
       },
       {
-        "text": "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.",
         "move": {
           "from": -2,
           "to": 0,
           "die": 1
         }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "bonus": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "bonus": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 12,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 20,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 13,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "bonus": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 7,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 11,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "bonus": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 16,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "bonus": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 15,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 16,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 7,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 13,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 10,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 21,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 14,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "bonus": 5
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 14,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 5,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 8,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 15,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -2,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 14,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 4,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 4,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 5,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 8,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 9,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 15,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 20,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 8,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 15,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 10,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 8,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 10,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 11,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 12,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 10,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 8,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 12,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 5,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 8,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 19,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 6,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 11,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 12,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 13,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 10,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 5,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 15,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 22,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 21,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 13,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "bonus": 6
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 7,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 9,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "die": 2
+        },
+        "text": "Use the two to advance a checker. The move limit will expire with neither side having borne off a checker. The game will end in a draw."
       }
     ],
     "vary_seed": true

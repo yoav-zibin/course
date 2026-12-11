@@ -1281,7 +1281,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "اللاعب 1 · جاهز للصباح\nيعترف اللاعب بالمرحلة الليلية. تؤدي الأدوار المخفية إجراءات مختلفة دون الكشف عنها على الطاولة.",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "اللاعب 2 · جاهز للصباح\nلاعب آخر يشير إلى الاستعداد. حتى اللاعبين الذين ليس لديهم قوة ليلية يشاركون في هذا التسلسل.",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "اللاعب 3 · استهدف P1\nالمافيا تختار سرا هدفا. النقاش خلال النهار يجب أن تعمل من معلومات غير كاملة.",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "اللاعب 4 · حقّق مع P1\nالمحقق يحقق مع لاعب لجمع أدلة خاصة للتصويت القادم."
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "اللاعب 4 · صوّت ضد P3\nسيُقصى المحقق بالتصويت، فيبقى عضو مافيا وقروي واحد. عند تساوي العدد تفوز المافيا. سيفوز اللاعب 3."
       },
       "client_strings": {
         "alive_label": "الأحياء: {names}",
@@ -1348,7 +1348,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Spieler 1 · Bereit für den Morgen\nEin Spieler erkennt die Nachtphase an. Versteckte Rollen führen verschiedene Aktionen durch, ohne sie an den Tisch zu bringen.",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Spieler 2 · Bereit für den Morgen\nEin anderer Spieler signalisiert Bereitschaft. Auch Spieler ohne Nachtkraft nehmen an dieser Sequenz teil.",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Spieler 3 · P1 anvisieren\nDie Mafia wählt heimlich ein Ziel aus. Die Tagesdiskussion wird aus unvollständigen Informationen arbeiten müssen.",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Spieler 4 · P1 überprüfen\nDer Detective untersucht einen Spieler, um private Beweise für die kommende Abstimmung zu sammeln."
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "Spieler 4 · Gegen P3 stimmen\nDie Abstimmung wird den Detektiv ausschließen. Dann stehen ein Mafioso und ein Dorfbewohner einander gegenüber. Bei Gleichstand gewinnt die Mafia. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "alive_label": "Am Leben: {names}",
@@ -1415,7 +1415,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Jugador 1 · Listo para la mañana\nUn jugador reconoce la fase nocturna. Los roles ocultos realizan diferentes acciones sin revelarlas a la mesa.",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Jugador 2 · Listo para la mañana\nOtro jugador señala la preparación. Incluso los jugadores sin potencia nocturna participan en esta secuencia.",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Jugador 3 · Elegir a P1\nLa mafia selecciona secretamente un objetivo. La discusión diurna tendrá que funcionar a partir de información incompleta.",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Jugador 4 · Investigar a P1\nEl detective investiga a un jugador para reunir pruebas privadas para el voto venidero."
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "Jugador 4 · Votar contra P3\nEl detective quedará eliminado por votación. Quedarán un mafioso y un aldeano. Con esa igualdad gana la mafia. Ganará el jugador 3."
       },
       "client_strings": {
         "alive_label": "Vivos: {names}",
@@ -1482,7 +1482,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Joueur 1 · Prêt pour le matin\nUn joueur reconnaît la phase nocturne. Les rôles cachés effectuent différentes actions sans les révéler à la table.",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Joueur 2 · Prêt pour le matin\nUn autre joueur signale la préparation. Même les joueurs sans puissance de nuit prennent part à cette séquence.",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Joueur 3 · Viser P1\nLa Mafia choisit secrètement une cible. La discussion de jour devra fonctionner à partir d'informations incomplètes.",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Joueur 4 · Enquêter sur P1\nL'inspecteur enquête sur un joueur pour recueillir des preuves privées pour le vote à venir."
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "Joueur 4 · Voter contre P3\nLe détective sera éliminé par le vote. Il restera un mafieux et un villageois. La mafia gagne à égalité de nombre. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "alive_label": "En vie : {names}",
@@ -1549,7 +1549,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "खिलाड़ी 1 · सुबह के लिए तैयार\nएक खिलाड़ी रात के चरण को पहचानता है। छिपे हुए भूमिकाएं उन्हें टेबल पर प्रकट किए बिना अलग-अलग कार्य करते हैं।",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "खिलाड़ी 2 · सुबह के लिए तैयार\nएक और खिलाड़ी तैयारी का संकेत देता है। यहां तक कि एक रात शक्ति के बिना खिलाड़ी भी इस अनुक्रम में भाग लेते हैं।",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "खिलाड़ी 3 · P1 को चुनें\nमाफिया गुप्त रूप से एक लक्ष्य चुनती है। दिन-प्रतिदिन की चर्चा को अपूर्ण जानकारी से काम करना होगा।",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "खिलाड़ी 4 · P1 की जाँच करें\nजासूस एक खिलाड़ी की जांच करता है और आने वाले वोट के लिए निजी सबूत इकट्ठा करता है।"
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "खिलाड़ी 4 · P3 के खिलाफ़ वोट दें\nमतदान में जासूस बाहर होगा। एक माफ़िया सदस्य और एक ग्रामीण बचेंगे। संख्या बराबर होने से माफ़िया जीतेगा। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "alive_label": "जीवित: {names}",
@@ -1616,7 +1616,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Jogador 1 · Pronto para o dia\nUm jogador reconhece a fase noturna. Os papéis escondidos executam ações diferentes sem revelá-los para a mesa.",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Jogador 2 · Pronto para o dia\nUm outro jogador sinaliza a prontidão. Mesmo os jogadores sem poder noturno participam desta sequência.",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Jogador 3 · Mirar em P1\nA Máfia secretamente seleciona um alvo. A discussão diurna terá que funcionar a partir de informações incompletas.",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Jogador 4 · Investigar P1\nO Detective investiga um jogador para reunir provas privadas para o voto que vem."
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "Jogador 4 · Votar contra P3\nO detetive será eliminado na votação. Restarão um mafioso e um aldeão. Nesse empate numérico, a máfia vence. O jogador 3 vencerá."
       },
       "client_strings": {
         "alive_label": "Vivos: {names}",
@@ -1683,7 +1683,7 @@
         "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "玩家 1 · 等候天亮\n玩家会承认夜间阶段。 隐藏角色执行不同的动作, 而不向表格显示 。",
         "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "玩家 2 · 等候天亮\n另一个玩家信号准备就绪甚至连没有夜力的球员 也会参与这个过程",
         "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "玩家 3 · 将P1选为目标\n黑手党秘密选择目标。白天的讨论必须利用不完整的信息。",
-        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "玩家 4 · 调查P1\n警探调查一个玩家 收集私人证据 以备投票"
+        "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win.": "玩家 4 · 投票淘汰P3\n侦探将被投票淘汰，场上只剩一名黑手党和一名村民。人数持平，黑手党获胜。 玩家3将获胜。"
       },
       "client_strings": {
         "alive_label": "存活：{names}",
@@ -1846,8 +1846,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.",
-        "move": null
+        "text": "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote."
       },
       {
         "text": "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.",
@@ -1868,10 +1867,25 @@
         }
       },
       {
-        "text": "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.",
         "move": {
-          "pick": 0
+          "pick": 2
         }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        },
+        "text": "Player 4 · Vote for P3\nThe detective will be voted out, leaving one Mafia member and one villager. The Mafia will win at parity. Player 3 will win."
       }
     ]
   }

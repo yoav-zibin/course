@@ -5,7 +5,8 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Lowest hand wins the game."
+        "text": "Lowest hand wins the game.",
+        "move": null
       },
       {
         "text": "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.",
@@ -26,35 +27,123 @@
         }
       },
       {
-        "text": "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.",
         "move": {
           "draw": true
         }
       },
       {
-        "text": "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.",
         "move": {
           "draw": true
         }
       },
       {
-        "text": "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.",
         "move": {
           "draw": true
         }
       },
       {
-        "text": "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.",
         "move": {
           "tile": "2-9",
           "arm": 0
         }
       },
       {
-        "text": "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.",
         "move": {
           "tile": "8-9",
           "arm": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "tile": "6-9",
+          "arm": 2
+        }
+      },
+      {
+        "move": {
+          "tile": "3-9",
+          "arm": 3
+        }
+      },
+      {
+        "move": {
+          "tile": "1-2",
+          "arm": 0
+        }
+      },
+      {
+        "move": {
+          "tile": "3-7",
+          "arm": 3
+        }
+      },
+      {
+        "move": {
+          "tile": "0-7",
+          "arm": 3
+        }
+      },
+      {
+        "move": {
+          "tile": "7-8",
+          "arm": 1
+        }
+      },
+      {
+        "move": {
+          "tile": "2-6",
+          "arm": 2
+        }
+      },
+      {
+        "move": {
+          "tile": "7-9",
+          "arm": 1
+        }
+      },
+      {
+        "move": {
+          "tile": "1-8",
+          "arm": 0
+        }
+      },
+      {
+        "move": {
+          "tile": "2-5",
+          "arm": 2
+        }
+      },
+      {
+        "move": {
+          "tile": "0-3",
+          "arm": 3
+        }
+      },
+      {
+        "text": "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.",
+        "move": {
+          "tile": "5-5",
+          "arm": 2
         }
       }
     ]
@@ -65,77 +154,49 @@
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "اللاعب 1 · صب ملعقة. الفتحة المزدوجة تحتاج مطابقة تسعات. ارسم لأن اليد الأولى لا تستطيع بعد توفير واحدة.",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "اللاعب 1 · صب ملعقة. تفقد البلاط تعادل قبل محاولة وضعه. يجب أن تتطابق البلاط مع نهاية مفتوحة المطلوبة.",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "اللاعب 1 · صب ملعقة. لا تسعة حتى الآن، لذلك اسحب مرة أخرى. الرسم يقلل من ساحة العظام ويضيف نقاط يمكن أن تحسب ضد اليد في وقت لاحق.",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "اللاعب 1 · صب ملعقة. البلاط الذي يطابق فرع عادي لا يمكن تجاوز المباراة الافتتاحية المطلوبة.",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "اللاعب 1 · صب ملعقة. اللاعب لا يزال يبحث عن تسعة. الدومينو في متناول اليد تبقى خاصة، في حين يمكن للجميع رؤية ياردة العظام يتقلص.",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "اللاعب 1 · صب ملعقة. يوفر السحب أخيرًا بلاطًا مطابقًا. قارن النهاية التسعة مع المركز المكشوف قبل وضعه.",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "اللاعب 1 · لعب 2 | 9 على اليد 1. ضعي الـ 2-9 على الذراع الأول، الـ9 يقابلون المركز ويصبح الاثنان الطرف الخارجي",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "اللاعب 2 · لعب 8 | 9 على اليد 2. اللاعب التالي يملأ ذراعًا آخر بثمانية تسعة. تعطي الأرقام الخارجية المختلفة للاعبين اللاحقين خيارات مختلفة."
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "لعب خمسة مزدوجة على الذراع المحدد. سوف القيم اليد المتبقية لصالح لاعب 2. لاعب 2 سيفوز."
     },
     "de": {
       "Lowest hand wins the game.": "Die niedrigste Hand gewinnt das Spiel.",
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "Spieler 1 · Zeichnen Sie eine Tile. Das Öffnungsdoppel benötigt passende Neunen. Ziehen, weil der erste Hand noch nicht eine liefern kann.",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "Spieler 1 · Zeichnen Sie eine Tile. Überprüfen Sie die gezogene Fliese, bevor Sie versuchen, sie zu platzieren.",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "Spieler 1 · Zeichnen Sie eine Tile. Noch keine neun, also ziehen Sie noch mal. Zeichnen reduziert den Knochenhof und fügt Pips hinzu, die später gegen die Hand zählen könnten.",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "Spieler 1 · Zeichnen Sie eine Tile. Eine Kachel, die einem normalen Ast entspricht, kann das erforderliche Öffnungsspiel nicht umgehen.",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "Spieler 1 · Zeichnen Sie eine Tile. Der Spieler sucht noch nach einer neun. Dominoes in der Hand bleiben privat, während jeder den Knochenhof schrumpfen sehen kann.",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "Spieler 1 · Zeichnen Sie eine Tile. Die Ziehung liefert schließlich eine passende Fliese. Vergleichen Sie das neun Ende mit der exponierten Mitte, bevor Sie es platzieren.",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "Spieler 1 · Spielen 2 | 9 auf dem Arm 1. Lege die Zwei-Neun auf den ersten Arm. Die Neun trifft auf die Mitte und die beiden werden zum Außenende.",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "Spieler 2 · Spielen 8 | 9 auf dem Arm 2. Der nächste Spieler füllt einen anderen Arm mit einer Acht-Neun. Verschiedene Außenzahlen geben später Spieler unterschiedliche Möglichkeiten."
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "Spielen Sie die Doppel-Fünf auf dem ausgewählten Arm. Die restlichen Hand Werte werden Spieler 2 bevorzugen."
     },
     "es": {
       "Lowest hand wins the game.": "La mano más baja gana el juego.",
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "Jugador 1 · Toma una tía. La apertura doble necesita emparejar nueves. Dibujar porque la primera mano todavía no puede suministrar uno.",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "Jugador 1 · Toma una tía. Inspeccione el azulejo dibujado antes de tratar de colocarlo. Un azulejo debe coincidir con un extremo abierto requerido.",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "Jugador 1 · Toma una tía. No nueve todavía, así que dibuja de nuevo. El dibujo reduce el cementerio y añade pips que podrían contar contra la mano más tarde.",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "Jugador 1 · Toma una tía. Una ficha que coincida con una rama ordinaria no puede eludir la partida de apertura requerida.",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "Jugador 1 · Toma una tía. El jugador sigue buscando un nueve. Dominó en la mano permanecen privados, mientras que todos pueden ver el encogimiento de los huesos.",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "Jugador 1 · Toma una tía. El sorteo finalmente proporciona una ficha que coincide. Compare el nueve extremo con el centro expuesto antes de colocarlo.",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "Jugador 1 · Juega 2 | 9 en el brazo 1. Pon las dos-nueve en el primer brazo. Las nueve se encuentran con el centro y las dos se convierten en el extremo exterior.",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "Jugador 2 · Juega 8 | 9 en el brazo 2. El siguiente jugador llena otro brazo con un ocho-nueve. Diferentes números exteriores dan a los jugadores posteriores diferentes opciones."
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "Juega el doble cinco en el brazo seleccionado. Los valores restantes de la mano favorecerán al jugador 2. Jugador 2 ganará."
     },
     "fr": {
       "Lowest hand wins the game.": "La main la plus basse gagne le jeu.",
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "Joueur 1 · Télécharger une tile. Le double d'ouverture nécessite des neuf. Dessiner parce que la première main ne peut pas encore fournir un.",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "Joueur 1 · Télécharger une tile. Inspectez la tuile dessinée avant de la placer. Une tuile doit correspondre à une extrémité ouverte requise.",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "Joueur 1 · Télécharger une tile. Pas encore neuf, donc dessinez encore. Dessin réduit l'osier et ajoute des pips qui pourraient compter contre la main plus tard.",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "Joueur 1 · Télécharger une tile. Une tuile qui correspondrait à une branche ordinaire ne peut pas contourner la correspondance d'ouverture requise.",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "Joueur 1 · Télécharger une tile. Le joueur est toujours à la recherche d'un neuf. Dominos dans la main restent privés, tandis que tout le monde peut voir le rétrécissement osseux.",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "Joueur 1 · Télécharger une tile. Le tirage fournit enfin une tuile correspondante. Comparez le neuf bout avec le centre exposé avant de le placer.",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "Joueur 1 · Jouer 2 | 9 sur le bras 1. Mettez les deux-neuf sur le premier bras. Les neuf rencontrent le centre et les deux deviennent l'extrémité extérieure.",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "Joueur 2 · Jouer 8 | 9 sur le bras 2. Le prochain joueur remplit un autre bras avec un huit-neuf. Différents numéros extérieurs donnent aux joueurs plus tard des choix différents."
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "Jouer le double cinq sur le bras sélectionné. Les autres valeurs de main favoriseront le joueur 2. Le joueur 2 gagnera."
     },
     "hi": {
       "Lowest hand wins the game.": "सबसे कम हाथ खेल जीतता है।",
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "खिलाड़ी 1 · एक टाइल बनाएं. खोलने के लिए पहले दो भाग की ज़रूरत है. इस वजह से यहाँ आओ क्योंकि पहले हाथ में अब तक उपलब्ध नहीं है.",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "खिलाड़ी 1 · एक टाइल बनाएं. स्थानपर रखने के पहले आकर्षित टाइल को जांचें. एक टाइल को जरूरी खुले अंत में मिलान होना चाहिए.",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "खिलाड़ी 1 · एक टाइल बनाएं. अब नौ नही, तो फिर से खींच लीजिए ।",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "खिलाड़ी 1 · एक टाइल बनाएं. टाइल जो एक साधारण शाखा से मेल खाता है वह प्रारंभ में आवश्यक जोड़ को नहीं रोक सकता.",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "खिलाड़ी 1 · एक टाइल बनाएं. खिलाड़ी अभी भी नौ की खोज में है. हाथ में Dos निजी रहता है, जबकि हर कोई हड्डी भटकता हुआ देख सकता है.",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "खिलाड़ी 1 · एक टाइल बनाएं. अंत में आकर्षित एक जोड़ टाइल को जोड़ता है. इसके रखने से पहले नौ अंत में यह जुड़ा केंद्र की तुलना करें.",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "खिलाड़ी 1 · खेल 2 | 9 पर हाथ 1. पहले दो नौ हाथ में रखो. नौ का केंद्र और दो बाहर हो जाता है.",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "खिलाड़ी 2 · खेल 8 | 9 पर हाथ 2. अगला खिलाड़ी एक आठ- आदमियों की संख्या के साथ दूसरे हाथ में देता है. बाहर के संख्याओं के बाहर के खिलाड़ी बाद बाद के भिन्न चुनाव देते हैं."
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "चुने गए हाथ में पांच का दोगुना खेलें. बाकी हाथ के मान खिलाड़ी को स्वीकार करेंगे."
     },
     "pt": {
       "Lowest hand wins the game.": "A mão mais baixa ganha o jogo.",
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "Jogador 1 · Desenho de um Tile. O duplo de abertura precisa de 9s. Desenhar porque a primeira mão ainda não pode fornecer um.",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "Jogador 1 · Desenho de um Tile. Inspeccione a telha desenhada antes de tentar colocá-la. Uma telha deve corresponder a uma extremidade aberta necessária.",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "Jogador 1 · Desenho de um Tile. Não nove ainda, então desenhe novamente. Desenho reduz o ossoyard e adiciona pips que poderia contar contra a mão mais tarde.",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "Jogador 1 · Desenho de um Tile. Um azulejo que corresponderia a um ramo comum não pode contornar a correspondência de abertura necessária.",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "Jogador 1 · Desenho de um Tile. O jogador ainda está à procura de um nove. Dominoes na mão permanecem privados, enquanto todos podem ver o encolhimento do ossoyard.",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "Jogador 1 · Desenho de um Tile. O sorteio finalmente fornece um azulejo correspondente. Compare o nove extremo com o centro exposto antes de colocá-lo.",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "Jogador 1 · Jogue 2 | 9 no braço 1. Coloque o dois-nove no primeiro braço, o nove encontra-se com o centro e os dois torna-se o lado de fora.",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "Jogador 2 · Jogue 8 | 9 no braço 2. O próximo jogador enche outro braço com um oito-nove. Diferentes números externos dão aos jogadores posteriores diferentes opções."
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "Jogue o duplo cinco no braço selecionado. Os valores da mão restante vão favorecer o jogador 2. O jogador 2 vai ganhar."
     },
     "zh": {
       "Lowest hand wins the game.": "最低的手赢得了比赛。",
       "Player 1 · Draw a tile. The opening double needs matching nines. Draw because the first hand cannot yet supply one.": "玩家 1 · 绘制一片. 开张双人需要匹配 9。 绘制因为第一手无法提供 。",
       "Player 1 · Draw a tile. Inspect the drawn tile before trying to place it. A tile must match a required open end.": "玩家 1 · 绘制一片. 在试图放置之前先检查绘制的瓷砖。 瓷砖必须匹配所需的开放端 。",
       "Player 1 · Draw a tile. No nine yet, so draw again. Drawing reduces the boneyard and adds pips that could count against the hand later.": "玩家 1 · 绘制一片. 还没有9点,请再画一次。画会减少骨场,增加一些可以等下再算到手的根。",
-      "Player 1 · Draw a tile. A tile that would match an ordinary branch cannot bypass the required opening match.": "玩家 1 · 绘制一片. 符合普通分支的牌不能绕过所需的开场比赛 。",
-      "Player 1 · Draw a tile. The player is still searching for a nine. Dominoes in hand remain private, while everyone can see the boneyard shrink.": "玩家 1 · 绘制一片. 玩家仍在寻找一个九。 Dominoes 手持的Dominoes 仍然保持隐私, 而每个人都能看到骨骼缩缩。",
-      "Player 1 · Draw a tile. The draw finally supplies a matching tile. Compare the nine end with the exposed center before placing it.": "玩家 1 · 绘制一片. 最终绘制的平面提供一个匹配的瓷砖。 比较9个端与曝光中心相比, 然后放置它 。",
-      "Player 1 · Play 2 | 9 on arm 1. Put the two-nine on the first arm. The nine meets the center and the two becomes the outside end.": "玩家 1 · 玩 2 | 9 在手 1. 将29架放在第一臂,9架与中枢相撞,两架变成外端。",
-      "Player 2 · Play 8 | 9 on arm 2. The next player fills another arm with an eight-nine. Different outside numbers give later players different choices.": "玩家 2 · 玩 8 | 9 在手 2. 下一个玩家用89个换一个手臂。不同的外部数字给后来玩家提供不同的选择。"
+      "Play the double five on the selected arm. The remaining hand values will favor Player 2. Player 2 will win.": "双击双击五击选定手臂。 剩下的手值将有利于玩家 2 。 玩家 2 将获胜 。"
     }
   }
 }

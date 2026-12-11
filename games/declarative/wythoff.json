@@ -593,7 +593,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "خذ العداد الأخير. يمكنك إزالة أي رقم من كومة واحدة أو كميات متساوية من كليهما.",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "اللاعب 1 · A‏ −1. يتبقى A: ‏6 وB: ‏11.\nخذ واحدة من الكومة A ، تاركاً ستة و أحد عشر. لا تحتاج حركة كومة واحدة إلى لمس الكومة الأخرى.",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "اللاعب 2 · A‏ −1. يتبقى A: ‏5 وB: ‏11.\nخذ آخر من A. ترك أكوام غير متكافئة التغييرات التي التحركات القطرية لا تزال ممكنة.",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "اللاعب 1 · A‏ −1. يتبقى A: ‏4 وB: ‏11.\nتقليل إلى أربعة. قبل اتخاذ العدادات، ابحث عن أزواج من أحجام كومة التي تترك الخصم لا الرد الفوز."
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "اللاعب 1 · A‏ −1. يتبقى A: ‏4 وB: ‏11.\nتقليل إلى أربعة. قبل اتخاذ العدادات، ابحث عن أزواج من أحجام كومة التي تترك الخصم لا الرد الفوز.",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "اللاعب 2 · B‏ −11. يتبقى A: ‏0 وB: ‏0.\nستزيل هذه الحركة آخر قطعة متبقية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -625,7 +626,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "Nehmen Sie den letzten Zähler. Sie können jede beliebige Zahl von einem Stapel oder gleiche Beträge von beiden entfernen.",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "Spieler 1 · A −1. Übrig bleiben A: 6, B: 11.\nNehmen Sie einen von Stapel A, so dass sechs und elf. Eine einzelne Bewegung muss nicht berühren den anderen Stapel.",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "Spieler 2 · A −1. Übrig bleiben A: 5, B: 11.\nNehmen Sie einen anderen von A. Lassen Sie ungleiche Stapel Änderungen, die diagonale Bewegungen bleiben möglich.",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Spieler 1 · A −1. Übrig bleiben A: 4, B: 11.\nReduzieren Sie A auf vier. Bevor Sie Zähler, suchen Sie nach Paaren von Stapelgrößen, die den Gegner keine gewinnende Antwort verlassen."
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Spieler 1 · A −1. Übrig bleiben A: 4, B: 11.\nReduzieren Sie A auf vier. Bevor Sie Zähler, suchen Sie nach Paaren von Stapelgrößen, die den Gegner keine gewinnende Antwort verlassen.",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "Spieler 2 · B −11. Übrig bleiben A: 0, B: 0.\nDieser Zug wird den letzten Spielstein entfernen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -657,7 +659,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "Tome el último contador. Puede eliminar cualquier número de una pila o cantidades iguales de ambos.",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "Jugador 1 · A −1. Quedan A: 6, B: 11.\nTome uno de la pila A, dejando seis y once. Un movimiento de una pila no necesita tocar la otra pila.",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "Jugador 2 · A −1. Quedan A: 5, B: 11.\nTome otro de A. Dejando los cambios desiguales de las pilas que los movimientos diagonales permanecen posibles.",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Jugador 1 · A −1. Quedan A: 4, B: 11.\nReduce A a cuatro. Antes de tomar contadores, busca pares de tamaños de pila que no dejen al oponente ninguna respuesta ganadora."
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Jugador 1 · A −1. Quedan A: 4, B: 11.\nReduce A a cuatro. Antes de tomar contadores, busca pares de tamaños de pila que no dejen al oponente ninguna respuesta ganadora.",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "Jugador 2 · B −11. Quedan A: 0, B: 0.\nEsta jugada retirará la última ficha en juego. Ganará el jugador 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -689,7 +692,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "Prenez le dernier compteur. Vous pouvez enlever n'importe quel nombre d'une pile ou des montants égaux des deux.",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "Joueur 1 · A −1. Il reste A : 6, B : 11.\nPrendre un de la pile A, laissant six et onze. Un mouvement simple-pile n'a pas besoin de toucher l'autre pile.",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "Joueur 2 · A −1. Il reste A : 5, B : 11.\nPrenez un autre de A. Laisser les piles inégales changent qui les mouvements diagonaux restent possibles.",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Joueur 1 · A −1. Il reste A : 4, B : 11.\nRéduire A à 4. Avant de prendre des compteurs, recherchez des paires de tailles de pieux qui laissent l'adversaire sans réponse gagnante."
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Joueur 1 · A −1. Il reste A : 4, B : 11.\nRéduire A à 4. Avant de prendre des compteurs, recherchez des paires de tailles de pieux qui laissent l'adversaire sans réponse gagnante.",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "Joueur 2 · B −11. Il reste A : 0, B : 0.\nCe coup retirera le dernier jeton en jeu. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -721,7 +725,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "आखिरी गिनती लें। आप किसी भी संख्या को एक बैल से हटा सकते हैं या दोनों से समान राशि।",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "खिलाड़ी 1 · A −1। बचेंगे A: 6, B: 11।\nएक को गोली ए से लें, छह और 11 छोड़ दें। एक एकल स्तंभ आंदोलन को दूसरे स्तंभ को छूने की आवश्यकता नहीं है।",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "खिलाड़ी 2 · A −1। बचेंगे A: 5, B: 11।\nA से एक और ले लो। असमान बैटरी परिवर्तन जो डायगॉनिक आंदोलनों को छोड़ना संभव रहता है।",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "खिलाड़ी 1 · A −1। बचेंगे A: 4, B: 11।\n4 से कम करें। गिनती लेने से पहले, बैल आकार के जोड़े की तलाश करें जो प्रतिद्वंद्वी को कोई विजेता जवाब नहीं छोड़ते हैं।"
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "खिलाड़ी 1 · A −1। बचेंगे A: 4, B: 11।\n4 से कम करें। गिनती लेने से पहले, बैल आकार के जोड़े की तलाश करें जो प्रतिद्वंद्वी को कोई विजेता जवाब नहीं छोड़ते हैं।",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "खिलाड़ी 2 · B −11। बचेंगे A: 0, B: 0।\nइस चाल से बची हुई आखिरी गोटी हट जाएगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -753,7 +758,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "Tome o último contador. Você pode remover qualquer número de uma pilha ou quantidades iguais de ambos.",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "Jogador 1 · A −1. Restam A: 6, B: 11.\nPegue um da pilha A, deixando seis e onze. Um movimento de uma só pilha não precisa tocar a outra pilha.",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "Jogador 2 · A −1. Restam A: 5, B: 11.\nTome outro de A. Deixando as pilhas desiguais muda que movimentos diagonais permanecem possíveis.",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Jogador 1 · A −1. Restam A: 4, B: 11.\nReduzir A para quatro. Antes de tomar contadores, procure por pares de tamanhos de pilha que deixam o adversário sem resposta vencedora."
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "Jogador 1 · A −1. Restam A: 4, B: 11.\nReduzir A para quatro. Antes de tomar contadores, procure por pares de tamanhos de pilha que deixam o adversário sem resposta vencedora.",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "Jogador 2 · B −11. Restam A: 0, B: 0.\nEsta jogada retirará a última ficha em jogo. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -785,7 +791,8 @@
         "Take the last counter. You can remove any number from one pile or equal amounts from both.": "取最后一个计数器。 您可以从一个堆中移除任何数字, 或者从两个堆中删除等量的数字 。",
         "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.": "玩家 1 · A −1。剩余 A：6，B：11。\n从A堆拿一个, 剩下6和11。单页移动不需要触碰另一堆。",
         "Player 2 · A −1. Leaves A: 5, B: 11.\nTake another from A. Leaving unequal piles changes which diagonal moves remain possible.": "玩家 2 · A −1。剩余 A：5，B：11。\n取A。留下不平等的堆叠变化 仍然有可能 的对角动作。",
-        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "玩家 1 · A −1。剩余 A：4，B：11。\n减到A到4。在计数前,先寻找两对堆积尺寸的堆积体,使对手得不到中标的答复。"
+        "Player 1 · A −1. Leaves A: 4, B: 11.\nReduce A to four. Before taking counters, look for pairs of pile sizes that leave the opponent no winning reply.": "玩家 1 · A −1。剩余 A：4，B：11。\n减到A到4。在计数前,先寻找两对堆积尺寸的堆积体,使对手得不到中标的答复。",
+        "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win.": "玩家 2 · B −11。剩余 A：0，B：0。\n这一步将取走最后一枚筹码。 玩家2将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -811,8 +818,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Take the last counter. You can remove any number from one pile or equal amounts from both.",
-        "move": null
+        "text": "Take the last counter. You can remove any number from one pile or equal amounts from both."
       },
       {
         "text": "Player 1 · A −1. Leaves A: 6, B: 11.\nTake one from pile A, leaving six and eleven. A single-pile move need not touch the other pile.",
@@ -834,6 +840,37 @@
           "pile": 0,
           "take": 1
         }
+      },
+      {
+        "move": {
+          "pile": 0,
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "pile": 0,
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "pile": 0,
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "pile": 0,
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "pile": 1,
+          "take": 11
+        },
+        "text": "Player 2 · B −11. Leaves A: 0, B: 0.\nThis move will remove the last counter in play. Player 2 will win."
       }
     ]
   }

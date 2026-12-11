@@ -2595,7 +2595,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "Cortar la rama final. Cuando un corte desconecta otras ramas del suelo, también desaparecen.",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "Cortar una rama en el jardín y ver qué partes todavía tienen un camino al suelo.",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "El oponente corta en otra parte. Un corte cerca de la base puede quitar varias ramas, mientras que una hoja puede quitarse solo a sí misma.",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Recortar de nuevo desde la posición más pequeña. Cuente las ramas que caerán indirectamente antes de elegir una."
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Recortar de nuevo desde la posición más pequeña. Cuente las ramas que caerán indirectamente antes de elegir una.",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "Cortar la rama 8. El rival se quedará sin jugadas legales. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "title": "Hackenbush (Verde)",
@@ -2635,7 +2636,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "Couper la branche finale. Lorsqu'une coupe déconnecte d'autres branches du sol, elles disparaissent aussi.",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "Couper une branche dans le jardin et regarder quelles parties ont encore un chemin vers le sol.",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "Une coupe près de la base peut enlever plusieurs branches, tandis qu'une feuille peut enlever seulement elle-même.",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Coupez encore de la position plus petite. Comptez les branches qui tomberont indirectement avant de choisir une."
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Coupez encore de la position plus petite. Comptez les branches qui tomberont indirectement avant de choisir une.",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "Couper la branche 8. L’adversaire n’aura plus de coup légal. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "title": "Hackenbush (Vert)",
@@ -2675,7 +2677,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "Schneidet den letzten Ast. Wenn ein Schnitt andere Ast vom Boden trennt, verschwinden sie auch.",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "Schneiden Sie einen Ast im Garten und beobachten Sie, welche Teile noch einen Weg zum Boden haben.",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "Der Gegner schneidet woanders. Ein Schnitt in der Nähe der Basis kann mehrere Äste entfernen, während ein Blatt nur sich selbst entfernen kann.",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Schneiden Sie wieder von der kleineren Position. Zählen Sie die Zweige, die indirekt fallen, bevor Sie eine wählen."
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Schneiden Sie wieder von der kleineren Position. Zählen Sie die Zweige, die indirekt fallen, bevor Sie eine wählen.",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "Zweig 8 abschneiden. Der Gegner hat danach keinen gültigen Zug mehr. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "title": "Hackenbush (Grün)",
@@ -2715,7 +2718,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "Cortar o ramo final. Quando um corte desliga outros ramos do solo, eles também desaparecem.",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "Corte um ramo no jardim e observe quais partes ainda têm um caminho para o chão.",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "O oponente corta em outro lugar. Um corte perto da base pode remover vários ramos, enquanto uma folha pode remover apenas si mesma.",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Cortar novamente da posição menor. Contar os ramos que cairão indiretamente antes de escolher um."
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "Cortar novamente da posição menor. Contar os ramos que cairão indiretamente antes de escolher um.",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "Cortar o ramo 8. O adversário ficará sem jogada legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "title": "Hackenbush (Verde)",
@@ -2755,7 +2759,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "切断最后的树枝 当切断了其他树枝与地面的隔绝时 它们也会消失",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "切开花园的树枝 观察那些部分 仍然有通往地面的道路",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "对手在别处切开。在基地附近的切开可以切除几个树枝,而叶子只能自己切开。",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "重新从小位置切除。 计算在选择一个之前间接掉落的分支 。"
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "重新从小位置切除。 计算在选择一个之前间接掉落的分支 。",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "剪断第8根枝条. 对手将没有合法走法。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "title": "砍树游戏（绿色）",
@@ -2795,7 +2800,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "आखिरी शाखा काटिए ।",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "बाग में एक शाखा काट लीजिए और देखिए कि ज़मीन पर अब भी रास्ता है ।",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "एक डाली जो निचले हिस्से के पास है, कई डालियों को हटा सकती है, जबकि पत्ते ही उसे हटा सकता है ।",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "छोटे - छोटे पद से दोबारा काटिए ।"
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "छोटे - छोटे पद से दोबारा काटिए ।",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "शाखा 8 काटें. प्रतिद्वंद्वी के पास कोई वैध चाल नहीं बचेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "title": "हैकनबुश (हरा)",
@@ -2835,7 +2841,8 @@
         "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too.": "قطع الفرع النهائي. عندما يقطع القطع الفروع الأخرى عن الأرض ، فإنها تختفي أيضًا.",
         "Cut a branch in the garden and watch which parts still have a path to the ground.": "قطع فرع في الحديقة ومشاهدة الأجزاء التي لا تزال لديها مسار إلى الأرض.",
         "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.": "الخصم يقطع في مكان آخر. يمكن للقطع بالقرب من القاعدة إزالة عدة فروع ، في حين أن الورقة قد تزيل نفسها فقط.",
-        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "قطع مرة أخرى من موقف أصغر. عد الفروع التي سوف تقع بشكل غير مباشر قبل اختيار واحد."
+        "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.": "قطع مرة أخرى من موقف أصغر. عد الفروع التي سوف تقع بشكل غير مباشر قبل اختيار واحد.",
+        "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win.": "اقطع الغصن 8. لن يبقى للخصم أي رد قانوني. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "title": "هاكنبوش (الأخضر)",
@@ -2945,22 +2952,98 @@
         "text": "Cut the final branch. When a cut disconnects other branches from the ground, they disappear too."
       },
       {
-        "text": "Cut a branch in the garden and watch which parts still have a path to the ground.",
         "move": {
           "edge": 0
-        }
+        },
+        "text": "Cut a branch in the garden and watch which parts still have a path to the ground."
       },
       {
-        "text": "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself.",
         "move": {
           "edge": 25
+        },
+        "text": "The opponent cuts elsewhere. A cut near the base can remove several branches, while a leaf may remove only itself."
+      },
+      {
+        "move": {
+          "edge": 1
+        },
+        "text": "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one."
+      },
+      {
+        "move": {
+          "edge": 10
         }
       },
       {
-        "text": "Cut again from the smaller position. Count the branches that will fall indirectly before choosing one.",
         "move": {
-          "edge": 1
+          "edge": 12
         }
+      },
+      {
+        "move": {
+          "edge": 3
+        }
+      },
+      {
+        "move": {
+          "edge": 8
+        }
+      },
+      {
+        "move": {
+          "edge": 19
+        }
+      },
+      {
+        "move": {
+          "edge": 5
+        }
+      },
+      {
+        "move": {
+          "edge": 6
+        }
+      },
+      {
+        "move": {
+          "edge": 9
+        }
+      },
+      {
+        "move": {
+          "edge": 17
+        }
+      },
+      {
+        "move": {
+          "edge": 21
+        }
+      },
+      {
+        "move": {
+          "edge": 18
+        }
+      },
+      {
+        "move": {
+          "edge": 22
+        }
+      },
+      {
+        "move": {
+          "edge": 15
+        }
+      },
+      {
+        "move": {
+          "edge": 24
+        }
+      },
+      {
+        "move": {
+          "edge": 7
+        },
+        "text": "Cut branch 8. The opponent will have no legal reply. This move will give P2 the win."
       }
     ]
   }

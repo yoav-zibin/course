@@ -3726,8 +3726,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "أكّد الإعداد. اختر الإعداد الأساسي بحيث يركز المثال الأول على بلاط الشعاب المرجانية.",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "أبحر. ابدأوا الرحلة، السوق الآن يُظهر أي البلاطات يمكن أن تؤخذ",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "اختر قطعة شعاب · ✦ | ●. خذ بلاط من السوق لإضافة إلى الشعاب المرجانية الخاصة بك.",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "ضع قطعة الشعاب → · 4, 2 · حواف متطابقة 1. ضعها مقابل الشعاب المرجانية الموجودة. اتجاهها مهم لكيفية اتصال الموائل.",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "اجمع العينات · 15 ?. ارسم من الحافة المتاحة لحل الموضع قبل اختيار البلاط التالي."
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "وجّه القطعة ← → ضع قطعة الشعاب ← · 2, 4 · حواف متطابقة 0. وضع آخر بلاط الشعاب المرجانية سوف يكمل المسح ويؤدي إلى التسجيل النهائي. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "choose": "قارن العينات",
@@ -3779,8 +3778,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Aufbau bestätigen. Wählen Sie die Grundeinstellung, so dass das erste Beispiel konzentriert sich auf die Rifffliesen.",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Ablegen. Starten Sie die Expedition. Der Markt zeigt nun, welche Fliesen genommen werden können.",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Riffteil wählen · ✦ | ●. Nehmen Sie eine Fliese vom Markt, um Ihr eigenes Riff hinzuzufügen.",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Riffteil legen → · 4, 2 · Passende Kanten 1. Stellen Sie es an das vorhandene Riff. Seine Ausrichtung ist wichtig, wie Lebensräume sich verbinden.",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Proben sammeln · 15 ?. Ziehen Sie von der verfügbaren Kante, um die Platzierung zu lösen, bevor die nächste Kachel gewählt wird."
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "Plättchen ausrichten ← → Riffteil legen ← · 2, 4 · Passende Kanten 0. Die letzte Rifffliese wird die Umfrage abschließen und die Endwertung auslösen. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "choose": "Proben vergleichen",
@@ -3832,8 +3830,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Confirmar preparación. Elija la configuración básica para que el primer ejemplo se centre en las baldosas de arrecife.",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Zarpar. El mercado muestra ahora qué azulejos se pueden tomar.",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Elige arrecife · ✦ | ●. Tome una baldosa del mercado para añadir a su propio arrecife.",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Coloca la ficha → · 4, 2 · Bordes iguales 1. Coloque contra el arrecife existente. Su orientación importa para la forma de conectar los hábitats.",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Recoge muestras · 15 ?. Dibuja desde el borde disponible para resolver la colocación antes de que se elija la siguiente ficha."
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "Orientar la ficha ← → Coloca la ficha ← · 2, 4 · Bordes iguales 0. Colocar la última baldosa del arrecife completará el estudio y desencadenará la puntuación final. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "choose": "Compara muestras",
@@ -3885,8 +3882,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Confirmer la préparation. Choisissez la configuration de base pour que le premier exemple se concentre sur les carreaux de récif.",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Appareiller. Commencez l'expédition. Le marché montre maintenant quelles tuiles peuvent être prises.",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Choisir une tuile · ✦ | ●. Prenez une tuile du marché pour ajouter à votre propre récif.",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Poser la tuile → · 4, 2 · Bords identiques 1. Placez-le contre le récif existant. Son orientation est importante pour la façon dont les habitats se connectent.",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Prélever · 15 ?. Dessinez à partir du bord disponible pour résoudre le placement avant que la prochaine tuile soit choisie."
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "Orienter la tuile ← → Poser la tuile ← · 2, 4 · Bords identiques 0. Le placement de la dernière tuile de récif complétera le relevé et déclenchera la notation finale. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "choose": "Comparer",
@@ -3938,8 +3934,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "सेटअप की पुष्टि करें. मूल सेटअप चुनें ताकि पहले उदाहरण को जलके टाइल पर केंद्रित करता हो.",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "रवाना हों. अभियान शुरू करें. बाजार अब दिखाता है कि टाइलों को कैसे लिया जा सकता है.",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "चट्टान चुनें · ✦ | ●. बाजार से एक टाइल ले लो अपने खुद के जलल में जोड़ने के लिए.",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "चट्टान रखें → · 4, 2 · मेल खाते किनारे 1. यह मौजूदा जल - शैलों के विरुद्ध रखें ।",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "नमूने लें · 15 ?. अगले टाइल को चयनित होने से पहले स्थान की स्थिति को सुलझाने के लिए उपलब्ध किनारा से खींचें."
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "टाइल की दिशा चुनें ← → चट्टान रखें ← · 2, 4 · मेल खाते किनारे 0. पिछले जल - शैल टाइल को रखना सर्वेक्षण पूरा करेगा और अंतिम पैमाने पर स्केल शुरू करेगा । इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "choose": "नमूने मिलाएँ",
@@ -3991,8 +3986,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Confirmar preparação. Escolha a configuração básica para que o primeiro exemplo se concentre nas telhas do recife.",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Partir. Comece a expedição. O mercado mostra agora quais as peças que podem ser tomadas.",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Escolha recife · ✦ | ●. Pegue uma telha do mercado para adicionar ao seu próprio recife.",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Coloque a peça → · 4, 2 · Bordas iguais 1. Coloque-o contra o recife existente. Sua orientação importa para como os habitats se conectam.",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Colete amostras · 15 ?. Desce da borda disponível para resolver a colocação antes de escolher a próxima telha."
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "Orientar a peça ← → Coloque a peça ← · 2, 4 · Bordas iguais 0. Colocar o último telhado do recife vai completar o levantamento e desencadear a pontuação final. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "choose": "Compare amostras",
@@ -4044,8 +4038,7 @@
         "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "确认设置. 选择基本设置, 所以第一个示例将关注礁石砖 。",
         "Set sail. Start the expedition. The market now shows which tiles can be taken.": "出航. 开始探险 市场现在显示哪些瓷砖可以被拿走",
         "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "选择礁区板块 · ✦ | ●. 市场里拿一块瓷砖 来添加你的珊瑚礁",
-        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "放置板块 → · 4, 2 · 相配的边数 1. 将它置于现有的珊瑚礁之上, 其方向关系到生境的连接。",
-        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "采集样本 · 15 ?. 从可用边边上绘制, 以在选择下一个牌之前解决位置 。"
+        "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win.": "调整地块方向 ← → 放置板块 ← · 2, 4 · 相配的边数 0. 最后一个礁石砖的铺设 将完成勘测 并触发最后的评分 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "choose": "比较样本",
@@ -4093,28 +4086,27 @@
         "text": "Build a reef whose connected habitats and discoveries score well at the end."
       },
       {
-        "text": "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.",
         "move": {
           "type": "configure",
           "thirst": false,
           "first": 0
-        }
+        },
+        "text": "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles."
       },
       {
-        "text": "Set sail. Start the expedition. The market now shows which tiles can be taken.",
         "move": {
           "type": "start"
-        }
+        },
+        "text": "Set sail. Start the expedition. The market now shows which tiles can be taken."
       },
       {
-        "text": "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.",
         "move": {
           "type": "take",
           "tile": 17
-        }
+        },
+        "text": "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef."
       },
       {
-        "text": "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.",
         "move": {
           "type": "place",
           "x": 1,
@@ -4123,7 +4115,6 @@
         }
       },
       {
-        "text": "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.",
         "move": {
           "type": "draw",
           "edge": 0,
@@ -4131,6 +4122,198 @@
             14
           ]
         }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 2
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 1,
+          "y": -1,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 22
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 1,
+          "y": -3,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 18
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 3,
+          "y": 0,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 25
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 1,
+          "y": 1,
+          "dir": 2
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 16
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 2,
+          "y": 1,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 8
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 0,
+          "y": 2,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 6
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 0,
+          "y": -1,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 4
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 3,
+          "y": -1,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 1
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": -1,
+          "y": -1,
+          "dir": 1
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 21
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 2,
+          "y": -3,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 12
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": -2,
+          "y": -1,
+          "dir": 3
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "edge": 0,
+          "slots": [
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 7
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": 4,
+          "y": -1,
+          "dir": 0
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "tile": 3
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "x": -3,
+          "y": -1,
+          "dir": 2
+        },
+        "text": "Point the tile ← → Place reef tile ← · 2, 4 · Matching edges 0. Placing the last reef tile will complete the survey and trigger final scoring. This move will give P1 the win."
       }
     ]
   }

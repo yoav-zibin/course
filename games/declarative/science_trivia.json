@@ -1772,7 +1772,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "يواجه كل لاعب 8 أسئلة؛ وأعلى نتيجة تفوز، والتعادل على القمة تعادل.",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "اللاعب 1 · “206”. هيكل عظمي بشري بالغ لديه 206 عظمة. إدخال الرقم يكسب عشر نقاط لهذا السؤال. P1: إجابة صحيحة (+10).",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "اللاعب 2 · “Photosynthesis”. التمثيل الضوئي أسماء العملية يسأل السؤال عن. إجابة صحيحة السلف الاختبار وعشرات لاعب الحالي. P2: إجابة صحيحة (+10).",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "اللاعب 1 · “Nocturnal”. تُقيّم الإجابات بتساهل: لا تهم حالة الأحرف ولا علامات الترقيم ولا الفروق الصغيرة في الصياغة، وتُقبل الإجابات البديلة الشائعة. النتيجة 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "اللاعب 1 · “Nocturnal”. تُقيّم الإجابات بتساهل: لا تهم حالة الأحرف ولا علامات الترقيم ولا الفروق الصغيرة في الصياغة، وتُقبل الإجابات البديلة الشائعة. النتيجة 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "الإجابة التلميذ. سوف المجموعين النهائيين المباراة في 50 نقطة. وسوف تنتهي اللعبة في التعادل."
       },
       "client_strings": {
         "draw": "تنتهي المسابقة بالتعادل.",
@@ -1808,7 +1809,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "Jeder Spieler bekommt 8 Fragen; die höchste Punktzahl gewinnt, und Gleichstand an der Spitze ist ein Unentschieden.",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "Spieler 1 · “206”. Ein erwachsenes menschliches Skelett hat 206 Knochen. Die Eingabe der Zahl verdient zehn Punkte für diese Frage. P1: richtig (+10).",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "Spieler 2 · “Photosynthesis”. Photosynthese nennt den Prozess, den die Frage stellt. Eine richtige Antwort bringt das Quiz voran und punktet für den aktuellen Spieler. P2: richtig (+10).",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Spieler 1 · “Nocturnal”. Antworten werden großzügig bewertet: Großschreibung, Satzzeichen und kleine Formulierungsunterschiede zählen nicht, und übliche Alternativantworten gelten. Punktestand 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Spieler 1 · “Nocturnal”. Antworten werden großzügig bewertet: Großschreibung, Satzzeichen und kleine Formulierungsunterschiede zählen nicht, und übliche Alternativantworten gelten. Punktestand 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "Antwort Schüler. Die beiden letzten Gesamtwerte werden mit 50 Punkten übereinstimmen. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "draw": "Das Quiz endet unentschieden.",
@@ -1844,7 +1846,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "Cada jugador afronta 8 preguntas; gana la puntuación más alta y un empate en el primer puesto es un empate.",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "Jugador 1 · “206”. Un esqueleto humano adulto tiene 206 huesos. Al entrar en el número gana diez puntos para esta pregunta. P1: correcto (+10).",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "Jugador 2 · “Photosynthesis”. La fotosíntesis nombra el proceso sobre el que se hace la pregunta. Una respuesta correcta avanza el cuestionario y las puntuaciones para el jugador actual. P2: correcto (+10).",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Jugador 1 · “Nocturnal”. Las respuestas se juzgan con flexibilidad: las mayúsculas, la puntuación y pequeñas diferencias de redacción no importan, y las respuestas alternativas habituales cuentan. Puntuación 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Jugador 1 · “Nocturnal”. Las respuestas se juzgan con flexibilidad: las mayúsculas, la puntuación y pequeñas diferencias de redacción no importan, y las respuestas alternativas habituales cuentan. Puntuación 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "Respuesta Pupila. Los dos totales finales coinciden en 50 puntos. El juego terminará en un empate."
       },
       "client_strings": {
         "draw": "El concurso termina en empate.",
@@ -1880,7 +1883,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "Chaque joueur affronte 8 questions ; le meilleur score gagne, et une égalité en tête est un match nul.",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "Joueur 1 · “206”. Un squelette humain adulte a 206 os. L'entrée du nombre gagne dix points pour cette question. P1 : correct (+10).",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "Joueur 2 · “Photosynthesis”. La photosynthèse donne le nom du processus sur lequel la question se pose. Une réponse correcte avance le quiz et les scores pour le joueur actuel. P2 : correct (+10).",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Joueur 1 · “Nocturnal”. Les réponses sont jugées avec souplesse : la casse, la ponctuation et les petites différences de formulation ne comptent pas, et les réponses alternatives courantes sont acceptées. Score 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Joueur 1 · “Nocturnal”. Les réponses sont jugées avec souplesse : la casse, la ponctuation et les petites différences de formulation ne comptent pas, et les réponses alternatives courantes sont acceptées. Score 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "Réponse Elève. Les deux derniers totaux se matérialisent à 50 points. Le match se terminera par un tirage au sort."
       },
       "client_strings": {
         "draw": "Le quiz se termine à égalité.",
@@ -1916,7 +1920,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "हर खिलाड़ी को 8 सवाल मिलते हैं; सबसे ज़्यादा स्कोर जीतता है, और शीर्ष पर बराबरी ड्रॉ होती है।",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "खिलाड़ी 1 · “206”. एक वयस्क मानव स्केल में २०६ हड्डियाँ हैं । P1: सही (+10).",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "खिलाड़ी 2 · “Photosynthesis”. फोटोइनसन्स इस सवाल के बारे में पूछ रहे हैं. सही उत्तर वर्तमान खिलाड़ी के लिए प्रश्न तथा अंक को बढ़ावा देता है. P2: सही (+10).",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "खिलाड़ी 1 · “Nocturnal”. जवाब नरमी से जाँचे जाते हैं: बड़े-छोटे अक्षर, विराम चिह्न और छोटी शब्दावली के अंतर मायने नहीं रखते, और आम वैकल्पिक जवाब भी चलते हैं। स्कोर 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "खिलाड़ी 1 · “Nocturnal”. जवाब नरमी से जाँचे जाते हैं: बड़े-छोटे अक्षर, विराम चिह्न और छोटी शब्दावली के अंतर मायने नहीं रखते, और आम वैकल्पिक जवाब भी चलते हैं। स्कोर 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "उत्तर पुत्तिप. दो अंतिम कुल 50 बिन्दुओं पर मैच करेंगे. खेल खत्म हो जाएगा."
       },
       "client_strings": {
         "draw": "क्विज़ बराबरी पर खत्म हुआ।",
@@ -1952,7 +1957,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "Cada jogador enfrenta 8 perguntas; a maior pontuação vence, e um empate na liderança é um empate.",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "Jogador 1 · “206”. Um esqueleto humano adulto tem 206 ossos. Entrar o número ganha dez pontos para esta pergunta. P1: certo (+10).",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "Jogador 2 · “Photosynthesis”. A fotossíntese nomeia o processo que a pergunta faz. Uma resposta correta avança o questionário e os escores para o jogador atual. P2: certo (+10).",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Jogador 1 · “Nocturnal”. As respostas são julgadas com flexibilidade: maiúsculas, pontuação e pequenas diferenças de redação não importam, e respostas alternativas comuns contam. Pontuação 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "Jogador 1 · “Nocturnal”. As respostas são julgadas com flexibilidade: maiúsculas, pontuação e pequenas diferenças de redação não importam, e respostas alternativas comuns contam. Pontuação 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "Responder Pupilo. Os dois totais finais vão coincidir em 50 pontos. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "draw": "O quiz termina empatado.",
@@ -1988,7 +1994,8 @@
         "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw.": "每位玩家共答 8 道题；最高分获胜，第一名并列则为平局。",
         "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).": "玩家 1 · “206”. 成人骨骼有206具骨头 输入数字就赚了十个百分点 P1：正确（+10）.",
         "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).": "玩家 2 · “Photosynthesis”. 光合作用来命名问题询问的过程。 正确答案会预告当前玩家的测验和分数 。 P2：正确（+10）.",
-        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "玩家 1 · “Nocturnal”. 评判很宽容：大小写、标点和细微措辞差异都不影响，常见的其他正确答案也算对。 得分 20 · 10."
+        "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.": "玩家 1 · “Nocturnal”. 评判很宽容：大小写、标点和细微措辞差异都不影响，常见的其他正确答案也算对。 得分 20 · 10.",
+        "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw.": "回答学生。 最终两个总数将在50点匹配。 游戏将结束一个平局 。"
       },
       "client_strings": {
         "draw": "问答以平局结束。",
@@ -2021,22 +2028,88 @@
         "text": "Each player faces 8 questions; the highest score wins, and a tie for first place is a draw."
       },
       {
-        "text": "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10).",
         "move": {
           "answer": "206"
-        }
+        },
+        "text": "Player 1 · “206”. An adult human skeleton has 206 bones. Entering the number earns ten points for this question. P1: correct (+10)."
       },
       {
-        "text": "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10).",
         "move": {
           "answer": "Photosynthesis"
+        },
+        "text": "Player 2 · “Photosynthesis”. Photosynthesis names the process the question asks about. A correct answer advances the quiz and scores for the current player. P2: correct (+10)."
+      },
+      {
+        "move": {
+          "answer": "Nocturnal"
+        },
+        "text": "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10."
+      },
+      {
+        "move": {
+          "answer": "32"
         }
       },
       {
-        "text": "Player 1 · “Nocturnal”. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. Score 20 · 10.",
         "move": {
-          "answer": "Nocturnal"
+          "answer": "Ice"
         }
+      },
+      {
+        "move": {
+          "answer": "H2O"
+        }
+      },
+      {
+        "move": {
+          "answer": "NaCl"
+        }
+      },
+      {
+        "move": {
+          "answer": "Carnivore"
+        }
+      },
+      {
+        "move": {
+          "answer": "Steel"
+        }
+      },
+      {
+        "move": {
+          "answer": "Leaves"
+        }
+      },
+      {
+        "move": {
+          "answer": "32"
+        }
+      },
+      {
+        "move": {
+          "answer": "Sun"
+        }
+      },
+      {
+        "move": {
+          "answer": "Gravity"
+        }
+      },
+      {
+        "move": {
+          "answer": "Jupiter"
+        }
+      },
+      {
+        "move": {
+          "answer": "Biology"
+        }
+      },
+      {
+        "move": {
+          "answer": "Pupil"
+        },
+        "text": "Answer Pupil. The two final totals will match at 50 points. The game will end in a draw."
       }
     ]
   }

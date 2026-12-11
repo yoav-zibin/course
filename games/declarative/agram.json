@@ -2509,7 +2509,8 @@
         "Win the sixth and last trick to win the game.": "Gana la sexta y última baza para ganar la partida.",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Jugador 1 · Jugar 5♠. Liderar una pala baja. Ganar este truco es opcional, por lo que el as de los clubes puede permanecer en la mano para más tarde.",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Jugador 2 · Jugar 4♦. No hay nada que hacer. Descartar un diamante bajo ahorra una carta más fuerte, pero no puede ganar este truco. P1 ganó con 5♠.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Jugador 1 · Jugar 5♦. La carta más alta del palo de salida gana la baza, y quien la gana abre la siguiente."
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Jugador 1 · Jugar 5♦. La carta más alta del palo de salida gana la baza, y quien la gana abre la siguiente.",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "Juega el diez de tréboles para terminar el sexto truco. En Agram, ganar ese último truco decide la mano. Jugador 1 ganará."
       },
       "client_strings": {
         "agram_empty": "Sin cartas en la mesa",
@@ -2552,7 +2553,8 @@
         "Win the sixth and last trick to win the game.": "Remportez le sixième et dernier pli pour gagner la partie.",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Joueur 1 · Jouer 5♠. Menez une petite pique. Gagner ce tour est facultatif, de sorte que l'as des clubs peut rester en main pour plus tard.",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Joueur 2 · Jouer 4♦. Il n'y a pas de pique à suivre avec. Jeter un diamant faible sauve une carte plus forte, mais ne peut pas gagner ce tour. P1 a remporté le pli avec 5♠.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Joueur 1 · Jouer 5♦. La carte la plus forte de la couleur entamée remporte le pli, et le gagnant entame le pli suivant."
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Joueur 1 · Jouer 5♦. La carte la plus forte de la couleur entamée remporte le pli, et le gagnant entame le pli suivant.",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "Jouez le dix des clubs pour terminer le sixième tour. En Agram, gagner ce dernier tour décide la main. Le joueur 1 va gagner."
       },
       "client_strings": {
         "agram_empty": "Aucune carte jouée",
@@ -2595,7 +2597,8 @@
         "Win the sixth and last trick to win the game.": "Gewinne den sechsten und letzten Stich, um das Spiel zu gewinnen.",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Spieler 1 · 5♠ spielen. Führen Sie eine niedrige Spaten. Gewinnen Sie diesen Trick ist optional, so dass das Ass der Vereine in der Hand für später bleiben kann.",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Spieler 2 · 4♦ spielen. Es gibt keinen Spaten, mit dem man folgen kann. Ein niedriger Diamant zu verwerfen spart eine stärkere Karte, kann diesen Stich aber nicht gewinnen. P1 gewann mit 5♠.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Spieler 1 · 5♦ spielen. Die höchste Karte der angespielten Farbe gewinnt den Stich, und der Gewinner spielt zum nächsten Stich an."
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Spieler 1 · 5♦ spielen. Die höchste Karte der angespielten Farbe gewinnt den Stich, und der Gewinner spielt zum nächsten Stich an.",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "Spielen Sie die zehn Clubs, um den sechsten Stich zu beenden. In Agram, den letzten Stich zu gewinnen, entscheidet die Hand. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "agram_empty": "Noch keine Karte gespielt",
@@ -2638,7 +2641,8 @@
         "Win the sixth and last trick to win the game.": "Ganhe a sexta e última vaza para vencer o jogo.",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Jogador 1 · Jogar 5♠. Leve uma espada baixa. Ganhar este truque é opcional, para que o ás de clubes possa ficar na mão para mais tarde.",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Jogador 2 · Jogar 4♦. Não há nenhuma espada para seguir. Descartar um diamante baixo salva um cartão mais forte, mas não pode ganhar este truque. P1 ganhou com 5♠.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Jogador 1 · Jogar 5♦. A carta mais alta do naipe de saída ganha a vaza, e o vencedor sai para a próxima."
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Jogador 1 · Jogar 5♦. A carta mais alta do naipe de saída ganha a vaza, e o vencedor sai para a próxima.",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "Jogue o dez de clubes para terminar o sexto truque. Em Agram, ganhar aquele último truque decide a mão. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "agram_empty": "Nenhuma carta na mesa",
@@ -2681,7 +2685,8 @@
         "Win the sixth and last trick to win the game.": "赢下第六墩、也是最后一墩，即可赢得比赛。",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "玩家 1 · 打出 5♠. 领导一个低级的阵营。 赢得这个把戏是可选的, 所以俱乐部的A可以留手待会。",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "玩家 2 · 打出 4♦. 没有要跟随的拼盘。 丢弃低方块可以省下更强的牌, 但无法赢得这个把戏 。 P1 用 5♠ 赢下上一墩.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "玩家 1 · 打出 5♦. 领出花色中最大的牌赢得这一墩，赢家领出下一墩。"
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "玩家 1 · 打出 5♦. 领出花色中最大的牌赢得这一墩，赢家领出下一墩。",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "玩梅花 10 来完成第六个魔术。 在 Agram 中, 赢最后的魔术决定了手。 玩家 1 将赢 。"
       },
       "client_strings": {
         "agram_empty": "尚未出牌",
@@ -2724,7 +2729,8 @@
         "Win the sixth and last trick to win the game.": "छठी और अंतिम बाज़ी जीतकर खेल जीतें।",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "खिलाड़ी 1 · 5♠ खेलें. कम स्पैड ले जाओ. इस चाल को सहज है, इसलिए क्लब का इक्का बाद में रह सकता है.",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "खिलाड़ी 2 · 4♦ खेलें. हीरे को एक मज़बूत कार्ड को फेंकना, लेकिन यह चाल जीत नहीं सकती । P1 ने 5♠ से चाल जीती.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "खिलाड़ी 1 · 5♦ खेलें. खेले गए रंग का सबसे बड़ा पत्ता बाज़ी जीतता है, और विजेता अगली बाज़ी की शुरुआत करता है।"
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "खिलाड़ी 1 · 5♦ खेलें. खेले गए रंग का सबसे बड़ा पत्ता बाज़ी जीतता है, और विजेता अगली बाज़ी की शुरुआत करता है।",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "छठी चाल पूरा करने के लिये चिड़ी का दहला खेले. एकग्राम में, जीत जो कि अंतिम चाल का निर्णय करता है. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "agram_empty": "अभी कोई पत्ता नहीं खेला गया",
@@ -2767,7 +2773,8 @@
         "Win the sixth and last trick to win the game.": "اربح الجولة السادسة والأخيرة لتفوز باللعبة.",
         "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "اللاعب 1 · العب 5♠. يؤدي إلى باسد منخفضة. الفوز بهذه الخدعة اختياري ، لذلك يمكن أن تبقى أس الأندية في متناول اليد في وقت لاحق.",
         "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "اللاعب 2 · العب 4♦. لا يوجد باسد لمتابعة مع. التخلص من الماس منخفضة يحفظ بطاقة أقوى، ولكن لا يمكن الفوز هذه الخدعة. فاز P1 بالورقة 5♠.",
-        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "اللاعب 1 · العب 5♦. أعلى بطاقة من النوع الذي بدأت به الجولة تربحها، والفائز يبدأ الجولة التالية."
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "اللاعب 1 · العب 5♦. أعلى بطاقة من النوع الذي بدأت به الجولة تربحها، والفائز يبدأ الجولة التالية.",
+        "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win.": "لعب عشرة من الأندية لإنهاء خدعة السادسة. في أجرام, الفوز أن خدعة الماضي يقرر اليد. لاعب 1 سيفوز."
       },
       "client_strings": {
         "agram_empty": "لم تُلعب أي ورقة",
@@ -2804,22 +2811,68 @@
         "text": "Win the sixth and last trick to win the game."
       },
       {
-        "text": "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.",
         "move": {
           "card": "5S"
-        }
+        },
+        "text": "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later."
       },
       {
-        "text": "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.",
         "move": {
           "card": "4D"
+        },
+        "text": "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠."
+      },
+      {
+        "move": {
+          "card": "5D"
+        },
+        "text": "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick."
+      },
+      {
+        "move": {
+          "card": "7D"
         }
       },
       {
-        "text": "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.",
         "move": {
-          "card": "5D"
+          "card": "4C"
         }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        },
+        "text": "Play the ten of clubs to finish the sixth trick. In Agram, winning that last trick decides the hand. Player 1 will win."
       }
     ]
   }

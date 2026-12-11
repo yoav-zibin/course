@@ -4313,7 +4313,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "El clásico juego italiano de comparación para dos jugadores: pide cartas hasta acercarte a 7½ sin pasarte, supera el total de la banca y gana más rondas de seis.",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Jugador 2 · Robar carta. Dibuja para acercarte a siete y medio. Las cartas de cara cuentan sólo la mitad, por lo que el número de cartas por sí solas no indica lo seguro que es esto.",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Jugador 2 · Robar carta. Dibuja de nuevo si el total actual deja espacio. Ir más de siete y medio pierde inmediatamente.",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Jugador 2 · Plantarse. Quédate para mantener este total en lugar de arriesgarte a reventar en otra tarjeta."
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Jugador 2 · Plantarse. Quédate para mantener este total en lugar de arriesgarte a reventar en otra tarjeta.",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "Toma la carta extra. Después de la última mano, ninguno de los jugadores liderará el partido. El juego terminará en un sorteo."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4389,7 +4390,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "Le classique jeu de comparaison italien pour deux joueurs : tirez des cartes pour approcher 7½ sans dépasser, battez le total de la banque et remportez plus de manches sur six.",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Joueur 2 · Piocher. Dessinez pour vous rapprocher de sept et demi. Les cartes faciales ne comptent que la moitié, donc le nombre de cartes à lui seul ne dit pas à quel point c'est sûr.",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Joueur 2 · Piocher. Retirez si le total actuel laisse de la place. Aller plus de sept et demi perd immédiatement.",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Joueur 2 · Rester. Tenez-vous à garder ce total plutôt que de risquer de se faire sauter sur une autre carte."
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Joueur 2 · Rester. Tenez-vous à garder ce total plutôt que de risquer de se faire sauter sur une autre carte.",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "Prenez la carte supplémentaire. Après la dernière main, aucun joueur ne mènera le match. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4465,7 +4467,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "Das klassische italienische Vergleichsspiel für zwei Spieler: Ziehe Karten, um 7½ so nahe wie möglich zu kommen, ohne dich zu überkaufen, schlage das Total der Bank und gewinne mehr von sechs Runden.",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Spieler 2 · Karte ziehen. Ziehen Sie, um näher an siebeneinhalb. Gesichtskarten zählen nur eine Hälfte, so dass die Anzahl der Karten allein nicht sagen, wie sicher dies ist.",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Spieler 2 · Karte ziehen. Ziehen Sie wieder, wenn die aktuelle Summe Raum verlässt. Gehen über siebeneinhalb verliert sofort.",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Spieler 2 · Stehen. Stehen Sie auf, um diese Summe zu halten, anstatt Gefahr, auf einer anderen Karte zu brechen."
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Spieler 2 · Stehen. Stehen Sie auf, um diese Summe zu halten, anstatt Gefahr, auf einer anderen Karte zu brechen.",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "Nehmen Sie die Extrakarte. Nach der letzten Hand führt kein Spieler das Spiel. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4541,7 +4544,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "O clássico jogo italiano de comparação para dois jogadores: peça cartas para chegar o mais perto possível de 7½ sem estourar, supere o total da banca e vença mais rodadas em seis.",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Jogador 2 · Comprar carta. Desenhar para se aproximar de sete e meio. Cartões de rosto conta apenas metade, por isso o número de cartas sozinho não diz quão seguro isso é.",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Jogador 2 · Comprar carta. Desenhar novamente se o total atual deixa espaço. Ir mais de sete e meio perde imediatamente.",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Jogador 2 · Parar. Aguenta-te para manter este total em vez de arriscar a quebrar em outro cartão."
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Jogador 2 · Parar. Aguenta-te para manter este total em vez de arriscar a quebrar em outro cartão.",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "Depois da última mão nenhum jogador vai liderar a partida. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4617,7 +4621,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "经典的意大利双人比点游戏：抽牌尽量接近 7½ 而不爆牌，击败庄家的总点数，在六个回合中赢得更多回合。",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "玩家 2 · 抽牌. 绘制以接近 7 个半。 脸牌只算半张, 所以单是卡片数无法说明它有多安全 。",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "玩家 2 · 抽牌. 如果当前全部离开房间, 将再次绘制。 超过 7 个半会立即丢失 。",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "玩家 2 · 停牌. 保持这个总数 而不是冒着 撞坏另一张卡的风险"
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "玩家 2 · 停牌. 保持这个总数 而不是冒着 撞坏另一张卡的风险",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "另拿一张牌。 在最后一只手之后, 玩家不会领导比赛。 游戏将以抽奖结束 。"
       },
       "client_strings": {
         "title": "七点半",
@@ -4693,7 +4698,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "दो खिलाड़ियों के लिए क्लासिक इतालवी तुलना खेल: बस्ट हुए बिना 7½ के जितना हो सके करीब पहुँचने के लिए पत्ते लें, बैंकर के कुल को हराएँ और छह में से अधिक राउंड जीतें।",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "खिलाड़ी 2 · पत्ता लें. करीब 7 से आधा तक पहुँचने के लिए चित्र का इस्तेमाल कीजिए ।",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "खिलाड़ी 2 · पत्ता लें. दोबारा बनाएँ यदि मौज़ूदा कुल मेसेज कमरे में हों. सात से अधिक सौ से अधिक हारे.",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "खिलाड़ी 2 · रुकें. इस कुल को बनाए रखने के बजाय एक अन्य कार्ड पर बस चलाने का जोखिम उठाने के बजाय खड़े रहो."
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "खिलाड़ी 2 · रुकें. इस कुल को बनाए रखने के बजाय एक अन्य कार्ड पर बस चलाने का जोखिम उठाने के बजाय खड़े रहो.",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "अतिरिक्त कार्ड ले लो. अंतिम हाथ के पश्चात वह खेल जो मैच करेगा. यह खेल ड्रा करने में खत्म हो जाएगा."
       },
       "client_strings": {
         "title": "सेटे ए मेज़ो",
@@ -4769,7 +4775,8 @@
         "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "لعبة المقارنة الإيطالية الكلاسيكية للاعبين: اسحب بطاقات لتقترب من 7½ قدر الإمكان دون تجاوزها، وتغلّب على مجموع الموزّع واربح جولات أكثر من ست.",
         "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "اللاعب 2 · اسحب ورقة. ارسم لتقترب من سبعة ونصف. البطاقات الوجهية لا تعد سوى نصف ، وبالتالي فإن عدد البطاقات وحده لا يوضح مدى أمان هذا.",
         "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "اللاعب 2 · اسحب ورقة. ارسم مرة أخرى إذا كان المجموع الحالي يترك مساحة. الذهاب أكثر من سبعة ونصف يفقد على الفور.",
-        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "اللاعب 2 · توقّف. الوقوف للحفاظ على هذا المجموع بدلا من خطر خرق على بطاقة أخرى."
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "اللاعب 2 · توقّف. الوقوف للحفاظ على هذا المجموع بدلا من خطر خرق على بطاقة أخرى.",
+        "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw.": "خذ البطاقة الإضافية. بعد اليد الأخيرة لن يقود أي لاعب المباراة. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "title": "سيتي إي ميزو",
@@ -4980,22 +4987,158 @@
         "text": "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds."
       },
       {
-        "text": "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.",
+        "move": {
+          "action": "hit"
+        },
+        "text": "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is."
+      },
+      {
+        "move": {
+          "action": "hit"
+        },
+        "text": "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately."
+      },
+      {
+        "move": {
+          "action": "stand"
+        },
+        "text": "Player 2 · Stand. Stand to keep this total rather than risk busting on another card."
+      },
+      {
         "move": {
           "action": "hit"
         }
       },
       {
-        "text": "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.",
         "move": {
           "action": "hit"
         }
       },
       {
-        "text": "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.",
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
         "move": {
           "action": "stand"
         }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "move": {
+          "action": "hit"
+        },
+        "text": "Take the extra card. After the last hand neither player will lead the match. The game will end in a draw."
       }
     ]
   }

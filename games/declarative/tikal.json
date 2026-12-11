@@ -1344,7 +1344,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "وضع اللاعب 1 وحدة في المنطقة 5. تجعل النجوم السيطرة على هذه المنطقة مجدية ولو بوحدة واحدة.",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "وضع اللاعب 2 وحدة في المنطقة 2. احتلال منطقة فارغة يمنح نجومها من دون مخاطرة القتال.",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "وضع اللاعب 1 وحدة في المنطقة 4. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع."
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "وضع اللاعب 1 وحدة في المنطقة 4. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع.",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "هاجم من المنطقة 2، نجوم 2، P2، وحدات 2 → هاجم المنطقة 5، نجوم 3، P1، وحدات 1. الهجوم الأخير سيفشل في تغيير السيطرة. القيمة النهائية للمناطق التي يحملها كل جانب ستقرر الفائز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1407,7 +1408,8 @@
         "How to play": "So wird gespielt",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "Spieler 1 setzte eine Einheit in Gebiet. Dank der Sterne lohnt es sich, diese Region schon mit einer einzigen Einheit zu halten.",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "Spieler 2 setzte eine Einheit in Gebiet. Eine leere Region bringt ihre Sterne ohne Kampfrisiko.",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Spieler 1 setzte eine Einheit in Gebiet. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion."
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Spieler 1 setzte eine Einheit in Gebiet. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion.",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "Von Gebiet 2 angreifen, 2 Sterne, P2, 2 Einheiten → Gebiet 5 angreifen, 3 Sterne, P1, 1 Einheiten. Der letzte Angriff wird die Kontrolle nicht ändern. Der Endwert der Regionen, die jede Seite hält, wird den Gewinner bestimmen. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1470,7 +1472,8 @@
         "How to play": "Cómo jugar",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "Jugador 1 colocó una unidad en la región. Las estrellas hacen que merezca la pena controlar esta región incluso con una sola unidad.",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "Jugador 2 colocó una unidad en la región. Ocupar una región vacía suma sus estrellas sin arriesgar una batalla.",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jugador 1 colocó una unidad en la región. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse."
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jugador 1 colocó una unidad en la región. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse.",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "Atacar desde región 2, 2 estrellas, P2, 2 unidades → Atacar región 5, 3 estrellas, P1, 1 unidades. El último ataque no cambiará el control. El valor final de las regiones que cada lado sostiene decidirá el ganador. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1533,7 +1536,8 @@
         "How to play": "Comment jouer",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "Joueur 1 a placé une unité en région 5. Les étoiles rendent cette région précieuse, même avec une seule unité.",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "Joueur 2 a placé une unité en région 2. Occuper une région vide rapporte ses étoiles sans risquer une bataille.",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Joueur 1 a placé une unité en région 4. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre."
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Joueur 1 a placé une unité en région 4. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre.",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "Attaquer depuis la région 2, 2 étoiles, P2, 2 unités → Attaquer la région 5, 3 étoiles, P1, 1 unités. La dernière attaque ne changera pas de contrôle. La valeur finale des régions de chaque côté décidera du gagnant. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1596,7 +1600,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "खिलाड़ी 1 ने क्षेत्र 5 में एक इकाई रखी।. सितारों की वजह से एक ही इकाई से भी इस क्षेत्र पर कब्ज़ा रखना फ़ायदेमंद है।",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "खिलाड़ी 2 ने क्षेत्र 2 में एक इकाई रखी।. खाली क्षेत्र पर कब्ज़ा करने से बिना लड़ाई के उसके सितारे मिलते हैं।",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "खिलाड़ी 1 ने क्षेत्र 4 में एक इकाई रखी।. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।"
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "खिलाड़ी 1 ने क्षेत्र 4 में एक इकाई रखी।. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "क्षेत्र 2 से हमला, 2 सितारे, P2, 2 इकाइयाँ → क्षेत्र 5 पर हमला, 3 सितारे, P1, 1 इकाइयाँ. हर तरफ के इलाकों का आखिरी मूल्य है विजेता का फैसला करना । इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1659,7 +1664,8 @@
         "How to play": "Como jogar",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "Jogador 1 colocou uma unidade na região. As estrelas fazem valer a pena controlar esta região mesmo com uma só unidade.",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "Jogador 2 colocou uma unidade na região. Ocupar uma região vazia rende suas estrelas sem arriscar uma batalha.",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jogador 1 colocou uma unidade na região. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir."
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jogador 1 colocou uma unidade na região. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir.",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "Atacar a partir da região 2, 2 estrelas, P2, 2 unidades → Atacar a região 5, 3 estrelas, P1, 1 unidades. O último ataque falhará em mudar o controle. O valor final das regiões que cada lado detém decidirá o vencedor. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1722,7 +1728,8 @@
         "How to play": "玩法",
         "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.": "玩家 1 在区域 5 部署了一个单位。 有了星星，即使只驻扎一个单位，控制这片地区也很划算。",
         "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.": "玩家 2 在区域 2 部署了一个单位。 占领无人区可以拿到星星，无须冒险交战。",
-        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "玩家 1 在区域 4 部署了一个单位。 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。"
+        "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "玩家 1 在区域 4 部署了一个单位。 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。",
+        "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win.": "从区域 2 进攻，2 颗星，P2，2 个单位 → 进攻区域 5，3 颗星，P1，1 个单位. 最后一次攻击将无法改变控制。 双方所持区域的最终价值将决定胜者。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1783,22 +1790,91 @@
         "text": "A simplified area-control version of Tikal: place units, attack neighbouring regions and hold the most valuable map."
       },
       {
-        "text": "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit.",
+        "move": {
+          "place": 4
+        },
+        "text": "Player 1 placed a unit in region 5. Stars make this region worth holding even with just one unit."
+      },
+      {
+        "move": {
+          "place": 1
+        },
+        "text": "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle."
+      },
+      {
+        "move": {
+          "place": 3
+        },
+        "text": "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding."
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
         "move": {
           "place": 4
         }
       },
       {
-        "text": "Player 2 placed a unit in region 2. Claiming an empty region adds its stars without risking a battle.",
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
         "move": {
           "place": 1
         }
       },
       {
-        "text": "Player 1 placed a unit in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.",
         "move": {
           "place": 3
         }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 4
+        },
+        "text": "Attack from region 2, 2 stars, P2, 2 units → Attack region 5, 3 stars, P1, 1 units. The last attack will fail to change control. The final value of the regions each side holds will decide the winner. This move will give P1 the win."
       }
     ]
   }

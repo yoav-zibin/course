@@ -4446,7 +4446,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "اللاعب 1 · 7. اختر كتلة بينما البرج سليم. سحب آمن يزيل كتلة، ولكن كتلة ضعيفة خفية ينهار البرج.",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "اللاعب 2 · 8. يمكن اختيار الكتل التي لا تزال موجودة فقط. تذكر أي البقع تمت إزالتها بالفعل.",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "اللاعب 1 · 6. وإلا تُزال القطعة ويلعب اللاعب التالي."
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "اللاعب 1 · 6. وإلا تُزال القطعة ويلعب اللاعب التالي.",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "اسحب الكتلة. سيسقط البرج عند دور اللاعب 1 ، تاركًا اللاعب 2 الفائز. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "blocks_title": "القطع: اسحب واحدة",
@@ -4484,7 +4485,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "Spieler 1 · 7. Wählen Sie einen Block, während der Turm intakt ist. Ein sicherer Zug entfernt einen Block, aber ein versteckter schwacher Block kollabiert den Turm.",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "Spieler 2 · 8. Es können nur noch vorhandene Blöcke ausgewählt werden. Denken Sie daran, welche Stellen bereits entfernt wurden.",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Spieler 1 · 6. Sonst wird der Klotz entfernt und der nächste Spieler ist dran."
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Spieler 1 · 6. Sonst wird der Klotz entfernt und der nächste Spieler ist dran.",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "Ziehen Sie den Block. Der Turm wird auf Spieler 1 s drehen fallen, so dass Spieler 2 der Gewinner. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "blocks_title": "Klötze: zieh einen",
@@ -4522,7 +4524,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "Jugador 1 · 7. Elija un bloque mientras la torre está intacta. Un tirón seguro quita un bloque, pero un bloque débil oculto colapsa la torre.",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "Jugador 2 · 8. Sólo se pueden elegir los bloques que todavía están en su lugar. Recuerde qué puntos ya han sido eliminados.",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Jugador 1 · 6. Si no, el bloque se retira y juega el siguiente."
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Jugador 1 · 6. Si no, el bloque se retira y juega el siguiente.",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "Tira del bloque. La torre caerá en el turno del jugador 1, dejando al jugador 2 el ganador. El jugador 2 ganará."
       },
       "client_strings": {
         "blocks_title": "Bloques: saca uno",
@@ -4560,7 +4563,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "Joueur 1 · 7. Choisissez un bloc pendant que la tour est intacte. Une traction sécuritaire enlève un bloc, mais un bloc faible caché effondre la tour.",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "Joueur 2 · 8. Seuls les blocs encore en place peuvent être choisis. Rappelez-vous quels spots ont déjà été supprimés.",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Joueur 1 · 6. Sinon le bloc est retiré et c'est au suivant."
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Joueur 1 · 6. Sinon le bloc est retiré et c'est au suivant.",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "Tirez sur le bloc. La tour tombera sur le tour du joueur 1 , laissant le joueur 2 le gagnant. Le joueur 2 gagnera."
       },
       "client_strings": {
         "blocks_title": "Blocs : retirez-en un",
@@ -4598,7 +4602,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "खिलाड़ी 1 · 7. गुम्मट के लिंब होने पर ब्लॉक चुनें. सुरक्षित खींचने पर एक बख्शिश हटाता है, परंतु एक छुपा हुआ कमजोर ब्लॉक अंब को समेटता है.",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "खिलाड़ी 2 · 8. सिर्फ जगह में पिण्डों को चुना जा सकता है. याद रखें कि कौन से स्पॉट पहले ही हटा दिए गए हैं.",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "खिलाड़ी 1 · 6. नहीं तो ब्लॉक हटा दिया जाता है और अगला खिलाड़ी खेलता है।"
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "खिलाड़ी 1 · 6. नहीं तो ब्लॉक हटा दिया जाता है और अगला खिलाड़ी खेलता है।",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "ब्लॉक खींचो. गुम्मट 1 खिलाड़ी की बारी पर गिरेगा, खिलाड़ी 2 विजेता को छोड़ देगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "blocks_title": "ब्लॉक: एक खींचें",
@@ -4636,7 +4641,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "Jogador 1 · 7. Escolha um bloco enquanto a torre está intacta. Uma puxa segura remove um bloco, mas um bloco fraco escondido colapsa a torre.",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "Jogador 2 · 8. Apenas blocos ainda no local podem ser escolhidos. Lembre- se quais pontos já foram removidos.",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Jogador 1 · 6. Caso contrário, o bloco é retirado e joga o seguinte."
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "Jogador 1 · 6. Caso contrário, o bloco é retirado e joga o seguinte.",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "Puxe o bloco. A torre vai cair no jogador 1 , deixando o jogador 2 o vencedor. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "blocks_title": "Blocos: retire um",
@@ -4674,7 +4680,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.": "玩家 1 · 7. 选择一个块块, 塔台完好无损。 安全拉动可以清除一个块, 但隐藏的弱块会使塔台崩溃 。",
         "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.": "玩家 2 · 8. 只有仍然处于位置的区块才能被选中。 记住哪些点已被删除 。",
-        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "玩家 1 · 6. 否则这块积木被移走，轮到下一位玩家。"
+        "Player 1 · 6. Otherwise the block is removed and the next player goes.": "玩家 1 · 6. 否则这块积木被移走，轮到下一位玩家。",
+        "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win.": "拉住街区。塔台将倒在玩家一号的轮廓上, 使玩家二号赢家。 玩家二号赢家将获胜。"
       },
       "client_strings": {
         "blocks_title": "积木：抽一块",
@@ -4708,22 +4715,73 @@
         "text": "Pull blocks from the tower one at a time; whoever pulls a weak block makes it fall and loses, everyone else wins."
       },
       {
-        "text": "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower.",
         "move": {
           "slot": 6
-        }
+        },
+        "text": "Player 1 · 7. Choose a block while the tower is intact. A safe pull removes a block, but a hidden weak block collapses the tower."
       },
       {
-        "text": "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed.",
         "move": {
           "slot": 7
+        },
+        "text": "Player 2 · 8. Only blocks still in place can be chosen. Remember which spots have already been removed."
+      },
+      {
+        "move": {
+          "slot": 5
+        },
+        "text": "Player 1 · 6. Otherwise the block is removed and the next player goes."
+      },
+      {
+        "move": {
+          "slot": 15
         }
       },
       {
-        "text": "Player 1 · 6. Otherwise the block is removed and the next player goes.",
         "move": {
-          "slot": 5
+          "slot": 21
         }
+      },
+      {
+        "move": {
+          "slot": 18
+        }
+      },
+      {
+        "move": {
+          "slot": 11
+        }
+      },
+      {
+        "move": {
+          "slot": 8
+        }
+      },
+      {
+        "move": {
+          "slot": 22
+        }
+      },
+      {
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "move": {
+          "slot": 13
+        }
+      },
+      {
+        "move": {
+          "slot": 4
+        }
+      },
+      {
+        "move": {
+          "slot": 12
+        },
+        "text": "Pull the block. The tower will fall on Player 1’s turn, leaving Player 2 the winner. Player 2 will win."
       }
     ]
   }

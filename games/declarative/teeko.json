@@ -1329,7 +1329,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "أربع في خط أفقي أو عمودي أو قطري، أو أركان مربع2×2 تفوز.",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "اللاعب 1 · ضع قطعة في B2. مكان بالقرب من المركز للحفاظ على عدة صفوف ومربعات صغيرة متاحة. يمكن الفوز Teeko مع أي نمط. في الاحتياط  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "اللاعب 2 · ضع قطعة في C2. خذ نقطة مجاورة للتدخل في تلك الأنماط أثناء البناء نحو خط خاص بك. في الاحتياط  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "اللاعب 1 · ضع قطعة في D2. بعد الثماني حرك قطعة لك إلى خانة فارغة مجاورة، قطريًا أيضًا."
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "اللاعب 1 · ضع قطعة في D2. بعد الثماني حرك قطعة لك إلى خانة فارغة مجاورة، قطريًا أيضًا.",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "حرك القطعة في الموضع. سوف يكمل التشكيل المطلوب المكون من أربع قطع قبل أن يتمكن اللاعب 2 من منعه. لاعب 1 سيفوز."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1366,7 +1367,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Vier in gerader Linie oder die vier Ecken eines2×2-Quadrats gewinnen.",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Spieler 1 · Auf B2 setzen. Platz in der Nähe der Mitte, um mehrere Reihen und kleine Quadrate zur Verfügung zu halten. Teeko kann mit beiden Muster gewonnen werden. Vorrat  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Spieler 2 · Auf C2 setzen. Nehmen Sie einen Nachbarpunkt, um mit diesen Mustern beim Bau in Richtung einer Linie von eigenen stören. Vorrat  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Spieler 1 · Auf D2 setzen. Danach einen eigenen Stein auf ein benachbartes freies Feld ziehen, auch diagonal."
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Spieler 1 · Auf D2 setzen. Danach einen eigenen Stein auf ein benachbartes freies Feld ziehen, auch diagonal.",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "Schieben Sie das Stück in Position. Es wird die erforderliche vierteilige Formation, bevor Spieler 2 kann es blockieren. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1403,7 +1405,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Gana con cuatro en línea horizontal, vertical o diagonal, o las cuatro esquinas de un cuadrado2×2.",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Jugador 1 · Colocar en B2. Colocar cerca del centro para mantener varias filas y pequeños cuadrados disponibles. Teeko se puede ganar con cualquiera de los patrones. En reserva  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Jugador 2 · Colocar en C2. Tome un punto vecino para interferir con esos patrones mientras se construye hacia una línea propia. En reserva  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Jugador 1 · Colocar en D2. Después de ocho, mueve una propia a una casilla vecina vacía, incluso diagonal."
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Jugador 1 · Colocar en D2. Después de ocho, mueve una propia a una casilla vecina vacía, incluso diagonal.",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "Deslice la pieza en posición. Completará la formación de cuatro piezas necesaria antes de que el jugador 2 pueda bloquearla. El jugador 1 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1440,7 +1443,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Gagnez avec quatre en ligne horizontale, verticale ou diagonale, ou les coins d’un carré2×2.",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Joueur 1 · Poser en B2. Placez près du centre pour garder plusieurs rangées et de petits carrés disponibles. Teeko peut être gagné avec l'un ou l'autre motif. En réserve  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Joueur 2 · Poser en C2. Prenez un point voisin pour interférer avec ces modèles tout en construisant vers une ligne de votre propre. En réserve  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Joueur 1 · Poser en D2. Après les huit, déplacez une pièce sur une case vide voisine, diagonales incluses."
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Joueur 1 · Poser en D2. Après les huit, déplacez une pièce sur une case vide voisine, diagonales incluses.",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "Glissez la pièce en position. Elle complétera la formation de quatre pièces requise avant que le joueur 2 puisse la bloquer. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1477,7 +1481,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "क्षैतिज, लंबवत या तिरछे सीधे चार, या2×2 वर्ग के चार कोने जीतते हैं।",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "खिलाड़ी 1 · B2 पर रखें. केंद्र के पास अनेक पंक्तियों और छोटी वर्गों को रखने के लिए स्थान. टेको को या तो पैटर्न से जीता जा सकता है. आरक्षित गोटियाँ  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "खिलाड़ी 2 · C2 पर रखें. एक पड़ोसी को अपनी रेखा की ओर निर्माण करते समय उन पैटर्नों में दखल देने की एक ओर ले जाने की ओर ले जाने की एक संकेत दीजिए । आरक्षित गोटियाँ  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "खिलाड़ी 1 · D2 पर रखें. आठ के बाद अपना एक मोहरा किसी सटे खाली घर में ले जाएँ, तिरछा भी।"
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "खिलाड़ी 1 · D2 पर रखें. आठ के बाद अपना एक मोहरा किसी सटे खाली घर में ले जाएँ, तिरछा भी।",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "खंड को स्थान पर स्लाइड करें. यह जरूरी चार-संहरें बनाने के पहले खिलाड़ी 2 यह खंड खंड खंड नही बना सकते. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1514,7 +1519,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Quatro em reta horizontal, vertical ou diagonal, ou os cantos de um quadrado2×2 vencem.",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Jogador 1 · Colocar em B2. Coloque perto do centro para manter várias linhas e quadrados pequenos disponíveis. Teeko pode ser ganho com qualquer um dos padrões. Na reserva  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Jogador 2 · Colocar em C2. Tome um ponto vizinho para interferir com esses padrões enquanto se construírem em direção a uma linha própria. Na reserva  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Jogador 1 · Colocar em D2. Após oito, mova uma sua a uma casa vizinha vazia, inclusive diagonal."
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Jogador 1 · Colocar em D2. Após oito, mova uma sua a uma casa vizinha vazia, inclusive diagonal.",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "Deslize a peça para a posição. Ele irá completar a formação de quatro peças necessária antes que o jogador 2 possa bloqueá-la. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1551,7 +1557,8 @@
         "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "己方四子横、竖、斜成一直线，或占据一个2×2小正方形的四角即胜。",
         "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "玩家 1 · 在 B2 放棋. 中心附近的位置可以保留多个行和小方块。 Teeko 可以用两种模式都赢。 备用棋子  ● 3   ◆ 4.",
         "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "玩家 2 · 在 C2 放棋. 利用一个相邻的点来干扰这些模式 同时向自己的线条发展 备用棋子  ● 3   ◆ 3.",
-        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "玩家 1 · 在 D2 放棋. 八子放完后每回合将己方一子移到相邻空格，可斜走。"
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "玩家 1 · 在 D2 放棋. 八子放完后每回合将己方一子移到相邻空格，可斜走。",
+        "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win.": "将片段滑入位置。 它将在玩家 2 能够阻挡它之前完成所需的四件组合。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1585,28 +1592,197 @@
         "text": "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square."
       },
       {
-        "text": "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.",
         "move": {
           "a": -1,
+          "b": 6,
+          "c": 0
+        },
+        "text": "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 7,
+          "c": 0
+        },
+        "text": "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 8,
+          "c": 0
+        },
+        "text": "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 15,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 3,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 5,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 19,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 24,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 19,
+          "b": 13,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 5,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 13,
+          "b": 14,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 14,
+          "b": 9,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 15,
+          "b": 21,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 6,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 21,
+          "b": 22,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 8,
+          "b": 12,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 2,
           "b": 6,
           "c": 0
         }
       },
       {
-        "text": "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.",
         "move": {
-          "a": -1,
-          "b": 7,
+          "a": 12,
+          "b": 17,
           "c": 0
         }
       },
       {
-        "text": "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.",
         "move": {
-          "a": -1,
+          "a": 6,
+          "b": 10,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 17,
+          "b": 13,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 7,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 13,
           "b": 8,
           "c": 0
         }
+      },
+      {
+        "move": {
+          "a": 22,
+          "b": 18,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 8,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 18,
+          "b": 19,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 9,
+          "b": 4,
+          "c": 0
+        },
+        "text": "Slide the piece into position. It will complete the required four-piece formation before Player 2 can block it. Player 1 will win."
       }
     ]
   }

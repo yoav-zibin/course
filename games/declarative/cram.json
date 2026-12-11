@@ -1511,7 +1511,8 @@
         "The last player able to place wins.": "غطّ خانتين فارغتين متجاورتين بضلع في كل دور على لوحة 6×6. يجوز لكلا اللاعبين الوضع أفقيًا أو عموديًا دون تحريك أو تداخل. يفوز آخر من يستطيع الوضع.",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "اللاعب 1 · ابدأ قطعة الدومينو عند C2 → أكمل وضع الدومينو عند D2. ضع الدومينو عبر مربعين مجاورين فارغين. موقعها مهم لأنه لا يمكن استخدام أي مربع مرة أخرى.",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "اللاعب 2 · ابدأ قطعة الدومينو عند F2 → أكمل وضع الدومينو عند F3. المطالبة زوج مختلف من الجيران. ابحث عن طرق لترك الساحات الفارغة المعزولة التي ستكون عديمة الفائدة للخصم.",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "اللاعب 1 · ابدأ قطعة الدومينو عند A3 → أكمل وضع الدومينو عند B3. غطّ خانتين فارغتين متجاورتين بضلع في كل دور على لوحة 6×6. يجوز لكلا اللاعبين الوضع أفقيًا أو عموديًا دون تحريك أو تداخل. يفوز آخر من يستطيع الوضع."
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "اللاعب 1 · ابدأ قطعة الدومينو عند A3 → أكمل وضع الدومينو عند B3. غطّ خانتين فارغتين متجاورتين بضلع في كل دور على لوحة 6×6. يجوز لكلا اللاعبين الوضع أفقيًا أو عموديًا دون تحريك أو تداخل. يفوز آخر من يستطيع الوضع.",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "غطي المربعات المجاورة بالدومينو. لن يكون هناك زوج حر مجاور متبقي للاعب التالي. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Cram",
@@ -1543,7 +1544,8 @@
         "The last player able to place wins.": "Bedecke pro Zug zwei über eine Kante benachbarte leere Felder auf 6×6. Beide dürfen waagerecht oder senkrecht legen, ohne Bewegung oder Überlappung. Wer zuletzt legt, gewinnt.",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Spieler 1 · Domino bei C2 beginnen → Domino bei D2 vervollständigen. Legen Sie das Domino über zwei leere Nachbarquadrate. Seine Position zählt, weil kein Quadrat jemals wieder verwendet werden kann.",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Spieler 2 · Domino bei F2 beginnen → Domino bei F3 vervollständigen. Beanspruchen Sie ein anderes Paar von Nachbarn. Suchen Sie nach Möglichkeiten, um isolierte leere Felder, die nutzlos für den Gegner sein wird verlassen.",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Spieler 1 · Domino bei A3 beginnen → Domino bei B3 vervollständigen. Bedecke pro Zug zwei über eine Kante benachbarte leere Felder auf 6×6. Beide dürfen waagerecht oder senkrecht legen, ohne Bewegung oder Überlappung. Wer zuletzt legt, gewinnt."
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Spieler 1 · Domino bei A3 beginnen → Domino bei B3 vervollständigen. Bedecke pro Zug zwei über eine Kante benachbarte leere Felder auf 6×6. Beide dürfen waagerecht oder senkrecht legen, ohne Bewegung oder Überlappung. Wer zuletzt legt, gewinnt.",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "Bedecken Sie die angrenzenden Plätze mit dem Domino. Es wird kein angrenzendes freies Paar für den nächsten Spieler übrig sein. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Cram",
@@ -1575,7 +1577,8 @@
         "The last player able to place wins.": "Gana quien coloque el último.",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Jugador 1 · Empezar ficha en C2 → Completar ficha en D2. Colocar el dominó en dos cuadrados vecinos vacíos. Su posición importa porque ninguno de los cuadrados puede ser utilizado de nuevo.",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Jugador 2 · Empezar ficha en F2 → Completar ficha en F3. Reclama un par de vecinos diferentes. Busca maneras de dejar cuadrados vacíos aislados que serán inútiles para el oponente.",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Jugador 1 · Empezar ficha en A3 → Completar ficha en B3. Ambos jugadores pueden colocar horizontal o verticalmente."
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Jugador 1 · Empezar ficha en A3 → Completar ficha en B3. Ambos jugadores pueden colocar horizontal o verticalmente.",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "Cubrir los cuadrados adyacentes con el dominó. No habrá ningún par libre adyacente para el siguiente jugador. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Cram",
@@ -1607,7 +1610,8 @@
         "The last player able to place wins.": "Couvrez deux cases vides voisines par un bord à chaque tour sur 6×6. Les deux joueurs placent horizontalement ou verticalement, sans déplacement ni chevauchement. Le dernier placement gagne.",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Joueur 1 · Commencer le domino en C2 → Terminer le domino en D2. Placez le domino sur deux carrés vides voisins. Sa position compte parce qu'aucun carré ne peut être utilisé à nouveau.",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Joueur 2 · Commencer le domino en F2 → Terminer le domino en F3. Cherchez des façons de laisser des carrés vides isolés qui seront inutiles pour l'adversaire.",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Joueur 1 · Commencer le domino en A3 → Terminer le domino en B3. Couvrez deux cases vides voisines par un bord à chaque tour sur 6×6. Les deux joueurs placent horizontalement ou verticalement, sans déplacement ni chevauchement. Le dernier placement gagne."
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Joueur 1 · Commencer le domino en A3 → Terminer le domino en B3. Couvrez deux cases vides voisines par un bord à chaque tour sur 6×6. Les deux joueurs placent horizontalement ou verticalement, sans déplacement ni chevauchement. Le dernier placement gagne.",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "Couvrez les carrés adjacents avec le domino. Il ne restera plus de paire libre adjacente pour le prochain joueur. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Cram",
@@ -1639,7 +1643,8 @@
         "The last player able to place wins.": "अंतिम डोमिनो रखने वाला जीते।",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "खिलाड़ी 1 · C2 से डोमिनो शुरू करें → D2 पर डोमिनो पूरा करें. दो खाली पड़ोसी वर्ग के पार दिरही रखें. इसकी स्थिति मामले को दुबारा नहीं प्रयोग किया जा सकता है.",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "खिलाड़ी 2 · F2 से डोमिनो शुरू करें → F3 पर डोमिनो पूरा करें. पड़ोसियों के अलग - अलग समूह को बदनाम करने के लिए अलग - अलग वर्गों को छोड़ किसी और को देखने के लिए देखिए ।",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "खिलाड़ी 1 · A3 से डोमिनो शुरू करें → B3 पर डोमिनो पूरा करें. दोनों खिलाड़ी क्षैतिज या लंबवत रख सकते हैं।"
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "खिलाड़ी 1 · A3 से डोमिनो शुरू करें → B3 पर डोमिनो पूरा करें. दोनों खिलाड़ी क्षैतिज या लंबवत रख सकते हैं।",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "डोमो के साथ साथ के निकट के वर्ग को कवर. अगले खिलाड़ी के लिए कोई पास-पीछे मुफ्त जोड़ी छोड़ दिया जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "Cram",
@@ -1671,7 +1676,8 @@
         "The last player able to place wins.": "Cubra duas casas vazias vizinhas por uma borda a cada turno no tabuleiro 6×6. Ambos podem colocar horizontal ou verticalmente, sem mover ou sobrepor. Quem colocar o último vence.",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Jogador 1 · Começar dominó em C2 → Completar dominó em D2. Coloque o dominó em dois quadrados vizinhos vazios. Sua posição importa porque nenhum quadrado pode ser usado novamente.",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Jogador 2 · Começar dominó em F2 → Completar dominó em F3. Reclamar um par diferente de vizinhos. Procure formas de deixar quadrados vazios isolados que serão inúteis para o oponente.",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Jogador 1 · Começar dominó em A3 → Completar dominó em B3. Cubra duas casas vazias vizinhas por uma borda a cada turno no tabuleiro 6×6. Ambos podem colocar horizontal ou verticalmente, sem mover ou sobrepor. Quem colocar o último vence."
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Jogador 1 · Começar dominó em A3 → Completar dominó em B3. Cubra duas casas vazias vizinhas por uma borda a cada turno no tabuleiro 6×6. Ambos podem colocar horizontal ou verticalmente, sem mover ou sobrepor. Quem colocar o último vence.",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "Cobre os quadrados adjacentes com o dominó. Não haverá nenhum par livre adjacente para o próximo jogador. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Cram",
@@ -1703,7 +1709,8 @@
         "The last player able to place wins.": "最后能放下一枚的一方获胜。",
         "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "玩家 1 · 从 C2 开始放骨牌 → 在 D2 完成摆放. 将多米诺放在两个空的邻近方形上。 位置很重要, 因为两个方形都不能再使用 。",
         "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "玩家 2 · 从 F2 开始放骨牌 → 在 F3 完成摆放. 寻找办法,让孤立的空方块对对手毫无用处",
-        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "玩家 1 · 从 A3 开始放骨牌 → 在 B3 完成摆放. 双方均可横放或竖放。"
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "玩家 1 · 从 A3 开始放骨牌 → 在 B3 完成摆放. 双方均可横放或竖放。",
+        "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win.": "以多米诺覆盖相邻方块。 下一玩家将没有相邻的免费配对。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "Cram",
@@ -1732,28 +1739,127 @@
         "text": "The last player able to place wins."
       },
       {
-        "text": "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.",
         "move": {
           "a": 8,
           "b": 9,
           "c": 0
-        }
+        },
+        "text": "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again."
       },
       {
-        "text": "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.",
         "move": {
           "a": 11,
           "b": 17,
           "c": 0
-        }
+        },
+        "text": "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent."
       },
       {
-        "text": "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.",
         "move": {
           "a": 12,
           "b": 13,
           "c": 0
+        },
+        "text": "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically."
+      },
+      {
+        "move": {
+          "a": 22,
+          "b": 28,
+          "c": 0
         }
+      },
+      {
+        "move": {
+          "a": 30,
+          "b": 31,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 24,
+          "b": 25,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 15,
+          "b": 16,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 4,
+          "b": 10,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 32,
+          "b": 33,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 20,
+          "b": 21,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 2,
+          "b": 3,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 23,
+          "b": 29,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 26,
+          "b": 27,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 34,
+          "b": 35,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 18,
+          "b": 19,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 1,
+          "b": 7,
+          "c": 0
+        },
+        "text": "Cover the adjacent squares with the domino. There will be no adjacent free pair left for the next player. Player 1 will win."
       }
     ]
   }

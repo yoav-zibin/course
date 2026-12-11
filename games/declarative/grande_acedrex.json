@@ -4631,7 +4631,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Tippe auf eine markierte Figur und dann auf ein legales Feld. Gewinne mit Matt, Patt oder einem entblößten gegnerischen König. Die Figurenhilfe erklärt die Fabeltiere.",
         "Checkmate, stalemate, or leave the rival king alone to win.": "Gewinne mit Matt, Patt oder einem entblößten gegnerischen König.",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "Spieler 1. Vorrücken Sie einen Pfand einen Schritt in Richtung des Feindes. Seine Diagonale fangen Quadrate ändern, sobald sie sich bewegt. Letzter Zug  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Spieler 2. Die Antwort führt zu einem gegnerischen Pfand. Schauen Sie sich die Diagonalen zwischen den beiden Pfandfronten für die Aufnahme Bedrohungen. Letzter Zug  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Spieler 2. Die Antwort führt zu einem gegnerischen Pfand. Schauen Sie sich die Diagonalen zwischen den beiden Pfandfronten für die Aufnahme Bedrohungen. Letzter Zug  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "Entwickeln Sie das Einhorn von j1 bis f6. Aus seiner neuen zentralen Position kann es Quadrate weit über den Heimatrang hinaus bedrohen.",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "Erobern Sie die Spielfigur. Dies wird den gegnerischen König in Ruhe lassen und das Spiel beenden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "indigo": "Indigo",
@@ -4688,7 +4690,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Toca una pieza marcada y una casilla legal. Gana por mate, ahogado o dejando solo al rey rival. Abre la guía para aprender los movimientos de las bestias.",
         "Checkmate, stalemate, or leave the rival king alone to win.": "Gana por mate, ahogado o dejando solo al rey rival.",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "Jugador 1. Avance un peón un paso hacia el enemigo. Sus cuadrados diagonales de captura cambian tan pronto como se mueve. Última jugada  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Jugador 2. La respuesta avanza un peón opuesto. Mira las diagonales entre los dos frentes de peón para capturar amenazas. Última jugada  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Jugador 2. La respuesta avanza un peón opuesto. Mira las diagonales entre los dos frentes de peón para capturar amenazas. Última jugada  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "Desarrollar el unicornio de j1 a f6. Desde su nueva posición central puede amenazar cuadrados mucho más allá de la clasificación local.",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "Capturar el peón. Esto dejará al rey oponente en paz y terminar el juego. Jugador 1 ganará."
       },
       "client_strings": {
         "indigo": "Índigo",
@@ -4745,7 +4749,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Touchez une pièce marquée puis une case légale. Gagnez par mat, pat ou roi adverse dépouillé. Le guide explique la marche des bêtes.",
         "Checkmate, stalemate, or leave the rival king alone to win.": "Gagnez par mat, pat ou roi adverse dépouillé.",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "Joueur 1. Avancez un pion un pas vers l'ennemi. Ses carrés de capture diagonale changent dès qu'il se déplace. Dernier coup  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Joueur 2. La réponse avance un pion opposé. Regardez les diagonales entre les deux fronts de pion pour les menaces de capture. Dernier coup  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Joueur 2. La réponse avance un pion opposé. Regardez les diagonales entre les deux fronts de pion pour les menaces de capture. Dernier coup  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "Développer la licorne de j1 à f6. De sa nouvelle position centrale, elle peut menacer des carrés bien au-delà du rang d'origine.",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "Capturez le pion. Cela laissera le roi adverse seul et terminera le match. Le joueur 1 gagnera."
       },
       "client_strings": {
         "indigo": "Indigo",
@@ -4802,7 +4808,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Toque numa peça marcada e numa casa permitida. Vença por mate, afogamento ou deixando o rei rival sozinho. O guia explica os movimentos das feras.",
         "Checkmate, stalemate, or leave the rival king alone to win.": "Vença por mate, afogamento ou deixando o rei rival sozinho.",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "Jogador 1. Avance um peão um passo em direção ao inimigo. Suas quadras de captura diagonal mudam assim que se move. Última jogada  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Jogador 2. A resposta avança num peão oposto. Olhe para as diagonais entre as duas frentes de peões para captura de ameaças. Última jogada  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "Jogador 2. A resposta avança num peão oposto. Olhe para as diagonais entre as duas frentes de peões para captura de ameaças. Última jogada  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "Desenvolver o unicórnio de j1 para f6. De sua nova posição central ele pode ameaçar quadrados bem além da posição de casa.",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "Captura o peão. Isto vai deixar o rei oposto sozinho e terminar o jogo. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "indigo": "Índigo",
@@ -4859,7 +4867,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "先点有金点的棋子，再点合法落点。将死、逼和或只留下对方的王即可获胜。在指南中查看异兽走法。",
         "Checkmate, stalemate, or leave the rival king alone to win.": "将死、逼和或只留下对方的王即可获胜。",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "玩家 1. 向敌人前进一步, 其对角捕捉方形一动就变了 上一步  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "玩家 2. 回答是提出一个对立的棋子。看看两个棋子战线之间的对角,以捕捉威胁。 上一步  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "玩家 2. 回答是提出一个对立的棋子。看看两个棋子战线之间的对角,以捕捉威胁。 上一步  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "将独角兽从j1发展到f6,从新的中心位置,它可能威胁到远远超出家庭等级的广场。",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "抓下棋子,这样对立国王就不用管了,游戏结束"
       },
       "client_strings": {
         "indigo": "靛蓝方",
@@ -4916,7 +4926,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "चिह्नित गोटी और फिर मान्य खाना छुएँ। मात, गतिरोध या विरोधी राजा को अकेला करके जीतें। जीवों की चाल के लिए मार्गदर्शिका खोलें।",
         "Checkmate, stalemate, or leave the rival king alone to win.": "मात, गतिरोध या विरोधी राजा को अकेला करके जीतें।",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "खिलाड़ी 1. इसके चक्रों को पकड़ने के लिए जितनी जल्दी वह चलता है, उतनी ही जल्दी बदल देते हैं । पिछली चाल  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "खिलाड़ी 2. जवाब एक विरोधी पैदल को आगे बढ़ाता है । पिछली चाल  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "खिलाड़ी 2. जवाब एक विरोधी पैदल को आगे बढ़ाता है । पिछली चाल  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "यह किसी भी तरह का रस नहीं है ।",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "पैदल के हाथ कैप्चर करें. यह विरोधी राजा को अकेला छोड़ देगा और खेल खत्म हो जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "indigo": "नील",
@@ -4973,7 +4985,9 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "المس قطعة مميزة ثم خانة قانونية. فُز بالمات أو الجمود أو ترك الملك المنافس وحيداً. افتح الدليل لتتعرف إلى حركات الوحوش.",
         "Checkmate, stalemate, or leave the rival king alone to win.": "فُز بالمات أو الجمود أو ترك الملك المنافس وحيداً.",
         "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.": "اللاعب 1. تقدم بيدق خطوة واحدة نحو العدو. تتغير مربعات التقاط قطري بمجرد أن يتحرك. آخر حركة  h4 → h5.",
-        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "اللاعب 2. الرد يتقدم بيدق معارضة. انظر إلى الأقطار بين جبهتي البيدق لتهديدات القبض. آخر حركة  h9 → h8."
+        "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.": "اللاعب 2. الرد يتقدم بيدق معارضة. انظر إلى الأقطار بين جبهتي البيدق لتهديدات القبض. آخر حركة  h9 → h8.",
+        "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank.": "تطوير وحيد القرن من j1 إلى f6. من موقعها المركزي الجديد يمكن أن تهدد الساحات خارج مرتبة المنزل.",
+        "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win.": "القبض على بيدق. وهذا سوف يترك الملك المنافس وحده وإنهاء اللعبة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "indigo": "النيلي",
@@ -5028,18 +5042,602 @@
         "text": "Checkmate, stalemate, or leave the rival king alone to win."
       },
       {
-        "text": "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5.",
         "move": {
           "from": 103,
           "to": 91
-        }
+        },
+        "text": "Player 1. Advance a pawn one step toward the enemy. Its diagonal capture squares change as soon as it moves. Last move  h4 → h5."
       },
       {
-        "text": "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8.",
         "move": {
           "from": 43,
           "to": 55
+        },
+        "text": "Player 2. The reply advances an opposing pawn. Look at the diagonals between the two pawn fronts for capture threats. Last move  h9 → h8."
+      },
+      {
+        "move": {
+          "from": 141,
+          "to": 77
+        },
+        "text": "Develop the unicorn from j1 to f6. From its new central position it can threaten squares well beyond the home rank."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 33
         }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 106,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 83
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 71
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 79
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 59
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 107,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 100,
+          "to": 88
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 57
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 83
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 64
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 93
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 134,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 64
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 139,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 76
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 64
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 55
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 81
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 137,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 69
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 97,
+          "to": 85
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 44
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 88
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 90
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 44
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 92
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 80
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 64
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 57
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 136,
+          "to": 59
+        },
+        "text": "Capture the pawn. This will leave the opposing king alone and end the game. Player 1 will win."
       }
     ]
   }

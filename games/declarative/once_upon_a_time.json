@@ -2836,7 +2836,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "كن أول من يلعب كل بطاقة قصة. يجب أن تتطابق كل بطاقة جديدة مع السمة أو الرقم الموجود في الأعلى.",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "اللاعب 1 · ☘2\nالعب البرسيم اثنين لتعيين حالة مطابقة المقبل.",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "اللاعب 2 · ☁2\nالسحابة اثنين من المباريات من حيث العدد في حين تغيير موضوع نشط.",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "اللاعب 1 · ☁1\nسحابة واحدة يتبع حسب الموضوع. أي نوع من المباراة يبقي القصة مستمرة."
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "اللاعب 1 · ☁1\nسحابة واحدة يتبع حسب الموضوع. أي نوع من المباراة يبقي القصة مستمرة.",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "اللاعب 2 · ☾4\nبهذه الحركة ستفرغ يد الفائز من الأوراق. ستكون النقاط النهائية 2 / 0 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "cards_count": "{count} بطاقات",
@@ -2879,7 +2880,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "Spielt zuerst jede Story-Karte. Jede neue Karte muss mit dem Thema oder der Nummer oben übereinstimmen.",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Spieler 1 · ☘2\nSpielen Sie den Klee zwei, um die nächste passende Bedingung zu setzen.",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Spieler 2 · ☁2\nDie Cloud zwei entspricht nach Nummer beim Ändern des aktiven Themas.",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Spieler 1 · ☁1\nDie Wolke folgt einem Thema. Jede Art von Übereinstimmung hält die Geschichte am Laufen."
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Spieler 1 · ☁1\nDie Wolke folgt einem Thema. Jede Art von Übereinstimmung hält die Geschichte am Laufen.",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "Spieler 2 · ☾4\nMit diesem Zug wird die siegreiche Hand leer sein. Die Endstände werden in Sitzreihenfolge 2 / 0 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "cards_count": "{count} Karten",
@@ -2922,7 +2924,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "Sé el primero en jugar cada carta de historia. Cada nueva carta debe coincidir con el tema o número en la parte superior.",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Jugador 1 · ☘2\nJuega el trébol dos para establecer la siguiente condición de coincidencia.",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Jugador 2 · ☁2\nLa nube dos coincide por número mientras cambia el tema activo.",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Jugador 1 · ☁1\nLa nube sigue por tema. Cualquier tipo de coincidencia mantiene la historia en marcha."
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Jugador 1 · ☁1\nLa nube sigue por tema. Cualquier tipo de coincidencia mantiene la historia en marcha.",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "Jugador 2 · ☾4\nEsta jugada dejará sin cartas al ganador. Las puntuaciones finales serán 2 / 0, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -2965,7 +2968,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "Soyez le premier à jouer chaque carte d'histoire. Chaque nouvelle carte doit correspondre au thème ou au numéro en haut.",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Joueur 1 · ☘2\nJouez le trèfle deux pour régler la prochaine condition correspondante.",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Joueur 2 · ☁2\nLe nuage deux correspond par nombre tout en changeant le thème actif.",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Joueur 1 · ☁1\nLe nuage suit par thème. Soit le match continue l'histoire."
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Joueur 1 · ☁1\nLe nuage suit par thème. Soit le match continue l'histoire.",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "Joueur 2 · ☾4\nCe coup videra la main du gagnant. Les scores finaux seront de 2 / 0, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "cards_count": "{count} cartes",
@@ -3008,7 +3012,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "हर कहानी कार्ड खेलने के लिए पहले हो जाओ। प्रत्येक नया कार्ड शीर्ष पर विषय या संख्या के अनुरूप होना चाहिए।",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "खिलाड़ी 1 · ☘2\nअगले मैच की स्थिति सेट करने के लिए क्लॉवर दो खेलते हैं।",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "खिलाड़ी 2 · ☁2\nक्लाउड संख्या के आधार पर दो मैच करता है, जबकि सक्रिय विषय को बदलता है।",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "खिलाड़ी 1 · ☁1\nक्लाउड एक विषय के अनुसार चलता है। किसी भी तरह का मैच कहानी को आगे बढ़ाता है।"
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "खिलाड़ी 1 · ☁1\nक्लाउड एक विषय के अनुसार चलता है। किसी भी तरह का मैच कहानी को आगे बढ़ाता है।",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "खिलाड़ी 2 · ☾4\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 2 / 0 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "cards_count": "{count} पत्ते",
@@ -3051,7 +3056,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "Seja o primeiro a jogar cada carta de história. Cada nova carta deve coincidir com o tema ou número no topo.",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Jogador 1 · ☘2\nJogue o trêmulo dois para definir a próxima condição de correspondência.",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Jogador 2 · ☁2\nA nuvem duas combina por número, mudando o tema ativo.",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Jogador 1 · ☁1\nA nuvem segue-se por tema. Qualquer tipo de partida mantém a história a funcionar."
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Jogador 1 · ☁1\nA nuvem segue-se por tema. Qualquer tipo de partida mantém a história a funcionar.",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "Jogador 2 · ☾4\nEsta jogada esvaziará a mão do vencedor. Os placares finais serão 2 / 0, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3094,7 +3100,8 @@
         "Be first to play every story card. Each new card must match the theme or number on top.": "首选播放每个故事卡。 每张新卡必须匹配上面的主题或数字 。",
         "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "玩家 1 · ☘2\n播放三叶草 2 以设定下一个匹配条件 。",
         "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "玩家 2 · ☁2\n云层 2 匹配数, 并同时更改活动主题 。",
-        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "玩家 1 · ☁1\n云层依主题而变化。任何一种比赛都能让故事继续下去"
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "玩家 1 · ☁1\n云层依主题而变化。任何一种比赛都能让故事继续下去",
+        "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win.": "玩家 2 · ☾4\n这一步将让胜者出完手牌。 按座位顺序，最终得分将为2 / 0。 玩家2将获胜。"
       },
       "client_strings": {
         "cards_count": "{count} 张牌",
@@ -3129,8 +3136,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Be first to play every story card. Each new card must match the theme or number on top.",
-        "move": null
+        "text": "Be first to play every story card. Each new card must match the theme or number on top."
       },
       {
         "text": "Player 1 · ☘2\nPlay the clover two to set the next matching condition.",
@@ -3149,6 +3155,142 @@
         "move": {
           "play": 0
         }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "play": 5
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        },
+        "text": "Player 2 · ☾4\nThis play will empty the winning hand. The final scores will be 2 / 0 in seat order. Player 2 will win."
       }
     ]
   }

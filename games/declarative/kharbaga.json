@@ -2745,7 +2745,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "Captura todas las piezas enemigas, o deja a tu rival sin jugada, para ganar.",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Jugador 1 · Seleccionar pieza en b4 → Mover a c3. Entra en la única abertura central para mover las piezas. Revisa el cuadrado más allá de tu pieza antes de comprometerte. Blancas 12 · Negras 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Jugador 2 · Seleccionar pieza en d2 → Salta a b4. El hombre opuesto puede saltar sobre la pieza avanzada. El punto de aterrizaje vacío hace de esto una captura. Blancas 11 · Negras 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar pieza en a5 → Salta a c3. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar pieza en a5 → Salta a c3. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar.",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "Salta la piedra contraria. Después de la captura el lado opuesto no tendrá respuesta legal. Jugador 2 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2800,7 +2801,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "Prenez toutes les pièces adverses, ou laissez votre adversaire sans coup, pour gagner.",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en c3. Entrez dans la seule ouverture centrale pour faire bouger les pièces. Vérifiez le carré au-delà de votre pièce avant de vous engager. Blancs 12 · Noirs 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Joueur 2 · Choisir la pièce en d2 → Sauter en b4. L'homme adverse peut sauter sur la pièce avancée. Le point d'atterrissage vide fait de cela une capture. Blancs 11 · Noirs 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir la pièce en a5 → Sauter en c3. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir la pièce en a5 → Sauter en c3. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre.",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "Sauter la pierre adverse. Après la capture, le côté adverse n'aura pas de réponse légale. Le joueur 2 gagnera."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2855,7 +2857,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "Schlage alle gegnerischen Steine oder lasse deinen Gegner ohne Zug zurück, um zu gewinnen.",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Spieler 1 · Figur auf b4 auswählen → Nach c3 ziehen. Treten Sie in die einzige zentrale Öffnung, um die Stücke in Bewegung zu bringen. Überprüfen Sie das Quadrat über Ihr Stück vor dem Begehen. Weiß 12 · Schwarz 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Spieler 2 · Figur auf d2 auswählen → Nach b4 springen. Der gegnerische Mann kann über das fortgeschrittene Stück springen. Weiß 11 · Schwarz 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Figur auf a5 auswählen → Nach c3 springen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Figur auf a5 auswählen → Nach c3 springen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann.",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "Springen Sie den gegnerischen Stein. Nach dem Fang der gegnerischen Seite hat keine rechtliche Antwort. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2910,7 +2913,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "Capture todas as peças inimigas, ou deixe seu oponente sem jogada, para vencer.",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Jogador 1 · Selecionar peça em b4 → Mover para c3. Entre na única abertura central para mover as peças. Verifique o quadrado além da peça antes de cometer. Brancas 12 · Pretas 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Jogador 2 · Selecionar peça em d2 → Saltar para b4. O homem oposto pode saltar sobre a peça avançada. O ponto de aterragem vazio faz com que isto seja uma captura. Brancas 11 · Pretas 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Selecionar peça em a5 → Saltar para c3. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Selecionar peça em a5 → Saltar para c3. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar.",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "Saltar a pedra oposta. Depois da captura o lado oposto não terá resposta legal. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2965,7 +2969,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "吃掉对方所有棋子，或让对方无棋可走，即获胜。",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "玩家 1 · 选择 b4 上的棋子 → 移到 c3. 进入唯一的中央开口, 使碎片移动。 在投入前检查您片段以外的方块 。 白方 12 · 黑方 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "玩家 2 · 选择 d2 上的棋子 → 跳到 b4. 对方可以跳过先进的部分 空着陆点可以让这个被俘虏 白方 11 · 黑方 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 a5 上的棋子 → 跳到 c3. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 a5 上的棋子 → 跳到 c3. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "跳过对立方的石头。 抓获对方后, 对方将得不到任何法律回应。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3020,7 +3025,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "सभी शत्रु गोटियाँ पकड़ो, या प्रतिद्वंद्वी को बिना चाल के छोड़ दो, जीतने के लिए।",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "खिलाड़ी 1 · b4 की गोटी चुनें → c3 पर चलें. टुकड़े को खिसकाने के लिए सिर्फ मध्य में चरण. वर्ग को अपने टुकड़े के बाहर जाँचें पहले सफ़ेद 12 · काला 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "खिलाड़ी 2 · d2 की गोटी चुनें → b4 पर छलाँग लगाएँ. यह एक ऐसा कदम है जो हमें उस वक्‍त तक पहुँचने में मदद देता है जब तक कि हम उस पर भरोसा नहीं कर पाते । सफ़ेद 11 · काला 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · a5 की गोटी चुनें → c3 पर छलाँग लगाएँ. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · a5 की गोटी चुनें → c3 पर छलाँग लगाएँ. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "विरोधी पत्थर पर चढ़िए ।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -3075,7 +3081,8 @@
         "Capture every enemy piece, or leave your opponent no move, to win.": "اسر كل قطع العدو، أو اترك خصمك دون أي نقلة، لتفوز.",
         "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى c3. خطوة إلى فتحة مركزية فقط للحصول على القطع تتحرك. تحقق مربع وراء قطعة الخاص بك قبل ارتكاب. الأبيض 12 · الأسود 12.",
         "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "اللاعب 2 · حدد القطعة على d2 → اقفز إلى b4. الرجل الخصم يمكنه القفز فوق القطعة المتقدمة نقطة الهبوط الفارغة تجعل هذا التقاط الأبيض 11 · الأسود 12.",
-        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · حدد القطعة على a5 → اقفز إلى c3. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · حدد القطعة على a5 → اقفز إلى c3. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر.",
+        "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win.": "القفز على الحجر المعارض. بعد التقاط الجانب المقابل لن يكون لها أي رد قانوني. لاعب 2 سيفوز."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -3251,25 +3258,182 @@
         "text": "Capture every enemy piece, or leave your opponent no move, to win."
       },
       {
-        "text": "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.",
         "move": {
           "from": 6,
           "to": 12
-        }
+        },
+        "text": "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12."
       },
       {
-        "text": "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.",
         "move": {
           "from": 18,
           "to": 6
-        }
+        },
+        "text": "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12."
       },
       {
-        "text": "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
         "move": {
           "from": 0,
           "to": 12
+        },
+        "text": "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture."
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 0
         }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 9
+        },
+        "text": "Jump the opposing stone. After the capture the opposing side will have no legal reply. Player 2 will win."
       }
     ]
   }

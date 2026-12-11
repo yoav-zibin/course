@@ -4243,7 +4243,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "Hacer una línea de cinco canicas. Cada colocación es seguida por girar una de las cuatro placas.",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "Jugador 1 · Hueco D4 → Girar la placa inferior izquierda en sentido antihorario\nColocar una canica, luego girar la placa inferior izquierda. La tabla después de la rotación es lo que cuenta.",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "Jugador 2 · Hueco D3 → Girar la placa inferior derecha en sentido horario\nEl oponente coloca y gira la placa inferior derecha. La rotación puede mover mármoles de cualquier color.",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Jugador 1 · Hueco C4 → Girar la placa inferior derecha en sentido antihorario\nColoque un tercer mármol y gire la placa de nuevo. Cuente alineaciones sólo después de ambas partes del movimiento."
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Jugador 1 · Hueco C4 → Girar la placa inferior derecha en sentido antihorario\nColoque un tercer mármol y gire la placa de nuevo. Cuente alineaciones sólo después de ambas partes del movimiento.",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "Jugador 2 · Hueco A1 → Girar la placa inferior derecha en sentido antihorario\nEsta jugada completará una línea de 5. Ganará el jugador 2."
       },
       "client_strings": {
         "title": "Gira Cinco",
@@ -4297,7 +4298,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "Faites une ligne de cinq marbres. Chaque placement est suivi par la rotation de l'une des quatre plaques.",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "Joueur 1 · Trou D4 → Tourner la plaque en bas à gauche dans le sens antihoraire\nPlacez un marbre, puis tournez la plaque inférieure gauche. La planche après la rotation est ce qui compte.",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "Joueur 2 · Trou D3 → Tourner la plaque en bas à droite dans le sens horaire\nL'adversaire place et tourne la plaque en bas à droite. La rotation peut déplacer des marbres de chaque couleur.",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Joueur 1 · Trou C4 → Tourner la plaque en bas à droite dans le sens antihoraire\nPlacez un troisième marbre et tournez à nouveau la plaque. Comptez les alignements seulement après les deux parties du mouvement."
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Joueur 1 · Trou C4 → Tourner la plaque en bas à droite dans le sens antihoraire\nPlacez un troisième marbre et tournez à nouveau la plaque. Comptez les alignements seulement après les deux parties du mouvement.",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "Joueur 2 · Trou A1 → Tourner la plaque en bas à droite dans le sens antihoraire\nCe coup complétera un alignement de 5 pièces. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "title": "Cinq Tournants",
@@ -4351,7 +4353,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "Machen Sie eine Linie von fünf Murmeln. Jede Platzierung wird durch Drehen einer der vier Platten gefolgt.",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "Spieler 1 · Loch D4 → Platte unten links gegen den Uhrzeigersinn drehen\nLegen Sie einen Marmor, dann drehen Sie die untere-linke Platte. Das Brett nach der Rotation ist, was zählt.",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "Spieler 2 · Loch D3 → Platte unten rechts im Uhrzeigersinn drehen\nDer Gegner platziert und dreht die untere rechte Platte. Rotation kann Murmeln jeder Farbe bewegen.",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Spieler 1 · Loch C4 → Platte unten rechts gegen den Uhrzeigersinn drehen\nPlatzieren Sie einen dritten Marmor und drehen Sie die Platte wieder. Zählen Sie Ausrichtungen nur nach beiden Teilen des Zuges."
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Spieler 1 · Loch C4 → Platte unten rechts gegen den Uhrzeigersinn drehen\nPlatzieren Sie einen dritten Marmor und drehen Sie die Platte wieder. Zählen Sie Ausrichtungen nur nach beiden Teilen des Zuges.",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "Spieler 2 · Loch A1 → Platte unten rechts gegen den Uhrzeigersinn drehen\nDieser Zug wird eine Reihe von 5 Steinen vervollständigen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Dreh-Fünf",
@@ -4405,7 +4408,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "Faça uma linha de cinco mármoles. Cada colocação é seguida de rotação de uma das quatro placas.",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "Jogador 1 · Buraco D4 → Girar a placa inferior esquerda no sentido anti-horário\nColoque um mármore, depois role a placa inferior esquerda. O quadro depois da rotação é o que conta.",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "Jogador 2 · Buraco D3 → Girar a placa inferior direita no sentido horário\nO oponente coloca e gira a placa inferior direita. Rotação pode mover mármoles de qualquer cor.",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Jogador 1 · Buraco C4 → Girar a placa inferior direita no sentido anti-horário\nColoque um terceiro mármore e vire a placa novamente. Contar alinhamentos apenas após ambas as partes do movimento."
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "Jogador 1 · Buraco C4 → Girar a placa inferior direita no sentido anti-horário\nColoque um terceiro mármore e vire a placa novamente. Contar alinhamentos apenas após ambas as partes do movimento.",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "Jogador 2 · Buraco A1 → Girar a placa inferior direita no sentido anti-horário\nEsta jogada completará uma linha de 5 peças. O jogador 2 vencerá."
       },
       "client_strings": {
         "title": "Gira Cinco",
@@ -4459,7 +4463,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "做一行五颗大理石每一个位置之后,四张牌照中的一张都轮流。",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "玩家 1 · 空孔D4 → 逆时针转动左下转盘\n放置大理石, 然后旋转左下角板。 旋转后的板是值 。",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "玩家 2 · 空孔D3 → 顺时针转动右下转盘\n对手将右下角的盘子转动旋转可以移动两种颜色的弹珠。",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "玩家 1 · 空孔C4 → 逆时针转动右下转盘\n将第三个大理石移到第三个盘子上, 将盘子再翻转一次。 仅在移动两部分后才计数对齐 。"
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "玩家 1 · 空孔C4 → 逆时针转动右下转盘\n将第三个大理石移到第三个盘子上, 将盘子再翻转一次。 仅在移动两部分后才计数对齐 。",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "玩家 2 · 空孔A1 → 逆时针转动右下转盘\n这一步将使5枚棋子连成一线。 玩家2将获胜。"
       },
       "client_strings": {
         "title": "旋转五子",
@@ -4513,7 +4518,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "एक लाइन बनाने के लिए पांच मार्बल। प्रत्येक प्लेसमेंट को चार प्लेटों में से एक को घुमाकर अनुसरण किया जाता है।",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "खिलाड़ी 1 · छेद D4 → नीचे बाईं प्लेट को घड़ी की उल्टी दिशा में घुमाएँ\nएक मोमबत्ती रखें, फिर नीचे-बाएं प्लेट को घुमाएं। रोटेशन के बाद बोर्ड क्या गिनती करता है।",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "खिलाड़ी 2 · छेद D3 → नीचे दाईं प्लेट को घड़ी की दिशा में घुमाएँ\nविरोधी स्थान और नीचे दाईं ओर प्लेट को बदलता है। रोटेशन किसी भी रंग के मार्बल को स्थानांतरित कर सकता है।",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "खिलाड़ी 1 · छेद C4 → नीचे दाईं प्लेट को घड़ी की उल्टी दिशा में घुमाएँ\nएक तीसरा मैमरबेल डालें और प्लेट को फिर से घुमाएं। केवल आंदोलन के दोनों हिस्सों के बाद समायोजन की गिनती करें।"
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "खिलाड़ी 1 · छेद C4 → नीचे दाईं प्लेट को घड़ी की उल्टी दिशा में घुमाएँ\nएक तीसरा मैमरबेल डालें और प्लेट को फिर से घुमाएं। केवल आंदोलन के दोनों हिस्सों के बाद समायोजन की गिनती करें।",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "खिलाड़ी 2 · छेद A1 → नीचे दाईं प्लेट को घड़ी की उल्टी दिशा में घुमाएँ\nइस चाल से 5 मोहरों की एक पंक्ति पूरी होगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "घुमाओ पाँच",
@@ -4567,7 +4573,8 @@
         "Make a line of five marbles. Every placement is followed by rotating one of the four plates.": "جعل خط من خمسة الرخام. ويتبع كل موضع من قبل الدورية واحدة من لوحات أربعة.",
         "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.": "اللاعب 1 · الثقب D4 → أدر الصفيحة السفلية اليسرى عكس اتجاه عقارب الساعة\nضع رخامًا ، ثم قم بتدوير اللوحة السفلية اليسرى. اللوحة بعد الدوران هي ما يهم.",
         "Player 2 · Hole D3 → Turn the bottom-right plate clockwise\nThe opponent places and turns the bottom-right plate. Rotation can move marbles of either color.": "اللاعب 2 · الثقب D3 → أدر الصفيحة السفلية اليمنى باتجاه عقارب الساعة\nيضع الخصم ويقلب اللوحة اليمنى السفلى. يمكن أن يحرك الدوران الرخام من أي لون.",
-        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "اللاعب 1 · الثقب C4 → أدر الصفيحة السفلية اليمنى عكس اتجاه عقارب الساعة\nضع رخامًا ثالثًا واقلب اللوحة مرة أخرى. عد التحالفات فقط بعد كلا جزأي الحركة."
+        "Player 1 · Hole C4 → Turn the bottom-right plate counterclockwise\nPlace a third marble and turn the plate again. Count alignments only after both parts of the move.": "اللاعب 1 · الثقب C4 → أدر الصفيحة السفلية اليمنى عكس اتجاه عقارب الساعة\nضع رخامًا ثالثًا واقلب اللوحة مرة أخرى. عد التحالفات فقط بعد كلا جزأي الحركة.",
+        "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win.": "اللاعب 2 · الثقب A1 → أدر الصفيحة السفلية اليمنى عكس اتجاه عقارب الساعة\nستكتمل بهذه النقلة سلسلة من 5 قطع على خط واحد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "title": "لفّ الخمسة",
@@ -4615,8 +4622,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Make a line of five marbles. Every placement is followed by rotating one of the four plates.",
-        "move": null
+        "text": "Make a line of five marbles. Every placement is followed by rotating one of the four plates."
       },
       {
         "text": "Player 1 · Hole D4 → Turn the bottom-left plate counterclockwise\nPlace a marble, then rotate the bottom-left plate. The board after the rotation is what counts.",
@@ -4641,6 +4647,126 @@
           "quadrant": 3,
           "direction": "counterclockwise"
         }
+      },
+      {
+        "move": {
+          "cell": 33,
+          "quadrant": 3,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 29,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 34,
+          "quadrant": 3,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 35,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 19,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 17,
+          "quadrant": 1,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 9,
+          "quadrant": 1,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 30,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 11,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 31,
+          "quadrant": 3,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 32,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 5,
+          "quadrant": 1,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 11,
+          "quadrant": 1,
+          "direction": "counterclockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 10,
+          "quadrant": 3,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 26,
+          "quadrant": 2,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 21,
+          "quadrant": 1,
+          "direction": "clockwise"
+        }
+      },
+      {
+        "move": {
+          "cell": 0,
+          "quadrant": 3,
+          "direction": "counterclockwise"
+        },
+        "text": "Player 2 · Hole A1 → Turn the bottom-right plate counterclockwise\nThis move will complete a line of 5. Player 2 will win."
       }
     ]
   }

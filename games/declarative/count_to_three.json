@@ -286,7 +286,7 @@
         "Reach three by adding one.": "Llega a tres sumando uno.",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Jugador 1 · Añadir uno. El contador comienza en cero. Agregando uno lo mueve a uno, un tercio del camino al objetivo.",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Jugador 1 · Añadir uno. Sólo hay una medida legal. Añadir de nuevo deja el contador un paso por debajo de tres.",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "Jugador 1 · Añadir uno. Esta adición llega a tres y termina el ejemplo."
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "Agregar uno para llevar el conteo a tres. Alcanzar el objetivo terminará el juego inmediatamente. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Cuenta hasta tres",
@@ -313,7 +313,7 @@
         "Reach three by adding one.": "Atteignez trois en ajoutant un.",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Joueur 1 · Ajouter un. Le compteur commence à zéro. L'ajout d'un de ces deux mouvements le déplace à un tiers du chemin vers la cible.",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Joueur 1 · Ajouter un. Il n'y a qu'une seule mesure légale, qui laisse encore une fois le comptoir à un pas de moins de trois.",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "Joueur 1 · Ajouter un. Cet ajout atteint trois et termine l'exemple."
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "Ajouter un pour porter le nombre à trois. Atteindre la cible va mettre fin au jeu immédiatement. Le joueur 1 va gagner."
       },
       "client_strings": {
         "title": "Comptez jusqu'à trois",
@@ -340,7 +340,7 @@
         "Reach three by adding one.": "Erreiche drei, indem du eins addierst.",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Spieler 1 · Einen hinzufügen. Der Zähler beginnt bei Null. Hinzufügen bewegt einen auf einen, ein Drittel des Weges zum Ziel.",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Spieler 1 · Einen hinzufügen. Es gibt nur einen legalen Schritt. Wieder das Hinzufügen lässt den Zähler einen Schritt hinter drei zurück.",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "Spieler 1 · Einen hinzufügen. Diese Addition erreicht drei und beendet das Beispiel."
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "Fügen Sie eine, um die Zählung auf drei. Erreichen des Ziels wird das Spiel sofort beenden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Zähle bis drei",
@@ -367,7 +367,7 @@
         "Reach three by adding one.": "Chegue a três somando um.",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Jogador 1 · Adicionar um. O contador começa a zero. A adição de um move-o para um, um terço do caminho para o alvo.",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Jogador 1 · Adicionar um. Só há uma jogada legal. Adicionando novamente deixa o contador um passo a menos de três.",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "Jogador 1 · Adicionar um. Esta adição chega a três e termina com o exemplo."
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "Adicione um para trazer a contagem para três. Alcançando o alvo terminará o jogo imediatamente. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Conte até três",
@@ -394,7 +394,7 @@
         "Reach three by adding one.": "每次加一，达到三。",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "玩家 1 · 增加一个. 计数器在零点开始。加上一个,它移到1, 三分之一到目标。",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "玩家 1 · 增加一个. 只有一个合法动作。 添加再次离开柜台, 距离3步还有1步。",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "玩家 1 · 增加一个. 增加三个,结束这一例。"
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "添加一个来将数数增加到三。 到达目标将立即结束游戏。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "数到三",
@@ -421,7 +421,7 @@
         "Reach three by adding one.": "एक जोड़कर तीन तक पहुँचें।",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "खिलाड़ी 1 · एक जोड़ें. गिनती शून्य से शुरू होता है. एक को एक करने के लिए इसे एक, लक्ष्य के लिए एक तिहाई तरीका.",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "खिलाड़ी 1 · एक जोड़ें. एक ही कानूनी कदम है, एक बार फिर वह कदम तीन से नीचे गिरा दिया जाएगा ।",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "खिलाड़ी 1 · एक जोड़ें. यह एक और तरीका है, जो तीन और अंत में आता है ।"
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "एक जोड़ जोड़ करे कि संख्या को तीन तक लाने के लिये. लक्ष्य तक पहुँचने से खेल तत्काल खत्म हो जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "तीन तक गिनें",
@@ -448,7 +448,7 @@
         "Reach three by adding one.": "صِل إلى ثلاثة بإضافة واحد.",
         "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "اللاعب 1 · أضف واحدًا. العدّاد يبدأ من الصفر، إضافة واحد ينقله إلى واحد، ثلث الطريق إلى الهدف.",
         "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "اللاعب 1 · أضف واحدًا. هناك خطوة قانونية واحدة فقط. إضافة مرة أخرى يترك العداد خطوة واحدة أقل من ثلاثة.",
-        "Player 1 · Add one. This addition reaches three and ends the example.": "اللاعب 1 · أضف واحدًا. هذه الإضافة تصل إلى ثلاثة وتنتهي المثال."
+        "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win.": "أضف واحدًا إلى العد إلى ثلاثة. سيؤدي الوصول إلى الهدف إلى إنهاء اللعبة على الفور. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "عُدّ حتى ثلاثة",
@@ -534,22 +534,22 @@
         "text": "Reach three by adding one."
       },
       {
-        "text": "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.",
         "move": {
           "add": 1
-        }
+        },
+        "text": "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target."
       },
       {
-        "text": "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.",
         "move": {
           "add": 1
-        }
+        },
+        "text": "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three."
       },
       {
-        "text": "Player 1 · Add one. This addition reaches three and ends the example.",
         "move": {
           "add": 1
-        }
+        },
+        "text": "Add one to bring the count to three. Reaching the target will end the game immediately. Player 1 will win."
       }
     ]
   }

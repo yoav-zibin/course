@@ -2322,7 +2322,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "اقلب أعلى ورقة. يأخذ صاحب الرتبة الأعلى الورقتين. عند التعادل يضع كل لاعب ورقة مقلوبة ويقلب أخرى إن استطاع. يفوز من يجمع الرزمة أو يملك أوراقًا أكثر بعد 600 قلبة.",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "اللاعب 1 · اكشف الورقة العلوية\nاقلب البطاقة العلوية لأعلى. تصبح رتبتها المرجع للكشف التالي.",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "اللاعب 2 · اكشف الورقة العلوية\nكشف البطاقة العليا التالية ومقارنة الرتب. هذه الألعاب مكافأة الاعتراف نتيجة الكشف.",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "اللاعب 2 · اكشف الورقة العلوية\nاقلب مرة أخرى وأعد فحص الكومة. يمكن أن يغير زوج خاص أو زوج مطابق من يجمع البطاقات."
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "اللاعب 2 · اكشف الورقة العلوية\nاقلب مرة أخرى وأعد فحص الكومة. يمكن أن يغير زوج خاص أو زوج مطابق من يجمع البطاقات.",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "اللاعب 2 · اكشف الورقة العلوية\nهذه الحركة رقم 600، وهي الأخيرة المسموح بها. سيفوز اللاعب 1."
       },
       "client_strings": {
         "draw": "تعادل",
@@ -2373,7 +2374,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Decke die oberste Karte auf. Der höhere Rang nimmt beide. Bei Gleichstand legt jeder eine verdeckt und deckt eine weitere auf, wenn möglich. Das ganze Deck oder mehr Karten nach 600 Aufdeckungen gewinnen.",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "Spieler 1 · Oberste Karte aufdecken\nDrehen Sie die oberste Karte offen nach oben. Sein Rang wird zur Referenz für die nächste Enthüllung.",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "Spieler 2 · Oberste Karte aufdecken\nZeigen Sie die nächste oberste Karte und vergleichen Sie die Ränge. Diese Spiele Belohnung erkennen das Ergebnis der Enthüllung.",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Spieler 2 · Oberste Karte aufdecken\nUmdrehen und erneut überprüfen Sie den Stapel. Ein spezielles Rank oder passendes Paar kann ändern, wer die Karten sammelt."
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Spieler 2 · Oberste Karte aufdecken\nUmdrehen und erneut überprüfen Sie den Stapel. Ein spezielles Rank oder passendes Paar kann ändern, wer die Karten sammelt.",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "Spieler 2 · Oberste Karte aufdecken\nDies ist Zug 600, der letzte erlaubte Zug. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "draw": "Unentschieden",
@@ -2424,7 +2426,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Voltea la carta superior. El rango mayor se lleva ambas. En empate, cada jugador pone una boca abajo y voltea otra si puede. Gana con toda la baraja o más cartas tras 600 giros.",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "Jugador 1 · Girar la carta superior\nGira la carta superior boca arriba. Su rango se convierte en la referencia para la siguiente revelación.",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "Jugador 2 · Girar la carta superior\nRevela la siguiente carta superior y compara las filas. Estos juegos recompensa reconociendo el resultado de la revelación.",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Jugador 2 · Girar la carta superior\nVoltear de nuevo y volver a comprobar el montón. Un rango especial o par que coincida puede cambiar quién recoge las cartas."
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Jugador 2 · Girar la carta superior\nVoltear de nuevo y volver a comprobar el montón. Un rango especial o par que coincida puede cambiar quién recoge las cartas.",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "Jugador 2 · Girar la carta superior\nEsta es la jugada 600, la última permitida. Ganará el jugador 1."
       },
       "client_strings": {
         "draw": "Empate",
@@ -2475,7 +2478,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Retournez la première carte. La plus forte prend les deux. En cas d’égalité, posez une carte cachée puis retournez-en une si possible. Gagnez avec tout le paquet ou le plus de cartes après 600 cartes retournées.",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "Joueur 1 · Retourner la carte du dessus\nTournez la carte du haut face vers le haut. Son rang devient la référence pour la prochaine révélation.",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "Joueur 2 · Retourner la carte du dessus\nRévèlez la carte supérieure suivante et comparez les rangs. Ces jeux récompensent en reconnaissant le résultat de la révélation.",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Joueur 2 · Retourner la carte du dessus\nFlipez encore et revérifiez la pile. Un grade spécial ou une paire d'appariement peut changer qui recueille les cartes."
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Joueur 2 · Retourner la carte du dessus\nFlipez encore et revérifiez la pile. Un grade spécial ou une paire d'appariement peut changer qui recueille les cartes.",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "Joueur 2 · Retourner la carte du dessus\nC’est le coup numéro 600, le dernier autorisé. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "draw": "Match nul",
@@ -2526,7 +2530,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "अपने ढेर का ऊपर का पत्ता पलटें। ऊँचा रैंक दोनों लेता है। बराबरी पर एक पत्ता उल्टा रखकर, हो सके तो दूसरा पलटें। पूरी गड्डी लेकर या 600 बार पलटने के बाद अधिक पत्तों से जीतें।",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "खिलाड़ी 1 · ऊपरी पत्ता पलटें\nशीर्ष कार्ड का चेहरा ऊपर घुमाएं। इसकी रैंकिंग अगली प्रकटीकरण के लिए संदर्भ बन जाती है।",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "खिलाड़ी 2 · ऊपरी पत्ता पलटें\nअगले शीर्ष कार्ड का पता लगाएं और रैंकों की तुलना करें। इन खेलों का पुरस्कार प्रकट के परिणाम को पहचानता है।",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "खिलाड़ी 2 · ऊपरी पत्ता पलटें\nफिर से फ्लिप करें और बैल को वापस लें। एक विशेष रैंकिंग या मेलिंग जोड़ी बदल सकती है कि कौन कार्ड इकट्ठा करता है।"
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "खिलाड़ी 2 · ऊपरी पत्ता पलटें\nफिर से फ्लिप करें और बैल को वापस लें। एक विशेष रैंकिंग या मेलिंग जोड़ी बदल सकती है कि कौन कार्ड इकट्ठा करता है।",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "खिलाड़ी 2 · ऊपरी पत्ता पलटें\nयह चाल संख्या 600 है, जो आखिरी अनुमत चाल है। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "draw": "ड्रॉ",
@@ -2577,7 +2582,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Vire a primeira carta. O maior valor leva as duas. No empate, cada um põe uma carta fechada e vira outra se puder. Ganhe com o baralho todo ou com mais cartas após 600 viradas.",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "Jogador 1 · Virar a carta do topo\nVire a carta de cima para cima. Sua classificação torna-se a referência para a próxima revelação.",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "Jogador 2 · Virar a carta do topo\nRevelar a próxima carta superior e comparar as filas. Estes jogos recompensam reconhecendo o resultado da revelação.",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Jogador 2 · Virar a carta do topo\nVoltar novamente e verificar novamente a pilha. Um par especial ou correspondente pode mudar quem recolhe as cartas."
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "Jogador 2 · Virar a carta do topo\nVoltar novamente e verificar novamente a pilha. Um par especial ou correspondente pode mudar quem recolhe as cartas.",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "Jogador 2 · Virar a carta do topo\nEsta é a jogada 600, a última permitida. O jogador 1 vencerá."
       },
       "client_strings": {
         "draw": "Empate",
@@ -2628,7 +2634,8 @@
         "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "翻开牌堆顶牌。点数大的拿走两张。平手时双方各盖一张，再翻一张（若有）。拿到全副牌，或翻牌600次后持牌更多的一方获胜。",
         "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.": "玩家 1 · 翻开顶牌\n将牌顶面的牌向上翻开。它的牌位成为下一个显示的参考。",
         "Player 2 · Flip top card\nReveal the next top card and compare the ranks. These games reward recognizing the result of the reveal.": "玩家 2 · 翻开顶牌\n下一张牌再下一张, 比较下一张牌。 这些游戏奖励 承认披露的结果 。",
-        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "玩家 2 · 翻开顶牌\n重新翻转并重新检查堆积物。 特殊等级或匹配的对可以改变谁收集卡片。"
+        "Player 2 · Flip top card\nFlip again and recheck the pile. A special rank or matching pair can change who collects the cards.": "玩家 2 · 翻开顶牌\n重新翻转并重新检查堆积物。 特殊等级或匹配的对可以改变谁收集卡片。",
+        "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win.": "玩家 2 · 翻开顶牌\n这是第600步，也是允许的最后一步。 玩家1将获胜。"
       },
       "client_strings": {
         "draw": "平局",
@@ -2827,8 +2834,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.",
-        "move": null
+        "text": "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips."
       },
       {
         "text": "Player 1 · Flip top card\nTurn the top card face up. Its rank becomes the reference for the next reveal.",
@@ -2847,6 +2853,2992 @@
         "move": {
           "flip": true
         }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        },
+        "text": "Player 2 · Flip top card\nThis is move 600, the last move allowed. Player 1 will win."
       }
     ]
   }

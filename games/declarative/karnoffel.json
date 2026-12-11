@@ -1848,7 +1848,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "لعب خمس الحيل مع الشريك عبر الطاولة. تتغير البدلة الخاصة التي يمكن للبطاقات أن تتغلب على الرصاص ، وتفوز الشراكة التي تفوز بمزيد من الحيل بالصفقة.",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "اللاعب 1 · العب Q♠. يؤدي ملكة البستوني. هذا يحدد الدعوى لخدعة ، ولكن الدعوى الخاصة المختارة يمكن أن تغير البطاقات التي تفوقها.",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "اللاعب 2 · العب J♠. جاك البستوني يطعن في نفس الخدعة. في هذه اللعبة يمكن للاعب أن يلعب أي دعوى ، لذلك فإن الدعوى التالية هي خيار.",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "اللاعب 3 · العب J♥. يلعب أربعة أشخاص توزيعة واحدة في فريقين، ويجلس الشريكان متقابلين. يحصل كل لاعب على خمس أوراق من مجموعة بلا آسات. تحدد أدنى ورقة مكشوفة الفئة المختارة. عند التعادل تُعتمد الورقة التي وُزّعت أولًا.\n\nيبدأ صاحب المقعد الأول، ثم يستمر اللعب مع عقارب الساعة. يمكنك لعب أي فئة. تفوز أعلى ورقة من فئة البدء ما لم تتغلب عليها ورقة من الفئة المختارة. يبدأ الفائز بالأكلة التالية. يفوز الفريق الذي يحرز ثلاث أكلات أولًا.\n\nأوراق J و6 و2 من الفئة المختارة هي أقوى أوراق الحكم بهذا الترتيب. أمام فئة أخرى، تتغلب 3 المختارة على الأوراق حتى Q، و4 حتى J، و5 حتى 10. إذا بدأت الأكلة بالفئة المختارة فالترتيب هو J ثم 6 ثم 2 ثم K ثم 3 ثم Q ثم 4 ثم 5 ثم 10 ثم 9 ثم 8. تهزم 7 المختارة كل الأوراق عدا J من فئتها إذا بدأت الأكلة، وتخسر إذا لُعبت لاحقًا. لا يجوز أن تبدأ بها الأكلة الأولى."
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "اللاعب 3 · العب J♥. يلعب أربعة أشخاص توزيعة واحدة في فريقين، ويجلس الشريكان متقابلين. يحصل كل لاعب على خمس أوراق من مجموعة بلا آسات. تحدد أدنى ورقة مكشوفة الفئة المختارة. عند التعادل تُعتمد الورقة التي وُزّعت أولًا.\n\nيبدأ صاحب المقعد الأول، ثم يستمر اللعب مع عقارب الساعة. يمكنك لعب أي فئة. تفوز أعلى ورقة من فئة البدء ما لم تتغلب عليها ورقة من الفئة المختارة. يبدأ الفائز بالأكلة التالية. يفوز الفريق الذي يحرز ثلاث أكلات أولًا.\n\nأوراق J و6 و2 من الفئة المختارة هي أقوى أوراق الحكم بهذا الترتيب. أمام فئة أخرى، تتغلب 3 المختارة على الأوراق حتى Q، و4 حتى J، و5 حتى 10. إذا بدأت الأكلة بالفئة المختارة فالترتيب هو J ثم 6 ثم 2 ثم K ثم 3 ثم Q ثم 4 ثم 5 ثم 10 ثم 9 ثم 8. تهزم 7 المختارة كل الأوراق عدا J من فئتها إذا بدأت الأكلة، وتخسر إذا لُعبت لاحقًا. لا يجوز أن تبدأ بها الأكلة الأولى.",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "العب الخدعة النهائية. الشراكة التي أمنت ثلاث حيل ستأخذ اليد. سيفوز اللاعبون 2 و 4 معًا."
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -1878,7 +1879,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "Spielen Sie fünf Tricks mit dem Partner über den Tisch. Die Sonderfarbe ändert, welche Karten die Führung schlagen können, und die Partnerschaft gewinnt mehr Tricks gewinnt den Deal.",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "Spieler 1 · Q♠ spielen. Führen Sie die Königin der Pik. Dies setzt die Farbe für einen Stich, aber die gewählte Sonderfarbe kann ändern, welche Karten über sie ranken.",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "Spieler 2 · J♠ spielen. Der Pik-Buben konkurriert den gleichen Trick. In diesem Spiel kann ein Spieler jeden Anzug spielen, so dass folgende Farbe ist eine Wahl.",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Spieler 3 · J♥ spielen. Die höchste Karte der ausgespielten Farbe sticht, sofern keine wirksame Karte der gewählten Farbe sie schlägt."
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Spieler 3 · J♥ spielen. Die höchste Karte der ausgespielten Farbe sticht, sofern keine wirksame Karte der gewählten Farbe sie schlägt.",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "Spielen Sie den letzten Stich. Die Partnerschaft, die drei Tricks gesichert wird die Hand nehmen. Spieler 2 und 4 gewinnen zusammen."
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -1908,7 +1910,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "Juega cinco trucos con el socio en la mesa. El traje especial cambia las cartas que pueden vencer al líder, y la asociación que gana más trucos gana el trato.",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "Jugador 1 · Jugar Q♠. Lidera a la reina de picas. Esto establece el traje para un truco, pero el traje especial elegido puede cambiar qué cartas lo superan.",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "Jugador 2 · Jugar J♠. La jota de picas disputa el mismo truco. En este juego un jugador puede jugar cualquier palo, por lo que seguir el palo es una opción.",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Jugador 3 · Jugar J♥. Gana la carta más alta del palo de salida salvo que la supere una carta del palo elegido."
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Jugador 3 · Jugar J♥. Gana la carta más alta del palo de salida salvo que la supere una carta del palo elegido.",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "Juega el truco final. La asociación que aseguró tres trucos tomará la mano. Jugadores 2 y 4 ganarán juntos."
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -1938,7 +1941,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "Jouer cinq tours avec le partenaire à travers la table. Le costume spécial change quelles cartes peuvent battre le devant, et le partenariat gagnant plus de tours gagne l'affaire.",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "Joueur 1 · Jouer Q♠. Dirigez la reine des piques. Cela met le costume pour un tour, mais le costume spécial choisi peut changer quelles cartes le surpassent.",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "Joueur 2 · Jouer J♠. Le jack de piques conteste le même truc. Dans ce jeu, un joueur peut jouer n'importe quel costume, donc le costume suivant est un choix.",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Joueur 3 · Jouer J♥. Quatre personnes jouent une donne en deux équipes. Les partenaires sont face à face. Chacun reçoit cinq cartes d’un jeu sans as. La carte dévoilée la plus basse fixe la couleur choisie. En cas d’égalité, la première distribuée compte.\n\nLa première place entame, puis on joue dans le sens horaire. Vous pouvez jouer n’importe quelle couleur. La plus forte carte de la couleur demandée remporte le pli, sauf si une carte de la couleur choisie la bat. Le gagnant du pli entame le suivant. La première équipe à gagner trois plis remporte la partie.\n\nLe valet, le 6 et le 2 de la couleur choisie sont les atouts pleins, dans cet ordre. Contre une autre couleur, le 3 choisi bat jusqu’à la dame, le 4 jusqu’au valet et le 5 jusqu’au 10. Si la couleur choisie est entamée, l’ordre est valet, 6, 2, roi, 3, dame, 4, 5, 10, 9, 8. Le 7 choisi bat tout sauf le valet choisi quand il entame un pli. Sinon, il perd. Il ne peut pas entamer le premier pli."
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Joueur 3 · Jouer J♥. Quatre personnes jouent une donne en deux équipes. Les partenaires sont face à face. Chacun reçoit cinq cartes d’un jeu sans as. La carte dévoilée la plus basse fixe la couleur choisie. En cas d’égalité, la première distribuée compte.\n\nLa première place entame, puis on joue dans le sens horaire. Vous pouvez jouer n’importe quelle couleur. La plus forte carte de la couleur demandée remporte le pli, sauf si une carte de la couleur choisie la bat. Le gagnant du pli entame le suivant. La première équipe à gagner trois plis remporte la partie.\n\nLe valet, le 6 et le 2 de la couleur choisie sont les atouts pleins, dans cet ordre. Contre une autre couleur, le 3 choisi bat jusqu’à la dame, le 4 jusqu’au valet et le 5 jusqu’au 10. Si la couleur choisie est entamée, l’ordre est valet, 6, 2, roi, 3, dame, 4, 5, 10, 9, 8. Le 7 choisi bat tout sauf le valet choisi quand il entame un pli. Sinon, il perd. Il ne peut pas entamer le premier pli.",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "Jouer le dernier tour. Le partenariat qui a sécurisé trois tours prendra la main. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -1968,7 +1972,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "मेज के पार साथी के साथ पांच चाल खेलें. विशेष सूट परिवर्तन जो कार्ड हरा सकते हैं नेतृत्व हरा सकते हैं, और साझेदारी अधिक चाल जीत जीत जीत.",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "खिलाड़ी 1 · Q♠ खेलें. हुकुम की बेगम को ले जाएँ. यह सूट एक चाल के लिए सेट करता है, लेकिन चुना हुआ विशेष सूट इसे तोड़ने के लिए बदल सकता है.",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "खिलाड़ी 2 · J♠ खेलें. हुकुम की प्रतियोगिता का गुलाम एक ही खेल का मालिक है. इस खेल में खिलाड़ी किसी भी सूट खेल खेल खेल खेल सकते हैं, इसलिए अनुसरण कर एक विकल्प है.",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "खिलाड़ी 3 · J♥ खेलें. जिस सूट से चाल शुरू हुई उसका सबसे बड़ा पत्ता जीतता है, जब तक चुने हुए सूट का कोई पत्ता उसे हरा न दे।"
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "खिलाड़ी 3 · J♥ खेलें. जिस सूट से चाल शुरू हुई उसका सबसे बड़ा पत्ता जीतता है, जब तक चुने हुए सूट का कोई पत्ता उसे हरा न दे।",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "अंतिम चाल खेलें. साथ में तीन चाल है कि सुरक्षित तीन चाल हाथ ले जाएगा. खिलाड़ी 2 और 4 एक साथ जीत जाएगा."
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -1998,7 +2003,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "Jogue cinco truques com o parceiro em toda a mesa. O fato especial muda que cartas podem vencer o líder, e a parceria ganhando mais truques ganha o acordo.",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "Jogador 1 · Jogar Q♠. Liderar a rainha de espadas. Isto define o fato para um truque, mas o fato especial escolhido pode mudar quais cartas acima dele.",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "Jogador 2 · Jogar J♠. O valete de espadas disputa o mesmo truque. Neste jogo um jogador pode jogar qualquer fato, por isso seguir o fato é uma escolha.",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Jogador 3 · Jogar J♥. A carta mais alta do naipe de saída vence, a menos que uma carta do naipe escolhido a supere."
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "Jogador 3 · Jogar J♥. A carta mais alta do naipe de saída vence, a menos que uma carta do naipe escolhido a supere.",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "Jogue o truque final. A parceria que garantiu três truques vai tomar a mão. Os jogadores 2 e 4 vão ganhar juntos."
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -2028,7 +2034,8 @@
         "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal.": "与对手玩五把戏。特殊西装可以改变牌能打赢的领先,而赢得更多花招的伙伴关系则赢得了交易。",
         "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.": "玩家 1 · 打出 Q♠. 领导黑桃 Q。 这为骗术设置了套装, 但选中的特殊套装可以改变哪些牌比哪一种牌更高级 。",
         "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.": "玩家 2 · 打出 J♠. 黑桃 J 与玩家比赛同样的把戏。 在这个游戏中, 玩家可以玩任何一套西装, 所以追逐西装是一个选择 。",
-        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "玩家 3 · 打出 J♥. 四人分成两队，坐在对面的两人为搭档。只打一局。使用去掉 A 的牌，每人五张。四张亮牌中点数最低的一张决定选定花色。同点数时，以最先发出的牌为准。\n\n第一座位领出，之后按顺时针方向出牌。可以出任意花色。领出花色中最大的牌赢墩，但可能被有王牌效力的选定花色牌压过。赢墩者领出下一墩，先赢三墩的队伍获胜。\n\n选定花色的 J、6、2 都是王牌，按此顺序由强到弱。对其他花色，选定花色的 3 可压过 Q 及以下的牌，4 可压过 J 及以下的牌，5 可压过 10 及以下的牌。若领出选定花色，牌序为 J、6、2、K、3、Q、4、5、10、9、8。选定花色的 7 领出时只会输给同花色的 J，跟出时必输，且不能领出首墩。"
+        "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.": "玩家 3 · 打出 J♥. 四人分成两队，坐在对面的两人为搭档。只打一局。使用去掉 A 的牌，每人五张。四张亮牌中点数最低的一张决定选定花色。同点数时，以最先发出的牌为准。\n\n第一座位领出，之后按顺时针方向出牌。可以出任意花色。领出花色中最大的牌赢墩，但可能被有王牌效力的选定花色牌压过。赢墩者领出下一墩，先赢三墩的队伍获胜。\n\n选定花色的 J、6、2 都是王牌，按此顺序由强到弱。对其他花色，选定花色的 3 可压过 Q 及以下的牌，4 可压过 J 及以下的牌，5 可压过 10 及以下的牌。若领出选定花色，牌序为 J、6、2、K、3、Q、4、5、10、9、8。选定花色的 7 领出时只会输给同花色的 J，跟出时必输，且不能领出首墩。",
+        "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together.": "玩最后的把戏。 获得三个把戏的合伙关系将掌握在手。 2和4的玩家将一起赢。"
       },
       "client_strings": {
         "title": "Karnöffel",
@@ -2056,22 +2063,108 @@
         "text": "Play five tricks with the partner across the table. The special suit changes which cards can beat the lead, and the partnership winning more tricks wins the deal."
       },
       {
-        "text": "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it.",
         "move": {
           "card": 49
-        }
+        },
+        "text": "Player 1 · Play Q♠. Lead the queen of spades. This sets the suit for a trick, but the chosen special suit can change which cards outrank it."
       },
       {
-        "text": "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice.",
         "move": {
           "card": 48
+        },
+        "text": "Player 2 · Play J♠. The jack of spades contests the same trick. In this game a player may play any suit, so following suit is a choice."
+      },
+      {
+        "move": {
+          "card": 35
+        },
+        "text": "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it."
+      },
+      {
+        "move": {
+          "card": 14
         }
       },
       {
-        "text": "Player 3 · Play J♥. The highest card of the led suit wins unless a chosen card beats it.",
         "move": {
-          "card": 35
+          "card": 31
         }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        },
+        "text": "Play the final trick. The partnership that secured three tricks will take the hand. Players 2 and 4 will win together."
       }
     ]
   }

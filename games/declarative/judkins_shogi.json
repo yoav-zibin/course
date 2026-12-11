@@ -6315,7 +6315,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "كش ملك الملك الخصم على لوحة ستة من ستة. يمكن أن تعود القطع الملتقطة كقطرات.",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "قطعة R لـالأسود في f1 → انتقل إلى f5 → رقِّ القطعة. الغراب الأسود يتحرك عميقا في معسكر العدو ويعزز. يمكن الوصول إلى المنطقة إضافة خيارات حركة جديدة.",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "قطعة K لـالأبيض في f6 → انتقل إلى f5. ملك الأبيض يلتقط تلك الغراب. يساعد الترويج على تحريك القطعة ولكن لا يمكنه حمايتها من الاستيلاء القانوني.",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "قطعة B لـالأسود في e1 → انتقل إلى a5 → رقِّ القطعة. يدخل الأسقف الأسود إلى منطقة الترويج أيضًا. يضيف الترويج خيارات قريبة المدى إلى مداه القطري."
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "قطعة B لـالأسود في e1 → انتقل إلى a5 → رقِّ القطعة. يدخل الأسقف الأسود إلى منطقة الترويج أيضًا. يضيف الترويج خيارات قريبة المدى إلى مداه القطري.",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "قطعة +B لـالأبيض في d2 → انتقل إلى b4. لن يبقى للملك المهدد أي مخرج قانوني. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "accept": "قبول وعدّ القطع",
@@ -6379,7 +6380,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "Schachmat den gegnerischen König auf dem sechs-mal-sechs-Brett. Gefangene Stücke können als Tropfen zurückkehren.",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "Schwarz R auf f1 → Nach f5 ziehen → Befördern. Der schwarze Hahn bewegt sich tief in das feindliche Lager und fördert. Das Erreichen der Zone kann neue Bewegungsmöglichkeiten hinzufügen.",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "Weiß K auf f6 → Nach f5 ziehen. Whites König fängt diesen Hahn. Förderung hilft einem Stück bewegen, aber kann es nicht vor einer legalen Erfassung schützen.",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "Schwarz B auf e1 → Nach a5 ziehen → Befördern. Der schwarze Bischof tritt auch in die Förderzone ein. Förderung fügt seiner Diagonalen Reichweite Nahbereichsoptionen hinzu."
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "Schwarz B auf e1 → Nach a5 ziehen → Befördern. Der schwarze Bischof tritt auch in die Förderzone ein. Förderung fügt seiner Diagonalen Reichweite Nahbereichsoptionen hinzu.",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "Weiß +B auf d2 → Nach b4 ziehen. Der angegriffene König kann dem Schach nicht mehr entkommen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "accept": "Annehmen und Material zählen",
@@ -6443,7 +6445,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "Jaque mate el rey contrario en el tablero de seis por seis. Piezas capturadas pueden regresar como gotas.",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "R de Negras en f1 → Mover a f5 → Promocionar. La torre negra se mueve profundamente en el campo enemigo y promueve. Alcanzar la zona puede agregar nuevas opciones de movimiento.",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "K de Blancas en f6 → Mover a f5. El rey de White captura esa torre. La promoción ayuda a mover una pieza, pero no puede protegerla de una captura legal.",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "B de Negras en e1 → Mover a a5 → Promocionar. El obispo negro entra en la zona de promoción también. Promoviendo agrega opciones de alcance cercano a su alcance diagonal."
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "B de Negras en e1 → Mover a a5 → Promocionar. El obispo negro entra en la zona de promoción también. Promoviendo agrega opciones de alcance cercano a su alcance diagonal.",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "+B de Blancas en d2 → Mover a b4. El rey amenazado quedará sin escapatoria legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "accept": "Aceptar y contar material",
@@ -6507,7 +6510,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "Vérifiez le roi adverse sur le plateau six sur six. Les morceaux capturés peuvent revenir en gouttes.",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "R de Noir en f1 → Déplacer en f5 → Promouvoir. Le rook noir se déplace profondément dans le camp ennemi et favorise. Atteindre la zone peut ajouter de nouvelles options de mouvement.",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "K de Blanc en f6 → Déplacer en f5. Le roi de White capture ce rook. La promotion aide un morceau de mouvement mais ne peut pas le protéger d'une capture légale.",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "B de Noir en e1 → Déplacer en a5 → Promouvoir. L'évêque noir entre aussi dans la zone de promotion. La promotion ajoute des options à portée de gamme à sa portée diagonale."
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "B de Noir en e1 → Déplacer en a5 → Promouvoir. L'évêque noir entre aussi dans la zone de promotion. La promotion ajoute des options à portée de gamme à sa portée diagonale.",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "+B de Blanc en d2 → Déplacer en b4. Le roi menacé n’aura plus de parade légale. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "accept": "Accepter et compter le matériel",
@@ -6571,7 +6575,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "छः इंच बोर्ड पर विरोधी राजा को जांचो. कैप्चर किए गए टुकड़े बरसात की तरह वापस आ सकते हैं.",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "काला की R गोटी f1 पर → f5 पर चलें → पदोन्नति. काला हाथी दुश्‍मन शिविर में गहरी चाल चलता है और उसका जोश भी बढ़ाता है ।",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "सफ़ेद की K गोटी f6 पर → f5 पर चलें. सफेद राजा कि हाथी को पकड़ लेता है. प्रमोशन एक टुकड़ा चाल मदद करता है लेकिन एक कानूनी कैप्चर से इसे सुरक्षित नहीं कर सकते.",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "काला की B गोटी e1 पर → a5 पर चलें → पदोन्नति. काले बिशप भी प्रक्षेपित क्षेत्र में प्रवेश करते हैं. प्रोमोटिंग विकल्प अपने आंतरण तक पहुँचने के लिए बंद सीमा को भी आगे बढ़ा देते हैं."
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "काला की B गोटी e1 पर → a5 पर चलें → पदोन्नति. काले बिशप भी प्रक्षेपित क्षेत्र में प्रवेश करते हैं. प्रोमोटिंग विकल्प अपने आंतरण तक पहुँचने के लिए बंद सीमा को भी आगे बढ़ा देते हैं.",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "सफ़ेद की +B गोटी d2 पर → b4 पर चलें. शह में घिरे राजा को बचाने की कोई वैध चाल नहीं रहेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "accept": "स्वीकारें और मोहरे गिनें",
@@ -6635,7 +6640,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "Chequema o rei oposto na placa seis por seis. Peças capturadas podem voltar como gotas.",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "R de Pretas em f1 → Mover para f5 → Promover. A torre preta se move profundamente no campo inimigo e promove. Alcançando a zona pode adicionar novas opções de movimento.",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "K de Brancas em f6 → Mover para f5. O rei de White captura essa torre. Promoção ajuda uma peça mover-se, mas não pode protegê-lo de uma captura legal.",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "B de Pretas em e1 → Mover para a5 → Promover. O bispo negro entra também na zona de promoção. Promoção adiciona opções de curto alcance ao seu alcance diagonal."
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "B de Pretas em e1 → Mover para a5 → Promover. O bispo negro entra também na zona de promoção. Promoção adiciona opções de curto alcance ao seu alcance diagonal.",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "+B de Brancas em d2 → Mover para b4. O rei ameaçado ficará sem saída legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "accept": "Aceitar e contar material",
@@ -6699,7 +6705,8 @@
         "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops.": "6乘6的板块上将对方国王交上检查站 被俘获的碎片可以随着滴水而返回",
         "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.": "先手R在f1 → 移到 f5 → 升变. 黑虎深入敌营并推进。到达该区可以增加新的移动选项。",
         "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.": "后手K在f6 → 移到 f5. 白王抓住了那条龙 晋升有助于一小步 但无法保护它不受法律的捕捉",
-        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "先手B在e1 → 移到 a5 → 升变. 黑主教也进入晋升区,促进近距离选择,使其达到对角。"
+        "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.": "先手B在e1 → 移到 a5 → 升变. 黑主教也进入晋升区,促进近距离选择,使其达到对角。",
+        "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win.": "后手+B在d2 → 移到 b4. 被将军的王将无路可逃。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "accept": "接受并计算子力",
@@ -6754,31 +6761,196 @@
         "text": "Checkmate the opposing king on the six-by-six board. Captured pieces can return as drops."
       },
       {
-        "text": "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options.",
         "move": {
           "type": "move",
           "from": 35,
           "to": 11,
           "promote": true
-        }
+        },
+        "text": "Black R at f1 → Move to f5 → Promote. The black rook moves deep into the enemy camp and promotes. Reaching the zone can add new movement options."
       },
       {
-        "text": "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture.",
         "move": {
           "type": "move",
           "from": 5,
           "to": 11,
           "promote": false
-        }
+        },
+        "text": "White K at f6 → Move to f5. White's king captures that rook. Promotion helps a piece move but cannot protect it from a legal capture."
       },
       {
-        "text": "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach.",
         "move": {
           "type": "move",
           "from": 34,
           "to": 6,
           "promote": true
+        },
+        "text": "Black B at e1 → Move to a5 → Promote. The black bishop enters the promotion zone too. Promoting adds close-range options to its diagonal reach."
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 1,
+          "to": 6,
+          "promote": false
         }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 33,
+          "to": 22,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 11,
+          "to": 16,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 22,
+          "to": 9,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 3,
+          "to": 9,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "drop",
+          "piece": 7,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 16,
+          "to": 22,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 32,
+          "to": 27,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 6,
+          "to": 27,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 30,
+          "to": 25,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 0,
+          "to": 24,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 25,
+          "to": 24,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "drop",
+          "piece": 6,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "type": "drop",
+          "piece": 6,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 12,
+          "to": 18,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 24,
+          "to": 18,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "drop",
+          "piece": 6,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 18,
+          "to": 12,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 20,
+          "to": 32,
+          "promote": true
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 31,
+          "to": 32,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 27,
+          "to": 13,
+          "promote": false
+        },
+        "text": "White +B at d2 → Move to b4. The threatened king will have no legal escape. This move will give P2 the win."
       }
     ]
   }

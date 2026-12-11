@@ -6500,8 +6500,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "تمرير بدلا من قبول عقد قبل رؤية ما الآخرين سوف محاولة.",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "المزايدة السابعة. هذا يضع الشراكة في نزاع على الحق في اختيار ترامب.",
         "The third seat passes and avoids raising the target.": "المقعد الثالث يمر ويتجنب رفع الهدف.",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "رفع إلى تسعة. هذا يحل محل العرض السابق ، لكنه يلزم أيضًا الشراكة الفائزة بهدف أعلى.",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": "اختر ترامب. بطاقات التسجيل الخاصة تهم الآن كلا الفريقين أثناء اللعب."
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "Q من البستوني. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة P2, P4 فوزاً مشتركاً. النتيجة النهائية: 28 – 62."
       },
       "client_strings": {
         "ace": "A",
@@ -6603,8 +6602,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "Pass statt einen Vertrag anzunehmen, bevor Sie sehen, was andere bieten.",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "Bieten Sie sieben. Dies bringt die Partnerschaft in Streit um das Recht, Trumpf zu wählen.",
         "The third seat passes and avoids raising the target.": "Der dritte Sitz geht vorüber und verhindert die Erhöhung des Ziels.",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "Erhöhen Sie auf neun. Dies ersetzt das frühere Gebot, aber es verpflichtet auch die Gewinner-Partnerschaft zu einem höheren Ziel.",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": "Wählen Sie Trumpf. Seine speziellen Punktekarten sind nun wichtig für beide Teams während des Spiels."
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "D in Pik. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnen P2, P4 gemeinsam. Endstand: 28 – 62."
       },
       "client_strings": {
         "ace": "A",
@@ -6706,8 +6704,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "Pase en lugar de aceptar un contrato antes de ver lo que otros van a pujar.",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "La oferta siete, que pone a la asociación en la disputa por el derecho a elegir triunfo.",
         "The third seat passes and avoids raising the target.": "El tercer asiento pasa y evita elevar el objetivo.",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "Suba a nueve. Esto reemplaza la oferta anterior, pero también compromete a la asociación ganadora a un objetivo más alto.",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": "Elige triunfo. Sus cartas especiales de puntuación ahora importan para ambos equipos durante el juego."
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "D de Picas. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria compartida a P2, P4. Marcador final: 28 – 62."
       },
       "client_strings": {
         "ace": "A",
@@ -6809,8 +6806,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "Passez au lieu d'accepter un contrat avant de voir ce que d'autres vont soumissionner.",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "Enchérir sept. Cela met la société en conflit pour le droit de choisir la prime.",
         "The third seat passes and avoids raising the target.": "Le troisième siège passe et évite de relever la cible.",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "Levez à neuf. Cela remplace la soumission antérieure, mais il engage également le partenariat gagnant à une cible plus élevée.",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": "Choisissez la prime. Ses cartes de notation spéciales comptent maintenant pour les deux équipes pendant le jeu."
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "D de Pique. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera une victoire commune à P2, P4. Score final : 28 – 62."
       },
       "client_strings": {
         "ace": "A",
@@ -6912,8 +6908,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "दूसरों से बात करने से पहले एक समझौते स्वीकार करने के बजाय ।",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "सात में से सात. यह सही चुनने के लिए साझेदारी में योग देता है.",
         "The third seat passes and avoids raising the target.": "तीसरा सीट आगे बढ़ता है और लक्ष्य को बढ़ने से रोकता है ।",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "9 को ऊपर उठाएँ. यह पहले बोली को बदल देता है, लेकिन यह भी एक उच्च लक्ष्य के लिए जीत साझेदारी करता है.",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": ". इसके विशेष परिक्षण कार्ड अब खेलने के दौरान दोनों टीमों के लिए बात करते हैं."
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "हुकुम का Q. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2, P4 साथ जीतेंगे। अंतिम स्कोर 28 – 62 होगा।"
       },
       "client_strings": {
         "ace": "A",
@@ -7015,8 +7010,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "Passar em vez de aceitar um contrato antes de ver o que outros vão oferecer.",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "Oferta sete. Isso coloca a parceria em disputa pelo direito de escolher trunfo.",
         "The third seat passes and avoids raising the target.": "O terceiro assento passa e evita elevar o alvo.",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "Elevação para nove. Isto substitui a lance anterior, mas também compromete a parceria vencedora para um alvo superior.",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": "Escolha trunfo. As suas cartas de pontuação especiais agora importam para ambas as equipes durante o jogo."
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "D de Espadas. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória conjunta a P2, P4. Placar final: 28 – 62."
       },
       "client_strings": {
         "ace": "A",
@@ -7118,8 +7112,7 @@
         "Pass instead of accepting a contract before seeing what others will bid.": "而不是在看到其他人出价之前接受合同。",
         "Bid seven. This puts the partnership in contention for the right to choose trump.": "7号投标 这使得伙伴关系在争夺选择王位的权利上争论不休",
         "The third seat passes and avoids raising the target.": "第三张席位通行证,避免提高目标。",
-        "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.": "提升至9。这取代了先前的投标,但也使胜出伙伴关系的目标更高。",
-        "Choose trump. Its special scoring cards now matter to both teams during play.": "选择王牌。它的特殊得分卡 现在对两队在比赛中都很重要。"
+        "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62.": "黑桃Q. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2, P4 共同获胜。 最终比分为 28 – 62。"
       },
       "client_strings": {
         "ace": "A",
@@ -7355,37 +7348,1639 @@
         "text": "Bid on the points your partnership can take, then use trump to collect the valuable cards."
       },
       {
-        "text": "Pass instead of accepting a contract before seeing what others will bid.",
         "move": {
           "type": "pass"
-        }
+        },
+        "text": "Pass instead of accepting a contract before seeing what others will bid."
       },
       {
-        "text": "Bid seven. This puts the partnership in contention for the right to choose trump.",
         "move": {
           "type": "bid",
           "value": 7
-        }
+        },
+        "text": "Bid seven. This puts the partnership in contention for the right to choose trump."
       },
       {
-        "text": "The third seat passes and avoids raising the target.",
         "move": {
           "type": "pass"
-        }
+        },
+        "text": "The third seat passes and avoids raising the target."
       },
       {
-        "text": "Raise to nine. This replaces the earlier bid, but it also commits the winning partnership to a higher target.",
         "move": {
           "type": "bid",
           "value": 9
         }
       },
       {
-        "text": "Choose trump. Its special scoring cards now matter to both teams during play.",
         "move": {
           "type": "trump",
           "suit": 3
         }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 43,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 48,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 39,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 41,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 40,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 0,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 51,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 44,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 49,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 47,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 22,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 36,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 42,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 29,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 46,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 50,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 7,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 24,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 27,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 45,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 15,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 9,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 25,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 7
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 0
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 1,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 42,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 6,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 0,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 23,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 16,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 9,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 18,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 10,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 28,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 7,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 12,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 20,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 33,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 8,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 2,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 11,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 4,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 26,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 24,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 51,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 48,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 5,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 7
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 1
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            44,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 17,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 32,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 23,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 29,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 21,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 24,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 18,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 9,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 44,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 25,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 51,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 15,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 47,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 39,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 16,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 20,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 14,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 19,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 13,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 37,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 46,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 22,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 12,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 7
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 3
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 40,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 39,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 49,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 46,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 44,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 8,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 50,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 47,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 32,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 2,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 22,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 30,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 41,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 51,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 27,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 48,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 36,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 43,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 16,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 45,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 12,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 42,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 20,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 8
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 3
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            18,
+            23,
+            2
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 42,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 39,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 49,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 51,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 50,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 47,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 45,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 44,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 10,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 43,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 2,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 22,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 46,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 48,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 40,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 34,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 26,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 11,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 23,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 38,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 19,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 41,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 18,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 7
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 0
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            34,
+            25,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 7,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 4,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 42,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 8,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 34,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 5,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 51,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 11,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 1,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 0,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 12,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 20,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 9,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 6,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 37,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 19,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 25,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 10,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 24,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 2,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 18,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 50,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 33,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 8
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 30,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 28,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 34,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 16,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 50,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 37,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 39,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 46,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 36,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 33,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 32,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 8,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 35,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 31,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 38,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 41,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 49,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 7,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 26,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 27,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 29,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 0,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 18,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "bid",
+          "value": 8
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "trump",
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "cards": [
+            12,
+            17,
+            25,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 30,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 38,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 35,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 28,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 15,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 31,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 3,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 27,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 12,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 26,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 32,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 39,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 33,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 37,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 25,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 36,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 16,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 44,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 4,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 34,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 29,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 41,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 17,
+          "buried": []
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "top": 49,
+          "buried": []
+        },
+        "text": "Q of Spades. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 28 – 62."
       }
     ]
   }

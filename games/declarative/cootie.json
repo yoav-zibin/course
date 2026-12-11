@@ -911,7 +911,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "إنهاء علة الخاص بك أولا. لفة للجسم قبل إرفاق أجزاء أخرى.",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "اللاعب 1 · ارمِ\nلفة للبحث عن واحد. بدون جسم لا يمكنك البدء في تجميع الخلل.",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "اللاعب 2 · ارمِ\nاللاعب التالي لفات لخطأ الخاصة بهم. كل وجه يتوافق مع جزء معين.",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "اللاعب 1 · ارمِ\nلفة مرة أخرى والتحقق من جزء ضد القطع المرفقة بالفعل. بعض الأجزاء تحتاج إلى رأس أولا."
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "اللاعب 1 · ارمِ\nلفة مرة أخرى والتحقق من جزء ضد القطع المرفقة بالفعل. بعض الأجزاء تحتاج إلى رأس أولا.",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "اللاعب 2 · ارمِ\nبهذه الحركة ستُضاف القطعة الأخيرة الناقصة إلى المجموعة الفائزة. سيفوز اللاعب 2."
       },
       "client_strings": {
         "collection_part_0": "الجسم",
@@ -954,7 +955,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "Beenden Sie Ihren Bug zuerst. Rollen Sie für den Körper, bevor Sie andere Teile befestigen.",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Spieler 1 · Würfeln\nRoll, um nach einem zu suchen. Ohne einen Körper können Sie nicht beginnen, den Bug zusammenzustellen.",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Spieler 2 · Würfeln\nDer nächste Spieler rollt für seinen eigenen Bug. Jedes Gesicht entspricht einem bestimmten Teil.",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Spieler 1 · Würfeln\nRollen Sie erneut und überprüfen Sie das Teil an den bereits befestigten Stücken. Einige Teile benötigen zuerst einen Kopf."
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Spieler 1 · Würfeln\nRollen Sie erneut und überprüfen Sie das Teil an den bereits befestigten Stücken. Einige Teile benötigen zuerst einen Kopf.",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Spieler 2 · Würfeln\nDamit kommt das letzte fehlende Stück zur siegreichen Sammlung hinzu. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "collection_part_0": "Körper",
@@ -997,7 +999,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "Termina tu error primero. Roda para el cuerpo antes de unir otras partes.",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Jugador 1 · Tirar\nRodar para buscar uno. Sin un cuerpo no se puede empezar a montar el error.",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Jugador 2 · Tirar\nEl siguiente jugador rueda para su propio bug. Cada cara corresponde a una parte particular.",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Jugador 1 · Tirar\nRodar de nuevo y comprobar la parte contra las piezas ya adjuntas. Algunas partes necesitan una cabeza primero."
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Jugador 1 · Tirar\nRodar de nuevo y comprobar la parte contra las piezas ya adjuntas. Algunas partes necesitan una cabeza primero.",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Jugador 2 · Tirar\nAsí se añadirá la última pieza que falta en la colección ganadora. Ganará el jugador 2."
       },
       "client_strings": {
         "collection_part_0": "Cuerpo",
@@ -1040,7 +1043,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "Finissez d'abord votre bug. Roulez pour le corps avant de fixer d'autres parties.",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Joueur 1 · Lancer\nRoulez pour en chercher un. Sans un corps, vous ne pouvez pas commencer à assembler le bug.",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Joueur 2 · Lancer\nLe prochain joueur roule pour son propre bug. Chaque visage correspond à une partie particulière.",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Joueur 1 · Lancer\nRoulez encore et vérifiez la pièce contre les pièces déjà attachées. Certaines pièces ont besoin d'une tête d'abord."
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Joueur 1 · Lancer\nRoulez encore et vérifiez la pièce contre les pièces déjà attachées. Certaines pièces ont besoin d'une tête d'abord.",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Joueur 2 · Lancer\nCela ajoutera la dernière pièce manquante à la collection gagnante. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "collection_part_0": "Corps",
@@ -1083,7 +1087,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "पहले अपने बग को समाप्त करें। शरीर के अन्य हिस्सों को जोड़ने से पहले शरीर पर रोल करें।",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "खिलाड़ी 1 · पासा फेंकें\nएक को ढूंढने के लिए रोल। एक शरीर के बिना आप बग को इकट्ठा करना शुरू नहीं कर सकते हैं।",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "खिलाड़ी 2 · पासा फेंकें\nअगले खिलाड़ी अपने स्वयं के बग के लिए रोल करता है। प्रत्येक चेहरा एक विशिष्ट हिस्से के अनुरूप होता है।",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "खिलाड़ी 1 · पासा फेंकें\nफिर से घुमाएं और पहले से ही जोड़े गए टुकड़ों के खिलाफ भाग की जांच करें। कुछ हिस्सों को पहले एक सिर की आवश्यकता होती है।"
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "खिलाड़ी 1 · पासा फेंकें\nफिर से घुमाएं और पहले से ही जोड़े गए टुकड़ों के खिलाफ भाग की जांच करें। कुछ हिस्सों को पहले एक सिर की आवश्यकता होती है।",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "खिलाड़ी 2 · पासा फेंकें\nइससे जीतने वाले संग्रह का आखिरी हिस्सा जुड़ जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "collection_part_0": "शरीर",
@@ -1126,7 +1131,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "Termine primeiro o seu inseto. Role para o corpo antes de ligar outras partes.",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Jogador 1 · Rolar\nRole para procurar um. Sem um corpo você não pode começar a montar o inseto.",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Jogador 2 · Rolar\nO próximo jogador roda para o seu próprio bug. Cada face corresponde a uma parte em particular.",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Jogador 1 · Rolar\nRole novamente e verifique a parte contra as peças já anexadas. Algumas partes precisam de uma cabeça primeiro."
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Jogador 1 · Rolar\nRole novamente e verifique a parte contra as peças já anexadas. Algumas partes precisam de uma cabeça primeiro.",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "Jogador 2 · Rolar\nIsso acrescentará a última peça que falta à coleção vencedora. O jogador 2 vencerá."
       },
       "client_strings": {
         "collection_part_0": "Corpo",
@@ -1169,7 +1175,8 @@
         "Finish your bug first. Roll for the body before attaching other parts.": "先把虫子吃完再说在附着其他部分之前先滚动身体。",
         "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "玩家 1 · 掷骰\n滚动以寻找一个。 没有尸体, 你无法开始组装错误 。",
         "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "玩家 2 · 掷骰\n下一个玩家滚动到自己的错误。 每个脸部对应一个特定的部分 。",
-        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "玩家 1 · 掷骰\n重新滚动, 检查部分是否与已连接的片段相对照。 有些部分需要先有一个头 。"
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "玩家 1 · 掷骰\n重新滚动, 检查部分是否与已连接的片段相对照。 有些部分需要先有一个头 。",
+        "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win.": "玩家 2 · 掷骰\n这将补齐获胜所需收藏中的最后一件。 玩家2将获胜。"
       },
       "client_strings": {
         "collection_part_0": "身体",
@@ -1322,8 +1329,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Finish your bug first. Roll for the body before attaching other parts.",
-        "move": null
+        "text": "Finish your bug first. Roll for the body before attaching other parts."
       },
       {
         "text": "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.",
@@ -1342,7 +1348,434 @@
         "move": {
           "go": true
         }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 2 · Roll\nThis will add the last missing piece to the winning collection. Player 2 will win."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

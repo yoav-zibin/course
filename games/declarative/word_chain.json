@@ -2851,7 +2851,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "أفرغ يدك عن طريق مطابقة الحرف الأول من البلاط التالي مع الحرف الأخير من البلاط السابق.",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "تلعب البلاط من B إلى D. الرسالة في نهاية بعيدة، D، يحدد الآن الشرط التالي.",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "الخصم يلعب D إلى E. بداية D يناسب، و E هو الحرف الهدف الجديد.",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "ارسم بلاطة لأن أيا من البطاقات في متناول اليد لا يمكن أن تستمر من E. السلسلة نفسها تبقى في مكانها."
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "ارسم بلاطة لأن أيا من البطاقات في متناول اليد لا يمكن أن تستمر من E. السلسلة نفسها تبقى في مكانها.",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "العب E→D. يفوز أول من تفرغ يده. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "cards_count": "{count} بطاقات",
@@ -2907,7 +2908,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Leeren Sie Ihre Hand, indem Sie den ersten Buchstaben der nächsten Kachel auf den letzten Buchstaben der vorherigen Kachel anpassen.",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Spielen Sie die Kachel von B bis D. Der Buchstabe am Ende, D, setzt jetzt die nächste Anforderung.",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "Der Gegner spielt D bis E. Der Start D passt, und E ist der neue Zielbuchstabe.",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Ziehen Sie eine Kachel, weil keine der Karten in der Hand kann von E weiter.Die Kette selbst bleibt an Ort und Stelle."
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Ziehen Sie eine Kachel, weil keine der Karten in der Hand kann von E weiter.Die Kette selbst bleibt an Ort und Stelle.",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "E→D legen. Wer zuerst keine Tafeln mehr hat, gewinnt. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "cards_count": "{count} Karten",
@@ -2963,7 +2965,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Vacía tu mano igualando la primera letra de la siguiente ficha con la última letra de la anterior.",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Reproduce el azulejo de B a D. La letra en el extremo lejano, D, ahora establece el siguiente requisito.",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "El oponente juega D a E. La D inicial encaja, y E es la nueva letra de destino.",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Dibuja un azulejo porque ninguna de las cartas en la mano puede continuar desde E. La cadena en sí se mantiene en su lugar."
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Dibuja un azulejo porque ninguna de las cartas en la mano puede continuar desde E. La cadena en sí se mantiene en su lugar.",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "Jugar E→D. Gana quien se quede sin fichas primero. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3019,7 +3022,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Videz votre main en appartenant à la première lettre de la tuile suivante à la dernière lettre de la tuile précédente.",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Jouer la tuile de B à D. La lettre à l'extrémité, D, définit maintenant la prochaine exigence.",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "L'adversaire joue D à E. Le D de départ correspond, et E est la nouvelle lettre cible.",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Dessiner une tuile car aucune des cartes en main ne peut continuer à partir de E. La chaîne elle-même reste en place."
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Dessiner une tuile car aucune des cartes en main ne peut continuer à partir de E. La chaîne elle-même reste en place.",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "Jouer E→D. Le premier sans tuiles gagne. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "cards_count": "{count} cartes",
@@ -3075,7 +3079,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "पिछले टाइल के अंतिम अक्षर को प्राप्त करने के लिये अगला टाइल्स के प्रथम अक्षर खाली अपना हाथ खाली करे.",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "बी से डी. के निकट, डी.",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "विरोधी ई. डी.",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "टाइल बनाएं क्योंकि हाथ में कोई भी कार्डस् नहीं रह सकता, वह जंजीर स्थान पर बनी रहती है"
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "टाइल बनाएं क्योंकि हाथ में कोई भी कार्डस् नहीं रह सकता, वह जंजीर स्थान पर बनी रहती है",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "E→D खेलें. सबसे पहले टाइलें ख़त्म करने वाला जीतता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "cards_count": "{count} पत्ते",
@@ -3131,7 +3136,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Esvazia a mão combinando com a primeira letra da próxima telha com a última letra da telha anterior.",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Jogue a telha de B a D. A letra no extremo mais distante, D, agora estabelece o requisito seguinte.",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "O adversário joga D a E. O D inicial encaixa, e E é a nova letra-alvo.",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Desenhar um azulejo porque nenhum dos cartões em mãos pode continuar a partir de E. A própria cadeia permanece no lugar."
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Desenhar um azulejo porque nenhum dos cartões em mãos pode continuar a partir de E. A própria cadeia permanece no lugar.",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "Jogar E→D. Ganha quem ficar primeiro sem peças. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3187,7 +3193,8 @@
         "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "将下一个瓷砖的第一个字母与上一个瓷砖的最后一封信匹配, 以空空手 。",
         "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "从 B 到 D 播放牌。 远端的字母 D 设置了下一个要求 。",
         "The opponent plays D to E. The starting D fits, and E is the new target letter.": "对手玩D到E的D开头的D匹配 E是新的目标字母",
-        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "绘制瓷砖,因为手头的牌不能从E继续。 链条本身就留在原地。"
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "绘制瓷砖,因为手头的牌不能从E继续。 链条本身就留在原地。",
+        "Play E→D. Empty your hand first to win. This move will give P2 the win.": "打出 E→D. 最先出完手牌的玩家获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "cards_count": "{count} 张牌",
@@ -3240,22 +3247,58 @@
         "text": "Empty your hand by matching the next tile's first letter to the previous tile's last letter."
       },
       {
-        "text": "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.",
+        "move": {
+          "play": 2
+        },
+        "text": "Play the tile from B to D. The letter at the far end, D, now sets the next requirement."
+      },
+      {
+        "move": {
+          "play": 3
+        },
+        "text": "The opponent plays D to E. The starting D fits, and E is the new target letter."
+      },
+      {
+        "move": {
+          "draw": 1
+        },
+        "text": "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place."
+      },
+      {
         "move": {
           "play": 2
         }
       },
       {
-        "text": "The opponent plays D to E. The starting D fits, and E is the new target letter.",
         "move": {
-          "play": 3
+          "play": 0
         }
       },
       {
-        "text": "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.",
+        "move": {
+          "play": 1
+        }
+      },
+      {
         "move": {
           "draw": 1
         }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        },
+        "text": "Play E→D. Empty your hand first to win. This move will give P2 the win."
       }
     ]
   }

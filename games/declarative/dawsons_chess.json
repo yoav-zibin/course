@@ -1586,7 +1586,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "يفوز آخر من يستطيع التحرك؛ الترقية ليست شرط فوز مستقلًا.",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "اللاعب 1 · بيدق الأحمر في c1 → انتقل إلى c2. تقدم في الصف الأوسط الفارغ. هذا يضع البيدق أيضًا ضمن مسافة التقاط قطري لبيدق العدو.",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "اللاعب 2 · بيدق الأزرق في b3 → خذ البيدق في c2. التقاط قطري متاح وإلزامي. أخذ البيدق الأول يفتح مربعًا للرد المحتمل.",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · بيدق الأحمر في b1 → خذ البيدق في c2. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · بيدق الأحمر في b1 → خذ البيدق في c2. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر.",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "تقدم البيدق لجعل اللعب القانوني الأخير. لن يكون للجانب الآخر أي حركة. لاعب 2 سيفوز."
       },
       "client_strings": {
         "server_legal": "اختر حركة قانونية",
@@ -1623,7 +1624,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "Der letzte mögliche Zug gewinnt; Umwandlung ist kein eigenes Siegziel.",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Spieler 1 · Bauer von Rot auf c1 → Nach c2 ziehen. Vorrücken in die leere mittlere Reihe. Dies setzt auch die Spielfigur innerhalb der Diagonale Erfassung Abstand eines feindlichen Spielfigur.",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Spieler 2 · Bauer von Blau auf b3 → Auf c2 schlagen. Eine Diagonale ist verfügbar und obligatorisch. Unter dem ersten Bauer öffnet sich ein Quadrat für eine mögliche Antwort.",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Bauer von Rot auf b1 → Auf c2 schlagen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Bauer von Rot auf b1 → Auf c2 schlagen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann.",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "Vorrücken der Bauer, um die letzte rechtliche Spiel. Die andere Seite hat keine Bewegung nach links. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_legal": "Wähle einen erlaubten Zug",
@@ -1660,7 +1662,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "Gana el último que pueda mover; coronar no es una victoria aparte.",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Jugador 1 · Peón de Rojo en c1 → Mueve a c2. Avance hacia la fila media vacía. Esto también pone el peón dentro de la diagonal captura de distancia de un peón enemigo.",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Jugador 2 · Peón de Azul en b3 → Captura en c2. Una captura diagonal está disponible y obligatoria. Tomando el primer peón abre un cuadrado para una posible respuesta.",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Peón de Rojo en b1 → Captura en c2. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Peón de Rojo en b1 → Captura en c2. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar.",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "Avance el peón para hacer el último juego legal. El otro lado no tendrá movimiento a la izquierda. Jugador 2 ganará."
       },
       "client_strings": {
         "server_legal": "Elige una jugada legal",
@@ -1697,7 +1700,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "Le dernier à pouvoir jouer gagne ; pas de victoire par promotion.",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Joueur 1 · Pion de Rouge en c1 → Avancer en c2. Avancez dans la rangée médiane vide. Cela place également le pion dans la diagonale de capture d'un pion ennemi.",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Joueur 2 · Pion de Bleu en b3 → Prendre en c2. Une capture diagonale est disponible et obligatoire. Prendre le premier pion ouvre un carré pour une réponse possible.",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Pion de Rouge en b1 → Prendre en c2. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Pion de Rouge en b1 → Prendre en c2. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre.",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "Avancez le pion pour faire le dernier jeu légal. L'autre côté n'aura plus de mouvement. Le joueur 2 gagnera."
       },
       "client_strings": {
         "server_legal": "Choisissez un coup légal",
@@ -1734,7 +1738,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "अंतिम चाल वाला जीतता है; पदोन्नति अलग जीत नहीं है।",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "खिलाड़ी 1 · c1 पर लाल पक्ष का प्यादा → c2 पर जाएँ. खाली मध्य पंक्ति में जाएँ. यह पैदल भी दुश्मन पैदल की दूरी के भीतर रखता है.",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "खिलाड़ी 2 · b3 पर नीला पक्ष का प्यादा → c2 पर मारें. यह आयत दिखाती है कि यह आयत एक वर्ग है, जो एक वर्ग के तौर पर काम करता है ।",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · b1 पर लाल पक्ष का प्यादा → c2 पर मारें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · b1 पर लाल पक्ष का प्यादा → c2 पर मारें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "अंतिम कानूनी खेल बनाने के लिए पैदल को उन्नत करें. अन्य किनारा में कोई चाल नहीं चली जाएगी. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "server_legal": "वैध चाल चुनें",
@@ -1771,7 +1776,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "Quem fizer o último movimento vence; promoção não é vitória separada.",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Jogador 1 · Peão de Vermelho em c1 → Mova para c2. Avance para a linha do meio vazia. Isto também coloca o peão dentro da distância diagonal de captura de um peão inimigo.",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Jogador 2 · Peão de Azul em b3 → Capture em c2. Uma captura diagonal está disponível e obrigatória. Tomando o primeiro peão abre um quadrado para uma possível resposta.",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Peão de Vermelho em b1 → Capture em c2. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Peão de Vermelho em b1 → Capture em c2. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar.",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "Avance o peão para fazer a última jogada legal. O outro lado não terá nenhum movimento sobrando. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "server_legal": "Escolha uma jogada válida",
@@ -1808,7 +1814,8 @@
         "The last player able to move wins; promotion is not a separate winning condition.": "最后能行动者获胜；升变不是独立的胜利条件。",
         "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "玩家 1 · c1格的红方兵 → 走到c2. 向空中排前进。 也让当子在敌国当子的对角距离内。",
         "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "玩家 2 · b3格的蓝方兵 → 吃掉c2格的兵. 使用第一只当当打开一个方形以备答复。",
-        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · b1格的红方兵 → 吃掉c2格的兵. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · b1格的红方兵 → 吃掉c2格的兵. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。",
+        "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win.": "将棋子推到最后一场法律游戏。 另一方将没有左动。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "server_legal": "请选择合法走法",
@@ -1842,28 +1849,92 @@
         "text": "The last player able to move wins; promotion is not a separate winning condition."
       },
       {
-        "text": "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.",
         "move": {
           "a": 18,
           "b": 10,
           "c": 0
-        }
+        },
+        "text": "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn."
       },
       {
-        "text": "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.",
         "move": {
           "a": 1,
           "b": 10,
           "c": 0
-        }
+        },
+        "text": "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply."
       },
       {
-        "text": "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
         "move": {
           "a": 17,
           "b": 10,
           "c": 0
+        },
+        "text": "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture."
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 10,
+          "c": 0
         }
+      },
+      {
+        "move": {
+          "a": 19,
+          "b": 10,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 6,
+          "b": 14,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 21,
+          "b": 14,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 5,
+          "b": 14,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 23,
+          "b": 14,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 7,
+          "b": 14,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 20,
+          "b": 12,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 8,
+          "c": 0
+        },
+        "text": "Advance the pawn to make the last legal play. The other side will have no move left. Player 2 will win."
       }
     ]
   }

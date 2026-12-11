@@ -4055,8 +4055,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "تأخذ البلاط المكشوف من أعلى أرضية متاحة. إزالة التغييرات التي البلاط مجانا.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "اتخاذ البلاط مطابقة المكشوفة كجزء الثاني من العمل. زوج مطابقة يمنحك اثنين من البلاط لوضع.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "ضع البلاط الأول على اللوحة الشخصية ، تاركًا مساحة مجاورة لمجموعة من نفس النوع.",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "ضع شريكها بجانبه. يمكن لمجموعة متصلة أكبر لاحقًا دمج النقاط.",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "إنهاء بدوره بعد وضع البلاط التي تم جمعها. تحقق من حجم المجموعة قبل البحث عن المباراة القادمة."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "إنهاء الدور. سيؤدي إنهاء هذا الدور إلى تشغيل العد النهائي للنقاط من قلاع اللاعبين. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 19 – 22."
       },
       "client_strings": {
         "activate": "استخدم قوة الروح",
@@ -4188,8 +4187,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Nehmen Sie eine freiliegende Fliesen aus dem höchsten verfügbaren Boden. Seine Entfernung ändert sich, welche Fliesen frei sind.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Nehmen Sie eine freiliegende passende Fliese als zweiten Teil der Aktion. Ein passendes Paar gibt Ihnen zwei Fliesen zu platzieren.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Legen Sie die erste Kachel auf das persönliche Brett, so dass angrenzender Raum für eine Gruppe der gleichen Art.",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "Stellen Sie seinen Partner daneben. Eine größere verbundene Gruppe kann sich später für Punkte konsolidieren.",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "Beenden Sie die Runde nach dem Platzieren der gesammelten Fliesen. Überprüfen Sie die Gruppengröße, bevor Sie nach dem nächsten Spiel suchen."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Zug beenden. Ende dieses Zuges wird die endgültige Anzahl der Punkte von den Spielern auslösen . Mit diesem Zug gewinnt P2. Endstand: 19 – 22."
       },
       "client_strings": {
         "activate": "Geisterkraft einsetzen",
@@ -4321,8 +4319,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Tome una baldosa expuesta del piso más alto disponible. Su eliminación cambia que las baldosas son libres.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Tome una ficha de juego expuesta como la segunda parte de la acción. Un par de coincidencia le da dos fichas para colocar.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Colocar la primera ficha en el tablero personal, dejando espacio adyacente para un grupo del mismo tipo.",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "Ponga a su socio al lado. Un grupo conectado más grande puede consolidarse más tarde para los puntos.",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "Finalizar el turno después de colocar las fichas recogidas. Compruebe el tamaño del grupo antes de buscar la siguiente coincidencia."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminar turno. Terminar este turno desencadenará el recuento final de puntos de los castillos de los jugadores. Esta jugada dará la victoria a P2. Marcador final: 19 – 22."
       },
       "client_strings": {
         "activate": "Usar este poder",
@@ -4454,8 +4451,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Prenez une tuile exposée du plus haut plancher disponible. Son enlèvement change quels carreaux sont gratuits.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Prenez une tuile de correspondance exposée comme la deuxième partie de l'action. Une paire de correspondance vous donne deux tuiles à placer.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Placez la première tuile sur le tableau personnel, laissant de l'espace adjacent pour un groupe du même genre.",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "Mettez son partenaire à côté. Un groupe plus large connecté peut ensuite se consolider pour des points.",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "Finissez le tour après avoir placé les carreaux collectés. Vérifiez la taille du groupe avant de chercher le prochain match."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminer le tour. Finir ce tour déclenchera le compte final des points des châteaux joueurs. Ce coup donnera la victoire à P2. Score final : 19 – 22."
       },
       "client_strings": {
         "activate": "Utiliser ce pouvoir",
@@ -4587,8 +4583,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "इसके हटाए गए परिवर्तन जो टाइल मुक्त हैं ।",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "जोड़ के दूसरे भाग के रूप में जोड़ दिए गए टाइल को जोड़ो को आप दोनो टाइलों को स्थान पर देते हैं.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "व्यक्तिगत बोर्ड पर प्रथम टाइल रखें, एक ही तरह के समूह के लिए के नज़दीकी स्थान छोड़कर.",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "एक बड़े समूह को बाद में कुछ मुद्दों के लिए मज़बूती मिल सकती है ।",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "संगृहित टाइल को रखने के बाद बारी समाप्ति. अगले मिलान के लिए देखने से पहले समूह का आकार जाँचें."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "बारी समाप्त करें. इस मोड़ को खत्म करने से खिलाड़ियों के महल से बिन्दुओं की अंतिम गिनती शुरू होगी । इस चाल से P2 जीतेंगे। अंतिम स्कोर 19 – 22 होगा।"
       },
       "client_strings": {
         "activate": "यह आत्मा शक्ति उपयोग करें",
@@ -4720,8 +4715,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Pegue um azulejo exposto do piso mais alto disponível. Sua remoção muda que azulejos são livres.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Tome uma telha exposta que combina como a segunda parte da ação. Um par que combina dá-lhe duas telhas para colocar.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Coloque o primeiro azulejo na placa pessoal, deixando espaço adjacente para um grupo do mesmo tipo.",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "Coloque seu parceiro ao lado dele. Um grupo conectado maior pode mais tarde consolidar para pontos.",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "Terminar a curva depois de colocar as peças recolhidas. Verifique o tamanho do grupo antes de procurar a próxima partida."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminar turno. Terminando esta curva irá desencadear a contagem final de pontos dos castelos de jogadores. Esta jogada dará a vitória a P2. Placar final: 19 – 22."
       },
       "client_strings": {
         "activate": "Usar este poder",
@@ -4853,8 +4847,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "从最高可用楼层取一个暴露的瓷砖。它会移动一些变化,而瓷砖是空的。",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "将一个曝光匹配的瓷砖作为动作的第二部分。 匹配的对可以给你们两个瓦片。",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "在个人版面上放置第一个牌,为同类组留有相邻空间。",
-        "Put its partner next to it. A larger connected group can later consolidate for points.": "将伙伴放在旁边。一个较大的连通组可以稍后合并为点数。",
-        "End the turn after placing the collected tiles. Check the group size before looking for the next match.": "放置收集的瓷砖后, 转折结束 。 在寻找下一个匹配之前先检查组大小 。"
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "结束回合. 结束这一转折将触发玩家城堡最后点数的计算。 这一步将让 P2 获胜。 最终比分为 19 – 22。"
       },
       "client_strings": {
         "activate": "使用此精灵能力",
@@ -5217,7 +5210,6 @@
         "text": "Build and consolidate groups of matching tiles for points. Where a tile lands in your castle matters as much as which tile you take."
       },
       {
-        "text": "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.",
         "move": {
           "type": "take",
           "a": 63,
@@ -5225,10 +5217,10 @@
           "c": 0,
           "d": 0,
           "cells": ""
-        }
+        },
+        "text": "Take an exposed tile from the highest available floor. Its removal changes which tiles are free."
       },
       {
-        "text": "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.",
         "move": {
           "type": "pair",
           "a": 66,
@@ -5236,10 +5228,10 @@
           "c": 0,
           "d": 0,
           "cells": ""
-        }
+        },
+        "text": "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place."
       },
       {
-        "text": "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.",
         "move": {
           "type": "place",
           "a": 0,
@@ -5247,10 +5239,10 @@
           "c": 0,
           "d": 0,
           "cells": ""
-        }
+        },
+        "text": "Place the first tile on the personal board, leaving adjacent space for a group of the same kind."
       },
       {
-        "text": "Put its partner next to it. A larger connected group can later consolidate for points.",
         "move": {
           "type": "place",
           "a": 0,
@@ -5261,7 +5253,6 @@
         }
       },
       {
-        "text": "End the turn after placing the collected tiles. Check the group size before looking for the next match.",
         "move": {
           "type": "end",
           "a": 0,
@@ -5270,6 +5261,1577 @@
           "d": 0,
           "cells": ""
         }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 61,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 62,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 1,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 70,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 59,
+          "b": -1,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 3,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 28,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 72,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 26,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 6,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 39,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 26,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 6,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 2,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 40,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 22,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 6,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 58,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 28,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 37,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 7,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 14,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 19,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 57,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "single",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 6,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 36,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 33,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 17,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 11,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 41,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 34,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 35,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "single",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 21,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 37,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 94,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 13,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 2,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": "2"
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 57,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 1,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 15,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 4,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 17,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 35,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 3,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 0,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 83,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 72,
+          "b": -1,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 0,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 36,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 8,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 6,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 6,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": "6"
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 29,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 81,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 3,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 2,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 25,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 17,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 61,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 69,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 5,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 63,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 97,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 3,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 0,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 70,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 21,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 16,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 41,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 58,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 40,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 39,
+          "b": 10,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 3,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 15,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "single",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 3,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 59,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "single",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 5,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": "5"
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "take",
+          "a": 73,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "pair",
+          "a": 62,
+          "b": -1,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "consolidate",
+          "a": 0,
+          "b": -2,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "shrine",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "summon",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "summon",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        }
+      },
+      {
+        "move": {
+          "type": "end",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "d": 0,
+          "cells": ""
+        },
+        "text": "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22."
       }
     ]
   }

@@ -1077,7 +1077,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "أحضر قطعك إلى المنزل قبل منافسيك. يمكن للهبوط في الوقت المناسب أن يعيد الخصم.",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "اللاعب 1 · ارمِ\nلفة لمعرفة إلى أي مدى يمكن أن تتحرك عداء.",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "اللاعب 1 · P1\nاختيار عداء الأول وتطبيق رمي. مقارنة مساحة الهبوط مع مواقف القطع الأخرى.",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "اللاعب 2 · ارمِ\nلفة للتحرك المقبل. المسافة الجديدة يمكن أن تتغير الذي عداء يستحق التقدم."
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "اللاعب 2 · ارمِ\nلفة للتحرك المقبل. المسافة الجديدة يمكن أن تتغير الذي عداء يستحق التقدم.",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "اللاعب 1 · P1\nستنقل هذه الحركة القطعة الأخيرة إلى خط النهاية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "move_status": "حصلت على {die}: اختر قطعة لتحريكها.",
@@ -1119,7 +1120,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Bringen Sie Ihre Stücke nach Hause vor Ihren Rivalen. Eine gut getimte Landung kann einen Gegner zurückschicken.",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "Spieler 1 · Würfeln\nRoll, um zu lernen, wie weit ein Läufer sich bewegen kann.",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Spieler 1 · P1\nWählen Sie den ersten Läufer und wenden Sie den Wurf an. Vergleichen Sie seinen Landeplatz mit den Positionen der anderen Stücke.",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Spieler 2 · Würfeln\nRoll für den nächsten Zug. Die neue Distanz kann ändern, welcher Läufer sich lohnt."
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Spieler 2 · Würfeln\nRoll für den nächsten Zug. Die neue Distanz kann ändern, welcher Läufer sich lohnt.",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "Spieler 1 · P1\nDieser Zug bringt die letzte Figur ins Ziel. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "move_status": "Du hast {die} gewürfelt: wähle eine Figur.",
@@ -1161,7 +1163,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Trae tus piezas a casa antes que tus rivales. Un aterrizaje bien programado puede enviar a un oponente de vuelta.",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "Jugador 1 · Tirar\nRodar para aprender lo lejos que un corredor puede moverse.",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Jugador 1 · P1\nElija el primer corredor y aplique el tiro. Compare su espacio de aterrizaje con las posiciones de las otras piezas.",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jugador 2 · Tirar\nRodar para el siguiente movimiento. La nueva distancia puede cambiar qué corredor vale la pena avanzar."
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jugador 2 · Tirar\nRodar para el siguiente movimiento. La nueva distancia puede cambiar qué corredor vale la pena avanzar.",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "Jugador 1 · P1\nEsta jugada llevará la última ficha a la meta. Ganará el jugador 1."
       },
       "client_strings": {
         "move_status": "Sacaste {die}: elige una pieza para mover.",
@@ -1203,7 +1206,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Ramène tes pièces à la maison avant tes rivaux. Un atterrissage bien planifié peut renvoyer un adversaire.",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "Joueur 1 · Lancer\nRoulez pour apprendre jusqu'où un coureur peut aller.",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Joueur 1 · P1\nChoisissez le premier coureur et appliquez le lancer. Comparez son espace d'atterrissage avec les positions des autres pièces.",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Joueur 2 · Lancer\nRoulez pour le prochain mouvement. La nouvelle distance peut changer quel coureur vaut la peine d'avancer."
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Joueur 2 · Lancer\nRoulez pour le prochain mouvement. La nouvelle distance peut changer quel coureur vaut la peine d'avancer.",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "Joueur 1 · P1\nCe coup amènera le dernier pion à l’arrivée. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "move_status": "Vous avez fait {die} : choisissez un pion à déplacer.",
@@ -1245,7 +1249,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "अपने प्रतिद्वंद्वियों के सामने अपने टुकड़ों को घर लाएं। एक अच्छी तरह से समय पर लैंडिंग एक विरोधी वापस भेज सकता है।",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "खिलाड़ी 1 · पासा फेंकें\nयह पता लगाने के लिए कि एक दौड़ने वाला कितनी दूर चल सकता है।",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "खिलाड़ी 1 · P1\nपहला रनर चुनें और फेंक को लागू करें। इसके लैंडिंग स्थान को अन्य टुकड़ों की स्थिति के साथ तुलना करें।",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "खिलाड़ी 2 · पासा फेंकें\nअगले कदम के लिए रोल। नई दूरी बदल सकती है कि कौन सा दौड़ने वाला आगे बढ़ने के लायक है।"
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "खिलाड़ी 2 · पासा फेंकें\nअगले कदम के लिए रोल। नई दूरी बदल सकती है कि कौन सा दौड़ने वाला आगे बढ़ने के लायक है।",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "खिलाड़ी 1 · P1\nयह चाल आखिरी मोहरे को मंज़िल तक पहुँचाएगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "move_status": "आपने {die} फेंका: चलने के लिए मोहरा चुनें।",
@@ -1287,7 +1292,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Tragam as vossas peças para casa antes dos vossos rivais. Um aterrissamento bem cronometrado pode enviar um oponente de volta.",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "Jogador 1 · Lançar\nRole para aprender até onde um corredor pode se mover.",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Jogador 1 · P1\nEscolha o primeiro corredor e aplique o lançamento. Compare o seu espaço de aterragem com as posições das outras peças.",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jogador 2 · Lançar\nRole para o próximo movimento. A nova distância pode mudar qual corredor vale a pena avançar."
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jogador 2 · Lançar\nRole para o próximo movimento. A nova distância pode mudar qual corredor vale a pena avançar.",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "Jogador 1 · P1\nEsta jogada levará a última peça à chegada. O jogador 1 vencerá."
       },
       "client_strings": {
         "move_status": "Tirou {die}: escolha uma peça para mover.",
@@ -1329,7 +1335,8 @@
         "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "把你的碎片带回家 在对手面前及时降落可以让对手返回",
         "Player 1 · Roll\nRoll to learn how far a runner can move.": "玩家 1 · 掷骰\n滚动以学习跑者能移动多远",
         "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "玩家 1 · P1\n选择第一个选手并应用投球。 比较其着陆空间与其他碎片的位置 。",
-        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "玩家 2 · 掷骰\n下一步行动开始。 新的距离可以改变哪个跑者值得前进 。"
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "玩家 2 · 掷骰\n下一步行动开始。 新的距离可以改变哪个跑者值得前进 。",
+        "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win.": "玩家 1 · P1\n这一步将让最后一枚棋子抵达终点。 玩家1将获胜。"
       },
       "client_strings": {
         "move_status": "你掷出了 {die}：选择要移动的棋子。",
@@ -1363,8 +1370,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.",
-        "move": null
+        "text": "Bring your pieces home before your rivals. A well-timed landing can send an opponent back."
       },
       {
         "text": "Player 1 · Roll\nRoll to learn how far a runner can move.",
@@ -1383,7 +1389,64 @@
         "move": {
           "roll": 1
         }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        },
+        "text": "Player 1 · P1\nThis move will bring the last runner home. Player 1 will win."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

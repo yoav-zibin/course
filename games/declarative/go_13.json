@@ -7213,8 +7213,7 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "Jugador 1 · Colocar en G7\nNegro abre en el G7 para vigilar el centro. Los cuatro puntos vacíos junto a esta piedra son sus libertades.",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "Jugador 2 · Colocar en A13\nEl blanco juega en la esquina. Cuenta sus dos libertades, una a la derecha y otra abajo.",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "Jugador 1 · Colocar en B13\nEl negro toma el punto a la derecha del blanco. La piedra de la esquina ahora tiene sólo una libertad.",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "Jugador 2 · Colocar en A4\nEl blanco juega en otro lugar. Conectar en la última libertad habría dejado que la piedra de esquina se uniera a otra piedra.",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "Jugador 1 · Colocar en A12\nEl negro se lleva esa última libertad. La piedra blanca desaparece de la A13, aunque el negro nunca jugó directamente encima de ella."
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "Jugador 2 · Aceptar puntuación\nAceptar el recuento decidirá la partida después de los pases de ambos jugadores. Ganará el jugador 2."
       }
     },
     "fr": {
@@ -7276,8 +7275,7 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "Joueur 1 · Jouer en G7\nBlack ouvre au G7 pour planter le centre. Les quatre points vides à côté de cette pierre sont ses libertés.",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "Joueur 2 · Jouer en A13\nLe blanc joue dans le coin. Comptez ses deux libertés, une à droite et une en bas.",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "Joueur 1 · Jouer en B13\nLe noir prend le point à droite du blanc. La pierre d'angle n'a plus qu'une seule liberté.",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "Joueur 2 · Jouer en A4\nWhite joue ailleurs. Se connecter à la dernière liberté aurait laissé la pierre d'angle rejoindre une autre pierre.",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "Joueur 1 · Jouer en A12\nBlack prend cette dernière liberté. La pierre blanche disparaît de A13 même si Black n'a jamais joué directement sur elle."
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "Joueur 2 · Accepter le score\nAccepter le décompte décidera de la partie après les deux passes. Le joueur 2 remportera la partie."
       }
     },
     "de": {
@@ -7339,8 +7337,7 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "Spieler 1 · Auf G7 setzen\nSchwarz öffnet sich bei G7, um das Zentrum zu pfählen. Die vier leeren Punkte neben diesem Stein sind seine Freiheiten.",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "Spieler 2 · Auf A13 setzen\nWeiß spielt in der Ecke. Zählen Sie seine zwei Freiheiten, eine nach rechts und eine nach unten.",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "Spieler 1 · Auf B13 setzen\nSchwarz nimmt den Punkt rechts von Weiß. Der Eckstein hat jetzt nur noch eine Freiheit.",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "Spieler 2 · Auf A4 setzen\nWhite spielt woanders. Anschluss an die letzte Freiheit hätte den Eckstein zu einem anderen Stein verbinden lassen.",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "Spieler 1 · Auf A12 setzen\nSchwarz nimmt die letzte Freiheit. Der weiße Stein verschwindet aus A13, obwohl Schwarz nie direkt darauf gespielt hat."
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "Spieler 2 · Wertung bestätigen\nNach den beiden Pässen wird die Annahme der Zählung die Partie entscheiden. Spieler 2 wird gewinnen."
       }
     },
     "pt": {
@@ -7402,8 +7399,7 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "Jogador 1 · Jogar em G7\nPreto abre no G7 para vigiar o centro. Os quatro pontos vazios ao lado desta pedra são as suas liberdades.",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "Jogador 2 · Jogar em A13\nBranco joga no canto. Conta as suas duas liberdades, uma à direita e uma abaixo.",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "Jogador 1 · Jogar em B13\nPreto leva o ponto à direita de Branco. A pedra do canto agora tem apenas uma liberdade.",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "Jogador 2 · Jogar em A4\nBranco joga em outro lugar. Ligar na última liberdade teria deixado a pedra do canto juntar outra pedra.",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "Jogador 1 · Jogar em A12\nO preto tira a última liberdade. A pedra branca desaparece da A13, embora o Black nunca tenha tocado diretamente em cima dela."
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "Jogador 2 · Aceitar pontuação\nAceitar a contagem decidirá a partida depois dos passes dos dois jogadores. O jogador 2 vencerá."
       }
     },
     "zh": {
@@ -7465,8 +7461,7 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "玩家 1 · 落子于 G7\n黑在G7打开, 以锁定中心。 石头旁边的四个空点是自由。",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "玩家 2 · 落子于 A13\n白人在角落里玩耍计数它的两个自由, 一个对右边,一个在下面。",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "玩家 1 · 落子于 B13\n黑人将白种人右手对准白种人。角落石现在只剩下一个自由了",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "玩家 2 · 落子于 A4\n白人在别处玩耍最后自由连接 会使角落的石块 与另一块石块连结",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "玩家 1 · 落子于 A12\n黑衣人最后的休息时间白石从A13消失 尽管布莱克从未直接在A13上玩过"
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "玩家 2 · 接受比分\n双方停着后，确认计分就会结束本局。 玩家2将获胜。"
       }
     },
     "hi": {
@@ -7528,8 +7523,7 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "खिलाड़ी 1 · G7 पर रखें\nकाला केंद्र में G7 पर खेलता है। उससे लगे चार खाली बिंदु उसकी साँसें हैं।",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "खिलाड़ी 2 · A13 पर रखें\nसफ़ेद कोने में खेलता है। उसके पास सिर्फ़ दो साँसें हैं, एक दाईं ओर और एक नीचे।",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "खिलाड़ी 1 · B13 पर रखें\nकाला सफ़ेद के दाईं ओर खेलता है। अब कोने के सफ़ेद पत्थर की एक ही साँस बची है।",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "खिलाड़ी 2 · A4 पर रखें\nसफ़ेद कहीं और खेलता है। आखिरी खाली बिंदु पर खेलने से वह कोने के पत्थर को एक और पत्थर से जोड़ सकता था।",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "खिलाड़ी 1 · A12 पर रखें\nकाला आखिरी साँस बंद करता है। A13 का सफ़ेद पत्थर बोर्ड से हट जाता है, जबकि काले ने सीधे उसके ऊपर पत्थर नहीं रखा।"
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "खिलाड़ी 2 · स्कोर स्वीकार करें\nदोनों खिलाड़ियों के पास करने के बाद गिनती स्वीकार करने से खेल का फैसला होगा। खिलाड़ी 2 जीतेगा।"
       }
     },
     "ar": {
@@ -7591,16 +7585,14 @@
         "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.": "اللاعب 1 · ضع عند G7\nيفتح الأسود في G7 لحراسة المركز. النقاط الأربع الفارغة بجانب هذا الحجر هي حرياتها.",
         "Player 2 · Place at A13\nWhite plays in the corner. Count its two liberties, one to the right and one below.": "اللاعب 2 · ضع عند A13\nالأبيض يلعب في الزاوية. عد حريتيها ، واحدة إلى اليمين وواحدة أدناه.",
         "Player 1 · Place at B13\nBlack takes the point to the right of White. The corner stone now has only one liberty left.": "اللاعب 1 · ضع عند B13\nالأسود يأخذ النقطة إلى يمين الأبيض. الحجر الزاوية الآن لم يتبق سوى حرية واحدة فقط.",
-        "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.": "اللاعب 2 · ضع عند A4\nالأبيض يلعب في مكان آخر. الاتصال في الحرية الأخيرة كان سيسمح للحجر الزاوية بالانضمام إلى حجر آخر.",
-        "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.": "اللاعب 1 · ضع عند A12\nالأسود يأخذ تلك الحرية الأخيرة. يختفي الحجر الأبيض من A13 على الرغم من أن الأسود لم يلعب مباشرة فوقه."
+        "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win.": "اللاعب 2 · قبول النتيجة\nبعد أن مرّر اللاعبان دوريْهما، ستُحسَم المباراة بقبول الحساب. سيفوز اللاعب 2."
       }
     }
   },
   "walkthrough": {
     "steps": [
       {
-        "text": "Score with living stones and enclosed territory. A connected group is captured when it loses its final adjacent empty point.",
-        "move": null
+        "text": "Score with living stones and enclosed territory. A connected group is captured when it loses its final adjacent empty point."
       },
       {
         "text": "Player 1 · Place at G7\nBlack opens at G7 to stake out the center. The four empty points beside this stone are its liberties.",
@@ -7624,18 +7616,571 @@
         }
       },
       {
-        "text": "Player 2 · Place at A4\nWhite plays elsewhere. Connecting at the last liberty would have let the corner stone join another stone.",
         "move": {
           "action": "place",
-          "cell": 117
+          "cell": 55
         }
       },
       {
-        "text": "Player 1 · Place at A12\nBlack takes that last liberty. The white stone disappears from A13 even though Black never played directly on top of it.",
         "move": {
           "action": "place",
           "cell": 13
         }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 120
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 122
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 113
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 124
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 81
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 74
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 44
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 46
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 107
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 48
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 43
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 123
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 126
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 61
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 42
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 45
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 100
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 47
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 68
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 146
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 125
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 87
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 94
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 121
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 76
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 28
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 128
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 98
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 37
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 149
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 132
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 40
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 102
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 70
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 118
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 72
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 92
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 151
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 154
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 66
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 58
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 96
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 137
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 140
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 144
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 110
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 49
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 67
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 147
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 60
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 63
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 34
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 114
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 105
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 139
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 86
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 30
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 88
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 82
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 135
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 24
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 27
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 54
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 112
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 106
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 56
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 108
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 80
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 32
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 153
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 53
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 150
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 21
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 62
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 50
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 134
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 141
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 35
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 79
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 89
+        }
+      },
+      {
+        "move": {
+          "action": "place",
+          "cell": 152
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "accept"
+        }
+      },
+      {
+        "move": {
+          "action": "accept"
+        },
+        "text": "Player 2 · Accept score\nAccepting the count will settle the game after both players have passed. Player 2 will win."
       }
     ]
   }

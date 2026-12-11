@@ -1233,7 +1233,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "النتيجة هي نقطتان لكل نجمة من كل منطقة تحتفظ بها مضافًا إليها وحداتها.",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "اللاعب 1 · وضع وحدة في المنطقة 3 · 3 · ★3 · —. اختر المنطقة 3 لنجومها الثلاثة. يمكن لوحدة واحدة المطالبة بمنطقة فارغة دون المشاركة في معركة. 7 نقطة · 5 احتياط.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "اللاعب 2 · وضع وحدة في المنطقة 7 · 7 · ★3 · —. خذ منطقة أخرى ذات قيمة عالية بينما هي غير محمية. كل وحدة احتياطية تنفق التوسع هي واحدة أقل المتاحة للتعزيز. 7 نقطة · 5 احتياط.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "اللاعب 1 · وضع وحدة في المنطقة 1 · 1 · ★2 · —. للخريطة 7 مناطق قيمة كل منها من 1 إلى 3 نجوم."
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "اللاعب 1 · وضع وحدة في المنطقة 1 · 1 · ★2 · —. للخريطة 7 مناطق قيمة كل منها من 1 إلى 3 نجوم.",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "تمرير على الإجراء الأخير. المناطق والوحدات التي عقدت بالفعل سوف تضع اللاعب 1 في المقدمة. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1292,7 +1293,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "Die Punktzahl ist 2 Punkte pro Stern jedes gehaltenen Gebiets plus dessen Einheiten.",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Spieler 1 · Einheit in Gebiet 3 setzen · 3 · ★3 · —. Wählen Sie Region 3 für seine drei Sterne. Eine Einheit kann eine leere Region beanspruchen, ohne an einem Kampf teilzunehmen. 7 Pkt. · 5 in Reserve.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Spieler 2 · Einheit in Gebiet 7 setzen · 7 · ★3 · —. Nehmen Sie eine weitere hochwertige Region, während es unbesiegt ist. Jede Reserveeinheit, die expandiert ist, ist eine weniger für Verstärkung zur Verfügung. 7 Pkt. · 5 in Reserve.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Spieler 1 · Einheit in Gebiet 1 setzen · 1 · ★2 · —. Die Karte hat 7 Gebiete im Wert von je 1 bis 3 Sternen."
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Spieler 1 · Einheit in Gebiet 1 setzen · 1 · ★2 · —. Die Karte hat 7 Gebiete im Wert von je 1 bis 3 Sternen.",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "Geben Sie die letzte Aktion. Die Regionen und Einheiten bereits gehalten wird Spieler 1 vor. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1351,7 +1353,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "La puntuación es 2 puntos por estrella de cada región que tengas más sus unidades.",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Jugador 1 · Colocar en la región 3 · 3 · ★3 · —. Elija la región 3 por sus tres estrellas. Una unidad puede reclamar una región vacía sin participar en una pelea. 7 pts · 5 en reserva.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Jugador 2 · Colocar en la región 7 · 7 · ★3 · —. Tome otra región de alto valor mientras que no está defendido. Cada unidad de reserva gastada en expansión es una menos disponible para el refuerzo. 7 pts · 5 en reserva.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Jugador 1 · Colocar en la región 1 · 1 · ★2 · —. El mapa tiene 7 regiones que valen de 1 a 3 estrellas cada una."
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Jugador 1 · Colocar en la región 1 · 1 · ★2 · —. El mapa tiene 7 regiones que valen de 1 a 3 estrellas cada una.",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "Pasa la última acción. Las regiones y unidades ya sostenidas pondrán al jugador 1 por delante. El jugador 1 ganará."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1410,7 +1413,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "Le score est de 2 points par étoile de chaque région que vous tenez plus ses unités.",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Joueur 1 · Placer dans la région 3 · 3 · ★3 · —. Choisissez la région 3 pour ses trois étoiles. Une unité peut revendiquer une région vide sans prendre part à un combat. 7 pts · 5 en réserve.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Joueur 2 · Placer dans la région 7 · 7 · ★3 · —. Prenez une autre région de grande valeur alors qu'elle n'est pas défendue. Chaque unité de réserve dépensée en expansion est une moins disponible pour le renforcement. 7 pts · 5 en réserve.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Joueur 1 · Placer dans la région 1 · 1 · ★2 · —. La carte compte 7 régions valant de 1 à 3 étoiles chacune."
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Joueur 1 · Placer dans la région 1 · 1 · ★2 · —. La carte compte 7 régions valant de 1 à 3 étoiles chacune.",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "Passez à la dernière action. Les régions et les unités déjà détenues placeront le joueur 1 en avant. Le joueur 1 gagnera."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1469,7 +1473,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "2 से 4 खिलाड़ी। नक़्शे में 7 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें; या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। एक को छोड़कर सभी इकाइयाँ हमला करती हैं। दोनों पक्ष अपनी इकाइयों की संख्या में छह-मुँहे पासे का अंक जोड़ते हैं और रक्षक को 1 अतिरिक्त मिलता है। हमले का कुल अधिक हो तो क्षेत्र पर कब्ज़ा होता है। हमला करने वाली एक इकाई घटती है, लेकिन कम से कम एक बचती है। अन्यथा सभी हमलावर इकाइयाँ जाती हैं और रक्षक की एक इकाई घटती है, लेकिन कम से कम एक बचती है।",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "खिलाड़ी 1 · क्षेत्र 3 में इकाई रखें · 3 · ★3 · —. अपने तीन तारों के लिए क्षेत्र 3 चुनें. एक इकाई एक खाली क्षेत्र का दावा कर सकती है बिना लड़ाई में हिस्सा लेने के. 7 अंक · 5 आरक्षित.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "खिलाड़ी 2 · क्षेत्र 7 में इकाई रखें · 7 · ★3 · —. एक अन्य उच्च मूल्यीय क्षेत्र लो जब यह अविकृत है. हर समूह जो विस्तृत हो, वह है समर्थन के लिए कम से कम. 7 अंक · 5 आरक्षित.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "खिलाड़ी 1 · क्षेत्र 1 में इकाई रखें · 1 · ★2 · —. 2 से 4 खिलाड़ी। नक़्शे में 7 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें; या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। एक को छोड़कर सभी इकाइयाँ हमला करती हैं। दोनों पक्ष अपनी इकाइयों की संख्या में छह-मुँहे पासे का अंक जोड़ते हैं और रक्षक को 1 अतिरिक्त मिलता है। हमले का कुल अधिक हो तो क्षेत्र पर कब्ज़ा होता है। हमला करने वाली एक इकाई घटती है, लेकिन कम से कम एक बचती है। अन्यथा सभी हमलावर इकाइयाँ जाती हैं और रक्षक की एक इकाई घटती है, लेकिन कम से कम एक बचती है।"
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "खिलाड़ी 1 · क्षेत्र 1 में इकाई रखें · 1 · ★2 · —. 2 से 4 खिलाड़ी। नक़्शे में 7 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें; या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। एक को छोड़कर सभी इकाइयाँ हमला करती हैं। दोनों पक्ष अपनी इकाइयों की संख्या में छह-मुँहे पासे का अंक जोड़ते हैं और रक्षक को 1 अतिरिक्त मिलता है। हमले का कुल अधिक हो तो क्षेत्र पर कब्ज़ा होता है। हमला करने वाली एक इकाई घटती है, लेकिन कम से कम एक बचती है। अन्यथा सभी हमलावर इकाइयाँ जाती हैं और रक्षक की एक इकाई घटती है, लेकिन कम से कम एक बचती है।",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "अंतिम क्रिया पर पास. प्रदेश तथा इकाइयों पहले ही खिलाड़ी 1 पहले से ही उपलब्ध होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1528,7 +1533,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "A pontuação é 2 pontos por estrela de cada região que tenha mais as suas unidades.",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Jogador 1 · Colocar na região 3 · 3 · ★3 · —. Escolha a região 3 para as suas três estrelas. Uma unidade pode reivindicar uma região vazia sem participar de uma luta. 7 pts · 5 na reserva.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Jogador 2 · Colocar na região 7 · 7 · ★3 · —. Tome outra região de alto valor enquanto não for defendida. Cada unidade de reserva gasta expandindo é um menos disponível para reforço. 7 pts · 5 na reserva.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Jogador 1 · Colocar na região 1 · 1 · ★2 · —. O mapa tem 7 regiões que valem de 1 a 3 estrelas cada."
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Jogador 1 · Colocar na região 1 · 1 · ★2 · —. O mapa tem 7 regiões que valem de 1 a 3 estrelas cada.",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "Passar a última ação. As regiões e unidades já realizadas colocarão o jogador 1 à frente. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1587,7 +1593,8 @@
         "Score is 2 points per star of each region you hold plus its units.": "得分为每个所占区域每颗星2分，再加上该区域的单位数。",
         "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "玩家 1 · 在区域 3 放置单位 · 3 · ★3 · —. 选择区域 3 为其三颗恒星选择区域 。 单位可以声称一个空区域, 但不参与战斗 。 7 分 · 预备 5.",
         "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "玩家 2 · 在区域 7 放置单位 · 7 · ★3 · —. 取另一个高价值区域,而没有防御,每个扩大的储备单位可少一个用于增援。 7 分 · 预备 5.",
-        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "玩家 1 · 在区域 1 放置单位 · 1 · ★2 · —. 地图有7个区域，每个价值1到3颗星。"
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "玩家 1 · 在区域 1 放置单位 · 1 · ★2 · —. 地图有7个区域，每个价值1到3颗星。",
+        "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win.": "传递上一个动作。 已经举行的地区和单位将会将玩家 1 排在前面。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1643,22 +1650,89 @@
         "text": "Score is 2 points per star of each region you hold plus its units."
       },
       {
-        "text": "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 2
+        },
+        "text": "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve."
+      },
+      {
+        "move": {
+          "place": 6
+        },
+        "text": "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve."
+      },
+      {
+        "move": {
+          "place": 0
+        },
+        "text": "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each."
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
         "move": {
           "place": 2
         }
       },
       {
-        "text": "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.",
         "move": {
           "place": 6
         }
       },
       {
-        "text": "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.",
         "move": {
-          "place": 0
+          "place": 1
         }
+      },
+      {
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        },
+        "text": "Pass on the last action. The regions and units already held will put Player 1 ahead. Player 1 will win."
       }
     ]
   }

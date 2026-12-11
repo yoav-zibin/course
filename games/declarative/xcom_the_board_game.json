@@ -983,7 +983,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "يفوز الفريق معًا إذا بلغ التقدم 10 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات.",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "اللاعب 1 · هجوم. الهجوم لدفع الهدف المشترك. يفوز الفريق معًا ، لذلك يستفيد كلا اللاعبين من هذا التقدم.",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "اللاعب 2 · هجوم. هجوم مرة أخرى في حين أن الدفاعات لا تزال قادرة على تحمل التهديد التالي. استمرار الهجوم يجعل الدفاع في وقت لاحق أو إصلاح أكثر أهمية.",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "اللاعب 1 · ارفع الدروع. 2 or 3 لاعبين يتعاونون ضد اللعبة."
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "اللاعب 1 · ارفع الدروع. 2 or 3 لاعبين يتعاونون ضد اللعبة.",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "الهجوم لإضافة تقدم المهمة. يمكن للفريق إنفاق هذا الإجراء على الهدف المشترك بينما لا يزال لديه الصحة لتجنيب.",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "الهجوم مرة أخرى مع لاعب 1. الهجمات المتتالية ستجعل علامة التقدم المشتركة أقرب إلى عشرة.",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "هجوم لاستكمال نقطة العاشرة للفريق من التقدم. سوف تنجح المهمة مع خمسة الصحة المتبقية. جميع اللاعبين سوف تشارك الفوز."
       },
       "client_strings": {
         "act_attack": "هجوم",
@@ -1027,7 +1030,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "Das Team gewinnt gemeinsam, wenn der Fortschritt 10 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen.",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Spieler 1 · Angreifen. Angriff auf das gemeinsame Ziel. Das Team gewinnt zusammen, so dass beide Spieler profitieren von diesem Fortschritt.",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Spieler 2 · Angreifen. Angriff wieder, während die Verteidigung kann immer noch der nächsten Bedrohung standhalten. Fortsetzung zu Angriff macht später Verteidigung oder Reparatur wichtiger.",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Spieler 1 · Schilde hochfahren. 2 or 3 Spieler arbeiten gemeinsam gegen das Spiel."
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Spieler 1 · Schilde hochfahren. 2 or 3 Spieler arbeiten gemeinsam gegen das Spiel.",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "Angriff, um Mission Fortschritt hinzuzufügen. Das Team kann diese Aktion auf das gemeinsame Ziel verbringen, während es noch Gesundheit zu ersparen hat.",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "Attacke erneut mit Spieler 1. Nachfolgende Angriffe bringen die gemeinsame Fortschrittsmarkierung näher zu zehn.",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "Angriff auf das Team vervollständigen zehnten Punkt des Fortschritts. Die Mission wird mit fünf Gesundheit bleiben erfolgreich. Alle Spieler werden den Sieg teilen."
       },
       "client_strings": {
         "act_attack": "Angreifen",
@@ -1071,7 +1077,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "El equipo gana junto si el progreso llega a 10 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas.",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Jugador 1 · Atacar. Ataque para avanzar en el objetivo compartido. El equipo gana juntos, por lo que ambos jugadores se benefician de ese progreso.",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Jugador 2 · Atacar. Ataque de nuevo mientras que las defensas todavía pueden resistir la siguiente amenaza. Continuar con el ataque hace más importante la defensa posterior o reparación.",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Jugador 1 · Levantar escudos. 2 or 3 jugadores cooperan contra el juego."
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Jugador 1 · Levantar escudos. 2 or 3 jugadores cooperan contra el juego.",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "Ataque para añadir progreso a la misión. El equipo puede gastar esta acción en el objetivo compartido mientras que todavía tiene salud de sobra.",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "Ataque de nuevo con el jugador 1. Los ataques sucesivos acercarán el marcador de progreso compartido a diez.",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "Ataque para completar el décimo punto de progreso del equipo. La misión tendrá éxito con cinco de salud restante. Todos los jugadores compartirán la victoria."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -1115,7 +1124,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "L'équipe gagne ensemble si la progression atteint 10 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent.",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Joueur 1 · Attaquer. Attaque pour faire avancer l'objectif commun. L'équipe gagne ensemble, de sorte que les deux joueurs profitent de ce progrès.",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Joueur 2 · Attaquer. Attaque encore alors que les défenses peuvent encore résister à la prochaine menace. Continuer à attaquer rend la défense ou la réparation ultérieure plus importante.",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Joueur 1 · Lever les boucliers. 2 or 3 joueurs coopèrent contre le jeu."
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Joueur 1 · Lever les boucliers. 2 or 3 joueurs coopèrent contre le jeu.",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "L'équipe peut dépenser cette action sur la cible partagée alors qu'elle a encore de la santé à épargner.",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "Attaque à nouveau avec le joueur 1. Les attaques successives amèneront le marqueur de progrès partagé plus près de dix.",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "Attaque pour terminer le dixième point de progrès de l'équipe. La mission réussira avec cinq soins de santé restants. Tous les joueurs partageront la victoire."
       },
       "client_strings": {
         "act_attack": "Attaquer",
@@ -1159,7 +1171,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 10 तक पहुँचे तो टीम साथ जीतती है।",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "खिलाड़ी 1 · हमला करें. टीम एक साथ जीत लेती है, सो दोनों खिलाड़ियों को उस प्रगति से लाभ होता है ।",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "खिलाड़ी 2 · हमला करें. फिर से हमला करना और बचाव करना",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "खिलाड़ी 1 · ढाल उठाएँ. 2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं।"
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "खिलाड़ी 1 · ढाल उठाएँ. 2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं।",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "लेकिन, यह एक समस्या है ।",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "खिलाड़ी 1 के साथ फिर से हमला होगा. सफल हमले साझा प्रगति की संख्या दस के करीब ला देंगे.",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "टीम के दसवें हिस्से को पूरा करने के लिए हमला करना ।"
       },
       "client_strings": {
         "act_attack": "हमला करें",
@@ -1203,7 +1218,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "A equipa ganha em conjunto se o progresso chegar a 10 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas.",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Jogador 1 · Atacar. Ataque para avançar o objetivo compartilhado. A equipe ganha juntos, para que ambos os jogadores se beneficiem desse progresso.",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Jogador 2 · Atacar. Ataque novamente enquanto as defesas ainda podem suportar a próxima ameaça. Continuar a atacar torna mais importante a defesa ou reparação posterior.",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Jogador 1 · Levantar escudos. 2 or 3 jogadores cooperam contra o jogo."
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Jogador 1 · Levantar escudos. 2 or 3 jogadores cooperam contra o jogo.",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "Ataque para adicionar progressos da missão. A equipe pode gastar esta ação no alvo compartilhado enquanto ainda tem saúde a poupar.",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "Ataque novamente com o Jogador 1. Os ataques sucessivos vão trazer o marcador de progresso compartilhado mais perto de dez.",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "Ataque para completar o décimo ponto de progresso da equipe. A missão terá sucesso com cinco saúde restante. Todos os jogadores vão compartilhar a vitória."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -1247,7 +1265,10 @@
         "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "如果进度在团队生命（开局6）耗尽或经过8轮之前达到10，团队共同获胜。",
         "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "玩家 1 · 进攻. 球队一起赢,所以双方都从这一进展中受益。",
         "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "玩家 2 · 进攻. 国防部队仍然能够承受下一个威胁时再次进攻。 继续进攻使得以后的防御或修复更加重要。",
-        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "玩家 1 · 升起护盾. 2 or 3名玩家合作对抗游戏。"
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "玩家 1 · 升起护盾. 2 or 3名玩家合作对抗游戏。",
+        "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare.": "团队可以把这次行动花在共同目标上,而它仍然有健康可避免。",
+        "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten.": "连续攻击会让共同的进度标记接近十个",
+        "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win.": "完成小组第十点进度的进攻。 任务将成功完成五个健康目标。 所有参与者都将分享胜利。"
       },
       "client_strings": {
         "act_attack": "进攻",
@@ -1288,22 +1309,40 @@
         "text": "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass."
       },
       {
-        "text": "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.",
         "move": {
           "attack": 1
-        }
+        },
+        "text": "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress."
       },
       {
-        "text": "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.",
         "move": {
           "attack": 1
-        }
+        },
+        "text": "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important."
       },
       {
-        "text": "Player 1 · Raise shields. 2 or 3 players cooperate against the game.",
         "move": {
           "defend": 1
-        }
+        },
+        "text": "Player 1 · Raise shields. 2 or 3 players cooperate against the game."
+      },
+      {
+        "move": {
+          "attack": 1
+        },
+        "text": "Attack to add mission progress. The team can spend this action on the shared target while it still has health to spare."
+      },
+      {
+        "move": {
+          "attack": 1
+        },
+        "text": "Attack again with Player 1. Successive attacks will bring the shared progress marker closer to ten."
+      },
+      {
+        "move": {
+          "attack": 1
+        },
+        "text": "Attack to complete the team’s tenth point of progress. The mission will succeed with five health remaining. All players will share the win."
       }
     ]
   }

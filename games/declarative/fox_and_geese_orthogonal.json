@@ -1854,7 +1854,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Los gansos tratan de atrapar al zorro, el zorro atrapa a los gansos saltando y gana cuando sólo quedan cuatro.",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Avance un ganso hacia el territorio del zorro. Un rebaño compacto hace que sea más difícil para el zorro para conseguir detrás de la línea.",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "El zorro cambia de plazas para preservar una ruta de escape y buscar un ganso con espacio abierto más allá de ella.",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Trae otro ganso hacia adelante. El rebaño necesita quitar plazas de aterrizaje, así como acercarse al zorro."
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Trae otro ganso hacia adelante. El rebaño necesita quitar plazas de aterrizaje, así como acercarse al zorro.",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "Seleccionar pieza en d2 → Mover a e2. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1904,7 +1905,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Les oies tentent de piéger le renard. Le renard capture les oies en sautant et gagne quand il ne reste que quatre.",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Avancez une oie vers le territoire du renard. Un troupeau compact rend plus difficile pour le renard de se retrouver derrière la ligne.",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "Le renard change de carré pour préserver une voie d'évasion et chercher une oie avec un espace ouvert au-delà.",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Le troupeau doit enlever les places de débarquement et s'approcher du renard."
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Le troupeau doit enlever les places de débarquement et s'approcher du renard.",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "Choisir la pièce en d2 → Déplacer en e2. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1954,7 +1956,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Die Gänse versuchen, den Fuchs zu fangen. Der Fuchs fängt Gänse durch Springen und gewinnt, wenn nur noch vier übrig sind.",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Eine Gans in Richtung des Fuchsgebiets. Eine kompakte Herde macht es schwieriger für den Fuchs, hinter die Linie zu kommen.",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "Der Fuchs wechselt Quadrate, um eine Fluchtroute zu erhalten und nach einer Gans mit offenem Raum darüber zu suchen.",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Bringt eine andere Gans nach vorne, die Herde muss Landungsplätze wegnehmen und sich dem Fuchs nähern."
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Bringt eine andere Gans nach vorne, die Herde muss Landungsplätze wegnehmen und sich dem Fuchs nähern.",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "Figur auf d2 auswählen → Nach e2 ziehen. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2004,7 +2007,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Os gansos tentam prender a raposa. A raposa apanha gansos saltando e ganha quando apenas quatro permanecem.",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Avancem um ganso em direção ao território da raposa, um rebanho compacto torna mais difícil para a raposa ficar atrás da linha.",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "A raposa muda de quadrados para preservar uma rota de fuga e procurar um ganso com espaço aberto além dela.",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Traga outro ganso para a frente. O rebanho precisa tirar praças de pouso, bem como aproximar-se da raposa."
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Traga outro ganso para a frente. O rebanho precisa tirar praças de pouso, bem como aproximar-se da raposa.",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "Selecionar peça em d2 → Mover para e2. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2054,7 +2058,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "狐狸跳着捉到鹅 并且只要剩下四个就赢了",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "一只小羊群让狐狸更难躲到后面",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "狐狸改变方形 以保留一条逃生路线 寻找一只有开放空间的鹅",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "羊群需要把方块移开 接近狐狸"
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "羊群需要把方块移开 接近狐狸",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "选择 d2 上的棋子 → 移到 e2. 鹅向前或横向移动，困住狐狸获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2104,7 +2109,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "गॉरी जब सिर्फ चार साल के होते हैं तो इन्हें निगलकर ले लेती है ।",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "पहले से ही कचरा के क्षेत्र की ओर एक जाल। एक पक्का झुण्ड रेखा के पीछे जाने के लिए मुश्किल बना देता है।",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "पथ को सुरक्षित रखने के लिए पथ को हटाएँ और इसके पार के खुले अंतरिक्ष से एक चक्र की तलाश करें.",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "झुंड को सीढ़ी से और उस पर से होकर उस पर से पत्थर निकालना पड़ता है ।"
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "झुंड को सीढ़ी से और उस पर से होकर उस पर से पत्थर निकालना पड़ता है ।",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "d2 की गोटी चुनें → e2 पर चलें. हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2154,7 +2160,8 @@
         "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "يحاول الأوز فخ الثعلب. الثعلب يمسك الأوز عن طريق القفز ويفوز عندما تبقى أربعة فقط.",
         "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "تقدم أوزة نحو أراضي الثعلب. قطيع صغير يجعل من الصعب على الثعلب الحصول على وراء الخط.",
         "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "يغير الثعلب المربعات للحفاظ على طريق الهروب والبحث عن أوزة مع مساحة مفتوحة وراءها.",
-        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "أحضر أوزة أخرى للأمام. يحتاج القطيع إلى أخذ مربعات الهبوط وكذلك الاقتراب من الثعلب."
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "أحضر أوزة أخرى للأمام. يحتاج القطيع إلى أخذ مربعات الهبوط وكذلك الاقتراب من الثعلب.",
+        "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win.": "حدد القطعة على d2 → انتقل إلى e2. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2201,25 +2208,386 @@
         "text": "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain."
       },
       {
-        "text": "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.",
         "move": {
           "from": 6,
           "to": 13
+        },
+        "text": "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line."
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 23
+        },
+        "text": "The fox changes squares to preserve an escape route and look for a goose with open space beyond it."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 14
+        },
+        "text": "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox."
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 24
         }
       },
       {
-        "text": "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.",
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18
+        }
+      },
+      {
         "move": {
           "from": 16,
           "to": 23
         }
       },
       {
-        "text": "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.",
         "move": {
-          "from": 7,
-          "to": 14
+          "from": 10,
+          "to": 17
         }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 29
+        },
+        "text": "Select piece on d2 → Move to e2. The geese move forward or sideways and win if they trap the fox. This move will give P2 the win."
       }
     ]
   }

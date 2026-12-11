@@ -1989,7 +1989,8 @@
         "Checkmate the opposing royal piece to win.": "حقق مات للقطعة الملكية المعادية.",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "اللاعب 1 · حدد القطعة على h1 → انتقل إلى d5. يستخدم المهراجا الوحيد وصولها مثل الملكة لدخول المركز. يحتاج إلى تهديدات نشطة لأن الأبيض ليس لديه قطع أخرى.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "اللاعب 2 · حدد القطعة على b8 → انتقل إلى a6. الأسود يطور فارسا للتنافس على الساحات المركزية والبدء في تقييد طرق الهروب للمهاراجا.",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "اللاعب 1 · حدد القطعة على d5 → انتقل إلى a5. للأسود جيش عادي دون ترقية البيادق."
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "اللاعب 1 · حدد القطعة على d5 → انتقل إلى a5. للأسود جيش عادي دون ترقية البيادق.",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "حرك المهراجا إلى الاختيار. الملك المنافس لن يكون له مهرب. لاعب 1 سيفوز."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2029,7 +2030,8 @@
         "Checkmate the opposing royal piece to win.": "Setze die gegnerische Königsfigur matt.",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Spieler 1 · Figur auf h1 auswählen → Nach d5 ziehen. Der einsame Maharadscha benutzt seine königinartige Reichweite, um in das Zentrum zu gelangen. Es braucht aktive Bedrohungen, weil White keine anderen Stücke hat.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Spieler 2 · Figur auf b8 auswählen → Nach a6 ziehen. Schwarz entwickelt einen Ritter, um zentrale Plätze zu konkurrieren und zu beginnen, die Maharadschas Fluchtwege einzuschränken.",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Spieler 1 · Figur auf d5 auswählen → Nach a5 ziehen. Schwarz hat die normale Armee ohne Bauernumwandlung."
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Spieler 1 · Figur auf d5 auswählen → Nach a5 ziehen. Schwarz hat die normale Armee ohne Bauernumwandlung.",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "Bewegen Sie den Maharadscha in Schach. Der gegnerische König wird keine Flucht haben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2069,7 +2071,8 @@
         "Checkmate the opposing royal piece to win.": "Da mate a la pieza real rival.",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Jugador 1 · Seleccionar pieza en h1 → Mover a d5. El solitario Maharajah usa su alcance como reina para entrar en el centro. Necesita amenazas activas porque el Blanco no tiene otras piezas.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Jugador 2 · Seleccionar pieza en b8 → Mover a a6. El negro desarrolla un caballero para disputar las plazas centrales y comenzar a restringir las rutas de escape del Maharajah.",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Jugador 1 · Seleccionar pieza en d5 → Mover a a5. Negras tienen el ejército normal sin promoción de peones."
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Jugador 1 · Seleccionar pieza en d5 → Mover a a5. Negras tienen el ejército normal sin promoción de peones.",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "Mueve el maharajá a la jaque. El rey contrario no tendrá escape. Jugador 1 ganará."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2109,7 +2112,8 @@
         "Checkmate the opposing royal piece to win.": "Matez la pièce royale adverse.",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Joueur 1 · Choisir la pièce en h1 → Déplacer en d5. Le seul Maharajah utilise sa portée comme une reine pour entrer dans le centre. Il a besoin de menaces actives parce que White n'a pas d'autres pièces.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Joueur 2 · Choisir la pièce en b8 → Déplacer en a6. Black développe un chevalier pour contester les places centrales et commencer à restreindre les voies d'évasion du Maharajah.",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Joueur 1 · Choisir la pièce en d5 → Déplacer en a5. Les noirs ont une armée normale sans promotion."
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Joueur 1 · Choisir la pièce en d5 → Déplacer en a5. Les noirs ont une armée normale sans promotion.",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "Le roi adverse n'aura pas d'évasion."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2149,7 +2153,8 @@
         "Checkmate the opposing royal piece to win.": "विरोधी शाही मोहरे को मात दें।",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "खिलाड़ी 1 · h1 की गोटी चुनें → d5 पर चलें. अकेला माजाह अपने रानी जैसा तक केंद्र में प्रवेश करने के लिए उपयोग करता है. यह सक्रिय खतरों की जरूरत है क्योंकि व्हाइट के पास कोई अन्य टुकड़े नहीं है.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "खिलाड़ी 2 · b8 की गोटी चुनें → a6 पर चलें. काला सागर, मध्य वर्गों को प्रतियोगिता में हिस्सा लेने के लिए एक घोड़े को बढ़ाता है और माजा के बचाव मार्ग पर पाबंदी लगा देता है ।",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "खिलाड़ी 1 · d5 की गोटी चुनें → a5 पर चलें. काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते।"
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "खिलाड़ी 1 · d5 की गोटी चुनें → a5 पर चलें. काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते।",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "राजभि को जांचते जाओ, विरोधी राजा के पास कोई बचाव नहीं होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2189,7 +2194,8 @@
         "Checkmate the opposing royal piece to win.": "Dá mate à peça real adversária.",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Jogador 1 · Selecionar peça em h1 → Mover para d5. O solitário Maharajah usa seu alcance como rainha para entrar no centro. Ele precisa de ameaças ativas porque Branco não tem outras peças.",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Jogador 2 · Selecionar peça em b8 → Mover para a6. Black desenvolve um cavaleiro para disputar quadrados centrais e começar a restringir as rotas de fuga de Maharajah.",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Jogador 1 · Selecionar peça em d5 → Mover para a5. Pretas têm o exército normal sem promoção de peões."
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Jogador 1 · Selecionar peça em d5 → Mover para a5. Pretas têm o exército normal sem promoção de peões.",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "Mova o maharajah para cheque. O rei oposto não terá escapatória. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2229,7 +2235,8 @@
         "Checkmate the opposing royal piece to win.": "将死对手的王棋获胜。",
         "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "玩家 1 · 选择 h1 上的棋子 → 移到 d5. 独身的Maharajah利用女王般的触角进入中心。它需要主动威胁,因为White没有其他碎片。",
         "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "玩家 2 · 选择 b8 上的棋子 → 移到 a6. 黑人发展了骑士来争夺中央广场, 并开始限制Maharajah的逃亡路线。",
-        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "玩家 1 · 选择 d5 上的棋子 → 移到 a5. 黑方使用普通阵容，兵不能升变。"
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "玩家 1 · 选择 d5 上的棋子 → 移到 a5. 黑方使用普通阵容，兵不能升变。",
+        "Move the maharajah into check. The opposing king will have no escape. Player 1 will win.": "将大王移到检查处,对立国王将无法逃脱"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2454,28 +2461,253 @@
         "text": "Checkmate the opposing royal piece to win."
       },
       {
-        "text": "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.",
         "move": {
           "from": 63,
+          "to": 27,
+          "promote": 0
+        },
+        "text": "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces."
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16,
+          "promote": 0
+        },
+        "text": "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes."
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 24,
+          "promote": 0
+        },
+        "text": "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion."
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 31,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 24,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 30,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 13,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
           "to": 27,
           "promote": 0
         }
       },
       {
-        "text": "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.",
         "move": {
-          "from": 1,
-          "to": 16,
+          "from": 12,
+          "to": 20,
           "promote": 0
         }
       },
       {
-        "text": "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.",
         "move": {
           "from": 27,
           "to": 24,
           "promote": 0
         }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 12,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 15,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 11,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 43,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 13,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 15,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 6,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 38,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 21,
+          "promote": 0
+        },
+        "text": "Move the maharajah into check. The opposing king will have no escape. Player 1 will win."
       }
     ]
   }

@@ -1,0 +1,328 @@
+{
+  "game_id": "c5ef8730-9876-4874-8a4d-0cf4065d5a9c",
+  "name": "Hearts",
+  "server_code_sha256": "02306303d898d984a39dbe44caf8e3a6387ba090558fdbd9c3e9728245648a81",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.",
+        "move": null
+      },
+      {
+        "text": "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.",
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "text": "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.",
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "text": "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.",
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "text": "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.",
+        "move": {
+          "card": "JC"
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "إنهاء مع أقل عدد من نقاط الجزاء. تجنب أخذ القلوب وملكة البستوني.",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "اللاعب 3 · 2♣\nيؤدي اثنين من الأندية لبدء خدعة الأولى. يؤدي إصلاح الأندية كدعوة لمتابعة.",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "اللاعب 4 · 10♣\nعشرة من الأندية يتبع حذوها ويأخذ زمام المبادرة في الوقت الراهن.",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "اللاعب 1 · 9♣\nتبقى تسعة من الأندية تحت العشرة. يمكن أن تساعدك البطاقة الأقل على تجنب جمع الخدعة.",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "العب جاك الأندية لإكمال الخدعة الثالثة عشرة. سيفوز اللاعب 1 عندما يتم احتساب بطاقات الجزاء."
+    },
+    "de": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Beenden Sie mit den wenigsten Strafpunkten. Vermeiden Sie, Herzen und die Königin der Pik.",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Spieler 3 · 2♣\nFühren Sie die beiden Clubs, um den ersten Trick zu starten. Die Führung fixiert Clubs als der Anzug zu folgen.",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Spieler 4 · 10♣\nDie Kreuze folgen dem Anzug und übernehmen die Führung.",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Spieler 1 · 9♣\nDie Kreuz neun bleibt unter den zehn. Eine niedrigere Karte kann Ihnen helfen, den Stich zu vermeiden.",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Spielen Sie den Schlägerbuben, um den dreizehnten Stich zu beenden. Spieler 1 gewinnt, wenn die Strafkarten gezählt werden."
+    },
+    "es": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Termina con los puntos de penalización más bajos. Evita tomar corazones y la reina de picas.",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Jugador 3 · 2♣\nLiderar el dos de los clubes para iniciar el primer truco. El líder fija los clubes como el traje a seguir.",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Jugador 4 · 10♣\nEl diez de tréboles sigue el ejemplo y toma la delantera por ahora.",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Jugador 1 · 9♣\nEl nueve de tréboles se queda por debajo de los diez. Una tarjeta inferior puede ayudarte a evitar recoger el truco.",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Juega la jota de los clubes para completar el truco decimotercero. Jugador 1 ganará cuando las cartas de penalización se cuentan."
+    },
+    "fr": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Terminez avec les points de pénalité les plus faibles. Évitez de prendre les cœurs et la reine des piques.",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Joueur 3 · 2♣\nDirigez les deux clubs pour commencer le premier tour. Le premier fixe les clubs comme le costume à suivre.",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Joueur 4 · 10♣\nLes dix clubs suivent la même voie et prennent la tête pour l'instant.",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Joueur 1 · 9♣\nLes neuf clubs restent en dessous des dix. Une carte inférieure peut vous aider à éviter de recueillir l'astuce.",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Jouez le jack des clubs pour terminer le treizième tour. Le joueur 1 gagnera lorsque les cartes de pénalité seront comptées."
+    },
+    "hi": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "कम से कम दंड के बिंदुओं के साथ समाप्त करें। हृदय और स्पाइड्स की रानी से बचें।",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "खिलाड़ी 3 · 2♣\nपहले ट्रिक्स शुरू करने के लिए दो क्लबों का नेतृत्व करें। नेताओं ने क्लबों को अनुसरण करने के लिए उपयुक्त रूप से तय किया है।",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "खिलाड़ी 4 · 10♣\nदस क्लबों का अनुसरण किया जाता है और अब के लिए नेतृत्व लेता है।",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "खिलाड़ी 1 · 9♣\nइनमें से 9 क्लब 10 के नीचे रहते हैं। एक निचले कार्ड आपको चाल को इकट्ठा करने से बचने में मदद कर सकता है।",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "तेरहवां चाल पूरा करने के लिये चिड़ी का गुलाम खेलें. जब भी सज़ा का विवरण दिया जाता है तब खिलाड़ी 1 जीता होगा."
+    },
+    "pt": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Termine com os pontos de penalidade mais baixos. Evite tomar corações e a rainha de espadas.",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Jogador 3 · 2♣\nLeve os dois de clubes para começar o primeiro truque. O líder fixa os clubes como o traje a seguir.",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Jogador 4 · 10♣\nOs dez de clubes seguem o mesmo e tomam a liderança por enquanto.",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Jogador 1 · 9♣\nO nove de paus fica abaixo do dez. Um cartão inferior pode ajudá-lo a evitar coletar o truque.",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Jogue o valete de clubes para completar o treize truque. Jogador 1 vai ganhar quando as cartas de penalização são contadas."
+    },
+    "zh": {
+      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "结束最短的惩罚点数。 避免拿取红桃和黑桃 Q 。",
+      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "玩家 3 · 2♣\n领导梅花 2 开始第一个把戏。 铅修正俱乐部作为要跟随的样板 。",
+      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "玩家 4 · 10♣\n俱乐部的10号 跟着西装走 并领先 现在。",
+      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "玩家 1 · 9♣\n梅花 9 的 值维持在 10 下。 下一张卡可以帮助您避免收集戏法 。",
+      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "玩梅花 J 来完成第十三把戏。 玩家 1 将赢得, 当计数罚款卡时 。"
+    }
+  }
+}

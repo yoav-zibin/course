@@ -5023,7 +5023,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "اللاعب 1 · قطعة من الجانب الفاتح في c3 → انتقل إلى d4. الرجل يأخذ خطوة واحدة قطري نحو الترقية. توقف للتحقق من التقاطات الإجبارية قبل اختيار خطوة هادئة.",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "اللاعب 2 · قطعة من الجانب الداكن في b6 → انتقل إلى a5. اللاعب الثاني أيضا يتقدم رجل. القطع التي تتحرك في اتصال يمكن أن تجبر سلسلة من القفزات على المنعطفات اللاحقة.",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "اللاعب 1 · قطعة من الجانب الفاتح في d4 → انتقل إلى c5. الأسر إلزامي، وأي أسر مسموح به.",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 2 · قطعة من الجانب الداكن في d6 → اقفز إلى b4. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "أكمل القفزة القطرية. لن يكون للجانب المقابل أي حركة قانونية. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5068,7 +5068,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Spieler 1 · Stein der Seite Hell auf c3 → Nach d4 ziehen. Der Mann nimmt einen diagonalen Schritt in Richtung Beförderung. Stoppen Sie, um auf Zwangsaufnahmen vor der Wahl einer ruhigen Bewegung zu überprüfen.",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Spieler 2 · Stein der Seite Dunkel auf b6 → Nach a5 ziehen. Der zweite Spieler treibt auch einen Mann voran. Die in Kontakt kommenden Stücke können eine Sprungkette auf spätere Drehungen zwingen.",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Spieler 1 · Stein der Seite Hell auf d4 → Nach c5 ziehen. Schlagen ist Pflicht, jeder Schlagzug ist erlaubt.",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 2 · Stein der Seite Dunkel auf d6 → Nach b4 springen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "Vervollständigen Sie den Diagonalsprung. Die gegnerische Seite hat keinen legalen Zug. Spieler 1 gewinnt."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5113,7 +5113,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Jugador 1 · Ficha del bando Claras en c3 → Mover a d4. El hombre da un paso diagonal hacia la promoción. Deténgase para comprobar si las capturas obligatorias antes de elegir un movimiento silencioso.",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Jugador 2 · Ficha del bando Oscuras en b6 → Mover a a5. El segundo jugador también avanza un hombre. Las piezas que se mueven en contacto pueden forzar una cadena de saltos en las vueltas posteriores.",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Jugador 1 · Ficha del bando Claras en d4 → Mover a c5. Capturar es obligatorio, y vale cualquier captura.",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 2 · Ficha del bando Oscuras en d6 → Saltar a b4. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "Completa el salto diagonal. El lado opuesto no tendrá movimiento legal. Jugador 1 ganará."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5158,7 +5158,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Joueur 1 · Pion du camp Clairs en c3 → Déplacer en d4. L'homme fait un pas en diagonale vers la promotion. Arrêtez de vérifier les captures obligatoires avant de choisir un mouvement tranquille.",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Joueur 2 · Pion du camp Foncés en b6 → Déplacer en a5. Le deuxième joueur avance aussi un homme. Les pièces se déplaçant en contact peuvent forcer une chaîne de sauts sur des tours plus tard.",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Joueur 1 · Pion du camp Clairs en d4 → Déplacer en c5. La prise est obligatoire, et toute prise est permise.",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 2 · Pion du camp Foncés en d6 → Sauter sur b4. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "Terminez le saut diagonal. Le côté adverse n'aura aucun mouvement légal. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5203,7 +5203,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "खिलाड़ी 1 · c3 पर हल्का पक्ष गोटी → d4 पर चलें. एक शांत चाल चुनने से पहले ज़रूरी टाइटैनिक पकड़ने की कोशिश कीजिए ।",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "खिलाड़ी 2 · b6 पर गहरा पक्ष गोटी → a5 पर चलें. दूसरे खिलाड़ी ने एक आदमी को भी तरक्की करने में मदद दी है ।",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "खिलाड़ी 1 · d4 पर हल्का पक्ष गोटी → c5 पर चलें. मारना अनिवार्य है, कोई भी मार चल सकती है।",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 2 · d6 पर गहरा पक्ष गोटी → b4 पर कूदें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5248,7 +5248,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Jogador 1 · Peça do lado Claras em c3 → Mover para d4. O homem dá um passo diagonal para a promoção. Pare para verificar se capturas obrigatórias antes de escolher um movimento silencioso.",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Jogador 2 · Peça do lado Escuras em b6 → Mover para a5. O segundo jogador também avança um homem. As peças que se movem para o contato podem forçar uma cadeia de saltos em voltas posteriores.",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Jogador 1 · Peça do lado Claras em d4 → Mover para c5. Capturar é obrigatório, e qualquer captura é válida.",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 2 · Peça do lado Escuras em d6 → Saltar para b4. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "Complete o salto diagonal. O lado oposto não terá movimento legal. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5293,7 +5293,7 @@
         "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "玩家 1 · 浅色方方棋子，位于c3 → 移到 d4. 男人向晋升方向迈出了两步 停止检查强制抓捕",
         "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "玩家 2 · 深色方方棋子，位于b6 → 移到 a5. 第二个玩家也推向一个男人。 进入接触的碎片可以迫使一连串跳跃在后转。",
         "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "玩家 1 · 浅色方方棋子，位于d4 → 移到 c5. 吃子是强制的,任选一种吃法即可。",
-        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 2 · 深色方方棋子，位于d6 → 跳到 b4. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
+        "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win.": "完成对角跳跃。 对立方没有合法动作。 玩家一将获胜 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5334,40 +5334,339 @@
         "text": "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left."
       },
       {
-        "text": "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.",
         "move": {
           "path": [
             42,
             35
           ]
-        }
+        },
+        "text": "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move."
       },
       {
-        "text": "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.",
         "move": {
           "path": [
             17,
             24
           ]
-        }
+        },
+        "text": "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns."
       },
       {
-        "text": "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.",
         "move": {
           "path": [
             35,
             26
           ]
-        }
+        },
+        "text": "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed."
       },
       {
-        "text": "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
         "move": {
           "path": [
             19,
             33
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            8
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            5,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            51,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            21,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            17
+          ]
+        },
+        "text": "Complete the diagonal jump. The opposing side will have no legal move. Player 1 will win."
       }
     ]
   }

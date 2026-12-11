@@ -973,7 +973,9 @@
         "The last player with chickens wins and takes the pot.": "يفوز آخر لاعب معه دجاجات ويأخذ الرهان.",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "اللاعب 1 · انقر نحو اللاعب 2. تهدف إلى لاعب آخر لضرب الدجاج. الطائرة لا تزال يمكن أن تصل إلى مكان آخر، حتى مشاهدة حيث تهبط. أصابت الطائرة اللاعب 2!",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "اللاعب 2 · انقر نحو اللاعب 1. عودة نفض الغبار يعطي الجانب الآخر فرصة لإزالة واحدة من الدجاج لاعب الأول. أصابت الطائرة اللاعب 1!",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "اللاعب 1 · انقر نحو اللاعب 2. يفقد اللاعب المصاب دجاجة."
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "اللاعب 1 · انقر نحو اللاعب 2. يفقد اللاعب المصاب دجاجة.",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "Flick approach Player 1. إرسال الطائرة نحو الدجاج المنافس يعطي لاعب 2 فرصة لإزالة رمز.",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "قم بفك الرافعة ضد الطائرة القادمة. سيفقد المنافس الأخير رمزه المتبقي. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "chickens_title": "الدجاجات المتبقية",
@@ -1013,7 +1015,9 @@
         "The last player with chickens wins and takes the pot.": "Der letzte Spieler mit Hühnern gewinnt den Einsatz.",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "Spieler 1 · Auf S2 schnipsen. Ziel auf einen anderen Spieler, um ein Huhn zu schlagen. Das Flugzeug kann noch woanders treffen, also beobachten Sie, wo es landet. Das Flugzeug hat S2 getroffen!",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "Spieler 2 · Auf S1 schnipsen. Die Rückkehr des Streifens gibt der anderen Seite die Möglichkeit, eines der ersten Spieler zu entfernen. Das Flugzeug hat S1 getroffen!",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "Spieler 1 · Auf S2 schnipsen. Der getroffene Spieler verliert ein Huhn."
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "Spieler 1 · Auf S2 schnipsen. Der getroffene Spieler verliert ein Huhn.",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "Flick in Richtung Spieler 1. Das Senden des Flugzeugs in Richtung der Rivalen , Hühner gibt Spieler 2 die Chance, ein Token zu entfernen.",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "Klicken Sie den Hebel gegen das ankommende Flugzeug. Der letzte Rivale verliert sein verbleibendes Token. Spieler 1 gewinnt."
       },
       "client_strings": {
         "chickens_title": "Verbleibende Hühner",
@@ -1053,7 +1057,9 @@
         "The last player with chickens wins and takes the pot.": "El último jugador con gallinas gana y se lleva el bote.",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "Jugador 1 · Lanzar contra J2. Apunta a otro jugador para que noquee un pollo. El avión todavía puede golpear en otro lugar, así que mira donde aterriza. ¡El avión golpeó a J2!",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "Jugador 2 · Lanzar contra J1. Devolver la película da al otro lado la oportunidad de quitar uno de los pollos del primer jugador. ¡El avión golpeó a J1!",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "Jugador 1 · Lanzar contra J2. El jugador golpeado pierde una gallina."
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "Jugador 1 · Lanzar contra J2. El jugador golpeado pierde una gallina.",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "Flick hacia el jugador 1. Enviar el avión hacia las gallinas del rival le da al jugador 2 la oportunidad de quitar un símbolo.",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "El último rival perderá su ficha restante. Jugador 1 ganará."
       },
       "client_strings": {
         "chickens_title": "Gallinas restantes",
@@ -1093,7 +1099,9 @@
         "The last player with chickens wins and takes the pot.": "Le dernier joueur avec des poules gagne et remporte la mise.",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "Joueur 1 · Lancer vers J2. Visez un autre joueur pour abattre un poulet. L'avion peut encore frapper ailleurs, alors regardez où il atterrit. L'avion a touché J2 !",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "Joueur 2 · Lancer vers J1. Le retour du film donne à l'autre côté une chance d'enlever l'un des premiers joueurs de poulets. L'avion a touché J1 !",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "Joueur 1 · Lancer vers J2. Le joueur touché perd une poule."
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "Joueur 1 · Lancer vers J2. Le joueur touché perd une poule.",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "Flick vers le joueur 1. Envoyer l'avion vers le rival , poulets donne au joueur 2 une chance de retirer un jeton.",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "Flick le levier contre l'avion entrant. Le dernier rival perdra son jeton restant. Le joueur 1 gagnera."
       },
       "client_strings": {
         "chickens_title": "Poules restantes",
@@ -1133,7 +1141,9 @@
         "The last player with chickens wins and takes the pot.": "मुर्ग़ियों वाला आख़िरी खिलाड़ी जीतता है और पॉट पाता है।",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "खिलाड़ी 1 · खिलाड़ी 2 की ओर चलाएँ. एक और खिलाड़ी को मुर्गी की तलाश में रखना । जहाज़ खिलाड़ी 2 को लगा!",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "खिलाड़ी 2 · खिलाड़ी 1 की ओर चलाएँ. एक बार फिर एक बार फिर एक बार फिर एक बार किसी खिलाड़ी की बाँयें काटता है । जहाज़ खिलाड़ी 1 को लगा!",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "खिलाड़ी 1 · खिलाड़ी 2 की ओर चलाएँ. जिसे लगे वह एक मुर्ग़ी खो देता है।"
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "खिलाड़ी 1 · खिलाड़ी 2 की ओर चलाएँ. जिसे लगे वह एक मुर्ग़ी खो देता है।",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "विरोधी मगरमच्छों की ओर उड़ान भेजना २ खिलाड़ी को एक संकेत निकालने का मौक़ा देता है ।",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "आने वाले विमान के खिलाफ लेवर को फोड़ो. आखिरी विरोधी उनका शेष संकेत खो देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "chickens_title": "बची मुर्ग़ियाँ",
@@ -1173,7 +1183,9 @@
         "The last player with chickens wins and takes the pot.": "O último jogador com galinhas ganha e leva a aposta.",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "Jogador 1 · Lançar contra J2. Apontar para outro jogador para derrubar uma galinha. O avião ainda pode bater em outro lugar, então observe onde ele pousa. O avião atingiu J2!",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "Jogador 2 · Lançar contra J1. Retornar o filme dá ao outro lado a chance de remover um dos primeiros jogadores galinhas. O avião atingiu J1!",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "Jogador 1 · Lançar contra J2. O jogador atingido perde uma galinha."
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "Jogador 1 · Lançar contra J2. O jogador atingido perde uma galinha.",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "Flick em direção ao jogador 1. Enviar o avião para o rival galinhas dá ao jogador 2 uma chance de remover um token.",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "Alavanca contra o avião que chega. O último rival vai perder o seu token restante. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "chickens_title": "Galinhas restantes",
@@ -1213,7 +1225,9 @@
         "The last player with chickens wins and takes the pot.": "最后一名还有小鸡的玩家获胜并赢得奖池。",
         "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!": "玩家 1 · 朝玩家2拨动. 飞机仍然可以打到别处,所以看它降落的地方 飞机撞到了玩家2！",
         "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!": "玩家 2 · 朝玩家1拨动. 回到闪光灯后, 另一方有机会移除第一位玩家的鸡。 飞机撞到了玩家1！",
-        "Player 1 · Flick at P2. The player hit loses one chicken.": "玩家 1 · 朝玩家2拨动. 被撞的玩家失去一只小鸡。"
+        "Player 1 · Flick at P2. The player hit loses one chicken.": "玩家 1 · 朝玩家2拨动. 被撞的玩家失去一只小鸡。",
+        "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token.": "向玩家1方向飞去, 将飞机送去对手的鸡, 让玩家2有机会移除一个牌子。",
+        "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win.": "将杠杆对着即将到来的飞机击落。 最后对手将失去他们剩下的牌子。 玩家一将获胜 。"
       },
       "client_strings": {
         "chickens_title": "剩余小鸡",
@@ -1248,22 +1262,34 @@
         "text": "The last player with chickens wins and takes the pot."
       },
       {
-        "text": "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!",
         "move": {
           "flick": 1
-        }
+        },
+        "text": "Player 1 · Flick at P2. Aim at another player to knock out a chicken. The plane can still hit elsewhere, so watch where it lands. The plane hit P2!"
       },
       {
-        "text": "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!",
         "move": {
           "flick": 0
-        }
+        },
+        "text": "Player 2 · Flick at P1. Returning the flick gives the other side a chance to remove one of the first player’s chickens. The plane hit P1!"
       },
       {
-        "text": "Player 1 · Flick at P2. The player hit loses one chicken.",
         "move": {
           "flick": 1
-        }
+        },
+        "text": "Player 1 · Flick at P2. The player hit loses one chicken."
+      },
+      {
+        "move": {
+          "flick": 0
+        },
+        "text": "Flick toward Player 1. Sending the plane toward the rival’s chickens gives Player 2 a chance to remove a token."
+      },
+      {
+        "move": {
+          "flick": 1
+        },
+        "text": "Flick the lever against the incoming plane. The last rival will lose their remaining token. Player 1 will win."
       }
     ]
   }

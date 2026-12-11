@@ -7364,7 +7364,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Conectar seis piedras horizontal, vertical o diagonalmente. El negro comienza con una piedra; más tarde las vueltas dan dos.",
         "Black sets the first stone at the beginning of a possible row.": "El negro pone la primera piedra al principio de una posible fila.",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "El blanco coloca la primera de dos piedras justo a su izquierda, cerrando un extremo de la línea horizontal de Negro.",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "El blanco usa la segunda piedra del otro lado. El negro tendrá que construir en una dirección diferente."
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "El blanco usa la segunda piedra del otro lado. El negro tendrá que construir en una dirección diferente.",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "Fila 6, columna 9. Así se completará la línea ganadora. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7396,7 +7397,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Branchez six pierres horizontalement, verticalement ou diagonalement. Le noir commence par une pierre; les tours suivants donnent deux.",
         "Black sets the first stone at the beginning of a possible row.": "Le noir pose la première pierre au début d'une rangée possible.",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "Le blanc place la première de deux pierres juste à sa gauche, fermant un bout de la ligne horizontale de Black.",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "Le blanc utilise la deuxième pierre de l'autre côté. Noir devra construire dans une direction différente."
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "Le blanc utilise la deuxième pierre de l'autre côté. Noir devra construire dans une direction différente.",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "Rangée 6, colonne 9. Ce coup complétera la ligne gagnante. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7428,7 +7430,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Schließen Sie sechs Steine horizontal, vertikal oder diagonal. Schwarz beginnt mit einem Stein; später Drehungen geben zwei.",
         "Black sets the first stone at the beginning of a possible row.": "Schwarz setzt den ersten Stein am Anfang einer möglichen Reihe.",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "Weiß platziert den ersten von zwei Steinen nur links, schließend ein Ende der horizontalen Linie Schwarz.",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "Weiß verwendet den zweiten Stein auf der anderen Seite. Schwarz muss in eine andere Richtung bauen."
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "Weiß verwendet den zweiten Stein auf der anderen Seite. Schwarz muss in eine andere Richtung bauen.",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "Reihe 6, Spalte 9. Damit ist die Gewinnreihe vollständig. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7460,7 +7463,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Conecte seis pedras horizontalmente, verticalmente ou diagonalmente. Preto começa com uma pedra; mais tarde voltas dar dois.",
         "Black sets the first stone at the beginning of a possible row.": "Preto estabelece a primeira pedra no início de uma possível linha.",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "Branco coloca a primeira de duas pedras apenas para a esquerda, fechando um extremo da linha horizontal de Black.",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "Branco usa a segunda pedra do outro lado. Preto vai precisar construir em uma direção diferente."
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "Branco usa a segunda pedra do outro lado. Preto vai precisar construir em uma direção diferente.",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "Linha 6, coluna 9. Isso completará a linha vencedora. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7492,7 +7496,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "水平、 垂直或对角连接 6 个石头。 黑色以一块石头开始; 稍后转弯给两块。",
         "Black sets the first stone at the beginning of a possible row.": "黑将第一块石头放在可能行的开头。",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "白方将两块石头中的第一块 放在左边 关闭了布莱克水平线的一端",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "白方在另一边使用第二块石头。 黑方需要向不同方向建起。"
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "白方在另一边使用第二块石头。 黑方需要向不同方向建起。",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "第 6 行，第 9 列. 这一步将连成获胜的一线。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "连六棋",
@@ -7524,7 +7529,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "छह पत्थरों को आड़े में जोड़ें, खड़े या ख्प्तिथ. काला एक पत्थर से शुरू होता है; बाद में दो दें.",
         "Black sets the first stone at the beginning of a possible row.": "काला पत्थर को संभव पंक्ति के प्रारंभ में सेट करता है.",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "दो पत्थरों के पहले स्थान सिर्फ उसकी बाईं ओर, काला की आड़ में से एक को बन्द करके.",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "सफेद दूसरी तरफ दूसरे पत्थर का उपयोग करता है. काला को एक अलग दिशा में निर्माण करने की जरूरत होगी."
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "सफेद दूसरी तरफ दूसरे पत्थर का उपयोग करता है. काला को एक अलग दिशा में निर्माण करने की जरूरत होगी.",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "पंक्ति 6, स्तंभ 9. इससे जीत की कतार पूरी होगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "कनेक्ट6",
@@ -7556,7 +7562,8 @@
         "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "ربط ستة أحجار أفقيا أو رأسيا أو قطريا. يبدأ الأسود بحجر واحد ؛ في وقت لاحق يتحول إعطاء اثنين.",
         "Black sets the first stone at the beginning of a possible row.": "الأسود يضع الحجر الأول في بداية صف محتمل.",
         "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "يضع الأبيض أول حجرين على يساره مباشرة ، ويغلق أحد طرفي الخط الأفقي للأسود.",
-        "White uses the second stone on the other side. Black will need to build in a different direction.": "الأبيض يستخدم الحجر الثاني على الجانب الآخر. سوف تحتاج الأسود لبناء في اتجاه مختلف."
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "الأبيض يستخدم الحجر الثاني على الجانب الآخر. سوف تحتاج الأسود لبناء في اتجاه مختلف.",
+        "Row 6, column 9. This will complete the winning line. This move will give P1 the win.": "الصف 6، العمود 9. ستكتمل بهذه الحركة سلسلة الفوز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "كونكت 6",
@@ -7585,22 +7592,73 @@
         "text": "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two."
       },
       {
-        "text": "Black sets the first stone at the beginning of a possible row.",
         "move": {
           "cell": 96
-        }
+        },
+        "text": "Black sets the first stone at the beginning of a possible row."
       },
       {
-        "text": "White places the first of two stones just to its left, closing one end of Black's horizontal line.",
         "move": {
           "cell": 95
+        },
+        "text": "White places the first of two stones just to its left, closing one end of Black's horizontal line."
+      },
+      {
+        "move": {
+          "cell": 97
+        },
+        "text": "White uses the second stone on the other side. Black will need to build in a different direction."
+      },
+      {
+        "move": {
+          "cell": 98
         }
       },
       {
-        "text": "White uses the second stone on the other side. Black will need to build in a different direction.",
         "move": {
-          "cell": 97
+          "cell": 99
         }
+      },
+      {
+        "move": {
+          "cell": 285
+        }
+      },
+      {
+        "move": {
+          "cell": 286
+        }
+      },
+      {
+        "move": {
+          "cell": 100
+        }
+      },
+      {
+        "move": {
+          "cell": 101
+        }
+      },
+      {
+        "move": {
+          "cell": 287
+        }
+      },
+      {
+        "move": {
+          "cell": 288
+        }
+      },
+      {
+        "move": {
+          "cell": 102
+        }
+      },
+      {
+        "move": {
+          "cell": 103
+        },
+        "text": "Row 6, column 9. This will complete the winning line. This move will give P1 the win."
       }
     ]
   }

@@ -2517,7 +2517,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "ابحث عن ثلاثة أرقام مخفية بالترتيب. فيرمي تعني الرقم الصحيح والموضع ، بينما تعني بيكو رقمًا صحيحًا في المكان الخطأ.",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "اللاعب 1\nحاول 269. واحد فيرمي وليس بيكو يعني بالضبط رقم واحد موجود ، بالفعل في موضعه الصحيح.",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "اللاعب 2\nاللاعب الآخر يكرر 269 ويحصل على نفس الدليل. تخمينات لا تغير السر المشترك.",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "اللاعب 1\nحاول 215 للحفاظ على 2 واختبار رقمين جديدين. واحد فيرمي مرة أخرى يترك 2 في المركز الأول كتفسير معقول."
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "اللاعب 1\nحاول 215 للحفاظ على 2 واختبار رقمين جديدين. واحد فيرمي مرة أخرى يترك 2 في المركز الأول كتفسير معقول.",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "اللاعب 2\nستطابق الإجابة 203 الهدف المخفي تمامًا. سيفوز اللاعب 2."
       },
       "client_strings": {
         "won": "لقد فك {name} الشفرة!",
@@ -2553,7 +2554,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Finde drei versteckte Ziffern in der Reihenfolge. Fermi bedeutet richtige Ziffer und Position, während Pico eine richtige Ziffer an der falschen Stelle bedeutet.",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Spieler 1\nVersuchen Sie 269. Ein Fermi und kein Pico bedeutet, dass genau eine Ziffer vorhanden ist, bereits in seiner richtigen Position.",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Spieler 2\nDer andere Spieler wiederholt 269 und bekommt den gleichen Hinweis. Vermutungen ändern nicht das gemeinsame Geheimnis.",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Spieler 1\nVersuchen Sie 215, die 2 zu halten und testen Sie zwei neue Ziffern. Eine Fermi wiederum verlässt 2 in der ersten Stelle als plausible Erklärung."
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Spieler 1\nVersuchen Sie 215, die 2 zu halten und testen Sie zwei neue Ziffern. Eine Fermi wiederum verlässt 2 in der ersten Stelle als plausible Erklärung.",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "Spieler 2\nDie Antwort 203 wird genau mit der verborgenen Lösung übereinstimmen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "won": "{name} hat den Code geknackt!",
@@ -2589,7 +2591,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Encontrar tres dígitos ocultos en orden. Fermi significa el dígito correcto y la posición, mientras que Pico significa un dígito correcto en el lugar equivocado.",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Jugador 1\nPrueba 269. Un Fermi y ningún Pico significa exactamente que un dígito está presente, ya en su posición correcta.",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Jugador 2\nEl otro jugador repite 269 y obtiene la misma pista. Supongo que no cambia el secreto compartido.",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Jugador 1\nPrueba 215 para mantener el 2 y probar dos nuevos dígitos. Uno Fermi de nuevo deja 2 en el primer lugar como una explicación plausible."
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Jugador 1\nPrueba 215 para mantener el 2 y probar dos nuevos dígitos. Uno Fermi de nuevo deja 2 en el primer lugar como una explicación plausible.",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "Jugador 2\nLa respuesta 203 coincidirá exactamente con la solución oculta. Ganará el jugador 2."
       },
       "client_strings": {
         "won": "¡{name} descifró el código!",
@@ -2625,7 +2628,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Trouver trois chiffres cachés dans l'ordre. Fermi signifie le chiffre et la position corrects, tandis que Pico signifie un chiffre correct au mauvais endroit.",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Joueur 1\nEssayez 269. Un Fermi et aucun Pico signifie qu'un chiffre est présent, déjà dans sa position correcte.",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Joueur 2\nL'autre joueur répète 269 et obtient le même indice. Devine ne pas changer le secret partagé.",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Joueur 1\nEssayez 215 pour garder les 2 et tester deux nouveaux chiffres. Une Fermi laisse encore 2 au premier endroit comme une explication plausible."
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Joueur 1\nEssayez 215 pour garder les 2 et tester deux nouveaux chiffres. Une Fermi laisse encore 2 au premier endroit comme une explication plausible.",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "Joueur 2\nLa réponse 203 correspondra exactement à la solution cachée. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "won": "{name} a craqué le code !",
@@ -2661,7 +2665,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "3 गुप्त संख्याओं को क्रम में ढूंढें Fermi का मतलब सही संख्या और स्थिति है, जबकि Pico का मतलब गलत जगह पर सही संख्या है।",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "खिलाड़ी 1\n269 की कोशिश करें। एक फेरमी और कोई पिको का मतलब है कि वास्तव में एक डिजिटल मौजूद है, पहले से ही सही स्थिति में।",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "खिलाड़ी 2\nदूसरे खिलाड़ी 269 को दोहराता है और एक ही संकेत प्राप्त करता है। गवाह साझा रहस्य को नहीं बदलते हैं।",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "खिलाड़ी 1\n215 को 2 रखने और दो नए संख्याओं का परीक्षण करने की कोशिश करें। एक फेरमी फिर से 2 को पहले स्थान पर छोड़ देता है, एक विश्वसनीय स्पष्टीकरण के रूप में।"
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "खिलाड़ी 1\n215 को 2 रखने और दो नए संख्याओं का परीक्षण करने की कोशिश करें। एक फेरमी फिर से 2 को पहले स्थान पर छोड़ देता है, एक विश्वसनीय स्पष्टीकरण के रूप में।",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "खिलाड़ी 2\nजवाब 203 छिपे हुए लक्ष्य से पूरी तरह मिलेगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "won": "{name} ने कोड तोड़ दिया!",
@@ -2697,7 +2702,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Encontre três dígitos escondidos em ordem. Fermi significa dígito correto e posição, enquanto Pico significa um dígito correto no lugar errado.",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Jogador 1\nTente 269. Um Fermi e nenhum Pico significa exatamente um dígito está presente, já em sua posição correta.",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Jogador 2\nO outro jogador repete 269 e recebe a mesma pista. Acho que não muda o segredo compartilhado.",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Jogador 1\nTente 215 para manter o 2 e testar dois novos dígitos. Um Fermi novamente deixa 2 no primeiro lugar como uma explicação plausível."
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Jogador 1\nTente 215 para manter o 2 e testar dois novos dígitos. Um Fermi novamente deixa 2 no primeiro lugar como uma explicação plausível.",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "Jogador 2\nA resposta 203 coincidirá exatamente com a solução oculta. O jogador 2 vencerá."
       },
       "client_strings": {
         "won": "{name} decifrou o código!",
@@ -2733,7 +2739,8 @@
         "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "查找三个隐藏的数字。 Fermi 意指正确的数字和位置,而 Pico 意指错误位置的正确数字 。",
         "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "玩家 1\n269. 费米和皮科一分一秒 意味着一个数字就已经存在 已经处于正确位置",
         "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "玩家 2\n另一个玩家重复了269个, 并得到了相同的线索。 猜测不会改变共享的秘密 。",
-        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "玩家 1\n试215 保留2个数字,测试两个新数字。一个Fermi再次将2个留在第一站,作为合理解释。"
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "玩家 1\n试215 保留2个数字,测试两个新数字。一个Fermi再次将2个留在第一站,作为合理解释。",
+        "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win.": "玩家 2\n答案203将与隐藏的目标完全吻合。 玩家2将获胜。"
       },
       "client_strings": {
         "won": "{name} 破解了密码！",
@@ -2763,8 +2770,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.",
-        "move": null
+        "text": "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place."
       },
       {
         "text": "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.",
@@ -2783,6 +2789,32 @@
         "move": {
           "guess": "215"
         }
+      },
+      {
+        "move": {
+          "guess": "839"
+        }
+      },
+      {
+        "move": {
+          "guess": "419"
+        }
+      },
+      {
+        "move": {
+          "guess": "281"
+        }
+      },
+      {
+        "move": {
+          "guess": "207"
+        }
+      },
+      {
+        "move": {
+          "guess": "203"
+        },
+        "text": "Player 2\nThe answer 203 will match the hidden target exactly. Player 2 will win."
       }
     ]
   }

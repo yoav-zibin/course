@@ -4661,11 +4661,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "ابدأ بورقة 9♣. التسعة قيمتها صفر، فتستطيع أن ترى رد الخصم وتحتفظ بورقتَي الآس.",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "ارمِ 9♠. ما دام هناك ورق للسحب، يمكنك الاحتفاظ بأوراق ♣ القوية. لا يوجد حكم، لذا تفوز ورقة ♣ التي بدأت اللمّة، لكن التسعتين لا تعطيان نقاطًا.",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "ابدأ الآن بورقة A♦. إنها أعلى ورقة من نوع ♦، ونقاطها الإحدى عشرة مضمونة ما دام لا يوجد حكم.",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "ارمِ 9♥ كي لا تمنح الخصم نقاطًا إضافية. يفوز الآس بإحدى عشرة نقطة، ويسحب الفائز أولًا ثم يبدأ اللمّة التالية.",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "ابدأ بورقة J♥ التي سحبتها للتو. تخاطر بنقطتين فقط وتحتفظ بورقة A♣ لوقت لاحق.",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "خذ J♥ بورقة 10♥. تتغلب العشرة على الشاب وتكسب 12 نقطة، وتحصل على حق البدء الذي تحتاجه لإعلان زوج ♥.",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "ابدأ بورقة Q♥ وأعلن زوج K♥ وQ♥. يصبح ♥ حكمًا، واللمّة التي فزت بها سابقًا تضمن لك مكافأة الستين نقطة.",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "ارمِ 9♦ لتحتفظ بورقة J♦ ولا تمنح الملكة نقاطًا إضافية. يسحب اللاعبان آخر ورقتين. ابتداءً من اللمّة التالية عليك اتباع النوع والتغلب على الورقة الأولى إن أمكن."
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "العب A♥. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 179 – 241."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4727,11 +4723,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Spiele 9♣ aus. Eine Neun zählt null Punkte. So kannst du die Reaktion abwarten und beide Asse behalten.",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Wirf 9♠ ab. Solange der Stapel reicht, kannst du deine starken Kreuzkarten behalten. Ohne Trumpf gewinnt das ausgespielte Kreuz, doch die beiden Neunen zählen nichts.",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Spiele A♦ aus. Das Ass ist die höchste Karokarte. Seine elf Punkte sind sicher, solange es keinen Trumpf gibt.",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Wirf 9♥ ab, damit du keine weiteren Punkte abgibst. Das Ass gewinnt elf Punkte. Wer den Stich macht, zieht zuerst und spielt wieder aus.",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Spiele den gerade gezogenen J♥ aus. Du riskierst nur zwei Punkte und behältst A♣ für später.",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Stich den J♥ mit 10♥. Die Zehn schlägt den Buben und holt zwölf Punkte. Jetzt hast du das Ausspiel, das du für dein Herzpaar brauchst.",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Spiele Q♥ aus und melde das Paar K♥–Q♥. Herz wird Trumpf, und der bereits gewonnene Stich sichert dir die Prämie von 60 Punkten.",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Wirf 9♦ ab. So behältst du J♦ und gibst der Dame keine weiteren Punkte. Beide ziehen die letzten Karten. Ab dem nächsten Stich musst du Farbe bedienen und die ausgespielte Karte schlagen, wenn du kannst."
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "A♥ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P2. Endstand: 179 – 241."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4793,11 +4785,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Sal con el 9♣. Un nueve vale cero, así que puedes observar la respuesta del rival y conservar ambos ases.",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Descarta el 9♠. Mientras queden cartas por robar, puedes guardar tus tréboles fuertes. Sin triunfo gana el trébol de salida, pero ninguno de los nueves puntúa.",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Sal con el A♦. Es el diamante más alto y sus 11 puntos están a salvo mientras no haya triunfo.",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Descarta el 9♥ para no regalar puntos adicionales. El as gana 11 y quien gana roba primero y vuelve a salir.",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Sal con la J♥ que acabas de robar. Solo arriesgas dos puntos y conservas el A♣ para después.",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Toma la J♥ con el 10♥. El diez vence a la jota, suma 12 puntos y te da la salida que necesitas para anunciar tu pareja de corazones.",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Sal con la Q♥ y anuncia la pareja K♥–Q♥. Los corazones pasan a ser triunfo y la baza que ya ganaste te asegura el bono de 60 puntos.",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Descarta el 9♦ para conservar la J♦ sin regalarle más puntos a la reina. Ambos roban las últimas cartas. Desde la siguiente baza debes seguir el palo y superar la salida si puedes."
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "Jugar A♥. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P2. Marcador final: 179 – 241."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4859,11 +4847,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Entamez du 9♣. Un neuf vaut zéro, ce qui permet d’observer la réponse adverse tout en conservant vos deux as.",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Écartez le 9♠. Tant que la pioche contient des cartes, vous pouvez garder vos trèfles forts. Sans atout, le trèfle d’entame gagne, mais les deux neufs ne rapportent rien.",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Entamez de l’A♦. C’est le plus fort carreau, et ses 11 points sont à l’abri tant qu’il n’y a pas d’atout.",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Écartez le 9♥ pour ne céder aucun point supplémentaire. L’as rapporte 11 points. Le gagnant pioche en premier et entame à nouveau.",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Entamez du J♥ que vous venez de piocher. Vous ne risquez que deux points et gardez l’A♣ pour plus tard.",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Prenez le J♥ avec le 10♥. Le dix bat le valet, rapporte 12 points et vous donne la main pour annoncer votre paire de cœurs.",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Entamez de la Q♥ et annoncez votre paire K♥–Q♥. Cœur devient atout et le pli déjà gagné vous assure la prime de 60 points.",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Écartez le 9♦ pour garder le J♦ sans offrir de points supplémentaires à la dame. Chacun pioche une dernière carte. Dès le prochain pli, fournissez la couleur et battez l’entame si possible."
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "Jouer A♥. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P2. Score final : 179 – 241."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4925,11 +4909,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "9♣ चलें। नौ के शून्य अंक हैं, इसलिए दोनों इक्के बचाकर देख सकते हैं कि सामने वाला क्या चलता है।",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "9♠ छोड़ें। जब तक गड्डी में पत्ते हैं, अपने मज़बूत चिड़ी के पत्ते बचा सकते हैं। कोई तुरुप नहीं है, इसलिए पहले चली चिड़ी जीतती है। दोनों नौ के शून्य अंक हैं।",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "अब A♦ चलें। यह ईंट का सबसे बड़ा पत्ता है और तुरुप न होने से इसके 11 अंक सुरक्षित हैं।",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "9♥ छोड़ें ताकि प्रतिद्वंद्वी को कोई अतिरिक्त अंक न मिले। इक्का 11 अंक जीतता है। जीतने वाला पहले पत्ता उठाता है और फिर पहली चाल चलता है।",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "अभी उठाया हुआ J♥ चलें। सिर्फ दो अंक दाँव पर हैं और A♣ बाद के लिए बच जाता है।",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "10♥ से J♥ को जीतें। दहला गुलाम से बड़ा है। आपको 12 अंक और अगली चाल मिलती है, जिससे आप अपनी पान की जोड़ी दिखा सकेंगे।",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Q♥ चलकर अपनी K♥–Q♥ की जोड़ी घोषित करें। पान तुरुप बन जाता है। आप पहले ही एक हाथ जीत चुके हैं, इसलिए 60 अंक का बोनस पक्का है।",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "9♦ छोड़कर J♦ बचाएँ। इससे रानी को कोई अतिरिक्त अंक नहीं मिलता। दोनों खिलाड़ी आखिरी पत्ते उठाते हैं। अगले हाथ से मुमकिन हो तो उसी रंग का पत्ता चलना और पहले पत्ते को हराना होगा।"
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "A♥ खेलो. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2 जीतेंगे। अंतिम स्कोर 179 – 241 होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4991,11 +4971,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Saia com o 9♣. Um nove vale zero, então você pode observar a resposta do adversário e guardar os dois ases.",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Descarte o 9♠. Enquanto houver cartas para comprar, você pode guardar seus paus fortes. Sem trunfo, o paus de saída ganha, mas nenhum dos noves pontua.",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Saia com o A♦. É a maior carta de ouros, e seus 11 pontos estão seguros enquanto não houver trunfo.",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Descarte o 9♥ para não ceder pontos extras. O ás ganha 11 pontos. Quem vence compra primeiro e volta a sair.",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Saia com o J♥ que acabou de comprar. Você arrisca apenas dois pontos e guarda o A♣ para depois.",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Ganhe do J♥ com o 10♥. O dez vence o valete, rende 12 pontos e dá a você a saída necessária para anunciar seu par de copas.",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Saia com a Q♥ e anuncie seu par K♥–Q♥. Copas vira trunfo, e a vaza que você já ganhou garante o bônus de 60 pontos.",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Descarte o 9♦ para guardar o J♦ sem dar pontos extras à dama. Os dois compram as últimas cartas. A partir da próxima vaza, siga o naipe e supere a carta de saída se puder."
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "Jogar A♥. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P2. Placar final: 179 – 241."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5057,11 +5033,7 @@
         "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "首攻9♣。九不计分，可以先看看对方如何应对，把两张A都留在手里。",
         "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "垫出9♠。牌堆还有牌可摸，你可以保留手中较强的梅花。现在没有将牌，首攻的梅花赢墩，但两张九都不计分。",
         "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "接着打A♦。这是最大的方块，没有将牌时，它的11分稳稳在手。",
-        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "垫出9♥，不送给对方额外分数。A赢得11分，赢家先摸牌，并在下一墩首攻。",
-        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "打出刚摸到的J♥。这张牌只值2分，可以把A♣留到后面。",
-        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "用10♥盖过J♥。十比杰克大，两张合计12分。赢下这一墩，你就有了亮出红桃对所需的首攻权。",
-        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "首攻Q♥，同时亮出K♥和Q♥这对牌。红桃成为将牌，你已经赢过一墩，因此能拿到60分奖励。",
-        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "垫9♦，留下J♦，也不给王后多送分。双方摸走最后两张牌。从下一墩起，能跟花色就必须跟，能盖过首攻牌就必须盖。"
+        "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241.": "打出 A♥. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2 获胜。 最终比分为 179 – 241。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5273,53 +5245,369 @@
         "text": "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals."
       },
       {
-        "text": "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.",
         "move": {
           "card": "9C"
-        }
+        },
+        "text": "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces."
       },
       {
-        "text": "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.",
         "move": {
           "card": "9S"
-        }
+        },
+        "text": "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores."
       },
       {
-        "text": "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.",
         "move": {
           "card": "AD"
-        }
+        },
+        "text": "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump."
       },
       {
-        "text": "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.",
         "move": {
           "card": "9H"
         }
       },
       {
-        "text": "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.",
         "move": {
           "card": "JH"
         }
       },
       {
-        "text": "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.",
         "move": {
           "card": "10H"
         }
       },
       {
-        "text": "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.",
         "move": {
           "card": "QH",
           "declare": true
         }
       },
       {
-        "text": "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.",
         "move": {
           "card": "9D"
         }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        },
+        "text": "Play A♥. This card will complete the final trick and settle the scores. This move will give P2 the win. Final score: 179 – 241."
       }
     ]
   }

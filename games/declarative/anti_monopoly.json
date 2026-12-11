@@ -1389,7 +1389,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "الانتهاء مع أعلى صافي القيمة. شراء الأراضي يمكن أن تحول زيارة الخصم في المستقبل إلى الإيجار.",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "لفة للانتقال من الكثير البداية. يموت يرسل لك إلى الممتلكات غير المملوكة، لذلك تحصل على قرار الشراء.",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "اشتري الكثير. يترك المال رصيدك الآن ، لكن العقار له قيمة ويمكنه تحصيل الإيجار.",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "اللاعب الآخر يتدحرج على الممتلكات الخاصة بك. مشاهدة اثنين من الأرصدة النقدية لمعرفة من يدفع ومن الذي يجمع."
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "اللاعب الآخر يتدحرج على الممتلكات الخاصة بك. مشاهدة اثنين من الأرصدة النقدية لمعرفة من يدفع ومن الذي يجمع.",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "ارمِ. تهبط اللفة النهائية على ممتلكات الخصم. دفع الإيجار يترك أقل النقدية للتقييم النهائي للعقار. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
@@ -1440,7 +1441,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Beenden Sie mit dem höchsten Nettowert. Land kaufen kann einen zukünftigen Besuch eines Gegners in Miete verwandeln.",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "Roll, um vom Startplatz zu bewegen. Der Stempel sendet Sie zu einem nicht gehörenden Grundstück, so dass Sie eine Kaufentscheidung erhalten.",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Kaufen Sie das Los. Bargeld verlässt jetzt Ihr Guthaben, aber die Immobilie hat Wert und kann Miete sammeln.",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "Der andere Spieler rollt auf Ihr Grundstück. Beobachten Sie die beiden Bargeldsalden, um zu sehen, wer zahlt und wer sammelt."
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "Der andere Spieler rollt auf Ihr Grundstück. Beobachten Sie die beiden Bargeldsalden, um zu sehen, wer zahlt und wer sammelt.",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "Würfeln. Die letzte Rolle landet auf einem Gegner-Eigentum. Bezahlende Miete lässt weniger Bargeld für die endgültige Immobilienbewertung. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -1491,7 +1493,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Terminar con el mayor valor neto. Comprar tierra puede convertir la visita de un futuro oponente en alquiler.",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "El dado te envía a una propiedad sin propiedad, así que tienes una decisión de compra.",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Comprar el lote. El efectivo deja su saldo ahora, pero la propiedad tiene valor y puede cobrar el alquiler.",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "El otro jugador rueda en su propiedad. Observe los dos saldos de efectivo para ver quién paga y quién cobra."
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "El otro jugador rueda en su propiedad. Observe los dos saldos de efectivo para ver quién paga y quién cobra.",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "Tirar. El balance final aterriza en la propiedad de un oponente. Pagar el alquiler deja menos dinero en efectivo para la valoración final de la propiedad. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -1542,7 +1545,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Terminer avec la plus haute valeur nette. Acheter un terrain peut transformer la visite d'un futur adversaire en loyer.",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "Le die vous envoie à un bien inhabité, donc vous avez une décision d'achat.",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Achetez le lot. L'argent liquide quitte votre solde maintenant, mais la propriété a de la valeur et peut percevoir un loyer.",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "L'autre joueur roule sur votre propriété. Regardez les deux soldes de trésorerie pour voir qui paie et qui perçoit."
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "L'autre joueur roule sur votre propriété. Regardez les deux soldes de trésorerie pour voir qui paie et qui perçoit.",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "Lancer. Le dernier rouleau atterrit sur un terrain adverse. Le paiement du loyer laisse moins d'argent pour l'évaluation finale du bien. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -1593,7 +1597,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "उच्चजाल के लायक खत्म हो जाओ. ज़मीन खरीदने वाला एक भविष्य विरोधी की यात्रा को किराए पर कर सकता है.",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "शुरू करने के लिए बहुत से हिलाने की कोशिश करें. मौत आपको एक अज्ञात संपत्ति के लिए भेजता है, इसलिए आपको एक खरीद का निर्णय मिलता है.",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "बहुत ज्यादा खरीद लो. कैश आपके संतुलन छोड़, लेकिन संपत्ति मूल्य है और किराए ले सकते हैं.",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "दूसरे खिलाड़ी अपनी संपत्ति पर पाँसा डालते हैं. ध्यान से देखें कि कौन भुगतान करता और जमा करता है."
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "दूसरे खिलाड़ी अपनी संपत्ति पर पाँसा डालते हैं. ध्यान से देखें कि कौन भुगतान करता और जमा करता है.",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "पासा फेंकें. एक विरोधी की संपत्ति पर अंतिम रोल देशों । इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
@@ -1644,7 +1649,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Termine com o maior valor líquido. Comprando terra pode transformar a visita de um futuro oponente em aluguel.",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "A morte manda-te para uma propriedade desproporcionada, por isso tens uma decisão de compra.",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Compre o lote. O dinheiro deixa o seu saldo agora, mas a propriedade tem valor e pode coletar aluguel.",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "O outro jogador rola em sua propriedade. Assista aos dois saldos de caixa para ver quem paga e quem cobra."
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "O outro jogador rola em sua propriedade. Assista aos dois saldos de caixa para ver quem paga e quem cobra.",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "Lançar. O rolo final pousa em uma propriedade oponente. Pagando aluguel deixa menos dinheiro para a avaliação final da propriedade. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "replay": "A ver a jogada {index} de {total} · só leitura",
@@ -1695,7 +1701,8 @@
         "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "买地可以让未来的对手 将访问变成房租",
         "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "滚动从起点移动。 死亡会把你送到一个未拥有的财产, 所以你得到一个购买决定。",
         "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "现金现在留下你的余额,但财产有价值,可以收取租金。",
-        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "其它玩家滚到你的财产上。 注意两个现金余额, 看看谁付账谁收账。"
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "其它玩家滚到你的财产上。 注意两个现金余额, 看看谁付账谁收账。",
+        "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win.": "掷骰. 最终的滚动地落在对手的财产上。 支付租金后,最后的财产估价现金将减少。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -1743,22 +1750,133 @@
         "text": "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent."
       },
       {
-        "text": "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.",
+        "move": {
+          "roll": 1
+        },
+        "text": "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision."
+      },
+      {
+        "move": {
+          "buy": 1
+        },
+        "text": "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent."
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects."
+      },
+      {
         "move": {
           "roll": 1
         }
       },
       {
-        "text": "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.",
         "move": {
           "buy": 1
         }
       },
       {
-        "text": "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.",
         "move": {
           "roll": 1
         }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "skip": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "skip": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "skip": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "skip": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "Roll. The final roll lands on an opponent’s property. Paying rent leaves less cash for the final property valuation. This move will give P1 the win."
       }
     ]
   }

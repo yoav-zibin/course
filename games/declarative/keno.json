@@ -1421,7 +1421,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "كينو بثلاثة أعداد: اختر ثلاثة أعداد مختلفة من 1 إلى 80، ثم تسحب عشرون مختلفة. تكلف البطاقة نقطة. صفر أو مطابقة واحدة يخسرها؛ مطابقتان تربحان نقطة صافية وثلاث تربح خمسًا وعشرين. اختر بطاقة جاهزة أو أدخل أعدادك. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "اختر ثلاثة أرقام من 1 إلى 80. اثنين من المباريات تجعل ربح صغير وثلاثة جعل أكبر بكثير واحد.",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "اشتر تذكرة مع 14 و 15 و 16. يظهر 14 فقط في السحب ، وبالتالي تفقد التذكرة المكونة من نقطة واحدة.",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "اللاعب الآخر يحاول نفس الأرقام مقابل قرعة جديدة. لا تظهر أي شيء. إعادة استخدام الأرقام لا يضمن نفس النتيجة."
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "اللاعب الآخر يحاول نفس الأرقام مقابل قرعة جديدة. لا تظهر أي شيء. إعادة استخدام الأرقام لا يضمن نفس النتيجة.",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "اختر 27 و28 و29 في البطاقة التالية سعياً إلى مطابقة رقمين أو ثلاثة في السحب الجديد.",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. الرهان الأخير سوف يستقر ضد لفة أو التعادل. الأرصدة المتبقية تقرر الفائز. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 16 – 38."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -1460,7 +1462,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "Dreier-Keno: Wähle drei verschiedene Zahlen von 1 bis 80; zwanzig werden gezogen. Ein Schein kostet einen Punkt. Null oder ein Treffer verliert ihn; zwei gewinnen netto einen Punkt, drei fünfundzwanzig. Nutze einen Schnellschein oder eigene Zahlen. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "Wählen Sie drei Zahlen von 1 bis 80. Zwei Spiele machen einen kleinen Gewinn und drei machen eine viel größere.",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "Kaufen Sie ein Ticket mit 14, 15 und 16. Nur 14 erscheint in der Ziehung, so dass das Ein-Punkt-Ticket verliert.",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "Der andere Spieler versucht die gleichen Zahlen gegen eine neue Ziehung. Keine erscheinen. Wiederverwertung Zahlen nicht das gleiche Ergebnis garantieren."
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "Der andere Spieler versucht die gleichen Zahlen gegen eine neue Ziehung. Keine erscheinen. Wiederverwertung Zahlen nicht das gleiche Ergebnis garantieren.",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "Tippe auf 27, 28 und 29 für eine Chance auf zwei oder drei Treffer bei der neuen Ziehung.",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. Die letzte Wette wird gegen die Rolle oder Ziehen. Die restlichen Salden entscheiden den Gewinner. Mit diesem Zug gewinnt P2. Endstand: 16 – 38."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -1499,7 +1503,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "Keno de tres números: elige tres distintos del 1 al 80 y se extraen veinte. Cada boleto cuesta un punto. Cero o un acierto pierde el punto; dos ganan un punto neto y tres veinticinco. Elige un boleto rápido o escribe tus números. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "Elija tres números de 1 a 80. Dos partidos hacen una pequeña ganancia y tres hacen una mucho más grande.",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "Compra un billete con 14, 15 y 16. Sólo 14 aparece en el sorteo, por lo que el billete de un punto pierde.",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "El otro jugador intenta los mismos números contra un sorteo nuevo. Ninguno aparece. Reutilizar números no garantiza el mismo resultado."
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "El otro jugador intenta los mismos números contra un sorteo nuevo. Ninguno aparece. Reutilizar números no garantiza el mismo resultado.",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "Prueba 27, 28 y 29 para intentar conseguir dos o tres aciertos en el siguiente sorteo.",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. La última apuesta se liquidará contra el rollo o el sorteo. Los saldos restantes deciden el ganador. Esta jugada dará la victoria a P2. Marcador final: 16 – 38."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -1538,7 +1544,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "Keno à trois numéros : choisissez trois nombres distincts de 1 à 80 ; vingt sont tirés. Une grille coûte un point. Zéro ou un résultat perd le point ; deux gagnent un point net et trois vingt-cinq. Choisissez une grille rapide ou saisissez vos nombres. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "Choisissez trois numéros de 1 à 80. Deux matchs font un petit profit et trois font un beaucoup plus grand.",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "Achetez un billet avec 14, 15 et 16. Seulement 14 apparaît dans le tirage, donc le billet d'un point perd.",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "L'autre joueur essaie les mêmes numéros contre un nouveau tirage. Aucun n'apparaît. La réutilisation des numéros ne garantit pas le même résultat."
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "L'autre joueur essaie les mêmes numéros contre un nouveau tirage. Aucun n'apparaît. La réutilisation des numéros ne garantit pas le même résultat.",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "Essayez 27, 28 et 29 pour viser deux ou trois bons numéros au prochain tirage.",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. Le dernier pari se réglera contre le rouleau ou le tirage. Les soldes restants décident du gagnant. Ce coup donnera la victoire à P2. Score final : 16 – 38."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -1577,7 +1585,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "तीन-संख्या केनो: 1 से 80 में तीन अलग संख्याएँ चुनें; बीस अलग संख्याएँ निकाली जाती हैं। टिकट एक अंक है। शून्य या एक मिलान पर अंक खोएँ; दो पर एक शुद्ध अंक, तीन पर पच्चीस। तैयार टिकट या अपनी संख्याएँ चुनें। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "1 से 80 तक तीन संख्या चुनें. दो जोड़ एक छोटा सा लाभ और तीन से ज्यादा बड़ा बनाता है.",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "14 और 16. टिकट का दाम और टिकट का दाम. केवल 14 आकर्षित होता है, तो एक बिंदु टिकट खो जाता है.",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "अन्य खिलाड़ी एक नए ड्राअर के विरूद्ध समान संख्या की कोशिश करता है. कोई दिखाई नहीं देता. रीप्लेव संख्या एक ही परिणाम की गारंटी नहीं देती है."
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "अन्य खिलाड़ी एक नए ड्राअर के विरूद्ध समान संख्या की कोशिश करता है. कोई दिखाई नहीं देता. रीप्लेव संख्या एक ही परिणाम की गारंटी नहीं देती है.",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "अगले टिकट में 27, 28 और 29 चुनकर नए ड्रॉ में दो या तीन मिलान की कोशिश करें।",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. अंतिम वेतन जो रोल या ड्रा पर चलेगा । इस चाल से P2 जीतेंगे। अंतिम स्कोर 16 – 38 होगा।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -1616,7 +1626,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "Keno de três números: escolha três diferentes de 1 a 80; vinte são sorteados. Cada bilhete custa um ponto. Zero ou um acerto perde o ponto; dois rendem um ponto líquido e três vinte e cinco. Escolha um bilhete rápido ou digite seus números. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "Escolha três números de 1 a 80. Dois jogos fazem um pequeno lucro e três fazem um muito maior.",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "Compre um bilhete com 14, 15 e 16. Apenas 14 aparece no sorteio, então o bilhete de um ponto perde.",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "O outro jogador tenta os mesmos números contra um novo sorteio. Nenhuma aparecer. Reutilizar números não garante o mesmo resultado."
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "O outro jogador tenta os mesmos números contra um novo sorteio. Nenhuma aparecer. Reutilizar números não garante o mesmo resultado.",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "Tente 27, 28 e 29 para buscar dois ou três acertos no novo sorteio.",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. A última aposta vai se ajustar contra o rolo ou sorteio. Os saldos restantes decidir o vencedor. Esta jogada dará a vitória a P2. Placar final: 16 – 38."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1655,7 +1667,9 @@
         "This is three-spot Keno: select three different numbers from 1 through 80, then twenty different numbers are drawn. Each ticket costs one point. Zero or one match loses the point; two matches earn one net point and three matches earn twenty-five net points. Choose a quick ticket or enter your own three numbers. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot.": "三号基诺：从1至80选三个不同号码，再抽二十个不同号码。每票投入1分。中零或一个失去1分；中两个净赢1分，中三个净赢25分。可选快捷票或输入自己的三个号码。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。.",
         "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one.": "选择三个数字,从1到80, 两次比赛利润小, 三次比赛大得多。",
         "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.": "买一张票14、15和16票,只有14张在抽票中出现,因此一分票输了。",
-        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "另一个玩家对新画的画作尝试相同的数字。 没有出现。 重用数字并不能保证结果相同 。"
+        "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.": "另一个玩家对新画的画作尝试相同的数字。 没有出现。 重用数字并不能保证结果相同 。",
+        "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw.": "下一张选 27、28、29，争取在新一轮抽取中命中两到三个数。",
+        "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38.": "14 · 15 · 16. 最后的赌注将按滚动或提款方式解决。剩余余额决定赢家。 这一步将让 P2 获胜。 最终比分为 16 – 38。"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1692,7 +1706,69 @@
         "text": "Choose three numbers from 1 to 80. Two matches make a small profit and three make a much larger one."
       },
       {
-        "text": "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses.",
+        "move": {
+          "a": "bet",
+          "list": [
+            14,
+            15,
+            16
+          ]
+        },
+        "text": "Buy a ticket with 14, 15 and 16. Only 14 appears in the draw, so the one-point ticket loses."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            14,
+            15,
+            16
+          ]
+        },
+        "text": "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            27,
+            28,
+            29
+          ]
+        },
+        "text": "Try 27, 28 and 29 on the next ticket to look for two or three matches in the new draw."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            27,
+            28,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            27,
+            28,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "list": [
@@ -1703,7 +1779,16 @@
         }
       },
       {
-        "text": "The other player tries the same numbers against a fresh draw. None appear. Reusing numbers does not guarantee the same result.",
+        "move": {
+          "a": "bet",
+          "list": [
+            40,
+            41,
+            42
+          ]
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "list": [
@@ -1712,6 +1797,77 @@
             16
           ]
         }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            14,
+            15,
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            40,
+            41,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            27,
+            28,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            53,
+            54,
+            55
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            14,
+            15,
+            16
+          ]
+        },
+        "text": "14 · 15 · 16. The last wager will settle against the roll or draw. The remaining balances decide the winner. This move will give P2 the win. Final score: 16 – 38."
       }
     ]
   }

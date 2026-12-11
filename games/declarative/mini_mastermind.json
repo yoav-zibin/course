@@ -2557,7 +2557,7 @@
         "The first player to reproduce the code exactly wins.": "أول من يطابق الشفرة بدقة يفوز.",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "اللاعب 1 · اللون 2 → اللون 1 → اللون 2 → خمّن. ابدأ بنمط ثلاثي الألوان لجمع المعلومات. تعني الأوتاد السوداء اللون والموضع الصحيح ؛ الأوتاد البيضاء تعني اللون الصحيح في مكان آخر.",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "اللاعب 1 · التخمين · 102. تغيير اللون الأخير فقط. مقارنة ردود الفعل الجديدة مع الصف السابق يعزل ما أنجز هذا التغيير.",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "اللاعب 1 · التخمين · 100. تُقيّم الأوتاد السوداء والبيضاء كل تخمين."
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "خمن 1، 0، 0. جميع المراكز الثلاثة ستطابق الشفرة المخفية. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "round_left": "تخميناتك المتبقية: {n}",
@@ -2597,7 +2597,7 @@
         "The first player to reproduce the code exactly wins.": "Wer zuerst den Code genau trifft, gewinnt.",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Spieler 1 · Farbe 2 → Farbe 1 → Farbe 2 → Raten. Beginnen Sie mit einem Drei-Farben-Muster, um Informationen zu sammeln. Schwarze Stifte bedeuten richtige Farbe und Position; weiße Stifte bedeuten richtige Farbe anderswo.",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Spieler 1 · Tipp · 102. Ändern Sie nur die letzte Farbe. Vergleicht man das neue Feedback mit der vorherigen Zeile, isoliert man, was diese Änderung bewirkt hat.",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Spieler 1 · Tipp · 100. Schwarze und weiße Stifte bewerten jeden Tipp."
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "Erraten Sie 1, 0, 0. Alle drei Positionen entsprechen dem versteckten Code. Spieler 1 gewinnt."
       },
       "client_strings": {
         "round_left": "Verbleibende Tipps für dich: {n}",
@@ -2637,7 +2637,7 @@
         "The first player to reproduce the code exactly wins.": "Gana quien reproduzca el código exactamente primero.",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Jugador 1 · Color 2 → Color 1 → Color 2 → Adivinar. Empieza con un patrón de tres colores para reunir información. Las clavijas negras significan color y posición correctas; las clavijas blancas significan color derecho en cualquier otro lugar.",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Jugador 1 · Intento · 102. Cambiar sólo el último color. Comparar la nueva retroalimentación con la fila anterior aísla lo que ese cambio logró.",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Jugador 1 · Intento · 100. Las clavijas negras y blancas puntúan cada intento."
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "Supongo que 1, 0, 0. Las tres posiciones coincidirán con el código oculto."
       },
       "client_strings": {
         "round_left": "Intentos que te quedan: {n}",
@@ -2677,7 +2677,7 @@
         "The first player to reproduce the code exactly wins.": "Le premier qui reproduit le code exactement gagne.",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Joueur 1 · Couleur 2 → Couleur 1 → Couleur 2 → Deviner. Commencez par un motif de trois couleurs pour recueillir des informations. Pegs noirs signifient la bonne couleur et la position; Pegs blancs signifient la bonne couleur ailleurs.",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Joueur 1 · Proposition · 102. Changer seulement la dernière couleur. Comparer les nouvelles réactions avec la ligne précédente isole ce que ce changement a accompli.",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Joueur 1 · Proposition · 100. Des pions noirs et blancs notent chaque proposition."
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "Les trois positions correspondent au code caché. Le joueur 1 gagnera."
       },
       "client_strings": {
         "round_left": "Propositions restantes pour vous : {n}",
@@ -2717,7 +2717,7 @@
         "The first player to reproduce the code exactly wins.": "जो पहले कोड को ठीक-ठीक बना दे वही जीतता है।",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "खिलाड़ी 1 · रंग 2 → रंग 1 → रंग 2 → अनुमान लगाएँ. जानकारी इकट्ठी करने के लिए तीन रंग पैटर्न से शुरू करें. काला खेल्स का अर्थ है सही रंग तथा स्थान; सफेद खे- खेड़ों का अर्थ है कहीं कहीं कहीं भी रंग.",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "खिलाड़ी 1 · अनुमान · 102. सिर्फ अंतिम रंग बदलें. नया फ़ीडबैक पिछले पंक्ति के साथ को अलग करता है जो परिवर्तन को पूरा करता है.",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "खिलाड़ी 1 · अनुमान · 100. हर अनुमान पर काली और सफेद खूंटियाँ मिलती हैं।"
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "अनुमान 1, 0, 0. सभी तीन पदों छुपे कोड से मेल होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "round_left": "आपके शेष अनुमान: {n}",
@@ -2757,7 +2757,7 @@
         "The first player to reproduce the code exactly wins.": "Vence quem reproduzir o código exatamente primeiro.",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Jogador 1 · Cor 2 → Cor 1 → Cor 2 → Adivinhar. Comece com um padrão de três cores para coletar informações. Os pinos pretos significam cor e posição direita; os pinos brancos significam cor direita em outro lugar.",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Jogador 1 · Palpite · 102. Mudar apenas a última cor. Comparando o novo feedback com a linha anterior isola o que essa mudança realizou.",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Jogador 1 · Palpite · 100. Pinos pretos e brancos avaliam cada palpite."
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "As três posições vão corresponder ao código escondido."
       },
       "client_strings": {
         "round_left": "Palpites restantes para você: {n}",
@@ -2797,7 +2797,7 @@
         "The first player to reproduce the code exactly wins.": "对局隐藏着一个由 3 个棋子组成的秘密密码，颜色可以重复。玩家轮流点选颜色组成一排猜测。每次猜测后都会评分：黑棋子表示颜色和位置都正确，白棋子表示颜色正确但位置错误。第一个完整复现密码的人获胜。每名玩家有 8 次猜测机会。单人模式中用完即告失败；多人竞赛中，所有人都用完则为平局。",
         "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "玩家 1 · 颜色 2 → 颜色 1 → 颜色 2 → 猜测. 以三色模式开始收集信息。 黑色钉意味着正确的颜色和位置; 白色钉意味着其他地方的正确颜色 。",
         "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "玩家 1 · 猜测 · 102. 只更改最后的颜色。 比较新反馈与上行的比较, 将分隔该变化完成的内容 。",
-        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "玩家 1 · 猜测 · 100. 每次猜测都会用黑白棋子评分。"
+        "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win.": "三个位置都符合隐藏代码 玩家一号会赢"
       },
       "client_strings": {
         "round_left": "你还剩 {n} 次猜测",
@@ -2834,34 +2834,34 @@
         "text": "The first player to reproduce the code exactly wins."
       },
       {
-        "text": "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.",
         "move": {
           "guess": [
             1,
             0,
             1
           ]
-        }
+        },
+        "text": "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere."
       },
       {
-        "text": "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.",
         "move": {
           "guess": [
             1,
             0,
             2
           ]
-        }
+        },
+        "text": "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished."
       },
       {
-        "text": "Player 1 · Guess · 100. Black and white pegs grade every guess.",
         "move": {
           "guess": [
             1,
             0,
             0
           ]
-        }
+        },
+        "text": "Guess 1, 0, 0. All three positions will match the hidden code. Player 1 will win."
       }
     ]
   }

@@ -3623,7 +3623,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "Se acabaron las cartas primero haciendo coincidir el palo activo o rango. Observa qué juego te deja para el oponente.",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "El siguiente jugador puede seguir con otro diamante o siete.",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "El oponente usa un seis de diamantes para mantener el traje, pero cambia de rango.",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Sigue con el seis de clubes. Sixes emparejados te permite dejar un club y cambiar el traje activo a clubes."
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Sigue con el seis de clubes. Sixes emparejados te permite dejar un club y cambiar el traje activo a clubes.",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "Jugar 6♥. La mano se quedará sin cartas y terminará el reparto. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Makao",
@@ -3722,7 +3723,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "Exécutez les cartes en fonction de votre costume ou de votre rang. Regardez ce qui convient à votre jeu.",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "Joue le sept de diamants. Le prochain joueur peut suivre avec un autre diamant ou sept.",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "L'adversaire utilise un six de diamants pour garder le costume mais changer le rang.",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Suivez les six clubs. Le match des six vous permet de jeter un club et de changer le costume actif aux clubs."
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Suivez les six clubs. Le match des six vous permet de jeter un club et de changer le costume actif aux clubs.",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "Jouer 6♥. Ce coup videra la main et terminera la donne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Makao",
@@ -3821,7 +3823,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "Führen Sie zuerst die Karten aus, indem Sie die aktive Farbe oder den aktiven Rang anpassen.",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "Spielen Sie die Diamanten-Sieben. Der nächste Spieler kann mit einem anderen Diamanten oder sieben folgen.",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "Der Gegner verwendet eine Karo-Sechs, um den Anzug zu behalten, aber den Rang zu ändern.",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Folgen Sie mit den sechs Clubs. Passende Sechsen können Sie einen Club werfen und ändern Sie den aktiven Anzug in Clubs."
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Folgen Sie mit den sechs Clubs. Passende Sechsen können Sie einen Club werfen und ändern Sie den aktiven Anzug in Clubs.",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "6♥ spielen. Danach ist die Hand leer und die Runde beendet. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Makao",
@@ -3920,7 +3923,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "Corra fora das cartas primeiro, combinando com o namoro ativo ou ranking. Assista que se combina com o jogo deixa para o oponente.",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "Jogue o sete de diamantes. O próximo jogador pode seguir com outro diamante ou sete.",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "O oponente usa um seis de diamantes para manter o fato, mas mudar a classificação.",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Siga com o seis de clubes. A combinação de seis permite que você desperdice um clube e mudar o fato ativo para clubes."
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "Siga com o seis de clubes. A combinação de seis permite que você desperdice um clube e mudar o fato ativo para clubes.",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "Jogar 6♥. Com isso a mão ficará vazia e a rodada terminará. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Makao",
@@ -4019,7 +4023,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "先匹配活动西装或军衔, 才能用牌来排出。 注意您适合对手玩牌的牌叶 。",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "播放方块 7 。 下一个玩家可以跟随另一个方块或七个方块。",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "对手用六块钻石来保住西装 却换了军衔",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "跟着梅花 6 。 匹配 6 让你离开俱乐部 并换成俱乐部。"
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "跟着梅花 6 。 匹配 6 让你离开俱乐部 并换成俱乐部。",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "打出 6♥. 打完手里的牌，这一局便结束。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "马考",
@@ -4118,7 +4123,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "पहले सक्रिय सूट या रैंक से कनेक्ट हों. देखें कि आपके खेल विरोधी के लिए पत्ते पत्ते.",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "ईंट का सत्ता खेलें. अगला खिलाड़ी दूसरे हीरा या सत्ता के साथ अनुसरण कर सकता है.",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "विरोधी सूट रखने के लिए छह का उपयोग करता है लेकिन रैंक बदल जाता है.",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "चिड़ी के छक्का के साथ का पालन करें. जोड़ता है आप एक क्लब फेंक और चिड़ी के लिए सक्रिय सूट बदल देता है."
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "चिड़ी के छक्का के साथ का पालन करें. जोड़ता है आप एक क्लब फेंक और चिड़ी के लिए सक्रिय सूट बदल देता है.",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "6♥ खेलें. इससे हाथ के सभी पत्ते खत्म होंगे और दौर पूरा होगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "मकाओ",
@@ -4217,7 +4223,8 @@
         "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent.": "نفد من البطاقات أولا عن طريق مطابقة بدلة نشطة أو رتبة. مشاهدة التي تناسب أوراق اللعب الخاص بك للخصم.",
         "Play the seven of diamonds. The next player can follow with another diamond or seven.": "العب سبعة من الماس. يمكن للاعب التالي متابعة مع الماس آخر أو سبعة.",
         "The opponent uses a six of diamonds to keep the suit but change the rank.": "يستخدم الخصم ستة من الماس للحفاظ على الدعوى ولكن تغيير الرتبة.",
-        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "اتبع مع ستة من الأندية. مطابقة ستة يتيح لك إلقاء النادي وتغيير الدعوى النشطة إلى الأندية."
+        "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.": "اتبع مع ستة من الأندية. مطابقة ستة يتيح لك إلقاء النادي وتغيير الدعوى النشطة إلى الأندية.",
+        "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win.": "العب 6♥. ستنفد بذلك أوراق اليد وتنتهي الجولة. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "ماكاو",
@@ -4459,25 +4466,113 @@
         "text": "Run out of cards first by matching the active suit or rank. Watch which suit your play leaves for the opponent."
       },
       {
-        "text": "Play the seven of diamonds. The next player can follow with another diamond or seven.",
         "move": {
           "type": "play",
           "card": "7D"
-        }
+        },
+        "text": "Play the seven of diamonds. The next player can follow with another diamond or seven."
       },
       {
-        "text": "The opponent uses a six of diamonds to keep the suit but change the rank.",
         "move": {
           "type": "play",
           "card": "6D"
-        }
+        },
+        "text": "The opponent uses a six of diamonds to keep the suit but change the rank."
       },
       {
-        "text": "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs.",
         "move": {
           "type": "play",
           "card": "6C"
+        },
+        "text": "Follow with the six of clubs. Matching sixes lets you shed a club and change the active suit to clubs."
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KC"
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AD",
+          "suit": "H"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AC",
+          "suit": "S"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "6H"
+        },
+        "text": "Play 6♥. This will empty the hand and end the deal. This move will give P1 the win."
       }
     ]
   }

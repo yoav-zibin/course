@@ -1675,7 +1675,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "البقاء في اللعب عن طريق تسمية مكان غير مستخدم بدءا من الرسالة النهائية للمكان السابق.",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "اللاعب 1 · Tokyo\nطوكيو توفر المركز الأول. O النهائي لها يحدد الأولي المقبل.",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "اللاعب 2 · Osaka\nتبدأ أوساكا بـ O وتترك A للاعب التالي.",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "اللاعب 1 · Athens\nأثينا يتبع أوساكا وينتهي في S. مكان اسمه بالفعل لا يمكن استخدامها مرة أخرى."
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "اللاعب 1 · Athens\nأثينا يتبع أوساكا وينتهي في S. مكان اسمه بالفعل لا يمكن استخدامها مرة أخرى.",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "اللاعب 2 · مرّر واخرج من الجولة\nبعد التمرير لن يبقى سوى لاعب واحد قادر على الإجابة. سيفوز اللاعب 1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1729,7 +1730,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "Bleiben Sie im Spiel, indem Sie einen ungenutzten Platz, beginnend mit dem letzten Brief des vorherigen Platzes.",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Spieler 1 · Tokyo\nTokio liefert den ersten Platz. Sein letztes O bestimmt die nächste Initiale.",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Spieler 2 · Osaka\nOsaka beginnt mit O und verlässt A für den nächsten Spieler.",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Spieler 1 · Athens\nAthen folgt Osaka und endet in S. Ein bereits genannter Ort kann nicht wieder benutzt werden."
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Spieler 1 · Athens\nAthen folgt Osaka und endet in S. Ein bereits genannter Ort kann nicht wieder benutzt werden.",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "Spieler 2 · Passen und ausscheiden\nNach diesem Passen bleibt nur noch ein Spieler übrig, der antworten kann. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1783,7 +1785,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "Manténgase en el juego nombrando un lugar no utilizado comenzando con la carta final del lugar anterior.",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Jugador 1 · Tokyo\nTokio suministra el primer lugar. Su O final determina la siguiente inicial.",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Jugador 2 · Osaka\nOsaka comienza con O y deja A para el siguiente jugador.",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Jugador 1 · Athens\nAtenas sigue a Osaka y termina en S. Un lugar ya nombrado no puede ser utilizado de nuevo."
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Jugador 1 · Athens\nAtenas sigue a Osaka y termina en S. Un lugar ya nombrado no puede ser utilizado de nuevo.",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "Jugador 2 · Pasar y salir de la ronda\nAl pasar, solo quedará un jugador capaz de responder. Ganará el jugador 1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1837,7 +1840,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "Restez en jeu en nommant un endroit inutilisé à partir de la dernière lettre de la place précédente.",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Joueur 1 · Tokyo\nTokyo fournit la première place. Son O final détermine la prochaine initiale.",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Joueur 2 · Osaka\nOsaka commence avec O et laisse A pour le prochain joueur.",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Joueur 1 · Athens\nAthènes suit Osaka et se termine dans S. Un endroit déjà nommé ne peut pas être utilisé à nouveau."
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Joueur 1 · Athens\nAthènes suit Osaka et se termine dans S. Un endroit déjà nommé ne peut pas être utilisé à nouveau.",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "Joueur 2 · Passer et quitter la manche\nAprès cette passe, un seul joueur pourra encore répondre. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1891,7 +1895,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "पिछले स्थान के अंतिम पत्र से शुरू होने वाले एक अप्रयुक्त स्थान को नामित करके खेल में रहें।",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "खिलाड़ी 1 · Tokyo\nटोक्यो पहले स्थान पर पहुंचता है। इसके अंतिम O अगले प्रारंभ को निर्धारित करता है।",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "खिलाड़ी 2 · Osaka\nओसाका O के साथ शुरू होता है और अगले खिलाड़ी के लिए A छोड़ देता है।",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "खिलाड़ी 1 · Athens\nएथेंस ओसाका का अनुसरण करता है और एस में समाप्त होता है। पहले से ही नामित स्थान को फिर से उपयोग नहीं किया जा सकता है।"
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "खिलाड़ी 1 · Athens\nएथेंस ओसाका का अनुसरण करता है और एस में समाप्त होता है। पहले से ही नामित स्थान को फिर से उपयोग नहीं किया जा सकता है।",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "खिलाड़ी 2 · पास करें और दौर छोड़ें\nपास करने पर जवाब देने के लिए केवल एक खिलाड़ी बचेगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1945,7 +1950,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "Fique em jogo nomeando um lugar não utilizado começando com a letra final do lugar anterior.",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Jogador 1 · Tokyo\nTóquio fornece o primeiro lugar. O seu final O determina a próxima inicial.",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Jogador 2 · Osaka\nOsaka começa com O e deixa A para o próximo jogador.",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Jogador 1 · Athens\nAtenas segue Osaka e termina em S. Um lugar já nomeado não pode ser usado novamente."
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Jogador 1 · Athens\nAtenas segue Osaka e termina em S. Um lugar já nomeado não pode ser usado novamente.",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "Jogador 2 · Passar e sair da rodada\nAo passar, restará apenas um jogador em condições de responder. O jogador 1 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1999,7 +2005,8 @@
         "Stay in play by naming an unused place beginning with the previous place's final letter.": "继续玩耍,命名一个未使用的地方,从上一个地方的最后一封信开始。",
         "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "玩家 1 · Tokyo\n东京供应第一其最终O决定下一个初始数。",
         "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "玩家 2 · Osaka\n大阪从O开始,离开A 下一个球员。",
-        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "玩家 1 · Athens\n雅典大阪后,最后在S. ,一个已经命名的地方 不能再使用。"
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "玩家 1 · Athens\n雅典大阪后,最后在S. ,一个已经命名的地方 不能再使用。",
+        "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win.": "玩家 2 · 跳过并退出本轮\n这次跳过后，将只剩一名玩家还可以继续回答。 玩家1将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2140,8 +2147,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Stay in play by naming an unused place beginning with the previous place's final letter.",
-        "move": null
+        "text": "Stay in play by naming an unused place beginning with the previous place's final letter."
       },
       {
         "text": "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.",
@@ -2160,6 +2166,182 @@
         "move": {
           "word": "Athens"
         }
+      },
+      {
+        "move": {
+          "word": "Seoul"
+        }
+      },
+      {
+        "move": {
+          "word": "London"
+        }
+      },
+      {
+        "move": {
+          "word": "Nairobi"
+        }
+      },
+      {
+        "move": {
+          "word": "Istanbul"
+        }
+      },
+      {
+        "move": {
+          "word": "Lima"
+        }
+      },
+      {
+        "move": {
+          "word": "Amsterdam"
+        }
+      },
+      {
+        "move": {
+          "word": "Madrid"
+        }
+      },
+      {
+        "move": {
+          "word": "Dublin"
+        }
+      },
+      {
+        "move": {
+          "word": "Nice"
+        }
+      },
+      {
+        "move": {
+          "word": "Edinburgh"
+        }
+      },
+      {
+        "move": {
+          "word": "Hamburg"
+        }
+      },
+      {
+        "move": {
+          "word": "Geneva"
+        }
+      },
+      {
+        "move": {
+          "word": "Ankara"
+        }
+      },
+      {
+        "move": {
+          "word": "Adelaide"
+        }
+      },
+      {
+        "move": {
+          "word": "Edmonton"
+        }
+      },
+      {
+        "move": {
+          "word": "Naples"
+        }
+      },
+      {
+        "move": {
+          "word": "Sydney"
+        }
+      },
+      {
+        "move": {
+          "word": "York"
+        }
+      },
+      {
+        "move": {
+          "word": "Kyoto"
+        }
+      },
+      {
+        "move": {
+          "word": "Oita"
+        }
+      },
+      {
+        "move": {
+          "word": "Austin"
+        }
+      },
+      {
+        "move": {
+          "word": "New York"
+        }
+      },
+      {
+        "move": {
+          "word": "Kolkata"
+        }
+      },
+      {
+        "move": {
+          "word": "Accra"
+        }
+      },
+      {
+        "move": {
+          "word": "Algiers"
+        }
+      },
+      {
+        "move": {
+          "word": "Stockholm"
+        }
+      },
+      {
+        "move": {
+          "word": "Miami"
+        }
+      },
+      {
+        "move": {
+          "word": "Indianapolis"
+        }
+      },
+      {
+        "move": {
+          "word": "Singapore"
+        }
+      },
+      {
+        "move": {
+          "word": "Essen"
+        }
+      },
+      {
+        "move": {
+          "word": "Nagoya"
+        }
+      },
+      {
+        "move": {
+          "word": "Alexandria"
+        }
+      },
+      {
+        "move": {
+          "word": "Atlanta"
+        }
+      },
+      {
+        "move": {
+          "word": "Astana"
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 2 · Pass and leave the round\nPassing will leave only one player still able to answer. Player 1 will win."
       }
     ]
   }

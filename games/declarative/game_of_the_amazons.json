@@ -2304,7 +2304,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "ترك الخصم مع أي تحرك قانوني. كل منعطف يتحرك الأمازون واحد وبشكل دائم كتل مربع مع سهم.",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "حرك الأمازون من d1 إلى d2 ، ثم أعد إطلاق النار إلى المربع الذي غادره للتو. هذا الطريق مغلق لكلا الجانبين.",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "تتحرك الأمازون الأخرى وتطلق سهمًا مختلفًا. الحواجز المتنامية مهمة بقدر المسافة المقطوعة.",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "استخدم ملف فتح الأمازون الأول للانزلاق أبعد إلى أعلى اللوحة. أطلق النار مرة أخرى لتشكيل المساحة التي ستبقى."
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "استخدم ملف فتح الأمازون الأول للانزلاق أبعد إلى أعلى اللوحة. أطلق النار مرة أخرى لتشكيل المساحة التي ستبقى.",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "حدد القطعة على d3 → انتقل إلى e3 → أطلق السهم على d3. لن يبقى للخصم أي رد قانوني. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "arrow_prompt": "أطلق السهم على مربع يحمل +",
@@ -2344,7 +2345,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Lassen Sie den Gegner ohne legalen Zug. Jeder Zug bewegt sich eine Amazone und blockiert dauerhaft ein Quadrat mit einem Pfeil.",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Schieben Sie die Amazon von d1 auf d2, dann schießen Sie zurück in das Quadrat, es gerade links. Diese Route hat für beide Seiten geschlossen.",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "Die andere Amazon bewegt sich und feuert einen anderen Pfeil. Die wachsenden Barrieren sind ebenso wichtig wie die zurückgelegte Distanz.",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Verwenden Sie die erste offene Datei von amazon, um weiter nach oben zu schieben. Feuer wieder, um den Raum zu gestalten, der bleibt."
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Verwenden Sie die erste offene Datei von amazon, um weiter nach oben zu schieben. Feuer wieder, um den Raum zu gestalten, der bleibt.",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "Figur auf d3 auswählen → Nach e3 ziehen → Auf d3 schießen. Der Gegner hat danach keinen gültigen Zug mehr. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "arrow_prompt": "Schieße auf ein Feld mit +",
@@ -2384,7 +2386,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Deja al oponente sin movimiento legal. Cada turno mueve una amazona y bloquea permanentemente un cuadrado con una flecha.",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Deslice la amazona de d1 a d2, luego disparar de nuevo en el cuadrado que acaba de dejar. Esa ruta se ha cerrado para ambos lados.",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "La otra amazona se mueve y dispara una flecha diferente. Las barreras crecientes importan tanto como la distancia recorrida.",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Utilice el primer archivo abierto de la Amazona para deslizarse más arriba del tablero. Fuego de nuevo para dar forma al espacio que permanecerá."
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Utilice el primer archivo abierto de la Amazona para deslizarse más arriba del tablero. Fuego de nuevo para dar forma al espacio que permanecerá.",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "Seleccionar pieza en d3 → Mover a e3 → Disparar a d3. El rival se quedará sin jugadas legales. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "arrow_prompt": "Dispara a una casilla con +",
@@ -2424,7 +2427,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Laissez l'adversaire sans mouvement légal. Chaque tour déplace un amazon et bloque définitivement un carré avec une flèche.",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Faites glisser l'amazon de d1 à d2, puis redescendez dans le carré qu'il vient de gauche. Ce parcours a fermé pour les deux côtés.",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "L'autre amazon se déplace et tire une flèche différente. Les barrières croissantes comptent autant que la distance parcourue.",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Utilisez le premier fichier ouvert de l'amazon pour glisser plus loin sur le panneau. Feu à nouveau pour former l'espace qui restera."
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Utilisez le premier fichier ouvert de l'amazon pour glisser plus loin sur le panneau. Feu à nouveau pour former l'espace qui restera.",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "Choisir la pièce en d3 → Déplacer en e3 → Tirer sur d3. L’adversaire n’aura plus de coup légal. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "arrow_prompt": "Tirez sur une case marquée +",
@@ -2464,7 +2468,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "विरोधी को किसी कानूनी चाल से न जाने दे. हर एक मोड़ एक smamon और एक वर्ग को तीर के साथ एक वर्ग के साथ ले जाता है.",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "D1 से D1 तक मैगन स्लाइड, फिर वर्ग में वापस गोली मार दो यह सिर्फ छोड़ दिया है. उस मार्ग दोनों पक्षों के लिए बंद हो गया है.",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "दूसरी तरफ, वह तीर दूसरे तीर की तरफ बढ़ता है और दूसरे तीर को आग में झोंक देता है ।",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "पहला जिराॉन के खुले फ़ाइल का इस्तेमाल करके बोर्ड को आगे की ओर घुमाने के लिए करें. आग जो कि बचा रहेगा उसे फिर से आकार देने के लिए करे."
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "पहला जिराॉन के खुले फ़ाइल का इस्तेमाल करके बोर्ड को आगे की ओर घुमाने के लिए करें. आग जो कि बचा रहेगा उसे फिर से आकार देने के लिए करे.",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "d3 की गोटी चुनें → e3 पर चलें → d3 पर तीर चलाएँ. प्रतिद्वंद्वी के पास कोई वैध चाल नहीं बचेगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "arrow_prompt": "+ वाले खाने पर तीर चलाएँ",
@@ -2504,7 +2509,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Deixe o oponente sem movimento legal. Cada volta move uma amazona e bloqueia permanentemente um quadrado com uma seta.",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Deslize a amazônia de d1 para d2, depois atire de volta para o quadrado que ele acabou de deixar.",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "A outra amazônia move e dispara uma seta diferente. As barreiras crescentes importam tanto quanto a distância percorrida.",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Use o primeiro arquivo aberto da amazônia para deslizar mais para cima do quadro. Fogo novamente para moldar o espaço que permanecerá."
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Use o primeiro arquivo aberto da amazônia para deslizar mais para cima do quadro. Fogo novamente para moldar o espaço que permanecerá.",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "Selecionar peça em d3 → Mover para e3 → Disparar para d3. O adversário ficará sem jogada legal. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "arrow_prompt": "Dispare numa casa com +",
@@ -2544,7 +2550,8 @@
         "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "对手不能合法移动。 每个转弯都会移动一个气相, 并用箭永远地阻隔一个方块 。",
         "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "将方块从D1滑到D2,然后向它刚刚离开的方块射击。",
         "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "另一支亚马孙移动并发射另一支箭。 不断增大的屏障与距离同样重要。",
-        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "使用第一个亚马孙开放文件滑到板上更远处。 再次点火以构建剩余空间 。"
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "使用第一个亚马孙开放文件滑到板上更远处。 再次点火以构建剩余空间 。",
+        "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win.": "选择 d3 上的棋子 → 移到 e3 → 向 d3 射箭. 对手将没有合法走法。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "arrow_prompt": "向带 + 的方格射箭",
@@ -2711,28 +2718,449 @@
         "text": "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow."
       },
       {
-        "text": "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.",
         "move": {
           "from": 93,
           "to": 83,
           "arrow": 93
-        }
+        },
+        "text": "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides."
       },
       {
-        "text": "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.",
         "move": {
           "from": 30,
           "to": 40,
           "arrow": 47
-        }
+        },
+        "text": "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled."
       },
       {
-        "text": "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.",
         "move": {
           "from": 83,
           "to": 33,
           "arrow": 99
+        },
+        "text": "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain."
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 73,
+          "arrow": 79
         }
+      },
+      {
+        "move": {
+          "from": 69,
+          "to": 67,
+          "arrow": 56
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 84,
+          "arrow": 95
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 35,
+          "arrow": 71
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 17,
+          "arrow": 13
+        }
+      },
+      {
+        "move": {
+          "from": 96,
+          "to": 97,
+          "arrow": 77
+        }
+      },
+      {
+        "move": {
+          "from": 84,
+          "to": 87,
+          "arrow": 85
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 61,
+          "arrow": 69
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 53,
+          "arrow": 63
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 33,
+          "arrow": 43
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2,
+          "arrow": 12
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 51,
+          "arrow": 41
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 86,
+          "arrow": 75
+        }
+      },
+      {
+        "move": {
+          "from": 97,
+          "to": 88,
+          "arrow": 28
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 53,
+          "arrow": 64
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 23,
+          "arrow": 20
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 54,
+          "arrow": 55
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 58,
+          "arrow": 78
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 36,
+          "arrow": 35
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 15,
+          "arrow": 18
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 9,
+          "arrow": 8
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 60,
+          "arrow": 15
+        }
+      },
+      {
+        "move": {
+          "from": 86,
+          "to": 66,
+          "arrow": 96
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 48,
+          "arrow": 68
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 31,
+          "arrow": 34
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 50,
+          "arrow": 30
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 53,
+          "arrow": 54
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 59,
+          "arrow": 48
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 31,
+          "arrow": 40
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 25,
+          "arrow": 26
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 37,
+          "arrow": 38
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 29,
+          "arrow": 19
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 53,
+          "arrow": 44
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 52,
+          "arrow": 62
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 65,
+          "arrow": 66
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 72,
+          "arrow": 61
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 98,
+          "arrow": 97
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 50,
+          "arrow": 52
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 17,
+          "arrow": 37
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 23,
+          "arrow": 32
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 42,
+          "arrow": 33
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 49,
+          "arrow": 59
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 7,
+          "arrow": 16
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 21,
+          "arrow": 23
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 2,
+          "arrow": 3
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 74,
+          "arrow": 72
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 11,
+          "arrow": 0
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 73,
+          "arrow": 84
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 65,
+          "arrow": 76
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 29,
+          "arrow": 39
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 53,
+          "arrow": 42
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 10,
+          "arrow": 21
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 92,
+          "arrow": 83
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 90,
+          "arrow": 60
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 81,
+          "arrow": 92
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 91,
+          "arrow": 80
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 2,
+          "arrow": 11
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 1,
+          "arrow": 10
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 70,
+          "arrow": 81
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 74,
+          "arrow": 73
+        },
+        "text": "Select piece on d3 → Move to e3 → Shoot at d3. The opponent will have no legal reply. This move will give P1 the win."
       }
     ]
   }

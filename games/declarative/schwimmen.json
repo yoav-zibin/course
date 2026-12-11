@@ -3090,7 +3090,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "Construye la mano más fuerte de tres cartas, generalmente apuntando a treinta y uno en un palo.",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "Jugador 1 · Tomar la otra mano\nTome la otra mano durante la elección de apertura para buscar una mejor combinación.",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "Jugador 2 · Quedarme con esta mano\nLa siguiente decisión mantiene la mano ofrecida. Compare su traje más fuerte antes de intercambiar cartas.",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "Jugador 1 · Tomar la otra mano\nOtra opción de apertura intercambia manos. Una vez que los intercambios comienzan, concentra valor en un palo."
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "Jugador 1 · Tomar la otra mano\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 17 / 31, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "title": "Schwimmen",
@@ -3172,7 +3172,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "Construisez la main trois cartes la plus forte, visant généralement trente et un en un seul costume.",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "Joueur 1 · Prendre l'autre main\nPrenez l'autre main pendant le choix d'ouverture pour chercher une meilleure combinaison.",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "Joueur 2 · Garder cette main\nLa décision suivante garde la main offerte. Comparez sa combinaison la plus forte avant d'échanger des cartes.",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "Joueur 1 · Prendre l'autre main\nUne autre option d'ouverture échange des mains. Une fois les échanges commencés, concentrez la valeur en une seule combinaison."
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "Joueur 1 · Prendre l'autre main\nCe coup déclenchera le décompte final. Les scores finaux seront de 17 / 31, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "title": "Schwimmen",
@@ -3254,7 +3254,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "Baue die stärkste Drei-Karten-Hand, die normalerweise auf einunddreißig in einem Anzug zielt.",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "Spieler 1 · Das andere Blatt nehmen\nNehmen Sie die andere Hand während der Eröffnung Wahl, um eine bessere Kombination zu suchen.",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "Spieler 2 · Dieses Blatt behalten\nDie nächste Entscheidung hält die angebotene Hand. Vergleichen Sie ihre stärkste Farbe vor dem Austausch von Karten.",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "Spieler 1 · Das andere Blatt nehmen\nEine andere Öffnung Wahl tauscht Hände. Sobald Austausch beginnt, Konzentration Wert in einem Anzug."
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "Spieler 1 · Das andere Blatt nehmen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 17 / 31 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Schwimmen",
@@ -3336,7 +3336,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "Construir a mão mais forte de três cartas, geralmente visando para trinta e um em um fato.",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "Jogador 1 · Pegar a outra mão\nPegue a outra mão durante a escolha de abertura para buscar uma combinação melhor.",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "Jogador 2 · Ficar com esta mão\nA próxima decisão mantém a mão oferecida. Compare o seu melhor fato antes de trocar cartas.",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "Jogador 1 · Pegar a outra mão\nOutra escolha de abertura troca de mãos. Uma vez que as trocas começam, concentrar o valor em um fato."
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "Jogador 1 · Pegar a outra mão\nEsta jogada dará início à contagem final. Os placares finais serão 17 / 31, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "title": "Schwimmen",
@@ -3418,7 +3418,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "打造最强壮的三张牌手 通常以31个西装瞄准",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "玩家 1 · 拿另一副牌\n在首选期间,用另一手来寻求更好的组合。",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "玩家 2 · 保留这副牌\n下一个决定保留了被邀请的手。 在交换牌之前比较最强的动作 。",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "玩家 1 · 拿另一副牌\n另一套开放的选择交流手。一旦交流开始, 集中价值在一个套装中。"
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "玩家 1 · 拿另一副牌\n这一步将触发最终计分。 按座位顺序，最终得分将为17 / 31。 玩家2将获胜。"
       },
       "client_strings": {
         "title": "游泳牌（Schwimmen）",
@@ -3500,7 +3500,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "सबसे मजबूत तीन-कार्ड हाथ बनाएं, आमतौर पर एक सूट में तीस-एक को लक्षित करें।",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "खिलाड़ी 1 · दूसरा हाथ लें\nखुलने के विकल्प के दौरान दूसरे हाथ का उपयोग करें और एक बेहतर संयोजन की तलाश करें।",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "खिलाड़ी 2 · यह हाथ रखें\nअगला निर्णय प्रस्तावित हाथ रखता है। कार्ड का आदान-प्रदान करने से पहले अपने सबसे मजबूत सूट की तुलना करें।",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "खिलाड़ी 1 · दूसरा हाथ लें\nएक और खुले विकल्प हाथों का आदान-प्रदान करता है। एक बार एक्सचेंज शुरू होता है, मूल्य को एक सूट में केंद्रित करें।"
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "खिलाड़ी 1 · दूसरा हाथ लें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 17 / 31 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "Schwimmen (तैराकी)",
@@ -3582,7 +3582,7 @@
         "Build the strongest three-card hand, usually aiming for thirty-one in one suit.": "بناء أقوى يد من ثلاث بطاقات، وعادة ما تهدف إلى واحد وثلاثين في دعوى واحدة.",
         "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.": "اللاعب 1 · خذ اليد الأخرى\nخذ اليد الأخرى أثناء الاختيار الافتتاحي للبحث عن مزيج أفضل.",
         "Player 2 · Keep this hand\nThe next decision keeps the offered hand. Compare its strongest suit before exchanging cards.": "اللاعب 2 · احتفظ بهذه اليد\nالقرار التالي يبقي اليد المعروضة. قارن أقوى بدلة قبل تبادل البطاقات.",
-        "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.": "اللاعب 1 · خذ اليد الأخرى\nخيار آخر يفتح التبادلات. بمجرد بدء التبادلات ، ركز القيمة في بدلة واحدة."
+        "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win.": "اللاعب 1 · خذ اليد الأخرى\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 17 / 31 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "title": "شفيمن (Schwimmen)",
@@ -3789,8 +3789,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Build the strongest three-card hand, usually aiming for thirty-one in one suit.",
-        "move": null
+        "text": "Build the strongest three-card hand, usually aiming for thirty-one in one suit."
       },
       {
         "text": "Player 1 · Take the other hand\nTake the other hand during the opening choice to seek a better combination.",
@@ -3805,10 +3804,10 @@
         }
       },
       {
-        "text": "Player 1 · Take the other hand\nAnother opening choice exchanges hands. Once exchanges begin, concentrate value in one suit.",
         "move": {
           "action": "take"
-        }
+        },
+        "text": "Player 1 · Take the other hand\nThis play will trigger final scoring. The final scores will be 17 / 31 in seat order. Player 2 will win."
       }
     ]
   }

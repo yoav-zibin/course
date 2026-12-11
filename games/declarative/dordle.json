@@ -3212,7 +3212,7 @@
         "Every guess tests both; solve both to win.": "كل تخمين يختبر الاثنتين؛ حلّهما للفوز.",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "اللاعب 1 · التخمين · ARMOR. كلمة واحدة تختبر كل الكلمات السرية في وقت واحد. قارن صفين من ردود الفعل قبل اختيار التخمين التالي.",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "اللاعب 1 · التخمين · ABOVE. احتفظ بأحرف مفيدة من التخمين الأول أثناء اختبار الحروف الجديدة. يمكن أن يشير الدليل في اتجاهات مختلفة على اللوحين.",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "اللاعب 1 · التخمين · ABOUT. تُحل اللوحة عندما يكتب أحدهم كلمتها بدقة."
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "تقديم حول. وسوف يكمل الكلمة المتبقية وحل اللغز على لوحين. لاعب 1 سيفوز."
       },
       "client_strings": {
         "waiting": "{name} يخمن.",
@@ -3255,7 +3255,7 @@
         "Every guess tests both; solve both to win.": "Jeder Tipp prüft beide; löse beide, um zu gewinnen.",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Spieler 1 · Tipp · ARMOR. Ein Wort testet beide geheimen Wörter auf einmal. Vergleichen Sie seine zwei Reihen von Feedback, bevor Sie die nächste Vermutung.",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Spieler 1 · Tipp · ABOVE. Halten Sie nützliche Buchstaben von der ersten Vermutung beim Testen neuer Buchstaben. Ein Hinweis kann in verschiedene Richtungen auf die beiden Bretter zeigen.",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Spieler 1 · Tipp · ABOUT. Ein Brett ist gelöst, wenn jemand sein Wort genau tippt."
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "Übernehmen Sie ÜBER . Es wird das restliche Wort und lösen Sie das Zwei-Board-Puzzle . Spieler 1 wird gewinnen ."
       },
       "client_strings": {
         "waiting": "{name} rät.",
@@ -3298,7 +3298,7 @@
         "Every guess tests both; solve both to win.": "Cada intento prueba ambas; resuelve las dos para ganar.",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Jugador 1 · Intento · ARMOR. Una palabra prueba ambas palabras secretas a la vez. Compare sus dos filas de retroalimentación antes de elegir la siguiente suposición.",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Jugador 1 · Intento · ABOVE. Mantenga las letras útiles de la primera suposición mientras prueba las letras nuevas. Una pista puede apuntar en diferentes direcciones en las dos tablas.",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Jugador 1 · Intento · ABOUT. Un tablero se resuelve cuando alguien escribe su palabra exacta."
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "Enviar ACERCA. Se completará la palabra restante y resolver el rompecabezas de dos tablas. Jugador 1 ganará."
       },
       "client_strings": {
         "waiting": "{name} está adivinando.",
@@ -3341,7 +3341,7 @@
         "Every guess tests both; solve both to win.": "Chaque proposition teste les deux ; résolvez les deux pour gagner.",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Joueur 1 · Proposition · ARMOR. Un mot teste les deux mots secrets à la fois. Comparez ses deux lignes de rétroaction avant de choisir la prochaine supposition.",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Joueur 1 · Proposition · ABOVE. Gardez des lettres utiles de la première supposition en testant de nouvelles lettres. Un indice peut pointer dans différentes directions sur les deux planches.",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Joueur 1 · Proposition · ABOUT. Un tableau est résolu quand quelqu'un tape son mot exactement."
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "Soumettre À PROPOS. Il complétera le mot restant et résoudra le puzzle à deux tableaux. Le joueur 1 gagnera."
       },
       "client_strings": {
         "waiting": "{name} devine.",
@@ -3384,7 +3384,7 @@
         "Every guess tests both; solve both to win.": "हर अनुमान दोनों को परखता है; दोनों हल करें तो जीत।",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "खिलाड़ी 1 · अनुमान · ARMOR. एक शब्द में दोनों गुप्त शब्दों की जाँच होती है ।",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "खिलाड़ी 1 · अनुमान · ABOVE. एक सुराग दो तख्तों पर अलग - अलग दिशाओं में जा सकता है ।",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "खिलाड़ी 1 · अनुमान · ABOUT. जब कोई किसी बोर्ड का शब्द ठीक-ठीक लिख दे तो वह बोर्ड हल हो जाता है।"
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "जमा करें. यह शेष शब्द पूरा करेगा और दोबोर्ड की पहेली को हल करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "waiting": "{name} अनुमान लगा रहा है।",
@@ -3427,7 +3427,7 @@
         "Every guess tests both; solve both to win.": "Cada palpite testa as duas; resolva ambas para vencer.",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Jogador 1 · Palpite · ARMOR. Uma palavra testa ambas as palavras secretas de uma só vez. Compare suas duas linhas de feedback antes de escolher o próximo palpite.",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Jogador 1 · Palpite · ABOVE. Manter letras úteis do primeiro palpite enquanto testar novas letras. Uma pista pode apontar em diferentes direções nas duas placas.",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Jogador 1 · Palpite · ABOUT. Um quadro é resolvido quando alguém digita sua palavra exatamente."
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "Enviar. Ele irá completar a palavra restante e resolver o quebra-cabeça de duas placas. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "waiting": "{name} está adivinhando.",
@@ -3470,7 +3470,7 @@
         "Every guess tests both; solve both to win.": "Dordle：同时隐藏两个五字母单词，每次猜测同时检验两个；解开两个才能获胜。",
         "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "玩家 1 · 猜测 · ARMOR. 单词同时测试两个秘密单词。 比较两行反馈后再选择下一个猜想 。",
         "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "玩家 1 · 猜测 · ABOVE. 测试新字母时保留第一个猜想中的有用信件。 线索可以指向两个棋盘的不同方向 。",
-        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "玩家 1 · 猜测 · ABOUT. 当有人准确输入某个单词时，该面板即被解开。"
+        "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win.": "提交。 它会完成剩余单词并解答两板拼图。 玩家 1 将会赢 。"
       },
       "client_strings": {
         "waiting": "{name} 正在猜。",
@@ -3510,22 +3510,22 @@
         "text": "Every guess tests both; solve both to win."
       },
       {
-        "text": "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.",
         "move": {
           "guess": "ARMOR"
-        }
+        },
+        "text": "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess."
       },
       {
-        "text": "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.",
         "move": {
           "guess": "ABOVE"
-        }
+        },
+        "text": "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards."
       },
       {
-        "text": "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.",
         "move": {
           "guess": "ABOUT"
-        }
+        },
+        "text": "Submit ABOUT. It will complete the remaining word and solve the two-board puzzle. Player 1 will win."
       }
     ]
   }

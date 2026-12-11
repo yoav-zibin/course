@@ -6324,7 +6324,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Gana tres tableros en fila para ganar la partida.",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Jugador 1 · Juega en el tablero 5, casilla 5. Juega la celda media del tablero medio. Su número de celda local envía al oponente de vuelta a ese mismo tablero medio.",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Jugador 2 · Juega en el tablero 5, casilla 3. La respuesta elige una celda diferente allí. Eso envía al primer jugador a un tablero pequeño diferente, por lo que cada movimiento también elige el destino del oponente.",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Jugador 1 · Juega en el tablero 3, casilla 5. Gana un tablero pequeño con tres en raya para adjudicártelo; adjudícate tres tableros en raya en el tablero grande para ganar la partida."
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Jugador 1 · Juega en el tablero 3, casilla 5. Gana un tablero pequeño con tres en raya para adjudicártelo; adjudícate tres tableros en raya en el tablero grande para ganar la partida.",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "Reclamar el tablero local para completar una diagonal de tres tableros ganados a través de la gran red. Jugador 1 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -6364,7 +6365,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Remportez trois grilles alignées pour gagner la partie.",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Joueur 1 · Jouer sur le plateau 5, case 5. Jouez à la cellule centrale de la carte centrale. Son numéro local de cellule renvoie l'adversaire à la même carte centrale.",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Joueur 2 · Jouer sur le plateau 5, case 3. La réponse choisit une cellule différente là. Cela envoie le premier joueur à un petit tableau différent, donc chaque mouvement choisit également la destination de l'adversaire.",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Joueur 1 · Jouer sur le plateau 3, case 5. Gagnez une petite grille avec trois marques alignées pour la remporter ; remportez trois grilles alignées sur la grande grille pour gagner la partie."
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Joueur 1 · Jouer sur le plateau 3, case 5. Gagnez une petite grille avec trois marques alignées pour la remporter ; remportez trois grilles alignées sur la grande grille pour gagner la partie.",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "Réclamez le conseil local pour compléter une diagonale de trois conseils gagnés sur la grande grille. Le joueur 1 va gagner."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -6404,7 +6406,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Gewinne drei Felder in einer Reihe, um das Spiel zu gewinnen.",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Spieler 1 · Brett 5, Feld 5 spielen. Spiel die mittlere Zelle des mittleren Brettes. Seine lokale Zelle Nummer sendet den Gegner zurück zu dem gleichen mittleren Brett.",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Spieler 2 · Brett 5, Feld 3 spielen. Die Antwort wählt dort eine andere Zelle. Das sendet den ersten Spieler an ein anderes kleines Brett, so dass jeder Zug auch den Gegner wählt.",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Spieler 1 · Brett 3, Feld 5 spielen. Gewinne ein kleines Feld mit drei in einer Reihe, um es zu sichern; sichere dir drei Felder in einer Reihe auf dem großen Raster, um das Spiel zu gewinnen."
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Spieler 1 · Brett 3, Feld 5 spielen. Gewinne ein kleines Feld mit drei in einer Reihe, um es zu sichern; sichere dir drei Felder in einer Reihe auf dem großen Raster, um das Spiel zu gewinnen.",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "Beanspruchen Sie das lokale Board, um eine Diagonale von drei gewonnenen Brettern über das große Raster abzuschließen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -6444,7 +6447,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Vença três tabuleiros em linha para ganhar a partida.",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Jogador 1 · Jogar no tabuleiro 5, casa 5. Jogue a célula média da placa média. O seu número local de célula envia o oponente de volta para a mesma placa média.",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Jogador 2 · Jogar no tabuleiro 5, casa 3. A resposta escolhe uma célula diferente lá. Que envia o primeiro jogador para uma pequena placa diferente, por isso cada movimento também escolhe o destino adversário.",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Jogador 1 · Jogar no tabuleiro 3, casa 5. Vença um tabuleiro pequeno com três em linha para conquistá-lo; conquiste três tabuleiros em linha no tabuleiro grande para vencer o jogo."
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Jogador 1 · Jogar no tabuleiro 3, casa 5. Vença um tabuleiro pequeno com três em linha para conquistá-lo; conquiste três tabuleiros em linha no tabuleiro grande para vencer o jogo.",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "Reclamar a placa local para completar uma diagonal de três placas ganhadas através da grelha grande. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -6484,7 +6488,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "率先连赢三个小棋盘即可获胜。",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "玩家 1 · 在第 5 个小棋盘的第 5 格落子. 播放中间棋盘的中间单元格。 其本地单元格编号将对手送回到同一个中间棋盘 。",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "玩家 2 · 在第 5 个小棋盘的第 3 格落子. 回答会选择不同的单元格。 将第一个玩家发送到不同的小棋盘上, 所以每个动作也会选择对手的目的地 。",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "玩家 1 · 在第 3 个小棋盘的第 5 格落子. 在小棋盘内连成三子即可赢得该棋盘;在大棋盘上连赢三个小棋盘即可获胜。"
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "玩家 1 · 在第 3 个小棋盘的第 5 格落子. 在小棋盘内连成三子即可赢得该棋盘;在大棋盘上连赢三个小棋盘即可获胜。",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "要求当地董事会完成三块棋盘的对角 整个大网格 玩家一将获胜"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -6524,7 +6529,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "एक पंक्ति में तीन बोर्ड जीतकर खेल जीतें।",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "खिलाड़ी 1 · बोर्ड 5 के खाने 5 में खेलें. मध्य बोर्ड के मध्य कक्ष को खेले. इसके स्थानीय कक्ष की संख्या विरोधी को उस मध्य बोर्ड पर वापस भेजता है.",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "खिलाड़ी 2 · बोर्ड 5 के खाने 3 में खेलें. जवाब एक अलग कक्ष को चुनता है ।",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "खिलाड़ी 1 · बोर्ड 3 के खाने 5 में खेलें. एक छोटा बोर्ड तीन-एक-पंक्ति से जीतकर उसे हासिल करें; बड़े बोर्ड पर एक पंक्ति में तीन बोर्ड हासिल करके खेल जीतें।"
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "खिलाड़ी 1 · बोर्ड 3 के खाने 5 में खेलें. एक छोटा बोर्ड तीन-एक-पंक्ति से जीतकर उसे हासिल करें; बड़े बोर्ड पर एक पंक्ति में तीन बोर्ड हासिल करके खेल जीतें।",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "स्थानीय बोर्डपर तीन जीते हुए तख्तों की पट्टियों को हल करने के लिये मार डालो. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -6564,7 +6570,8 @@
         "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "اربح ثلاث لوحات في صف واحد لتفوز باللعبة.",
         "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "اللاعب 1 · العب في اللوحة 5، المربع 5. العب الخلية الوسطى من اللوحة الوسطى. رقم الخلية المحلية يرسل الخصم مرة أخرى إلى نفس اللوحة الوسطى.",
         "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "اللاعب 2 · العب في اللوحة 5، المربع 3. يختار الرد خلية مختلفة هناك. يرسل هذا اللاعب الأول إلى لوحة صغيرة مختلفة ، لذلك تختار كل خطوة أيضًا وجهة الخصم.",
-        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "اللاعب 1 · العب في اللوحة 3، المربع 5. اربح لوحة صغيرة بثلاث علامات في صف لتفوز بها؛ واربح ثلاث لوحات في صف على اللوحة الكبيرة لتفوز باللعبة."
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "اللاعب 1 · العب في اللوحة 3، المربع 5. اربح لوحة صغيرة بثلاث علامات في صف لتفوز بها؛ واربح ثلاث لوحات في صف على اللوحة الكبيرة لتفوز باللعبة.",
+        "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win.": "المطالبة المجلس المحلي لإكمال قطري من ثلاثة وون لوحات عبر الشبكة الكبيرة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -6597,22 +6604,173 @@
         "text": "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw."
       },
       {
-        "text": "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.",
         "move": {
           "at": 40
-        }
+        },
+        "text": "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board."
       },
       {
-        "text": "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.",
         "move": {
           "at": 38
+        },
+        "text": "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination."
+      },
+      {
+        "move": {
+          "at": 22
+        },
+        "text": "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game."
+      },
+      {
+        "move": {
+          "at": 41
         }
       },
       {
-        "text": "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.",
         "move": {
-          "at": 22
+          "at": 45
         }
+      },
+      {
+        "move": {
+          "at": 2
+        }
+      },
+      {
+        "move": {
+          "at": 24
+        }
+      },
+      {
+        "move": {
+          "at": 62
+        }
+      },
+      {
+        "move": {
+          "at": 80
+        }
+      },
+      {
+        "move": {
+          "at": 72
+        }
+      },
+      {
+        "move": {
+          "at": 8
+        }
+      },
+      {
+        "move": {
+          "at": 73
+        }
+      },
+      {
+        "move": {
+          "at": 15
+        }
+      },
+      {
+        "move": {
+          "at": 60
+        }
+      },
+      {
+        "move": {
+          "at": 61
+        }
+      },
+      {
+        "move": {
+          "at": 69
+        }
+      },
+      {
+        "move": {
+          "at": 55
+        }
+      },
+      {
+        "move": {
+          "at": 9
+        }
+      },
+      {
+        "move": {
+          "at": 6
+        }
+      },
+      {
+        "move": {
+          "at": 56
+        }
+      },
+      {
+        "move": {
+          "at": 20
+        }
+      },
+      {
+        "move": {
+          "at": 5
+        }
+      },
+      {
+        "move": {
+          "at": 48
+        }
+      },
+      {
+        "move": {
+          "at": 33
+        }
+      },
+      {
+        "move": {
+          "at": 58
+        }
+      },
+      {
+        "move": {
+          "at": 43
+        }
+      },
+      {
+        "move": {
+          "at": 63
+        }
+      },
+      {
+        "move": {
+          "at": 1
+        }
+      },
+      {
+        "move": {
+          "at": 16
+        }
+      },
+      {
+        "move": {
+          "at": 67
+        }
+      },
+      {
+        "move": {
+          "at": 44
+        }
+      },
+      {
+        "move": {
+          "at": 78
+        }
+      },
+      {
+        "move": {
+          "at": 36
+        },
+        "text": "Claim the local board to complete a diagonal of three won boards across the large grid. Player 1 will win."
       }
     ]
   }

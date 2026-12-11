@@ -3231,7 +3231,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "ضع القطيع على الحافة الخارجية. ابحث عن عدة مسارات مفتوحة قبل ارتكاب المكدس بأكمله.",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "يختار الخصم حافة مختلفة. كلا اللاعبين يريد الآن تقسيم قبل قطع قطيع أخرى قبالة الممرات المفيدة.",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "حرك ثمانية أغنام حتى يتم حظرها. تقسيم المكدس بالتساوي يترك مجموعتين لا يزال بإمكانهما التحرك.",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "الخصم أيضا يقسم ثمانية الأغنام. كل تقسيم مكاسب عرافة، ولكن نقطة التوقف تحدد كم عدد الاتجاهات لا تزال مفتوحة."
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "الصف 1، العمود 2: P1، 2 خراف → الصف 2، العمود 2: فارغة. عندما لا يستطيع أحد التحرك، يفوز اللاعب صاحب أكبر عدد من الخانات. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 15 – 13."
       },
       "client_strings": {
         "amount": "عدد الخراف المراد تحريكها: {count}",
@@ -3282,7 +3282,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "Legen Sie die Herde auf den äußeren Rand. Suchen Sie nach mehreren offenen Pfaden, bevor Sie den gesamten Stapel.",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "Der Gegner wählt einen anderen Rand. Beide Spieler wollen nun teilen, bevor die andere Herde nützliche Bahnen abschneidet.",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "Acht Schafe bis zum Blockieren schieben. Das Aufteilen des Stapels lässt zwei Gruppen, die sich noch bewegen können.",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "Der Gegner spaltet auch acht Schafe ab. Jeder Split gewinnt einen Hex, aber der Haltepunkt bestimmt, wie viele Richtungen offen bleiben."
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "Reihe 1, Spalte 2: P1, 2 Schafe → Reihe 2, Spalte 2: leer. Wenn niemand mehr ziehen kann, gewinnt der Spieler mit den meisten Feldern. Mit diesem Zug gewinnt P1. Endstand: 15 – 13."
       },
       "client_strings": {
         "amount": "Schafe zum Ziehen: {count}",
@@ -3333,7 +3333,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "Coloque el rebaño en el borde exterior. Busque varios caminos abiertos antes de comprometer toda la pila.",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "El oponente elige un borde diferente. Ambos jugadores ahora quieren dividirse antes de que el otro rebaño se corte carriles útiles.",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "Deslice ocho ovejas hasta que se bloqueen. Dividir la pila de manera uniforme deja dos grupos que todavía se pueden mover.",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "El oponente también divide ocho ovejas. Cada división gana un hex, pero el punto de parada determina cuántas direcciones permanecen abiertas."
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "Fila 1, columna 2: P1, 2 ovejas → Fila 2, columna 2: vacío. Cuando nadie pueda mover, gana el jugador que tenga más hexágonos. Esta jugada dará la victoria a P1. Marcador final: 15 – 13."
       },
       "client_strings": {
         "amount": "Ovejas a mover: {count}",
@@ -3384,7 +3384,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "Placez le troupeau sur le bord extérieur. Recherchez plusieurs chemins ouverts avant de lancer toute la pile.",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "L'adversaire choisit un bord différent. Les deux joueurs veulent maintenant se séparer avant que l'autre troupeau coupe les voies utiles.",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "Glisser huit moutons jusqu'à ce qu'ils soient bloqués.",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "L'adversaire divise également huit moutons. Chaque scission gagne un hexagone, mais le point d'arrêt détermine combien de directions restent ouvertes."
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "Rangée 1, colonne 2 : P1, 2 moutons → Rangée 2, colonne 2 : vide. Quand plus personne ne peut jouer, le joueur qui possède le plus d'hexagones gagne. Ce coup donnera la victoire à P1. Score final : 15 – 13."
       },
       "client_strings": {
         "amount": "Moutons à déplacer : {count}",
@@ -3435,7 +3435,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "बाहरी धार के झुंड को रखो. पूरे ढेर के अनुसार करने से पहले कई खुले पथ देखें.",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "विरोधी अलग अलग किनारे चुनता है ।",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "आठ भेड़ों को घेरते हुए बंद हो जाओ. ढेर को विभाजित करते हुए भी दो समूहों को विभाजित करते हुए जो अभी भी चाल चला सकते हैं.",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "विरोधी आठ भेड़ों को भी विभाजित करता है. हर विभाजित को हेक्स प्राप्त होता है, लेकिन रोक बिंदु निर्धारित करता है कि कितने निर्देश खुले रहते हैं."
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "पंक्ति 1, स्तंभ 2: P1, 2 भेड़ें → पंक्ति 2, स्तंभ 2: खाली. जब कोई न चल सके, तो सबसे ज़्यादा षट्कोण वाला खिलाड़ी जीतता है। इस चाल से P1 जीतेंगे। अंतिम स्कोर 15 – 13 होगा।"
       },
       "client_strings": {
         "amount": "चलाने वाली भेड़ें: {count}",
@@ -3486,7 +3486,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "Coloque o rebanho na borda externa. Procure vários caminhos abertos antes de cometer toda a pilha.",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "O adversário escolhe uma borda diferente. Ambos os jogadores agora querem dividir antes que o outro rebanho cortes úteis faixas.",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "Deslize oito ovelhas até bloquear. Dividindo a pilha uniformemente deixa dois grupos que ainda podem se mover.",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "O oponente também divide oito ovelhas fora. Cada divisão ganha um hexadecime, mas o ponto de parada determina quantas direções permanecem abertas."
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "Fileira 1, coluna 2: P1, 2 ovelhas → Fileira 2, coluna 2: vazio. Quando ninguém puder mover, vence o jogador que tiver mais hexágonos. Esta jogada dará a vitória a P1. Placar final: 15 – 13."
       },
       "client_strings": {
         "amount": "Ovelhas a mover: {count}",
@@ -3537,7 +3537,7 @@
         "Place the flock on the outer edge. Look for several open paths before committing the whole stack.": "将羊群放在外边缘。 在全部堆放之前, 寻找几个打开路径 。",
         "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.": "对手选择了不同的边缘。 现在两个球员都想在其他球群切下有用的小道前分开。",
         "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.": "将八只羊滑到挡住。 平整堆叠后, 剩下两组人仍然可以移动。",
-        "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.": "对手还把八只羊分了出来, 每一只分了一个x, 但停止点决定了有多少方向仍然开放。"
+        "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13.": "第 1 行，第 2 列：P1，2 只羊 → 第 2 行，第 2 列：空. 当没有人能移动时，占据格子最多的玩家获胜。 这一步将让 P1 获胜。 最终比分为 15 – 13。"
       },
       "client_strings": {
         "amount": "要移动的羊数：{count}",
@@ -3890,32 +3890,200 @@
         "text": "Occupy the most pasture hexes. A single sheep holds a hex, but only a stack of at least two can split."
       },
       {
-        "text": "Place the flock on the outer edge. Look for several open paths before committing the whole stack.",
         "move": {
           "place": 8
-        }
+        },
+        "text": "Place the flock on the outer edge. Look for several open paths before committing the whole stack."
       },
       {
-        "text": "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes.",
         "move": {
           "place": 23
-        }
+        },
+        "text": "The opponent chooses a different edge. Both players now want to split before the other flock cuts off useful lanes."
       },
       {
-        "text": "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move.",
         "move": {
           "from": 8,
           "count": 8,
           "direction": 5
-        }
+        },
+        "text": "Slide eight sheep until blocked. Splitting the stack evenly leaves two groups that can still move."
       },
       {
-        "text": "The opponent also splits eight sheep off. Every split gains a hex, but the stopping point determines how many directions remain open.",
         "move": {
           "from": 23,
           "count": 8,
           "direction": 2
         }
+      },
+      {
+        "move": {
+          "from": 8,
+          "count": 1,
+          "direction": 5
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "count": 6,
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "count": 6,
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "count": 5,
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "count": 1,
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "count": 3,
+          "direction": 4
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "count": 3,
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "count": 3,
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "count": 5,
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "count": 1,
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "count": 1,
+          "direction": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "count": 1,
+          "direction": 5
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "count": 2,
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "count": 2,
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "count": 1,
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "count": 1,
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "count": 1,
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "count": 1,
+          "direction": 4
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "count": 1,
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "count": 1,
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "count": 1,
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "count": 1,
+          "direction": 4
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "count": 1,
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "count": 1,
+          "direction": 5
+        },
+        "text": "Row 1, column 2: P1, 2 sheep → Row 2, column 2: empty. When nobody can move, the player who holds the most hexes wins. This move will give P1 the win. Final score: 15 – 13."
       }
     ]
   }
