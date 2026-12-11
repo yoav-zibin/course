@@ -590,7 +590,8 @@ export default function App() {
     setFocusedMatch(matchFocused?null:matchKey);
     recordDiagnosticEvent('match_focus',{expanded:!matchFocused});
   },[history.stopPlayback,matchFocused,matchKey]);
-  const turnSeats=paintedTurn?.key===matchKey?paintedTurn.seats:match?.turn_of_player_indices;
+  // During a handoff the board is hidden, so it cannot paint the next turn.
+  const turnSeats=!match?.awaitingHandoff&&paintedTurn?.key===matchKey?paintedTurn.seats:match?.turn_of_player_indices;
   const turnNames=turnSeats?.map(index=>{
     const player=match?.players.find(seat=>seat.player_index===index);
     return player?matchPlayerLabel(player,p):copyText('Player {v0}',{v0:index+1});

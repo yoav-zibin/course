@@ -253,6 +253,7 @@ test('pass-and-play replay keeps each private hand attributed to its frame viewe
   for(let seat=0;seat<4;seat++){
     if(seat){
       await expect(page.getByRole('button',{name:'I’m ready',exact:true})).toBeVisible();await expect(page.getByTestId('game-stage')).toHaveCount(0);
+      await expect(page.getByTestId('history-status')).toHaveText(`Current turn · Player ${seat+1}`);
       if(seat===1){await reloadMatch(page,id);await expect(page.getByRole('button',{name:'I’m ready',exact:true})).toBeVisible();await expect(page.getByTestId('game-stage')).toHaveCount(0);}
       await expect(page.getByText(`Finished turn ${seat}.`,{exact:true})).toBeVisible();
       await expect(page.getByText(/^Hand belongs to/)).toHaveCount(0);
