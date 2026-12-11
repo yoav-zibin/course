@@ -149,6 +149,14 @@ test('header icons open inbox, account and the bug form from the match menu with
   await page.addInitScript(account=>{if(window!==window.top)return;localStorage.setItem('game-platform.accounts.v1',JSON.stringify([account]));localStorage.setItem('game-platform.current-account.v1',account.id);},user);
   await page.route(`**/users/${user.id}`,async route=>{const response=await route.fetch();await route.fulfill({response,json:{...await response.json(),token_balance:hugeBalance,picture_url:avatar}});});
   await page.route('**/users/me/notifications?*',route=>route.fulfill({json:notificationPage(1)}));
+  await page.route('**/me/avatar',route=>route.fulfill({json:{
+    picture_url:avatar,
+    catalog:[
+      {picture_url:avatar,owned:true,selected:true},
+      {picture_url:avatar+'#locked',owned:false,selected:false},
+      ...Array.from({length:98},(_,index)=>({picture_url:avatar+'#owned-'+index,owned:true,selected:false})),
+    ],
+  }}));
   await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
   await expect(page.getByTestId('history-play')).toBeEnabled();
@@ -168,6 +176,8 @@ test('header icons open inbox, account and the bug form from the match menu with
   const avatars = page.getByTestId('avatar-picker');
   await expect(avatars.getByRole('button', {name: 'Next page', exact: true})).toBeEnabled();
   const choices = avatars.locator('[data-testid^="avatar-choice-"]');
+  await expect(avatars.getByRole('button',{name:'Current picture',exact:true})).toBeVisible();
+  await expect(avatars.getByTestId('avatar-choice-'+avatar+'#locked')).toHaveCount(0);
   await expect(choices).toHaveCount(48);
   const firstChoice = await choices.first().getAttribute('data-testid');
   await avatars.getByRole('button', {name: 'Next page', exact: true}).click();

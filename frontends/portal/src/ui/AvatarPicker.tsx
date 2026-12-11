@@ -14,7 +14,6 @@ export function AvatarPicker() {
   const {p, run} = useApp();
   const [panel, setPanel] = useState<AvatarPanelData | null>(null);
   const [error, setError] = useState('');
-  const [note, setNote] = useState('');
   const [page, setPage] = useState(0);
   const accountId = p.account?.id;
 
@@ -27,7 +26,6 @@ export function AvatarPicker() {
     let current = true;
     setPanel(null);
     setError('');
-    setNote('');
     setPage(0);
     if (!accountId) return () => {
       current = false;
@@ -47,12 +45,7 @@ export function AvatarPicker() {
 
   if (!p.account) return null;
 
-  const choose = (pictureUrl: string, owned: boolean) => {
-    if (!owned) {
-      setNote(copyText('Locked. Buy it in the store first.'));
-      return;
-    }
-    setNote('');
+  const choose = (pictureUrl: string) => {
     void run(async () => {
       await p.actions.request('POST', '/me/avatar', {picture_url: pictureUrl});
       await load();
@@ -72,7 +65,6 @@ export function AvatarPicker() {
   const avatars = [
     ...catalog.filter(entry => entry.selected),
     ...catalog.filter(entry => !entry.selected && entry.owned),
-    ...catalog.filter(entry => !entry.selected && !entry.owned),
   ];
   const lastPage = Math.max(0, Math.ceil(avatars.length / PAGE_SIZE) - 1);
   const currentPage = Math.min(page, lastPage);
@@ -80,9 +72,7 @@ export function AvatarPicker() {
 
   return <Card testID="avatar-picker" style={s.card}>
     <Title small>{copyText('Profile picture')}</Title>
-    <Copy small muted>{copyText('Choose a picture you own. Buy more pictures in the store.')}</Copy>
     {error ? <Notice error>{error}</Notice> : null}
-    {note ? <Copy small muted>{note}</Copy> : null}
     {!panel && !error ? <Copy muted>{copyText('Loading…')}</Copy> : null}
     {panel ? <View style={s.grid}>
       {visibleAvatars.map(entry => <Pressable
@@ -91,8 +81,9 @@ export function AvatarPicker() {
         accessibilityRole="button"
         accessibilityLabel={entry.selected ? copyText('Current picture') : copyText('Profile picture')}
         accessibilityState={{selected: entry.selected, disabled: !entry.owned}}
-        onPress={() => choose(entry.picture_url, entry.owned)}
-        style={[s.choice, entry.selected && s.selected, !entry.owned && s.locked]}>
+        disabled={!entry.owned}
+        onPress={() => choose(entry.picture_url)}
+        style={[s.choice, entry.selected && s.selected]}>
         <Image source={{uri: absolute(entry.picture_url)}} style={s.picture}/>
       </Pressable>)}
     </View> : null}
@@ -112,6 +103,5 @@ const s = StyleSheet.create({
   grid: {flexDirection: 'row', flexWrap: 'wrap', gap: 10},
   choice: {width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: 'transparent', overflow: 'hidden'},
   selected: {borderColor: colors.accent},
-  locked: {opacity: 0.35},
   picture: {width: '100%', height: '100%', backgroundColor: '#26321c'},
 });
