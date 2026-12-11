@@ -17,7 +17,7 @@ import {accountDeletion} from '../core/account-deletion';
 import {AccountDeletionStatus} from './AccountDeletion';
 import {InactiveSignInError} from '../core/api';
 import {AvatarPicker} from './AvatarPicker';
-import {configuredOAuthProviders, oauthStartUrl} from '../core/feature-bundle';
+import {configuredOAuthProviders, oauthStartUrl, OAUTH_PROVIDER_LABELS, OAUTH_PROVIDER_ORDER} from '../core/feature-bundle';
 
 type LinkedLogin = {kind:string; identifier?:string; google_email?:string};
 
@@ -126,9 +126,15 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
     {p.account&&<><Title small>{copyText('Link a verified login')}</Title><Copy small muted>{copyText('To use a different BuildPlay account, log out first.')}</Copy>
       {success&&<Notice>{success}</Notice>}
       <Card><Title small>{t('ui.auth.linked_logins','Linked logins')}</Title>
-        {['google','email','phone'].map(kind=>{
+        {[
+          {name:'google',label:'Google'},
+          {name:'email',label:t('ui.auth.email','Email')},
+          {name:'phone',label:t('ui.auth.phone','Phone number')},
+          ...OAUTH_PROVIDER_ORDER
+            .filter(name=>oauthProviders.some(provider=>provider.name===name)||linked.some(login=>login.kind===name))
+            .map(name=>({name,label:OAUTH_PROVIDER_LABELS[name]})),
+        ].map(({name:kind,label})=>{
           const entries=linked.filter(login=>login.kind===kind);
-          const label=kind==='google'?'Google':kind==='email'?t('ui.auth.email','Email'):t('ui.auth.phone','Phone number');
           return <View key={kind} style={{gap:4}}><Copy>{label} ({entries.length})</Copy>
             {entries.map((login,index)=><Copy key={login.identifier??index} small muted>{login.google_email||login.identifier}</Copy>)}
           </View>;

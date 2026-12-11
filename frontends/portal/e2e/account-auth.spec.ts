@@ -103,6 +103,21 @@ test('verified-account Google linking requires confirmation, ignores closed call
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
 });
 
+test('linked logins include configured and previously linked OAuth providers',async({page,request})=>{
+  const user=await createUser(request,'OAuth linked logins fixture');
+  user.linked=[{kind:'google'},{kind:'github',identifier:'github-fixture'},{kind:'microsoft',identifier:'microsoft-fixture'}];
+  await seedAccounts(page,[user]);
+  await verifiedSignInFixtures(page,[user]);
+  await page.route('**/auth/config',route=>route.fulfill({json:{oauth_providers:['github','discord']}}));
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  for(const label of ['Google (1)','Email (0)','Phone number (0)','GitHub (1)','Discord (0)','Microsoft (1)']){
+    await expect(page.getByText(label,{exact:true})).toBeVisible();
+  }
+  await expect(page.getByText('github-fixture',{exact:true})).toBeVisible();
+  await expect(page.getByText('microsoft-fixture',{exact:true})).toBeVisible();
+});
+
 test('switching saved accounts requires logout and explicit signed-out state survives reload',async({page,request})=>{
   const alice=await createUser(request,'Logout Alice fixture'),bob=await createUser(request,'Saved Bob fixture');
   await seedAccounts(page,[alice,bob]);await verifiedSignInFixtures(page,[alice,bob]);await page.goto('/portal');
