@@ -433,7 +433,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const AccountDialog=account!==null?(require('./ui/AccountDialog') as typeof import('./ui/AccountDialog')).AccountDialog:null;
   const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
   const contentBody=<>
-    {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
+    {(notice || p.error) && <Notice error={notice!=='Call ended'} onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
     {p.storageError && <Notice error>{p.storageError}</Notice>}
     {appSession && p.ready && <AppLoginHandoff
       key={JSON.stringify([appSession, p.account?.id])}

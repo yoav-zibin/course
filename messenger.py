@@ -288,9 +288,11 @@ def install(app):
     @app.post("/messenger/acknowledge")
     def acknowledge_messages(body: Acknowledgement, platform: Platform, caller_id: CallerId):
         store = ensure_store(platform)
-        with platform._lock:
+        def apply_receipts():
             for msg in body.messages:
                 acknowledge(store, caller_id, msg.room, msg.sender, msg.id, body.state)
+
+        retry_transaction(store, apply_receipts)
         return {"ok": True}
 
     @app.put("/messenger/rooms/{room_id}/mute")
@@ -332,10 +334,12 @@ def install(app):
         requested = summary_rooms.split(",") if summary_rooms else []
         if len(requested) > 24 or any(len(room) != 64 or not all(c in "0123456789abcdef" for c in room) for room in requested):
             raise HTTPException(400, "Invalid room selection")
-        with platform._lock:
+        def read_page():
             page = feed.read(store, f"inbox/{caller_id}", after, before)
             page["summaries"] = previews.summaries(store, caller_id, page, summary_after, requested)
             return page
+
+        return retry_transaction(store, read_page)
 
     @app.get("/messenger/rooms/{room_id}")
     def messages(room_id: str, platform: Platform, caller_id: CallerId,
@@ -354,8 +358,9 @@ def install(app):
 
     @app.post("/messenger/rooms/{room_id}")
     def send(room_id: str, body: Message, platform: Platform, caller_id: CallerId):
-        ensure_store(platform)
-        with platform._lock:
+        store = ensure_store(platform)
+
+        def send_once():
             room = room_for(platform, caller_id, room_id)
             text = body.text.strip()
             if body.kind == "text" and not text:
@@ -366,6 +371,8 @@ def install(app):
                     raise HTTPException(403, "Choose one of your multiplayer matches")
                 text = platform._ensure_match_invite(match).invite_code
             deliver(platform, room, caller_id, body.kind, text, body.nonce)
+
+        retry_transaction(store, send_once)
         return {"sent": True}
 
     @app.get("/messenger/people")
