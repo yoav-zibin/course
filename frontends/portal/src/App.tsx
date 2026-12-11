@@ -120,6 +120,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [account, setAccount] = useState<boolean|null>(null);
   const [menuDestination,setMenuDestination]=useState<'account'|'inbox'|null>(null);
   const content = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const revealSharedDraft=useCallback(()=>content.current?.scrollToEnd({animated:false}),[]);
   const [notice, setNotice] = useState('');
   const [inbox,setInbox] = useState<boolean|null>(null), [notificationBanner,setNotificationBanner] = useState<InAppNotification|null>(null);
   const analyticsId = p.ready && !localOnly && p.baseUrl === 'https://buildplay.fun'
@@ -496,7 +497,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       if(next.notificationId&&notificationScope.current===next.owner)await p.actions.readNotification(next.notificationId);
     });
   };
-  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
+  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} revealSharedDraft={revealSharedDraft} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const Leaderboard=screen==='leaderboard'?(require('./ui/Leaderboard') as typeof import('./ui/Leaderboard')).Leaderboard:null;

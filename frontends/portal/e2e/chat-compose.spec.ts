@@ -253,3 +253,40 @@ test('a chat message sent offline survives navigation and is delivered once on r
   await expect(input).toBeVisible();
   expect(nonces).toHaveLength(1);
 });
+
+test('choosing a conversation for a shared photo reveals the draft after the messages load',async({page,request})=>{
+  const user=await createUser(request,uniqueName('Photo sender'));
+  await loginAs(page,user);
+  await page.setViewportSize({width:390,height:844});
+  const room={id:'f'.repeat(64),members:{[user.id]:'Photo sender',peer:'Photo recipient'},title:''};
+  const thread='/messenger/rooms/'+room.id;
+  const items=Array.from({length:24},(_,index)=>({
+    id:'00000000-0000-4000-8000-'+String(index).padStart(12,'0'),
+    sender:user.id,room,kind:'text',text:'Earlier message '+index,stamp:Date.now()-24000+index,
+  }));
+  await page.route('**/messenger/inbox*',route=>{
+    const first=!new URL(route.request().url()).searchParams.has('after');
+    return route.fulfill({json:{items:first?[items[items.length-1]]:[],older:null}});
+  });
+  await page.route(new RegExp(thread+'(?:[?].*)?$'),route=>{
+    const first=!new URL(route.request().url()).searchParams.has('after');
+    return route.fulfill({json:{items:first?items:[],room,older:null}});
+  });
+
+  await page.goto('/portal#chats');
+  const key='/portal/share/00000000-0000-4000-8000-000000000099?at=1';
+  await page.evaluate(async key=>{
+    const form=new FormData();
+    const png=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ncZkAAAAASUVORK5CYII='),char=>char.charCodeAt(0));
+    form.append('files',new File([png],'shared-photo.png',{type:'image/png'}));
+    const cache=await caches.open('buildplay-incoming');
+    await cache.put(key,new Response(form));
+  },key);
+  await page.goto('/portal?incoming='+encodeURIComponent(key));
+  await expect(page.getByText('Choose a conversation for your shared items.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:/Photo recipient/}).click();
+
+  await expect(page.getByText('Earlier message 23',{exact:true})).toBeAttached();
+  await expect(page.getByLabel('Photo attachment preview',{exact:true})).toBeInViewport();
+  await expect(page.getByRole('button',{name:'Send to Photo recipient',exact:true})).toBeInViewport();
+});
