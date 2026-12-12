@@ -193,6 +193,8 @@ jobs:
           scp -i ~/.ssh/id_deploy portal-web.tar.gz "$VM_USER@$VM_HOST:/tmp/buildplay-web-$GITHUB_SHA.tar.gz"
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo mkdir -p /opt/game-platform/web-builds/$GITHUB_SHA && sudo tar -xzf /tmp/buildplay-web-$GITHUB_SHA.tar.gz -C /opt/game-platform/web-builds/$GITHUB_SHA"
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            "sudo python3 - /opt/game-platform/game_platform/static/app /opt/game-platform/web-builds/$GITHUB_SHA/app" < deploy/retain_portal_entry_scripts.py
           restart=0
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo bash -s -- '$GITHUB_SHA'" <<'REMOTE' || restart=$?
