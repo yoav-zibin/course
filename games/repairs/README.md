@@ -14128,3 +14128,17 @@ whether the fourth hand ends in a win or a draw.
 [Trivial Pursuit v11](https://buildplay.fun/games/ae0fe2d3-95c1-4a52-be83-5b6100cb091f/versions/11) adds 48 original questions to the Hard pools. Each category draws its existing questions first so seeded opening examples retain their selections. It then draws unseen additions before recycling the pool. The patch changes only the server rules and leaves difficulty, scoring and the presentation on their existing contracts.
 
 Apply [the Hard question pool patch](trivial-pursuit-v10-hard-questions.patch) to the published v10 `server.js`. The game-content PATCH passed server verification. Reference facts include the [Academy Awards database](https://www.oscars.org/oscars), [IOC Winter Games history](https://www.olympics.com/ioc/olympic-legacy/100-years-winter-legacy), [NIST SI unit definitions](https://www.nist.gov/pml/special-publication-330/sp-330-section-2) and [National Gallery painting catalogue](https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait).
+
+### Multi-hand Spades and Hearts
+
+For Spades v5 and Hearts v9, export the corresponding published import package.
+Save the server and UI code as `server.js` and `ui.js`. Save the UI string
+table as `strings.json`. Export the other fields named in each patch as
+sorted, two-space-indented UTF-8 JSON, with one trailing newline. Export the
+description, rules and UI instructions as plain text in the named `.txt` files.
+
+- [Spades partnership scoring](spades-v5-multi-hand.patch) adds bidding, nil,
+  team contracts, bags, legal leads and cumulative scoring to 500.
+- [Hearts passing and cumulative scoring](hearts-v9-multi-hand.patch) adds
+  left, right, across and hold hands, scoring to 100, and a separate position
+  for the final objective beneath the score labels.

@@ -1,39 +1,62 @@
 {
   "game_id": "c5ef8730-9876-4874-8a4d-0cf4065d5a9c",
   "name": "Hearts",
-  "server_code_sha256": "02306303d898d984a39dbe44caf8e3a6387ba090558fdbd9c3e9728245648a81",
+  "server_code_sha256": "67249c98478a0e49490eb80f91aa414f636c3b99d055da6998add8efe38fe7f8",
   "walkthrough": {
+    "seed": 11,
+    "vary_seed": true,
     "steps": [
       {
-        "text": "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.",
-        "move": null
-      },
-      {
-        "text": "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.",
         "move": {
-          "card": "2C"
-        }
-      },
-      {
-        "text": "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.",
-        "move": {
-          "card": "10C"
-        }
-      },
-      {
-        "text": "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.",
-        "move": {
-          "card": "9C"
-        }
+          "card": "AC"
+        },
+        "text": "Choose the first of three cards to give your left neighbor."
       },
       {
         "move": {
-          "card": "7C"
+          "card": "QD"
+        },
+        "text": "Choose a second card to pass from your hand."
+      },
+      {
+        "move": {
+          "card": "JH"
+        },
+        "text": "Choose the third card. You receive three when everyone has chosen."
+      },
+      {
+        "move": {
+          "card": "QS"
         }
       },
       {
         "move": {
-          "card": "2D"
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
         }
       },
       {
@@ -43,12 +66,87 @@
       },
       {
         "move": {
-          "card": "8D"
+          "card": "KC"
         }
       },
       {
         "move": {
-          "card": "4D"
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
         }
       },
       {
@@ -63,12 +161,17 @@
       },
       {
         "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
           "card": "QD"
         }
       },
       {
         "move": {
-          "card": "QH"
+          "card": "3H"
         }
       },
       {
@@ -83,7 +186,7 @@
       },
       {
         "move": {
-          "card": "6H"
+          "card": "8H"
         }
       },
       {
@@ -93,97 +196,7 @@
       },
       {
         "move": {
-          "card": "3C"
-        }
-      },
-      {
-        "move": {
-          "card": "8C"
-        }
-      },
-      {
-        "move": {
-          "card": "KC"
-        }
-      },
-      {
-        "move": {
-          "card": "5C"
-        }
-      },
-      {
-        "move": {
-          "card": "3S"
-        }
-      },
-      {
-        "move": {
-          "card": "AS"
-        }
-      },
-      {
-        "move": {
-          "card": "QS"
-        }
-      },
-      {
-        "move": {
-          "card": "10S"
-        }
-      },
-      {
-        "move": {
-          "card": "7S"
-        }
-      },
-      {
-        "move": {
-          "card": "JS"
-        }
-      },
-      {
-        "move": {
-          "card": "9S"
-        }
-      },
-      {
-        "move": {
-          "card": "6S"
-        }
-      },
-      {
-        "move": {
-          "card": "6D"
-        }
-      },
-      {
-        "move": {
-          "card": "5H"
-        }
-      },
-      {
-        "move": {
-          "card": "5D"
-        }
-      },
-      {
-        "move": {
-          "card": "KD"
-        }
-      },
-      {
-        "move": {
-          "card": "8H"
-        }
-      },
-      {
-        "move": {
-          "card": "7H"
-        }
-      },
-      {
-        "move": {
-          "card": "3H"
+          "card": "6H"
         }
       },
       {
@@ -193,7 +206,72 @@
       },
       {
         "move": {
-          "card": "4S"
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
         }
       },
       {
@@ -208,32 +286,12 @@
       },
       {
         "move": {
-          "card": "5S"
-        }
-      },
-      {
-        "move": {
           "card": "9H"
         }
       },
       {
         "move": {
-          "card": "10H"
-        }
-      },
-      {
-        "move": {
-          "card": "6C"
-        }
-      },
-      {
-        "move": {
-          "card": "QC"
-        }
-      },
-      {
-        "move": {
-          "card": "9D"
+          "card": "8C"
         }
       },
       {
@@ -243,7 +301,2832 @@
       },
       {
         "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
           "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
         }
       },
       {
@@ -258,7 +3141,57 @@
       },
       {
         "move": {
-          "card": "JD"
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
         }
       },
       {
@@ -267,62 +3200,840 @@
         }
       },
       {
-        "text": "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.",
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
         "move": {
           "card": "JC"
         }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        },
+        "text": "Complete the last trick. At least one total reaches 100, so the lowest total wins."
       }
     ]
   },
   "tutorial_strings": {
     "ar": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "إنهاء مع أقل عدد من نقاط الجزاء. تجنب أخذ القلوب وملكة البستوني.",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "اللاعب 3 · 2♣\nيؤدي اثنين من الأندية لبدء خدعة الأولى. يؤدي إصلاح الأندية كدعوة لمتابعة.",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "اللاعب 4 · 10♣\nعشرة من الأندية يتبع حذوها ويأخذ زمام المبادرة في الوقت الراهن.",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "اللاعب 1 · 9♣\nتبقى تسعة من الأندية تحت العشرة. يمكن أن تساعدك البطاقة الأقل على تجنب جمع الخدعة.",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "العب جاك الأندية لإكمال الخدعة الثالثة عشرة. سيفوز اللاعب 1 عندما يتم احتساب بطاقات الجزاء."
+      "Choose the first of three cards to give your left neighbor.": "اختر الورقة الأولى للاعب على يسارك.",
+      "Choose a second card to pass from your hand.": "اختر الورقة الثانية لتمريرها.",
+      "Choose the third card. You receive three when everyone has chosen.": "اختر الثالثة. ستتلقى ثلاث أوراق عندما ينتهي الجميع.",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "أكمل اللمة الأخيرة. يبلغ أحد المجاميع 100 ويفوز أقل مجموع."
     },
     "de": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Beenden Sie mit den wenigsten Strafpunkten. Vermeiden Sie, Herzen und die Königin der Pik.",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Spieler 3 · 2♣\nFühren Sie die beiden Clubs, um den ersten Trick zu starten. Die Führung fixiert Clubs als der Anzug zu folgen.",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Spieler 4 · 10♣\nDie Kreuze folgen dem Anzug und übernehmen die Führung.",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Spieler 1 · 9♣\nDie Kreuz neun bleibt unter den zehn. Eine niedrigere Karte kann Ihnen helfen, den Stich zu vermeiden.",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Spielen Sie den Schlägerbuben, um den dreizehnten Stich zu beenden. Spieler 1 gewinnt, wenn die Strafkarten gezählt werden."
+      "Choose the first of three cards to give your left neighbor.": "Wähle die erste Karte für den linken Nachbarn.",
+      "Choose a second card to pass from your hand.": "Wähle eine zweite Karte zum Weitergeben.",
+      "Choose the third card. You receive three when everyone has chosen.": "Wähle die dritte Karte. Haben alle gewählt, erhältst du drei Karten.",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "Beende den letzten Stich. Eine Summe erreicht 100 und die niedrigste gewinnt."
     },
     "es": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Termina con los puntos de penalización más bajos. Evita tomar corazones y la reina de picas.",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Jugador 3 · 2♣\nLiderar el dos de los clubes para iniciar el primer truco. El líder fija los clubes como el traje a seguir.",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Jugador 4 · 10♣\nEl diez de tréboles sigue el ejemplo y toma la delantera por ahora.",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Jugador 1 · 9♣\nEl nueve de tréboles se queda por debajo de los diez. Una tarjeta inferior puede ayudarte a evitar recoger el truco.",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Juega la jota de los clubes para completar el truco decimotercero. Jugador 1 ganará cuando las cartas de penalización se cuentan."
+      "Choose the first of three cards to give your left neighbor.": "Elige la primera carta para tu vecino de la izquierda.",
+      "Choose a second card to pass from your hand.": "Elige la segunda carta que pasarás.",
+      "Choose the third card. You receive three when everyone has chosen.": "Elige la tercera. Recibirás tres cuando todos terminen.",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "Completa la última baza. Alguien alcanza 100 y gana el total más bajo."
     },
     "fr": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Terminez avec les points de pénalité les plus faibles. Évitez de prendre les cœurs et la reine des piques.",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Joueur 3 · 2♣\nDirigez les deux clubs pour commencer le premier tour. Le premier fixe les clubs comme le costume à suivre.",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Joueur 4 · 10♣\nLes dix clubs suivent la même voie et prennent la tête pour l'instant.",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Joueur 1 · 9♣\nLes neuf clubs restent en dessous des dix. Une carte inférieure peut vous aider à éviter de recueillir l'astuce.",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Jouez le jack des clubs pour terminer le treizième tour. Le joueur 1 gagnera lorsque les cartes de pénalité seront comptées."
+      "Choose the first of three cards to give your left neighbor.": "Choisissez la première carte pour votre voisin de gauche.",
+      "Choose a second card to pass from your hand.": "Choisissez la deuxième carte à passer.",
+      "Choose the third card. You receive three when everyone has chosen.": "Choisissez la troisième. Vous en recevrez trois après le choix de tous.",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "Terminez le dernier pli. Un total atteint 100 et le plus petit gagne."
     },
     "hi": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "कम से कम दंड के बिंदुओं के साथ समाप्त करें। हृदय और स्पाइड्स की रानी से बचें।",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "खिलाड़ी 3 · 2♣\nपहले ट्रिक्स शुरू करने के लिए दो क्लबों का नेतृत्व करें। नेताओं ने क्लबों को अनुसरण करने के लिए उपयुक्त रूप से तय किया है।",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "खिलाड़ी 4 · 10♣\nदस क्लबों का अनुसरण किया जाता है और अब के लिए नेतृत्व लेता है।",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "खिलाड़ी 1 · 9♣\nइनमें से 9 क्लब 10 के नीचे रहते हैं। एक निचले कार्ड आपको चाल को इकट्ठा करने से बचने में मदद कर सकता है।",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "तेरहवां चाल पूरा करने के लिये चिड़ी का गुलाम खेलें. जब भी सज़ा का विवरण दिया जाता है तब खिलाड़ी 1 जीता होगा."
+      "Choose the first of three cards to give your left neighbor.": "बाएँ खिलाड़ी को देने के लिए पहला पत्ता चुनें।",
+      "Choose a second card to pass from your hand.": "दूसरा पत्ता चुनें।",
+      "Choose the third card. You receive three when everyone has chosen.": "तीसरा पत्ता चुनें। सभी के चुनने के बाद तीन पत्ते मिलेंगे।",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "अंतिम बाज़ी पूरी करें। कोई 100 तक पहुँचता है और सबसे कम कुल जीतता है।"
     },
     "pt": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "Termine com os pontos de penalidade mais baixos. Evite tomar corações e a rainha de espadas.",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "Jogador 3 · 2♣\nLeve os dois de clubes para começar o primeiro truque. O líder fixa os clubes como o traje a seguir.",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "Jogador 4 · 10♣\nOs dez de clubes seguem o mesmo e tomam a liderança por enquanto.",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "Jogador 1 · 9♣\nO nove de paus fica abaixo do dez. Um cartão inferior pode ajudá-lo a evitar coletar o truque.",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "Jogue o valete de clubes para completar o treize truque. Jogador 1 vai ganhar quando as cartas de penalização são contadas."
+      "Choose the first of three cards to give your left neighbor.": "Escolha a primeira carta para o vizinho da esquerda.",
+      "Choose a second card to pass from your hand.": "Escolha a segunda carta a passar.",
+      "Choose the third card. You receive three when everyone has chosen.": "Escolha a terceira. Você receberá três quando todos escolherem.",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "Complete a última vaza. Um total chega a 100 e o menor vence."
     },
     "zh": {
-      "Finish with the fewest penalty points. Avoid taking hearts and the queen of spades.": "结束最短的惩罚点数。 避免拿取红桃和黑桃 Q 。",
-      "Player 3 · 2♣\nLead the two of clubs to start the first trick. The lead fixes clubs as the suit to follow.": "玩家 3 · 2♣\n领导梅花 2 开始第一个把戏。 铅修正俱乐部作为要跟随的样板 。",
-      "Player 4 · 10♣\nThe ten of clubs follows suit and takes the lead for now.": "玩家 4 · 10♣\n俱乐部的10号 跟着西装走 并领先 现在。",
-      "Player 1 · 9♣\nThe nine of clubs stays below the ten. A lower card can help you avoid collecting the trick.": "玩家 1 · 9♣\n梅花 9 的 值维持在 10 下。 下一张卡可以帮助您避免收集戏法 。",
-      "Play the jack of clubs to complete the thirteenth trick. Player 1 will win when the penalty cards are counted.": "玩梅花 J 来完成第十三把戏。 玩家 1 将赢得, 当计数罚款卡时 。"
+      "Choose the first of three cards to give your left neighbor.": "选出要传给左侧玩家的第一张牌。",
+      "Choose a second card to pass from your hand.": "选出第二张要传的牌。",
+      "Choose the third card. You receive three when everyone has chosen.": "选出第三张。所有人选好后你会收到三张牌。",
+      "Complete the last trick. At least one total reaches 100, so the lowest total wins.": "打完最后一墩。有人达到100分，总分最低者获胜。"
     }
   }
 }
