@@ -28,19 +28,26 @@ const ART:Record<string,ImageSourcePropType>={
 
 // Artwork is static PNG. Its measured opening is aligned to one circular avatar
 // size across the collection; only the border art receives aspect correction.
-export function CosmeticFrame({id,size,style,children}:{id?:string;size:number;style?:StyleProp<ViewStyle>;children?:ReactNode}){
+export function CosmeticFrame({id,size,style,children,shopPreview=false}:{id?:string;size:number;shopPreview?:boolean;style?:StyleProp<ViewStyle>;children?:ReactNode}){
   const kind=id?.replace('frame-','')||'';
   const source=ART[kind],fit=FIT[kind];
   const framed=Boolean(source&&fit);
   // Slight overlap beneath the rim prevents a dark seam at fractional sizes.
   const diameter=framed?fit.diameter+.014:1;
   const pictureSize=size*diameter;
+  // Clip only metal shop previews at the outer rim. The avatar and frame keep
+  // the same registration used for an equipped frame.
+  const clipMetal = shopPreview && ['bronze','silver','gold'].includes(kind);
+  const inset = clipMetal ? size * 0.145 : 0;
+  const artSize = size - 2*inset;
   return <View testID={id?`cosmetic-frame-${id}`:undefined} style={[{width:size,height:size,flexShrink:0},style]}>
     <View testID="cosmetic-avatar-circle" style={[s.picture,{left:(size-pictureSize)/2,top:(size-pictureSize)/2,width:pictureSize,height:pictureSize,borderRadius:pictureSize/2}]}>
       <View style={{width:'100%',height:'100%',transform:framed?[{scale:1.19}]:[]}}>{children}</View>
     </View>
-    {framed&&<Image testID={`cosmetic-frame-art-${kind}`} source={source} pointerEvents="none" accessible={false} resizeMode="stretch"
-      style={{position:'absolute',left:size*fit.left,top:size*fit.top,width:size*fit.width,height:size*fit.height}}/>}
+    {framed&&<View pointerEvents="none" style={[StyleSheet.absoluteFill,clipMetal&&{
+      top:inset,left:inset,right:inset,bottom:inset,borderRadius:artSize/2,overflow:'hidden'
+    }]}><Image testID={`cosmetic-frame-art-${kind}`} source={source} pointerEvents="none" accessible={false} resizeMode="stretch"
+      style={{position:'absolute',left:size*fit.left-inset,top:size*fit.top-inset,width:size*fit.width,height:size*fit.height}}/></View>}
   </View>;
 }
 const s=StyleSheet.create({picture:{position:'absolute',overflow:'hidden',backgroundColor:'#f8f3e7'}});

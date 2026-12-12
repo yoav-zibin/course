@@ -8,7 +8,7 @@ import {getDocumentAsync} from 'expo-document-picker';
 import {PresenceDot} from './Presence';
 import {friendInviteUrl} from '../core/links';
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {AppState,Dimensions,Image,Linking,Platform,Pressable,StyleSheet,Text,TextInput,View,useWindowDimensions} from 'react-native';
+import {AppState,Dimensions,Image,Linking,Platform,Pressable,ScrollView,StyleSheet,Text,TextInput,View,useWindowDimensions} from 'react-native';
 import {randomUUID} from 'expo-crypto';
 import {getItem,setItem} from '../platform/storage';
 import {readContacts,type PhoneContact} from '../platform/contact-book';
@@ -189,6 +189,9 @@ function DraftPhoto({item}:{item:DraftItem}){
 function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:ShareProps & {muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
   const {p,run,openMatch,notify,callGame}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
+  const {height:windowHeight}=useWindowDimensions();
+  const transcript=useRef<ScrollView>(null),viewport=useRef<View>(null);
+  const scroll=useRef({nearBottom:true,y:0,height:0,first:''});
   const sharedDraftRevealed=useRef(false);
   const sharedDraftFrame=useRef<number|null>(null);
   useEffect(()=>()=>{if(sharedDraftFrame.current!==null)cancelAnimationFrame(sharedDraftFrame.current);},[]);
@@ -223,6 +226,7 @@ function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,
   const submitDraft=()=>{
     if(!draft.trim())return;
     return sendText(()=>run(async()=>{
+      scroll.current.nearBottom=true;
       const value=draft;
       await p.actions.queueChat(room.id,randomUUID(),value);
       setDraft(current=>current===value?'':current);
@@ -259,6 +263,14 @@ function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,
     let live=true,timer:ReturnType<typeof setTimeout>;
     const check=async()=>{
       if(readable&&AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){
+        const window=Dimensions.get('window');
+        let bounds={top:0,bottom:window.height};
+        if(Platform.OS!=='web'){
+          const container=viewport.current;
+          if(!container)return;
+          bounds=await new Promise<{top:number;bottom:number}>(resolve=>container.measureInWindow((_x,y,_w,h)=>
+            resolve({top:Math.max(0,y),bottom:Math.min(window.height,y+h)})));
+        }
         const visible=await Promise.all(feed.page.items.filter(i=>i.sender!==me&&!seen.current.has(messageKey(i))).map(async i=>{
           const view=bubbles.current.get(messageKey(i));
           if(!view)return null;
@@ -268,9 +280,8 @@ function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,
             const top=Math.max(0,rect.top),bottom=Math.min(innerHeight,rect.bottom);
             return right>left&&bottom>top&&element.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))?i:null;
           }
-          const size=Dimensions.get('window');
           return new Promise<Item|null>(resolve=>view.measureInWindow((x,y,w,h)=>
-            resolve(w>0&&h>0&&x+w>0&&x<size.width&&y+h>0&&y<size.height?i:null)));
+            resolve(w>0&&h>0&&x+w>0&&x<window.width&&bounds.bottom>bounds.top&&y+h>bounds.top&&y<bounds.bottom?i:null)));
         }));
         const messages=visible.filter((i):i is Item=>!!i);
         for(let start=0;live&&start<messages.length;start+=50){
@@ -321,6 +332,19 @@ function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,
       }))}>{game.name}</Button>)}
       {p.myMatches.filter(m=>m.match_kind==='multiplayer'&&!m.cloud_pending&&m.status!=='over').map(m=><Button key={m.id} secondary compact onPress={()=>run(()=>send('match',m.id))}>Share {matchGameName(m,p)||m.game_id} match</Button>)}</View>}
     {feed.error&&<Notice error>{feed.error}</Notice>}
+    <View ref={viewport} collapsable={false} style={{maxHeight:Math.max(120,Math.floor(windowHeight*0.40))}}>
+    <ScrollView ref={transcript} nestedScrollEnabled keyboardShouldPersistTaps="handled" scrollEventThrottle={16}
+      onScroll={({nativeEvent:{contentOffset,contentSize,layoutMeasurement}})=>{
+        scroll.current.y=contentOffset.y;
+        scroll.current.nearBottom=contentOffset.y+layoutMeasurement.height>=contentSize.height-32;
+      }} onContentSizeChange={(_width,height)=>{
+        const previous=scroll.current,first=timeline[0]&&messageKey(timeline[0]);
+        if(previous.nearBottom)transcript.current?.scrollToEnd({animated:false});
+        else if(previous.first&&first!==previous.first&&timeline.some(i=>messageKey(i)===previous.first)){
+          transcript.current?.scrollTo({y:previous.y+height-previous.height,animated:false});
+        }
+        previous.height=height;previous.first=first||'';
+      }}>
     {feed.page.older!==null&&<Button compact secondary onPress={()=>run(feed.older)}>Earlier messages</Button>}
     <View style={s.timeline}>{earlierMatches.map(m=><View key={m.id} style={[s.bubble,s.theirs]}>
       <Copy small muted>{new Date(m.created_at).toLocaleDateString()}</Copy>
@@ -342,6 +366,7 @@ function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,
       <Copy small muted>{item.error||copyText(p.network?'Sending…':'Saved locally · waiting to sync')}</Copy>
       {!!item.error&&<Button compact secondary onPress={()=>run(()=>p.actions.removeChatDraft(item.id))}>Remove</Button>}
     </View>)}
+    </ScrollView></View>
     {queued.map(item=><View key={item.id} style={s.section}>{item.mime?.startsWith('image/')&&<DraftPhoto item={item}/>}<Copy numberOfLines={3}>{item.text||item.name}</Copy><Row>
       <Button compact disabled={mediaAction.pending} onPress={()=>mediaAction.perform(()=>run(()=>sendItem(item)))}>Send to {heading}</Button>
       <Button compact secondary disabled={mediaAction.pending} onPress={()=>run(()=>removeItem(item))}>Remove</Button></Row></View>)}

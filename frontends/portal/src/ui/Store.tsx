@@ -142,7 +142,7 @@ export function Store() {
       </View>
       <View style={[s.sample,{height:small?92:124}]}>
         {item.kind === 'avatar' ? <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={[s.picture,{width:sampleSize,height:sampleSize,borderRadius:sampleSize/2}]}/>
-          : item.kind === 'frame' ? <CosmeticFrame id={item.id} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={item.name} style={s.avatarImage}/></CosmeticFrame>
+          : item.kind === 'frame' ? <CosmeticFrame shopPreview id={item.id} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={item.name} style={s.avatarImage}/></CosmeticFrame>
           : <CosmeticName effect={item.kind === 'name_effect' ? item.id : undefined} color={item.kind === 'name_color' ? item.color : nameColor} style={s.nameSample}>{copyText('Player')}</CosmeticName>}
       </View>
       <Text style={[s.itemName,small&&{fontSize:14,minHeight:34}]} numberOfLines={2}>{item.name}</Text>
@@ -170,7 +170,7 @@ export function Store() {
           </View>
           <View style={s.previewStage}>
             <View pointerEvents="none" style={s.previewHalo}/>
-            <CosmeticFrame id={frame} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
+            <CosmeticFrame shopPreview id={frame} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
           </View>
           <CosmeticName effect={nameEffect} color={nameColor} style={s.name} testID="store-preview-name">{name}</CosmeticName>
           {lookDetails.length>0&&<View style={s.lookTags}>{lookDetails.map(item=><View key={item.id} style={s.lookTag}><Copy small numberOfLines={1} style={s.lookTagText}>{item.name}</Copy></View>)}</View>}
@@ -186,7 +186,7 @@ export function Store() {
         </> : <>
         <Card testID="store-preview" style={s.mobileSummary}>
           <View style={{flexDirection:'row',alignItems:'center',gap:16}}>
-            <CosmeticFrame id={frame} size={80}><Image source={{uri:picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
+            <CosmeticFrame shopPreview id={frame} size={80}><Image source={{uri:picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
             <View style={{flex:1,minWidth:0,gap:7}}>
               <Copy small muted>{t('ui.store.your_look', {}, 'Your look')}</Copy>
               <CosmeticName effect={nameEffect} color={nameColor} style={{fontSize:17}} testID="store-preview-name">{name}</CosmeticName>
