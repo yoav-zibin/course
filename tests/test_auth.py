@@ -742,7 +742,7 @@ def test_guest_merging_with_google_user_always_replaces_the_guest(
     guest = api.new_user("guest")
     # Explicit merge, Google user named first: the rank rule still replaces the guest.
     merged = api.ok(
-        "POST", f"/users/{gina}/merge", json={"into_user_id": guest, "into_password": api.passwords_by_user_id[guest]}, as_user=guest
+        "POST", f"/users/{gina}/merge", json={"into_user_id": guest, "into_password": api.passwords_by_user_id[guest]}, as_user=gina
     )
     assert merged["id"] == gina
     assert api.ok("GET", f"/users/{guest}")["id"] == gina
