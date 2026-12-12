@@ -212,6 +212,7 @@ jobs:
           changed=0
           git diff --quiet --no-renames "$previous" "$target" -- . \
             ':(exclude).github/workflows/ci.yml' \
+            ':(exclude)deploy/sync_oauth_config.py' \
             ':(exclude)docs/weekly-game-chaos-latest.md' \
             ':(exclude)games/declarative/metro_ui.js' \
             ':(exclude)games/repairs/README.md' \
@@ -390,8 +391,18 @@ jobs:
           }
           json.dump(payload, sys.stdout)
           PYEOF
-          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
-            "sudo systemctl reload-or-restart game-platform.service && systemctl is-active game-platform.service"
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" "sudo -n bash -s -- '$GITHUB_SHA'" <<'REMOTE'
+          set -euo pipefail
+          cd /opt/game-platform/game_platform
+          pending=/opt/game-platform/oauth-reload.pending
+          if [ -f "$pending" ]; then
+            test "$(git rev-parse HEAD)" = "$1"
+            bash deploy/prepare-startup.sh "$1"
+            systemctl reload-or-restart game-platform.service
+            systemctl is-active --quiet game-platform.service
+            rm -f "$pending"
+          fi
+          REMOTE
           deadline=$((SECONDS + 120))
           while [ "$SECONDS" -lt "$deadline" ]; do
             if curl --fail --silent --max-time 10 https://buildplay.fun/auth/config | grep -q '"github"' && \

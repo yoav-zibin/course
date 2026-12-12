@@ -32,6 +32,8 @@ with tempfile.NamedTemporaryFile(
     try:
         json.dump(config, output, indent=2)
         output.flush()
+        # Keep the reload pending across interrupted or retried deployments.
+        config_path.with_name("oauth-reload.pending").touch(mode=0o600)
         os.replace(output.name, config_path)
     finally:
         Path(output.name).unlink(missing_ok=True)
