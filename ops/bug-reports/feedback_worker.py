@@ -354,6 +354,11 @@ def process(state, config, job):
                 delay = min(86400, 2 * evidence["verification_delay"])
                 priority = 10
             followup.update(verification_commit=result["commit"], verification_delay=delay)
+        else:
+            if job["source"] == "followup" and "pending_delay" in evidence:
+                delay = min(86400, 2 * evidence["pending_delay"])
+                priority = 10
+            followup["pending_delay"] = delay
         with queue.database(state) as db:
             queue.enqueue(db, row["id"], "follow:" + job["run"], "followup", followup,
                           delay=delay, priority=priority)

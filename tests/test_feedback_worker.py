@@ -180,3 +180,24 @@ def test_only_questions_and_final_outcomes_reach_the_reporter(worker, tmp_path, 
         assert db.execute("SELECT count(*) FROM jobs WHERE event LIKE 'follow:%'").fetchone()[0] == 2
     question = {"result": {"state": "pending_user", "email": "Which browser shows the issue?"}}
     assert worker.reporter_message(tmp_path, job, question) == question["result"]["email"]
+
+
+def test_pending_followups_back_off_after_legacy_job(worker, tmp_path, monkeypatch):
+    identifier = "d" * 32
+    api = Mock()
+    monkeypatch.setattr(worker.review, "BugAPI", lambda *_: api)
+    with worker.queue.database(tmp_path) as db:
+        worker.queue.enqueue(db, identifier, "legacy", "followup", {"version": "one"})
+        job = db.execute("SELECT * FROM jobs").fetchone()
+    monkeypatch.setattr(worker.queue.time, "time", lambda: 1000)
+    for expected_delay in (600, 1200):
+        with worker.queue.database(tmp_path) as db:
+            saved = {"result": {"state": "pending"}, "address": None}
+            db.execute("UPDATE jobs SET prepared=? WHERE seq=?", (json.dumps(saved), job["seq"]))
+            job = db.execute("SELECT * FROM jobs WHERE seq=?", (job["seq"],)).fetchone()
+        api.get.return_value = {"id": identifier, "updated_at": "one", "feedback_run": job["run"]}
+        worker.process(tmp_path, {}, job)
+        with worker.queue.database(tmp_path) as db:
+            job = db.execute("SELECT * FROM jobs WHERE finished IS NULL").fetchone()
+            assert json.loads(job["input"])["pending_delay"] == expected_delay
+            assert job["due"] == 1000 + expected_delay
