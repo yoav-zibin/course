@@ -26,7 +26,7 @@ type CaptureContext = {
 // parent/modal effect can overwrite newer native keystrokes with an older value.
 function BugReportForm({p,screenshot,captureError,captured,draft,inputRef,onClose,onSent}: {
   p:PortalState;screenshot:string|null;captureError:string;captured:CaptureContext;
-  draft:{current:string};inputRef:React.RefObject<TextInput|null>;onClose:()=>void;onSent:(submittedText:string)=>void;
+  draft:{current:string};inputRef:React.RefObject<React.ComponentRef<typeof TextInput>|null>;onClose:()=>void;onSent:(submittedText:string)=>void;
 }) {
   const [text,setText]=useState(draft.current),[error,setError]=useState(''),[sent,setSent]=useState<{id?:string}|null>(null);
   const [submitting,setSubmitting]=useState(false);
@@ -80,7 +80,7 @@ export function BugReporter({p,screen}: {p:PortalState;screen:string}) {
   const scope=JSON.stringify([p.baseUrl,p.account?.id??'visitor']);
   if(!accountDrafts.has(scope))accountDrafts.set(scope,{current:''});
   const draft=useRef(accountDrafts.get(scope)!).current;
-  const inputRef=useRef<TextInput>(null);
+  const inputRef=useRef<React.ComponentRef<typeof TextInput>>(null);
   const busy=useRef(false),opened=useRef(false);
   const current=useRef({p,screen});current.current={p,screen};
   const mounted=useRef(true);
