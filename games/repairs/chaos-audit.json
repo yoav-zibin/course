@@ -139,5 +139,20 @@
     "id": "c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e",
     "version": 13,
     "patch": "allfives-v13-open-ends.patch"
+  },
+  {
+    "id": "ce92cc27-6aa1-4ea3-8432-ce3d9cc89ff9",
+    "version": 7,
+    "patch": "scatter-v7-reported-play.patch"
+  },
+  {
+    "id": "64f3d00a-6917-4da6-8bc9-4d711bd048d6",
+    "version": 3,
+    "patch": "ers-v3-reported-play.patch"
+  },
+  {
+    "id": "1da58a86-f2b6-41a4-b582-d8e9ee37c7f3",
+    "version": 3,
+    "patch": "snakes-v3-reported-play.patch"
   }
 ]

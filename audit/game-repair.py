@@ -159,6 +159,19 @@ def wheel_event(ui, message, frame, move):
     return tap_sequence(ui, message, frame, move, ["spell_start", *keys, "solve_confirm"])
 
 
+def scattergories_event(ui, message, frame, move):
+    for index, answer in enumerate(move["answers"]):
+        if not answer:
+            continue
+        field = f"ans{index}"
+        event = {"type": "change", "id": field, "value": answer}
+        if event not in offered_events(frame["scene"], {field: answer}):
+            raise ValueError(f"Missing editable field {field}")
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return tap_sequence(ui, message, frame, move, ["submit_answers", "confirm_submit"])
+
+
 def record_traces(out):
     (game,) = json.loads((out / "game-catalog.json").read_text())
     body = GameImport.model_construct(
@@ -168,7 +181,7 @@ def record_traces(out):
     )
     find_event = {
         "Azul": azul_event, "Splendor": splendor_event, "Metro": metro_event,
-        "Wheel of Fortune": wheel_event, "Zendo": zendo_event,
+        "Wheel of Fortune": wheel_event, "Zendo": zendo_event, "Scattergories": scattergories_event,
     }.get(game["name"], scene_event)
     sessions = []
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
