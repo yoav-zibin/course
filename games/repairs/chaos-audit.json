@@ -114,5 +114,15 @@
     "id": "96189029-0cf8-401e-8320-50e08458cfe9",
     "version": 10,
     "patch": "mancala-v10-report.patch"
+  },
+  {
+    "id": "617f44ac-3bcf-464d-b2bd-cb74a2c82e30",
+    "version": 9,
+    "patch": "wheel-v9-report.patch"
+  },
+  {
+    "id": "a389a6e9-c04e-4ec3-a41a-4a7876108bb7",
+    "version": 8,
+    "patch": "zendo-v8-report.patch"
   }
 ]
