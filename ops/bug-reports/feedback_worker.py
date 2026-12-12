@@ -62,6 +62,32 @@ def reconcile(state, config, api):
                     queue.enqueue(db, identifier, key, "recovery", {"version": row["updated_at"]}, priority=10)
 
 
+def migrate_correspondence(state, config, api):
+    """Pick up the old worker's unanswered decisions and verified release queue."""
+    if not config.get("reporter_mail"):
+        return
+    with queue.database(state) as db:
+        if queue.cursor(db, "legacy_correspondence"):
+            return
+    for source, identifiers in (
+            ("release", api.mail_queue("release")),
+            ("decline", reporter_mail.pending_declines(state, config, api)),
+            ("decision_update", reporter_mail.pending_decision_updates(state))):
+        for identifier in identifiers:
+            with queue.database(state) as db:
+                queue.enqueue(db, identifier, "legacy:" + source + ":" + identifier, source,
+                              {"reason": "Review the outstanding reporter notification and explain the outcome."},
+                              priority=5)
+    for identifier, question in approval_mail.questions(state, config).items():
+        event = "legacy:owner:" + identifier
+        with queue.database(state) as db:
+            queue.enqueue(db, identifier, event, "approval_migration")
+            db.execute("UPDATE jobs SET finished=?,delivery=? WHERE event=? AND finished IS NULL",
+                       (time.time(), json.dumps({"kind": "owner", "text": question["summary"]}), event))
+    with queue.database(state) as db:
+        queue.checkpoint(db, "legacy_correspondence", True)
+
+
 def arrivals(state, config):
     api = review.BugAPI(config)
     last_scan = 0
@@ -78,6 +104,7 @@ def arrivals(state, config):
                     db.execute("UPDATE jobs SET priority=0 WHERE event=?", (key,))
         if result["reconcile"] or time.monotonic() - last_scan >= 300 or not last_scan:
             reconcile(state, config, api)
+            migrate_correspondence(state, config, api)
             last_scan = time.monotonic()
         current = result["cursor"]
         with queue.database(state) as db:
@@ -307,7 +334,8 @@ def send_outbox(state, config):
                     record = {"payload": payload, "created": time.time()}
                     review.save_json(path, record)
                 approval_mail.send_once(path, record, config)
-                if row.get("feedback_run") == job["run"] and api.get(row["id"]).get("mail_stage") == "release":
+                current = api.get(row["id"])
+                if current.get("feedback_run") == job["run"] and current.get("mail_stage") == "release":
                     api.request("/admin/bug-reports/" + row["id"] + "/mail/release", method="POST")
             with queue.database(state) as db:
                 db.execute("UPDATE jobs SET delivered=?,error=NULL WHERE seq=?", (time.time(), job["seq"]))
@@ -360,15 +388,15 @@ def dispatch(state, config):
 def evaluate(state, config):
     with queue.database(state) as db:
         after = queue.cursor(db, "audit") or 0
-        events = [dict(r) for r in db.execute("""SELECT a.id AS event_id,a.kind,a.created,j.run,j.report,j.source,
-            j.input,j.prepared,j.error,j.attempts,j.finished,j.delivery,j.delivered
-            FROM activity a JOIN jobs j ON j.seq=a.job WHERE a.id>? ORDER BY a.id""", (after,))]
-    if not events:
+        end = db.execute("SELECT coalesce(max(id), 0) FROM activity").fetchone()[0]
+    if end <= after:
         print("No new feedback activity", flush=True)
-        return
-    # Bounded review packets, one durable watermark after each successful packet.
-    for offset in range(0, len(events), 32):
-        packet = events[offset:offset+32]
+    while after < end:
+        with queue.database(state) as db:
+            packet = [dict(r) for r in db.execute("""SELECT a.id AS event_id,a.kind,a.created,j.run,
+                j.report,j.source,j.input,j.prepared,j.error,j.attempts,j.finished,j.delivery,j.delivered
+                FROM activity a JOIN jobs j ON j.seq=a.job WHERE a.id>? AND a.id<=? ORDER BY a.id LIMIT 32""",
+                (after, end))]
         with agent.checkout(config, state) as repo:
             path = repo.parent / "activity.json"
             path.write_text(json.dumps(packet))
@@ -391,7 +419,8 @@ def evaluate(state, config):
                 item = known[run]
                 queue.enqueue(db, item["report"], "audit:" + run, "audit", {"findings": result["findings"]}, priority=5)
             db.execute("INSERT INTO audits VALUES(?,?)", (time.time(), json.dumps(result)))
-            queue.checkpoint(db, "audit", packet[-1]["event_id"])
+            after = packet[-1]["event_id"]
+            queue.checkpoint(db, "audit", after)
         print(f"Evaluated {len(packet)} feedback events", flush=True)
 
 

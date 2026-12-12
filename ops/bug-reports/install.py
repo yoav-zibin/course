@@ -132,7 +132,7 @@ def main():
     service = directory / (UNIT + ".service")
     audit = directory / (AUDIT + ".service")
     timer = directory / (AUDIT + ".timer")
-    resources = "UMask=0077\nNice=10\nMemoryMax=512M\nTasksMax=96\n"
+    resources = "Environment=BUILDPLAY_FEEDBACK_PARENT=%n\nUMask=0077\nNice=10\nMemoryMax=512M\nTasksMax=96\n"
     command = "ExecStart=/usr/bin/python3 " + unit_path(ROOT / "feedback_worker.py") + " --state-dir " + unit_path(state)
     service.write_text(
         "[Unit]\nDescription=Process BuildPlay feedback as it arrives\nAfter=network-online.target\n"

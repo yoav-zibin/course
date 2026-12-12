@@ -64,6 +64,9 @@ def invoke(repo, prompt, contract):
             "--dangerously-bypass-approvals-and-sandbox", "--model", MODEL,
             "-c", 'model_reasoning_effort="medium"', "--output-schema", str(spec),
             "-o", str(output), "-"]
+    parent = os.environ.get("BUILDPLAY_FEEDBACK_PARENT")
+    if parent in ("buildplay-feedback.service", "buildplay-feedback-evaluation.service"):
+        args[1:1] = ["-p", "BindsTo=" + parent]
     try:
         with (directory / "agent.log").open("wb") as log:
             subprocess.run(args, input=prompt.encode(), stdout=log, stderr=subprocess.STDOUT,

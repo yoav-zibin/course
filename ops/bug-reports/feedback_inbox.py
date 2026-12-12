@@ -17,7 +17,7 @@ import review
 
 def digest_targets(state, anchor, text):
     # A reply to an older multi-report email can refer to a numbered section.
-    for path in sorted((state / "reporter-digests").glob("*.json"), reverse=True):
+    for path in sorted((state / "reporter-digests").glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
         record = json.loads(path.read_text())
         events = record.get("events", [])
         if len(events) < 2 or events[0]["id"] != anchor:
@@ -57,7 +57,10 @@ def message_jobs(state, config, api, raw):
     part = message.get_body(preferencelist=("plain", "html"))
     if part is None:
         return []
-    body = str(part.get_content())[:24000]
+    try:
+        body = str(part.get_content())[:24000]
+    except (LookupError, UnicodeError):
+        body = (part.get_payload(decode=True) or b"").decode("utf-8", "replace")[:24000]
     unquoted = re.split(r"(?im)^\s*(?:>|On .+wrote:\s*$|-----Original Message-----)", body, maxsplit=1)[0]
     jobs = []
     for identifier in digest_targets(state, match[1].lower(), unquoted):
@@ -68,6 +71,9 @@ def message_jobs(state, config, api, raw):
                 continue
             raise
         address = review.correspondence_address(state, config, row)
+        ledger = state / "reporter-mail" / (identifier + ".json")
+        if ledger.exists() and json.loads(ledger.read_text()).get("reply-" + fingerprint, {}).get("provider_id"):
+            continue
         if address and sender == [address.casefold()]:
             jobs.append((identifier, "reply:" + fingerprint + ":" + identifier, "reply",
                          {"text": body, "parent": parent, "anchor": match[1].lower()}))
