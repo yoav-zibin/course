@@ -117,8 +117,6 @@ def prepare(config, api, items, address):
                "to": [address], "subject": "BuildPlay report " + events[0]["id"],
                "text": "\n\n".join(texts + [footer]), "html": "".join(blocks) + "<p>" + footer + "</p>",
                "attachments": attachments}
-    if address.casefold() != reporter_mail.SENDER:
-        payload["bcc"] = [reporter_mail.SENDER]
     return {"created": time.time(), "payload": payload, "events": events}
 
 

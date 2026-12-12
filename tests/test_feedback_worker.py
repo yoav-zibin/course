@@ -83,6 +83,7 @@ def test_reporter_update_threads_new_information_and_only_attaches_new_proof(wor
     payload = worker.reporter_update(tmp_path, row, update, "first")
     lookup.assert_called_once_with(tmp_path, "one", update["address"])
     assert payload["text"] == update["text"] and "html" not in payload and "attachments" not in payload
+    assert payload["from"] == "BuildPlay <admin@buildplay.fun>" and "bcc" not in payload
     assert payload["subject"] == "Re: BuildPlay report one"
     assert payload["headers"] == {"In-Reply-To": "<receipt@example.org>", "References": "<receipt@example.org>"}
 

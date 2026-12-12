@@ -16,11 +16,10 @@ from zoneinfo import ZoneInfo
 import review
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from outbound_mail import OutboundMail, OWNER as ALERT_RECIPIENT
+from outbound_mail import OutboundMail, OWNER as ALERT_RECIPIENT, REPORT_ADDRESS as SENDER
 
 OUTBOX = OutboundMail()
 
-SENDER = "admin@buildplay.fun"
 
 
 def submission_content(row, report_text, address):
@@ -81,8 +80,6 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
         stage = row.get("mail_stage")
         payload = {"from": "BuildPlay <" + SENDER + ">", "reply_to": SENDER, "to": [address],
                    "subject": "BuildPlay report " + identifier}
-        if address.casefold() != SENDER:
-            payload["bcc"] = [SENDER]
         event = kind
         if kind == "receipt" and stage != "receipt":
             return
@@ -153,7 +150,10 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
         if not entry.get("provider_id"):
             digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
             if entry.get("digest", digest) != digest:
-                raise ValueError("Reconcile the previous delivery attempt with the mailbox before retrying")
+                old_payload = {**payload, "bcc": [SENDER]}
+                old_digest = hashlib.sha256(json.dumps(old_payload, sort_keys=True).encode()).hexdigest()
+                if entry["digest"] != old_digest:
+                    raise ValueError("Reconcile the previous delivery attempt with the mailbox before retrying")
             entry["digest"] = digest
             review.save_json(path, history)
             entry["provider_id"] = confirmed_delivery(config, payload, "report/" + identifier + "/" + event)

@@ -68,3 +68,22 @@ def test_credential_expires_and_audit_body_is_redacted(tmp_path):
         row = db.execute("SELECT * FROM mail_history").fetchone()
         assert row["status"] == "expired" and "123456" not in row["payload"]
         assert row["attempt_count"] == 0
+
+
+def test_report_sender_and_envelope_with_pre_upgrade_requests(tmp_path):
+    box = mail.Outbox(tmp_path / "db")
+    payload = {"to": ["player@example.org"], "bcc": [mail.REPORT_ADDRESS],
+               "subject": "BuildPlay report", "text": "Update"}
+    key = "feedback/report/test/receipt"
+    with box.transaction() as db:
+        old = box.insert(db, "Receipt", {**payload, "from": f"BuildPlay <{mail.ACCOUNT}>"},
+                         key, None, 1, 5)
+        db.execute("UPDATE messages SET status='sent' WHERE id=?", (old["id"],))
+    assert box.enqueue("Receipt", payload, key) == {"id": old["id"], "status": "sent"}
+    box.enqueue("Feedback update", payload, "feedback/next")
+    job = box.claim(mail.time.time())
+    stored = json.loads(job["payload"])
+    message = mail.mime(stored, job["message_id"])
+    assert str(message["From"]) == f"BuildPlay <{mail.REPORT_ADDRESS}>"
+    assert "bcc" not in stored and "Bcc" not in message
+    assert json.loads(job["remaining"]) == payload["to"]

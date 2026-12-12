@@ -24,6 +24,8 @@ import time
 import uuid
 
 ACCOUNT = "yoavgamingcoursezibin@gmail.com"
+REPORT_ADDRESS = "admin@buildplay.fun"
+REPORT_FROM = f"BuildPlay <{REPORT_ADDRESS}>"
 OWNER = "yoav.zibin@gmail.com"
 SOCKET = "/run/buildplay-mail/outbox.sock"
 DATABASE = Path("/var/lib/buildplay-mail/outbox.sqlite3")
@@ -78,9 +80,17 @@ def addresses(payload):
     return result
 
 
+def feedback_payload(payload):
+    # Older producers and saved delivery records can still include an admin blind copy.
+    clean = dict(payload)
+    clean.pop("bcc", None)
+    clean["from"] = REPORT_FROM
+    return clean
+
+
 def mime(payload, message_id):
     msg = EmailMessage(policy=policy.SMTP)
-    msg["From"] = f"BuildPlay <{ACCOUNT}>"
+    msg["From"] = REPORT_FROM if payload.get("from") == REPORT_FROM else f"BuildPlay <{ACCOUNT}>"
     for field in ("to", "cc"):
         if payload.get(field):
             msg[field] = ", ".join(payload[field])
@@ -151,7 +161,11 @@ class Outbox:
         row = db.execute("SELECT id,status,digest,remaining,rejected FROM messages WHERE dedupe=?", (key,)).fetchone()
         if row:
             if row["digest"] != digest:
-                raise ValueError("Email key already has a different message")
+                # Replaying a pre-upgrade feedback receipt must return its original delivery.
+                previous = db.execute("SELECT reason,payload FROM messages WHERE id=?", (row["id"],)).fetchone()
+                if (not key.startswith("feedback/") or previous["reason"] != reason
+                        or feedback_payload(json.loads(previous["payload"])) != payload):
+                    raise ValueError("Email key already has a different message")
             result = {"id": row["id"], "status": row["status"]}
             if row["status"] == "partial":
                 result["undelivered"] = json.loads(row["remaining"]) + json.loads(row["rejected"])
@@ -169,7 +183,7 @@ class Outbox:
         if (not isinstance(reason, str) or not 1 <= len(reason) <= 300 or not isinstance(key, str)
                 or not 1 <= len(key) <= 512 or ttl is not None and (type(ttl) is not int or ttl <= 0)):
             raise ValueError("Invalid email metadata")
-        payload = {**payload, "from": f"BuildPlay <{ACCOUNT}>"}
+        payload = feedback_payload(payload) if key.startswith("feedback/") else {**payload, "from": f"BuildPlay <{ACCOUNT}>"}
         now = time.time()
         with self.transaction() as db:
             record = self.insert(db, reason, payload, key, ttl, now, 1 if ttl else 5)

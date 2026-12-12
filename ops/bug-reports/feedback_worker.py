@@ -361,8 +361,6 @@ def reporter_update(state, row, delivery, run):
     subject = "BuildPlay report " + anchor
     payload = {"from": "BuildPlay <" + reporter_mail.SENDER + ">", "to": [address],
                "reply_to": reporter_mail.SENDER, "subject": subject, "text": delivery["text"]}
-    if address.casefold() != reporter_mail.SENDER:
-        payload["bcc"] = [reporter_mail.SENDER]
     if parent:
         payload.update(subject="Re: " + subject, headers={"In-Reply-To": parent, "References": parent})
     elif not row.get("mail_stage"):
