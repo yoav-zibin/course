@@ -54,5 +54,15 @@
     "id": "4be8cf32-692d-4e27-af3d-85cc0010338e",
     "version": 2,
     "patch": "seven-wonders-cities-v2-coin-scoring.patch"
+  },
+  {
+    "id": "47dbdbfc-184c-4510-bc75-a16538343524",
+    "version": 2,
+    "patch": "jotto-v2-history.patch"
+  },
+  {
+    "id": "fa3650a5-ef8e-4688-9306-ffa270baecd5",
+    "version": 5,
+    "patch": "yahtzee-v5-scorecards.patch"
   }
 ]

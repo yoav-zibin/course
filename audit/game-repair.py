@@ -136,7 +136,7 @@ def record_traces(out):
     (game,) = json.loads((out / "game-catalog.json").read_text())
     body = GameImport.model_construct(
         server_code=game["server_code"], declarative_ui=game["declarative_ui"],
-        allowed_player_counts=game["allowed_player_counts"],
+        allowed_player_counts=game["allowed_player_counts"], all_state_public=game.get("public_rules_state", False),
         unit_tests={name + "_schema": schema for name, schema in game["game_schemas"].items()},
     )
     find_event = {"Azul": azul_event, "Splendor": splendor_event, "Metro": metro_event}.get(game["name"], scene_event)
