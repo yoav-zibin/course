@@ -132,6 +132,8 @@ jobs:
           fi
           previous=$(git rev-parse HEAD)
           git merge-base --is-ancestor "$previous" "$sha" || { echo 'Refusing to roll production back or cross unrelated history.'; exit 1; }
+          previous_pid=$(systemctl show game-platform.service --property MainPID --value)
+          previous_start=$(systemctl show game-platform.service --property ExecMainStartTimestampMonotonic --value)
           test -L static/app
           previous_app=$(readlink static/app)
           printf '%s  %s\n' "$archive_sha" "$staging/portal-web.tar.gz" | sha256sum --check --status
@@ -181,7 +183,15 @@ jobs:
             ln -s "$previous_app" "static/.app-rollback-$deployment" || restored=false
             mv -Tf "static/.app-rollback-$deployment" static/app || restored=false
             install_requirements "$staging/previous-requirements.txt" >/dev/null 2>&1 || restored=false
-            if [ -f /usr/local/lib/buildplay/slot-manager.py ]; then
+            # A standby can reject stale prepared data before taking over.
+            # Preserve the original worker if it is still serving traffic.
+            if [[ "$previous_pid" =~ ^[1-9][0-9]*$ && "$previous_start" =~ ^[1-9][0-9]*$ ]] &&
+               systemctl is-active --quiet game-platform.service &&
+               [[ "$(systemctl show game-platform.service --property MainPID --value)" == "$previous_pid" &&
+                  "$(systemctl show game-platform.service --property ExecMainStartTimestampMonotonic --value)" == "$previous_start" ]] &&
+               curl --fail --silent --max-time 5 --resolve buildplay.fun:443:127.0.0.1 https://buildplay.fun/health >/dev/null; then
+              echo 'The original game-platform worker is still healthy. Kept it running.'
+            elif [ -f /usr/local/lib/buildplay/slot-manager.py ]; then
               python3 /usr/local/lib/buildplay/slot-manager.py rollback || restored=false
             else
               systemctl restart game-platform.service || restored=false
