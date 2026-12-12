@@ -335,7 +335,7 @@ class Store(Protocol):
         totals, in one read."""
         ...
 
-    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals) -> None:
+    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals, *, replaces_user_id: str | None = None) -> None:
         """Saves a vote and its game's new totals together."""
         ...
 
@@ -344,6 +344,8 @@ class Store(Protocol):
         ...
 
     def list_game_vote_totals(self) -> list[GameVoteTotals]: ...
+
+    def list_user_game_votes(self, user_id: str) -> list[GameVote]: ...
 
     def list_game_votes(self, game_id: str) -> list[GameVote]: ...
     def put_player_stats(self, stats: PlayerStats) -> None: ...
@@ -371,6 +373,19 @@ class Store(Protocol):
     ) -> list[Feedback]:
         """[reporter_user_id]'s feedback created from [since] through [until]."""
         ...
+
+
+def transfer_game_vote(store: Store, source: GameVote, survivor: User) -> None:
+    """Move a vote once. When both accounts voted, retain the latest choice and its comment."""
+    existing, totals = store.get_game_vote(source.game_id, survivor.id)
+    kept = source
+    if existing is not None:
+        kept = max((existing, source), key=lambda vote: vote.updated_at)
+        dropped = source if kept is existing else existing
+        totals = replace(totals, up=totals.up - (dropped.vote == "up"),
+                         down=totals.down - (dropped.vote == "down"))
+    store.put_game_vote(replace(kept, user_id=survivor.id, player_name=survivor.display_name),
+                        totals, replaces_user_id=source.user_id)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -731,7 +746,9 @@ class InMemoryStore:
             self._game_vote_totals.get(game_id, GameVoteTotals(game_id=game_id)),
         )
 
-    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals) -> None:
+    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals, *, replaces_user_id: str | None = None) -> None:
+        if replaces_user_id:
+            self._game_votes.pop((vote.game_id, replaces_user_id), None)
         self._game_votes[(vote.game_id, vote.user_id)] = vote
         self._game_vote_totals[totals.game_id] = totals
 
@@ -740,6 +757,9 @@ class InMemoryStore:
 
     def list_game_vote_totals(self) -> list[GameVoteTotals]:
         return list(self._game_vote_totals.values())
+
+    def list_user_game_votes(self, user_id: str) -> list[GameVote]:
+        return [vote for (_, uid), vote in self._game_votes.items() if uid == user_id]
 
     def list_game_votes(self, game_id: str) -> list[GameVote]:
         return [vote for (gid, _), vote in self._game_votes.items() if gid == game_id]

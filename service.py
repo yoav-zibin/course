@@ -84,7 +84,7 @@ from game_platform.game_testing import (
     test_server_code,
 )
 from game_platform.push import LogPushNotifier, PushMessage, PushNotifier
-from game_platform.store import InMemoryStore, Store
+from game_platform.store import InMemoryStore, Store, transfer_game_vote
 from game_platform import translation as translation_module
 from game_platform.translation import Translator, TranslationService
 
@@ -1856,6 +1856,8 @@ class GamePlatform:
         for match in self._store.list_matches_involving(from_user_id):
             if match.status != "over" and match.seat_of(from_user_id) is not None and match.seat_of(into_user_id) is not None:
                 raise ConflictError("wait until shared matches end before merging these accounts")
+        for vote in self._store.list_user_game_votes(from_user_id):
+            transfer_game_vote(self._store, vote, into)
         for assignment in self._store.list_experiment_assignments():
             if assignment.user_id != from_user_id:
                 continue
@@ -6968,6 +6970,12 @@ class GamePlatform:
         match = self._store.get_match(match_id) if match_id else None
         with self._lock:
             old, totals = self._store.get_game_vote(game.id, caller.id)
+            if old is None:
+                # A merge may have moved this vote since the initial account read.
+                active = self._resolve_replaced(self._require_user(caller.id))
+                if active.id != caller.id:
+                    caller = active
+                    old, totals = self._store.get_game_vote(game.id, caller.id)
             if old is None:
                 self._check_vote_match(game.id, caller.id, match)
             now = self._clock()

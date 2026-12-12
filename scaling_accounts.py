@@ -44,6 +44,7 @@ from game_platform.move_history import MoveHistory
 from game_platform.models import TokenMovement
 from game_platform.query_store import MOVE_ADAPTER
 from game_platform.ratings import merge_ratings
+from game_platform.store import transfer_game_vote
 
 MERGE_STAGES = (
     "check_matches",
@@ -53,6 +54,7 @@ MERGE_STAGES = (
     "invites",
     "experiment_assignments",
     "libraries",
+    "game_votes",
     "finalize",
 )
 
@@ -199,7 +201,8 @@ def _merge_stage_record(store, ref, stage, state, source_id, into_id):
             _save_stage(store, ref, job, stage, {**state, "complete": True})
             return True
         doc = docs[0]
-        record = store._decode(kind, doc.to_dict(), doc.reference)
+        record = (store._game_vote_of(doc.to_dict()) if stage == "game_votes"
+                  else store._decode(kind, doc.to_dict(), doc.reference))
         if record is not None:
             apply(store, record)
             counts = job.get("counts", {})
@@ -296,6 +299,9 @@ class _SharedActiveMatch(Exception):
 
 
 def _merge_stage_plan(stage, source_id, into_id):
+    if stage == "game_votes":
+        return (stage, [("user_id", "==", source_id)],
+                lambda store, vote: transfer_game_vote(store, vote, store.get_user(into_id)))
     if stage == "libraries":
         return (
             stage,

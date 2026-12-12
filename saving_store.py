@@ -608,9 +608,9 @@ class SavingStore:
         with self._lock:
             return self._inner.get_game_vote(game_id, user_id)
 
-    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals) -> None:
+    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals, *, replaces_user_id: str | None = None) -> None:
         with self._lock:
-            self._inner.put_game_vote(vote, totals)
+            self._inner.put_game_vote(vote, totals, replaces_user_id=replaces_user_id)
             self._set_dirty()
 
     def game_vote_totals(self, game_ids: list[str]) -> dict[str, GameVoteTotals]:
@@ -620,6 +620,10 @@ class SavingStore:
     def list_game_vote_totals(self) -> list[GameVoteTotals]:
         with self._lock:
             return self._inner.list_game_vote_totals()
+
+    def list_user_game_votes(self, user_id: str) -> list[GameVote]:
+        with self._lock:
+            return self._inner.list_user_game_votes(user_id)
 
     def list_game_votes(self, game_id: str) -> list[GameVote]:
         with self._lock:
