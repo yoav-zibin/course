@@ -37,6 +37,14 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   for(const destination of ['games','matches'])await expect(page.getByTestId('header-'+destination)).toHaveCount(0);
   await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(12);
   await expect(group.getByTestId('toolbar-store')).toBeVisible();
+  if (width === 1440) {
+    for (const id of ['toolbar-brand','history-status']) {
+      const box = await group.getByTestId(id).boundingBox();
+      expect(box).not.toBeNull();
+      expect(Math.abs(box!.x + box!.width / 2 - width / 2)).toBeLessThan(2);
+    }
+    await expect(group.getByText('Back to games',{exact:true})).toBeVisible();
+  }
   await expect(group.getByRole('button',{name:'Back to matches',exact:true})).toHaveCount(0);
   await expect(group.getByTestId('history-status')).toHaveCSS('overflow-wrap','anywhere');
   expect(await group.evaluate(node=>node.getBoundingClientRect().right)).toBeLessThanOrEqual(await page.evaluate(()=>document.documentElement.clientWidth));

@@ -35,12 +35,21 @@ function AccountActions({account,baseUrl,unread,ready,onAccount,onNotifications,
     </Pressable>;
   })}</>;
 }
-export function ToolbarLinks({onGames,short,...actions}:Actions&{onGames:()=>void;short:boolean}){
-  return <View style={s.toolbar}>
-    <Pressable accessibilityRole="button" accessibilityLabel="BuildPlay" testID="toolbar-brand" onPress={onGames} style={({pressed})=>[s.brand,pressed&&s.pressed]}>
-      <BrandMark/>{!short&&<Text numberOfLines={1} style={s.wordmark}>BuildPlay</Text>}
-    </Pressable>
-    <View style={{flex:1}}/><AccountActions {...actions} compact/>
+export function ToolbarLinks({onGames,short,centered,turnStatus,clock,...actions}:Actions&{
+  onGames:()=>void;short:boolean;centered:boolean;turnStatus?:string;clock?:React.ReactNode;
+}){
+  const brand=<Pressable accessibilityRole="button" accessibilityLabel="BuildPlay" accessibilityHint={copyText('Back to games')}
+    testID="toolbar-brand" onPress={onGames} style={({pressed})=>[s.brand,centered&&s.centerBrand,pressed&&s.pressed]}>
+    <BrandMark/>{!short&&<Text numberOfLines={1} style={s.wordmark}>BuildPlay</Text>}
+    {centered&&<Text numberOfLines={1} style={s.brandReturn}>{copyText('Back to games')}</Text>}
+  </Pressable>;
+  return <View pointerEvents="box-none" style={[s.toolbar,centered&&s.wideToolbar]}>
+    {centered?<View pointerEvents="box-none" style={s.toolbarCenter}>
+      {brand}
+      {turnStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={1} style={s.turnStatus}>{turnStatus}</Text>}
+    </View>:brand}
+    {centered?clock:<View style={{flex:1}}/>}
+    <AccountActions {...actions} compact/>
   </View>;
 }
 type Destination='games'|'matches'|'chats'|'calls'|'store'|'leaderboard'|'record';
@@ -57,6 +66,11 @@ export function PortalDrawerItems({gamesLabel,matchesLabel,onGames,onMatches,onC
 }
 const s=StyleSheet.create({
   toolbar:{flex:1,minWidth:0,height:44,alignSelf:'flex-start',flexDirection:'row',alignItems:'center'},
+  wideToolbar:{position:'absolute',left:0,right:0,top:0,justifyContent:'flex-end'},
+  toolbarCenter:{position:'absolute',left:'50%',marginLeft:-170,width:340,height:44,alignItems:'center',justifyContent:'center'},
+  centerBrand:{height:26,width:'100%',justifyContent:'center'},
+  turnStatus:{fontSize:13,lineHeight:16,fontWeight:'600',color:colors.text,maxWidth:'100%',textAlign:'center'},
+  brandReturn:{position:'absolute',right:0,maxWidth:102,fontSize:12,color:colors.text,textDecorationLine:'underline'},
   brand:{height:44,flexDirection:'row',alignItems:'center',gap:5,paddingHorizontal:4,flexShrink:1},
   description:{position:'absolute',width:1,height:1,overflow:'hidden',opacity:0},
   wordmark:{color:colors.text,fontSize:17,letterSpacing:-.6,fontWeight:'800',flexShrink:1},

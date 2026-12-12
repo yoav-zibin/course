@@ -651,6 +651,9 @@ export default function App() {
     match?.status==='over'?(match.end_reason==='timed_out'?copyText('Time expired'):undefined):
     match?.pending&&!isSinglePlayerMatch(match)&&!match.conflict?copyText('Saved locally · waiting to sync'):
     turnNames?(waitingForPlayer?copyText('Waiting for {v0}',{v0:turnNames}):`${copyText('Current turn')} · ${turnNames}`):copyText('Waiting for a move');
+  const centerToolbar=boardVisible&&width>=1160&&!matchMenuOpen;
+  const turnClock=p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
+          <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined;
   const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
   const EmbeddedGameHost=embedded?(require('./game/EmbeddedGameHost') as typeof import('./game/EmbeddedGameHost')).EmbeddedGameHost:null;
   return <NativeGestureRoot>
@@ -661,11 +664,11 @@ export default function App() {
       </ErrorBoundary>
       <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
       <BugButton toolbarLinks={<ToolbarLinks account={p.account} baseUrl={p.baseUrl} ready={p.ready} unread={p.unreadNotifications}
+        centered={centerToolbar} turnStatus={centerToolbar?matchStatus:undefined} clock={centerToolbar?turnClock:undefined}
         short={width<350||(boardVisible&&width>=640&&width<720)} onGames={()=>headerNavigation.current?.games()}
         onAccount={()=>headerNavigation.current?.account()} onNotifications={()=>headerNavigation.current?.notifications()} onStore={()=>headerNavigation.current?.store()}/>} alignHeader={!boardVisible&&!embedded} menuLabel={copyText(boardVisible?'Match menu':'Menu')} onMenuPress={p.ready&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
-        focused={matchFocused} matchStatus={boardVisible?matchStatus:undefined}
-        matchClock={p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
-          <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined}
+        focused={matchFocused} matchStatus={boardVisible&&!centerToolbar?matchStatus:undefined}
+        matchClock={centerToolbar?undefined:turnClock}
         onToggleFocus={!embedded?toggleMatchFocus:undefined}
         history={boardVisible&&!embedded?{...history.controls,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>
     </PresenceProvider></SafeAreaProvider>
