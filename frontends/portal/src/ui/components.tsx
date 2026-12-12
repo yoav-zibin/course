@@ -6,7 +6,7 @@ import {recordDiagnosticLog,recordDiagnosticEvent} from '../core/diagnostics';
 import {BugButton} from './BugButton';
 import {copyText,playerText} from '../platform/i18n';
 import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, ViewStyle } from 'react-native';
 
 import {LoadingSpinner} from './LoadingSpinner';
 export {LoadingSpinner} from './LoadingSpinner';
@@ -80,7 +80,7 @@ export function Button({children, icon, onPress, secondary, danger, disabled, bu
   </Pressable>;
 }
 
-export function Field({label, hint, ...props}: TextInputProps & {label: string; hint?: string}) {
+export function Field({label, hint, ...props}: React.ComponentProps<typeof TextInput> & {label: string; hint?: string}) {
   return <View style={styles.fieldGroup}><Copy small style={{fontWeight: '600'}}>{label}</Copy>
     <TextInput {...props} accessibilityLabel={playerText(label)} placeholderTextColor={colors.muted} selectionColor={colors.accent} style={[styles.field, props.multiline && {minHeight: 96, textAlignVertical: 'top'}, props.style]} />
     {hint && <Copy small muted>{hint}</Copy>}
@@ -136,7 +136,7 @@ export function Dialog({visible,title,children,onClose,onDismiss,wide,reporting,
           <DialogContent title={title} onClose={onClose} wide={wide} drawer={drawer} avoidKeyboard={reporting} scrollBody={!reporting} bottomClearance={bottomClearance}>{children}</DialogContent>
         </View>
         {Platform.OS!=='web'&&report&&!reporting&&<View style={[StyleSheet.absoluteFill,{zIndex:2147483646,elevation:99}]}>{report.content}</View>}
-        {Platform.OS!=='web'&&!reporting&&!report&&<BugButton/>}
+        {Platform.OS!=='web'&&<BugButton/>}
       </View>
     </NativeGestureRoot>
   </Modal>;
