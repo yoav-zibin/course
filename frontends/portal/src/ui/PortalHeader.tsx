@@ -10,8 +10,8 @@ import {colors} from './components';
 import {NavigationGlyph} from './NavigationGlyph';
 
 // Two stacked tiles form a B, with a play arrow cut into the lower tile.
-function BrandMark(){
-  return <Svg width={28} height={28} viewBox="0 0 32 32" aria-hidden>
+function BrandMark({size=28}:{size?:number}){
+  return <Svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
     <Path fill="#81b82d" d="M4 6a3 3 0 0 1 3-3h12a7 7 0 0 1 7 7c0 4-3 7-7 7H4Z"/>
     <Path fill="#c6f432" fillRule="evenodd" d="M4 14h16a8 8 0 0 1 0 16H7a3 3 0 0 1-3-3Zm10 3v10l8-5Z"/>
   </Svg>;
@@ -40,13 +40,16 @@ export function ToolbarLinks({onGames,short,centered,turnStatus,clock,...actions
 }){
   const brand=<Pressable accessibilityRole="button" accessibilityLabel="BuildPlay" accessibilityHint={copyText('Back to games')}
     testID="toolbar-brand" onPress={onGames} style={({pressed})=>[s.brand,centered&&s.centerBrand,pressed&&s.pressed]}>
-    <BrandMark/>{!short&&<Text numberOfLines={1} style={s.wordmark}>BuildPlay</Text>}
+    <BrandMark size={centered?18:28}/>{!short&&<Text numberOfLines={1} style={s.wordmark}>BuildPlay</Text>}
     {centered&&<Text numberOfLines={1} style={s.brandReturn}>{copyText('Back to games')}</Text>}
   </Pressable>;
   return <View pointerEvents="box-none" style={[s.toolbar,centered&&s.wideToolbar]}>
     {centered?<View pointerEvents="box-none" style={s.toolbarCenter}>
       {brand}
-      {turnStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={1} style={s.turnStatus}>{turnStatus}</Text>}
+      {turnStatus&&(Platform.OS==='web'
+        ? <span data-testid="history-status" aria-live="polite" title={turnStatus} dir="auto"
+            style={{...s.turnStatus,lineHeight:'13px',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{turnStatus}</span>
+        : <Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={2} style={s.turnStatus}>{turnStatus}</Text>)}
     </View>:brand}
     {centered?clock:<View style={{flex:1}}/>}
     <AccountActions {...actions} compact/>
@@ -68,8 +71,8 @@ const s=StyleSheet.create({
   toolbar:{flex:1,minWidth:0,height:44,alignSelf:'flex-start',flexDirection:'row',alignItems:'center'},
   wideToolbar:{position:'absolute',left:0,right:0,top:0,justifyContent:'flex-end'},
   toolbarCenter:{position:'absolute',left:'50%',marginLeft:-170,width:340,height:44,alignItems:'center',justifyContent:'center'},
-  centerBrand:{height:26,width:'100%',justifyContent:'center'},
-  turnStatus:{fontSize:13,lineHeight:16,fontWeight:'600',color:colors.text,maxWidth:'100%',textAlign:'center'},
+  centerBrand:{height:18,width:'100%',justifyContent:'center'},
+  turnStatus:{fontSize:13,lineHeight:13,fontWeight:'600',color:colors.text,maxWidth:'100%',textAlign:'center'},
   brandReturn:{position:'absolute',right:0,maxWidth:102,fontSize:12,color:colors.text,textDecorationLine:'underline'},
   brand:{height:44,flexDirection:'row',alignItems:'center',gap:5,paddingHorizontal:4,flexShrink:1},
   description:{position:'absolute',width:1,height:1,overflow:'hidden',opacity:0},
