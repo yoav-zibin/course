@@ -6190,16 +6190,27 @@ class GamePlatform:
                 return sorted(latest, key=lambda game_id: (latest[game_id], game_id), reverse=True)
 
             historical_ids = self._plain_read(read_history)
-            with self._lock:
+
+            def merge_history() -> User | None:
                 current = load_user()
                 if current.recent_games_backfilled:
                     return current
                 if accounts != (current.id, *current.replaced_user_ids):
-                    continue
+                    return None
                 updated = replace(current, recent_games_backfilled=True,
                                   recent_game_ids=_dedupe((*current.recent_game_ids, *historical_ids)))
                 store.put_user(updated)
                 return updated
+
+            if getattr(store, "scalable", False):
+                from game_platform.query_store import retry_transaction
+
+                result = retry_transaction(store, merge_history)
+            else:
+                with self._lock:
+                    result = merge_history()
+            if result is not None:
+                return result
 
     def _backfill_previous_opponents(self, caller_id: str) -> None:
         store = self._store

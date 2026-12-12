@@ -248,7 +248,23 @@ def test_recent_game_pages_recover_match_history_and_keep_new_plays_past_the_leg
             store.add_game_version(replace(template, id=game_id))
         store.put_user(replace(store.get_user(owner), recent_game_ids=head))
         path = '/v2/users/me/recent-games'
-        first = api.ok('GET', path, as_user=owner, params={'limit': 8})
+        from google.api_core.exceptions import Aborted
+        from game_platform.tests.fake_firestore import Transaction
+
+        commit = Transaction._commit
+        attempts = 0
+
+        def contested_commit(transaction):
+            nonlocal attempts
+            if store.ref("users", owner).path in transaction._staged:
+                attempts += 1
+                if attempts == 1:
+                    raise Aborted("concurrent account update")
+            return commit(transaction)
+
+        with patch.object(Transaction, "_commit", contested_commit):
+            first = api.ok('GET', path, as_user=owner, params={'limit': 8})
+        assert attempts == 2
         assert [game['id'] for game in first['items']] == list(head)
         assert api.request('GET', path, as_user=opponent, params={'cursor': first['next_cursor']}).status_code == 400
         tail = api.ok('GET', path, as_user=owner, params={'cursor': first['next_cursor']})
