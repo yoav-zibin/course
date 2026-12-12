@@ -79,12 +79,10 @@ export function DailySeedCard() {
     return () => { current = false; };
   }, [accountId, p.baseUrl, p.network]);
 
-  // The game's cover art comes from the catalog data the portal already
-  // holds (the today payload carries the game id, not image fields). Like
-  // the catalog rows, the load is registered with the shared cover queue;
-  // the card is at the top of the catalog, so its cover counts as visible.
   const todayGame = today ? findGame(p, today.game_id) : undefined;
-  const coverUri = todayGame?.cover_url ? new URL(todayGame.cover_url, p.baseUrl).href : undefined;
+  const coverPath = today && (todayGame?.version === today.game_version && todayGame.cover_url
+    || `/games/${encodeURIComponent(today.game_id)}/versions/${today.game_version}/cover`);
+  const coverUri = coverPath ? new URL(coverPath, p.baseUrl).href : undefined;
   useEffect(() => {
     if (!covers || !coverUri) return undefined;
     const uri = coverUri;
@@ -131,9 +129,7 @@ export function DailySeedCard() {
     </Row>
     <Row style={{flexWrap: 'nowrap', gap: 12}}>
       <View style={{width: 104}}>
-        {game
-          ? <GameCover uri={coverUri} label={today.game_name} height={59}/>
-          : <View style={{height: 59, borderRadius: 8, backgroundColor: colors.raised}}/>}
+        <GameCover uri={coverUri} label={today.game_name} height={59}/>
       </View>
       <View style={{flex: 1, gap: 2}}>
         <Title small>{today.game_name}</Title>

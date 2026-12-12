@@ -1,34 +1,44 @@
 // The home page's streak badge and daily missions, and a game page's leaderboard.
 import React, {useEffect, useRef, useState} from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import {AppState, Pressable, StyleSheet, View} from 'react-native';
 import {copyText, playerText} from '../platform/i18n';
 import {getItem, setItem} from '../platform/storage';
 import {type DailyStatus, type Leaderboard, type WeeklyBoard, WELCOME_BACK_SHOWN_KEY, bonusLabel, canBuyFreeze, canRevive, missionLabel, shouldShowWelcomeBack, standing} from '../core/daily';
 import {Button, Card, Choices, Copy, Dialog, Row, Title, colors} from './components';
 import {useApp} from './context';
 
-function useAnswer<T>(path: string | null) {
+function useAnswer<T>(path: string | null, refreshInForeground = false) {
   const {p} = useApp();
   const [answer, setAnswer] = useState<{scope: string; value: T} | null>(null);
   const scope = JSON.stringify([p.baseUrl, p.account?.id, path]);
+  const requestNumber = useRef(0);
   const [version, setVersion] = useState(0);
   useEffect(() => {
     if (!path || !p.network) return;
     let current = true;
-    p.actions.request('GET', path)
-      .then((value: T) => { if (current) setAnswer({scope, value}); })
-      .catch(() => {});  // Extras stay quiet when they cannot load.
-    return () => { current = false; };
-  }, [scope, p.network, version]);
-  return {value: answer?.scope === scope ? answer.value : null, set: (value: T) => setAnswer({scope, value}),
-    reload: () => setVersion(count => count + 1)};
+    const read = () => {
+      const number = ++requestNumber.current;
+      p.actions.request('GET', path)
+        .then((value: T) => { if (current && number === requestNumber.current) setAnswer({scope, value}); })
+        .catch(() => {});
+    };
+    read();
+    if (!refreshInForeground) return () => { current = false; };
+    const timer = setInterval(() => { if (AppState.currentState === 'active') read(); }, 60000);
+    const subscription = AppState.addEventListener('change', state => { if (state === 'active') read(); });
+    return () => { current = false; clearInterval(timer); subscription.remove(); };
+  }, [scope, p.network, version, refreshInForeground]);
+  return {value: answer?.scope === scope ? answer.value : null, set: (value: T) => {
+    requestNumber.current++;
+    setAnswer({scope, value});
+  }, reload: () => setVersion(count => count + 1)};
 }
 
 /** A streak badge beside the home heading; it adds no height above the game rows,
  * which load as they near the screen. Missions open in a dialog. */
 export function DailyBadge() {
   const {p, run, navigate} = useApp();
-  const {value: daily, set, reload} = useAnswer<DailyStatus>(p.account ? '/users/me/daily' : null);
+  const {value: daily, set, reload} = useAnswer<DailyStatus>(p.account ? '/users/me/daily' : null, true);
   const [open, setOpen] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
   const welcomeChecked = useRef(false);
