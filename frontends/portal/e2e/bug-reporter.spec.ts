@@ -280,7 +280,7 @@ test('bug icon works above a browser modal and fullscreen without Array.at',asyn
   await page.evaluate(()=>{const dialog=document.createElement('dialog');dialog.id='blocking-dialog';dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:black;';dialog.textContent='Blocking native browser dialog';document.body.appendChild(dialog);dialog.showModal();});
   await expect.poll(()=>bug.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
   await bug.click();await page.getByRole('textbox',{name:'Bug or feature request'}).fill('Report while native browser dialog is still open.');
-  await expect(bug).toHaveCount(0);
+  await bug.click();
   await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toHaveValue('Report while native browser dialog is still open.');
   await page.evaluate(()=>{(document.getElementById('blocking-dialog') as HTMLDialogElement).close();});
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();

@@ -80,7 +80,7 @@ export function Button({children, icon, onPress, secondary, danger, disabled, bu
   </Pressable>;
 }
 
-export function Field({label, hint, ...props}: React.ComponentProps<typeof TextInput> & {label: string; hint?: string}) {
+export function Field({label, hint, ...props}: React.ComponentPropsWithRef<typeof TextInput> & {label: string; hint?: string}) {
   return <View style={styles.fieldGroup}><Copy small style={{fontWeight: '600'}}>{label}</Copy>
     <TextInput {...props} accessibilityLabel={playerText(label)} placeholderTextColor={colors.muted} selectionColor={colors.accent} style={[styles.field, props.multiline && {minHeight: 96, textAlignVertical: 'top'}, props.style]} />
     {hint && <Copy small muted>{hint}</Copy>}
