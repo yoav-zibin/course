@@ -11,6 +11,7 @@ export function Leaderboard() {
   const {p, openAccount} = useApp();
   const [scope, setScope] = useState<'global' | 'friends'>('global');
   const [data, setData] = useState<LeaderboardData | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -61,6 +62,15 @@ export function Leaderboard() {
       ]}
       onChange={value => setScope(value)}
     />
+    <Copy small muted>{copyText('Most wins rank first. Fewer losses break a tie.')}</Copy>
+    <Button compact secondary expanded={showDetails} onPress={() => setShowDetails(value => !value)}>
+      {copyText('How the leaderboard works')}
+    </Button>
+    {showDetails && <Card style={s.note}>
+      <Copy>{copyText('Wins, losses and draws count across all games when a multiplayer match finishes normally with at least two different human accounts.')}</Copy>
+      <Copy>{copyText('Tokens earned are rewards credited for wins, daily challenges (including the streak challenge) and pass tiers. They do not affect rank.')}</Copy>
+      <Copy>{copyText('Global shows up to 100 players. Friends filters that list to you, your friends, past opponents and players connected by an invitation. Reopen the board or switch tabs to see the latest totals.')}</Copy>
+    </Card>}
     {scope === 'friends' && !p.account
       ? <Card style={s.note}>
           <Copy muted>{copyText('Sign in to see the friends leaderboard.')}</Copy>

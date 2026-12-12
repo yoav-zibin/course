@@ -1,4 +1,49 @@
 {
+  "Most wins rank first. Fewer losses break a tie.": {
+    "es": "Gana el puesto más alto quien suma más victorias. En caso de empate, cuentan las derrotas: cuantas menos, mejor.",
+    "fr": "Le nombre de victoires détermine le rang. En cas d’égalité, le joueur qui a le moins de défaites passe devant.",
+    "de": "Die meisten Siege führen. Bei Gleichstand entscheiden die wenigsten Niederlagen.",
+    "pt": "Quem tem mais vitórias fica à frente. Em caso de empate, leva vantagem quem tem menos derrotas.",
+    "zh": "胜场越多，排名越高。胜场相同时，负场较少者排在前面。",
+    "hi": "सबसे ज़्यादा जीत वाला खिलाड़ी पहले आता है। जीत बराबर होने पर कम हार वाला आगे रहता है।",
+    "ar": "يتصدر من حقق أكبر عدد من الانتصارات. وعند التعادل يتقدم من خسر مرات أقل."
+  },
+  "How the leaderboard works": {
+    "es": "Cómo funciona la clasificación",
+    "fr": "Comment fonctionne le classement",
+    "de": "So funktioniert die Rangliste",
+    "pt": "Como funciona a classificação",
+    "zh": "排行榜说明",
+    "hi": "रैंकिंग कैसे तय होती है",
+    "ar": "كيف يعمل الترتيب"
+  },
+  "Wins, losses and draws count across all games when a multiplayer match finishes normally with at least two different human accounts.": {
+    "es": "Las victorias, derrotas y empates se suman en todos los juegos cuando una partida multijugador termina normalmente con al menos dos cuentas de personas distintas.",
+    "fr": "Les victoires, défaites et matchs nuls se cumulent tous jeux confondus lorsqu’une partie multijoueur se termine normalement avec au moins deux comptes de joueurs distincts.",
+    "de": "Siege, Niederlagen und Unentschieden zählen spielübergreifend, sobald eine Mehrspielerpartie mit mindestens zwei verschiedenen menschlichen Konten regulär endet.",
+    "pt": "Vitórias, derrotas e empates são somados em todos os jogos quando uma partida multijogador termina normalmente com pelo menos duas contas de pessoas diferentes.",
+    "zh": "所有游戏的胜、负、平局均累计统计，只计入至少有两个不同真人账号参与且正常结束的多人对局。",
+    "hi": "सभी खेलों की जीत, हार और ड्रॉ गिने जाते हैं जब कम से कम दो अलग-अलग खिलाड़ियों के खातों वाला मल्टीप्लेयर मैच सामान्य रूप से खत्म होता है।",
+    "ar": "تُجمع الانتصارات والخسائر والتعادلات عبر كل الألعاب عند انتهاء مباراة متعددة اللاعبين بصورة طبيعية بمشاركة حسابين بشريين مختلفين على الأقل."
+  },
+  "Tokens earned are rewards credited for wins, daily challenges (including the streak challenge) and pass tiers. They do not affect rank.": {
+    "es": "Las fichas ganadas son recompensas abonadas por victorias, desafíos diarios (incluido el de racha) y niveles del pase. No afectan al puesto.",
+    "fr": "Les jetons gagnés proviennent des victoires, des défis quotidiens (dont le défi de série) et des paliers du pass. Ils ne changent pas le rang.",
+    "de": "Verdiente Token stammen aus Siegen, täglichen Herausforderungen (einschließlich der Serien-Herausforderung) und Pass-Stufen. Sie beeinflussen den Rang nicht.",
+    "pt": "As fichas ganhas são recompensas creditadas por vitórias, desafios diários (incluindo o de sequência) e níveis do passe. Elas não afetam a posição.",
+    "zh": "所获代币包括胜利、每日挑战（含连续挑战）及通行证等级发放的奖励，不影响排名。",
+    "hi": "जीत, दैनिक चुनौतियों (स्ट्रीक चुनौती सहित) और पास के स्तरों से मिले टोकन यहाँ दिखते हैं। इनसे रैंक नहीं बदलती।",
+    "ar": "تشمل الرموز المكتسبة مكافآت الفوز والتحديات اليومية (بما فيها تحدي السلسلة) ومستويات التذكرة. ولا تؤثر في الترتيب."
+  },
+  "Global shows up to 100 players. Friends filters that list to you, your friends, past opponents and players connected by an invitation. Reopen the board or switch tabs to see the latest totals.": {
+    "es": "Global muestra hasta 100 jugadores. Amigos filtra esa lista para mostrarte a ti, tus amigos, rivales anteriores y jugadores vinculados por invitación. Vuelve a abrir la clasificación o cambia de pestaña para ver los totales actualizados.",
+    "fr": "Le classement mondial affiche jusqu’à 100 joueurs. L’onglet Amis y sélectionne votre compte, vos amis, vos anciens adversaires et les joueurs liés par invitation. Rouvrez le classement ou changez d’onglet pour actualiser les totaux.",
+    "de": "Global zeigt bis zu 100 Spieler. Freunde filtert diese Liste nach dir, deinen Freunden, früheren Gegnern und über Einladungen verbundenen Spielern. Öffne die Rangliste erneut oder wechsle den Tab, um die aktuellen Zahlen zu sehen.",
+    "pt": "Global mostra até 100 jogadores. Amigos filtra essa lista para mostrar você, seus amigos, adversários anteriores e jogadores vinculados por convite. Reabra a classificação ou mude de aba para atualizar os totais.",
+    "zh": "全球榜最多显示 100 位玩家。好友榜从中筛选出你、好友、曾经的对手和与你有邀请关系的玩家。重新打开排行榜或切换标签页可查看最新统计。",
+    "hi": "ग्लोबल सूची में अधिकतम 100 खिलाड़ी दिखते हैं। दोस्त टैब इसी सूची में से आपको, आपके दोस्तों, पुराने प्रतिद्वंद्वियों और निमंत्रण से जुड़े खिलाड़ियों को दिखाता है। ताज़ा आँकड़े देखने के लिए बोर्ड दोबारा खोलें या टैब बदलें।",
+    "ar": "يعرض الترتيب العالمي ما يصل إلى 100 لاعب. وتعرض علامة الأصدقاء من هذه القائمة حسابك وأصدقاءك وخصومك السابقين واللاعبين المرتبطين بك بدعوة. أعد فتح الترتيب أو بدّل علامة التبويب للاطلاع على أحدث الأرقام."
+  },
   "Daily Seed": {
     "es": "Desafío diario",
     "fr": "Défi du jour",
