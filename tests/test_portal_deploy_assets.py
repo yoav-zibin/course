@@ -36,3 +36,18 @@ def test_portal_deploy_keeps_only_previous_hashed_entry_scripts(tmp_path):
     assert not (next_app / "index.js").exists()
     assert (next_app / shared_entry).stat().st_ino == current_before
     assert json.loads((next_app / "entry.json").read_text()) == next_manifest
+
+    same_app = tmp_path / "unchanged-web-build"
+    add(same_app, next_entry, "Rebuilt current entry")
+    add(same_app, shared_entry, "Shared entry")
+    add(same_app, "entry.json", json.dumps(next_manifest))
+    retain_entry_scripts(next_app, same_app)
+    assert (same_app / old_entry).read_text() == "Previous entry"
+
+    newer_app = tmp_path / "newer-web-build"
+    newer_entry = f"{bundle}/index-{'e' * 32}.js"
+    add(newer_app, newer_entry, "New generation")
+    add(newer_app, "entry.json", json.dumps({"scripts": [f"/static/app/{newer_entry}"]}))
+    retain_entry_scripts(same_app, newer_app)
+    assert (newer_app / next_entry).read_text() == "Rebuilt current entry"
+    assert not (newer_app / old_entry).exists()

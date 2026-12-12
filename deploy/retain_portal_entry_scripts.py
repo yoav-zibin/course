@@ -10,17 +10,28 @@ ENTRY_PREFIX = "/static/app/"
 HASHED_SCRIPT = re.compile(r"_expo/static/js/web/[a-zA-Z0-9_.-]+-[a-f0-9]{16,64}\.js")
 
 
-def retain_entry_scripts(active_app: Path, next_app: Path) -> None:
-    manifest = active_app / "entry.json"
+def entry_scripts(manifest: Path) -> list[str]:
     if not manifest.is_file():
-        return
+        return []
+    return [
+        url for url in json.loads(manifest.read_text())["scripts"]
+        if url.startswith(ENTRY_PREFIX) and HASHED_SCRIPT.fullmatch(url.removeprefix(ENTRY_PREFIX))
+    ]
 
-    # Use only the original entry manifest. Files retained from older deployments
-    # are not listed there, so they cannot accumulate across later rollouts.
-    for url in json.loads(manifest.read_text())["scripts"]:
-        relative = url.removeprefix(ENTRY_PREFIX)
-        if not url.startswith(ENTRY_PREFIX) or not HASHED_SCRIPT.fullmatch(relative):
+
+def retain_entry_scripts(active_app: Path, next_app: Path) -> None:
+    current = entry_scripts(next_app / "entry.json")
+    previous = entry_scripts(active_app / "entry.json")
+    if set(previous) == set(current):
+        # Backend-only deployments can produce the same web build. Keep its
+        # previous distinct generation across those deployments too.
+        previous = entry_scripts(active_app / "previous-entry.json")
+
+    retained = []
+    for url in previous:
+        if url in current:
             continue
+        relative = url.removeprefix(ENTRY_PREFIX)
         source = active_app / relative
         if source.is_symlink() or not source.is_file():
             continue
@@ -29,8 +40,9 @@ def retain_entry_scripts(active_app: Path, next_app: Path) -> None:
         try:
             os.link(source, target, follow_symlinks=False)
         except FileExistsError:
-            # An unchanged entry script already ships in the new artifact.
             pass
+        retained.append(url)
+    (next_app / "previous-entry.json").write_text(json.dumps({"scripts": retained}))
 
 
 if __name__ == "__main__":
