@@ -61,3 +61,13 @@ def test_no_verified_closure_without_commit_or_email(worker):
         worker.checked_result(result, "player@example.org")
     with pytest.raises(ValueError, match="commit"):
         worker.checked_result(result, None)
+
+
+def test_substantial_changes_require_owner_approval(worker):
+    result = {"scope": "substantial", "state": "verified", "commit": "a" * 40, "changes_summary": "Changed behavior"}
+    policy = {"authorization_required": True, "explicitly_authorized": False,
+              "authorization_pending": False, "authorization_declined": False}
+    with pytest.raises(ValueError, match="owner decision"):
+        worker.verify_authority(result, policy)
+    worker.verify_authority({**result, "state": "pending_owner", "changes_summary": "", "commit": ""}, policy)
+    worker.verify_authority({**result, "scope": "routine"}, policy)

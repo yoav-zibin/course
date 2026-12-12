@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Dispatch feedback, persist structured decisions, deliver mail, and audit handling."""
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import hashlib
@@ -8,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import tempfile
 import threading
 import time
@@ -35,6 +37,7 @@ def retry_loop(name, action, pause=5):
 def reconcile(state, config, api):
     auth = review.authorizations(state, config)
     checkpoints = review.review_checkpoints(state, config)
+    agent.git(config["repository_path"], "fetch", "--quiet", "origin", "main")
     live = review.live_web_revision(api)
     for status in ("open", "handling", "escalated"):
         for page in api.pages(status=status):
@@ -138,6 +141,40 @@ def checked_result(result, address):
     return result
 
 
+def verify_authority(result, policy):
+    if result["scope"] not in ("routine", "substantial", "student_concern", "no_change"):
+        raise ValueError("Unknown change scope")
+    if result["scope"] == "no_change" and result["commit"] and result["state"] != "verified":
+        raise ValueError("Unexpected implementation commit")
+    approval_needed = (policy["authorization_declined"] or policy["authorization_pending"]
+                       or (result["scope"] == "student_concern" and not policy["explicitly_authorized"])
+                       or (result["scope"] == "substantial" and policy["authorization_required"]))
+    if approval_needed and result["scope"] != "no_change" and (
+            result["changes_summary"].strip() or result["commit"] or result["state"] in ("closed", "verified")):
+        raise ValueError("Implementation requires an owner decision")
+
+
+def save_proof(state, directory, run):
+    # A fixed regular file prevents an agent-supplied path from becoming an attachment.
+    path = directory / "public-fix.png"
+    if not path.exists():
+        return False
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            return False
+        data = stream.read(5_000_001)
+    if len(data) > 5_000_000 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return False
+    proofs = state / "feedback-proofs"
+    proofs.mkdir(mode=0o700, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=proofs, delete=False) as out:
+        out.write(data)
+        out.flush()
+        os.fsync(out.fileno())
+    Path(out.name).replace(proofs / (run + ".png"))
+    return True
+
+
 def finish(state, job, delivery=None):
     with queue.database(state) as db:
         db.execute("UPDATE jobs SET finished=?, error=NULL, delivery=?, delivered=? WHERE seq=?",
@@ -193,6 +230,7 @@ def investigate(state, config, job, row, evidence, api):
                   "If screenshot is present, decode and inspect it locally. Write only the requested result. "
                   "For pending_owner keep next_steps within 500 characters. Do not change reports or send mail.")
         result = checked_result(agent.invoke(repo, prompt, agent.REPORT), address)
+        verify_authority(result, policy)
         if result["commit"]:
             agent.git(repo, "fetch", "origin", "main")
             if not review.includes_revision({"repository_path": str(repo)}, result["commit"], "origin/main"):
@@ -201,6 +239,9 @@ def investigate(state, config, job, row, evidence, api):
                 {"repository_path": str(repo)}, result["commit"], review.live_web_revision(api)):
             result.update(state="pending_verification", email="",
                           next_steps="Verify the published change on the live website.")
+        if result["state"] == "verified" and address and not save_proof(state, repo.parent, job["run"]):
+            result.update(state="pending_verification", email="",
+                          next_steps="Capture the shareable production screenshot for the release email.")
     return {"result": result, "expected": row["updated_at"], "status": row["status"],
             "user": row.get("reporter_user_id"), "address": address, "authorization": row.get("authorization"),
             "submitted": row.get("text"), "trusted": policy["preauthorized"]}
@@ -323,6 +364,9 @@ def send_outbox(state, config):
                               "pending": "In progress", "pending_verification": "Awaiting verification"}
                     text, html, files = report_digest.section(row, address, labels[delivery["state"]],
                                                               delivery["text"], "Your BuildPlay report")
+                    if delivery["state"] == "verified":
+                        proof = (state / "feedback-proofs" / (job["run"] + ".png")).read_bytes()
+                        files.append({"filename": "verified-fix.png", "content": base64.b64encode(proof).decode()})
                     payload = {"from": "BuildPlay <" + reporter_mail.SENDER + ">", "to": [address],
                                "reply_to": reporter_mail.SENDER, "subject": "BuildPlay report " + row["id"],
                                "text": text, "html": html, "attachments": files}
