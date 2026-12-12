@@ -252,6 +252,11 @@ test('captures before opening, sends real screenshot with recent diagnostics, an
   await expect(page.getByTestId('game-stage')).toBeVisible();await expect(page.getByTestId('drawer-items')).toHaveCount(0);await expect(bug).toBeVisible();
   const menu=page.getByTestId('match-menu-button');await menu.click();await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible();await menu.click();
   await page.evaluate(()=>{const pane=document.createElement('div');pane.id='scroll-screenshot-proof';pane.style.cssText='position:fixed;left:60px;top:100px;width:100px;height:80px;overflow:auto;z-index:2147483646';pane.innerHTML='<div style="height:1000px;background:black"></div><div style="height:80px;background:rgb(255,0,255)"></div>';document.body.appendChild(pane);pane.scrollTop=1000;});
+  const menuSample=await menu.evaluate(node=>{
+    node.style.backgroundColor='#00f7fb';
+    const box=node.getBoundingClientRect();
+    return {x:box.left+8,y:box.top+8};
+  });
   await page.evaluate(()=>console.error('Visible diagnostic marker password=do-not-copy'));
   const capture=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports');
   await bug.click();await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toBeVisible();
@@ -259,6 +264,18 @@ test('captures before opening, sends real screenshot with recent diagnostics, an
   const uri=await image.getAttribute('src');expect(uri).toMatch(/^data:image\/jpeg;base64,/);expect(uri!.length).toBeLessThanOrEqual(500000);
   const pixels=await image.evaluate(async node=>{const image=node as HTMLImageElement;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const c=canvas.getContext('2d')!;c.drawImage(image,0,0);const data=c.getImageData(0,0,canvas.width,canvas.height).data;const colors=new Set<string>();for(let i=0;i<data.length;i+=400)colors.add(`${data[i]},${data[i+1]},${data[i+2]}`);return {width:canvas.width,height:canvas.height,colors:colors.size,sample:Array.from(c.getImageData(90,130,1,1).data)};});
   expect(pixels.width).toBeGreaterThan(300);expect(pixels.height).toBeGreaterThan(200);expect(pixels.colors).toBeGreaterThan(10);expect(pixels.sample[0]).toBeGreaterThan(235);expect(pixels.sample[1]).toBeLessThan(20);expect(pixels.sample[2]).toBeGreaterThan(235);
+  const toolbarColor=await image.evaluate((node,point)=>{
+    const shot=node as HTMLImageElement;
+    const canvas=document.createElement('canvas');
+    canvas.width=shot.naturalWidth;canvas.height=shot.naturalHeight;
+    const context=canvas.getContext('2d')!;
+    context.drawImage(shot,0,0);
+    const scale=canvas.width/window.innerWidth;
+    return Array.from(context.getImageData(Math.floor(point.x*scale),Math.floor(point.y*scale),1,1).data);
+  },menuSample);
+  expect(toolbarColor[0]).toBeLessThan(30);
+  expect(toolbarColor[1]).toBeGreaterThan(220);
+  expect(toolbarColor[2]).toBeGreaterThan(220);
   await page.evaluate(()=>document.getElementById('scroll-screenshot-proof')?.remove());
   await page.getByRole('textbox',{name:'Bug or feature request'}).fill('The game board needs a clearer turn marker.');await page.getByRole('button',{name:'Send report',exact:true}).click();
   const submitted=(await capture).postDataJSON();expect(submitted.screenshot).toBe(uri);expect(submitted.diagnostics.context.matchId).toBeTruthy();expect(submitted.diagnostics.pages.some((row:any)=>row.page.matchMenuOpen)).toBe(true);expect(submitted.diagnostics.apiCalls.length).toBeGreaterThan(0);

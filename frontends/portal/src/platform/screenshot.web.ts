@@ -18,6 +18,10 @@ export async function captureBugScreenshot():Promise<string> {
     });
   } finally {for(const {node} of scrolls)node.removeAttribute('data-bug-scroll-id');}
   const documentCopy=new DOMParser().parseFromString(decodeURIComponent(svg.slice(svg.indexOf(',')+1)),'image/svg+xml');
+  // The live toolbar is an open top-layer popover. Its cloned popover starts
+  // closed, so render it as the same fixed overlay in the captured document.
+  const toolbar=documentCopy.querySelector<HTMLElement>('[data-portal-toolbar-host]');
+  if(toolbar){toolbar.removeAttribute('popover');toolbar.style.display='block';}
   for(const {id,top,left} of scrolls) {
     const container=documentCopy.querySelector(`[data-bug-scroll-id="${id}"]`);if(!container)continue;
     // Translating children preserves flex layout and clipping without changing
