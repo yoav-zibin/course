@@ -142,3 +142,41 @@ def test_confirmation_finishes_reply_without_reclosing_report(worker, tmp_path, 
     with worker.queue.database(tmp_path) as db:
         finished = db.execute("SELECT finished,delivery FROM jobs").fetchone()
         assert finished["finished"] and finished["delivery"] is None
+
+
+def test_only_questions_and_final_outcomes_reach_the_reporter(worker, tmp_path, monkeypatch):
+    identifier = "b" * 32
+    revision = "c" * 40
+    api = Mock()
+    monkeypatch.setattr(worker.review, "BugAPI", lambda *_: api)
+    monkeypatch.setattr(worker.review, "complete_authorization", lambda *_: None)
+    for index, (outcome, status, email) in enumerate([
+        ("pending", "open", "We are investigating."),
+        ("pending_verification", "handling", "The patch is on TestFlight."),
+        ("verified", "handling", "We fixed the leaderboard and verified the live website."),
+        ("verified", "handled", "We checked the same release again."),
+    ]):
+        with worker.queue.database(tmp_path) as db:
+            worker.queue.enqueue(db, identifier, str(index), "audit" if index == 3 else "followup")
+            job = db.execute("SELECT * FROM jobs WHERE event=?", (str(index),)).fetchone()
+            result = {"state": outcome, "email": email, "commit": revision if index else "",
+                      "next_steps": "Check the live website." if index < 2 else "",
+                      "investigation": "Checked the leaderboard.", "score": 4,
+                      "rationale": "Clearer scoring.", "changes_summary": "Explained scoring."}
+            saved = {"result": result, "status": status, "expected": str(index),
+                     "user": "user", "address": "player@example.org"}
+            db.execute("UPDATE jobs SET prepared=? WHERE seq=?", (json.dumps(saved), job["seq"]))
+            job = db.execute("SELECT * FROM jobs WHERE seq=?", (job["seq"],)).fetchone()
+        api.get.return_value = {"id": identifier, "updated_at": str(index)}
+        api.request.return_value = {"id": identifier, "feedback_run": job["run"], "updated_at": str(index + 1)}
+        worker.process(tmp_path, {"reporter_mail": True}, job)
+        resolution = api.request.call_args.kwargs["body"]["resolution"]
+        assert result["investigation"] in resolution
+        assert (email in resolution) == (index == 2)
+
+    with worker.queue.database(tmp_path) as db:
+        deliveries = [json.loads(r[0]) for r in db.execute("SELECT delivery FROM jobs WHERE delivery IS NOT NULL")]
+        assert [d["state"] for d in deliveries] == ["verified"]
+        assert db.execute("SELECT count(*) FROM jobs WHERE event LIKE 'follow:%'").fetchone()[0] == 2
+    question = {"result": {"state": "pending_user", "email": "Which browser shows the issue?"}}
+    assert worker.reporter_message(tmp_path, job, question) == question["result"]["email"]

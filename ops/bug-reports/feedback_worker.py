@@ -25,6 +25,9 @@ import reporter_mail
 import review
 
 
+REPORTER_MAIL_STATES = {"pending_user", "closed", "verified"}
+
+
 def retry_loop(name, action, pause=5):
     while True:
         try:
@@ -147,6 +150,8 @@ def checked_result(result, address, *, handled_reply=False):
         raise ValueError("Reporter message is required")
     if stage == "pending_owner" and not 5 <= len(result["next_steps"].strip()) <= 500:
         raise ValueError("Owner decision needs a concise question")
+    if stage == "closed" and result["commit"]:
+        raise ValueError("A published fix requires live verification before closure")
     if result["commit"] or stage in ("pending_verification", "verified"):
         if not re.fullmatch(r"[a-f0-9]{40}", result["commit"]):
             raise ValueError("Expected a published commit")
@@ -264,6 +269,24 @@ def investigate(state, config, job, row, evidence, api):
             "submitted": row.get("text"), "trusted": policy["preauthorized"]}
 
 
+def reporter_message(state, job, saved):
+    result = saved["result"]
+    if result["state"] not in REPORTER_MAIL_STATES:
+        return ""
+    if result["state"] == "verified" and saved["status"] == "handled" and job["source"] != "reply":
+        # An audit can revisit a completed fix after its final email was queued.
+        with queue.database(state) as db:
+            previous = db.execute("""SELECT 1 FROM jobs WHERE report=? AND run!=?
+                AND coalesce(error,'') != 'mail: terminal delivery failure'
+                AND json_extract(delivery,'$.state')='verified'
+                AND json_extract(delivery,'$.address')=? AND json_extract(delivery,'$.user') IS ?
+                AND json_extract(prepared,'$.result.commit')=? LIMIT 1""",
+                (job["report"], job["run"], saved["address"], saved["user"], result["commit"])).fetchone()
+        if previous:
+            return ""
+    return result.get("email", "")
+
+
 def process(state, config, job):
     with queue.database(state) as db:
         log_event(db, job["seq"], "review started")
@@ -283,6 +306,7 @@ def process(state, config, job):
             db.execute("UPDATE jobs SET prepared=? WHERE seq=?", (json.dumps(saved), job["seq"]))
     result = saved["result"]
     stage = result["state"]
+    reporter_text = reporter_message(state, job, saved)
     if row.get("feedback_run") != job["run"]:
         current = api.get(job["report"])
         if current["updated_at"] != saved["expected"]:
@@ -297,8 +321,8 @@ def process(state, config, job):
             finish(state, job)
             return
         notes = (f"Investigation\n{result['investigation']}\n\nNext steps\n{result['next_steps'] or 'None'}")
-        if result["email"]:
-            notes += "\n\nReporter message\n" + result["email"]
+        if reporter_text:
+            notes += "\n\nReporter message\n" + reporter_text
         change = {"expected_updated_at": saved["expected"], "expected_status": saved["status"],
                   "status": agent.STATES[stage], "resolution": notes, "changes_summary": result["changes_summary"],
                   "commit": result["commit"] or None, "rollout_verified": stage == "verified",
@@ -317,8 +341,8 @@ def process(state, config, job):
         delivery = {"kind": "owner", "text": result["next_steps"]}
     elif stage in ("closed", "verified"):
         review.complete_authorization(state, config, row["id"])
-    if delivery is None and config.get("reporter_mail") and saved["address"] and result["email"]:
-        delivery = {"kind": "reporter", "text": result["email"], "address": saved["address"],
+    if delivery is None and config.get("reporter_mail") and saved["address"] and reporter_text:
+        delivery = {"kind": "reporter", "text": reporter_text, "address": saved["address"],
                     "user": saved["user"], "state": stage, "parent": evidence.get("parent"),
                     "anchor": evidence.get("anchor")}
     if stage in ("pending", "pending_verification"):
@@ -399,6 +423,14 @@ def send_outbox(state, config):
             continue
         try:
             delivery = json.loads(job["delivery"])
+            if (delivery["kind"] == "reporter" and delivery["state"] not in REPORTER_MAIL_STATES
+                    and not (state / "feedback-mail" / (job["run"] + ".json")).exists()):
+                # Retire progress mail from older workers. Reconcile any send already in flight.
+                with queue.database(state) as db:
+                    db.execute("UPDATE jobs SET delivery=NULL,delivered=?,error=NULL WHERE seq=?",
+                               (time.time(), job["seq"]))
+                    log_event(db, job["seq"], "progress email suppressed")
+                continue
             row = api.get(job["report"])
             if delivery["kind"].startswith("owner"):
                 owner_message(state, config, row, delivery, job)
@@ -419,8 +451,11 @@ def send_outbox(state, config):
                     review.save_json(path, record)
                 approval_mail.send_once(path, record, config)
                 current = api.get(row["id"])
-                if current.get("feedback_run") == job["run"] and current.get("mail_stage") == "release":
-                    api.request("/admin/bug-reports/" + row["id"] + "/mail/release", method="POST")
+                if delivery["state"] == "verified" and current.get("mail_stage") == "release":
+                    # An audit may have refreshed the report while this release email was in flight.
+                    commit = json.loads(job["prepared"])["result"]["commit"]
+                    if current.get("feedback_state") == "verified" and current.get("commit") == commit:
+                        api.request("/admin/bug-reports/" + row["id"] + "/mail/release", method="POST")
             with queue.database(state) as db:
                 db.execute("UPDATE jobs SET delivered=?,error=NULL WHERE seq=?", (time.time(), job["seq"]))
                 log_event(db, job["seq"], "mail completed")
