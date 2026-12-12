@@ -124,5 +124,20 @@
     "id": "a389a6e9-c04e-4ec3-a41a-4a7876108bb7",
     "version": 8,
     "patch": "zendo-v8-report.patch"
+  },
+  {
+    "id": "eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9",
+    "version": 17,
+    "patch": "catan-v17-camera-controls.patch"
+  },
+  {
+    "id": "c5ef8730-9876-4874-8a4d-0cf4065d5a9c",
+    "version": 8,
+    "patch": "hearts-v8-camera-controls.patch"
+  },
+  {
+    "id": "c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e",
+    "version": 13,
+    "patch": "allfives-v13-open-ends.patch"
   }
 ]
