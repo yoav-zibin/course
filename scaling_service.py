@@ -714,6 +714,10 @@ class ScalablePlatform(GamePlatform):
         create = super().create_user
         return self._retry_transaction(lambda: create(**kwargs))
 
+    def login_with_linked_account(self, **kwargs) -> tuple[User, str | None]:
+        login = super().login_with_linked_account
+        return self._retry_transaction(lambda: login(**kwargs))
+
     def authenticate(self, *, user_id: str | None, password: str | None) -> User:
         authenticate = super().authenticate
         if user_id is None or password is None:

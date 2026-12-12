@@ -353,6 +353,46 @@ def test_oauth_link_preserves_verified_account(monkeypatch, already_registered, 
     assert api.request("POST", path + "/complete", as_user=owner, json=proof).status_code == 400
 
 
+def test_github_link_retries_aborted_commit_with_one_ticket(monkeypatch):
+    from google.api_core.exceptions import Aborted
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.fake_firestore import Transaction, query_store
+
+    store = query_store("github_link_contention")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.client.app.state.platform = platform
+    try:
+        owner = api.new_user("Original player")
+        states = api.client.app.state.oauth_state_store
+        state = states.issue("github", "", None, link_user_id=owner)
+        ticket = states.verified_link(states.consume(state, "github"),
+                                      oauth_providers.ProviderProfile(identifier="777", display_name="Player"))
+        commit = Transaction._commit
+        user_path = store.ref("users", owner).path
+        attempts = 0
+
+        def commit_with_contention(transaction):
+            nonlocal attempts
+            if user_path in transaction._staged:
+                attempts += 1
+                if attempts == 1:
+                    raise Aborted("concurrent account update")
+            return commit(transaction)
+
+        monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+        path = "/auth/oauth/github/link/complete"
+        auth = api.ok("POST", path, as_user=owner, json={"ticket": ticket})
+        assert auth["user_id"] == owner
+        assert [account["kind"] for account in auth["linked_accounts"]] == ["github"]
+        assert attempts == 2
+        assert api.request("POST", path, as_user=owner, json={"ticket": ticket}).status_code == 400
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
+
+
 @pytest.mark.parametrize(("origin", "destination"), [
     ("https://www.buildplay.fun", "www.buildplay.fun"),
     ("https://elsewhere.example", ""),
