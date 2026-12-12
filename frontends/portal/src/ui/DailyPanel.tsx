@@ -46,18 +46,18 @@ export function DailyPanel() {
     content = <Copy muted>{copyText('Loading…')}</Copy>;
   } else {
     content = <>
-      <Row>
+      <Row style={s.summaryRow}>
         <Copy small muted>{copyText('{tokens} tokens', {tokens: panel.token_balance})}</Copy>
+        <Copy small muted>{panel.daily_grant.can_claim
+          ? copyText('Daily grant ready: {amount} tokens', {amount: panel.daily_grant.amount})
+          : copyText('Daily grant of {amount} tokens is not available right now', {amount: panel.daily_grant.amount})}</Copy>
       </Row>
-      <Copy small muted>{panel.daily_grant.can_claim
-        ? copyText('Daily grant ready: {amount} tokens', {amount: panel.daily_grant.amount})
-        : copyText('Daily grant of {amount} tokens is not available right now', {amount: panel.daily_grant.amount})}</Copy>
       <View style={s.challenges}>
-        {panel.challenges.map(challenge => <View key={challenge.id} style={s.challenge}>
+        {panel.challenges.map(challenge => <Row key={challenge.id} style={s.challenge}>
           <Copy small style={{fontWeight: '600'}}>{challenge.name}</Copy>
           <Copy small muted>{copyText('{progress} of {target}', {progress: challenge.progress, target: challenge.target})}</Copy>
           <Copy small muted>{challenge.completed ? copyText('Completed') : copyText('{reward} tokens', {reward: challenge.reward})}</Copy>
-        </View>)}
+        </Row>)}
       </View>
     </>;
   }
@@ -76,6 +76,7 @@ export function DailyPanel() {
 
 const s = StyleSheet.create({
   panel: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 12, gap: 6},
-  challenges: {flexDirection: 'row', flexWrap: 'wrap', gap: 10},
-  challenge: {flexBasis: 150, flexGrow: 1, gap: 2},
+  summaryRow: {rowGap: 2},
+  challenges: {flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4},
+  challenge: {flexBasis: 235, flexGrow: 1, rowGap: 2},
 });
