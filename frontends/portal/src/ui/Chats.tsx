@@ -190,7 +190,7 @@ function Thread({shared,removeShared,revealSharedDraft,endedCalls,room,me,scope,
   const {p,run,openMatch,notify,callGame}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
   const {height:windowHeight}=useWindowDimensions();
-  const transcript=useRef<ScrollView>(null),viewport=useRef<View>(null);
+  const transcript=useRef<React.ComponentRef<typeof ScrollView>>(null),viewport=useRef<React.ComponentRef<typeof View>>(null);
   const scroll=useRef({nearBottom:true,y:0,height:0,first:''});
   const sharedDraftRevealed=useRef(false);
   const sharedDraftFrame=useRef<number|null>(null);
