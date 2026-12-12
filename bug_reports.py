@@ -85,7 +85,7 @@ class FeedbackReview(BaseModel):
     model_config = ConfigDict(extra="forbid")
     run: uuid.UUID
     state: Literal["pending", "pending_user", "pending_owner", "pending_verification", "closed", "verified"]
-    score: Annotated[int, Field(strict=True, ge=0, le=10)]
+    score: Annotated[int, Field(strict=True, ge=0, le=10)] | None
     rationale: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
 

@@ -1,0 +1,80 @@
+"""Run one ephemeral Astra session in a disposable checkout and a bounded cgroup."""
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import uuid
+
+ROOT = Path(__file__).resolve().parent
+MODEL = "gpt-6.2-astra"
+POLICY = "ops/bug-reports/report-instructions.md"
+URL = "https://github.com/yoav-zibin/course/blob/main/" + POLICY
+
+
+def schema(properties):
+    return {"type": "object", "properties": properties, "required": list(properties),
+            "additionalProperties": False}
+
+
+STATES = {"pending": "handling", "pending_user": "open", "pending_owner": "escalated",
+          "pending_verification": "handling", "closed": "handled", "verified": "handled"}
+STRING = {"type": "string"}
+REPORT = schema({"state": {"type": "string", "enum": list(STATES)}, "investigation": STRING,
+                 "next_steps": STRING, "changes_summary": STRING, "score": {"type": ["integer", "null"]},
+                 "rationale": STRING, "commit": STRING, "email": STRING})
+AUDIT = schema({"findings": STRING, "changes": STRING, "revisit_runs": {"type": "array", "items": STRING}})
+DECISION = schema({"decision": {"type": "string", "enum": ["approved", "declined", "unclear"]},
+                   "reason": STRING})
+
+
+def git(directory, *args):
+    return subprocess.run(["git", "-C", str(directory), *args], check=True, capture_output=True,
+                          timeout=90, text=True).stdout.strip()
+
+
+@contextmanager
+def checkout(config, state):
+    # Each checkout owns its HEAD/index/refs, even when two fixes land together.
+    with tempfile.TemporaryDirectory(prefix="session-", dir=state) as temporary:
+        directory = Path(temporary)
+        repo = directory / "course"
+        source = config["repository_path"]
+        git(directory, "clone", "--quiet", "--local", "--no-checkout", source, str(repo))
+        git(repo, "remote", "set-url", "origin", git(source, "remote", "get-url", "origin"))
+        git(repo, "fetch", "--quiet", "origin", "main")
+        git(repo, "checkout", "--quiet", "--detach", "FETCH_HEAD")
+        git(repo, "config", "user.name", "BuildPlay feedback")
+        git(repo, "config", "user.email", "codex@users.noreply.github.com")
+        yield repo
+
+
+def invoke(repo, prompt, contract):
+    directory = repo.parent
+    output = directory / "answer.json"
+    spec = directory / "schema.json"
+    spec.write_text(json.dumps(contract))
+    unit = "buildplay-feedback-" + uuid.uuid4().hex
+    args = ["systemd-run", "--user", "--quiet", "--pipe", "--wait", "--collect", "--unit", unit,
+            "--slice=buildplay-feedback.slice", "-p", "MemoryMax=1200M", "-p", "MemorySwapMax=0",
+            "-p", "CPUQuota=75%", "-p", "TasksMax=128", "-p", "Nice=10", "-p", "UMask=0077",
+            "-p", "RuntimeMaxSec=600", "-p", "TimeoutStopSec=3", "-p", "KillMode=control-group",
+            "--working-directory", str(repo), "codex", "exec", "--ephemeral",
+            "--dangerously-bypass-approvals-and-sandbox", "--model", MODEL,
+            "-c", 'model_reasoning_effort="medium"', "--output-schema", str(spec),
+            "-o", str(output), "-"]
+    try:
+        with (directory / "agent.log").open("wb") as log:
+            subprocess.run(args, input=prompt.encode(), stdout=log, stderr=subprocess.STDOUT,
+                           check=True, timeout=605)
+        if output.stat().st_size > 128_000:
+            raise ValueError("Oversized agent result")
+        result = json.loads(output.read_text())
+        if not isinstance(result, dict) or set(result) != set(contract["required"]):
+            raise ValueError("Incomplete agent result")
+        return result
+    except (subprocess.SubprocessError, OSError) as exc:
+        # Stop descendants even if the CLI wrapper or parent timed out.
+        subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True, timeout=10)
+        raise RuntimeError("Astra session failed or timed out") from exc

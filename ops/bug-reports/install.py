@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the authorized hourly player bug-report batch for an existing Codex thread."""
+"""Install the per-report feedback worker and hourly process evaluator."""
 
 import argparse
 import json
@@ -12,14 +12,15 @@ import uuid
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = ROOT.parent.parent
-UNIT = "buildplay-bug-reports"
+UNIT = "buildplay-feedback"
+AUDIT = UNIT + "-evaluation"
 HOURLY_CALENDAR = "*-*-* *:00:00 UTC"
 
 
 def timer_unit():
     return (
-        "[Unit]\nDescription=Review player bug reports every hour as one batch\n\n"
-        "[Timer]\nOnCalendar=" + HOURLY_CALENDAR + "\nPersistent=true\nUnit=" + UNIT +
+        "[Unit]\nDescription=Evaluate BuildPlay feedback handling every hour\n\n"
+        "[Timer]\nOnCalendar=" + HOURLY_CALENDAR + "\nPersistent=true\nAccuracySec=1s\nUnit=" + AUDIT +
         ".service\n\n[Install]\nWantedBy=timers.target\n"
     )
 
@@ -78,7 +79,7 @@ def with_student_user_ids(config, previous, *, student_user_ids=None,
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--thread-id", required=True)
+    parser.add_argument("--thread-id", help="Existing private authorization scope to preserve on migration")
     credentials = parser.add_mutually_exclusive_group(required=True)
     credentials.add_argument("--server-config", type=Path, help="Server JSON containing master_password")
     credentials.add_argument("--password-file", type=Path, help="Private file containing the master password")
@@ -90,7 +91,6 @@ def main():
     parser.add_argument("--student-user-ids-file", type=Path,
                         help="Private JSON array of at most 24 verified account UUIDs for the 12 students")
     args = parser.parse_args()
-    uuid.UUID(args.thread_id)
     if args.server_config is not None:
         credential = {"server_config": str(args.server_config.resolve(strict=True))}
     else:
@@ -101,11 +101,13 @@ def main():
     state = args.state_dir.resolve()
     state.mkdir(parents=True, mode=0o700, exist_ok=True)
     state.chmod(0o700)
-    config = {"repository": "yoav-zibin/course", "branch": "main", "thread_id": args.thread_id,
+    previous = json.loads((state / "config.json").read_text()) if (state / "config.json").exists() else {}
+    scope_id = args.thread_id or previous.get("thread_id") or str(uuid.uuid4())
+    uuid.UUID(scope_id)
+    config = {"repository": "yoav-zibin/course", "branch": "main", "thread_id": scope_id,
               "api_base": args.api_base, "repository_path": str(REPOSITORY), **credential}
     sys.path.insert(0, str(ROOT))
     from review import BugAPI, save_json, validate_owner_google_user_id, validate_student_user_ids
-    previous = json.loads((state / "config.json").read_text()) if (state / "config.json").exists() else None
     config = with_owner_google_user_id(
         config, previous, owner_google_user_id=args.owner_google_user_id,
         validate_owner_id=validate_owner_google_user_id,
@@ -128,17 +130,22 @@ def main():
     directory = Path.home() / ".config/systemd/user"
     directory.mkdir(parents=True, exist_ok=True)
     service = directory / (UNIT + ".service")
-    timer = directory / (UNIT + ".timer")
+    audit = directory / (AUDIT + ".service")
+    timer = directory / (AUDIT + ".timer")
+    resources = "UMask=0077\nNice=10\nMemoryMax=512M\nTasksMax=96\n"
+    command = "ExecStart=/usr/bin/python3 " + unit_path(ROOT / "feedback_worker.py") + " --state-dir " + unit_path(state)
     service.write_text(
-        "[Unit]\nDescription=Check player bug reports and queue an hourly Codex repair batch\n"
-        "Wants=network-online.target codex-remote-control.service\n"
-        "After=network-online.target codex-remote-control.service\n\n"
-        "[Service]\nType=oneshot\nWorkingDirectory=" + str(REPOSITORY).replace("%", "%%") + "\n"
-        "ExecStart=/usr/bin/python3 " + unit_path(ROOT / "review.py") +
-        " --state-dir " + unit_path(state) + " watch\nTimeoutStartSec=300\nUMask=0077\n"
-    )
+        "[Unit]\nDescription=Process BuildPlay feedback as it arrives\nAfter=network-online.target\n"
+        "[Service]\nType=simple\nRestart=always\nRestartSec=3\n" + resources + command +
+        " serve\n[Install]\nWantedBy=default.target\n")
+    audit.write_text("[Unit]\nDescription=Evaluate BuildPlay feedback handling\n"
+                     "[Service]\nType=oneshot\n" + resources + command + " evaluate\n")
     timer.write_text(timer_unit())
-    subprocess.run(["systemd-analyze", "--user", "verify", str(service), str(timer)], check=True)
+    slice_unit = directory / (UNIT + ".slice")
+    slice_unit.write_text("[Unit]\nDescription=Resource limits for BuildPlay feedback agents\n"
+                          "[Slice]\nMemoryMax=3G\nMemorySwapMax=0\nCPUQuota=150%\nTasksMax=400\n")
+    subprocess.run(["systemd-analyze", "--user", "verify", str(service), str(audit), str(timer),
+                    str(slice_unit)], check=True)
     if config.get("reporter_mail"):
         mail_units = [("buildplay-report-receipts", "receipts", "Send BuildPlay manual report receipts"),
                       ("buildplay-mail-backlog", "check-queue", "Check the BuildPlay outbound email backlog")]
@@ -151,13 +158,14 @@ def main():
                 f"[Unit]\nDescription={description}\n[Timer]\n"
                 "OnStartupSec=30s\nOnUnitInactiveSec=1min\nAccuracySec=10s\n[Install]\nWantedBy=timers.target\n")
     subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
-    subprocess.run(["systemctl", "--user", "enable", "--now", UNIT + ".timer"], check=True)
+    legacy = directory / "buildplay-bug-reports.timer"
+    if legacy.exists():
+        subprocess.run(["systemctl", "--user", "disable", "--now", legacy.name], check=True)
+    subprocess.run(["systemctl", "--user", "enable", UNIT + ".service", AUDIT + ".timer"], check=True)
+    subprocess.run(["systemctl", "--user", "restart", UNIT + ".service", AUDIT + ".timer"], check=True)
     if config.get("reporter_mail"):
         for mail_unit, _, _ in mail_units:
             subprocess.run(["systemctl", "--user", "enable", "--now", mail_unit + ".timer"], check=True)
-    # An already active timer must reload its next trigger after a reinstall.
-    subprocess.run(["systemctl", "--user", "restart", UNIT + ".timer"], check=True)
-    subprocess.run(["systemctl", "--user", "list-timers", UNIT + ".timer", "--no-pager"], check=True)
 
 
 if __name__ == "__main__":

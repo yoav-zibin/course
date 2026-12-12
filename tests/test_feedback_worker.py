@@ -1,0 +1,63 @@
+"""Recovery tests for the boundary between Astra, report writes and email delivery."""
+import importlib
+import json
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+
+@pytest.fixture
+def worker(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mod = importlib.import_module("feedback_worker")
+    mod.queue.initialize(tmp_path)
+    return mod
+
+
+def test_restart_after_report_write_finishes_outbox_without_another_agent(worker, tmp_path, monkeypatch):
+    identifier = "a" * 32
+    with worker.queue.database(tmp_path) as db:
+        worker.queue.enqueue(db, identifier, "one", "submission")
+        worker.queue.enqueue(db, identifier, "one", "submission")
+        job = db.execute("SELECT * FROM jobs").fetchone()
+        result = {"state": "closed", "email": "We reviewed your example.", "next_steps": ""}
+        prepared = {"result": result, "user": "account", "address": "player@example.org"}
+        db.execute("UPDATE jobs SET prepared=?", (json.dumps(prepared),))
+        job = db.execute("SELECT * FROM jobs").fetchone()
+        assert db.execute("SELECT count(*) FROM jobs").fetchone()[0] == 1
+    api = Mock()
+    api.get.return_value = {"id": identifier, "feedback_run": job["run"]}
+    monkeypatch.setattr(worker.review, "BugAPI", lambda *_: api)
+    monkeypatch.setattr(worker.review, "complete_authorization", lambda *_: None)
+    worker.process(tmp_path, {"reporter_mail": True}, job)
+    api.request.assert_not_called()
+    with worker.queue.database(tmp_path) as db:
+        job = db.execute("SELECT * FROM jobs").fetchone()
+        assert job["finished"] and job["delivered"] is None
+        assert json.loads(job["delivery"])["address"] == "player@example.org"
+        assert db.execute("SELECT count(*) FROM activity").fetchone()[0] == 1
+
+
+def test_stale_reply_is_requeued_for_new_state(worker, tmp_path, monkeypatch):
+    with worker.queue.database(tmp_path) as db:
+        worker.queue.enqueue(db, "a" * 32, "one", "reply", {"text": "It still happens"})
+        db.execute("UPDATE jobs SET prepared=?", (json.dumps({"result": {"state": "pending_user"}, "expected": "old"}),))
+        job = db.execute("SELECT * FROM jobs").fetchone()
+    api = Mock()
+    api.get.return_value = {"id": job["report"], "updated_at": "new"}
+    monkeypatch.setattr(worker.review, "BugAPI", lambda *_: api)
+    worker.process(tmp_path, {"reporter_mail": True}, job)
+    api.request.assert_not_called()
+    with worker.queue.database(tmp_path) as db:
+        new = db.execute("SELECT * FROM jobs WHERE finished IS NULL").fetchone()
+        assert new["report"] == job["report"] and new["input"] == job["input"]
+
+
+def test_no_verified_closure_without_commit_or_email(worker):
+    result = dict(state="verified", next_steps="", investigation="Inspected deployment.", score=4,
+                  rationale="Affects players", changes_summary="Changed the view", email="", commit="")
+    with pytest.raises(ValueError, match="message"):
+        worker.checked_result(result, "player@example.org")
+    with pytest.raises(ValueError, match="commit"):
+        worker.checked_result(result, None)

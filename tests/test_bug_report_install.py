@@ -115,7 +115,7 @@ def test_help_exposes_the_optional_owner_argument_without_installing():
     assert "--student-user-ids-file" in result.stdout
 
 
-def test_reinstall_writes_hourly_units_restarts_active_timer_and_preserves_identity_pins(tmp_path, monkeypatch):
+def test_reinstall_replaces_batch_with_worker_and_hourly_audit_and_preserves_pins(tmp_path, monkeypatch):
     state = tmp_path / "private-state"
     state.mkdir(mode=0o700)
     credential = tmp_path / "admin-api-credential"
@@ -134,13 +134,16 @@ def test_reinstall_writes_hourly_units_restarts_active_timer_and_preserves_ident
     monkeypatch.setattr(install.subprocess, "run", lambda command, **kwargs: commands.append(command))
     monkeypatch.setattr(sys, "argv", ["install.py", "--thread-id", thread,
                                      "--password-file", str(credential), "--state-dir", str(state)])
+    units = tmp_path / ".config/systemd/user"
+    units.mkdir(parents=True)
+    (units / "buildplay-bug-reports.timer").touch()
     install.main()
-    timer = (tmp_path / ".config/systemd/user/buildplay-bug-reports.timer").read_text()
-    assert "OnCalendar=*-*-* *:00:00 UTC\n" in timer
-    assert "Persistent=true\n" in timer and "Unit=buildplay-bug-reports.service\n" in timer
-    assert "every hour" in timer
-    assert ["systemctl", "--user", "daemon-reload"] in commands
-    assert ["systemctl", "--user", "restart", "buildplay-bug-reports.timer"] in commands
+    assert " serve\n" in (units / "buildplay-feedback.service").read_text()
+    assert " evaluate\n" in (units / "buildplay-feedback-evaluation.service").read_text()
+    timer = (units / "buildplay-feedback-evaluation.timer").read_text()
+    assert "OnCalendar=*-*-* *:00:00 UTC\n" in timer and "Persistent=true\n" in timer
+    assert ["systemctl", "--user", "disable", "--now", "buildplay-bug-reports.timer"] in commands
+    assert ["systemctl", "--user", "restart", "buildplay-feedback.service", "buildplay-feedback-evaluation.timer"] in commands
     config = review.configuration(state)
     assert config["owner_google_user_id"] == OWNER
     assert config["student_user_ids"] == [REPLACEMENT]
