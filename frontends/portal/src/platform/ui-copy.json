@@ -5336,15 +5336,6 @@
     "hi": "अभी कोई खिलाड़ी नहीं है। यहाँ दिखने के लिए एक मैच खेलें।",
     "ar": "لا يوجد لاعبون بعد. العب مباراة لتظهر هنا."
   },
-  "Or continue with": {
-    "es": "O continúa con",
-    "fr": "Ou continuer avec",
-    "de": "Oder weiter mit",
-    "pt": "Ou continue com",
-    "zh": "或使用以下方式继续",
-    "hi": "या इसके साथ जारी रखें",
-    "ar": "أو تابع باستخدام"
-  },
   "Owned": {
     "es": "Tuyo",
     "fr": "Possédé",

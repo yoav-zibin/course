@@ -237,8 +237,39 @@ test('GitHub linking returns to the original account with both verified logins',
   await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
   await page.getByRole('button',{name:'Confirm link',exact:true}).click();
+  await expect(page.getByText('Or continue with',{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Continue with GitHub',exact:true}).click();
   await expect(page.getByText('GitHub (1)',{exact:true})).toBeVisible();
   await expect(page.getByText('Google (1)',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
+});
+
+test('an emailed account link returns to the requesting player',async({page,request})=>{
+  const user=await createUser(request,'Email link fixture');
+  user.linked=[{kind:'discord',identifier:'original'}];
+  await seedAccounts(page,[user]);
+  await verifiedSignInFixtures(page,[user]);
+  await page.route('**/auth/email/magic/start',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    await route.fulfill({json:{expires_in_seconds:900}});
+  });
+  await page.route('**/auth/email/magic/consume?link=true',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    expect(route.request().postDataJSON()).toEqual({token:'email-proof'});
+    user.linked.push({kind:'email',identifier:'linked@example.test'});
+    await route.fulfill({json:{...user,user_id:user.id,linked_accounts:user.linked}});
+  });
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
+  await page.getByRole('button',{name:'Confirm link',exact:true}).click();
+  await page.getByRole('button',{name:'Continue with: Email',exact:true}).click();
+  await page.getByRole('textbox',{name:'Email',exact:true}).fill('linked@example.test');
+  await page.getByRole('button',{name:'Email me a sign-in link',exact:true}).click();
+  await expect(page.getByText(/Check your email for your sign-in link/)).toBeVisible();
+  await page.goto('about:blank');
+  await page.goto('/portal#link-email=email-proof');
+  await expect(page.getByText('Email (1)',{exact:true})).toBeVisible();
+  await expect(page.getByText('Discord (1)',{exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
 });

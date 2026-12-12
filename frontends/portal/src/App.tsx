@@ -228,6 +228,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     }
     await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[message]});
   };
+  const completingEmail=useRef<string|null>(null);
   const receiveLink = async (raw: string | null, attributed=false) => {
     if(!raw)return;
     onCloseMatchMenu();
@@ -235,9 +236,15 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     const homeUrl=new URL(raw,routeBase);
     const emailToken=new URLSearchParams(homeUrl.hash.slice(1)).get('link-email');
     if(homeUrl.pathname==='/portal'&&emailToken&&homeUrl.origin===new URL(routeBase).origin){
-      setAccount(true);
-      await p.actions.completeEmailLink(emailToken);
-      if(Platform.OS==='web')window.history.replaceState(null,'','/portal');
+      if(completingEmail.current===emailToken)return;
+      completingEmail.current=emailToken;
+      try {
+        setAccount(true);
+        await p.actions.completeEmailLink(emailToken);
+        if(Platform.OS==='web'&&window.location.href===homeUrl.href)window.history.replaceState(null,'','/portal');
+      } finally {
+        if(completingEmail.current===emailToken)completingEmail.current=null;
+      }
       return;
     }
     if(homeUrl.hostname==='expo-sharing'||(Platform.OS==='web'&&homeUrl.pathname==='/portal'&&homeUrl.searchParams.has('incoming'))){
