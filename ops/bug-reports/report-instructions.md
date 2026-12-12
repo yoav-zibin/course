@@ -64,6 +64,8 @@ When a saved reporter update lacks reply headers, check the same report’s priv
 
 For an automatic cover timeout, read the retry event for that cover. If its retry field is null, record that only the first response was captured. Other requests on the same screen can have different retry outcomes. When the trace ends there, later server responses and a valid image from the reviewer's connection leave the Android card's recovery unknown. Keep the device check pending unless a later observation resolves it or the owner directs closure.
 
+When summarizing a gateway timeout for a backlog closure, include the incident's recorded first response, retry and revalidation outcomes where attributable to the failed read. For a later successful check, identify what came back for that route, such as a cover image, sign-in configuration or a particular carousel. Keep a simulated recovery and the original device's last observed result distinct even when several reports name the same endpoint.
+
 When a completed job has a prepared result, compare its expected report version and run UUID with the saved report and intervening history. An owner update during investigation can supersede even a prepared result. Attribute only the state changes and mail that the worker actually committed.
 
 When a match screen disappears while saves are pending, record the URL, the screen shown, the action in progress and what reopening the match restored. Use the reporter’s account of which completed moves survived. A save-and-reload control can check persistence. Verifying the screen change also requires observing navigation and the in-flight action during the pending save.
