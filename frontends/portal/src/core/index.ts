@@ -1076,7 +1076,9 @@ export class PortalStore {
       guard();
       if (token === this.selection && (!matchId || this.state.selectedMatch?.id === matchId)) {
         this.clearGame();
-        this.patch({error:copyText('This game is unavailable. Open it again to retry, or choose another game.')});
+        this.patch({error:error.detail?.retired
+          ? copyText('{game} was removed from the catalog. Choose another game.', {game:error.detail.name})
+          : copyText('This game is unavailable. Open it again to retry, or choose another game.')});
       }
       return undefined;
     }
@@ -1112,7 +1114,7 @@ export class PortalStore {
         if (!isValidDownloadedGame(previous,id,version ?? previous?.version)) throw error;
         game = await this.cached(path);guard();
       }
-      if (version === undefined && game?.deleted === true) throw new ApiError(404, 'Game not found');
+      if (version === undefined && game?.deleted === true) throw new ApiError(404, 'Game not found', {retired:true, name:game.name});
       if (!game?.declarative_ui) throw new Error('This game uses an earlier renderer. Open a current game to play.');
       if (!isValidDownloadedGame(game,id,version ?? game.version)) throw new Error('The downloaded game package is incomplete or has the wrong version.');
     }

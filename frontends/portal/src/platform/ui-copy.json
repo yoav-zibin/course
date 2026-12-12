@@ -5902,5 +5902,14 @@
     "zh": "认输",
     "hi": "हार मानें",
     "ar": "استسلام"
+  },
+  "{game} was removed from the catalog. Choose another game.": {
+    "es": "Se ha retirado {game} del catálogo. Elige otro juego.",
+    "fr": "{game} a été retiré du catalogue. Choisissez un autre jeu.",
+    "de": "{game} wurde aus dem Katalog entfernt. Wähle ein anderes Spiel.",
+    "pt": "{game} foi removido do catálogo. Escolha outro jogo.",
+    "zh": "{game} 已从目录中移除。请选择其他游戏。",
+    "hi": "{game} को सूची से हटा दिया गया है। कोई दूसरा खेल चुनें।",
+    "ar": "أُزيلت لعبة {game} من الكتالوج. اختر لعبة أخرى."
   }
 }

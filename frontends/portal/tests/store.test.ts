@@ -1193,7 +1193,7 @@ test('a deleted game cannot open from the catalog, but its pinned match still op
     await store.bootstrap('https://local.test');
     await store.actions.selectGame(game.id);
     assert.equal(store.getSnapshot().game, null);
-    assert.match(store.getSnapshot().error ?? '', /This game is unavailable/);
+    assert.equal(store.getSnapshot().error, game.name + ' was removed from the catalog. Choose another game.');
     await assert.rejects(store.actions.startPractice(game.id), /Game not found/);
     await store.actions.selectMatch(match.id);
     assert.equal(store.getSnapshot().selectedMatch!.id, match.id);
