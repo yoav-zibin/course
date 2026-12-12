@@ -1266,8 +1266,15 @@ def _oauth_start_url(request: Request, provider: str, link_user_id: str | None =
     verifier = challenge = None
     if provider_def.pkce_required:
         verifier, challenge = oauth_providers.generate_pkce()
+    # Both production portal hosts serve the app, with independent browser
+    # credentials. Providers may use a callback registered on only one host.
+    production_origins = {"https://buildplay.fun", "https://www.buildplay.fun"}
+    origin = request.headers.get("origin", "")
+    callback = urlsplit(redirect_uri)
+    portal_origin = origin if (link_user_id and not native and origin in production_origins
+                               and f"{callback.scheme}://{callback.netloc}" in production_origins) else ""
     state = request.app.state.oauth_state_store.issue(
-        provider, redirect_uri, verifier, link_user_id=link_user_id, native=native
+        provider, redirect_uri, verifier, link_user_id=link_user_id, native=native, portal_origin=portal_origin
     )
     return oauth_providers.build_authorize_url(
         provider_def,
@@ -1349,7 +1356,7 @@ def oauth_callback(
         # Completion still requires the account that started linking. Carry only
         # its short-lived, single-use proof back to the portal (outside the query).
         fragment = urlencode({"link-oauth": provider, "ticket": ticket})
-        return RedirectResponse(f"/portal#{fragment}", status_code=303, headers=headers)
+        return RedirectResponse(f"{pending.portal_origin}/portal#{fragment}", status_code=303, headers=headers)
     return _auth_result(_oauth_profile_login(platform, provider, profile, None), request)
 
 

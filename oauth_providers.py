@@ -345,6 +345,7 @@ class OAuthState:
     link_user_id: str | None = None
     native: bool = False
     profile: ProviderProfile | None = None
+    portal_origin: str = ""
 
 
 class OAuthStateStore:
@@ -360,14 +361,14 @@ class OAuthStateStore:
         self._states: dict[str, OAuthState] = {}
 
     def issue(self, provider: str, redirect_uri: str, code_verifier: str | None,
-              *, link_user_id: str | None = None, native: bool = False) -> str:
+              *, link_user_id: str | None = None, native: bool = False, portal_origin: str = "") -> str:
         with self._lock:
             now = self._clock()
             self._states = {k: v for k, v in self._states.items() if v.deadline > now}
             if len(self._states) >= 1000:
                 raise ProviderError("Too many pending logins. Try again shortly.")
             token = secrets.token_urlsafe(32)
-            self._states[token] = OAuthState(provider, redirect_uri, code_verifier, now + self.TTL_SECONDS, link_user_id, native)
+            self._states[token] = OAuthState(provider, redirect_uri, code_verifier, now + self.TTL_SECONDS, link_user_id, native, portal_origin=portal_origin)
             return token
 
     def verified_link(self, pending: OAuthState, profile: ProviderProfile) -> str:

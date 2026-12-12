@@ -353,6 +353,22 @@ def test_oauth_link_preserves_verified_account(monkeypatch, already_registered, 
     assert api.request("POST", path + "/complete", as_user=owner, json=proof).status_code == 400
 
 
+@pytest.mark.parametrize(("origin", "destination"), [
+    ("https://www.buildplay.fun", "www.buildplay.fun"),
+    ("https://elsewhere.example", ""),
+])
+def test_web_link_returns_only_to_a_buildplay_portal(origin, destination, monkeypatch):
+    api = _oauth_api(github=OAuthProviderConfig(client_id="client", client_secret="secret",
+                     redirect_uri="https://buildplay.fun/auth/oauth/github/callback"))
+    owner = api.new_user("Original")
+    start = api.request("POST", "/auth/oauth/github/link", as_user=owner, headers={"Origin": origin})
+    state = parse_qs(urlparse(start.json()["url"]).query)["state"][0]
+    monkeypatch.setattr(oauth_providers, "exchange_code", lambda *args, **kwargs: oauth_providers.ProviderProfile(identifier="777"))
+    callback = api.client.get("/auth/oauth/github/callback", params={"state": state, "code": "code"}, follow_redirects=False)
+    target = urlparse(callback.headers["location"])
+    assert (target.netloc, target.path) == (destination, "/portal")
+
+
 def test_native_link_proof_is_bound_to_initiating_account(monkeypatch):
     api = _oauth_api(github=GITHUB)
     owner, other = api.new_user("Original"), api.new_user("Other")
