@@ -521,3 +521,21 @@ def test_incomplete_report_upload_times_out_without_storing_private_evidence(mon
     assert api.platform._store.list_bug_reports(status=None, limit=1) == ([], None)
     # Cancellation cannot poison later requests or consume a report slot.
     assert api.client.post("/bug-reports", json=payload()).status_code == 201
+
+
+def test_report_arrivals_and_guarded_feedback_outcome():
+    api = Api(master_password=AUTH[1])
+    cursor = api.client.get("/admin/report-arrivals", auth=AUTH).json()["cursor"]
+    report = api.client.post("/bug-reports", json=payload()).json()
+    arrivals = api.client.get("/admin/report-arrivals", params={"cursor": cursor}, auth=AUTH).json()
+    assert arrivals["ids"] == [report["id"]] and not arrivals["reconcile"]
+    assert api.client.get("/admin/report-arrivals").status_code in (401, 403)
+    path = "/admin/bug-reports/" + report["id"]
+    row = api.client.get(path, auth=AUTH).json()
+    change = {"status": "open", "resolution": "Which move froze?", "expected_status": "open",
+              "expected_updated_at": row["updated_at"], "feedback": {"state": "pending_user",
+              "run": str(uuid.uuid4()), "score": 4, "rationale": "Needs a move sequence"}}
+    result = api.client.post(path + "/status", auth=AUTH, json=change)
+    assert result.json()["feedback_state"] == "pending_user"
+    assert result.json()["feedback_run"] == change["feedback"]["run"]
+    assert api.client.post(path + "/status", auth=AUTH, json=change).status_code == 409

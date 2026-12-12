@@ -1004,6 +1004,8 @@
   "ui.bug_reports.workflow_approved": "स्वीकृत",
   "ui.bug_reports.workflow_declined": "अस्वीकृत",
   "ui.bug_reports.workflow_released": "main पर जारी",
+  "ui.bug_reports.pending_user": "रिपोर्टकर्ता के उत्तर की प्रतीक्षा",
+  "ui.bug_reports.pending_verification": "सत्यापन की प्रतीक्षा",
   "ui.bug_reports.workflow_rolled_out": "लाइव और सत्यापित",
   "ui.bug_reports.approved_at": "{time} को स्वीकृत",
   "ui.bug_reports.declined_at": "{time} को अस्वीकृत",

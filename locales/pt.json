@@ -1004,6 +1004,8 @@
   "ui.bug_reports.workflow_approved": "Aprovado",
   "ui.bug_reports.workflow_declined": "Recusado",
   "ui.bug_reports.workflow_released": "Publicado na main",
+  "ui.bug_reports.pending_user": "Aguardando resposta do usuário",
+  "ui.bug_reports.pending_verification": "Aguardando verificação",
   "ui.bug_reports.workflow_rolled_out": "Em produção e verificado",
   "ui.bug_reports.approved_at": "Aprovado em {time}",
   "ui.bug_reports.declined_at": "Recusado em {time}",

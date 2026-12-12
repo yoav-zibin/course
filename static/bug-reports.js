@@ -50,11 +50,13 @@ function statusLabel(status) {
 }
 function workflowLabel(report) {
   return ({
+    pending_user: () => I18n.t("ui.bug_reports.pending_user", {}, "Awaiting reporter reply"),
+    pending_verification: () => I18n.t("ui.bug_reports.pending_verification", {}, "Awaiting verification"),
     approved: () => I18n.t("ui.bug_reports.workflow_approved", {}, "Approved"),
     declined: () => I18n.t("ui.bug_reports.workflow_declined", {}, "Declined"),
     released: () => I18n.t("ui.bug_reports.workflow_released", {}, "Released to main"),
     rolled_out: () => I18n.t("ui.bug_reports.workflow_rolled_out", {}, "Live and verified"),
-  })[report.workflow_stage]?.() || statusLabel(report.status);
+  })[["pending_user", "pending_verification"].includes(report.feedback_state) ? report.feedback_state : report.workflow_stage]?.() || statusLabel(report.status);
 }
 function scoreLabel(report) {
   return assessed(report)

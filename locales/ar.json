@@ -1004,6 +1004,8 @@
   "ui.bug_reports.workflow_approved": "تمت الموافقة",
   "ui.bug_reports.workflow_declined": "مرفوض",
   "ui.bug_reports.workflow_released": "نُشر على main",
+  "ui.bug_reports.pending_user": "بانتظار رد المبلّغ",
+  "ui.bug_reports.pending_verification": "بانتظار التحقق",
   "ui.bug_reports.workflow_rolled_out": "متاح وتم التحقق منه",
   "ui.bug_reports.approved_at": "تمت الموافقة في {time}",
   "ui.bug_reports.declined_at": "رُفض في {time}",

@@ -1004,6 +1004,8 @@
   "ui.bug_reports.workflow_approved": "已批准",
   "ui.bug_reports.workflow_declined": "已拒绝",
   "ui.bug_reports.workflow_released": "已发布到 main",
+  "ui.bug_reports.pending_user": "等待报告者回复",
+  "ui.bug_reports.pending_verification": "等待验证",
   "ui.bug_reports.workflow_rolled_out": "已上线并验证",
   "ui.bug_reports.approved_at": "批准时间：{time}",
   "ui.bug_reports.declined_at": "拒绝时间：{time}",

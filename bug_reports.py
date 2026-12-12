@@ -13,7 +13,9 @@ import hashlib
 import json
 import re
 import uuid
+from collections import deque
 from dataclasses import replace
+from threading import Condition
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -75,12 +77,25 @@ class BugReportCreate(BaseModel):
         return value
 
 
+FEEDBACK_STATUSES = {"pending": "handling", "pending_user": "open", "pending_owner": "escalated",
+                     "pending_verification": "handling", "closed": "handled", "verified": "handled"}
+
+
+class FeedbackReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    run: uuid.UUID
+    state: Literal["pending", "pending_user", "pending_owner", "pending_verification", "closed", "verified"]
+    score: Annotated[int, Field(strict=True, ge=0, le=10)]
+    rationale: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+
+
 class BugReportStatusChange(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: ReportStatus
     resolution: Annotated[str, StringConstraints(strip_whitespace=True, max_length=20_000)] = ""
     commit: Annotated[str, StringConstraints(strip_whitespace=True, max_length=128)] | None = None
     changes_summary: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2_000)] | None = None
+    feedback: FeedbackReview | None = None
     rollout_verified: bool = False
     expected_status: ReportStatus | None = None
     expected_updated_at: str | None = Field(default=None, max_length=100)
@@ -91,6 +106,10 @@ class BugReportStatusChange(BaseModel):
             raise ValueError("handled and escalated reports require an explanation")
         if self.rollout_verified and (self.status != "handled" or not self.commit):
             raise ValueError("verified rollout requires a handled report and a commit")
+        if self.feedback and (self.status != FEEDBACK_STATUSES[self.feedback.state]
+                              or not self.expected_status or not self.expected_updated_at or not self.resolution
+                              or self.rollout_verified != (self.feedback.state == "verified")):
+            raise ValueError("feedback requires a matching guarded transition")
         return self
 
 
@@ -223,6 +242,11 @@ def changed_report(row, change, *, changed_by, now):
     else:
         updates = {"status": change["status"], "resolution": change["resolution"],
                    "commit": change.get("commit")}
+        if feedback := change.get("feedback"):
+            updates.update(feedback_state=feedback["state"], feedback_run=str(feedback["run"]),
+                           score=feedback["score"], score_rationale=feedback["rationale"])
+        elif row.get("feedback_state"):
+            updates.update(feedback_state=None, feedback_run=None)
         if change["status"] == "handling" and change.get("commit"):
             if change["commit"] != row.get("release_commit") or not row.get("released_at"):
                 updates.update(release_commit=change["commit"], released_at=now, rolled_out_at=None)
@@ -306,6 +330,12 @@ def clean_diagnostics(value):
 
 def make_router(platform_dependency, master_dependency, caller_dependency, automation_dependency):
     router = APIRouter()
+    # Fast wakeups carry identifiers only. The durable report list covers restarts,
+    # a rolled-over buffer, and a submission interrupted after the store commits.
+    arrivals = deque(maxlen=256)
+    arrival_condition = Condition()
+    instance = uuid.uuid4().hex
+    sequence = 0
 
     @router.post("/bug-reports", status_code=201)
     async def submit_report(request: Request, platform=Depends(platform_dependency), caller_id=Depends(caller_dependency)):
@@ -342,6 +372,7 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
         client = request.client.host if request.client else "unknown"
 
         def save():
+            nonlocal sequence
             # Read identity and save evidence in the same unit of work: the
             # query backend bypasses stale caches for transaction reads.
             with platform._lock:
@@ -384,12 +415,27 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
                     return JSONResponse(status_code=200, content={
                         name: created[name] for name in ("id", "status", "created_at")
                     })
-                return {"id": row["id"], "status": row["status"], "created_at": now}
+                result = {"id": row["id"], "status": row["status"], "created_at": now}
+            with arrival_condition:
+                sequence += 1
+                arrivals.append((sequence, row["id"]))
+                arrival_condition.notify_all()
+            return result
 
         return await run_in_threadpool(save)
 
     private = APIRouter(include_in_schema=False,
                         dependencies=[Depends(master_dependency)])
+
+    @private.get("/admin/report-arrivals")
+    def report_arrivals(cursor: str = Query(default="", max_length=100)):
+        with arrival_condition:
+            if cursor == f"{instance}/{sequence}":
+                arrival_condition.wait(timeout=15)
+            prefix, _, number = cursor.partition("/")
+            after = int(number) if prefix == instance and number.isascii() and number.isdigit() else -1
+            return {"cursor": f"{instance}/{sequence}", "reconcile": not sequence - len(arrivals) <= after <= sequence,
+                    "ids": [identifier for index, identifier in arrivals if index > after]}
 
     @private.get("/admin/bug-reports")
     def list_reports(status: Literal["open", "handling", "escalated", "handled", "all"] = "open", limit: int = Query(default=50, ge=1, le=100),
