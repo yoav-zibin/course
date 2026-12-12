@@ -657,6 +657,27 @@ test('an unsaved online move stays blocked until the match advances on the serve
   } finally {restore();}
 });
 
+test('an incomplete pinned game cannot strand offline startup on its loading screen', async () => {
+  const saved = browserStorage();
+  const base = 'https://local.test';
+  const repository = new AccountRepository(base);
+  const {description, ...game} = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
+  assert.equal(typeof description, 'string');
+  game.id = 'saved-game';
+  game.version = 4;
+  const match = {id:'saved-match', game_id:game.id, game_version:4, players:[], status:'ongoing', turn_of_player_indices:[0], move_count:0};
+  saved[repository.key('visitor')] = JSON.stringify({
+    ...await repository.read('visitor'), selectedId:match.id,
+    responses:{['/matches/'+match.id]:match, ['/games/'+game.id+'/versions/4']:game},
+  });
+  const store = new PortalStore(testRuntime());
+  await store.bootstrap(base, true);
+  assert.equal(store.getSnapshot().ready, true);
+  assert.equal(store.getSnapshot().selectedMatch?.id, match.id);
+  assert.equal(store.getSnapshot().game, null);
+  assert.equal((await repository.read('visitor')).selectedId, match.id);
+});
+
 test('a cold match requests both resources concurrently and only saves the matching immutable package',async()=>{
   for (const matching of [true,false]) {
     browserStorage();

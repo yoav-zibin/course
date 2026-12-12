@@ -10,7 +10,7 @@ import type {Piece, Target} from '../../frontends/portal/src/game/types';
 
 const output = process.argv[2];
 const pkg = JSON.parse(readFileSync(path.join(__dirname, '../../games/declarative/backgammon.json'), 'utf8'));
-const game = {id: BACKGAMMON_GAME_ID, version: 10, name: 'Backgammon', renderer_type: 'declarative',
+const game = {id: BACKGAMMON_GAME_ID, version: 10, name: 'Backgammon', description: pkg.description, renderer_type: 'declarative',
   all_state_public: pkg.all_state_public, allowed_player_counts: pkg.allowed_player_counts, supports_local_practice: true,
   server_code: pkg.server_code, declarative_ui: pkg.declarative_ui, ui_instructions: pkg.ui_instructions,
   game_logic_rules: pkg.rules, game_schemas: Object.fromEntries(['move','view','state'].map(k=>[k,pkg.unit_tests[k+'_schema']]))};
