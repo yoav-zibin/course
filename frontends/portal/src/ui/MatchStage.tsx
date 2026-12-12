@@ -68,6 +68,11 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   },[sendingMove]);
   const owner=Boolean(p.account&&[p.account.id,p.account.canonical_user_id,p.profile?.id].includes(match.owner_user_id)),local=Boolean(match.localMode),seat=match.players.find(player=>player.active!==false&&(match.localMode==='computer'?player.kind==='human':player.user_id===p.account?.id)),participant=local||Boolean(seat),waiting=match.status==='waiting_for_players',over=match.status==='over';
   const voteMatchScope=JSON.stringify([p.baseUrl,p.account?.id,match.id]);
+  const [paintedFinal,setPaintedFinal]=useState('');
+  const onBoardScene=useCallback<MatchHistoryController['onScene']>((scene,applied)=>{
+    history.onScene(scene,applied);
+    if(!applied.replay)setPaintedFinal(applied.status==='over'?`${voteMatchScope}:${applied.move_count}`:'');
+  },[history.onScene,voteMatchScope]);
   const playedWhileOpen=useRef('');
   useEffect(()=>{
     if(match.status==='ongoing')playedWhileOpen.current=voteMatchScope;
@@ -201,15 +206,19 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
     <Button icon={<NavigationGlyph kind="back"/>} secondary onPress={()=>navigate('matches')}>{copyText('Matches')}</Button>{shareButton}</Card>;
+  // A single submission can finish several computer turns. The stored match
+  // ends before the board finishes presenting those turns in sequence.
+  const showingFinalBoard=over&&(playedWhileOpen.current!==voteMatchScope||p.replayIndex!==null||
+    !game?.declarative_ui||!message||rendererError||match.awaitingHandoff||paintedFinal===`${voteMatchScope}:${match.move_count}`);
   const showBoardOutcome=match.end_reason!=='timed_out'||Boolean(match.outcome);
   return <View style={fittedBoard?{flex:1,minHeight:0,minWidth:0}:{gap:22,minWidth:0}}>
     {waiting&&details}
-    {over&&
+    {showingFinalBoard&&
       <Row style={{paddingHorizontal:14,paddingVertical:6,justifyContent:'space-between',backgroundColor:colors.surface}}>
         {!singlePlayer&&showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
         {playAgainButton}{shareButton}
       </Row>}
-    {over&&p.account&&playedWhileOpen.current===voteMatchScope&&<GameVoteCard key={voteMatchScope} match={match} gameTitle={gameTitle}/>}
+    {showingFinalBoard&&p.account&&playedWhileOpen.current===voteMatchScope&&<GameVoteCard key={voteMatchScope} match={match} gameTitle={gameTitle}/>}
     {singlePlayer&&waiting?<Card>{owner&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
       :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>
@@ -229,7 +238,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       :(game?.declarative_ui&&message||sendingMove)?<View testID={game?.declarative_ui&&message?'game-stage':undefined} style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}>
         <View ref={boardInput} pointerEvents={sendingMove?'none':'auto'} accessibilityElementsHidden={sendingMove}
           importantForAccessibility={sendingMove?'no-hide-descendants':'auto'} style={fittedBoard?{flex:1,minHeight:0}:undefined}>
-          {game?.declarative_ui&&message?<GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/>
+          {game?.declarative_ui&&message?<GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={onBoardScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/>
             :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
         </View>
         {sendingMove&&<View testID="sending-move" style={[StyleSheet.absoluteFill,styles.moveOverlay]} accessible accessibilityRole="progressbar"

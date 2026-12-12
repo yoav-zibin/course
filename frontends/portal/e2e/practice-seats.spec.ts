@@ -39,7 +39,7 @@ const fixture={id:'practice-seat-fixture',version:1,name:'Practice seat fixture'
     viewFor(s,id,ctx){return {...s,private_for:id,handoff_notice:s.turn?{key:'handoff_move',values:{turn:s.turn}}:null};},computerMove(){return {go:true};}
   };`,
   declarative_ui:{format:'buildplay-ui',version:1,viewport:{width:400,height:300},boards:[{id:'board',kind:'zone',x:0,y:0,width:400,height:300}],piece_types:{token:{shape:'circle',width:64,height:64}},strings:{handoff_move:'Finished turn {turn}.'},
-    ui_code:`const gameUI={reduce(message){const m=message.type==='ui_event'?message.state_changed:message;const active=m.status==='ongoing'&&!m.replay&&m.acting_for_player_index!==null;return {scene:{labels:[{id:'viewer',x:20,y:30,text:'Your seat '+(m.my_player_index+1),font_size:20},{id:'private',x:20,y:65,text:'Hand belongs to '+m.state.private_for,font_size:16}],controls:active?[{id:'advance',kind:'button',label:'Advance'}]:[]},...(message.type==='ui_event'&&active?{make_move:{go:true}}:{})};}};`}};
+    ui_code:`const gameUI={reduce(message){const m=message.type==='ui_event'?message.state_changed:message;const active=m.status==='ongoing'&&!m.replay&&m.acting_for_player_index!==null;return {scene:{labels:[{id:'viewer',x:20,y:30,text:'Your seat '+(m.my_player_index+1),font_size:20},{id:'step',x:20,y:98,text:'Painted move '+m.state.turn,font_size:16},{id:'private',x:20,y:65,text:'Hand belongs to '+m.state.private_for,font_size:16}],controls:active?[{id:'advance',kind:'button',label:'Advance'}]:[]},...(message.type==='ui_event'&&active?{make_move:{go:true}}:{})};}};`}};
 
 async function savedMatch(page:Page,id:string){
   return page.evaluate(matchId=>{
@@ -299,7 +299,24 @@ for(const count of [2,4])for(const humanSeat of [0,count-1])test(`computer pract
   await expect(page.getByText(`Your seat ${humanSeat+1}`,{exact:true})).toBeVisible();
   const opened=await savedMatch(page,id);expect(opened.players).toHaveLength(count);expect(opened.players[humanSeat]).toMatchObject({kind:'human',user_id:opened.owner_user_id});
   expect(opened.move_count).toBe(humanSeat);expect(opened.state.private_for).toBe(`local-player-${humanSeat}`);
+  const resultTiming=count===4&&humanSeat===0?await page.evaluateHandle(async()=>{
+    const observed={early:false};
+    function inspect(){
+      const text=document.querySelector('[data-testid="game-stage"]')?.textContent||'';
+      const again=[...document.querySelectorAll<HTMLElement>('[role="button"],button')].some(button=>
+        button.textContent==='Play again'&&button.getBoundingClientRect().height>0);
+      if(again&&/Painted move [0-3]/.test(text))observed.early=true;
+      if(!text.includes('Painted move 4'))requestAnimationFrame(inspect);
+    }
+    inspect();return observed;
+  }):null;
   await page.getByRole('button',{name:'Advance',exact:true}).click();
+  if(resultTiming){
+    await expect(page.getByText('Painted move 4',{exact:true})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Play again',exact:true})).toBeVisible();
+    expect(await resultTiming.jsonValue()).toEqual({early:false});
+    await resultTiming.dispose();
+  }
   await ensureMatchMenuOpen(page);
   await expect(page.getByTestId('match-outcome')).toHaveText(humanSeat===count-1?'You won':'You lost');
   expect((await savedMatch(page,id)).move_count).toBe(count);
