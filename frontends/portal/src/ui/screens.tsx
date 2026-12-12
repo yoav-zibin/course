@@ -1,6 +1,6 @@
 import {PresenceDot} from './Presence';
 import {GameCardRating, GameRating} from './GameVote';
-import {DailyBadge, GameLeaderboard, WeeklyBadge} from './Daily';
+import {GameLeaderboard} from './Daily';
 import {visibleErrorMessage} from '../core/account-scope';
 import {ApiError} from '../core/api';
 import {copyText,getDirection,moveCountLabel,playerCountLabel,playerText} from '../platform/i18n';
@@ -170,18 +170,18 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
   const [proposal,setProposal]=useState(false);
   const [name,setName]=useState(''),[description,setDescription]=useState(''),[rules,setRules]=useState('');
   return <CoversContext.Provider value={covers}>
-    <View style={{gap:10}}><Copy small style={s.eyebrow}>{copyText("YOUR NEXT GOOD GAME")}</Copy><Row style={{justifyContent:'space-between',alignItems:'center',flexWrap:'nowrap'}}><Title>{t('ui.games.title','Let’s play.')}</Title><Row style={{flexWrap:'nowrap',gap:8}}><WeeklyBadge/>{p.account&&<DailyBadge/>}</Row></Row><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
+    <View style={{gap:10}}><Title>{t('ui.games.title','Let’s play.')}</Title><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
+    <GameSearch/>
     {!p.account && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
-    {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
     <DailyPanel/>
     <DailySeedCard/>
-    <GameSearch/>
     {p.account&&p.savedGames.length>0&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="savedGames" title={t('ui.games.favorites','Favorites')}/>}
     {p.account&&<GameCarouselRow viewport={viewport} rowIndex={p.savedGames.length?1:0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
     {p.gameCategories.length ? p.gameCategories.map((row,index) =>
       <GameCarouselRow viewport={viewport} key={row.id} rowIndex={index+personalRowCount} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
       : <GameCarouselRow viewport={viewport} rowIndex={personalRowCount} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
     <Card><Title small>{t('ui.proposal.title','Missing a game? Propose it')}</Title><Copy muted>{t('ui.proposal.explainer','Tell us which game you would like to play here. Our AI agents will review your proposal and create the game within 24 hours.')}</Copy><Row><Button secondary onPress={()=>setProposal(true)}>{t('ui.proposal.submit','Propose a game')}</Button></Row></Card>
+    {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
     <Dialog visible={proposal} title={t('ui.proposal.title','Propose a game')} onClose={()=>setProposal(false)}>
       <Field label={t('ui.proposal.name_label','Game name')} value={name} onChangeText={setName} maxLength={120}/><Field label={t('ui.proposal.description_label','Why this game?')} multiline value={description} onChangeText={setDescription} maxLength={2000}/><Field label={t('ui.proposal.rules_label','Link to the rules (optional)')} value={rules} onChangeText={setRules} autoCapitalize="none" keyboardType="url"/>
       <Button disabled={!name.trim()} onPress={()=>run(async()=>{await p.actions.request('POST','/game-proposals',{game_name:name.trim(),description:description.trim(),rules_url:rules.trim(),proposer_name:p.account?.display_name||''});setProposal(false);setName('');})}>{t('ui.proposal.submit','Submit proposal')}</Button>

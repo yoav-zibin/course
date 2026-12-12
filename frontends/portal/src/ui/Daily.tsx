@@ -36,7 +36,7 @@ function useAnswer<T>(path: string | null, refreshInForeground = false) {
 
 /** A streak badge beside the home heading; it adds no height above the game rows,
  * which load as they near the screen. Missions open in a dialog. */
-export function DailyBadge() {
+export function DailyBadge({details}: {details?: React.ReactNode} = {}) {
   const {p, run, navigate} = useApp();
   const {value: daily, set, reload} = useAnswer<DailyStatus>(p.account ? '/users/me/daily' : null, true);
   const [open, setOpen] = useState(false);
@@ -67,7 +67,7 @@ export function DailyBadge() {
       onPress={() => { reload(); setOpen(true); }}
       style={({pressed}) => [styles.flame, daily.counted_today && styles.flameLit, pressed && {opacity: 0.7}]}>
       <Copy style={{fontWeight: '800', color: daily.counted_today ? colors.ink : colors.text}}>
-        {`${daily.lost_streak > 0 ? '💔' : '🔥'} ${daily.streak}  ·  ${finished}/${daily.missions.length}`}
+        {copyText('Daily missions')} · {`${daily.lost_streak > 0 ? '💔' : '🔥'} ${daily.streak}  ·  ${finished}/${daily.missions.length}`}
       </Copy>
     </Pressable>
     <Dialog visible={open} title={copyText('Daily missions')} onClose={() => setOpen(false)}>
@@ -98,6 +98,7 @@ export function DailyBadge() {
           {copyText('Buy a freeze · {price} tokens', {price: daily.freeze_price})}</Button>
       </Row>
       <Copy small muted>{copyText('A freeze covers one missed day, and you earn one every 7 days. Days change at midnight UTC.')}</Copy>
+      {details}
     </Dialog>
     <Dialog visible={welcomeOpen} title={copyText('Welcome back!')} onClose={dismissWelcome}>
       {daily.streak > 0 && <>
@@ -126,7 +127,7 @@ export function WeeklyBadge() {
     <Pressable testID="weekly-badge" accessibilityRole="button" hitSlop={8}
       accessibilityLabel={copyText('Weekly leaderboard')} onPress={() => setOpen(true)}
       style={({pressed}) => [styles.flame, pressed && {opacity: 0.7}]}>
-      <Copy style={{fontWeight: '800'}}>🏆</Copy>
+      <Copy style={{fontWeight: '800'}}>🏆 {copyText('Leaderboard')}</Copy>
     </Pressable>
     <Dialog visible={open} title={copyText('Weekly leaderboard')} onClose={() => setOpen(false)}>
       {board?.friends && <Choices label={copyText('Show')} value={scope} onChange={setScope}

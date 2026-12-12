@@ -1,16 +1,10 @@
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
-import {Button, Copy, Row, Title, colors} from './components';
+import {Button, Copy, Row, colors} from './components';
 import {useApp} from './context';
+import {DailyBadge, WeeklyBadge} from './Daily';
 import {copyText} from '../platform/i18n';
 import type {DailyPanelData} from '../core/feature-bundle';
-
-// The daily panel lives on the home catalog. It only reads GET
-// /me/daily-panel: the endpoint reports the streak, the challenges and the
-// grant state (can_claim). This panel never claims anything itself. The box
-// has fixed geometry and is resident in every state: signed out, loading,
-// error and loaded content all swap inside the same frame.
-export const DAILY_PANEL_HEIGHT = 196;
 
 export function DailyPanel() {
   const {p, openAccount} = useApp();
@@ -53,8 +47,6 @@ export function DailyPanel() {
   } else {
     content = <>
       <Row>
-        <Copy small>{copyText('Day streak: {count}', {count: panel.streak.count})}</Copy>
-        <Copy small muted>{copyText('Best streak: {best}', {best: panel.streak.best})}</Copy>
         <Copy small muted>{copyText('{tokens} tokens', {tokens: panel.token_balance})}</Copy>
       </Row>
       <Copy small muted>{panel.daily_grant.can_claim
@@ -71,13 +63,19 @@ export function DailyPanel() {
   }
 
   return <View testID="daily-panel" style={s.panel}>
-    <Title small>{copyText('Your day')}</Title>
+    <Row>
+      <WeeklyBadge/>
+      {p.account && <DailyBadge details={panel && <Row>
+        <Copy small>{copyText('Day streak: {count}', {count: panel.streak.count})}</Copy>
+        <Copy small muted>{copyText('Best streak: {best}', {best: panel.streak.best})}</Copy>
+      </Row>}/>}
+    </Row>
     {content}
   </View>;
 }
 
 const s = StyleSheet.create({
-  panel: {height: DAILY_PANEL_HEIGHT, overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 16, gap: 8},
+  panel: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 12, gap: 6},
   challenges: {flexDirection: 'row', flexWrap: 'wrap', gap: 10},
   challenge: {flexBasis: 150, flexGrow: 1, gap: 2},
 });
