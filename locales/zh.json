@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url 不是目录中的头像",
   "error.friends_leaderboard_sign_in_required": "登录后查看好友排行榜",
   "error.avatar_not_owned": "你不拥有这个头像",
-  "error.leaderboard_scope_invalid": "scope 必须为 global 或 friends"
+  "error.leaderboard_scope_invalid": "scope 必须为 global 或 friends",
+  "error.collection_not_found": "找不到该收藏",
+  "error.collection_incomplete": "集齐此收藏中的所有物品后才能领取奖励",
+  "error.look_size": "请选择一到五件不同的装饰品",
+  "error.look_duplicate_kind": "每类最多可选一件装饰品",
+  "error.look_not_owned": "你还没有这套造型中的所有装饰品",
+  "error.cosmetic_no_longer_for_sale": "这件装饰品已停售",
+  "error.look_insufficient_tokens": "你的代币不足以购买这套造型"
 }

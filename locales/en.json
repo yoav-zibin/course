@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url is not a catalog avatar",
   "error.friends_leaderboard_sign_in_required": "sign in to see the friends leaderboard",
   "error.avatar_not_owned": "you don't own this avatar",
-  "error.leaderboard_scope_invalid": "scope must be global or friends"
+  "error.leaderboard_scope_invalid": "scope must be global or friends",
+  "error.collection_not_found": "collection not found",
+  "error.collection_incomplete": "own every item in this collection before claiming its reward",
+  "error.look_size": "select one to five different cosmetics",
+  "error.look_duplicate_kind": "select at most one cosmetic of each kind",
+  "error.look_not_owned": "you don't own every cosmetic in this look",
+  "error.cosmetic_no_longer_for_sale": "this cosmetic is no longer for sale",
+  "error.look_insufficient_tokens": "you don't have enough tokens for this look"
 }

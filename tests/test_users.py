@@ -38,6 +38,8 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
         "frame": "",
         "name_color": "",
         "name_effect": "",
+        "background": "",
+        "original_picture_url": user["picture_url"],
         "theme": "",
         "created_at": "2026-01-01T00:01:00Z",
         "updated_at": "2026-01-01T00:01:00Z",
@@ -53,6 +55,7 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
     }
     assert api.ok("GET", f"/users/{user['id']}") == {
         **user_without_password,
+        "original_picture_url": None,
         "token_balance": None, "last_token_grant_day": None,
         "free_tokens_granted": None, "is_verified": None,
         "notifications_enabled": None, "notification_prompt_seen": None, "notification_reminder_after_ms": None,

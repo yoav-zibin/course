@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url कैटलॉग अवतार नहीं है",
   "error.friends_leaderboard_sign_in_required": "मित्रों की लीडरबोर्ड देखने के लिए साइन इन करें",
   "error.avatar_not_owned": "यह अवतार आपके पास नहीं है",
-  "error.leaderboard_scope_invalid": "scope global या friends होना चाहिए"
+  "error.leaderboard_scope_invalid": "scope global या friends होना चाहिए",
+  "error.collection_not_found": "संग्रह नहीं मिला",
+  "error.collection_incomplete": "इनाम पाने के लिए पहले इस संग्रह की सभी चीज़ें हासिल करें",
+  "error.look_size": "एक से पाँच अलग-अलग सजावटी आइटम चुनें",
+  "error.look_duplicate_kind": "हर तरह का अधिकतम एक सजावटी आइटम चुनें",
+  "error.look_not_owned": "इस लुक के कुछ सजावटी आइटम आपके पास नहीं हैं",
+  "error.cosmetic_no_longer_for_sale": "यह सजावटी आइटम अब बिक्री के लिए उपलब्ध नहीं है",
+  "error.look_insufficient_tokens": "इस लुक के लिए आपके पास पर्याप्त टोकन नहीं हैं"
 }

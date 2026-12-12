@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url ist kein Katalog-Avatar",
   "error.friends_leaderboard_sign_in_required": "melde dich an, um die Freunde-Bestenliste zu sehen",
   "error.avatar_not_owned": "du besitzt diesen Avatar nicht",
-  "error.leaderboard_scope_invalid": "scope muss global oder friends sein"
+  "error.leaderboard_scope_invalid": "scope muss global oder friends sein",
+  "error.collection_not_found": "Sammlung nicht gefunden",
+  "error.collection_incomplete": "Du brauchst alle Artikel dieser Sammlung, um die Belohnung einzulösen.",
+  "error.look_size": "Wähle ein bis fünf verschiedene kosmetische Artikel aus.",
+  "error.look_duplicate_kind": "Wähle höchstens einen kosmetischen Artikel pro Art.",
+  "error.look_not_owned": "Dir gehören noch nicht alle kosmetischen Artikel dieses Looks.",
+  "error.cosmetic_no_longer_for_sale": "Dieser kosmetische Artikel wird nicht mehr verkauft.",
+  "error.look_insufficient_tokens": "Du hast nicht genug Marken für diesen Look."
 }

@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url ليس صورة من الكتالوج",
   "error.friends_leaderboard_sign_in_required": "سجّل الدخول لرؤية لوحة صدارة الأصدقاء",
   "error.avatar_not_owned": "أنت لا تملك هذه الصورة",
-  "error.leaderboard_scope_invalid": "يجب أن يكون scope هو global أو friends"
+  "error.leaderboard_scope_invalid": "يجب أن يكون scope هو global أو friends",
+  "error.collection_not_found": "لم يتم العثور على المجموعة",
+  "error.collection_incomplete": "احصل على كل عناصر المجموعة قبل المطالبة بمكافأتها",
+  "error.look_size": "اختر من عنصر إلى خمسة عناصر تجميلية مختلفة",
+  "error.look_duplicate_kind": "اختر عنصرا تجميليا واحدا على الأكثر من كل نوع",
+  "error.look_not_owned": "لا تملك كل العناصر التجميلية لهذا المظهر",
+  "error.cosmetic_no_longer_for_sale": "لم يعد هذا العنصر التجميلي معروضا للبيع",
+  "error.look_insufficient_tokens": "ليس لديك ما يكفي من الرموز لشراء هذا المظهر"
 }

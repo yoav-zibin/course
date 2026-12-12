@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url n'est pas un avatar du catalogue",
   "error.friends_leaderboard_sign_in_required": "connectez-vous pour voir le classement entre amis",
   "error.avatar_not_owned": "vous ne possédez pas cet avatar",
-  "error.leaderboard_scope_invalid": "scope doit être global ou friends"
+  "error.leaderboard_scope_invalid": "scope doit être global ou friends",
+  "error.collection_not_found": "collection introuvable",
+  "error.collection_incomplete": "obtenez tous les articles de cette collection avant de réclamer sa récompense",
+  "error.look_size": "sélectionnez entre un et cinq accessoires différents",
+  "error.look_duplicate_kind": "sélectionnez au plus un accessoire de chaque type",
+  "error.look_not_owned": "certains accessoires de cette tenue ne vous appartiennent pas",
+  "error.cosmetic_no_longer_for_sale": "cet accessoire n’est plus en vente",
+  "error.look_insufficient_tokens": "vous n’avez pas assez de jetons pour cette tenue"
 }

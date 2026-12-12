@@ -1222,5 +1222,12 @@
   "error.picture_not_catalog_avatar": "picture_url no es un avatar del catálogo",
   "error.friends_leaderboard_sign_in_required": "inicia sesión para ver la clasificación de amigos",
   "error.avatar_not_owned": "no tienes este avatar",
-  "error.leaderboard_scope_invalid": "scope debe ser global o friends"
+  "error.leaderboard_scope_invalid": "scope debe ser global o friends",
+  "error.collection_not_found": "colección no encontrada",
+  "error.collection_incomplete": "debes tener todos los artículos de esta colección para reclamar la recompensa",
+  "error.look_size": "selecciona entre uno y cinco artículos cosméticos diferentes",
+  "error.look_duplicate_kind": "selecciona como máximo un artículo cosmético de cada tipo",
+  "error.look_not_owned": "no tienes todos los artículos cosméticos de este conjunto",
+  "error.cosmetic_no_longer_for_sale": "este artículo cosmético ya no está a la venta",
+  "error.look_insufficient_tokens": "no tienes suficientes fichas para este conjunto"
 }
