@@ -1,4 +1,4 @@
-"""BuildPlay's private asynchronous Gmail outbox. Only the delivery worker uses SMTP."""
+"""BuildPlay's private asynchronous email outbox. Only the delivery worker uses SMTP."""
 import argparse
 import base64
 from contextlib import contextmanager
@@ -84,6 +84,7 @@ def feedback_payload(payload):
     # Older producers and saved delivery records can still include an admin blind copy.
     clean = dict(payload)
     clean.pop("bcc", None)
+    clean["reply_to"] = REPORT_ADDRESS
     clean["from"] = REPORT_FROM
     return clean
 
@@ -142,6 +143,11 @@ class Outbox:
                     coalesce(m.finished,unixepoch())-m.queued AS elapsed_seconds FROM messages m;
             """)
 
+            db.execute("BEGIN IMMEDIATE")
+            # Existing attempts, including old report mail, used Gmail.
+            if "provider" not in {col[1] for col in db.execute("PRAGMA table_info(attempts)")}:
+                db.execute("ALTER TABLE attempts ADD COLUMN provider TEXT NOT NULL DEFAULT 'gmail'")
+
     @contextmanager
     def transaction(self):
         db = sqlite3.connect(self.path, timeout=15)
@@ -188,7 +194,7 @@ class Outbox:
         with self.transaction() as db:
             record = self.insert(db, reason, payload, key, ttl, now, 1 if ttl else 5)
             n = len(addresses(payload))
-            if n >= 405:
+            if n >= 405 and not key.startswith("feedback/"):
                 self.alert(db, "message recipient count", n, DAY, now)
             return record
 
@@ -210,7 +216,7 @@ class Outbox:
         db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", (marker, now))
 
     def usage(self, db, since):
-        return db.execute("""SELECT (SELECT count(*) FROM attempts WHERE charged>?) +
+        return db.execute("""SELECT (SELECT count(*) FROM attempts WHERE provider='gmail' AND charged>?) +
                              (SELECT count(*) FROM external_sent WHERE sent>?)""", (since, since)).fetchone()[0]
 
     @staticmethod
@@ -228,30 +234,33 @@ class Outbox:
                 continue
             db.execute("UPDATE messages SET payload=?,scrubbed=1 WHERE id=?", (json.dumps(payload), row["id"]))
 
-    def claim(self, now):
+    def claim(self, now, *, gmail_ready=True):
         with self.transaction() as db:
             db.execute("""UPDATE messages SET status='expired',finished=?,result='Expired before delivery'
                           WHERE status='queued' AND expires<=?""", (now, now))
             self.redact_auth(db)
-            ready = db.execute("SELECT count(*) FROM messages WHERE status='queued' AND due<=?", (now,)).fetchone()[0]
-            if not ready:
-                return None
-            minute = self.usage(db, now - 60)
-            daily = self.usage(db, now - 86400)
-            if minute + ready >= 9:
-                self.alert(db, "rolling minute", minute + ready, MINUTE, now)
-            if daily + ready >= 405:
-                self.alert(db, "rolling 24 hours", daily + ready, DAY, now)
-            if minute >= MINUTE or daily >= DAY or self.setting(db, "provider_pause") > now:
-                return None
+            ready = db.execute("""SELECT count(*) FROM messages WHERE status='queued' AND due<=?
+                                  AND dedupe NOT GLOB 'feedback/*'""", (now,)).fetchone()[0]
+            if ready and gmail_ready:
+                minute = self.usage(db, now - 60)
+                daily = self.usage(db, now - 86400)
+                if minute + ready >= 9:
+                    self.alert(db, "rolling minute", minute + ready, MINUTE, now)
+                if daily + ready >= 405:
+                    self.alert(db, "rolling 24 hours", daily + ready, DAY, now)
+                gmail_ready = minute < MINUTE and daily < DAY and self.setting(db, "provider_pause") <= now
             row = db.execute("""SELECT * FROM messages WHERE status='queued' AND due<=?
-                                ORDER BY priority,queued,rowid LIMIT 1""", (now,)).fetchone()
+                                AND (? OR dedupe GLOB 'feedback/*')
+                                ORDER BY priority,queued,rowid LIMIT 1""", (now, gmail_ready)).fetchone()
+            if row is None:
+                return None
+            provider = "resend" if row["dedupe"].startswith("feedback/") else "gmail"
             message_id = f"<{uuid.uuid4().hex}@buildplay.fun>"
-            attempt = db.execute("""INSERT INTO attempts(mail,message_id,started,charged,recipients,outcome)
-                                    VALUES(?,?,?,?,?,'connecting')""",
-                                 (row["id"], message_id, now, now, row["remaining"])).lastrowid
+            attempt = db.execute("""INSERT INTO attempts(mail,message_id,started,charged,recipients,provider,outcome)
+                                    VALUES(?,?,?,?,?,?,'connecting')""",
+                                 (row["id"], message_id, now, now, row["remaining"], provider)).lastrowid
             db.execute("UPDATE messages SET status='sending' WHERE id=?", (row["id"],))
-            return {**dict(row), "attempt": attempt, "message_id": message_id}
+            return {**dict(row), "provider": provider, "attempt": attempt, "message_id": message_id}
 
     def before_data(self, job, accepted, refused):
         with self.transaction() as db:
@@ -287,22 +296,48 @@ class Outbox:
     def interrupted(self):
         with self.transaction() as db:
             now = time.time()
-            db.execute("""UPDATE messages SET status='uncertain',result='Checking Gmail Sent for acceptance'
+            db.execute("""UPDATE messages SET status='uncertain',result='SMTP acceptance uncertain; reconcile with provider'
                  WHERE status='sending' AND id IN (SELECT mail FROM attempts WHERE outcome='transmitting')""")
             db.execute("UPDATE messages SET status='queued',due=? WHERE status='sending'", (now,))
             db.execute("""UPDATE attempts SET finished=?,charged=?,outcome=CASE outcome WHEN 'transmitting'
                        THEN 'uncertain' ELSE 'interrupted before DATA' END WHERE finished IS NULL""", (now, now))
 
 
-def send_one(box, job, password):
+@contextmanager
+def smtp_session(provider, gmail_password, resend_key):
+    tls = ssl.create_default_context()
+    if provider == "resend":
+        password = resend_key.read_text().strip()
+        if not password:
+            raise OSError("Missing Resend credential")
+        with smtplib.SMTP("smtp.resend.com", 587, timeout=20) as smtp:
+            smtp.starttls(context=tls)
+            smtp.login("resend", password)
+            yield smtp, REPORT_ADDRESS
+    elif provider == "gmail":
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=tls) as smtp:
+            smtp.login(ACCOUNT, gmail_password)
+            yield smtp, ACCOUNT
+    else:
+        raise ValueError("Unknown email provider")
+
+
+def send_one(box, job, password, resend_key):
     accepted, refused = [], {}
     transmitting = False
     try:
         payload = json.loads(job["payload"])
-        msg = mime(payload, job["message_id"]).as_bytes()
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ssl.create_default_context()) as smtp:
-            smtp.login(ACCOUNT, password)
-            code, response = smtp.mail(ACCOUNT)
+        if job["provider"] == "resend":
+            payload = feedback_payload(payload)
+        msg = mime(payload, job["message_id"])
+        # Resend can replace Message-ID in transit. Keep the original thread
+        # reference on the first message as well as on subsequent replies.
+        if (job["provider"] == "resend" and not msg["References"]
+                and re.fullmatch(r"BuildPlay report [a-f0-9]{32}", payload["subject"])):
+            msg["References"] = job["message_id"]
+        msg = msg.as_bytes()
+        with smtp_session(job["provider"], password, resend_key) as (smtp, envelope):
+            code, response = smtp.mail(envelope)
             if code != 250:
                 raise smtplib.SMTPResponseException(code, response)
             for address in json.loads(job["remaining"]):
@@ -322,7 +357,8 @@ def send_one(box, job, password):
                 code, response = smtp.data(msg)
                 if code != 250:
                     raise smtplib.SMTPResponseException(code, response)
-            box.complete(job, accepted, refused, "Gmail accepted" if accepted else "Recipients refused", retry=True)
+            provider = "Resend" if job["provider"] == "resend" else "Gmail"
+            box.complete(job, accepted, refused, f"{provider} accepted" if accepted else "Recipients refused", retry=True)
             transmitting = False
             # QUIT failure after confirmed acceptance must not undo that result.
             return
@@ -332,7 +368,7 @@ def send_one(box, job, password):
                 return
         quota = any(term in exc.smtp_error.lower() for term in (b"quota", b"sending limit", b"too many messages"))
         box.complete(job, [], refused, f"SMTP {exc.smtp_code}", retry=quota or exc.smtp_code < 500
-                     or isinstance(exc, smtplib.SMTPAuthenticationError), quota=quota)
+                     or isinstance(exc, smtplib.SMTPAuthenticationError), quota=quota and job["provider"] == "gmail")
     except (OSError, smtplib.SMTPException) as exc:
         with box.transaction() as db:
             if db.execute("SELECT finished FROM attempts WHERE id=?", (job["attempt"],)).fetchone()[0]:
@@ -378,7 +414,7 @@ def sync_sent(box, password):
                 mid = str(BytesParser(policy=policy.default).parsebytes(part[1]).get("Message-ID", ""))
                 with box.transaction() as db:
                     found = db.execute("""SELECT a.id AS attempt,a.accepted,a.refused,a.outcome,m.* FROM attempts a
-                                         JOIN messages m ON m.id=a.mail WHERE a.message_id=?""", (mid,)).fetchone()
+                                         JOIN messages m ON m.id=a.mail WHERE a.provider='gmail' AND a.message_id=?""", (mid,)).fetchone()
                     if not found:
                         db.execute("INSERT OR IGNORE INTO external_sent VALUES(?,?)", (validity + "/" + uid.decode(), sent))
                 if found and found["outcome"] == "uncertain":
@@ -388,7 +424,7 @@ def sync_sent(box, password):
             db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", (key, through))
 
 
-def serve(box, credentials, path):
+def serve(box, credentials, path, resend_key):
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
             self.connection.settimeout(10)
@@ -407,22 +443,27 @@ def serve(box, credentials, path):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         box.interrupted()
         refresh = 0
+        password = None
         while True:
             try:
-                settings = json.loads(credentials.read_text())
-                if settings["username"].casefold() != ACCOUNT or credentials.stat().st_mode & 0o077:
-                    raise ValueError("Invalid private Gmail settings")
-                password = settings["password"]
                 if time.monotonic() >= refresh:
-                    sync_sent(box, password)
-                    refresh = time.monotonic() + 60
-                job = box.claim(time.time())
+                    try:
+                        settings = json.loads(credentials.read_text())
+                        if settings["username"].casefold() != ACCOUNT or credentials.stat().st_mode & 0o077:
+                            raise ValueError("Invalid private Gmail settings")
+                        sync_sent(box, settings["password"])
+                        password = settings["password"]
+                    except Exception as exc:
+                        password = None
+                        print("Gmail worker paused:", type(exc).__name__, flush=True)
+                    refresh = time.monotonic() + (60 if password else 10)
+                job = box.claim(time.time(), gmail_ready=password is not None)
                 if job:
-                    send_one(box, job, password)
+                    send_one(box, job, password, resend_key)
                 else:
                     time.sleep(0.5)
             except Exception as exc:
-                print("Gmail worker paused:", type(exc).__name__, flush=True)
+                print("Mail worker paused:", type(exc).__name__, flush=True)
                 box.interrupted()
                 time.sleep(10)
 
@@ -434,6 +475,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     server = commands.add_parser("serve")
     server.add_argument("--credentials", type=Path, required=True)
+    server.add_argument("--resend-key", type=Path, default=Path(os.environ.get("CREDENTIALS_DIRECTORY", "/etc/buildplay")) / "resend-key")
     server.add_argument("--socket", default=SOCKET)
     commands.add_parser("status")
     commands.add_parser("recent")
@@ -445,7 +487,7 @@ def main():
         import fcntl
         with args.db.with_suffix(".lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            serve(box, args.credentials, args.socket)
+            serve(box, args.credentials, args.socket, args.resend_key)
         return
     with box.transaction() as db:
         if args.command == "status":

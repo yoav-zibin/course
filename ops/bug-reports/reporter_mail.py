@@ -63,8 +63,8 @@ def confirmed_delivery(config, payload, key, reason=None):
             not set(record["undelivered"]).intersection(payload["to"])):
         return record["id"]
     if record["status"] in ("queued", "sending", "uncertain"):
-        raise MailPending("Awaiting Gmail confirmation")
-    raise MailFailed("Gmail delivery ended with status " + record["status"])
+        raise MailPending("Awaiting Resend confirmation")
+    raise MailFailed("Resend delivery ended with status " + record["status"])
 
 
 def send(state, config, api, identifier, kind, *, body=None, screenshot=None, parent=None):

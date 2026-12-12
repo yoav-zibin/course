@@ -103,6 +103,7 @@ def test_thread_lookup_matches_exact_report_and_recipient(worker, tmp_path, monk
 
     inbox = worker.report_inbox
     (tmp_path / "mailbox.json").write_text("{}")
+    monkeypatch.setattr(inbox, "OUTBOX_DATABASE", tmp_path / "outbox.db")
     connection = MagicMock()
     mail = connection.__enter__.return_value
     monkeypatch.setattr(inbox, "connect", lambda _: connection)

@@ -110,7 +110,7 @@ def arrivals(state, config):
                     try:
                         reporter_mail.send(state, config, api, identifier, "receipt")
                     except reporter_mail.MailPending:
-                        pass  # Gmail owns the queued message; the receipt timer confirms completion.
+                        pass  # The outbox owns the queued message; the receipt timer confirms completion.
                     except (OSError, ValueError, RuntimeError) as exc:
                         print(f"Receipt requires reconciliation ({type(exc).__name__})", flush=True)
         if result["reconcile"] or time.monotonic() - last_scan >= 300 or not last_scan:

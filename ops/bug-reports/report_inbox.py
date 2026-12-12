@@ -12,9 +12,16 @@ import os
 import re
 import secrets
 import ssl
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+import sys
 import tempfile
 
 import review
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from outbound_mail import DATABASE as OUTBOX_DATABASE
 
 
 def connect(settings):
@@ -69,6 +76,17 @@ def outgoing_to(message, contact):
 def previous_outgoing(state, identifier, address):
     """Find an earlier message to this reporter, including receipts from older senders."""
     subject = "BuildPlay report " + review.report_id(identifier)
+    # Resend deliveries have no Gmail Sent copy. Match the delivered root
+    # by exact subject and accepted envelope recipient in the private outbox.
+    if OUTBOX_DATABASE.exists():
+        with closing(sqlite3.connect(OUTBOX_DATABASE.as_uri() + "?mode=ro", uri=True)) as db:
+            root = db.execute("""SELECT a.message_id FROM attempts a JOIN messages m ON m.id=a.mail
+                WHERE a.provider='resend' AND a.outcome='Resend accepted'
+                  AND json_extract(m.payload, '$.subject')=?
+                  AND EXISTS (SELECT 1 FROM json_each(a.accepted) WHERE value=? COLLATE NOCASE)
+                ORDER BY a.id DESC LIMIT 1""", (subject, address)).fetchone()
+            if root:
+                return root[0]
     with connect(json.loads((state / "mailbox.json").read_text())) as mail:
         for _ in report_folders(mail):
             for uid in reversed(matching(mail, subject)):
