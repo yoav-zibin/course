@@ -79,5 +79,10 @@
     "id": "17611851-ae1f-4420-b479-fda58a057b08",
     "version": 6,
     "patch": "bo-bing-v6-personal-roll.patch"
+  },
+  {
+    "id": "d6a745c7-bec1-4d0a-9ad5-901896d5ff91",
+    "version": 3,
+    "patch": "ludo-v3-readable-pass.patch"
   }
 ]
