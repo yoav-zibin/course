@@ -164,5 +164,10 @@
     "id": "6052458c-a65d-4c1b-973e-e78185875373",
     "version": 4,
     "patch": "the-duke-v4-draw-grid-over-tray.patch"
+  },
+  {
+    "id": "f7955bff-d213-4a08-a3a7-ae2b558adda7",
+    "version": 4,
+    "patch": "yote-v4-ignore-decorative-taps.patch"
   }
 ]
