@@ -715,9 +715,15 @@ export class PortalStore {
           this.patch({selectedMatch:this.decorate(match),selectedGameId:match.game_id});
           // The stored package is the author's original. Restore through the
           // same presentation repair as an explicit open before mounting SVG.
-          if (isValidDownloadedGame(this.exactPackage(match.game_id,match.game_version),match.game_id,match.game_version)) {
-            const game=await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id);
-            guard();if(game&&token===this.selection)this.patch({game});
+          if (this.exactPackage(match.game_id,match.game_version)) {
+            try {
+              const game=await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id);
+              guard();if(game&&token===this.selection)this.patch({game});
+            } catch (error) {
+              guard();
+              // A cache miss with no network must leave the rest of the portal usable.
+              if (this.state.network) throw error;
+            }
           }
         }
       }
