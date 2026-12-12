@@ -195,7 +195,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
       </>}
     </>}
     {allowed&&selected==='email'&&<View style={{gap:10}}><Copy small muted>{copyText('Prefer a link instead of a code?')}</Copy>{magicSent?<Copy small>{copyText('Check your email for your sign-in link. It works once and expires in 15 minutes.')}</Copy>:<Button secondary disabled={!identifier.trim()||!p.network} onPress={()=>act(async()=>{await p.actions.request('POST','/auth/email/magic/start',{email:identifier.trim()});setMagicSent(true);})}>{copyText('Email me a sign-in link')}</Button>}</View>}
-    {allowed&&oauthProviders.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Or continue with')}</Copy>{oauthProviders.map(provider=><OAuthProviderButton key={provider.name} provider={provider.name} label={copyText('Continue with {v0}',{v0:provider.label})} onPress={()=>startOAuth(provider.name)}/>)}</View>}
+    {allowed&&oauthProviders.length>0&&<View style={{gap:10}}>{oauthProviders.map(provider=><OAuthProviderButton key={provider.name} provider={provider.name} label={copyText('Continue with {v0}',{v0:provider.label})} onPress={()=>startOAuth(provider.name)}/>)}</View>}
     <Button secondary compact onPress={()=>setPrivacy(true)}>{t('ui.privacy.title','Privacy')}</Button>
     <PrivacyDialog visible={visible&&privacy} onClose={()=>setPrivacy(false)} />
   </Dialog>;

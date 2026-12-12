@@ -58,7 +58,7 @@ class MagicLinkStore:
     def _sign(self, payload_part: str) -> str:
         return _b64url(hmac.new(self._secret, payload_part.encode("ascii"), hashlib.sha256).digest())
 
-    def issue(self, email: str, client: str | None = None) -> str:
+    def issue(self, email: str, client: str | None = None, *, link_user_id: str | None = None) -> str:
         with self._lock:
             now = self._clock()
             for table in (self._starts, self._client_starts):
@@ -78,6 +78,8 @@ class MagicLinkStore:
             nonce = secrets.token_urlsafe(24)
             expires = now + self._ttl
             payload = {"e": email, "exp": expires, "n": nonce}
+            if link_user_id is not None:
+                payload["u"] = link_user_id
             payload_part = _b64url(json.dumps(payload, separators=(",", ":")).encode())
             self._issued[hashlib.sha256(nonce.encode()).hexdigest()] = expires
             self._starts[email] = [*starts, now]
@@ -85,7 +87,7 @@ class MagicLinkStore:
                 self._client_starts[client] = [*client_starts, now]
             return payload_part + "." + self._sign(payload_part)
 
-    def consume(self, token: str) -> str:
+    def consume(self, token: str, *, caller_id: str | None = None, require_bound: bool = False) -> str:
         """Validates [token] and returns its email. Each token works once."""
         with self._lock:
             parts = token.strip().split(".")
@@ -105,6 +107,9 @@ class MagicLinkStore:
                 raise MagicLinkError("This sign-in link is invalid. Request a new one.") from None
             if expires <= self._clock():
                 raise MagicLinkError("This sign-in link has expired. Request a new one.")
+            owner = payload.get("u")
+            if (require_bound and owner is None) or (owner is not None and owner != caller_id):
+                raise MagicLinkError("Open this link in the BuildPlay account where you requested it.")
             digest = hashlib.sha256(nonce.encode()).hexdigest()
             if self._issued.pop(digest, None) is None:
                 raise MagicLinkError("This sign-in link was already used. Request a new one.")

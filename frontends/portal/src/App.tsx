@@ -112,13 +112,14 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   // handoff page leaves in shared device storage before returning to the portal.
   useEffect(()=>{
     if(Platform.OS!=='web'||!p.ready||!p.baseUrl)return;
+    const emailLink=window.location.hash.startsWith('#link-email=');
     const link=takeOAuthLinkResult();
     if(link){
       setAccount(true);
       void p.actions.completeOAuthLink(link.provider,link.ticket).catch(()=>{});
     }
     let active=true;
-    void takeStoredAuthResponse().then(stored=>{if(active&&!link&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
+    void takeStoredAuthResponse().then(stored=>{if(active&&!link&&!emailLink&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
     const unsubscribe=subscribeAuthHandoff(p.baseUrl,auth=>{void p.actions.importLogin(auth).catch(()=>{});});
     return ()=>{active=false;unsubscribe();};
   },[p.ready,p.baseUrl]);
@@ -232,6 +233,13 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     onCloseMatchMenu();
     const target=playerLink(raw,routeBase);
     const homeUrl=new URL(raw,routeBase);
+    const emailToken=new URLSearchParams(homeUrl.hash.slice(1)).get('link-email');
+    if(homeUrl.pathname==='/portal'&&emailToken&&homeUrl.origin===new URL(routeBase).origin){
+      setAccount(true);
+      await p.actions.completeEmailLink(emailToken);
+      if(Platform.OS==='web')window.history.replaceState(null,'','/portal');
+      return;
+    }
     if(homeUrl.hostname==='expo-sharing'||(Platform.OS==='web'&&homeUrl.pathname==='/portal'&&homeUrl.searchParams.has('incoming'))){
       const draft=await readIncomingShare();
       if(draft?.items.length){

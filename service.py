@@ -1796,7 +1796,7 @@ class GamePlatform:
         email > guest); on ties the requested direction is kept.
 
         The caller must prove control of BOTH accounts: they authenticate as the
-        merged-away (replaced) user, and [into_password] must be the target's
+        requested source user, and [into_password] must be the target's
         password. Otherwise anyone could merge their own account into a victim's
         public user id and, since the replaced account's credentials then resolve
         to the survivor, act as the victim. Returns the surviving user.
@@ -1812,13 +1812,11 @@ class GamePlatform:
                 raise ForbiddenError(
                     "into_password is not the target account's password"
                 )
+            if self._resolve_replaced(source).id != caller_id:
+                raise ForbiddenError("only the source user can request the merge")
             source, target = self._merge_pair(
                 source, target, prefer_first_as_source=True
             )
-            if source.id != caller_id:
-                raise ForbiddenError(
-                    "only the merged-away user can request the merge"
-                )
             return self._merge_locked(source=source, into=target)
 
     def _merge_pair(

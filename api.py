@@ -212,6 +212,19 @@ def _get_caller_id_or_none(
 OptionalCallerId = Annotated[str | None, Depends(_get_caller_id_or_none)]
 
 
+def _login_caller(
+    platform: Platform, request: Request,
+    x_user_id: Annotated[str | None, Header()] = None,
+    x_user_password: Annotated[str | None, Header()] = None,
+) -> str | None:
+    if x_user_id is None and x_user_password is None:
+        return None
+    return _get_authenticated_user(platform, request, x_user_id, x_user_password).id
+
+
+LoginCaller = Annotated[str | None, Depends(_login_caller)]
+
+
 def _get_caller_id_or_anonymous(
     platform: Platform,
     request: Request,
@@ -898,8 +911,8 @@ def merge_users(
     logins move over, then it is marked as replaced by the surviving user (never
     deleted, so its old credentials keep working as an alias of the survivor).
     The stronger login method always survives (google > phone > email > guest);
-    on ties the requested direction is kept. Authenticate as the merged-away user,
-    and pass the surviving user's password as [body.into_password]: the caller
+    on ties the requested direction is kept. Authenticate as the URL's user,
+    and pass the requested target's password as [body.into_password]: the caller
     must control both accounts."""
     user = platform.merge_users(
         caller_id=caller_id,
@@ -997,7 +1010,7 @@ def _login_or_link(
 def auth_google(
     platform: Platform,
     request: Request,
-    caller_id: OptionalCallerId,
+    caller_id: LoginCaller,
     body: GoogleLogin,
     x_campaign_code: Annotated[str | None, Header()] = None,
     x_visitor_id: Annotated[str | None, Header()] = None,
@@ -1108,7 +1121,7 @@ def phone_start(
 @auth_router.post("/phone/verify")
 def phone_verify(
     platform: Platform, request: Request,
-    caller_id: OptionalCallerId, body: VerifyCode,
+    caller_id: LoginCaller, body: VerifyCode,
     x_campaign_code: Annotated[str | None, Header()] = None,
     x_visitor_id: Annotated[str | None, Header()] = None,
 ) -> AuthResponse:
@@ -1181,7 +1194,7 @@ def email_start(
 @auth_router.post("/email/verify")
 def email_verify(
     platform: Platform,
-    caller_id: OptionalCallerId,
+    caller_id: LoginCaller,
     body: VerifyCode,
     x_campaign_code: Annotated[str | None, Header()] = None,
     x_visitor_id: Annotated[str | None, Header()] = None,
@@ -1358,7 +1371,7 @@ def _oauth_profile_login(platform: Platform, provider: str, profile: oauth_provi
 
 @auth_router.post("/email/magic/start")
 def magic_link_start(
-    platform: Platform, request: Request, body: MagicLinkStart
+    request: Request, body: MagicLinkStart, caller_id: LoginCaller
 ) -> MagicLinkStarted:
     """Emails a signed, single-use sign-in link (15 minute TTL) to [body.email]."""
     if _auth_config_of(request).email.provider == "log":
@@ -1370,17 +1383,22 @@ def magic_link_start(
         raise HTTPException(HTTPStatus.BAD_REQUEST, "email doesn't look like an email address")
     store: MagicLinkStore = request.app.state.magic_link_store
     try:
-        token = store.issue(normalized, client=_client_address(request))
+        token = store.issue(normalized, client=_client_address(request), link_user_id=caller_id)
     except MagicLinkRateLimitError as error:
         raise HTTPException(HTTPStatus.TOO_MANY_REQUESTS, str(error)) from error
-    link = f"{_public_base(request)}/auth/email/magic/consume?token={token}"
+    if caller_id is None:
+        link = f"{_public_base(request)}/auth/email/magic/consume?token={token}"
+        instruction = "Use this link to sign in to BuildPlay."
+    else:
+        link = f"{_public_base(request)}/portal#link-email={token}"
+        instruction = "Open this link in the BuildPlay account where you requested it to add this email as a login."
     sender = request.app.state.email_sender
     try:
         if hasattr(sender, "send_message"):
             sender.send_message(
                 normalized,
                 "Your BuildPlay sign-in link",
-                "Use this link to sign in to BuildPlay. It works once and "
+                f"{instruction} It works once and "
                 f"expires in 15 minutes.\n\n{link}\n\n"
                 "If you didn't ask for this, just ignore this email.",
             )
@@ -1398,6 +1416,7 @@ def _consume_magic_link(
     request: Request,
     *,
     token: str,
+    require_bound: bool = False,
     display_name: str | None = None,
     as_user_id: str | None = None,
     invite_user_code: str | None = None,
@@ -1406,7 +1425,7 @@ def _consume_magic_link(
 ) -> AuthResponse:
     store: MagicLinkStore = request.app.state.magic_link_store
     try:
-        email = store.consume(token)
+        email = store.consume(token, caller_id=as_user_id, require_bound=require_bound)
     except MagicLinkError as error:
         raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
     return _login_or_link(
@@ -1439,13 +1458,15 @@ def magic_link_consume_get(
 def magic_link_consume_post(
     platform: Platform,
     request: Request,
-    caller_id: OptionalCallerId,
+    caller_id: LoginCaller,
     body: MagicLinkConsume,
+    link: bool = False,
 ) -> AuthResponse:
     return _consume_magic_link(
         platform,
         request,
         token=body.token,
+        require_bound=link,
         display_name=body.display_name,
         as_user_id=caller_id,
         invite_user_code=body.invite_user_code,

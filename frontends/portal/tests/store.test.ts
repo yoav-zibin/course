@@ -1548,16 +1548,16 @@ test('native browser account linking proves both accounts and stores the canonic
   const saved = browserStorage();
   saved['game-platform.accounts.v1'] = JSON.stringify([{ id: 'alice', password: 'guest-secret', display_name: 'Guest' }]); saved['game-platform.current-account.v1'] = 'alice';
   const calls: string[] = [];
-  const verified = { user_id: 'bob', password: 'verified-secret', display_name: 'Verified', linked_accounts: [{ kind: 'google' }] };
+  const verified = { user_id: 'bob', password: 'verified-secret', display_name: 'Verified', linked_accounts: [{ kind: 'discord' }] };
   const restore = mockedFetch((url, init) => {
     assert.doesNotMatch(url.href, /guest-secret|verified-secret/);
-    if (url.pathname === '/users/alice/merge') { calls.push('merge'); assert.equal(init.method, 'POST'); assert.equal((init.headers as any)['X-User-Id'], 'alice'); assert.equal((init.headers as any)['X-User-Password'], 'guest-secret'); assert.deepEqual(JSON.parse(init.body as string), { into_user_id: 'bob', into_password: 'verified-secret' }); return { id: 'bob' }; }
+    if (url.pathname === '/users/bob/merge') { calls.push('merge'); assert.equal(init.method, 'POST'); assert.equal((init.headers as any)['X-User-Id'], 'bob'); assert.equal((init.headers as any)['X-User-Password'], 'verified-secret'); assert.deepEqual(JSON.parse(init.body as string), { into_user_id: 'alice', into_password: 'guest-secret' }); return { id: 'bob' }; }
     if (url.pathname === '/auth/me') { calls.push('canonical'); assert.equal((init.headers as any)['X-User-Id'], 'bob'); assert.equal((init.headers as any)['X-User-Password'], 'verified-secret'); return verified; }
   });
   try {
-    const store = new PortalStore(testRuntime(), async base => { assert.equal(base, 'https://local.test'); return verified; }); await store.bootstrap('https://local.test'); await store.actions.browserLogin(true);
+    const store = new PortalStore(testRuntime(), async base => { assert.equal(base, 'https://local.test'); return verified; }); await store.bootstrap('https://local.test'); await store.actions.browserLogin(true,undefined,true);
     assert.deepEqual(calls, ['merge', 'canonical']); assert.equal(store.getSnapshot().account!.id, 'bob'); assert.deepEqual(store.getSnapshot().accounts.map(a => a.id), ['bob']);
-    assert.equal(JSON.parse(saved['game-platform.accounts.v1'])[0].linked[0].kind, 'google');
+    assert.equal(JSON.parse(saved['game-platform.accounts.v1'])[0].linked[0].kind, 'discord');
   } finally { restore(); }
 });
 test('account switch while browser login is open cannot merge or replace the new account', async () => {
@@ -1572,7 +1572,7 @@ test('account switch while browser login is open cannot merge or replace the new
 });
 test('backend merge refusal retains the original account and both sides remain recoverable', async () => {
   const saved = browserStorage(); saved['game-platform.accounts.v1'] = JSON.stringify([{ id: 'alice', password: 'guest-secret', display_name: 'Guest' }]); saved['game-platform.current-account.v1'] = 'alice';
-  const restore = mockedFetch(url => { if (url.pathname === '/users/alice/merge') throw new ApiError(409, 'Wait until shared matches end before merging'); });
+  const restore = mockedFetch(url => { if (url.pathname === '/users/bob/merge') throw new ApiError(409, 'Wait until shared matches end before merging'); });
   try {
     const store = new PortalStore(testRuntime(), async () => ({ user_id: 'bob', password: 'verified-secret', display_name: 'Verified' })); await store.bootstrap('https://local.test');
     await assert.rejects(store.actions.browserLogin(true), /shared matches end/); assert.equal(store.getSnapshot().account!.id, 'alice'); assert.equal(saved['game-platform.current-account.v1'], 'alice');
@@ -1581,7 +1581,7 @@ test('backend merge refusal retains the original account and both sides remain r
 test('linked local practice remains visible and resumes after a canonical-account restart', async () => {
   const saved = browserStorage(true); saved['game-platform.accounts.v1'] = JSON.stringify([{ id: 'alice', password: 'guest-secret', display_name: 'Guest' }]); saved['game-platform.current-account.v1'] = 'alice';
   const verified = { user_id: 'bob', password: 'verified-secret', display_name: 'Verified' };
-  const restore = mockedFetch(url => url.pathname === '/users/alice/merge' ? { id: 'bob' } : url.pathname === '/auth/me' ? verified : undefined);
+  const restore = mockedFetch(url => url.pathname === '/users/bob/merge' ? { id: 'bob' } : url.pathname === '/auth/me' ? verified : undefined);
   try {
     const store = new PortalStore(testRuntime(), async () => verified); await store.bootstrap('https://local.test'); await store.actions.startPractice('bundled-tictactoe', { humans: 2, computers: 0 });
     await store.actions.refresh(); const id = store.getSnapshot().selectedMatch!.id; const originalPlayers = store.getSnapshot().selectedMatch!.players;
@@ -1594,7 +1594,7 @@ test('linked local practice remains visible and resumes after a canonical-accoun
 test('failed canonical data commit keeps the original account selectable and all original saves untouched', async () => {
   const saved = browserStorage(true); saved['game-platform.accounts.v1'] = JSON.stringify([{ id: 'alice', password: 'guest-secret', display_name: 'Guest' }]); saved['game-platform.current-account.v1'] = 'alice';
   const verified = { user_id: 'bob', password: 'verified-secret', display_name: 'Verified' }; const repository = new AccountRepository('https://local.test');
-  const restore = mockedFetch(url => url.pathname === '/users/alice/merge' ? { id: 'bob' } : url.pathname === '/auth/me' ? verified : undefined);
+  const restore = mockedFetch(url => url.pathname === '/users/bob/merge' ? { id: 'bob' } : url.pathname === '/auth/me' ? verified : undefined);
   try {
     const store = new PortalStore(testRuntime(), async () => verified); await store.bootstrap('https://local.test'); await store.actions.startPractice('bundled-tictactoe', { humans: 2, computers: 0 });
     await store.actions.refresh(); const originalSource = saved[repository.key('alice')], originalAccounts = saved['game-platform.accounts.v1'];

@@ -485,7 +485,7 @@ def test_merge_requires_authenticating_as_the_source(
         api.request(
             "POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=bob
         )
-    ) == (403, "only the merged-away user can request the merge")
+    ) == (403, "only the source user can request the merge")
     # Nobody can merge a user into itself.
     assert error(
         api.request(
@@ -503,15 +503,13 @@ def test_merge_requires_authenticating_as_the_source(
         error(api.request("POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}))[0]
         == 401
     )
-    # The rank rule decides who is merged away: Ann's Google login outranks guest
-    # Bob, so Ann asking to merge herself into Bob is refused — Bob is the
-    # replaced party, not her.
+    # Either direction works with both credentials. Survivor rank still applies.
     api.ok("POST", "/auth/google", json={"id_token": "token"}, as_user=ann)
-    assert error(
-        api.request(
-            "POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=ann
-        )
-    ) == (403, "only the merged-away user can request the merge")
+    assert api.request("POST", f"/users/{ann}/merge", as_user=bob,
+                       json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}).status_code == 403
+    merged = api.ok("POST", f"/users/{ann}/merge", as_user=ann,
+                    json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]})
+    assert merged["id"] == ann
 
 
 def test_merge_into_someone_elses_account_needs_their_password() -> None:
