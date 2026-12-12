@@ -230,7 +230,8 @@ def investigate(state, config, job, row, evidence, api):
     with agent.checkout(config, state) as repo:
         evidence_file = repo.parent / "evidence.json"
         evidence_file.write_text(json.dumps({"report": row, "policy": policy, "trigger": evidence,
-                                            "source": job["source"], "history_newest_first": history}))
+                                            "source": job["source"], "history_newest_first": history,
+                                            "reporter_mail_available": bool(config.get("reporter_mail") and address)}))
         policy_path = repo / agent.POLICY
         prompt = (f"Handle only BuildPlay report {row['id']}. Reporter user ID: {row.get('reporter_user_id')}. "
                   f"Trusted or owner: {policy['preauthorized']}. Instructions URL: {agent.URL}. "
