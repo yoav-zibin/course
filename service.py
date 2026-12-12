@@ -7374,6 +7374,8 @@ class GamePlatform:
     def _update_match_ratings(
         self, match: Match, payout_order: dict[int, int | Fraction] | None,
     ) -> None:
+        if match.end_reason == "timed_out" and not self._enough_mission_moves(match):
+            return
         order = ratings.result_order(match, payout_order)
         if order is None:
             return

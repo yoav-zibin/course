@@ -387,7 +387,9 @@ def test_a_timeout_pays_the_pot_to_the_players_without_the_turn(stake: int) -> N
     world.platform.join_match(caller_id=world.cy, match_id=match.id)
     world.platform.start_match(caller_id=world.ann, match_id=match.id)
     before = _balances(world)
-    # Ann (seat 0) holds the first turn and lets it run out.
+    # Play four moves before Ann lets the clock run out.
+    for uid, next_seat in ((world.ann, 1), (world.bob, 0)) * 2:
+        world.move(match.id, uid, [next_seat])
     world.clock.advance(61)
     match = world.get(match.id)
     assert match.end_reason == "timed_out"
@@ -558,11 +560,14 @@ def test_everyone_is_notified_when_the_match_ends_on_time() -> None:
     assert sent == sorted([(world.ann, "The match in Duel is over"), (world.bob, "The match in Duel is over")])
 
 
-def test_repeated_timeout_reads_do_not_notify_twice() -> None:
+@pytest.mark.parametrize("moves_before_timeout", [0, 3, 4])
+def test_repeated_timeout_reads_do_not_notify_twice(moves_before_timeout: int) -> None:
     world = World()
     for user in (world.ann, world.bob):
         world.subscribe(user)
     mid = world.match(joiners=[world.bob])
+    for _ in range(moves_before_timeout):
+        world.move(mid, world.ann, [0])
     world.notifier.messages.clear()
     world.clock.advance(61)
     world.get(mid)
@@ -571,8 +576,10 @@ def test_repeated_timeout_reads_do_not_notify_twice() -> None:
     world.clock.advance(61)
     assert world.get(mid).status == "over"
     assert len(world.notifier.messages) == count
-    assert world.platform.get_user(world.ann).game_ratings[world.game] == 1484
-    assert world.platform.get_user(world.bob).game_ratings[world.game] == 1516
+    for uid, rating in ((world.ann, 1484), (world.bob, 1516)):
+        user = world.platform.get_user(uid)
+        assert user.game_ratings.get(world.game, 1500) == (rating if moves_before_timeout == 4 else 1500)
+        assert user.game_rated_counts.get(world.game, 0) == int(moves_before_timeout == 4)
 
 
 # The API
