@@ -55,11 +55,11 @@ export function ToolbarLinks({onGames,short,centered,turnStatus,clock,...actions
     <AccountActions {...actions} compact/>
   </View>;
 }
-type Destination='games'|'matches'|'chats'|'calls'|'store'|'leaderboard'|'record';
-export function PortalDrawerItems({gamesLabel,matchesLabel,onGames,onMatches,onChats,onCalls,onLeaderboard,onRecord,selected,...actions}:Actions&{
-  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;onChats:()=>void;onCalls:()=>void;onLeaderboard:()=>void;onRecord:()=>void;selected:Destination;
+type Destination='games'|'matches'|'chats'|'calls'|'store'|'daily-seed'|'streak'|'leaderboard'|'record';
+export function PortalDrawerItems({gamesLabel,matchesLabel,onGames,onMatches,onChats,onCalls,onDailySeed,onStreak,onLeaderboard,onRecord,selected,...actions}:Actions&{
+  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;onChats:()=>void;onCalls:()=>void;onDailySeed:()=>void;onStreak:()=>void;onLeaderboard:()=>void;onRecord:()=>void;selected:Destination;
 }){
-  const links:[Destination,string,()=>void][]=[['chats',copyText('Chats'),onChats],['calls',copyText('Calls'),onCalls],['games',gamesLabel,onGames],['matches',matchesLabel,onMatches],['leaderboard',copyText('Leaderboard'),onLeaderboard],['record',copyText('My record'),onRecord]];
+  const links:[Destination,string,()=>void][]=[['chats',copyText('Chats'),onChats],['calls',copyText('Calls'),onCalls],['games',gamesLabel,onGames],['matches',matchesLabel,onMatches],['daily-seed',copyText('Daily Seed'),onDailySeed],['streak',copyText('Streak'),onStreak],['leaderboard',copyText('Leaderboard'),onLeaderboard],['record',copyText('My record'),onRecord]];
   return <View testID="drawer-items" style={{gap:5}}>{links.map(([kind,label,open])=><Pressable key={kind} testID={`header-${kind}`} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{selected:selected===kind}}
     {...(Platform.OS==='web'&&selected===kind?{'aria-current':'page' as const}:{})} onPress={()=>{recordDiagnosticEvent('press',{label});open();}}
     style={({pressed})=>[s.row,selected===kind&&s.selected,pressed&&s.pressed]}>

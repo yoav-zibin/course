@@ -15,6 +15,8 @@ import {Button, Card, Copy, Dialog, Notice, Row, Title, applyTheme, colors} from
 import {Context, Screen, text} from './ui/context';
 import {PresenceProvider} from './ui/Presence';
 import type {Call} from './ui/CallOverlay';
+import {DailySeedPage} from './ui/DailySeed';
+import {DailyPanel} from './ui/DailyPanel';
 import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
 import {CatalogViewport} from './ui/catalog-viewport';
 import {AccountDeletionBanner} from './ui/AccountDeletion';
@@ -469,7 +471,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   React.useImperativeHandle(headerNavigation,()=>({games:()=>navigate('games'),account:()=>openHeaderDialog('account'),notifications:()=>openHeaderDialog('inbox'),store:()=>navigate('store')}));
   const navigationProps={
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
-    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onLeaderboard:()=>navigate('leaderboard'),onRecord:()=>navigate('record'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
+    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onDailySeed:()=>navigate('daily-seed'),onStreak:()=>navigate('streak'),onLeaderboard:()=>navigate('leaderboard'),onRecord:()=>navigate('record'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
   };
   const drawerItems=<PortalDrawerItems baseUrl={p.baseUrl} account={p.account} unread={p.unreadNotifications} ready={p.ready}
         {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
@@ -550,6 +552,8 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       : screen==='games' ? p.selectedGameId ? <GameDetail viewportHeight={Math.max(0,detailViewportHeight-2*detailPadding)} /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
       : Calls ? <Calls key={chatScope} onCall={enterCall}/>
       : Store ? <Store/>
+      : screen==='daily-seed' ? <DailySeedPage/>
+      : screen==='streak' ? <><Title>{copyText('Streak')}</Title><DailyPanel/></>
       : Leaderboard ? <Leaderboard/>
       : Record ? <Record/>
       : screen==='chats' ? chatView

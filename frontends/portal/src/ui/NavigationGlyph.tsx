@@ -28,6 +28,8 @@ const paths={
   notifications:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
   account:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
   store:'M4 8h16l-1.5 12h-13L4 8Zm4 0a4 4 0 0 1 8 0',
+  'daily-seed':'M4 6h16v15H4ZM8 3v5m8-5v5M4 10h16m-11 6 2 2 4-5',
+  streak:'M13 2c1 5-4 6-3 10l-3-3c-5 7-2 13 5 13s11-8 4-15c1 4-1 5-2 6 1-4 1-7-1-11Z',
   leaderboard:'M4 20v-6m5.5 6V5M15 20v-9M3 20h18',
 };
 type Icon=keyof typeof paths;

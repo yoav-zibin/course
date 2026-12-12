@@ -1,4 +1,22 @@
 {
+  "Daily Seed": {
+    "es": "Desafío diario",
+    "fr": "Défi du jour",
+    "de": "Tagesherausforderung",
+    "pt": "Desafio diário",
+    "zh": "每日挑战",
+    "hi": "दैनिक चुनौती",
+    "ar": "التحدي اليومي"
+  },
+  "Streak": {
+    "es": "Racha",
+    "fr": "Série",
+    "de": "Serie",
+    "pt": "Sequência",
+    "zh": "连续天数",
+    "hi": "लगातार खेलने के दिन",
+    "ar": "سلسلة الأيام"
+  },
   "Games": {
     "es": "Juegos",
     "fr": "Jeux",

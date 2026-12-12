@@ -1847,7 +1847,8 @@ export class PortalStore {
     if(match.move_count>0&&!presentOpening)await this.recoverPresentation(match);
     if (!this.localOnly && this.state.account && isOnline()) void this.sync().catch(() => {}); return match;
   }
-  async startDailySeedChallenge(game: Game) {
+  async startDailySeedChallenge(gameId: string, version: number) {
+    const game = await this.loadPinnedGame(gameId, version);
     // The server reserves the day's ranked attempt: a match id, the day's
     // seed and the pinned game version. The ranked match is an ordinary
     // local computer match played under that id and seed; when it syncs
@@ -2281,7 +2282,7 @@ export class PortalStore {
     setTheme: (theme: string) => this.perform(async () => { if (this.state.account) await this.updateProfile({ theme }); }),
     dailySeedToday: () => this.read('/daily-seed/today'),
     dailySeedLeaderboard: (day: string) => this.read(`/daily-seed/leaderboard?day=${encodeURIComponent(day)}`),
-    startDailySeedChallenge: (game: Game) => this.perform(() => this.startDailySeedChallenge(game)),
+    startDailySeedChallenge: (gameId: string, version: number) => this.perform(() => this.startDailySeedChallenge(gameId, version)),
     clearError: () => this.patch({ error: null }),
   };
 }

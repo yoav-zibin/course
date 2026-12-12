@@ -1,10 +1,10 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {View} from 'react-native';
 import {Button, Card, Choices, Copy, Dialog, Row, Title, colors} from './components';
-import {CoversContext, GameCover} from './GameCover';
+import {CatalogCovers, CoversContext, GameCover} from './GameCover';
 import {useApp} from './context';
 import {copyText} from '../platform/i18n';
-import type {Game, LocalMatch, Match} from '../core/types';
+import type {LocalMatch, Match} from '../core/types';
 
 // Daily Seed: one game and one seed for everyone each day (midnight ET).
 // The card reads GET /daily-seed/today; Play goes through
@@ -12,12 +12,6 @@ import type {Game, LocalMatch, Match} from '../core/types';
 // the server and starts the local computer match under the reserved id
 // and the day's seed. Results are recorded by the server only after the
 // finished match syncs back and its play is replayed and verified.
-//
-// The card is deliberately compact, like DailyPanel: the catalog's game
-// rows lazy-load within a small margin of the first screen, so a tall
-// card on top would push the first row out of that margin on phones.
-// The game's cover therefore appears as a small side thumbnail (the
-// catalog cover art at 104x59), never as a full-width cover.
 
 export interface DailySeedResult {
   kind: string; margin: number | null; moves: number;
@@ -49,15 +43,18 @@ function resultLabel(kind: string): string {
   return copyText('Loss');
 }
 
-function findGame(p: any, gameId: string): Game | undefined {
-  return [p.games, p.popularGames, p.recentGames, p.savedGames, ...Object.values(p.categoryGames)]
-    .map((games: Game[]) => games?.find(item => item.id === gameId))
-    .find(Boolean);
+export function DailySeedPage() {
+  const {p} = useApp();
+  const covers = useMemo(() => new CatalogCovers(), [p.baseUrl, p.account?.id, p.network, p.locale]);
+  useEffect(() => () => covers.close(), [covers]);
+  return <CoversContext.Provider value={covers}>
+    <Title>{copyText('Daily Seed')}</Title>
+    <DailySeedCard covers={covers}/>
+  </CoversContext.Provider>;
 }
 
-export function DailySeedCard() {
-  const {p, run, openAccount} = useApp();
-  const covers = useContext(CoversContext);
+function DailySeedCard({covers}: {covers: CatalogCovers}) {
+  const {p, run, openAccount, showSelectedMatch} = useApp();
   const [today, setToday] = useState<DailySeedToday | null>(null);
   const [error, setError] = useState('');
   const [boardOpen, setBoardOpen] = useState(false);
@@ -79,21 +76,16 @@ export function DailySeedCard() {
     return () => { current = false; };
   }, [accountId, p.baseUrl, p.network]);
 
-  const todayGame = today ? findGame(p, today.game_id) : undefined;
-  const coverPath = today && (todayGame?.version === today.game_version && todayGame.cover_url
-    || `/games/${encodeURIComponent(today.game_id)}/versions/${today.game_version}/cover`);
+  const coverPath = today && `/games/${encodeURIComponent(today.game_id)}/versions/${today.game_version}/cover`;
   const coverUri = coverPath ? new URL(coverPath, p.baseUrl).href : undefined;
   useEffect(() => {
-    if (!covers || !coverUri) return undefined;
+    if (!coverUri) return undefined;
     const uri = coverUri;
     return covers.row('daily-seed', () => [{key: uri, visible: true,
       load: (signal: AbortSignal) => covers.load(uri, signal)}]);
   }, [covers, coverUri]);
 
   if (!p.account) {
-    // A slim strip, not a full card: for signed-out visitors the catalog's
-    // first game row must stay within its lazy-load margin (see the note
-    // at the top of this file).
     return <Card testID="daily-seed-card" style={{padding: 14, gap: 8}}>
       <Row style={{justifyContent: 'space-between', flexWrap: 'nowrap'}}>
         <View style={{flex: 1, gap: 2}}>
@@ -116,7 +108,6 @@ export function DailySeedCard() {
       <Copy muted>{copyText('Loading today’s challenge…')}</Copy>
     </Card>;
   }
-  const game = todayGame;
   const statusLine = today.status === 'ranked' && today.result
     ? copyText('You finished: {v0} · Rank #{v1} · Streak {v2}', {v0: resultLabel(today.result.kind), v1: today.result.rank ?? '—', v2: today.streak.current})
     : today.status === 'started'
@@ -138,11 +129,13 @@ export function DailySeedCard() {
       </View>
     </Row>
     <Row>
-      <Button compact testID="daily-seed-play" disabled={!game} onPress={() => game && run(() => p.actions.startDailySeedChallenge(game))}>
+      <Button compact testID="daily-seed-play" onPress={() => run(async () => {
+        const match = await p.actions.startDailySeedChallenge(today.game_id, today.game_version);
+        if (match) showSelectedMatch(match.id);
+      })}>
         {today.status === 'ranked' ? copyText('Play again (practice)') : copyText('Play today’s challenge')}
       </Button>
       <Button compact secondary onPress={() => setBoardOpen(true)}>{copyText('Leaderboard')}</Button>
-      {!game && <Copy small muted>{copyText('Loading the game…')}</Copy>}
     </Row>
     <DailySeedLeaderboardDialog visible={boardOpen} onClose={() => setBoardOpen(false)}/>
   </Card>;
