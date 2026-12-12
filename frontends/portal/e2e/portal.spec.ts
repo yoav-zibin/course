@@ -331,6 +331,7 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
 
   for(const text of captions.slice(0,3)){
     await next.click();await expect(caption).toHaveText(text!);
+    await expect.poll(()=>body.evaluate(node=>node.scrollHeight-node.clientHeight)).toBeLessThanOrEqual(1);
   }
   await next.click();
   const remotePlay=page.getByTestId('history-play');

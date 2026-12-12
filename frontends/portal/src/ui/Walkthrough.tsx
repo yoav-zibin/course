@@ -43,6 +43,8 @@ export function Walkthrough({game, data, viewportHeight, onExit}: {
 }) {
   const {width,height} = useWindowDimensions();
   const dockNavigation = width < height && viewportHeight > 0;
+  const [bodyHeight, setBodyHeight] = useState(0);
+  const [captionHeight, setCaptionHeight] = useState(0);
   const {p} = useApp();
   const t = (key: string, fallback: string, params: Record<string, unknown> = {}) => text(p, key, fallback, params);
   const sessionRef = useRef<{machine: WalkthroughMachine; players: ReturnType<typeof walkthroughPlayers>} | null>(null);
@@ -103,6 +105,8 @@ export function Walkthrough({game, data, viewportHeight, onExit}: {
   const board = message
     ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
         <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
+          frameHeight={dockNavigation && bodyHeight > 0
+            ? Math.max(96, bodyHeight - (range ? 0 : captionHeight + 16)) : undefined}
           contextKey={`walkthrough:${game.id}:${game.version}`}
           onScene={(_scene, applied) => {paint.current.move = applied.move_count ?? null; paint.current.notify?.();}}
           onAnimationStateChange={(busy) => {paint.current.animating = busy; paint.current.notify?.();}}
@@ -141,9 +145,12 @@ export function Walkthrough({game, data, viewportHeight, onExit}: {
     {error ? <Notice error>{error}</Notice> : null}
     {dockNavigation
       ? <ScrollView testID="walkthrough-body-scroll" nestedScrollEnabled
+          onLayout={event => setBodyHeight(Math.floor(event.nativeEvent.layout.height))}
           style={{flex: 1,minHeight: 0}} contentContainerStyle={{gap: 16}}>
           {board}
-          {caption}
+          {caption && <View onLayout={event => setCaptionHeight(Math.ceil(event.nativeEvent.layout.height))}>
+            {caption}
+          </View>}
         </ScrollView>
       : board}
     <Card testID="walkthrough-navigation">
