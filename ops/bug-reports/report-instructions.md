@@ -38,6 +38,10 @@ For reward sequences and computer turns, identify where the sequence ran. When a
 
 When a follow-up reaches the same device or account access blocker, record which observation still requires that access and who can make it. If the reporter can supply the missing observation, check prior deliveries and ask once for the specific result. Keep a published fix pending verification while awaiting that check. If a reviewer must perform it, identify the test setup they need so another run can resume at the missing step.
 
+When correcting an earlier verification claim, include any outstanding request for reporter observations in the correction email if the reporter can help and the question has not already been delivered.
+
+When a follow-up inherits a database-backed replay, check whether an authorized isolated runner can exercise the released or affected revision. Record the observed result or the specific prerequisite that prevented the replay, such as runner access or an expired test allowance. Carry that prerequisite into the handoff so the next reviewer knows what must change before repeating the check.
+
 When auditing mail delivery, compare the prepared reply with the saved outbound payload in the private worker state under `feedback-mail/<run UUID>.json`. Check the provider confirmation, reply headers, recipient fields, body and attachment names. Older workers could append the submission, original screenshot and diagnostics to a follow-up or add a blind copy. Record discrepancies without copying addresses or evidence into the audit. A later correctly threaded message can establish that the mail format changed.
 
 When auditing an older run, check the current private report and the later history for that same report before requesting a revisit. Record what was still unverified at the time and whether a later review supplied the evidence, delivered the missing question, or recorded an owner-directed closure. Preserve the verification gap in the finding when the owner closed the backlog. For a finished follow-up with no prepared result, compare its input version with the intervening report update before classifying it as stuck.
