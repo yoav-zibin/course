@@ -127,7 +127,6 @@ export class PortalStore {
   private accountSelectionWrites: Promise<void> = Promise.resolve();
   private paginated = false;
   private messengerDelta = false;
-  private supportsSavedContacts = false;
   private addressBookRevision = 0;
   private paginatedCarousels = false;
   private categoryCarousels = false;
@@ -738,8 +737,7 @@ export class PortalStore {
       const applyCapabilities=(result:Record<string,unknown>)=>{
         this.paginated=result.pagination===true;
         this.messengerDelta=result.messenger_delta===true;
-        this.supportsSavedContacts=result.saved_contacts===true;
-        this.patch({messengerAvailable:this.messengerDelta});
+        this.patch({messengerAvailable:this.messengerDelta, supportsSavedContacts:result.saved_contacts===true});
         this.paginatedCarousels=result.game_carousels===true;
         this.categoryCarousels=result.catalog_carousels===true;
         if (!this.categoryCarousels) this.patch({gameCategories: [], categoryGames: {}});
@@ -793,11 +791,17 @@ export class PortalStore {
       if (this.state.account && isOnline()) await Promise.all([this.sync(),this.flushChat()].map(job=>job.catch(()=>{})));
       guard();
       const updateAuth=()=>this.read('/auth/config').then(authConfig=>{guard();this.patch({authConfig});});
-      if (startup) await this.startOfflineDownloads();
-      guard();
-      if (this.state.selectedMatch) { this.startOfflineDownloads();await Promise.all([this.state.selectedMatch.id===freshlyOpenedId?undefined:this.refreshMatch(),startup?updateAuth().catch(()=>{}):undefined]); return; }
+      if (this.state.selectedMatch) {
+        if (startup) await this.startOfflineDownloads();
+        guard();
+        this.startOfflineDownloads();
+        await Promise.all([this.state.selectedMatch?.id === freshlyOpenedId ? undefined : this.refreshMatch(), startup ? updateAuth().catch(() => {}) : undefined]);
+        return;
+      }
       const jobs: Promise<any>[] = [updateAuth(), this.loadCatalogCarousels(),
         ...Array.from(this.visibleCarousels, kind => this.refreshCarousel(kind))];
+      const matchIndex = startup ? this.startOfflineDownloads() : undefined;
+      if (matchIndex) jobs.push(matchIndex);
       if (!this.categoryCarousels || this.state.query) jobs.push(this.list('games'));
       // Older servers provide small, unpaged discovery lists that also seed
       // offline suggestions before a catalog screen has mounted.
@@ -806,7 +810,7 @@ export class PortalStore {
         if (this.state.account) jobs.push(this.refreshCarousel('recentGames'));
       }
       if (this.state.account) {
-        jobs.push(this.refreshNotifications(), this.list('savedGames'), this.refreshProfile());
+        jobs.push(this.refreshNotifications(), this.list('savedGames'));
         if (!startup && !this.messengerDelta) jobs.push(this.list('myMatches'));
       }
       const results = await Promise.allSettled(jobs); guard();
@@ -889,11 +893,11 @@ export class PortalStore {
     // old tail loses entries shifted across page 50 and retains evicted ones.
     const query = new URLSearchParams({limit: !more && this.state.notifications.length > 50 ? '100' : '50'}); if (cursor) query.set('cursor', cursor);
     const pending = (async () => {
-      if (!more && this.supportsSavedContacts && !this.state.savedAddressBook) {
-        await this.loadAddressBook().catch(() => {}); guard();
-      }
-      const result = await this.request('GET', `/users/me/notifications?${query}`); guard();
-      if (!more) await this.refreshProfile().catch(() => {}); guard();
+      const [result] = await Promise.all([
+        this.request('GET', `/users/me/notifications?${query}`),
+        more ? undefined : this.refreshProfile().catch(() => {}),
+      ]);
+      guard();
       if (!Array.isArray(result.items)) return;
       const pendingItems = pendingNotifications(result.items, this.state.baseUrl);
       const delivered=pendingItems.filter(item=>!this.deliveredChatNotifications.has(item.id)).flatMap(item=>{
@@ -2188,6 +2192,9 @@ export class PortalStore {
     refreshLocalMatchFromStorage: (key?:string|null) => this.refreshLocalMatchFromStorage(key),
     rememberAttribution:(url:string)=>this.rememberAttribution(url),
     watchInvite:()=>{if(this.requestedLink?.kind==='invite')this.requestedLink=this.state.selectedMatch?{kind:'match',id:this.state.selectedMatch.id}:null;},
+    loadSavedContacts: async () => {
+      if (this.state.account && this.state.supportsSavedContacts && !this.state.savedAddressBook && this.state.network) await this.loadAddressBook();
+    },
     importAddressBook: async (read: () => Promise<PhoneContact[]>) => {
       const guard = this.capture();
       const book = await read();

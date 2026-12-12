@@ -27,6 +27,10 @@ export function RecipientPicker({actions}: {
     return () => {active = false;};
   }, [api, revision]);
 
+  useEffect(() => {
+    p.actions.loadSavedContacts().catch(() => {});
+  }, [p.actions, p.account?.id, p.baseUrl, p.network, p.supportsSavedContacts, revision]);
+
   const ownCode = p.profile?.user_code || p.account?.user_code;
   const inviteUrl = friendInviteUrl(ownCode, p.baseUrl);
   const recipients = {members: selected.map(person => person.id)};

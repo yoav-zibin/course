@@ -7605,11 +7605,19 @@ class GamePlatform:
             return {"rank": rank, "display_name": user.display_name, "picture_url": user.picture_url,
                     "points": points, "you": caller is not None and user.id == caller.id}
 
+        # Both boards can include the same people. Share reads within this response.
+        profiles = {caller.id: caller} if caller is not None else {}
+
+        def board_user(user_id):
+            if user_id not in profiles:
+                profiles[user_id] = self._store.get_user(user_id)
+            return profiles[user_id]
+
         everyone, rank, mine = [], 0, None
         for row in self._store.get_leaderboard(self._week_board(monday)):
             if len(everyone) >= engagement.WEEKLY_SHOWN and (caller is None or mine is not None):
                 break
-            user = self._store.get_user(row["user_id"])
+            user = board_user(row["user_id"])
             if not visible(user):
                 continue
             rank += 1
@@ -7622,7 +7630,7 @@ class GamePlatform:
         if caller is not None:
             rows, users = [], {}
             for user_id in [caller.id, *sorted(caller.friend_ids)[:200]]:
-                user = caller if user_id == caller.id else self._store.get_user(user_id)
+                user = board_user(user_id)
                 if not visible(user) or user.id in users:
                     continue
                 users[user.id] = user
