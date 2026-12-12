@@ -207,3 +207,38 @@ test('linking Google survives reload when translation downloads fill browser sto
   await selectDrawerItem(page,'account');
   await expect(page.getByText(/Verified account ·/)).toBeVisible();
 });
+
+test('GitHub linking returns to the original account with both verified logins',async({page,request,baseURL})=>{
+  const user=await createUser(request,'GitHub link fixture');
+  user.linked=[{kind:'google',identifier:'original'}];
+  await seedAccounts(page,[user]);
+  await verifiedSignInFixtures(page,[user]);
+  await page.route('**/auth/config',route=>route.fulfill({json:{oauth_providers:['github']}}));
+  await page.route('**/auth/oauth/github/link',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    await route.fulfill({json:{url:new URL('/fixture-provider?state=fixture-state',baseURL).href}});
+  });
+  await page.route('**/fixture-provider?state=fixture-state',route=>route.fulfill({
+    contentType:'text/html',
+    body:`<script>
+      if(sessionStorage.getItem('buildplay.oauth-link-state')==='fixture-state'){
+        sessionStorage.setItem('buildplay.oauth-link-result',JSON.stringify({state:'fixture-state',provider:'github',ticket:'verified-proof'}));
+        location.replace('/portal');
+      }
+    </script>`,
+  }));
+  await page.route('**/auth/oauth/github/link/complete',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    expect(route.request().postDataJSON()).toEqual({ticket:'verified-proof'});
+    user.linked.push({kind:'github',identifier:'fixture-github'});
+    await route.fulfill({json:{...user,user_id:user.id,linked_accounts:user.linked}});
+  });
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
+  await page.getByRole('button',{name:'Confirm link',exact:true}).click();
+  await page.getByRole('button',{name:'Continue with GitHub',exact:true}).click();
+  await expect(page.getByText('GitHub (1)',{exact:true})).toBeVisible();
+  await expect(page.getByText('Google (1)',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
+});

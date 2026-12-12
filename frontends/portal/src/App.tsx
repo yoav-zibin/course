@@ -35,7 +35,7 @@ import {readLocalUiTest} from './platform/legacy';
 import {chatReceipt,notificationTarget} from './core/notifications';
 import {playerLink,matchInvitePath} from './core/links';
 import {callbackCode} from './platform/browser-login-protocol';
-import {subscribeAuthHandoff, takeStoredAuthResponse} from './platform/auth-handoff';
+import {subscribeAuthHandoff, takeStoredAuthResponse, takeOAuthLinkResult} from './platform/auth-handoff';
 import type {InAppNotification,Match} from './core/types';
 import {isSinglePlayerMatch} from './ui/match-kind';
 import {useNotificationDelivery} from './ui/useNotificationDelivery';
@@ -112,8 +112,13 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   // handoff page leaves in shared device storage before returning to the portal.
   useEffect(()=>{
     if(Platform.OS!=='web'||!p.ready||!p.baseUrl)return;
+    const link=takeOAuthLinkResult();
+    if(link){
+      setAccount(true);
+      void p.actions.completeOAuthLink(link.provider,link.ticket).catch(()=>{});
+    }
     let active=true;
-    void takeStoredAuthResponse().then(stored=>{if(active&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
+    void takeStoredAuthResponse().then(stored=>{if(active&&!link&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
     const unsubscribe=subscribeAuthHandoff(p.baseUrl,auth=>{void p.actions.importLogin(auth).catch(()=>{});});
     return ()=>{active=false;unsubscribe();};
   },[p.ready,p.baseUrl]);

@@ -1247,22 +1247,49 @@ def _oauth_config(request: Request, provider: str):
     return provider_def, config
 
 
-@auth_router.get("/oauth/{provider}/start")
-def oauth_start(request: Request, provider: str) -> RedirectResponse:
+def _oauth_start_url(request: Request, provider: str, link_user_id: str | None = None, native: bool = False) -> str:
     provider_def, config = _oauth_config(request, provider)
     redirect_uri = config.redirect_uri or f"{_public_base(request)}/auth/oauth/{provider}/callback"
     verifier = challenge = None
     if provider_def.pkce_required:
         verifier, challenge = oauth_providers.generate_pkce()
-    state = request.app.state.oauth_state_store.issue(provider, redirect_uri, verifier)
-    url = oauth_providers.build_authorize_url(
+    state = request.app.state.oauth_state_store.issue(
+        provider, redirect_uri, verifier, link_user_id=link_user_id, native=native
+    )
+    return oauth_providers.build_authorize_url(
         provider_def,
         client_id=config.client_id,
         redirect_uri=redirect_uri,
         state=state,
         code_challenge=challenge,
     )
-    return RedirectResponse(url, status_code=302, headers={"Cache-Control": "no-store"})
+
+
+@auth_router.get("/oauth/{provider}/start")
+def oauth_start(request: Request, provider: str) -> RedirectResponse:
+    return RedirectResponse(_oauth_start_url(request, provider), status_code=302, headers={"Cache-Control": "no-store"})
+
+
+@auth_router.post("/oauth/{provider}/link")
+def oauth_link_start(request: Request, provider: str, caller_id: CallerId, native: bool = False) -> JSONResponse:
+    url = _oauth_start_url(request, provider, caller_id, native)
+    return JSONResponse({"url": url}, headers={"Cache-Control": "no-store"})
+
+
+class OAuthLinkProof(BaseModel):
+    ticket: str
+
+
+@auth_router.post("/oauth/{provider}/link/complete")
+def oauth_link_complete(platform: Platform, request: Request, provider: str, caller_id: CallerId, body: OAuthLinkProof) -> JSONResponse:
+    try:
+        pending = request.app.state.oauth_state_store.consume(body.ticket, provider, link_user_id=caller_id)
+    except ProviderError as error:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
+    profile = pending.profile
+    assert profile is not None
+    auth = _oauth_profile_login(platform, provider, profile, caller_id)
+    return JSONResponse(auth.model_dump(mode="json"), headers={"Cache-Control": "no-store"})
 
 
 @auth_router.get("/oauth/{provider}/callback")
@@ -1300,16 +1327,33 @@ def oauth_callback(
         )
     except ProviderError as error:
         raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
-    auth = _login_or_link(
+    if pending.link_user_id is not None:
+        ticket = request.app.state.oauth_state_store.verified_link(pending, profile)
+        result = {"state": state, "provider": provider, "ticket": ticket}
+        headers = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
+        if pending.native:
+            return RedirectResponse("buildplay://oauth-link?" + urlencode(result), status_code=302, headers=headers)
+        # Continue in the same tab. A different tab cannot claim this callback.
+        return HTMLResponse(
+            "<!doctype html><meta charset=utf-8><p>Return to the tab where you started linking.</p><script>"
+            f"const result = {json.dumps(result)};"
+            "if (sessionStorage.getItem('buildplay.oauth-link-state') === result.state) {"
+            "sessionStorage.setItem('buildplay.oauth-link-result', JSON.stringify(result));"
+            "location.replace('/portal');}</script>", headers=headers,
+        )
+    return _auth_result(_oauth_profile_login(platform, provider, profile, None), request)
+
+
+def _oauth_profile_login(platform: Platform, provider: str, profile: oauth_providers.ProviderProfile, caller_id: str | None) -> AuthResponse:
+    return _login_or_link(
         platform,
         kind=provider,  # type: ignore[arg-type]
         identifier=profile.identifier,
         display_name=profile.display_name or profile.identifier,
         email=profile.email,
         picture_url=profile.picture_url,
-        as_user_id=None,
+        as_user_id=caller_id,
     )
-    return _auth_result(auth, request)
 
 
 @auth_router.post("/email/magic/start")

@@ -2211,6 +2211,13 @@ export class PortalStore {
     },
     loadMoreGames: (kind: GameCarousel) => this.loadCarousel(kind, true),
     loadMore: (kind: ListKind) => this.perform(() => this.list(kind, true)),
+    completeOAuthLink: (provider:string,ticket:string,intentGuard?:()=>void) => this.perform(async()=>{
+      const guard=this.capture();
+      intentGuard?.();
+      const auth=await this.request('POST','/auth/oauth/'+encodeURIComponent(provider)+'/link/complete',{ticket});
+      guard();intentGuard?.();
+      await this.saveLogin(auth,[],intentGuard);
+    }),
     selectGame: (id: string) => this.perform(() => this.selectGame(id)), selectMatch: (id: string, initialMatch?: Match) => this.perform(() => this.selectMatch(id, undefined, initialMatch)), clearMatch: () => this.clearMatch(), clearGame: () => this.clearGame(), importLogin: (response: any) => this.perform(() => this.saveLogin(response)),
     guest: (name: string,intentGuard?:()=>void) => this.perform(() => this.guest(name,intentGuard)), requestCode: (method: 'email' | 'phone', value: string, delivery?: string) => this.perform(() => this.requestCode(method, value, delivery)),
     browserLogin: (link = false,intentGuard?:()=>void,verifiedOnly=false) => this.perform(() => this.browserLogin(link,intentGuard,verifiedOnly)),

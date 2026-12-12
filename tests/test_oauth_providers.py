@@ -317,6 +317,55 @@ def test_callback_creates_a_linked_account(monkeypatch: pytest.MonkeyPatch) -> N
     assert replay.status_code == 400
 
 
+@pytest.mark.parametrize("already_registered", [False, True])
+def test_github_link_preserves_verified_account(monkeypatch, already_registered):
+    api = _oauth_api(github=GITHUB)
+    owner = api.new_user("Original player")
+    for kind in ("google", "email"):
+        api.platform.login_with_linked_account(
+            kind=kind, identifier="original@example.test", display_name="Original player", as_user_id=owner
+        )
+    profile = oauth_providers.ProviderProfile(identifier="777", display_name="GitHub player")
+    monkeypatch.setattr(oauth_providers, "exchange_code", lambda *args, **kwargs: profile)
+    if already_registered:
+        separate, _ = api.platform.login_with_linked_account(
+            kind="github", identifier="777", display_name="GitHub player"
+        )
+
+    path = "/auth/oauth/github/link"
+    assert api.request("POST", path).status_code == 401
+    start = api.ok("POST", path, as_user=owner)
+    state = parse_qs(urlparse(start["url"]).query)["state"][0]
+    callback = api.client.get("/auth/oauth/github/callback", params={"code": "code", "state": state})
+    assert callback.status_code == 200
+    assert "game-platform.auth-response" not in callback.text
+    result = json.loads(re.search(r"const result = (.*?);", callback.text)[1])
+    assert result["state"] == state
+    proof = {"ticket": result["ticket"]}
+    auth = api.ok("POST", path + "/complete", as_user=owner, json=proof)
+    assert auth["user_id"] == owner
+    assert auth["display_name"] == "Original player"
+    assert {a["kind"] for a in auth["linked_accounts"]} == {"google", "email", "github"}
+    assert auth["merged_from_user_id"] == (separate.id if already_registered else None)
+    assert api.request("POST", path + "/complete", as_user=owner, json=proof).status_code == 400
+
+
+def test_native_link_proof_is_bound_to_initiating_account(monkeypatch):
+    api = _oauth_api(github=GITHUB)
+    owner, other = api.new_user("Original"), api.new_user("Other")
+    path = "/auth/oauth/github/link"
+    start = api.ok("POST", path + "?native=true", as_user=owner)
+    state = parse_qs(urlparse(start["url"]).query)["state"][0]
+    monkeypatch.setattr(oauth_providers, "exchange_code", lambda *args, **kwargs: oauth_providers.ProviderProfile(identifier="777"))
+    callback = api.client.get("/auth/oauth/github/callback", params={"state": state, "code": "code"}, follow_redirects=False)
+    url = urlparse(callback.headers["location"])
+    assert (url.scheme, url.netloc) == ("buildplay", "oauth-link")
+    query = parse_qs(url.query)
+    assert query["state"] == [state]
+    assert api.request("POST", path + "/complete", as_user=other, json={"ticket": query["ticket"][0]}).status_code == 400
+    assert api.ok("GET", "/auth/me", as_user=owner)["linked_accounts"] == []
+
+
 def test_callback_html_handoff_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     api = _oauth_api(github=GITHUB)
     start = api.client.get("/auth/oauth/github/start", follow_redirects=False)
