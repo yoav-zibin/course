@@ -52,15 +52,20 @@ class MailPending(RuntimeError):
     """The central worker owns delivery and retries; check its receipt later."""
 
 
+class MailFailed(RuntimeError):
+    """The central ledger recorded a terminal delivery failure."""
+
+
 def confirmed_delivery(config, payload, key, reason=None):
     reason = reason or ("Feedback " + key.split("/")[-1].split("-")[0] if key.startswith("report/")
                         else "Feedback correspondence")
     record = OUTBOX.enqueue(reason, payload, key="feedback/" + key)
-    if record["status"] == "sent":
+    if record["status"] == "sent" or (record["status"] == "partial" and
+            not set(record["undelivered"]).intersection(payload["to"])):
         return record["id"]
     if record["status"] in ("queued", "sending", "uncertain"):
         raise MailPending("Awaiting Gmail confirmation")
-    raise RuntimeError("Gmail delivery ended with status " + record["status"])
+    raise MailFailed("Gmail delivery ended with status " + record["status"])
 
 
 def send(state, config, api, identifier, kind, *, body=None, screenshot=None, parent=None):

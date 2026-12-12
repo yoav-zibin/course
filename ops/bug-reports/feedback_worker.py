@@ -105,6 +105,13 @@ def arrivals(state, config):
                 with queue.database(state) as db:
                     queue.enqueue(db, identifier, key, "submission", {"version": row["updated_at"]})
                     db.execute("UPDATE jobs SET priority=0 WHERE event=?", (key,))
+                if config.get("reporter_mail") and row.get("mail_stage") == "receipt":
+                    try:
+                        reporter_mail.send(state, config, api, identifier, "receipt")
+                    except reporter_mail.MailPending:
+                        pass  # Gmail owns the queued message; the receipt timer confirms completion.
+                    except (OSError, ValueError, RuntimeError) as exc:
+                        print(f"Receipt requires reconciliation ({type(exc).__name__})", flush=True)
         if result["reconcile"] or time.monotonic() - last_scan >= 300 or not last_scan:
             reconcile(state, config, api)
             migrate_correspondence(state, config, api)
@@ -341,6 +348,7 @@ def send_outbox(state, config):
     while True:
         with queue.database(state) as db:
             job = db.execute("""SELECT * FROM jobs WHERE delivery IS NOT NULL AND delivered IS NULL
+                                AND coalesce(error,'') != 'mail: terminal delivery failure'
                                 AND due<=? ORDER BY priority,seq LIMIT 1""", (time.time(),)).fetchone()
         if not job:
             time.sleep(1)
@@ -386,6 +394,10 @@ def send_outbox(state, config):
             with queue.database(state) as db:
                 db.execute("UPDATE jobs SET delivered=?,error=NULL WHERE seq=?", (time.time(), job["seq"]))
                 log_event(db, job["seq"], "mail completed")
+        except reporter_mail.MailFailed:
+            with queue.database(state) as db:
+                db.execute("UPDATE jobs SET error='mail: terminal delivery failure' WHERE seq=?", (job["seq"],))
+                log_event(db, job["seq"], "mail: terminal delivery failure")
         except reporter_mail.MailPending:
             with queue.database(state) as db:
                 db.execute("UPDATE jobs SET due=? WHERE seq=?", (time.time() + 3, job["seq"]))

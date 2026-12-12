@@ -62,6 +62,7 @@ class OutboundMail:
 
 def addresses(payload):
     result = []
+    seen = set()
     for field in ("to", "cc", "bcc"):
         values = payload.get(field, [])
         if not isinstance(values, list):
@@ -69,8 +70,9 @@ def addresses(payload):
         for v in values:
             if not isinstance(v, str) or not re.fullmatch(r'[^\s<>,;@"\\]+@[^\s<>,;@"\\]+\.[^\s<>,;@"\\]+', v):
                 raise ValueError("Invalid email address")
-            if v.casefold() not in {r.casefold() for r in result}:
+            if v.casefold() not in seen:
                 result.append(v)
+                seen.add(v.casefold())
     if not result or not payload.get("to"):
         raise ValueError("Missing email recipient")
     return result
@@ -146,11 +148,14 @@ class Outbox:
         recipients = addresses(payload)
         data = json.dumps(payload, sort_keys=True)
         digest = hashlib.sha256((reason + data).encode()).hexdigest()
-        row = db.execute("SELECT id,status,digest FROM messages WHERE dedupe=?", (key,)).fetchone()
+        row = db.execute("SELECT id,status,digest,remaining,rejected FROM messages WHERE dedupe=?", (key,)).fetchone()
         if row:
             if row["digest"] != digest:
                 raise ValueError("Email key already has a different message")
-            return {"id": row["id"], "status": row["status"]}
+            result = {"id": row["id"], "status": row["status"]}
+            if row["status"] == "partial":
+                result["undelivered"] = json.loads(row["remaining"]) + json.loads(row["rejected"])
+            return result
         identifier = str(uuid.uuid4())
         status = "failed" if len(recipients) > DAY else "queued"
         db.execute("""INSERT INTO messages(id,dedupe,digest,reason,payload,remaining,status,priority,queued,due,
@@ -295,6 +300,9 @@ def send_one(box, job, password):
                 else:
                     refused[address] = code
             if accepted:
+                if job["expires"] is not None and job["expires"] <= time.time():
+                    box.complete(job, [], refused, "Challenge expired before SMTP DATA", retry=True)
+                    return
                 box.before_data(job, accepted, refused)
                 transmitting = True
                 code, response = smtp.data(msg)

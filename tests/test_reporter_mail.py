@@ -255,3 +255,18 @@ def test_hourly_digest_groups_by_reporter_and_retries_once(tmp_path, monkeypatch
     assert "Browser: Firefox 100.0" in alice["text"]
     assert [a["filename"] for a in alice["attachments"] if a["filename"].endswith(".png")] == [
         "one-original.png", "two-original.png"]
+
+
+def test_confirmed_delivery_waits_for_primary_recipient(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    payload = {"to": ["player@example.org"]}
+    enqueue = Mock(side_effect=[{"id": "mail", "status": "queued"},
+                                {"id": "mail", "status": "partial", "undelivered": ["copy@example.org"]},
+                                {"id": "mail", "status": "failed"}])
+    monkeypatch.setattr(mail.OUTBOX, "enqueue", enqueue)
+    with pytest.raises(mail.MailPending):
+        mail.confirmed_delivery({}, payload, "key")
+    assert mail.confirmed_delivery({}, payload, "key") == "mail"
+    with pytest.raises(mail.MailFailed):
+        mail.confirmed_delivery({}, payload, "key")
