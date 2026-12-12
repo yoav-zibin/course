@@ -307,9 +307,17 @@ def process(state, config, job):
         delivery = {"kind": "reporter", "text": result["email"], "address": saved["address"],
                     "user": saved["user"], "state": stage, "parent": evidence.get("parent")}
     if stage in ("pending", "pending_verification"):
+        followup = {"version": row["updated_at"]}
+        delay = 600
+        priority = 5
+        if stage == "pending_verification":
+            if job["source"] == "followup" and evidence.get("verification_commit") == result["commit"]:
+                delay = min(86400, 2 * evidence["verification_delay"])
+                priority = 10
+            followup.update(verification_commit=result["commit"], verification_delay=delay)
         with queue.database(state) as db:
-            queue.enqueue(db, row["id"], "follow:" + job["run"], "followup", {"version": row["updated_at"]},
-                          delay=600, priority=5)
+            queue.enqueue(db, row["id"], "follow:" + job["run"], "followup", followup,
+                          delay=delay, priority=priority)
     finish(state, job, delivery)
 
 
