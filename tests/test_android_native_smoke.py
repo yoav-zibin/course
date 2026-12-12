@@ -256,10 +256,10 @@ def test_native_report_draft_restores_account_after_keyboard_and_never_sends():
 
     value.wait = wait
     value.bug_report_from_account()
-    assert value.BUG_BUTTON in taps and "Close dialog" in taps
+    assert taps.count(value.BUG_BUTTON) == 2 and "Close dialog" in taps
     assert "Send report" not in taps and all("Send report" not in command for command in commands)
     assert (value.BUG_SCREENSHOT, {"scroll": True, "dialog": True}) in controls
-    assert (value.BUG_FIELD, {"editable": True, "scroll": True, "dialog": True}) in controls
+    assert "report-preview" in stages
     assert (value.BUG_FIELD, {"editable": True, "focused": True}) in controls
     assert ("Local smoke draft", {"editable": True, "focused": True}) in controls
     assert ("shell", "input", "text", "Local%ssmoke%sdraft") in commands

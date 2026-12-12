@@ -290,11 +290,10 @@ class NativeSmoke:
         self.tap(self.BUG_BUTTON, scroll=False)
         self.wait(self.BUG_DIALOG, timeout=20)
         self.wait(self.BUG_SCREENSHOT, scroll=True, dialog=True)
-        if self.find(self.dump(), self.BUG_BUTTON) is not None:
-            raise RuntimeError("The bug control is still accessible over the report dialog")
+        self.assert_bug_control("report-preview")
         self.capture("bug-02-report-preview")
-        field = self.wait(self.BUG_FIELD, editable=True, scroll=True, dialog=True)
-        self.tap_node(field)
+        # Pressing the floating button again focuses the open report's editor.
+        self.tap(self.BUG_BUTTON, scroll=False)
         self.wait(self.BUG_FIELD, editable=True, focused=True)
         self.command("shell", "input", "text", "Local%ssmoke%sdraft")
         # Exact text and retained focus catch overlay remounts on each letter.
