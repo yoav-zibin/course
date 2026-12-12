@@ -36,7 +36,8 @@ def test_restart_after_report_write_finishes_outbox_without_another_agent(worker
         job = db.execute("SELECT * FROM jobs").fetchone()
         assert job["finished"] and job["delivered"] is None
         assert json.loads(job["delivery"])["address"] == "player@example.org"
-        assert db.execute("SELECT count(*) FROM activity").fetchone()[0] == 1
+        assert [r[0] for r in db.execute("SELECT kind FROM activity ORDER BY id")] == [
+            "queued", "review started", "review completed"]
 
 
 def test_stale_reply_is_requeued_for_new_state(worker, tmp_path, monkeypatch):

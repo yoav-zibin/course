@@ -33,9 +33,11 @@ def initialize(state):
 
 
 def enqueue(db, identifier, event, source, data=None, *, priority=0, delay=0):
-    db.execute("""INSERT OR IGNORE INTO jobs(event,run,report,source,input,priority,due)
+    inserted = db.execute("""INSERT OR IGNORE INTO jobs(event,run,report,source,input,priority,due)
                   VALUES(?,?,?,?,?,?,?)""", (event, str(uuid.uuid4()), identifier, source,
                   json.dumps(data or {}), priority, time.time() + delay))
+    if inserted.rowcount:
+        db.execute("INSERT INTO activity(job,kind,created) VALUES(?,?,?)", (inserted.lastrowid, "queued", time.time()))
 
 
 def cursor(db, name):

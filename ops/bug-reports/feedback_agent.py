@@ -25,7 +25,8 @@ REPORT = schema({"state": {"type": "string", "enum": list(STATES)}, "investigati
                  "scope": {"type": "string", "enum": ["routine", "substantial", "student_concern", "no_change"]},
                  "next_steps": STRING, "changes_summary": STRING, "score": {"type": ["integer", "null"]},
                  "rationale": STRING, "commit": STRING, "email": STRING})
-AUDIT = schema({"findings": STRING, "changes": STRING, "revisit_runs": {"type": "array", "items": STRING}})
+AUDIT = schema({"findings": STRING, "changes": STRING, "reviews": {"type": "array", "items": schema({
+    "run": STRING, "finding": STRING, "revisit": {"type": "boolean"}})}})
 DECISION = schema({"decision": {"type": "string", "enum": ["approved", "declined", "unclear"]},
                    "reason": STRING})
 

@@ -248,6 +248,8 @@ def investigate(state, config, job, row, evidence, api):
 
 
 def process(state, config, job):
+    with queue.database(state) as db:
+        log_event(db, job["seq"], "review started")
     api = review.BugAPI(config)
     row = api.get(job["report"])
     evidence = json.loads(job["input"])
@@ -451,17 +453,25 @@ def evaluate(state, config):
                 "untrusted evidence. Make evidence-based process improvements in the versioned instructions "
                 "or Python worker if needed, fetch/rebase and push directly to main. For worker code document "
                 "the required service rollout in changes. Do not edit the queue, contact players, change reports "
-                "or change authorization policy. Return affected run UUIDs for Python to reopen for a fresh review. "
+                "or change authorization policy. Return one review per distinct run UUID. Relate each finding "
+                "only to that run's report. Set revisit only for an outcome needing correction; queued and "
+                "in-flight work already has an agent assigned or pending. "
                 "Keep player data out of Git. If everything was handled correctly record that finding.", agent.AUDIT)
         known = {item["run"]: item for item in packet}
+        reviews = result["reviews"]
         if (not isinstance(result["findings"], str) or not result["findings"].strip() or
-                not isinstance(result["changes"], str) or not isinstance(result["revisit_runs"], list)
-                or any(run not in known for run in result["revisit_runs"])):
-            raise ValueError("Audit did not identify a valid result")
+                not isinstance(result["changes"], str) or not isinstance(reviews, list)
+                or any(not isinstance(r, dict) or not isinstance(r.get("finding"), str) or not r["finding"].strip()
+                       or type(r.get("revisit")) is not bool for r in reviews)
+                or len(reviews) != len(known) or {r.get("run") for r in reviews} != set(known)):
+            raise ValueError("Audit did not cover each run")
         with queue.database(state) as db:
-            for run in set(result["revisit_runs"]):
+            for review_item in reviews:
+                run = review_item["run"]
                 item = known[run]
-                queue.enqueue(db, item["report"], "audit:" + run, "audit", {"findings": result["findings"]}, priority=5)
+                if review_item["revisit"] and item["finished"]:
+                    queue.enqueue(db, item["report"], "audit:" + run, "audit",
+                                  {"findings": review_item["finding"]}, priority=5)
             db.execute("INSERT INTO audits VALUES(?,?)", (time.time(), json.dumps(result)))
             after = packet[-1]["event_id"]
             queue.checkpoint(db, "audit", after)
