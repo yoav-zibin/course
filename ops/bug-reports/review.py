@@ -852,11 +852,11 @@ def snapshot(state_dir, *, actionable=False):
     return {"unhandled_reports": count, "private_snapshot": str(path)}
 
 
-def get_report(state_dir, identifier):
+def get_report(state_dir, identifier, *, read_only=False):
     """Retrieve even a resolved report privately, for lost-response confirmation."""
     config = configuration(state_dir)
     report = BugAPI(config).get(identifier)
-    if report["status"] == "handled":
+    if not read_only and report["status"] == "handled":
         complete_authorization(state_dir, config, identifier)
     body = with_review_policy(config, report, authorizations(state_dir, config))
     directory = state_dir / "snapshots"
@@ -1004,6 +1004,8 @@ def main():
     decision.add_argument("--from-yoav-in-this-thread", action="store_true", required=True)
     detail = commands.add_parser("get")
     detail.add_argument("id")
+    detail.add_argument("--read-only", action="store_true",
+                        help="Save the private snapshot without reconciling authorization records")
     assessment = commands.add_parser("assess", description="Score only after deep analysis and a concrete fix or no-change plan")
     assessment.add_argument("id")
     assessment.add_argument("--score", type=int, choices=range(11), required=True)
@@ -1039,7 +1041,7 @@ def main():
         closed = close_array_at_duplicates(args.state_dir, config, api, api.pending_ids())
         result = {"closed_array_at_duplicates": len(closed)}
     elif args.command == "get":
-        result = get_report(args.state_dir, args.id)
+        result = get_report(args.state_dir, args.id, read_only=args.read_only)
     elif args.command == "assess":
         result = assess_report(args.state_dir, args.id, score=args.score,
                                rationale_file=args.rationale_file, analysis_complete=args.analysis_complete,
