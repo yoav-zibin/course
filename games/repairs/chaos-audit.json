@@ -159,5 +159,10 @@
     "id": "f7955bff-d213-4a08-a3a7-ae2b558adda7",
     "version": 3,
     "patch": "yote-v3-center-touch-targets.patch"
+  },
+  {
+    "id": "6052458c-a65d-4c1b-973e-e78185875373",
+    "version": 4,
+    "patch": "the-duke-v4-draw-grid-over-tray.patch"
   }
 ]
