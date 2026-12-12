@@ -2793,7 +2793,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "جمع الحيل من خلال اتباع الدعوى واستخدام ترامب للفوز على الصدارة عندما يكون ذلك ممكنا.",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "اللاعب 1 · A من الألماس\nقيادة الآس من الماس. فإنه يضع بطاقة قوية في خدعة ويحدد الماس كدعوة لمتابعة.",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "اللاعب 2 · 8 من الألماس\nثمان من الماس يتبع. لا يمكن أن تتجاوز الآس.",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "اللاعب 3 · 9 من الألماس\nالتسعة أيضاً يتبعون الماس. لم يظهر أي ترامب ، لذلك الآس يجمع الخدعة الكاملة."
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "اللاعب 3 · 9 من الألماس\nالتسعة أيضاً يتبعون الماس. لم يظهر أي ترامب ، لذلك الآس يجمع الخدعة الكاملة.",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "اللاعب 2 · 8 من القلوب\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 3 / 2 / 3 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
@@ -2838,7 +2839,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "Sammeln Sie Tricks, indem Sie Anzug und Trumpf, um die Führung zu schlagen, wenn möglich.",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Spieler 1 · Karo A\nFühren Sie das Ass der Diamanten. Es setzt eine starke Karte in den Stich und setzt Diamanten als die Farbe zu folgen.",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Spieler 2 · Karo 8\nEs folgt die Karo-Acht. Es kann das Ass nicht überholen.",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Spieler 3 · Karo 9\nDie neun folgen auch Diamanten. Kein Trumpf ist erschienen, so dass das Ass den kompletten Trick sammelt."
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Spieler 3 · Karo 9\nDie neun folgen auch Diamanten. Kein Trumpf ist erschienen, so dass das Ass den kompletten Trick sammelt.",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "Spieler 2 · Herz 8\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 3 / 2 / 3 betragen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -2883,7 +2885,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "Recoge trucos siguiendo el palo y usando triunfo para vencer al plomo cuando sea posible.",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Jugador 1 · A de Diamantes\nLidera el as de diamantes. Pone una carta fuerte en el truco y establece diamantes como el traje a seguir.",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Jugador 2 · 8 de Diamantes\nEl ocho de diamantes sigue. No puede superar el as.",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Jugador 3 · 9 de Diamantes\nLos nueve también siguen a los diamantes. No ha aparecido triunfo, por lo que el as recoge el truco completo."
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Jugador 3 · 9 de Diamantes\nLos nueve también siguen a los diamantes. No ha aparecido triunfo, por lo que el as recoge el truco completo.",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "Jugador 2 · 8 de Corazones\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 3 / 2 / 3, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -2928,7 +2931,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "Recueillir des astuces en suivant le costume et en utilisant la touche pour battre le plomb lorsque c'est possible.",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Joueur 1 · A de Carreau\nMenez l'as de diamants. Il met une carte forte dans le tour et met les diamants comme le costume à suivre.",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Joueur 2 · 8 de Carreau\nLe huit de diamants suit. Il ne peut pas dépasser l'as.",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Joueur 3 · 9 de Carreau\nLes neuf suivent également les diamants. Aucun atout n'est apparu, donc l'as recueille l'as complet."
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Joueur 3 · 9 de Carreau\nLes neuf suivent également les diamants. Aucun atout n'est apparu, donc l'as recueille l'as complet.",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "Joueur 2 · 8 de Cœur\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 3 / 2 / 3, dans l’ordre des joueurs. La partie se terminera par un match nul."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -2973,7 +2977,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "ट्रैक का पालन करके चालों को इकट्ठा करें और जितना संभव हो उतना लीड को हराने के लिए ट्रम्प का उपयोग करें।",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "खिलाड़ी 1 · ईंट का A\nडायमंड के एसी का नेतृत्व करें। यह ट्रिक्स में एक मजबूत कार्ड डालता है और डायमंड को अनुसरण करने के लिए उपकरण के रूप में स्थापित करता है।",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "खिलाड़ी 2 · ईंट का 8\n8 डायमंड के बाद आते हैं यह एसीएस को पार नहीं कर सकता है।",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "खिलाड़ी 3 · ईंट का 9\n9 में हीरे भी होते हैं। कोई ट्रम्प नहीं दिखाई दिया है, इसलिए एसी पूरी चाल को इकट्ठा करता है।"
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "खिलाड़ी 3 · ईंट का 9\n9 में हीरे भी होते हैं। कोई ट्रम्प नहीं दिखाई दिया है, इसलिए एसी पूरी चाल को इकट्ठा करता है।",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "खिलाड़ी 2 · पान का 8\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 3 / 2 / 3 होंगे। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
@@ -3018,7 +3023,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "Colete truques seguindo o fato e usando trunfo para vencer a liderança quando possível.",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Jogador 1 · A de Ouros\nLevar o ás de diamantes. Ele coloca um cartão forte no truque e coloca diamantes como o terno a seguir.",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Jogador 2 · 8 de Ouros\nO oito de diamantes segue. Não pode ultrapassar o ás.",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Jogador 3 · 9 de Ouros\nOs nove também segue diamantes. Nenhum trunfo apareceu, então o ás coleta o truque completo."
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Jogador 3 · 9 de Ouros\nOs nove também segue diamantes. Nenhum trunfo apareceu, então o ás coleta o truque completo.",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "Jogador 2 · 8 de Copas\nIsso decidirá a última vaza da distribuição. Os placares finais serão 3 / 2 / 3, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "replay": "A ver a jogada {index} de {total} · só leitura",
@@ -3063,7 +3069,8 @@
         "Collect tricks by following suit and using trump to beat the lead when possible.": "收集花招,跟着西装,用王牌 在可能的情况下击败领先。",
         "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "玩家 1 · 方块A\n领导钻石A。它把坚固的卡片放进戏法中 并设置钻石作为效仿。",
         "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "玩家 2 · 方块8\n钻石的8号如下。它不能超越王牌",
-        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "玩家 3 · 方块9\n这9个也跟随钻石。没有王牌出现,所以王牌收集了全部的把戏"
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "玩家 3 · 方块9\n这9个也跟随钻石。没有王牌出现,所以王牌收集了全部的把戏",
+        "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw.": "玩家 2 · 红桃8\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为3 / 2 / 3。 这局将以平局结束。"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -3102,8 +3109,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect tricks by following suit and using trump to beat the lead when possible.",
-        "move": null
+        "text": "Collect tricks by following suit and using trump to beat the lead when possible."
       },
       {
         "text": "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.",
@@ -3122,6 +3128,112 @@
         "move": {
           "card": 6
         }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        },
+        "text": "Player 2 · 8 of Hearts\nThis will settle the last trick of the deal. The final scores will be 3 / 2 / 3 in seat order. The game will end in a draw."
       }
     ]
   }

@@ -2894,8 +2894,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "اللاعب 1\nالأحمر يعطي فكرة عن الثعلب 1. الثعلب هو ثعلب أنثى ، لذلك يشير الدليل إلى كلمة واحدة محددة دون قول الكلمة نفسها.",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "اللاعب 3 · Fox\nالأحمر يختار فوكس. يتم الكشف عن وكيل أحمر والأحمر يحتاج الآن ثمانية أكثر.",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "اللاعب 3 · إنهاء الدور\nتوقف عن التخمين أشار الدليل إلى كلمة واحدة فقط ، ويمكن لتخمين إضافي أن يكشف عن عميل أزرق أو قاتل.",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "اللاعب 2\nالبحث 1 لأن كلمة زرقاء واحدة تسمي المكان الذي تحدث فيه التجارب.",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "اللاعب 4 · Lab\nالأزرق يختار المختبر. يكشف عن وكيل أزرق ، تاركاً الأزرق مع سبعة للعثور عليه."
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "اللاعب 3 · Whole\nسيكشف هذا التخمين القاتل، فيمنح الفريق المنافس الفوز فورًا. سيفوز اللاعبون 2 و4 معًا."
       },
       "client_strings": {
         "clue_line": "التلميح {word} · {count}   |   المحاولات {left}",
@@ -2939,8 +2938,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Spieler 1\nRot gibt den Hinweis Vixen 1. Ein Vixen ist ein weiblicher Fuchs, so dass der Hinweis auf ein bestimmtes Wort verweist, ohne das Wort selbst zu sagen.",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Spieler 3 · Fox\nRot wählt Fox. Ein roter Agent wird enthüllt und Rot braucht jetzt noch acht.",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Spieler 3 · Zug beenden\nHör auf zu raten. Der Hinweis deutete auf nur ein Wort hin, und eine zusätzliche Vermutung konnte einen blauen Agenten oder den Attentäter aufdecken.",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Spieler 2\nBlaue Hinweise Forschung 1, weil ein blaues Wort einen Ort nennt, an dem Experimente stattfinden.",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Spieler 4 · Lab\nBlau wählt Lab. Es zeigt einen blauen Agenten, so dass Blue mit sieben zu finden."
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "Spieler 3 · Whole\nDieser Tipp deckt den Attentäter auf und bringt dem gegnerischen Team sofort den Sieg. Die Spieler 2 und 4 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "clue_line": "Hinweis {word} · {count}   |   Versuche {left}",
@@ -2984,8 +2982,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Jugador 1\nEl rojo da la pista de Vixen 1. Un vixen es una zorra hembra, por lo que la pista apunta hacia una palabra específica sin decir la palabra en sí.",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Jugador 3 · Fox\nRojo selecciona a Fox. Un agente rojo es revelado y Rojo ahora necesita ocho más.",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Jugador 3 · Terminar turno\nDeja de adivinar. La pista apuntaba a una sola palabra, y una suposición adicional podría descubrir a un agente azul o al asesino.",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Jugador 2\nPistas azules Investigación 1 porque una palabra azul nombra un lugar donde los experimentos ocurren.",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Jugador 4 · Lab\nAzul selecciona laboratorio. Revela un agente azul, dejando Azul con siete para encontrar."
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "Jugador 3 · Whole\nEsta elección descubrirá al asesino y dará la victoria inmediata al equipo rival. Ganarán juntos los jugadores 2 y 4."
       },
       "client_strings": {
         "clue_line": "Pista {word} · {count}   |   Intentos {left}",
@@ -3029,8 +3026,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Joueur 1\nLe rouge donne l'indice Vixen 1. Un ixen est un renard femelle, donc l'indice pointe vers un mot spécifique sans dire le mot lui-même.",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Joueur 3 · Fox\nRouge sélectionne Fox. Un agent rouge est révélé et Red a maintenant besoin de huit autres.",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Joueur 3 · Terminer le tour\nArrête de deviner. L'indice n'indique qu'un seul mot, et une conjecture supplémentaire pourrait révéler un agent bleu ou l'assassin.",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Joueur 2\nBlue indices Research 1 parce qu'un mot bleu désigne un endroit où des expériences se produisent.",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Joueur 4 · Lab\nBlue sélectionne Lab. Il révèle un agent bleu, laissant Blue avec sept à trouver."
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "Joueur 3 · Whole\nCe choix révélera l’assassin et donnera immédiatement la victoire à l’équipe adverse. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "clue_line": "Indice {word} · {count}   |   Essais {left}",
@@ -3074,8 +3070,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "खिलाड़ी 1\nरेड ने विक्सन 1 का संकेत दिया है। एक विक्सन एक महिला फोक्स है, इसलिए संकेत शब्द के बिना एक विशिष्ट शब्द की ओर जाता है।",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "खिलाड़ी 3 · Fox\nरेड फॉक्स का चयन करता है। लाल एजेंट का पता लगाया जा रहा है और अब लाल को आठ और की जरूरत है।",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "खिलाड़ी 3 · बारी समाप्त करें\nअनुमान लगाना बंद करो। संकेत केवल एक शब्द को इंगित करता था, और एक अतिरिक्त अनुमान एक ब्लू एजेंट या हत्यारे का पता लगा सकता था।",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "खिलाड़ी 2\nनीले संकेत अनुसंधान 1 क्योंकि एक नीला शब्द एक जगह का नाम देता है जहां प्रयोग होते हैं।",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "खिलाड़ी 4 · Lab\nनीले रंग का चयन करें। यह एक ब्लू एजेंट का खुलासा करता है, नीले को ढूंढने के लिए सात के साथ छोड़ देता है।"
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "खिलाड़ी 3 · Whole\nइस अनुमान से हत्यारा सामने आएगा और विरोधी टीम तुरंत जीत जाएगी। खिलाड़ी 2 और 4 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "clue_line": "सुराग {word} · {count}   |   बाकी प्रयास {left}",
@@ -3119,8 +3114,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Jogador 1\nRed dá a pista Vixen 1. Uma vixen é uma raposa fêmea, então a pista aponta para uma palavra específica sem dizer a palavra em si.",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Jogador 3 · Fox\nVermelho seleciona Fox. Um agente vermelho é revelado e Vermelho agora precisa de mais oito.",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Jogador 3 · Encerrar turno\nPára de adivinhar. A pista apontou para apenas uma palavra, e um palpite extra poderia descobrir um agente azul ou o assassino.",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Jogador 2\nIndícios azuis Pesquisa 1 porque uma palavra azul nomeia um lugar onde as experiências acontecem.",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Jogador 4 · Lab\nAzul seleciona Laboratório. Ele revela um agente azul, deixando Blue com sete para encontrar."
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "Jogador 3 · Whole\nEste palpite revelará o assassino e dará a vitória imediata à equipe adversária. Os jogadores 2 e 4 vencerão juntos."
       },
       "client_strings": {
         "clue_line": "Pista {word} · {count}   |   Tentativas {left}",
@@ -3164,8 +3158,7 @@
         "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "玩家 1\n红色给出了线索Vixen 1 。一个狐狸是一个女性, 所以线索指向一个特定单词 而不说单词本身。",
         "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "玩家 3 · Fox\n红色选择狐狸。红色毒剂暴露了 红军现在需要8个",
         "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "玩家 3 · 结束回合\n别再猜了线索只指一个字, 额外的猜测可能发现 一个蓝色特工或刺客。",
-        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "玩家 2\n蓝线索研究1是因为一个蓝字 命名一个实验地点",
-        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "玩家 4 · Lab\n布鲁斯选择实验室。发现一个蓝色的特工 离开蓝7号去寻找"
+        "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together.": "玩家 3 · Whole\n这一猜会翻出刺客，让对手立即获胜。 玩家2和4将共同获胜。"
       },
       "client_strings": {
         "clue_line": "提示 {word} · {count}   |   剩余 {left} 次",
@@ -3411,8 +3404,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.",
-        "move": null
+        "text": "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately."
       },
       {
         "text": "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.",
@@ -3433,16 +3425,25 @@
         }
       },
       {
-        "text": "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.",
         "move": {
-          "clue_text": "Research 1"
+          "clue_text": "Hidden 1"
         }
       },
       {
-        "text": "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.",
         "move": {
-          "guess": 5
+          "guess": 20
         }
+      },
+      {
+        "move": {
+          "clue_text": "Frozen 1"
+        }
+      },
+      {
+        "move": {
+          "guess": 2
+        },
+        "text": "Player 3 · Whole\nThis guess will uncover the assassin and give the opposing team an immediate win. Players 2 and 4 will win together."
       }
     ]
   }

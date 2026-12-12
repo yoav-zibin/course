@@ -2989,7 +2989,8 @@
         "Empty your hand by building each color outward from eleven.": "Vacíe su mano construyendo cada color hacia fuera de once.",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "Jugador 1 · Jugar Rojo 11\nJugar once rojo para abrir la fila roja. Diez rojo y doce ahora se pueden añadir.",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "Jugador 1 · Jugar Amarillo 11\nAmarillo once abre una segunda fila, dando a los futuros jugadores un color diferente para extender.",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Jugador 1 · Jugar Verde 11\nVerde once abre una tercera fila. No dejar huecos cuando se juega la siguiente carta inferior o superior."
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Jugador 1 · Jugar Verde 11\nVerde once abre una tercera fila. No dejar huecos cuando se juega la siguiente carta inferior o superior.",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "Jugador 1 · Jugar Rojo 18\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 1."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -3049,7 +3050,8 @@
         "Empty your hand by building each color outward from eleven.": "Videz votre main en construisant chaque couleur vers l'extérieur à partir de onze.",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "Joueur 1 · Jouer Rouge 11\nJouer rouge onze pour ouvrir la rangée rouge. Rouge dix et douze peuvent maintenant être ajoutés.",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "Joueur 1 · Jouer Jaune 11\nLe jaune onze ouvre une deuxième rangée, donnant aux futurs joueurs une couleur différente pour s'étendre.",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Joueur 1 · Jouer Vert 11\nGreen onze ouvre une troisième rangée. Ne laissez pas de lacunes lors de la lecture de la prochaine carte inférieure ou supérieure."
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Joueur 1 · Jouer Vert 11\nGreen onze ouvre une troisième rangée. Ne laissez pas de lacunes lors de la lecture de la prochaine carte inférieure ou supérieure.",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "Joueur 1 · Jouer Rouge 18\nCe coup videra la main du gagnant. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -3109,7 +3111,8 @@
         "Empty your hand by building each color outward from eleven.": "Leeren Sie Ihre Hand, indem Sie jede Farbe nach außen von elf.",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "Spieler 1 · Rot 11 spielen\nSpielen Sie rote elf, um die rote Reihe zu öffnen. Rote zehn und zwölf kann jetzt hinzugefügt werden.",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "Spieler 1 · Gelb 11 spielen\nGelb elf öffnet eine zweite Reihe, so dass zukünftige Spieler eine andere Farbe zu erweitern.",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Spieler 1 · Grün 11 spielen\nGrüne elf öffnet eine dritte Reihe. Lassen Sie keine Lücken beim Spielen der nächsten unteren oder höheren Karte."
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Spieler 1 · Grün 11 spielen\nGrüne elf öffnet eine dritte Reihe. Lassen Sie keine Lücken beim Spielen der nächsten unteren oder höheren Karte.",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "Spieler 1 · Rot 18 spielen\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -3169,7 +3172,8 @@
         "Empty your hand by building each color outward from eleven.": "Esvazia a mão construindo cada cor para fora a partir de onze.",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "Jogador 1 · Jogar Vermelho 11\nJogue vermelho onze para abrir a linha vermelha. Vermelho dez e doze podem agora ser adicionados.",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "Jogador 1 · Jogar Amarelo 11\nAmarelo onze abre uma segunda linha, dando aos futuros jogadores uma cor diferente para estender.",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Jogador 1 · Jogar Verde 11\nVerde onze abre uma terceira linha. Não deixe lacunas ao jogar a próxima carta inferior ou superior."
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "Jogador 1 · Jogar Verde 11\nVerde onze abre uma terceira linha. Não deixe lacunas ao jogar a próxima carta inferior ou superior.",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "Jogador 1 · Jogar Vermelho 18\nEsta jogada esvaziará a mão do vencedor. O jogador 1 vencerá."
       },
       "client_strings": {
         "replay": "Vendo a jogada {index} de {total} · somente leitura",
@@ -3229,7 +3233,8 @@
         "Empty your hand by building each color outward from eleven.": "将每一色从11面向外建起, 使你的手空空起来 。",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "玩家 1 · 出 红色 11\n红色11号播放打开红色一行。现在可以加上红色10和12。",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "玩家 1 · 出 黄色 11\n黄色11打开第二行, 给未来玩家一个不同的颜色以扩展 。",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "玩家 1 · 出 绿色 11\n绿11打开第三行。 在播放下一张下一张或更高牌时, 不要留空档 。"
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "玩家 1 · 出 绿色 11\n绿11打开第三行。 在播放下一张下一张或更高牌时, 不要留空档 。",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "玩家 1 · 出 红色 18\n这一步将让胜者出完手牌。 玩家1将获胜。"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -3289,7 +3294,8 @@
         "Empty your hand by building each color outward from eleven.": "अपने हाथों को खाली करके प्रत्येक रंग को 11 से बाहर बनाएं।",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "खिलाड़ी 1 · लाल 11 खेलें\nलाल सीट खोलने के लिए लाल 11 खेलते हैं। अब लाल दस और 12 को जोड़ा जा सकता है।",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "खिलाड़ी 1 · पीला 11 खेलें\nपीले 11 एक दूसरी पंक्ति खोलता है, भविष्य के खिलाड़ियों को विस्तारित करने के लिए एक अलग रंग देता है।",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "खिलाड़ी 1 · हरा 11 खेलें\nग्रीन 11 एक तीसरी पंक्ति खोलता है। अगले निचले या उच्च कार्ड खेलते समय अंतराल न छोड़ें।"
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "खिलाड़ी 1 · हरा 11 खेलें\nग्रीन 11 एक तीसरी पंक्ति खोलता है। अगले निचले या उच्च कार्ड खेलते समय अंतराल न छोड़ें।",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "खिलाड़ी 1 · लाल 18 खेलें\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने हेतु",
@@ -3349,7 +3355,8 @@
         "Empty your hand by building each color outward from eleven.": "أفرغ يدك ببناء كل لون للخارج من أحد عشر.",
         "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.": "اللاعب 1 · العب أحمر 11\nلعب أحد عشر الأحمر لفتح الصف الأحمر. يمكن الآن إضافة عشرة الأحمر واثني عشر.",
         "Player 1 · Play Yellow 11\nYellow eleven opens a second row, giving future players a different color to extend.": "اللاعب 1 · العب أصفر 11\nيفتح الأصفر أحد عشر صفًا ثانيًا ، مما يمنح اللاعبين المستقبليين لونًا مختلفًا للتوسع.",
-        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "اللاعب 1 · العب أخضر 11\nيفتح Green 11 صفًا ثالثًا. لا تترك أي ثغرات عند لعب البطاقة التالية أو الأعلى."
+        "Player 1 · Play Green 11\nGreen eleven opens a third row. Leave no gaps when playing the next lower or higher card.": "اللاعب 1 · العب أخضر 11\nيفتح Green 11 صفًا ثالثًا. لا تترك أي ثغرات عند لعب البطاقة التالية أو الأعلى.",
+        "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win.": "اللاعب 1 · العب أحمر 18\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 1."
       },
       "client_strings": {
         "replay": "عرض النقلة {index} من {total} · للقراءة فقط",
@@ -3559,8 +3566,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Empty your hand by building each color outward from eleven.",
-        "move": null
+        "text": "Empty your hand by building each color outward from eleven."
       },
       {
         "text": "Player 1 · Play Red 11\nPlay red eleven to open the red row. Red ten and twelve may now be added.",
@@ -3582,6 +3588,737 @@
           "type": "play",
           "card": "G11"
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y12"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B11"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B10"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B12"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B9"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R10"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R9"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B8"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B7"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B6"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B5"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y10"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G10"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B4"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B3"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y9"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G9"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R8"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G12"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G13"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G14"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G15"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G16"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B13"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y8"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y7"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y6"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y5"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y4"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G17"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G18"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y3"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G19"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B14"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B2"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R7"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R6"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R5"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R4"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R3"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R2"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G20"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B15"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y13"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y14"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y15"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G8"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B16"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B17"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B18"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B19"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "B20"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G7"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G6"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G5"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G4"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y16"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y17"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y18"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y19"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y20"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G3"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G2"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R12"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R1"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "G1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R13"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y2"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R14"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "Y1"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R15"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R16"
+        }
+      },
+      {
+        "move": {
+          "type": "end"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R17"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "R18"
+        },
+        "text": "Player 1 · Play Red 18\nThis play will empty the winning hand. Player 1 will win."
       }
     ]
   }

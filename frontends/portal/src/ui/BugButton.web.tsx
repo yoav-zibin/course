@@ -21,7 +21,7 @@ export function BugButton({toolbarLinks,onMenuPress,menuLabel,alignHeader=false,
   const viewport=()=>({width:Math.min(window.visualViewport?.width??window.innerWidth,document.documentElement.clientWidth||window.innerWidth),height:window.visualViewport?.height??window.innerHeight,
     x:window.visualViewport?.offsetLeft??0,y:window.visualViewport?.offsetTop??0});
   const [screen,setScreen]=useState(viewport);
-  const grouped=Boolean(onToggleFocus)&&(!modalOpen||menuExpanded||focused),docked=grouped&&!focused;
+  const grouped=Boolean(onToggleFocus)&&!reportOpen&&(!modalOpen||menuExpanded||focused),docked=grouped&&!focused;
   const compact=matchControlsSize(screen.width,insets);
   const size=docked?matchDockSize(screen.width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
@@ -123,7 +123,7 @@ export function BugButton({toolbarLinks,onMenuPress,menuLabel,alignHeader=false,
   });
   const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress)));
   const buttonStyle:React.CSSProperties={flex:docked?'0 0 auto':1,width:docked?(split?44:slotWidth):undefined,minWidth:0,height:docked?44:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
-  return host&&!reportOpen?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
+  return host?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
     style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
     {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={(menuLabel??copyText('Match menu'))} title={(menuLabel??copyText('Match menu'))} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>

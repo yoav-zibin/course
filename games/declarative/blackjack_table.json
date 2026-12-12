@@ -3637,7 +3637,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "Empieza con seis barajas, esto establece el zapato antes de que se decida cualquier apuesta o mano.",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "Esta cantidad determina el valor de la próxima mano.",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "Tomar otra tarjeta podría mejorarla, pero también arriesgaría un busto.",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "Continuar sólo después de que el distribuidor ha resuelto la mano. La próxima apuesta comienza una nueva ronda."
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "Continuar. En solitario, gana si terminas con más de 1.000 fichas. Esta jugada dará la victoria a P1."
       }
     },
     "fr": {
@@ -3696,7 +3696,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "Commencez par six ponts. Cela met en place la chaussure avant que n'importe quel pari ou main soit décidé.",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "Prenez vingt-cinq jetons. Ce montant détermine la valeur de la main à venir.",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "Tenez-vous prêt à garder le total actuel. Prendre une autre carte pourrait l'améliorer, mais risquerait aussi de s'arrêter.",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "Continuer seulement après que le concessionnaire a résolu la main. Le prochain pari commence un nouveau tour."
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "Continuer. En solo, gagnez en terminant avec plus de 1 000 jetons. Ce coup donnera la victoire à P1."
       }
     },
     "de": {
@@ -3755,7 +3755,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "Beginnen Sie mit sechs Decks. Dies stellt den Schuh, bevor jede Wette oder Hand entschieden wird.",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "Nehmen Sie 25 Chips. Dieser Betrag bestimmt den Wert der kommenden Hand.",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "Stehen Sie, um die aktuelle Summe zu halten. Eine andere Karte könnte es verbessern, aber würde auch eine Büste riskieren.",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "Weiter geht es erst, nachdem der Dealer die Hand gelöst hat. Die nächste Wette beginnt eine neue Runde."
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "Weiter. Allein gewinnst du mit mehr als 1.000 Chips. Mit diesem Zug gewinnt P1."
       }
     },
     "pt": {
@@ -3814,7 +3814,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "Comece com seis decks. Isto configura o sapato antes de qualquer aposta ou mão é decidido.",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "Agarre vinte e cinco fichas. Esta quantidade determina o valor da mão próxima.",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "Fique para manter o total atual. Tomar outro cartão poderia melhorá-lo, mas também arriscaria um busto.",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "Continuar só depois que o revendedor tiver resolvido a mão. A próxima aposta começa uma rodada nova."
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "Continuar. No jogo solo, vença terminando com mais de 1.000 fichas. Esta jogada dará a vitória a P1."
       }
     },
     "zh": {
@@ -3873,7 +3873,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "以六张牌开始,这在任何赌注或手决前就把鞋装好。",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "25个芯片,这个数量决定了即将到来的手的价值",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "保持当前总数。 换一张卡片可以改善它, 但也有可能发生故障。",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "只有在交易商解决了手的问题后, 继续。 下一轮赌注开始新一轮 。"
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "继续. 单人模式中，结束时筹码超过1,000即获胜。 这一步将让 P1 获胜。"
       }
     },
     "hi": {
@@ -3932,7 +3932,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "छह डेकों से शुरू करो. यह जूते किसी भी वेतन या हाथ के सामने सेट करता है.",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "25 इंच 25 चिप. यह निर्धारित करता है कि आनेवाले हाथ का मूल्य.",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "एक और कार्ड लेने से उसे सुधर सकता है, लेकिन एक बस का खतरा भी रहता है ।",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "डील करने वाले के हाथ को हल करने के बाद ही जारी रखें. अगला डेलर एक नया दौर शुरू होगा."
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "आगे बढ़ें. एकल खेल में 1,000 से अधिक चिप के साथ समाप्त करने पर जीत मिलती है। इस चाल से P1 जीतेंगे।"
       }
     },
     "ar": {
@@ -3991,7 +3991,7 @@
         "Start with six decks. This sets up the shoe before any wager or hand is decided.": "ابدأ بستة طوابق. هذا يضع الحذاء قبل أن يتم تحديد أي رهان أو يد.",
         "Stake twenty-five chips. This amount determines the value of the upcoming hand.": "حصة خمسة وعشرين رقائق. هذا المبلغ يحدد قيمة اليد القادمة.",
         "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.": "الوقوف للحفاظ على المجموع الحالي. أخذ بطاقة أخرى يمكن تحسينه، ولكن من شأنه أيضا خطر تمثال نصفي.",
-        "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.": "استمر فقط بعد أن يقوم الموزع بحل اليد. الرهان التالي يبدأ جولة جديدة."
+        "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win.": "تابع. في اللعب الفردي تفوز إذا أنهيت بأكثر من 1,000 رقاقة. ستمنح هذه الحركة الفوز لـ P1."
       }
     }
   },
@@ -4112,31 +4112,175 @@
         "text": "Beat the dealer's hand without exceeding twenty-one. In solo play the goal is to finish ahead of the starting chip total."
       },
       {
-        "text": "Start with six decks. This sets up the shoe before any wager or hand is decided.",
         "move": {
           "kind": "start",
           "names": [],
           "six": true
+        },
+        "text": "Start with six decks. This sets up the shoe before any wager or hand is decided."
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 25
+        },
+        "text": "Stake twenty-five chips. This amount determines the value of the upcoming hand."
+      },
+      {
+        "move": {
+          "kind": "stand"
+        },
+        "text": "Stand to keep the current total. Taking another card could improve it, but would also risk a bust."
+      },
+      {
+        "move": {
+          "kind": "next"
         }
       },
       {
-        "text": "Stake twenty-five chips. This amount determines the value of the upcoming hand.",
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
         "move": {
           "kind": "bet",
           "amount": 25
         }
       },
       {
-        "text": "Stand to keep the current total. Taking another card could improve it, but would also risk a bust.",
         "move": {
           "kind": "stand"
         }
       },
       {
-        "text": "Continue only after the dealer has resolved the hand. The next wager starts a fresh round.",
         "move": {
           "kind": "next"
         }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 25
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        }
+      },
+      {
+        "move": {
+          "kind": "bet",
+          "amount": 10
+        }
+      },
+      {
+        "move": {
+          "kind": "stand"
+        }
+      },
+      {
+        "move": {
+          "kind": "next"
+        },
+        "text": "Continue. In solo, finish above 1,000 chips to win. This move will give P1 the win."
       }
     ]
   }

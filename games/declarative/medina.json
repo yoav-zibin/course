@@ -2273,7 +2273,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "سجل من خلال المطالبة بالقصور مع الأسطح. إن نمو القصر يحسن قيمته ، لكن تركه غير المطالب به يمنح منافسًا الفرصة لأخذه.",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "اللاعب 1 · قطعة ● في A1. ضع كتلة لبدء قصر غير مطالب به. يمكن أن تزيد قيمته مع امتداد الكتل اللاحقة.",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "اللاعب 1 · قطعة ● في B1. تمديد نفس القصر قبل أن يدعي سقف ذلك. يمكن الانتظار جعل القصر أكبر ولكن يعطي منافس فرصة للمطالبة بها.",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "اللاعب 2 · قطعة ● في C1. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "اللاعب 2 · قطعة ● في C1. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "ضع آخر قطعة بناء. كل قصر مُطالب به سيسجل الآن لمالكه ، تاركًا اللاعب 2 مع المجموع الأعلى. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "Medina",
@@ -2307,7 +2308,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "Ergebnis durch die Behauptung von Palästen mit Dächern. Wachsen eines Palastes verbessert seinen Wert, aber es unbeansprucht zu lassen gibt einem Rivalen die Möglichkeit, es zu nehmen.",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "Spieler 1 · Baustein ● auf A1. Platzieren Sie einen Block, um einen nicht beanspruchten Palast zu starten. Sein Wert kann sich erhöhen, da später Blöcke ihn erweitern.",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "Spieler 1 · Baustein ● auf B1. Erweitern Sie denselben Palast, bevor ein Dach es beansprucht. Warten kann einen Palast größer machen, aber gibt einem Rivalen die Chance, es zu behaupten.",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Spieler 2 · Baustein ● auf C1. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Spieler 2 · Baustein ● auf C1. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "Platzieren Sie das letzte Gebäudeteil. Jeder beanspruchte Palast wird nun für seinen Besitzer punkten, so dass Spieler 2 mit der höheren Summe. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Medina",
@@ -2341,7 +2343,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "Puntuación al reclamar palacios con techos. Crecer un palacio mejora su valor, pero dejarlo sin reclamar le da a un rival la oportunidad de tomarlo.",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "Jugador 1 · Bloque ● en A1. Colocar un bloque para iniciar un palacio no reclamado. Su valor puede aumentar a medida que los bloques posteriores lo extienden.",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "Jugador 1 · Bloque ● en B1. Extender el mismo palacio antes de que un techo lo reclama. Esperar puede hacer un palacio más grande, pero da a un rival la oportunidad de reclamarlo.",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Jugador 2 · Bloque ● en C1. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Jugador 2 · Bloque ● en C1. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "Coloca la última pieza de construcción. Cada palacio reclamado ahora anotará para su propietario, dejando al Jugador 2 con el total más alto. El Jugador 2 ganará."
       },
       "client_strings": {
         "title": "Medina",
@@ -2375,7 +2378,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "Score en revendiquant des palais avec des toits. La culture d'un palais améliore sa valeur, mais le laisser sans prétention donne une opportunité rivale de le prendre.",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "Joueur 1 · Bloc ● en A1. Placez un bloc pour démarrer un palais non réclamé. Sa valeur peut augmenter comme les blocs plus tard l'allonger.",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "Joueur 1 · Bloc ● en B1. Étendre le même palais avant qu'un toit ne le revendique. L'attente peut faire un palais plus grand mais donne à un rival la chance de le revendiquer.",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Joueur 2 · Bloc ● en C1. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Joueur 2 · Bloc ● en C1. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "Placez la dernière pièce de construction. Chaque palais revendiqué va maintenant marquer pour son propriétaire, laissant le joueur 2 avec le total plus élevé. Le joueur 2 va gagner."
       },
       "client_strings": {
         "title": "Medina",
@@ -2409,7 +2413,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "महल की छतों को बनाने के द्वारा जो मुद्दे हैं वे इसका मूल्य बढ़ाते हैं, लेकिन इसे छोड़कर इसे लेने का मौक़ा देते हैं ।",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "खिलाड़ी 1 · A1 पर खंड ●. अ- धातु के महल को चालू करने के लिए ब्लॉक रखें. इसका मूल्य जितना बाद में ब्लॉक बढ़ा सकता है.",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "खिलाड़ी 1 · B1 पर खंड ●. अगर आप एक महल में रहने की तैयारी करें, तो आप शायद यह दावा करें कि आप एक घर के मालिक हैं ।",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "खिलाड़ी 2 · C1 पर खंड ●. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "खिलाड़ी 2 · C1 पर खंड ●. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "अंतिम इमारत के टुकड़े को रखें. प्रत्येक दावा करता है कि महल उसके मालिक के लिए स्कोर करेगा, खिलाड़ी 2 को उच्च कुल के साथ छोड़ देगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "Medina",
@@ -2443,7 +2448,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "Pontuação ao reivindicar palácios com telhados. Crescer um palácio melhora o seu valor, mas deixando-o não reclamado dá a um rival a oportunidade de o tomar.",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "Jogador 1 · Bloco ● em A1. Coloque um bloco para iniciar um palácio não reclamado. Seu valor pode aumentar como blocos posteriores estender.",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "Jogador 1 · Bloco ● em B1. Estender o mesmo palácio antes que um telhado o reclame. Esperar pode fazer um palácio maior, mas dá a um rival a oportunidade de reclamá-lo.",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Jogador 2 · Bloco ● em C1. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "Jogador 2 · Bloco ● em C1. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "Coloque a última peça de construção. Cada palácio reivindicado agora vai marcar para o seu proprietário, deixando o jogador 2 com o total mais alto."
       },
       "client_strings": {
         "title": "Medina",
@@ -2477,7 +2483,8 @@
         "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it.": "建立宫殿提高了其价值,但任由它无人认领,就给了竞争对手一个选择的机会。",
         "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.": "玩家 1 · 在 A1 执行：宫块 ●. 设置块以启动未命名的宫殿。 其值会随着后期区块扩展而增加 。",
         "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.": "玩家 1 · 在 B1 执行：宫块 ●. 等待可以让宫殿更大,但给对手机会要求它。",
-        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "玩家 2 · 在 C1 执行：宫块 ●. A player may claim one palace of each color."
+        "Player 2 · Block ● at C1. A player may claim one palace of each color.": "玩家 2 · 在 C1 执行：宫块 ●. A player may claim one palace of each color.",
+        "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win.": "放置最后一块建筑。 每个声称的宫殿现在都会为它的主人得分, 剩下的玩家 2 总数会更高。 玩家 2 将会赢 。"
       },
       "client_strings": {
         "title": "Medina",
@@ -2609,22 +2616,178 @@
         "text": "Score by claiming palaces with roofs. Growing a palace improves its value, but leaving it unclaimed gives a rival the opportunity to take it."
       },
       {
-        "text": "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it.",
         "move": {
           "place": 1
-        }
+        },
+        "text": "Player 1 · Block ● at A1. Place a block to start an unclaimed palace. Its value can increase as later blocks extend it."
       },
       {
-        "text": "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it.",
         "move": {
           "place": 7
+        },
+        "text": "Player 1 · Block ● at B1. Extend the same palace before a roof claims it. Waiting can make a palace bigger but gives a rival the chance to claim it."
+      },
+      {
+        "move": {
+          "place": 13
+        },
+        "text": "Player 2 · Block ● at C1. A player may claim one palace of each color."
+      },
+      {
+        "move": {
+          "place": 0
         }
       },
       {
-        "text": "Player 2 · Block ● at C1. A player may claim one palace of each color.",
         "move": {
-          "place": 13
+          "place": 20
         }
+      },
+      {
+        "move": {
+          "place": 25
+        }
+      },
+      {
+        "move": {
+          "place": 31
+        }
+      },
+      {
+        "move": {
+          "place": 39
+        }
+      },
+      {
+        "move": {
+          "place": 45
+        }
+      },
+      {
+        "move": {
+          "place": 51
+        }
+      },
+      {
+        "move": {
+          "place": 36
+        }
+      },
+      {
+        "move": {
+          "place": 56
+        }
+      },
+      {
+        "move": {
+          "place": 61
+        }
+      },
+      {
+        "move": {
+          "place": 24
+        }
+      },
+      {
+        "move": {
+          "place": 69
+        }
+      },
+      {
+        "move": {
+          "place": 73
+        }
+      },
+      {
+        "move": {
+          "place": 79
+        }
+      },
+      {
+        "move": {
+          "place": 92
+        }
+      },
+      {
+        "move": {
+          "place": 18
+        }
+      },
+      {
+        "move": {
+          "place": 100
+        }
+      },
+      {
+        "move": {
+          "place": 104
+        }
+      },
+      {
+        "move": {
+          "place": 109
+        }
+      },
+      {
+        "move": {
+          "place": 115
+        }
+      },
+      {
+        "move": {
+          "place": 121
+        }
+      },
+      {
+        "move": {
+          "place": 127
+        }
+      },
+      {
+        "move": {
+          "place": 133
+        }
+      },
+      {
+        "move": {
+          "place": 139
+        }
+      },
+      {
+        "move": {
+          "place": 145
+        }
+      },
+      {
+        "move": {
+          "place": 151
+        }
+      },
+      {
+        "move": {
+          "place": 157
+        }
+      },
+      {
+        "move": {
+          "place": 163
+        }
+      },
+      {
+        "move": {
+          "place": 169
+        }
+      },
+      {
+        "move": {
+          "place": 175
+        }
+      },
+      {
+        "move": {
+          "place": 181
+        },
+        "text": "Place the last building piece. Each claimed palace will now score for its owner, leaving Player 2 with the higher total. Player 2 will win."
       }
     ]
   }

@@ -3316,7 +3316,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "جمع الأدلة في لندن، ثم العودة إلى شارع بيكر لتحديد الجاني والسلاح والدافع.",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "اللاعب 1 · انتقل إلى سكوتلاند يارد\nاترك شارع بيكر إلى موقع مع فكرة. كل اكتشاف يضيق نطاق الاتهام المحتمل.",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "اللاعب 2 · انتقل إلى البنك\nالمحقق الآخر يزور موقع مختلف لجمع الأدلة الخاصة بهم.",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "اللاعب 1 · انتقل إلى المستشفى\nقم بزيارة موقع آخر قبل العودة إلى المنزل. الاتهام يحتاج إلى أن تكون الأجزاء الثلاثة صحيحة."
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "اللاعب 1 · انتقل إلى المستشفى\nقم بزيارة موقع آخر قبل العودة إلى المنزل. الاتهام يحتاج إلى أن تكون الأجزاء الثلاثة صحيحة.",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "اللاعب 2\nسيكشف هذا التخمين الإجابة المخفية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "accuse_title": "توجيه اتهام",
@@ -3403,7 +3404,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Sammeln Sie Beweise in London, dann kehren Sie in die Baker Street zurück, um den Täter, Waffe und Motiv zu identifizieren.",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Spieler 1 · Zu Scotland Yard\nVerlassen Sie die Baker Street für einen Ort mit einem Hinweis. Jede Entdeckung reduziert die mögliche Anschuldigung.",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Spieler 2 · Zu Die Bank\nDer andere Ermittler besucht einen anderen Ort, um eigene Beweise zu sammeln.",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Spieler 1 · Zu Das Krankenhaus\nBesuchen Sie eine andere Website, bevor Sie nach Hause zurückkehren. Ein Vorwurf muss alle drei Teile stimmen."
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Spieler 1 · Zu Das Krankenhaus\nBesuchen Sie eine andere Website, bevor Sie nach Hause zurückkehren. Ein Vorwurf muss alle drei Teile stimmen.",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "Spieler 2\nMit diesem Tipp wird die verborgene Lösung gefunden. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "accuse_title": "Eine Anklage erheben",
@@ -3490,7 +3492,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Recopila pruebas en Londres, y luego regresa a Baker Street para identificar al culpable, arma y móvil.",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Jugador 1 · Ir a Scotland Yard\nDeja Baker Street para una ubicación con una pista. Cada descubrimiento reduce la posible acusación.",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Jugador 2 · Ir a El banco\nEl otro investigador visita un lugar diferente para recoger pruebas propias.",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Jugador 1 · Ir a El hospital\nVisita otro sitio antes de regresar a casa. Una acusación necesita las tres partes para estar en lo correcto."
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Jugador 1 · Ir a El hospital\nVisita otro sitio antes de regresar a casa. Una acusación necesita las tres partes para estar en lo correcto.",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "Jugador 2\nEsta propuesta identificará la respuesta oculta. Ganará el jugador 2."
       },
       "client_strings": {
         "accuse_title": "Hacer una acusación",
@@ -3577,7 +3580,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Recueillir des preuves à Londres, puis retourner à Baker Street pour identifier le coupable, l'arme et le mobile.",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Joueur 1 · Aller à Scotland Yard\nLaissez Baker Street pour un endroit avec un indice. Chaque découverte réduit l'accusation possible.",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Joueur 2 · Aller à La banque\nL'autre enquêteur se rend dans un autre endroit pour recueillir des preuves de sa propre situation.",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Joueur 1 · Aller à L'hôpital\nVisitez un autre site avant de rentrer chez vous. Une accusation doit être faite pour les trois parties."
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Joueur 1 · Aller à L'hôpital\nVisitez un autre site avant de rentrer chez vous. Une accusation doit être faite pour les trois parties.",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "Joueur 2\nCette proposition révélera la bonne réponse. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "accuse_title": "Porter une accusation",
@@ -3664,7 +3668,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "लंदन में सबूत इकट्ठा करें, फिर अपराधी, हथियार और प्रेरणा की पहचान करने के लिए बेकर स्ट्रीट पर वापस जाएं।",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "खिलाड़ी 1 · स्कॉटलैंड यार्ड जाएँ\nएक संकेत के साथ एक स्थान के लिए बेकर स्ट्रीट छोड़ दें। प्रत्येक खोज संभावित आरोपों को कम करती है।",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "खिलाड़ी 2 · बैंक जाएँ\nदूसरे जांचकर्ता अपने स्वयं के सबूत इकट्ठा करने के लिए एक अलग स्थान पर जाते हैं।",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "खिलाड़ी 1 · अस्पताल जाएँ\nघर लौटने से पहले एक और साइट पर जाएं। एक आरोप के सभी तीन भागों को सही होने की आवश्यकता है।"
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "खिलाड़ी 1 · अस्पताल जाएँ\nघर लौटने से पहले एक और साइट पर जाएं। एक आरोप के सभी तीन भागों को सही होने की आवश्यकता है।",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "खिलाड़ी 2\nइस अनुमान से छिपा हुआ जवाब मिल जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "accuse_title": "आरोप लगाएँ",
@@ -3751,7 +3756,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Recolha provas em Londres, depois regressa a Baker Street para identificar o culpado, arma e motivo.",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Jogador 1 · Ir para Scotland Yard\nDeixar Baker Street para um local com uma pista. Cada descoberta reduz a possível acusação.",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Jogador 2 · Ir para O banco\nO outro investigador visita um local diferente para recolher provas próprias.",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Jogador 1 · Ir para O hospital\nVisite outro site antes de voltar para casa. Uma acusação precisa de todas as três partes para estar certo."
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Jogador 1 · Ir para O hospital\nVisite outro site antes de voltar para casa. Uma acusação precisa de todas as três partes para estar certo.",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "Jogador 2\nEste palpite identificará a resposta oculta. O jogador 2 vencerá."
       },
       "client_strings": {
         "accuse_title": "Fazer uma acusação",
@@ -3838,7 +3844,8 @@
         "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "在伦敦收集证据 然后返回贝克街 查明罪犯 武器和动机",
         "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "玩家 1 · 前往苏格兰场\n离开贝克街找一个有线索的地方每一个发现都缩小了可能的指控范围。",
         "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "玩家 2 · 前往银行\n其他调查员则前往另一地点收集他们自己的证据。",
-        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "玩家 1 · 前往医院\n回家前先访问另一个网站。指控需要三部分都正确。"
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "玩家 1 · 前往医院\n回家前先访问另一个网站。指控需要三部分都正确。",
+        "Player 2\nThis guess will identify the hidden answer. Player 2 will win.": "玩家 2\n这次猜测将找出隐藏的答案。 玩家2将获胜。"
       },
       "client_strings": {
         "accuse_title": "提出指控",
@@ -4077,8 +4084,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.",
-        "move": null
+        "text": "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive."
       },
       {
         "text": "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.",
@@ -4100,6 +4106,87 @@
           "action": "move",
           "to": 7
         }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "action": "accuse",
+          "culprit": 1,
+          "weapon": 0,
+          "motive": 0
+        },
+        "text": "Player 2\nThis guess will identify the hidden answer. Player 2 will win."
       }
     ]
   }

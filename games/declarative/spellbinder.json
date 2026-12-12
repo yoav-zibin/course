@@ -1667,7 +1667,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "نوبات كاملة مع تسلسل من إيماءات اليد السرية وهزيمة المعالج المعارض.",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "اللاعب 1 · اليد اليسرى · S · فرقعة الأصابع → اليد اليمنى · S · فرقعة الأصابع → أكّد الإشارتين\nالتقط بكلتا يديك. كل لفتة تبدأ تسلسل الإملائي ممكن.",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "اللاعب 2\nيختار الخصم زوجًا من الإيماءات في السر. قراءة تسلسل كشف لتوقع موجة المقبل.",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "اللاعب 1\nاختر زوج آخر من الإيماءات. أي موجة تكمل يعتمد على الإيماءات السابقة وكذلك أحدث واحد."
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "اللاعب 1\nاختر زوج آخر من الإيماءات. أي موجة تكمل يعتمد على الإيماءات السابقة وكذلك أحدث واحد.",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "اللاعب 2 · اليد اليسرى · P · راحة اليد → اليد اليمنى · P · راحة اليد → أكّد الإشارتين\nستنفد نقاط حياة الخصم. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1724,7 +1725,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "Komplette Zaubersprüche mit Sequenzen geheimer Handgesten und besiegen den gegnerischen Zauberer.",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "Spieler 1 · Linke Hand · S · Schnipsen → Rechte Hand · S · Schnipsen → Gesten bestätigen\nMit beiden Händen zu schnappen. Jede Geste startet eine mögliche Zaubersequenz.",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "Spieler 2\nDer Gegner wählt im Geheimen ein Paar Gesten. Lesen Sie die offenbarte Sequenz, um den nächsten Zauber zu antizipieren.",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Spieler 1\nWählen Sie ein weiteres Paar von Gesten. Welcher Zauber komplettiert hängt von früheren Gesten sowie die neueste."
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Spieler 1\nWählen Sie ein weiteres Paar von Gesten. Welcher Zauber komplettiert hängt von früheren Gesten sowie die neueste.",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "Spieler 2 · Linke Hand · P · Handfläche → Rechte Hand · P · Handfläche → Gesten bestätigen\nDer Gegner wird seine letzten Lebenspunkte verlieren. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1781,7 +1783,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "Conjuros completos con secuencias de gestos de mano secretos y derrotar al mago contrario.",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "Jugador 1 · Mano izquierda · S · Chasquido → Mano derecha · S · Chasquido → Confirmar gestos\nSnap con ambas manos. Cada gesto comienza una posible secuencia de hechizos.",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "Jugador 2\nEl oponente elige un par de gestos en secreto. Lea la secuencia revelada para anticipar el próximo hechizo.",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Jugador 1\nElige otro par de gestos. El hechizo completo depende de gestos anteriores, así como el último."
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Jugador 1\nElige otro par de gestos. El hechizo completo depende de gestos anteriores, así como el último.",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "Jugador 2 · Mano izquierda · P · Palma → Mano derecha · P · Palma → Confirmar gestos\nEl rival se quedará sin puntos de vida. Ganará el jugador 1."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1838,7 +1841,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "Des sorts complets avec des séquences de gestes secrets de la main et de vaincre l'assistant adverse.",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "Joueur 1 · Main gauche · S · Claquement de doigts → Main droite · S · Claquement de doigts → Valider les gestes\nSnap des deux mains. Chaque geste commence une séquence de sort possible.",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "Joueur 2\nL'adversaire choisit une paire de gestes en secret. Lisez la séquence révélée pour anticiper le sort suivant.",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Joueur 1\nChoisissez une autre paire de gestes. Ce qui sort complète dépend des gestes antérieurs ainsi que du dernier."
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Joueur 1\nChoisissez une autre paire de gestes. Ce qui sort complète dépend des gestes antérieurs ainsi que du dernier.",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "Joueur 2 · Main gauche · P · Paume → Main droite · P · Paume → Valider les gestes\nL’adversaire n’aura plus aucun point de vie. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1895,7 +1899,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "गुप्त हाथ के आंदोलनों के अनुक्रमों के साथ पूर्ण खेल और विपरीत जादूगर को हरा।",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "खिलाड़ी 1 · बायाँ हाथ · S · चुटकी → दायाँ हाथ · S · चुटकी → इशारे पक्के करें\nदोनों हाथों से स्नैप करें। प्रत्येक आंदोलन एक संभावित स्पेल अनुक्रम की शुरुआत करता है।",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "खिलाड़ी 2\nविरोधी गुप्त रूप से एक जोड़ी के आंदोलनों का चयन करता है। अगले स्पेल की भविष्यवाणी करने के लिए प्रकट किए गए अनुक्रम को पढ़ें।",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "खिलाड़ी 1\nएक और जोड़ी के आंदोलनों का चयन करें। किस स्पेल को पूरा किया जाता है, यह पिछले और नवीनतम रीति-रिवाजों पर निर्भर करता है।"
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "खिलाड़ी 1\nएक और जोड़ी के आंदोलनों का चयन करें। किस स्पेल को पूरा किया जाता है, यह पिछले और नवीनतम रीति-रिवाजों पर निर्भर करता है।",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "खिलाड़ी 2 · बायाँ हाथ · P · हथेली → दायाँ हाथ · P · हथेली → इशारे पक्के करें\nप्रतिद्वंद्वी के जीवन अंक खत्म हो जाएँगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1952,7 +1957,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "Feitiços completos com sequências de gestos secretos de mão e derrotar o mago oposto.",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "Jogador 1 · Mão esquerda · S · Estalo → Mão direita · S · Estalo → Confirmar gestos\nBatam com as duas mãos. Cada gesto inicia uma possível sequência de feitiço.",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "Jogador 2\nO oponente escolhe um par de gestos em segredo. Leia a sequência revelada para antecipar o próximo feitiço.",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Jogador 1\nEscolha outro par de gestos. O feitiço que se completa depende de gestos anteriores, bem como o mais recente."
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "Jogador 1\nEscolha outro par de gestos. O feitiço que se completa depende de gestos anteriores, bem como o mais recente.",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "Jogador 2 · Mão esquerda · P · Palma → Mão direita · P · Palma → Confirmar gestos\nO adversário ficará sem pontos de vida. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2009,7 +2015,8 @@
         "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.": "完全的咒语 与一系列秘密手势 击败对立巫师。",
         "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.": "玩家 1 · 左手 · S · 打响指 → 右手 · S · 打响指 → 确认手势\n用双手凝结每一个手势都开始一个可能的咒语序列",
         "Player 2\nThe opponent chooses a pair of gestures in secret. Read the revealed sequence to anticipate the next spell.": "玩家 2\n对手秘密选择一对手势。 读取所显示的顺序以预测下一个咒语 。",
-        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "玩家 1\n选择另一对手势。 拼写完成取决于先前的手势和最新的手势 。"
+        "Player 1\nChoose another pair of gestures. Which spell completes depends on earlier gestures as well as the latest one.": "玩家 1\n选择另一对手势。 拼写完成取决于先前的手势和最新的手势 。",
+        "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win.": "玩家 2 · 左手 · P · 手掌 → 右手 · P · 手掌 → 确认手势\n对方的生命值将耗尽。 玩家1将获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2164,8 +2171,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Complete spells with sequences of secret hand gestures and defeat the opposing wizard.",
-        "move": null
+        "text": "Complete spells with sequences of secret hand gestures and defeat the opposing wizard."
       },
       {
         "text": "Player 1 · Left hand · S · Snap → Right hand · S · Snap → Lock in gestures\nSnap with both hands. Each gesture starts a possible spell sequence.",
@@ -2184,6 +2190,42 @@
         "move": {
           "gesture": 14
         }
+      },
+      {
+        "move": {
+          "gesture": 0
+        }
+      },
+      {
+        "move": {
+          "gesture": 21
+        }
+      },
+      {
+        "move": {
+          "gesture": 7
+        }
+      },
+      {
+        "move": {
+          "gesture": 28
+        }
+      },
+      {
+        "move": {
+          "gesture": 14
+        }
+      },
+      {
+        "move": {
+          "gesture": 0
+        }
+      },
+      {
+        "move": {
+          "gesture": 0
+        },
+        "text": "Player 2 · Left hand · P · Palm → Right hand · P · Palm → Lock in gestures\nThe opponent will run out of health. Player 1 will win."
       }
     ]
   }

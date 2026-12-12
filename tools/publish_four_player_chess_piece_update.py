@@ -139,7 +139,7 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
     ui_strings = source["declarative_ui"].get("strings") or {}
     tutorial_strings = set(vocabulary((live.get("tutorial") or {}).get("html", "")))
     walkthrough = live.get("walkthrough") or source["walkthrough"]
-    tutorial_strings.update(step["text"] for step in walkthrough["steps"])
+    tutorial_strings.update(step["text"] for step in walkthrough["steps"] if step.get("text"))
     for locale in sorted(required_locales):
         template = copy.deepcopy(source_translations[locale])
         existing = existing_translations.get(locale) or {}
@@ -272,7 +272,7 @@ def publish(config_path: Path, marker: Path) -> None:
     runtime_strings = extract_strings(body.client_code) or {}
     expected_keys = set(runtime_strings)
     tutorial_keys = set(vocabulary(body.tutorial.get("html", "")))
-    tutorial_keys.update(step.text for step in body.walkthrough.steps)
+    tutorial_keys.update(step.text for step in body.walkthrough.steps if step.text)
     for locale, translation in body.translations.items():
         supplied_keys = set(translation.client_strings)
         if supplied_keys != expected_keys:

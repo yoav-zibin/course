@@ -2101,7 +2101,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "السفر بالضبط ألف ميل، أو يؤدي على مسافة عندما ينفد سطح السفينة.",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "اللاعب 1 · اسحب بطاقة\nالتعادل قبل اللعب. المسافة والسلامة والعلاجات تخدم أغراض مختلفة.",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "اللاعب 1 · 🟢\nتلعب الضوء الأخضر للحصول على المتداول. بطاقات المسافة تصبح مفيدة بمجرد السماح للسيارة للتحرك.",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "اللاعب 2 · اسحب بطاقة\nالخصم يوجه ويجب أن تقرر ما إذا كان التقدم أو إبطاء السيارة الأخرى."
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "اللاعب 2 · اسحب بطاقة\nالخصم يوجه ويجب أن تقرر ما إذا كان التقدم أو إبطاء السيارة الأخرى.",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "اللاعب 2 · 25\nستتحدد النتيجة بحسب بلوغ 1000 ميل بالضبط في هذا الدور. بعد هذه الحركة ستكون المجاميع النهائية 250 / 1000 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -2127,7 +2128,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "Fahren Sie genau tausend Meilen oder führen Sie auf Distanz, wenn das Deck ausläuft.",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "Spieler 1 · Ziehen\nZiehen Sie vor dem Spielen. Distanz, Sicherheit und Heilmittel dienen verschiedenen Zwecken.",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "Spieler 1 · 🟢\nSpielen Sie das grüne Licht, um zu rollen. Distanzkarten werden nützlich, sobald das Auto darf sich bewegen.",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Spieler 2 · Ziehen\nDer Gegner zieht und muss entscheiden, ob er das andere Auto voran oder verlangsamen soll."
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Spieler 2 · Ziehen\nDer Gegner zieht und muss entscheiden, ob er das andere Auto voran oder verlangsamen soll.",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "Spieler 2 · 25\nFür das Ergebnis zählt das Erreichen von genau 1000 Meilen in diesem Zug. Nach diesem Zug lauten die Endstände in Sitzreihenfolge 250 / 1000. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -2153,7 +2155,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "Viaja exactamente mil millas, o conduce a la distancia cuando la cubierta se agote.",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "Jugador 1 · Robar\nDibujar antes de jugar. Distancia, seguridad y remedios sirven para diferentes propósitos.",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "Jugador 1 · 🟢\nJuega la luz verde para conseguir rodar. Las cartas de distancia se vuelven útiles una vez que el coche se permite mover.",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Jugador 2 · Robar\nEl oponente dibuja y debe decidir si avanzar o ralentizar el otro coche."
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Jugador 2 · Robar\nEl oponente dibuja y debe decidir si avanzar o ralentizar el otro coche.",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "Jugador 2 · 25\nEl resultado dependerá de la llegada exacta a las 1000 millas en este turno. Tras esta jugada, los totales finales serán 250 / 1000, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -2179,7 +2182,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "Voyagez exactement à mille milles, ou en tête sur la distance quand le pont s'épuise.",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "Joueur 1 · Piocher\nDessiner avant de jouer. Distance, sécurité et remèdes servent à des fins différentes.",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "Joueur 1 · 🟢\nJouer le feu vert pour obtenir rouler. Les cartes de distance deviennent utiles une fois la voiture est autorisée à se déplacer.",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Joueur 2 · Piocher\nL'adversaire dessine et doit décider s'il faut avancer ou ralentir l'autre voiture."
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Joueur 2 · Piocher\nL'adversaire dessine et doit décider s'il faut avancer ou ralentir l'autre voiture.",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "Joueur 2 · 25\nLe résultat dépendra de l’arrivée à exactement 1 000 milles pendant ce tour. Après ce coup, les totaux finaux seront de 250 / 1000, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -2205,7 +2209,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "सटीक रूप से एक हजार मील की यात्रा करें, या जब डेक बाहर निकलता है तो दूरी पर मार्गदर्शन करें।",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "खिलाड़ी 1 · पत्ता खींचें\nखेलने से पहले ड्राइव करें दूरी, सुरक्षा और उपचार विभिन्न उद्देश्यों के लिए सेवा करते हैं।",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "खिलाड़ी 1 · 🟢\nग्रीन लाइट को रोल करने के लिए खेलें। दूरी कार्ड उपयोगी हो जाते हैं जब कार को स्थानांतरित करने की अनुमति दी जाती है।",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "खिलाड़ी 2 · पत्ता खींचें\nविरोधी खींचता है और यह तय करना होगा कि दूसरे कार को आगे बढ़ाना या धीमा करना है।"
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "खिलाड़ी 2 · पत्ता खींचें\nविरोधी खींचता है और यह तय करना होगा कि दूसरे कार को आगे बढ़ाना या धीमा करना है।",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "खिलाड़ी 2 · 25\nनतीजा इस चाल में ठीक 1000 मील की दूरी पूरी करने से तय होगा। इस चाल के बाद खिलाड़ियों के क्रम में अंतिम कुल 250 / 1000 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -2231,7 +2236,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "Viajar exatamente mil milhas, ou levar à distância quando o convés se esgotar.",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "Jogador 1 · Comprar\nDesenhar antes de jogar. Distância, segurança e remédios servem diferentes propósitos.",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "Jogador 1 · 🟢\nJogue a luz verde para começar a rodar. Cartões de distância tornam-se úteis uma vez que o carro é permitido para se mover.",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Jogador 2 · Comprar\nO oponente desenhar e deve decidir se avançar ou lent o outro carro."
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "Jogador 2 · Comprar\nO oponente desenhar e deve decidir se avançar ou lent o outro carro.",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "Jogador 2 · 25\nO resultado dependerá de a chegada exata às 1000 milhas neste turno. Após esta jogada, os totais finais serão 250 / 1000, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -2257,7 +2263,8 @@
         "Travel exactly one thousand miles, or lead on distance when the deck runs out.": "飞去千里之外 或当甲板用完时 领先距离",
         "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.": "玩家 1 · 摸牌\n比赛前要画画距离、安全和补救措施的目的各不相同。",
         "Player 1 · 🟢\nPlay the green light to get rolling. Distance cards become useful once the car is allowed to move.": "玩家 1 · 🟢\n播放绿灯以滚动。 距离卡一旦允许汽车移动, 远程卡将变得有用 。",
-        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "玩家 2 · 摸牌\n对手画出,必须决定是前进还是拖慢另一辆车。"
+        "Player 2 · Draw stock\nThe opponent draws and must decide whether to advance or slow the other car.": "玩家 2 · 摸牌\n对手画出,必须决定是前进还是拖慢另一辆车。",
+        "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win.": "玩家 2 · 25\n胜负将取决于本回合恰好到达1000英里的终点。 这一步之后，按座位顺序，最终总计将为250 / 1000。 玩家2将获胜。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -2277,8 +2284,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Travel exactly one thousand miles, or lead on distance when the deck runs out.",
-        "move": null
+        "text": "Travel exactly one thousand miles, or lead on distance when the deck runs out."
       },
       {
         "text": "Player 1 · Draw stock\nDraw before playing. Distance, safety and remedies serve different purposes.",
@@ -2297,6 +2303,604 @@
         "move": {
           "draw": true
         }
+      },
+      {
+        "move": {
+          "attack": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "attack": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "attack": [
+            6,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "attack": [
+            6,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        },
+        "text": "Player 2 · 25\nThe result will depend on the exact 1,000-mile finish reached on this turn. After this play, the final totals will be 250 / 1000 in seat order. Player 2 will win."
       }
     ]
   }

@@ -324,7 +324,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "Los ejércitos opuestos son socios. Desplegar piezas de reserva dentro de sus fortalezas antes de que la lucha se extienda a la junta principal.",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "Coloca la primera pieza de reserva en n4. Su cuadrado de inicio determinará qué líneas puede utilizar cuando comience el movimiento normal.",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "Coloca otra reserva en m4. Diferentes tipos de piezas se benefician de diferentes salidas de la fortaleza.",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Llenar m3 con la pieza de reserva final para este ejército. Su formación está ahora fijada para giros posteriores."
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Llenar m3 con la pieza de reserva final para este ejército. Su formación está ahora fijada para giros posteriores.",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "dama de Bermellón en k11 → Capturar en m11. El rey amenazado quedará sin escapatoria legal. Esta jugada dará la victoria compartida a P1, P3."
       },
       "client_strings": {
         "ivory": "Marfil",
@@ -380,7 +381,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "Des armées opposées sont partenaires. Déployer des pièces de réserve dans leurs forteresses avant que le combat se propage au conseil d'administration principal.",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "Placez la première pièce de réserve à n4. Son carré de départ déterminera les lignes qu'il peut utiliser lorsque le mouvement normal commence.",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "Placez une autre réserve à m4. Différents types de pièces profitent de différentes sorties de la forteresse.",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Remplissez m3 de la dernière pièce de réserve pour cette armée. Sa formation est maintenant fixée pour les tours ultérieurs."
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Remplissez m3 de la dernière pièce de réserve pour cette armée. Sa formation est maintenant fixée pour les tours ultérieurs.",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "dame Vermillon en k11 → Prendre en m11. Le roi menacé n’aura plus de parade légale. Ce coup donnera une victoire commune à P1, P3."
       },
       "client_strings": {
         "ivory": "Ivoire",
@@ -436,7 +438,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "Gegenübergestellte Armeen sind Partner. Reserveteile in ihren Festungen vor dem Kampf auf das Hauptbrett ausbreiten.",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "Platzieren Sie das erste Reservestück auf n4. Sein Anfangsquadrat bestimmt, welche Linien es verwenden kann, wenn die normale Bewegung beginnt.",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "Platzieren Sie eine weitere Reserve auf m4. Verschiedene Stücktypen profitieren von verschiedenen Ausgängen aus der Festung.",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Füllen Sie m3 mit dem letzten Reservestück für diese Armee. Seine Formation ist nun für spätere Drehungen eingestellt."
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Füllen Sie m3 mit dem letzten Reservestück für diese Armee. Seine Formation ist nun für spätere Drehungen eingestellt.",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "Zinnober Dame auf k11 → Auf m11 schlagen. Der angegriffene König kann dem Schach nicht mehr entkommen. Mit diesem Zug gewinnen P1, P3 gemeinsam."
       },
       "client_strings": {
         "ivory": "Elfenbein",
@@ -492,7 +495,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "Exércitos opostos são parceiros. Desplegar peças de reserva dentro de suas fortalezas antes que a luta se espalhe para a placa principal.",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "Coloque a primeira peça de reserva em n4. O seu quadrado inicial determinará quais linhas pode usar quando o movimento normal começar.",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "Coloque outra reserva em m4. Diferentes tipos de peças lucram com diferentes saídas da fortaleza.",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Encha m3 com a peça de reserva final para este exército. Sua formação está agora definida para viragens posteriores."
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "Encha m3 com a peça de reserva final para este exército. Sua formação está agora definida para viragens posteriores.",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "dama de Vermelhão em k11 → Capturar em m11. O rei ameaçado ficará sem saída legal. Esta jogada dará a vitória conjunta a P1, P3."
       },
       "client_strings": {
         "ivory": "Marfim",
@@ -548,7 +552,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "战斗蔓延到主机前 将预备队的碎片放进他们的堡垒",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "将第一个保留区块放在 n4 。 其起始方块将决定正常移动时可以使用的行。",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "不同的碎片类型从堡垒的不同出口获利",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "向三米三的军队 填满最后的预备队 其组成将准备在后转"
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "向三米三的军队 填满最后的预备队 其组成将准备在后转",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "朱红后位于k11 → 在m11吃子. 被将军的王将无路可逃。 这一步将让 P1, P3 共同获胜。"
       },
       "client_strings": {
         "ivory": "象牙",
@@ -604,7 +609,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "उनके बीच में एक - दूसरे के साथ मेल - जोल रखने के लिए एक - दूसरे को प्रोत्साहित करना ज़रूरी है ।",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "प्रथम सुरक्षित खण्ड को n4 पर रखें. इसके प्रारंभ वर्ग को निर्धारित करेगा कि कौन सी पंक्ति इसे प्रयोग करेगी जब सामान्य गति प्रारंभ होती है.",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "एक और सुरक्षित जगह . अलग अलग अलग अलग अलग प्रकार के गढ़ से अलग अलग अलग अलग अलग अलग अलग अलग दिशा से.",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "इस सेना के लिए अंतिम सुरक्षित टुकड़े के साथ मैडेक्ट भरें. उसकी रचना अब बाद में बारी के लिए नियत है."
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "इस सेना के लिए अंतिम सुरक्षित टुकड़े के साथ मैडेक्ट भरें. उसकी रचना अब बाद में बारी के लिए नियत है.",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "k11 पर सिंदूरी रानी → m11 पर मारें. शह में घिरे राजा को बचाने की कोई वैध चाल नहीं रहेगी। इस चाल से P1, P3 साथ जीतेंगे।"
       },
       "client_strings": {
         "ivory": "हाथीदाँत",
@@ -660,7 +666,8 @@
         "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board.": "الجيوش المقابلة هي شركاء. نشر قطع احتياطية داخل قلاعهم قبل أن ينتشر القتال إلى اللوحة الرئيسية.",
         "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.": "ضع أول قطعة احتياطية في n4. سيحدد مربع البداية الخطوط التي يمكن استخدامها عند بدء الحركة العادية.",
         "Place another reserve at m4. Different piece types profit from different exits from the fortress.": "ضع احتياطي آخر في m4. تستفيد أنواع القطع المختلفة من مخارج مختلفة من القلعة.",
-        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "املأ m3 بقطعة الاحتياط النهائية لهذا الجيش. تم تعيين تشكيلها الآن للدوران في وقت لاحق."
+        "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.": "املأ m3 بقطعة الاحتياط النهائية لهذا الجيش. تم تعيين تشكيلها الآن للدوران في وقت لاحق.",
+        "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3.": "وزير القرمزي في k11 → الأسر في m11. لن يبقى للملك المهدد أي مخرج قانوني. ستمنح هذه الحركة P1, P3 فوزاً مشتركاً."
       },
       "client_strings": {
         "ivory": "العاجي",
@@ -7931,31 +7938,712 @@
         "text": "Opposite armies are partners. Deploy reserve pieces inside their fortresses before the fight spreads to the main board."
       },
       {
-        "text": "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins.",
         "move": {
           "type": "place",
           "from": -1,
           "to": 205,
           "piece": 4
-        }
+        },
+        "text": "Place the first reserve piece at n4. Its starting square will determine which lines it can use when normal movement begins."
       },
       {
-        "text": "Place another reserve at m4. Different piece types profit from different exits from the fortress.",
         "move": {
           "type": "place",
           "from": -1,
           "to": 204,
           "piece": 3
-        }
+        },
+        "text": "Place another reserve at m4. Different piece types profit from different exits from the fortress."
       },
       {
-        "text": "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns.",
         "move": {
           "type": "place",
           "from": -1,
           "to": 220,
           "piece": 2
+        },
+        "text": "Fill m3 with the final reserve piece for this army. Its formation is now set for later turns."
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 211,
+          "piece": 4
         }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 194,
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 195,
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 50,
+          "piece": 4
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 35,
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 51,
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 60,
+          "piece": 4
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 44,
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "type": "place",
+          "from": -1,
+          "to": 61,
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 218,
+          "to": 185,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 163,
+          "to": 165,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 42,
+          "to": 73,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 92,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 197,
+          "to": 181,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 146,
+          "to": 214,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 37,
+          "to": 70,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 90,
+          "to": 73,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 215,
+          "to": 214,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 162,
+          "to": 148,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 56,
+          "to": 73,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 172,
+          "to": 170,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 214,
+          "to": 163,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 82,
+          "to": 100,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 41,
+          "to": 101,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 170,
+          "to": 185,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 163,
+          "to": 178,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 195,
+          "to": 162,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 58,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 185,
+          "to": 200,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 178,
+          "to": 194,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 100,
+          "to": 133,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 40,
+          "to": 200,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 76,
+          "to": 75,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 194,
+          "to": 211,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 66,
+          "to": 82,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 101,
+          "to": 67,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 75,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 202,
+          "to": 170,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 133,
+          "to": 102,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 67,
+          "to": 82,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 157,
+          "to": 217,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 216,
+          "to": 217,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 83,
+          "to": 85,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 73,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 77,
+          "to": 70,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 201,
+          "to": 185,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 148,
+          "to": 117,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 55,
+          "to": 70,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 109,
+          "to": 75,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 211,
+          "to": 179,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 85,
+          "to": 70,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 53,
+          "to": 70,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 75,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 179,
+          "to": 162,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 39,
+          "to": 40,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 141,
+          "to": 157,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 217,
+          "to": 218,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 82,
+          "to": 201,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 61,
+          "to": 92,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 162,
+          "to": 169,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 38,
+          "to": 89,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 93,
+          "to": 107,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 170,
+          "to": 154,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 36,
+          "to": 37,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 107,
+          "to": 89,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 169,
+          "to": 89,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 51,
+          "to": 69,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 124,
+          "to": 122,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 89,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 37,
+          "to": 39,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 60,
+          "to": 76,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 90,
+          "to": 122,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 69,
+          "to": 87,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 125,
+          "to": 109,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 198,
+          "to": 166,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 200,
+          "to": 120,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 76,
+          "to": 70,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 220,
+          "to": 206,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 120,
+          "to": 90,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 156,
+          "to": 155,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 122,
+          "to": 139,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 40,
+          "to": 41,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 109,
+          "to": 93,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 139,
+          "to": 107,
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "type": "move",
+          "from": 90,
+          "to": 92,
+          "piece": 0
+        },
+        "text": "Vermilion queen on k11 → Capture on m11. The threatened king will have no legal escape. This move will secure a shared victory for P1, P3."
       }
     ]
   }

@@ -1601,8 +1601,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Jugador 1 · Lado 1\nDibuja el borde superior de la caja de esquina. Sus otros tres lados están todavía abiertos.",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Jugador 2 · Lado 21\nAñadir el borde izquierdo. La caja de esquina ahora tiene dos lados.",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Jugador 1 · Lado 5\nAñadir el borde inferior. Esto es un error porque deja el cuarto lado para el oponente.",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Jugador 2 · Lado 22\nDibuja el borde derecho para terminar la caja. El otro jugador dibujó dos de sus lados, pero el lado final decide la propiedad.",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Jugador 2 · Lado 2\nUtilice el giro adicional en la siguiente caja. Evite dejar otra caja de tres lados que el oponente puede terminar."
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "Jugador 1 · Lado 18\nEsta jugada puntuará la última caja del tablero. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Puntos y cajas",
@@ -1633,8 +1632,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Joueur 1 · Côté 1\nDessinez le bord supérieur de la boîte d'angle. Ses trois autres côtés sont encore ouverts.",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Joueur 2 · Côté 21\nAjouter le bord gauche. La boîte d'angle a maintenant deux côtés.",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Joueur 1 · Côté 5\nAjouter le bord inférieur. C'est une erreur car il laisse le quatrième côté pour l'adversaire.",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Joueur 2 · Côté 22\nDessinez le bord droit pour terminer la boîte. L'autre joueur a dessiné deux de ses côtés, mais le côté final décide de la propriété.",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Joueur 2 · Côté 2\nUtilisez le tour supplémentaire sur la prochaine boîte. Évitez de laisser une autre boîte à trois côtés que l'adversaire peut finir."
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "Joueur 1 · Côté 18\nCe coup marquera la dernière case du plateau. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Points et carrés",
@@ -1665,8 +1663,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Spieler 1 · Seite 1\nZeichne den oberen Rand der Eckbox. Seine anderen drei Seiten sind noch offen.",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Spieler 2 · Seite 21\nFügen Sie die linke Kante. Die Ecke Box hat jetzt zwei Seiten.",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Spieler 1 · Seite 5\nFügen Sie die untere Kante. Dies ist ein Fehler, weil es die vierte Seite für den Gegner verlässt.",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Spieler 2 · Seite 22\nZiehen Sie den rechten Rand, um die Box zu beenden. Der andere Spieler zog zwei seiner Seiten, aber die letzte Seite entscheidet über den Besitz.",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Spieler 2 · Seite 2\nVerwenden Sie die zusätzliche Drehung auf der nächsten Box. Vermeiden Sie, dass ein weiteres dreiseitige Box, die der Gegner beenden kann."
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "Spieler 1 · Seite 18\nDamit wird das letzte Kästchen auf dem Brett gewertet. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Käsekästchen",
@@ -1697,8 +1694,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Jogador 1 · Lado 1\nDesenhe a borda superior da caixa do canto. Os outros três lados ainda estão abertos.",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Jogador 2 · Lado 21\nAdicione a borda esquerda. A caixa do canto agora tem dois lados.",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Jogador 1 · Lado 5\nAdicione a borda inferior. Isto é um erro porque deixa o quarto lado para o adversário.",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Jogador 2 · Lado 22\nDesenhe a borda direita para terminar a caixa. O outro jogador desenhou dois de seus lados, mas o lado final decide a propriedade.",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Jogador 2 · Lado 2\nUse a opção extra na caixa seguinte. Evite deixar outra caixa de três lados que o adversário pode terminar."
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "Jogador 1 · Lado 18\nIsso marcará a última caixa do tabuleiro. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Pontinhos",
@@ -1729,8 +1725,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "玩家 1 · 第 1 边\n绘制角框的顶边缘。 其它三边仍然打开 。",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "玩家 2 · 第 21 边\n添加左边缘。转角箱现在有两面",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "玩家 1 · 第 5 边\n添加底边缘。 这是一个错误, 因为它让对手的第四面 。",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "玩家 2 · 第 22 边\n绘制右边缘以完成框。 另一个玩家绘制了两面, 但最后的一面决定了所有权 。",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "玩家 2 · 第 2 边\n使用下个框的额外打开。 避免留下另一个三面框, 对手可以完成此框 。"
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "玩家 1 · 第 18 边\n这一步将拿下棋盘上的最后一个方格。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "点格棋",
@@ -1761,8 +1756,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "खिलाड़ी 1 · भुजा 1\nकोने के बॉक्स के शीर्ष किनारे को खींचें। इसके अन्य तीन पक्ष अभी भी खुले हैं।",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "खिलाड़ी 2 · भुजा 21\nबाएं किनारे को जोड़ें। अब कोने के बॉक्स में दो तरफ हैं।",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "खिलाड़ी 1 · भुजा 5\nनीचे की तरफ जोड़ें। यह एक गलती है क्योंकि यह विरोधी के लिए चौथी तरफ छोड़ देता है।",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "खिलाड़ी 2 · भुजा 22\nबॉक्स को खत्म करने के लिए दाहिने किनारे को हिलाएं। दूसरा खिलाड़ी अपने पक्षों में से दो को खींचता है, लेकिन अंतिम पक्ष स्वामित्व का फैसला करता है।",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "खिलाड़ी 2 · भुजा 2\nअगले बॉक्स पर अतिरिक्त स्विच का उपयोग करें। एक और तीन-साइड बॉक्स छोड़ने से बचें जिसे विरोधी समाप्त कर सकता है।"
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "खिलाड़ी 1 · भुजा 18\nइस चाल से बोर्ड के आखिरी खाने के अंक मिलेंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "डॉट्स एंड बॉक्सेस",
@@ -1793,8 +1787,7 @@
         "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "اللاعب 1 · الضلع 1\nارسم الحافة العلوية لصندوق الزاوية. لا تزال جوانبها الثلاثة الأخرى مفتوحة.",
         "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "اللاعب 2 · الضلع 21\nأضف الحافة اليسرى. صندوق الزاوية الآن له جانبان.",
         "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "اللاعب 1 · الضلع 5\nأضف الحافة السفلية. هذا خطأ لأنه يترك الجانب الرابع للخصم.",
-        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "اللاعب 2 · الضلع 22\nارسم الحافة اليمنى لإنهاء المربع. رسم اللاعب الآخر جانبين من جوانبها ، لكن الجانب الأخير يقرر الملكية.",
-        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "اللاعب 2 · الضلع 2\nاستخدم الدور الإضافي في المربع التالي. تجنب ترك مربع آخر ثلاثي الجوانب يمكن للخصم الانتهاء منه."
+        "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win.": "اللاعب 1 · الضلع 18\nستُحتسب بهذه الحركة نقاط المربع الأخير على اللوح. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "النقاط والمربعات",
@@ -1818,8 +1811,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.",
-        "move": null
+        "text": "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again."
       },
       {
         "text": "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.",
@@ -1840,16 +1832,190 @@
         }
       },
       {
-        "text": "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.",
         "move": {
           "edge": 21
         }
       },
       {
-        "text": "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.",
+        "move": {
+          "edge": 33
+        }
+      },
+      {
+        "move": {
+          "edge": 19
+        }
+      },
+      {
+        "move": {
+          "edge": 6
+        }
+      },
+      {
+        "move": {
+          "edge": 7
+        }
+      },
+      {
+        "move": {
+          "edge": 2
+        }
+      },
+      {
+        "move": {
+          "edge": 10
+        }
+      },
+      {
+        "move": {
+          "edge": 30
+        }
+      },
+      {
+        "move": {
+          "edge": 13
+        }
+      },
+      {
+        "move": {
+          "edge": 29
+        }
+      },
+      {
+        "move": {
+          "edge": 18
+        }
+      },
+      {
+        "move": {
+          "edge": 26
+        }
+      },
+      {
+        "move": {
+          "edge": 16
+        }
+      },
+      {
+        "move": {
+          "edge": 36
+        }
+      },
+      {
+        "move": {
+          "edge": 38
+        }
+      },
+      {
         "move": {
           "edge": 1
         }
+      },
+      {
+        "move": {
+          "edge": 31
+        }
+      },
+      {
+        "move": {
+          "edge": 24
+        }
+      },
+      {
+        "move": {
+          "edge": 34
+        }
+      },
+      {
+        "move": {
+          "edge": 27
+        }
+      },
+      {
+        "move": {
+          "edge": 28
+        }
+      },
+      {
+        "move": {
+          "edge": 11
+        }
+      },
+      {
+        "move": {
+          "edge": 15
+        }
+      },
+      {
+        "move": {
+          "edge": 39
+        }
+      },
+      {
+        "move": {
+          "edge": 35
+        }
+      },
+      {
+        "move": {
+          "edge": 12
+        }
+      },
+      {
+        "move": {
+          "edge": 8
+        }
+      },
+      {
+        "move": {
+          "edge": 25
+        }
+      },
+      {
+        "move": {
+          "edge": 23
+        }
+      },
+      {
+        "move": {
+          "edge": 22
+        }
+      },
+      {
+        "move": {
+          "edge": 3
+        }
+      },
+      {
+        "move": {
+          "edge": 5
+        }
+      },
+      {
+        "move": {
+          "edge": 9
+        }
+      },
+      {
+        "move": {
+          "edge": 32
+        }
+      },
+      {
+        "move": {
+          "edge": 14
+        }
+      },
+      {
+        "move": {
+          "edge": 37
+        }
+      },
+      {
+        "move": {
+          "edge": 17
+        },
+        "text": "Player 1 · Side 18\nThis will score the last box on the board. Player 1 will win."
       }
     ]
   }

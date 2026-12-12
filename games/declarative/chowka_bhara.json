@@ -1155,7 +1155,8 @@
         "The first side to bring all four pieces home wins.": "أول جانب يعيد قطعه الأربع إلى البيت يفوز.",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "حرّك اللاعب 1 البيدق 1. في كل جولة تظهر الرمية (من 1 إلى 4)؛ اضغط إحدى قطعك لتحريكها بذلك العدد من الخانات على الحلقة.",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "حرّك اللاعب 2 البيدق 4. القطعة التي ما زالت في اليد تدخل عند خانة بدايتك، وتُحسب تلك الخانة الخطوة الأولى، ولا تنهي القطعة إلا برمية دقيقة على خطوة الوصول.",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "حرّك اللاعب 1 البيدق 2. رمي 4 أو الأسر يمنح رمية أخرى."
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "حرّك اللاعب 1 البيدق 2. رمي 4 أو الأسر يمنح رمية أخرى.",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1، البيدق 2 → اضغط على المربع المميز. إذا مرت 300 رمية أولًا، يفوز الجانب صاحب القطع المنتهية الأكثر، وعند التساوي تنتهي المباراة بالتعادل وتُقسّم الجائزة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1195,7 +1196,8 @@
         "The first side to bring all four pieces home wins.": "Wer zuerst alle vier Steine nach Hause bringt, gewinnt.",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Spieler 1 zog Figur 1. Jede Runde wird der Wurf (1 bis 4) gezeigt; tippe einen deiner Steine, um ihn um so viele Felder auf der Schleife zu bewegen.",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Spieler 2 zog Figur 4. Ein Stein noch in der Hand tritt auf deinem Startfeld ein, das als erster Schritt zählt, und ein Stein kommt nur mit einem genauen Wurf auf dem Zielfeld ins Ziel.",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Spieler 1 zog Figur 2. Eine 4 oder ein Schlag gibt einen weiteren Wurf."
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Spieler 1 zog Figur 2. Eine 4 oder ein Schlag gibt einen weiteren Wurf.",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1, Figur 2 → Tippe auf das markierte Feld. Vergehen vorher 300 Würfe, gewinnt die Seite mit mehr fertigen Steinen, und bei Gleichstand ist die Partie unentschieden und der Pot wird geteilt. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1235,7 +1237,8 @@
         "The first side to bring all four pieces home wins.": "El primer bando que lleve sus cuatro piezas a casa gana.",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Jugador 1 movió el peón 1. En cada turno se muestra la tirada (de 1 a 4); toca una de tus piezas para moverla ese número de casillas por el circuito.",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Jugador 2 movió el peón 4. Una pieza aún en la mano entra en tu casilla de salida, contándola como el primer paso, y una pieza termina solo con una tirada exacta sobre el paso de llegada.",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Jugador 1 movió el peón 2. Sacar un 4 o capturar otorga otra tirada."
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Jugador 1 movió el peón 2. Sacar un 4 o capturar otorga otra tirada.",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1, peón 2 → Toca la casilla marcada. Si pasan 300 tiradas antes, gana el bando con más piezas terminadas, y si son iguales la partida es empate y el bote se reparte. La partida terminará en empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1275,7 +1278,8 @@
         "The first side to bring all four pieces home wins.": "Le premier camp à ramener ses quatre pièces gagne.",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Joueur 1 a joué le pion 1. À chaque tour, le lancer (de 1 à 4) s'affiche ; touchez l'une de vos pièces pour la déplacer d'autant de cases sur la boucle.",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Joueur 2 a joué le pion 4. Une pièce encore en main entre sur votre case de départ, comptée comme le premier pas, et une pièce ne finit que par un lancer exact sur le pas d'arrivée.",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Joueur 1 a joué le pion 2. Un lancer de 4 ou une capture donne un autre lancer."
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Joueur 1 a joué le pion 2. Un lancer de 4 ou une capture donne un autre lancer.",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1, pion 2 → Touchez la case marquée. Si 300 lancers passent d'abord, le camp avec le plus de pièces finies gagne, et à égalité la partie est nulle et le pot est partagé. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1315,7 +1319,8 @@
         "The first side to bring all four pieces home wins.": "पहले अपने चारों मोहरे घर लाने वाला दल जीतता है।",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "खिलाड़ी 1 ने गोटी 1 चलाई. हर बारी फेंक (1 से 4) दिखता है; अपने किसी मोहरे को दबाकर उसे घेरे पर उतने ही घर चलें।",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "खिलाड़ी 2 ने गोटी 4 चलाई. हाथ में मौजूद मोहरा आपके प्रारंभ घर से प्रवेश करता है, उसे पहला कदम गिनते हुए, और मोहरा केवल सटीक फेंक से अंतिम कदम पर पहुँचकर पूरा होता है।",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "खिलाड़ी 1 ने गोटी 2 चलाई. 4 फेंकने या मारने पर एक और फेंक मिलता है।"
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "खिलाड़ी 1 ने गोटी 2 चलाई. 4 फेंकने या मारने पर एक और फेंक मिलता है।",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1 की गोटी 2 → चिह्नित खाने पर टैप करें. यदि पहले 300 फेंक बीत जाएँ, तो अधिक पूरे मोहरों वाला दल जीतता है, और बराबरी पर खेल ड्रॉ होता है और पॉट बँट जाता है। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1355,7 +1360,8 @@
         "The first side to bring all four pieces home wins.": "O primeiro lado a levar as quatro peças para casa vence.",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Jogador 1 moveu o peão 1. Em cada turno o lançamento (de 1 a 4) é mostrado; toque numa das suas peças para a mover esse número de casas no circuito.",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Jogador 2 moveu o peão 4. Uma peça ainda na mão entra na sua casa de partida, contando-a como o primeiro passo, e uma peça só termina com um lançamento exato sobre o passo de chegada.",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Jogador 1 moveu o peão 2. Lançar um 4 ou capturar dá outro lançamento."
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Jogador 1 moveu o peão 2. Lançar um 4 ou capturar dá outro lançamento.",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1, peão 2 → Toque na casa marcada. Se passarem 300 lançamentos antes, vence o lado com mais peças terminadas, e em caso de igualdade a partida empata e o pote é dividido. A partida terminará empatada."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1395,7 +1401,8 @@
         "The first side to bring all four pieces home wins.": "先把四枚棋子全部带回家的一方获胜。",
         "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "玩家 1 移动了棋子 1. 每回合会显示掷数(1 至 4);点击你的一枚棋子,沿环道移动相应格数。",
         "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "玩家 2 移动了棋子 4. 还在手中的棋子从你的起点格进入,该格算第一步;棋子只有以精确掷数到达终点步才能完成。",
-        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "玩家 1 移动了棋子 2. 掷出 4 或吃子可再掷一次。"
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "玩家 1 移动了棋子 2. 掷出 4 或吃子可再掷一次。",
+        "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw.": "P1的棋子 2 → 点击标记的方格. 若 300 次掷骰先结束,则完成棋子多的一方获胜;若相等则平局,奖池平分。 对局将以平局结束。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1605,22 +1612,1508 @@
         "text": "The first side to bring all four pieces home wins."
       },
       {
-        "text": "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.",
         "move": {
           "piece": 0
-        }
+        },
+        "text": "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop."
       },
       {
-        "text": "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.",
+        "move": {
+          "piece": 3
+        },
+        "text": "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step."
+      },
+      {
+        "move": {
+          "piece": 1
+        },
+        "text": "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw."
+      },
+      {
         "move": {
           "piece": 3
         }
       },
       {
-        "text": "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.",
         "move": {
           "piece": 1
         }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        },
+        "text": "P1, pawn 2 → Tap the marked square. If 300 throws pass first, the side with more finished pieces wins, and if those are equal the match is a draw and the pot is split. The game will end in a draw."
       }
     ]
   }

@@ -341,8 +341,8 @@
         "Add the first star. The board now shows one.": "Añada la primera estrella, el tablero ahora muestra una.",
         "Add another star to the same total, bringing it to two.": "Añadir otra estrella al mismo total, trayendo a dos.",
         "Add a third star. You can change the total by only one each turn.": "Añada una tercera estrella. Puede cambiar el total por sólo una vuelta.",
-        "The fourth star leaves exactly one for the next player.": "La cuarta estrella deja exactamente una para el siguiente jugador.",
-        "Add the fifth star. The target has been reached and the match ends.": "Añada la quinta estrella, el objetivo ha sido alcanzado y el partido termina."
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "Añadir una estrella. La cuarta estrella dejará solo una para llegar a cinco.",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "Añadir una estrella. Añade uno cada vez. Llega a 5 para ganar. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Star Count",
@@ -368,8 +368,8 @@
         "Add the first star. The board now shows one.": "Ajoutez la première étoile, la planche montre une.",
         "Add another star to the same total, bringing it to two.": "Ajoutez une autre étoile au même total, l'amenant à deux.",
         "Add a third star. You can change the total by only one each turn.": "Ajoutez une troisième étoile. Vous pouvez changer le total d'un seul tour.",
-        "The fourth star leaves exactly one for the next player.": "La quatrième étoile en laisse exactement une pour le prochain joueur.",
-        "Add the fifth star. The target has been reached and the match ends.": "Ajouter la cinquième étoile. La cible a été atteinte et le match se termine."
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "Ajouter une étoile. La quatrième étoile laissera une seule étoile à ajouter pour atteindre cinq.",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "Ajouter une étoile. Ajoutez-en un à chaque fois. Atteignez 5 pour gagner. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Star Count",
@@ -395,8 +395,8 @@
         "Add the first star. The board now shows one.": "Fügen Sie den ersten Stern hinzu.",
         "Add another star to the same total, bringing it to two.": "Fügen Sie einen weiteren Stern auf die gleiche Summe, bringen es auf zwei.",
         "Add a third star. You can change the total by only one each turn.": "Fügen Sie einen dritten Stern hinzu. Sie können das Gesamtergebnis nur um einen Zug ändern.",
-        "The fourth star leaves exactly one for the next player.": "Der vierte Stern lässt genau einen für den nächsten Spieler übrig.",
-        "Add the fifth star. The target has been reached and the match ends.": "Fügen Sie den fünften Stern hinzu. Das Ziel wurde erreicht und das Spiel endet."
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "Stern hinzufügen. Nach dem vierten Stern fehlt nur noch einer bis fünf.",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "Stern hinzufügen. Füge jedes Mal eins hinzu. Erreiche 5, um zu gewinnen. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Star Count",
@@ -422,8 +422,8 @@
         "Add the first star. The board now shows one.": "Adicione a primeira estrela, o quadro mostra uma.",
         "Add another star to the same total, bringing it to two.": "Adicione outra estrela ao mesmo total, levando-a a dois.",
         "Add a third star. You can change the total by only one each turn.": "Adicione uma terceira estrela. Você pode mudar o total por apenas uma vez por vez.",
-        "The fourth star leaves exactly one for the next player.": "A quarta estrela deixa exatamente uma para o próximo jogador.",
-        "Add the fifth star. The target has been reached and the match ends.": "Adicione a quinta estrela, o alvo foi atingido e a partida termina."
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "Adicionar uma estrela. A quarta estrela deixará apenas uma para chegar a cinco.",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "Adicionar uma estrela. Adicione um por vez. Chegue a 5 para vencer. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Star Count",
@@ -449,8 +449,8 @@
         "Add the first star. The board now shows one.": "加上第一颗星 董事会现在显示一个",
         "Add another star to the same total, bringing it to two.": "将另一个恒星加到相同的总计, 使其变为两个。",
         "Add a third star. You can change the total by only one each turn.": "添加第三个星。您可以将总计每转一个转一个转。",
-        "The fourth star leaves exactly one for the next player.": "第四颗星留给下一个玩家",
-        "Add the fifth star. The target has been reached and the match ends.": "添加第五颗星。目标已经达到,比赛也结束了。"
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "添加一颗星. 加上第四颗星后，距五颗只差一颗。",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "添加一颗星. 每次加一。达到 5 即获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "Star Count",
@@ -476,8 +476,8 @@
         "Add the first star. The board now shows one.": "पहला तारा जोड़ें. बोर्ड अब एक दिखाई देता है.",
         "Add another star to the same total, bringing it to two.": "एक और तारा को कुल में जोड़ दो और ले आए।",
         "Add a third star. You can change the total by only one each turn.": "एक तीसरा तारा जोड़ें. आप सिर्फ एक से कुल बदल सकते हैं.",
-        "The fourth star leaves exactly one for the next player.": "चौथा तारा अगले खिलाड़ी के लिए एक को छोड़ देता है.",
-        "Add the fifth star. The target has been reached and the match ends.": "पांचवां तारा जोड़ें. लक्ष्य तक पहुँच गया है तथा जोड़ दिया गया है."
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "एक तारा जोड़ें. चौथा तारा जोड़ने के बाद पाँच के लिए एक और चाहिए।",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "एक तारा जोड़ें. एक बार में एक जोड़ें। जीतने के लिए 5 तक पहुँचें। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "Star Count",
@@ -503,8 +503,8 @@
         "Add the first star. The board now shows one.": "أضف النجم الأول، اللوحة الآن تظهر واحدة",
         "Add another star to the same total, bringing it to two.": "أضف نجمًا آخر إلى نفس المجموع ، ليصل إلى اثنين.",
         "Add a third star. You can change the total by only one each turn.": "أضف نجمة ثالثة. يمكنك تغيير المجموع مرة واحدة فقط في كل دورة.",
-        "The fourth star leaves exactly one for the next player.": "النجم الرابع يترك بالضبط واحدة للاعب القادم.",
-        "Add the fifth star. The target has been reached and the match ends.": "أضف النجمة الخامسة الهدف تم الوصول إليه وتنتهي المباراة"
+        "Add a star. Adding the fourth star will leave exactly one more to reach five.": "أضف نجمة. بعد إضافة النجمة الرابعة لن تبقى سوى نجمة واحدة للوصول إلى خمس.",
+        "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.": "أضف نجمة. أضف واحدًا في كل مرة. صِل إلى 5 لتفوز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "Star Count",
@@ -544,13 +544,13 @@
         }
       },
       {
-        "text": "The fourth star leaves exactly one for the next player.",
         "move": {
           "add": 1
-        }
+        },
+        "text": "Add a star. Adding the fourth star will leave exactly one more to reach five."
       },
       {
-        "text": "Add the fifth star. The target has been reached and the match ends.",
+        "text": "Add a star. Add one each time. Reach 5 to win. This move will give P1 the win.",
         "move": {
           "add": 1
         }

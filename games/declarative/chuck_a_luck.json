@@ -1328,7 +1328,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "بناء أكبر تمويل عن طريق التخمين وجه واحد على ثلاثة النرد.",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "اللاعب 1 · رهان 2 → ارمِ النرد للرقم 2 برهان 2\nاختر اثنين واراهن على اثنين من الرقائق. كل يموت تظهر اثنين يساهم في دفع تعويضات.",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "اللاعب 2 · رهان 2 → ارمِ النرد للرقم 2 برهان 2\nالرهان التالي يغطي أيضا اثنين. تحقق من النرد الثلاثة قبل حساب المكافأة.",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "اللاعب 1 · رهان 2 → ارمِ النرد للرقم 2 برهان 2\nمرة أخرى نفس العدد مرة أخرى. حصة أكبر تضاعف كل من المكاسب المحتملة وتكلفة ملكة جمال."
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "اللاعب 1 · رهان 2 → ارمِ النرد للرقم 2 برهان 2\nمرة أخرى نفس العدد مرة أخرى. حصة أكبر تضاعف كل من المكاسب المحتملة وتكلفة ملكة جمال.",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "اللاعب 2 · رهان 2 → ارمِ النرد للرقم 3 برهان 2\nستحسم هذه الحركة مصير الرهان. ستكون النقاط النهائية 16 / 15 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1367,7 +1368,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "Baue den größten Bankroll, indem du ein Gesicht auf drei Würfel ratest.",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "Spieler 1 · Einsatz 2 → Auf 2 würfeln, Einsatz 2\nWählen Sie zwei und setzen zwei Chips. Jeder sterben zeigt zwei trägt zur Auszahlung.",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "Spieler 2 · Einsatz 2 → Auf 2 würfeln, Einsatz 2\nDie nächste Wette umfasst auch zwei. Überprüfen Sie alle drei Würfel, bevor die Belohnung gezählt.",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Spieler 1 · Einsatz 2 → Auf 2 würfeln, Einsatz 2\nWieder die gleiche Zahl zurück. Ein größerer Anteil vervielfacht sowohl den potenziellen Gewinn als auch die Kosten einer Fehlentwicklung."
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Spieler 1 · Einsatz 2 → Auf 2 würfeln, Einsatz 2\nWieder die gleiche Zahl zurück. Ein größerer Anteil vervielfacht sowohl den potenziellen Gewinn als auch die Kosten einer Fehlentwicklung.",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "Spieler 2 · Einsatz 2 → Auf 3 würfeln, Einsatz 2\nMit diesem Zug wird der Pot entschieden. Die Endstände werden in Sitzreihenfolge 16 / 15 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1406,7 +1408,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "Construye el mayor dinero adivinando una cara en tres dados.",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "Jugador 1 · Apuesta de 2 → Tirar al 2 con apuesta de 2\nElija dos y apuesta dos fichas. Cada dado mostrando dos contribuye a la liquidación.",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "Jugador 2 · Apuesta de 2 → Tirar al 2 con apuesta de 2\nLa próxima apuesta también cubre dos. Compruebe los tres dados antes de contar la recompensa.",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Jugador 1 · Apuesta de 2 → Tirar al 2 con apuesta de 2\nDevuelve el mismo número otra vez. Una mayor participación multiplica tanto la ganancia potencial como el costo de una falla."
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Jugador 1 · Apuesta de 2 → Tirar al 2 con apuesta de 2\nDevuelve el mismo número otra vez. Una mayor participación multiplica tanto la ganancia potencial como el costo de una falla.",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "Jugador 2 · Apuesta de 2 → Tirar al 3 con apuesta de 2\nEsta jugada decidirá el bote. Las puntuaciones finales serán 16 / 15, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1445,7 +1448,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "Construisez le plus gros bankroll en devinant un visage sur trois dés.",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "Joueur 1 · Mise de 2 → Lancer pour le 2 avec une mise de 2\nChoisissez deux et misez deux jetons. Chaque mort montrant deux contribue au paiement.",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "Joueur 2 · Mise de 2 → Lancer pour le 2 avec une mise de 2\nLe prochain pari couvre également deux. Vérifiez les trois dés avant de compter la récompense.",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Joueur 1 · Mise de 2 → Lancer pour le 2 avec une mise de 2\nReculez encore le même nombre. Un plus grand enjeu multiplie à la fois le gain potentiel et le coût d'une erreur."
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Joueur 1 · Mise de 2 → Lancer pour le 2 avec une mise de 2\nReculez encore le même nombre. Un plus grand enjeu multiplie à la fois le gain potentiel et le coût d'une erreur.",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "Joueur 2 · Mise de 2 → Lancer pour le 3 avec une mise de 2\nCe coup décidera de l’attribution du pot. Les scores finaux seront de 16 / 15, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1484,7 +1488,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "सबसे बड़ा बैंक रोल बनाएं, एक चेहरे को तीन कटोरे पर अनुमान लगाकर।",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "खिलाड़ी 1 · दाँव 2 → 2 अंक लगाकर 2 के लिए पासे फेंकें\nदो चुनें और दो चिप्स लगाएं। प्रत्येक मरने के दो दिखाते हुए भुगतान में योगदान देता है।",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "खिलाड़ी 2 · दाँव 2 → 2 अंक लगाकर 2 के लिए पासे फेंकें\nअगले बिटकॉइन में दो भी शामिल हैं। इनाम की गिनती करने से पहले सभी तीनों को देखें।",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "खिलाड़ी 1 · दाँव 2 → 2 अंक लगाकर 2 के लिए पासे फेंकें\nएक बार फिर उसी संख्या को वापस लाएं। एक बड़ा स्टॉक दोनों संभावित लाभ और एक मिस की लागत को बढ़ाता है।"
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "खिलाड़ी 1 · दाँव 2 → 2 अंक लगाकर 2 के लिए पासे फेंकें\nएक बार फिर उसी संख्या को वापस लाएं। एक बड़ा स्टॉक दोनों संभावित लाभ और एक मिस की लागत को बढ़ाता है।",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "खिलाड़ी 2 · दाँव 2 → 2 अंक लगाकर 3 के लिए पासे फेंकें\nइस चाल से दाँव की रकम का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 16 / 15 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1523,7 +1528,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "Construir o maior banco adivinhando um rosto em três dados.",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "Jogador 1 · Aposta de 2 → Rolar para 2 com aposta de 2\nEscolha dois e apostar dois chips. Cada morrer mostrando dois contribui para o pagamento.",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "Jogador 2 · Aposta de 2 → Rolar para 2 com aposta de 2\nA próxima aposta também cobre dois. Verifique os três dados antes de contar a recompensa.",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Jogador 1 · Aposta de 2 → Rolar para 2 com aposta de 2\nVoltar o mesmo número novamente. Uma aposta maior multiplica tanto o ganho potencial e o custo de uma falha."
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "Jogador 1 · Aposta de 2 → Rolar para 2 com aposta de 2\nVoltar o mesmo número novamente. Uma aposta maior multiplica tanto o ganho potencial e o custo de uma falha.",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "Jogador 2 · Aposta de 2 → Rolar para 3 com aposta de 2\nEsta jogada decidirá o pote. Os placares finais serão 16 / 15, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1562,7 +1568,8 @@
         "Build the biggest bankroll by guessing one face on three dice.": "以三骰子上一张脸来猜算 构建最大的银行",
         "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.": "玩家 1 · 下注 2 分 → 押 2 分选 2 并掷骰子\n选择两个,赌注两个筹码。每死一人 显示两 贡献支付。",
         "Player 2 · Stake 2 → Roll for 2 with stake 2\nThe next bet also covers two. Check all three dice before counting the reward.": "玩家 2 · 下注 2 分 → 押 2 分选 2 并掷骰子\n下注也包括两个。 在计算奖励之前先检查所有三个骰子 。",
-        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "玩家 1 · 下注 2 分 → 押 2 分选 2 并掷骰子\n重回同一个数字。更大的利害关系会增加潜在收益和失手成本。"
+        "Player 1 · Stake 2 → Roll for 2 with stake 2\nBack the same number again. A larger stake multiplies both the potential gain and the cost of a miss.": "玩家 1 · 下注 2 分 → 押 2 分选 2 并掷骰子\n重回同一个数字。更大的利害关系会增加潜在收益和失手成本。",
+        "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win.": "玩家 2 · 下注 2 分 → 押 2 分选 3 并掷骰子\n这一步将决定底池的归属。 按座位顺序，最终得分将为16 / 15。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Chuck-a-Luck",
@@ -1595,8 +1602,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Build the biggest bankroll by guessing one face on three dice.",
-        "move": null
+        "text": "Build the biggest bankroll by guessing one face on three dice."
       },
       {
         "text": "Player 1 · Stake 2 → Roll for 2 with stake 2\nChoose two and stake two chips. Each die showing two contributes to the payout.",
@@ -1621,6 +1627,98 @@
           "n": 1,
           "w": 2
         }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 5,
+          "w": 2
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 4,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 3,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 4,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 4,
+          "w": 1
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 3,
+          "w": 3
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "n": 2,
+          "w": 2
+        },
+        "text": "Player 2 · Stake 2 → Roll for 3 with stake 2\nThis play will settle the pot. The final scores will be 16 / 15 in seat order. Player 1 will win."
       }
     ]
   }

@@ -2706,7 +2706,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Utilice los trucos de apertura para recoger buenas cartas, luego ganar la mayoría de trucos en la segunda mitad del trato.",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Lidera el dos de picas. Un bajo riesgo de plomo pierde la tarjeta de premio visible, pero guarda las cartas más altas para más tarde.",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Sigue con el seis de picas para ganar el truco. El ganador obtiene la carta de stock visible; el otro jugador obtiene la oculta.",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "El ganador del truco lleva un cuatro de corazones a continuación. Mira el nuevo premio antes de gastar una tarjeta alta para desafiarlo."
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "El ganador del truco lleva un cuatro de corazones a continuación. Mira el nuevo premio antes de gastar una tarjeta alta para desafiarlo.",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "Jugar A♠. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2757,7 +2758,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Utilisez les astuces d'ouverture pour collecter de bonnes cartes, puis gagnez le plus de astuces dans la seconde moitié de l'affaire.",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Dirigez les deux de piques. Un faible plomb risque de perdre la carte de prix visible, mais garde des cartes plus élevées pour plus tard.",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Suivez avec les six piques pour gagner le tour. Le gagnant obtient la carte de stock visible; l'autre joueur obtient le caché.",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "Le gagnant de la ruse mène quatre de cœurs ensuite. Regardez le nouveau prix avant de dépenser une carte haute pour le défier."
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "Le gagnant de la ruse mène quatre de cœurs ensuite. Regardez le nouveau prix avant de dépenser une carte haute pour le défier.",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "Jouer A♠. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2808,7 +2810,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Verwenden Sie die Eröffnungstricks, um gute Karten zu sammeln, dann gewinnen Sie die meisten Tricks in der zweiten Hälfte des Deals.",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Führen Sie die Pik-Zwei. Ein geringes Blei Risiko, die sichtbare Preiskarte zu verlieren, aber spart höhere Karten für später.",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Folgen Sie mit den Pik-Sechs, um den Stich zu gewinnen. Der Gewinner erhält die sichtbare Aktienkarte; der andere Spieler bekommt die versteckte Karte.",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "Der Stichgewinner führt als nächstes eine Herz-Vier. Schaut euch den neuen Preis an, bevor ihr eine hohe Karte ausgibt, um sie herauszufordern."
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "Der Stichgewinner führt als nächstes eine Herz-Vier. Schaut euch den neuen Preis an, bevor ihr eine hohe Karte ausgibt, um sie herauszufordern.",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "A♠ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -2859,7 +2862,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Use os truques de abertura para coletar cartas boas, em seguida, ganhar a maioria de truques na segunda metade do negócio.",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Leve o dois de espadas. Um lead baixo corre o risco de perder o cartão de prémio visível, mas guarda cartas mais altas para mais tarde.",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Siga com o seis de espadas para ganhar o truque. O vencedor recebe a carta visível de estoque; o outro jogador fica com a oculta.",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "O vencedor do truque lidera um quatro de corações a seguir. Olhe para o novo prêmio antes de gastar um cartão alto para desafiar."
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "O vencedor do truque lidera um quatro de corações a seguir. Olhe para o novo prêmio antes de gastar um cartão alto para desafiar.",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "Jogar A♠. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a tua vez",
@@ -2910,7 +2914,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "利用开场游戏来收集好牌 然后赢得交易后半部分最顶尖的把戏",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "领导黑桃 2。 低铅风险会丢失可见奖卡, 但会留高卡等以后使用 。",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "跟随黑桃 6 来赢得游戏。 赢者获得可见的股票卡; 另一个玩家获得隐藏的牌 。",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "魔术赢家接下来会带领四颗心。先看看新奖,然后花大牌去挑战它。"
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "魔术赢家接下来会带领四颗心。先看看新奖,然后花大牌去挑战它。",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "打出 A♠. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2961,7 +2966,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "अच्छे कार्ड इकट्ठा करने के लिए शुरूआती चाल का इस्तेमाल करें, फिर सौदा के दूसरे आधे में सबसे बड़ी चाल जीते.",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "एक कम से कम कारण से वह दृश्‍य पुरस्कार कार्ड को खोने का जोखिम उठाता है, लेकिन बाद में उच्च कार्ड पहुँचाता है ।",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "चाल जीतने के लिए हुकुम के छक्का के साथ का अनुसरण करें. विजेता ने दृश्‍य स्टॉक कार्ड को बनाया है; अन्य खिलाड़ी छुपाकर एक हो जाता है.",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "एक उच्च कार्ड को चुनौती देने से पहले एक नए इनाम पर नज़र डालिए ।"
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "एक उच्च कार्ड को चुनौती देने से पहले एक नए इनाम पर नज़र डालिए ।",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "A♠ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -3012,7 +3018,8 @@
         "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "استخدم الحيل الافتتاحية لجمع بطاقات جيدة ، ثم الفوز بمعظم الحيل في النصف الثاني من الصفقة.",
         "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "يؤدي اثنين من البستوني. انخفاض الرصاص يخاطر بفقدان بطاقة الجائزة المرئية ، لكنه يحفظ البطاقات الأعلى لوقت لاحق.",
         "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "اتبع مع ستة البستوني للفوز خدعة. الفائز يحصل على بطاقة الأسهم مرئية. لاعب آخر يحصل على واحد مخفي.",
-        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "الفائز خدعة يقود أربعة من قلوب المقبل. ننظر إلى الجائزة الجديدة قبل أن تنفق بطاقة عالية لتحدي ذلك."
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "الفائز خدعة يقود أربعة من قلوب المقبل. ننظر إلى الجائزة الجديدة قبل أن تنفق بطاقة عالية لتحدي ذلك.",
+        "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win.": "العب A♠. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3057,22 +3064,268 @@
         "text": "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal."
       },
       {
-        "text": "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.",
         "move": {
           "card": "2S"
-        }
+        },
+        "text": "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later."
       },
       {
-        "text": "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.",
         "move": {
           "card": "6S"
+        },
+        "text": "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one."
+      },
+      {
+        "move": {
+          "card": "4H"
+        },
+        "text": "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it."
+      },
+      {
+        "move": {
+          "card": "2C"
         }
       },
       {
-        "text": "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.",
         "move": {
-          "card": "4H"
+          "card": "2D"
         }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        },
+        "text": "Play A♠. This card will complete the final trick and settle the scores. This move will give P1 the win."
       }
     ]
   }

@@ -2249,7 +2249,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "لعبة التسلق الوطنية في فيتنام لأربعة لاعبين: تغلّب على اللعبة العليا بمجموعة أعلى من نفس النوع، وفجّر أوراق 2 القوية، وتخلّص من أوراقك الثلاث عشرة أولًا.",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "اللاعب 3 · 3♠ → العب المختار (1). يؤدي الثلاثة البستوني لأن اللعب الافتتاح يجب أن تحتوي عليه. فتح بطاقة واحدة يحافظ على مجموعات أكبر.",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "اللاعب 4 · 3♥ → العب المختار (1). القلوب الثلاثة تدقها بالبدلة داخل نفس الرتبة. فقط لعبة متوافقة وأعلى يمكن أن تأخذ على كومة.",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "اللاعب 1 · 4♣ → العب المختار (1). إذا مرّرت فستبقى خارج بقية الجولة — لكن القنبلة يمكن لعبها دائمًا."
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "اللاعب 1 · 4♣ → العب المختار (1). إذا مرّرت فستبقى خارج بقية الجولة — لكن القنبلة يمكن لعبها دائمًا.",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "لعب ثمانية من القلوب لإفراغ اليد الثالثة. لاعب واحد فقط سوف لا يزال يحمل بطاقات ، وسوف يفوز لاعب 4 لأنه خرج أولا. لاعب 4 سيفوز."
       },
       "client_strings": {
         "bomb_info": "القنابل — الرباعية وسلاسل الأزواج — تتغلب على أوراق 2 والقنابل الأضعف",
@@ -2338,7 +2339,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "Das vietnamesische Kletterspiel für vier Spieler: Schlage das oberste Spiel mit einer höheren Kombination gleicher Art, bomb die mächtigen 2en weg und werde als Erster deine dreizehn Karten los.",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "Spieler 3 · 3♠ → Auswahl spielen (1). Führen Sie die Pik-Drei, weil das Eröffnungsspiel es enthalten muss. Eine Ein-Karten-Öffnung bewahrt größere Kombinationen.",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "Spieler 4 · 3♥ → Auswahl spielen (1). Die Herz-Drei schlagen sie durch Anzug innerhalb des gleichen Ranges. Nur ein kompatibles, höheres Spiel kann den Stapel übernehmen.",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Spieler 1 · 4♣ → Auswahl spielen (1). Wer passt, sitzt den Rest des Stichs aus — eine Bombe darf aber noch gespielt werden."
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Spieler 1 · 4♣ → Auswahl spielen (1). Wer passt, sitzt den Rest des Stichs aus — eine Bombe darf aber noch gespielt werden.",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "Spiel die Herzacht, um die dritte Hand zu leeren. Nur ein Spieler hält noch Karten, und Spieler 4 gewinnt, weil er zuerst ausgestiegen ist. Spieler 4 gewinnt."
       },
       "client_strings": {
         "bomb_info": "Bomben — Vierling und Paarfolgen — schlagen 2en und schwächere Bomben",
@@ -2427,7 +2429,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "El juego vietnamita de escalada para cuatro jugadores: supera la jugada superior con una combinación más alta del mismo tipo, bombardea los poderosos 2 y descártate primero de tus trece cartas.",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "Jugador 3 · 3♠ → Jugar selección (1). Lidera el tres de picas porque la obra de apertura debe contenerlo. Una apertura de una sola tarjeta conserva combinaciones más grandes.",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "Jugador 4 · 3♥ → Jugar selección (1). El tres de corazones lo golpea por palo dentro del mismo rango. Sólo un juego compatible y superior puede tomar el control de la pila.",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Jugador 1 · 4♣ → Jugar selección (1). Si pasas, quedas fuera el resto de la baza, pero aún puedes jugar una bomba."
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Jugador 1 · 4♣ → Jugar selección (1). Si pasas, quedas fuera el resto de la baza, pero aún puedes jugar una bomba.",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "Juega el ocho de corazones para vaciar la tercera mano. Sólo un jugador todavía tendrá cartas, y el jugador 4 ganará por haber salido primero. Jugador 4 ganará."
       },
       "client_strings": {
         "bomb_info": "Las bombas — póker y escaleras de parejas — vencen a los 2 y a las bombas más débiles",
@@ -2516,7 +2519,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "Le jeu d'escalade vietnamien pour quatre joueurs : battez le jeu du dessus avec une combinaison plus forte du même type, bombardez les puissants 2 et débarrassez-vous le premier de vos treize cartes.",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "Joueur 3 · 3♠ → Jouer la sélection (1). Dirigez les trois piques parce que le jeu d'ouverture doit le contenir. Une ouverture simple-carte conserve des combinaisons plus grandes.",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "Joueur 4 · 3♥ → Jouer la sélection (1). Les trois cœurs battent par costume dans le même rang. Seul un jeu compatible et plus élevé peut prendre le dessus sur la pile.",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Joueur 1 · 4♣ → Jouer la sélection (1). Si vous passez, vous restez hors du pli — mais une bombe peut toujours être jouée."
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Joueur 1 · 4♣ → Jouer la sélection (1). Si vous passez, vous restez hors du pli — mais une bombe peut toujours être jouée.",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "Jouer le huit de cœurs pour vider la troisième main. Un seul joueur conservera encore des cartes, et le joueur 4 gagnera pour avoir été sorti en premier. Le joueur 4 gagnera."
       },
       "client_strings": {
         "bomb_info": "Les bombes — carré et suites de paires — battent les 2 et les bombes plus faibles",
@@ -2605,7 +2609,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "चार खिलाड़ियों के लिए वियतनाम का राष्ट्रीय चढ़ाई वाला खेल: ऊपर वाली चाल को उसी प्रकार के बड़े संयोजन से हराएँ, ताकतवर 2 को बम से उड़ाएँ और अपने तेरह पत्ते सबसे पहले ख़त्म करें।",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "खिलाड़ी 3 · 3♠ → चयन खेलें (1). हुकुम की तिक्की को लाने के लिए इसे खोलना होगा. एक एकलकार्ड खोलने से बड़ी संयोजन की रक्षा करता है.",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "खिलाड़ी 4 · 3♥ → चयन खेलें (1). एक ही तरफ के भीतर एक ही जगह के भीतर एक ही सूट से यह मारा. एक सुसंगत, उच्च खेल ढेर पर ले जा सकता है.",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "खिलाड़ी 1 · 4♣ → चयन खेलें (1). पास करने पर आप बाकी बाज़ी से बाहर रहते हैं — लेकिन बम फिर भी खेला जा सकता है।"
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "खिलाड़ी 1 · 4♣ → चयन खेलें (1). पास करने पर आप बाकी बाज़ी से बाहर रहते हैं — लेकिन बम फिर भी खेला जा सकता है।",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "तीसरे हाथ खाली करने के लिये लाल पान का अट्ठा खेलें. केवल एक खिलाड़ी अभी भी कार्डपर रहेगा, और खिलाड़ी 4 पहले बाहर होने के लिये जीता होगा. खिलाड़ी 4 जीता."
       },
       "client_strings": {
         "bomb_info": "बम — चौका और जोड़ियों की सीढ़ियाँ — 2 को और कमज़ोर बमों को हराते हैं",
@@ -2694,7 +2699,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "O jogo vietnamita de escalada para quatro jogadores: vence a jogada de cima com uma combinação mais alta do mesmo tipo, bombardeia os poderosos 2 e livra-te primeiro das tuas treze cartas.",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "Jogador 3 · 3♠ → Jogar seleção (1). Leve o três de espadas porque o jogo de abertura deve contê-lo. Uma abertura de uma única carta preserva combinações maiores.",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "Jogador 4 · 3♥ → Jogar seleção (1). Os três de corações batem-no por terno dentro do mesmo ranking. Apenas um jogo compatível, mais alto pode assumir a pilha.",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Jogador 1 · 4♣ → Jogar seleção (1). Se passares, ficas fora do resto da vaza — mas uma bomba ainda pode ser jogada."
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "Jogador 1 · 4♣ → Jogar seleção (1). Se passares, ficas fora do resto da vaza — mas uma bomba ainda pode ser jogada.",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "Jogue o oito de corações para esvaziar a terceira mão. Só um jogador ainda vai segurar cartas, e o jogador 4 vai ganhar por ter saído primeiro. O jogador 4 vai ganhar."
       },
       "client_strings": {
         "bomb_info": "As bombas — quadra e sequências de pares — vencem os 2 e as bombas mais fracas",
@@ -2783,7 +2789,8 @@
         "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first.": "越南国民爬牌游戏，四人对局：以同类型更大的组合压过顶牌，炸掉强大的2，率先出完十三张牌。",
         "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.": "玩家 3 · 3♠ → 打出所选牌（1）. 领导黑桃 3 , 因为开张播放必须包含它。 单卡打开保存更大的组合。",
         "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.": "玩家 4 · 3♥ → 打出所选牌（1）. 红心 3 的 音阶 以 同一 级 的 西装 击打 。 只有 兼容 的 高 音 才能 接管 堆叠 。",
-        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "玩家 1 · 4♣ → 打出所选牌（1）. 过牌后你将在本轮其余时间出局——但仍可以打出炸弹。"
+        "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.": "玩家 1 · 4♣ → 打出所选牌（1）. 过牌后你将在本轮其余时间出局——但仍可以打出炸弹。",
+        "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win.": "播放红桃 8 以清空第三手。 只有一人仍然持有牌, 而玩家 4 将因先出局而获胜。 玩家 4 将获胜 。"
       },
       "client_strings": {
         "bomb_info": "炸弹——四张和连对——可以压过2和较弱的炸弹",
@@ -3021,31 +3028,476 @@
         "text": "Vietnam's national climbing game for four players: beat the top play with a higher combination of the same kind, bomb the mighty 2s, and shed all thirteen cards first."
       },
       {
-        "text": "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations.",
         "move": {
           "type": "play",
           "cards": [
             "3S"
           ]
-        }
+        },
+        "text": "Player 3 · 3♠ → Play selected (1). Lead the three of spades because the opening play must contain it. A single-card opening preserves larger combinations."
       },
       {
-        "text": "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile.",
         "move": {
           "type": "play",
           "cards": [
             "3H"
           ]
-        }
+        },
+        "text": "Player 4 · 3♥ → Play selected (1). The three of hearts beats it by suit within the same rank. Only a compatible, higher play can take over the pile."
       },
       {
-        "text": "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played.",
         "move": {
           "type": "play",
           "cards": [
             "4C"
           ]
+        },
+        "text": "Player 1 · 4♣ → Play selected (1). If you pass you sit out the rest of the trick — but a bomb may still be played."
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "4D"
+          ]
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "7H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "9S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "9H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "JD"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "QS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AD"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "JS",
+            "JC",
+            "QC",
+            "QD",
+            "KD",
+            "KH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "4S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "6S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "KS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "3C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "10D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AS"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "QH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "KC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "AC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "2H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "JH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "3D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "4H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "6C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "7S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "5D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "6D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "cards": [
+            "8H"
+          ]
+        },
+        "text": "Play the eight of hearts to empty the third hand. Only one player will still hold cards, and Player 4 will win for having gone out first. Player 4 will win."
       }
     ]
   }

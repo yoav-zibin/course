@@ -3818,7 +3818,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "جمع أكبر عدد من النقاط على مدى ثلاثة الأعمار عن طريق موازنة الطعام والحجر والبطاقات.",
         "Take Granary. The resources spent buy an immediate three-point lead.": "خذ جرانيري، الموارد التي أنفقتها تشتري ثلاث نقاط مباشرة",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "الخصم يأخذ رئيس وأيضا يكسب ثلاث نقاط. أنواع بطاقات مختلفة يمكن مواكبة على لوحة النتائج.",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "خذ مزرعة لمدة سنتين أخرى. قبل الشراء مرة أخرى ، قارن النقاط بالموارد التي ستحتاجها البطاقة التالية."
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "خذ مزرعة لمدة سنتين أخرى. قبل الشراء مرة أخرى ، قارن النقاط بالموارد التي ستحتاجها البطاقة التالية.",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "جامعة، مبنى، 0 طعام، 4 حجر، 6 نقطة. بعد نهاية العصر الثالث، يضيف كل لاعب نقطة واحدة مقابل كل 5 طعام وحجر متبقٍ، ويفوز اللاعب صاحب أكبر عدد من النقاط. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 21 – 23."
       },
       "client_strings": {
         "age_line": "العصر {age} من 3 · الدور {turn} من {turns}",
@@ -3888,7 +3889,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "Sammeln Sie die meisten Punkte über drei Altersgruppen durch Auswuchten von Lebensmitteln, Stein und Karten.",
         "Take Granary. The resources spent buy an immediate three-point lead.": "Die Ressourcen, die ausgegeben wurden, kaufen eine direkte Drei-Punkte-Leitung.",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "Der Gegner nimmt Chief und gewinnt auch drei Punkte. Verschiedene Kartentypen können Schritt halten auf der Anzeigetafel.",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Nehmen Sie Farm für zwei weitere. Bevor Sie wieder kaufen, vergleichen Sie die Punkte mit den Ressourcen, die die nächste Karte benötigen wird."
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Nehmen Sie Farm für zwei weitere. Bevor Sie wieder kaufen, vergleichen Sie die Punkte mit den Ressourcen, die die nächste Karte benötigen wird.",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "Universität, Gebäude, 0 Nahrung, 4 Stein, 6 Punkte. Nach dem Ende des dritten Zeitalters erhält jeder Spieler 1 Punkt für je 5 übrige Nahrung und Stein, und der Spieler mit den meisten Punkten gewinnt. Mit diesem Zug gewinnt P2. Endstand: 21 – 23."
       },
       "client_strings": {
         "age_line": "Zeitalter {age} von 3 · Zug {turn} von {turns}",
@@ -3958,7 +3960,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "Recoger la mayoría de los puntos de más de tres edades mediante el equilibrio de alimentos, piedra y tarjetas.",
         "Take Granary. The resources spent buy an immediate three-point lead.": "Los recursos gastados compran una ventaja inmediata de tres puntos.",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "El oponente toma Jefe y también gana tres puntos. Diferentes tipos de cartas pueden mantener el ritmo en el marcador.",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Tome Farm por dos más. Antes de comprar de nuevo, compare los puntos con los recursos que la próxima tarjeta necesitará."
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Tome Farm por dos más. Antes de comprar de nuevo, compare los puntos con los recursos que la próxima tarjeta necesitará.",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "Universidad, Edificio, 0 comida, 4 piedra, 6 puntos. Tras terminar la tercera era, cada jugador suma 1 punto por cada 5 de comida y piedra que le queden, y gana el jugador con más puntos. Esta jugada dará la victoria a P2. Marcador final: 21 – 23."
       },
       "client_strings": {
         "age_line": "Era {age} de 3 · Turno {turn} de {turns}",
@@ -4028,7 +4031,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "Recueillir le plus de points sur trois ans en équilibrage de la nourriture, de la pierre et des cartes.",
         "Take Granary. The resources spent buy an immediate three-point lead.": "Les ressources dépensées ont un avance immédiat de trois points.",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "L'adversaire prend Chef et gagne également trois points. Différents types de cartes peuvent garder le rythme sur le tableau de bord.",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Prenez Farm pour deux autres. Avant d'acheter à nouveau, comparez les points avec les ressources dont la prochaine carte aura besoin."
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Prenez Farm pour deux autres. Avant d'acheter à nouveau, comparez les points avec les ressources dont la prochaine carte aura besoin.",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "Université, Bâtiment, 0 nourriture, 4 pierre, 6 points. Après la fin du troisième âge, chaque joueur ajoute 1 point pour chaque tranche de 5 nourriture et pierre restantes, et le joueur avec le plus de points gagne. Ce coup donnera la victoire à P2. Score final : 21 – 23."
       },
       "client_strings": {
         "age_line": "Âge {age} sur 3 · Tour {turn} sur {turns}",
@@ -4098,7 +4102,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "भोजन, पत्थर और कार्ड संतुलित करने के द्वारा सबसे तीन साल से अधिक समय तक इकट्ठा कीजिए ।",
         "Take Granary. The resources spent buy an immediate three-point lead.": "ग्रेग्रिडा लो. जो साधन खर्च एक तत्काल तीन बिन्दु नेतृत्व खरीदते हैं.",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "विरोधी मुख्य को लेता है और तीन बिन्दु भी प्राप्त करता है. अलग कार्ड क़िस्मों को अंकबोर्ड पर क़दम रखे रख सकता है.",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "फिर से खरीदने से पहले, अगले कार्ड के साधनों की तुलना कीजिए ।"
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "फिर से खरीदने से पहले, अगले कार्ड के साधनों की तुलना कीजिए ।",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "विश्वविद्यालय, इमारत, 0 भोजन, 4 पत्थर, 6 अंक. तीसरे युग के अंत के बाद, हर खिलाड़ी को हर 5 बचे हुए भोजन और पत्थर के लिए 1 अंक मिलता है, और सबसे ज़्यादा अंक वाला खिलाड़ी जीतता है। इस चाल से P2 जीतेंगे। अंतिम स्कोर 21 – 23 होगा।"
       },
       "client_strings": {
         "age_line": "युग {age} / 3 · बारी {turn} / {turns}",
@@ -4168,7 +4173,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "Recolha a maioria dos pontos acima de três idades, equilibrando alimentos, pedra e cartões.",
         "Take Granary. The resources spent buy an immediate three-point lead.": "Os recursos gastados compram uma pista de três pontos.",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "O oponente toma o Chefe e também ganha três pontos. Diferentes tipos de cartas podem manter o ritmo no painel de pontuação.",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Leve Farm para mais dois. Antes de comprar novamente, compare os pontos com os recursos que o próximo cartão vai precisar."
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Leve Farm para mais dois. Antes de comprar novamente, compare os pontos com os recursos que o próximo cartão vai precisar.",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "Universidade, Edifício, 0 comida, 4 pedra, 6 pontos. Após o fim da terceira era, cada jogador soma 1 ponto para cada 5 de comida e pedra restantes, e vence o jogador com mais pontos. Esta jogada dará a vitória a P2. Placar final: 21 – 23."
       },
       "client_strings": {
         "age_line": "Era {age} de 3 · Turno {turn} de {turns}",
@@ -4238,7 +4244,8 @@
         "Collect the most points over three ages by balancing food, stone and cards.": "3个多世纪后,通过平衡食物、石头和卡片,收集最多的点数。",
         "Take Granary. The resources spent buy an immediate three-point lead.": "花在Granary身上的资源 买到了一个三点的立即领先",
         "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "对手取下头部,也得三分,不同的牌类可以跟得上记分牌",
-        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "再买两个农场,再买一个,再比较下一张卡需要的资源。"
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "再买两个农场,再买一个,再比较下一张卡需要的资源。",
+        "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23.": "大学，建筑，0 食物，4 石头，6 分. 第三个时代结束后，每位玩家每剩余 5 食物和石头获得 1 分，分数最高者获胜。 这一步将让 P2 获胜。 最终比分为 21 – 23。"
       },
       "client_strings": {
         "age_line": "第 {age} 时代，共 3 个时代 · 第 {turn} 回合，共 {turns} 回合",
@@ -4390,25 +4397,141 @@
         "text": "Collect the most points over three ages by balancing food, stone and cards."
       },
       {
-        "text": "Take Granary. The resources spent buy an immediate three-point lead.",
         "move": {
           "action": "take",
           "card": 2
-        }
+        },
+        "text": "Take Granary. The resources spent buy an immediate three-point lead."
       },
       {
-        "text": "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.",
         "move": {
           "action": "take",
           "card": 5
-        }
+        },
+        "text": "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard."
       },
       {
-        "text": "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.",
         "move": {
           "action": "take",
           "card": 0
+        },
+        "text": "Take Farm for two more. Before buying again, compare the points with the resources the next card will need."
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 3
         }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "gather"
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "take",
+          "card": 13
+        },
+        "text": "University, Building, 0 food, 4 stone, 6 points. After the third age ends, each player adds 1 point for every 5 food and stone left over, and the player with the most points wins. This move will give P2 the win. Final score: 21 – 23."
       }
     ]
   }

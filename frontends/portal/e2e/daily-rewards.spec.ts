@@ -1,4 +1,4 @@
-import {createUser,loginAs,uniqueName} from './helpers';
+import {createUser,loginAs,selectDrawerItem,uniqueName} from './helpers';
 import {test,expect,type Page,type APIRequestContext} from '@playwright/test';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
@@ -41,4 +41,28 @@ test('a retained guest session receives no daily reward or daily claim requests'
   await page.reload();await expectBalance(page,0);
   await page.reload();await expectBalance(page,0);expect(claims).toHaveLength(0);
   expect(await profile(request,user)).toMatchObject({token_balance:0,free_tokens_granted:0,is_verified:false});
+});
+
+test('My record only fetches account data when signed in', async ({page, request}) => {
+  const recordRequests: string[] = [];
+  page.on('request', pending => {
+    if (new URL(pending.url()).pathname === '/me/record') recordRequests.push(pending.method());
+  });
+
+  await page.goto('/portal');
+  await selectDrawerItem(page, 'record');
+  await expect(page.getByText('Log in to see your record.')).toBeVisible();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  expect(recordRequests).toEqual([]);
+
+  const user = await createUser(request, uniqueName('My record guest'));
+  await loginAs(page, user);
+  await page.goto('/portal');
+  const loaded = page.waitForResponse(response => new URL(response.url()).pathname === '/me/record');
+  await selectDrawerItem(page, 'record');
+  const response = await loaded;
+  expect(response.ok()).toBeTruthy();
+  expect(await response.json()).toMatchObject({display_name: user.display_name});
+  await expect(page.getByText('Win rate', {exact: true})).toBeVisible();
+  expect(recordRequests).toContain('GET');
 });

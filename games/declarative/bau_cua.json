@@ -1628,7 +1628,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "استخدم + و− لتوزيع ١ إلى ٦ نقاط افتراضية على الرموز الستة، بحد أقصى ٣ نقاط لكل رمز. اختر ارمِ ثلاثة أحجار نرد لتثبيت الرهان. في كل مرة يظهر فيها رمز راهنت عليه، تكسب مقدار رهانه من النقاط. وإذا لم يظهر، تخسر نقاط رهانه. تعرض النتيجة اسم اللاعب وتغيّر نقاط كل رمز راهن عليه. يبدأ اللاعبان برصيد ٢٠ نقطة لكل منهما. بعد ثمانية أدوار لكل لاعب يفوز صاحب الرصيد الأعلى، وتتعادل النتيجة إذا تساوى الرصيدان.",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "راهن في كل دور بما بين نقطة و٦ نقاط افتراضية على القرع والسلطعون والسمك والغزال والديك والروبيان، بحد أقصى ٣ نقاط لكل رمز. ارمِ ثلاثة أحجار نرد. تكسب مقدار رهان الرمز عن كل حجر يطابقه، وتخسر رهانه عند عدم ظهوره. يبدأ كل لاعب برصيد ٢٠ نقطة ويلعب ثمانية أدوار. يفوز صاحب الرصيد النهائي الأعلى. عند التعادل يُقسَم أي وعاء للجولة.",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "اللاعب 1 · أضف نقطة إلى سلطعون → أضف نقطة إلى سمكة → ارمِ ثلاثة أحجار نرد. انشر نقطتين بين السلطعون والأسماك. كل رمز يدفع وفقا لعدد تلك الوجوه المدرفلة. رمى P1 · 0 نقطة.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "اللاعب 2 · أضف نقطة إلى سلطعون → أضف نقطة إلى سمكة → ارمِ ثلاثة أحجار نرد. قارن بين الربح على كل رمز مطابق مع الخسارة على أي رمز فاتك. تحدد هذه التغييرات النتيجة الصافية. رمى P2 · 0 نقطة."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "اللاعب 2 · أضف نقطة إلى سلطعون → أضف نقطة إلى سمكة → ارمِ ثلاثة أحجار نرد. قارن بين الربح على كل رمز مطابق مع الخسارة على أي رمز فاتك. تحدد هذه التغييرات النتيجة الصافية. رمى P2 · 0 نقطة.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "ضع نقطة واحدة على الغزلان وواحدة على الديك. تغطية رمزين يعطي أي منهما فرصة لدفع عندما الأرض النرد الثلاثة.",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "تقسيم الرهان الأخير بين رمزين. سوف لفة الماضي ترك اللاعبين اثنين مع 17 و 14. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1668,7 +1670,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "Verteile mit + und − insgesamt 1 bis 6 virtuelle Punkte auf die sechs Symbole, höchstens 3 pro Symbol. Wähle Drei Würfel werfen, um den Einsatz zu spielen. Jedes Auftreten eines gewählten Symbols bringt dessen Einsatz als Punkte. Erscheint es nie, verlierst du den Einsatz. Das Ergebnis zeigt, wer gespielt hat und wie sich die Punkte je gesetztem Symbol ändern. Beide beginnen mit 20 Punkten. Nach je acht Zügen gewinnt die höhere Punktzahl. Gleiche Punktzahlen bedeuten Unentschieden.",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "Setze pro Zug 1 bis 6 virtuelle Punkte auf Kürbis, Krabbe, Fisch, Hirsch, Hahn und Garnele, maximal 3 pro Symbol. Wirf drei Würfel. Jeder Treffer bringt den Einsatz des Symbols. Ohne Treffer geht der Einsatz verloren. Beide starten mit 20 Punkten und spielen je acht Züge. Die höhere Endpunktzahl gewinnt. Bei Gleichstand wird ein vorhandener Topf geteilt.",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "Spieler 1 · Einen Punkt auf Krabbe setzen → Einen Punkt auf Fisch setzen → Drei Würfel werfen. Verbreiten Sie zwei Punkte zwischen Krabbe und Fisch. Jedes Symbol zahlt, je nachdem, wie viele dieser Gesichter gerollt werden. P1 würfelte · 0 Pkt.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Spieler 2 · Einen Punkt auf Krabbe setzen → Einen Punkt auf Fisch setzen → Drei Würfel werfen. Vergleichen Sie den Gewinn auf jedem passenden Symbol mit dem Verlust auf jedem verpassten Symbol. Diese Änderungen bestimmen das Nettoergebnis. P2 würfelte · 0 Pkt."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Spieler 2 · Einen Punkt auf Krabbe setzen → Einen Punkt auf Fisch setzen → Drei Würfel werfen. Vergleichen Sie den Gewinn auf jedem passenden Symbol mit dem Verlust auf jedem verpassten Symbol. Diese Änderungen bestimmen das Nettoergebnis. P2 würfelte · 0 Pkt.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "Platzieren Sie einen Punkt auf Hirsch und einen auf Hahn. Bedecken zwei Symbole gibt einem von ihnen die Möglichkeit zu zahlen, wenn die drei Würfel landen.",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "Die letzte Wette zwischen zwei Symbolen teilen. Die letzte Rolle wird die beiden Spieler mit 17 und 14 verlassen. Spieler 1 gewinnt."
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1708,7 +1712,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "Usa + y − para repartir entre 1 y 6 puntos virtuales entre los seis símbolos, con un máximo de 3 por símbolo. Pulsa Tirar tres dados para jugar. Cada aparición de un símbolo apostado suma los puntos apostados. Si no aparece, pierdes esos puntos. La tirada muestra quién jugó y el cambio de puntos de cada símbolo apostado. Ambos jugadores empiezan con 20 puntos. Tras ocho turnos por persona, gana la puntuación más alta y las puntuaciones iguales empatan.",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "Apuesta de 1 a 6 puntos virtuales por turno entre calabaza, cangrejo, pez, ciervo, gallo y camarón, con un máximo de 3 por símbolo. Tira tres dados. Cada dado que coincida con un símbolo apostado suma su apuesta. Sin coincidencias, se pierde esa apuesta. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación final. Un empate divide cualquier bote de la partida.",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "Jugador 1 · Añadir un punto a Cangrejo → Añadir un punto a Pez → Tirar tres dados. Divida dos puntos entre cangrejo y pescado. Cada símbolo paga de acuerdo a cuántos de esos rostros se enrollan. P1 tiró · 0 pts.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Jugador 2 · Añadir un punto a Cangrejo → Añadir un punto a Pez → Tirar tres dados. Compare la ganancia en cada símbolo de coincidencia con la pérdida en cualquier símbolo que faltó. Esos cambios determinan el resultado neto. P2 tiró · 0 pts."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Jugador 2 · Añadir un punto a Cangrejo → Añadir un punto a Pez → Tirar tres dados. Compare la ganancia en cada símbolo de coincidencia con la pérdida en cualquier símbolo que faltó. Esos cambios determinan el resultado neto. P2 tiró · 0 pts.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "Colocar un punto en Ciervo y uno en Gallo. Cubrir dos símbolos da a cualquiera de ellos una oportunidad de pagar cuando los tres dados de tierra.",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "Divida la última apuesta entre dos símbolos. El último rollo dejará a los dos jugadores con 17 y 14. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1748,7 +1754,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "Utilisez + et − pour répartir 1 à 6 points virtuels entre les six symboles, avec 3 au maximum par symbole. Choisissez Lancer les trois dés pour jouer vos mises. Chaque apparition d’un symbole misé rapporte sa mise en points. S’il n’apparaît pas, vous perdez sa mise. Le résultat indique qui a joué et la variation de points pour chaque symbole misé. Chaque joueur part de 20 points. Après huit tours chacun, le meilleur score gagne et les scores identiques font match nul.",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "Misez 1 à 6 points virtuels par tour sur la courge, le crabe, le poisson, le cerf, le coq et la crevette, avec 3 au maximum par symbole. Lancez trois dés. Chaque dé correspondant à un symbole misé rapporte sa mise. Sans correspondance, la mise est perdue. Chaque joueur commence à 20 points et joue huit tours. Le meilleur score final gagne. À égalité, le pot éventuel est partagé.",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "Joueur 1 · Ajouter un point à Crabe → Ajouter un point à Poisson → Lancer les trois dés. Étendez deux points entre le crabe et le poisson. Chaque symbole paie selon le nombre de ces visages sont roulés. P1 a lancé · 0 pts.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Joueur 2 · Ajouter un point à Crabe → Ajouter un point à Poisson → Lancer les trois dés. Comparez le gain sur chaque symbole correspondant à la perte sur tout symbole qui a manqué. Ces changements déterminent le résultat net. P2 a lancé · 0 pts."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Joueur 2 · Ajouter un point à Crabe → Ajouter un point à Poisson → Lancer les trois dés. Comparez le gain sur chaque symbole correspondant à la perte sur tout symbole qui a manqué. Ces changements déterminent le résultat net. P2 a lancé · 0 pts.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "Placez un point sur Deer et un sur Rooster. Couvrir deux symboles donne à l'un d'eux une chance de payer quand les trois dés terrent.",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "Le dernier pari entre deux symboles. Le dernier rouleau laissera les deux joueurs avec 17 et 14. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1788,7 +1796,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "+ और − से छह चिह्नों पर कुल 1 से 6 आभासी अंक लगाएँ। एक चिह्न पर अधिकतम 3 अंक लगा सकते हैं। दाँव खेलने के लिए तीन पासे फेंकें चुनें। जिस चिह्न पर दाँव लगा है, वह जितनी बार आए उतनी बार उसके दाँव के अंक मिलते हैं। अगर वह एक बार भी न आए तो दाँव के अंक कटते हैं। नतीजे में खेलने वाले का नाम और हर चुने हुए चिह्न पर अंकों का बदलाव दिखता है। दोनों खिलाड़ी 20 अंकों से शुरू करते हैं। दोनों की आठ-आठ बारियों के बाद अधिक अंक वाला जीतता है। बराबर अंक होने पर मुकाबला ड्रॉ होता है।",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "हर बारी में लौकी, केकड़ा, मछली, हिरण, मुर्गा और झींगा पर कुल 1 से 6 आभासी अंक लगाएँ। हर चिह्न पर अधिकतम 3 अंक लगा सकते हैं। तीन पासे फेंकें। जिस चिह्न पर दाँव लगा है, हर मेल खाते पासे पर उसके दाँव के अंक मिलते हैं। कोई मेल न होने पर उसका दाँव कटता है। दोनों खिलाड़ी 20 अंकों से शुरू करते हैं और आठ-आठ बार खेलते हैं। अधिक अंतिम अंक वाला जीतता है। बराबरी पर मुकाबला ड्रॉ होता है और कोई भी पुरस्कार राशि बाँटी जाती है।",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "खिलाड़ी 1 · केकड़ा पर एक अंक बढ़ाएँ → मछली पर एक अंक बढ़ाएँ → तीन पासे फेंकें. केक और मछली के बीच फैला दो बिन्दु हैं । P1 ने फेंका · 0 अंक.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "खिलाड़ी 2 · केकड़ा पर एक अंक बढ़ाएँ → मछली पर एक अंक बढ़ाएँ → तीन पासे फेंकें. वे परिवर्तनों का पता लगाते हैं । P2 ने फेंका · 0 अंक."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "खिलाड़ी 2 · केकड़ा पर एक अंक बढ़ाएँ → मछली पर एक अंक बढ़ाएँ → तीन पासे फेंकें. वे परिवर्तनों का पता लगाते हैं । P2 ने फेंका · 0 अंक.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "हिरण पर एक बिंदु रखें और रोओस्टर पर एक. दो चिह्नों को कवर करना उन्हें एक मौका देता है जब तीन पाँसे भूमि पर भुगतान करने के लिए.",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "पिछले दो चिह्नों के बीचकी पिछली मर्तबा अलग. अंतिम बार दो खिलाड़ी 17 और 14. खिलाड़ी 1 से अलग होंगे."
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1828,7 +1838,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "Use + e − para distribuir de 1 a 6 pontos virtuais pelos seis símbolos, com até 3 por símbolo. Selecione Rolar três dados para jogar. Cada vez que um símbolo apostado aparece, você ganha os pontos nele apostados. Se não aparecer, você perde esses pontos. O resultado mostra quem jogou e a variação de pontos de cada símbolo apostado. Ambos começam com 20 pontos. Após oito turnos por pessoa, vence a maior pontuação. Pontuações iguais empatam.",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "Aposte de 1 a 6 pontos virtuais por turno em cabaça, caranguejo, peixe, cervo, galo e camarão, com até 3 por símbolo. Jogue três dados. Cada dado que mostrar um símbolo apostado rende a sua aposta. Sem correspondências, perde-se a aposta. Cada jogador começa com 20 pontos e joga oito turnos. Vence a maior pontuação final. Em caso de empate, divide-se qualquer pote da partida.",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "Jogador 1 · Adicionar um ponto a Caranguejo → Adicionar um ponto a Peixe → Rolar três dados. Espalhe dois pontos entre caranguejo e peixe. Cada símbolo paga de acordo com quantas dessas faces são roladas. P1 rolou · 0 pts.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Jogador 2 · Adicionar um ponto a Caranguejo → Adicionar um ponto a Peixe → Rolar três dados. Compare o ganho em cada símbolo correspondente com a perda em qualquer símbolo que não tenha sido encontrado. Essas alterações determinam o resultado líquido. P2 rolou · 0 pts."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "Jogador 2 · Adicionar um ponto a Caranguejo → Adicionar um ponto a Peixe → Rolar três dados. Compare o ganho em cada símbolo correspondente com a perda em qualquer símbolo que não tenha sido encontrado. Essas alterações determinam o resultado líquido. P2 rolou · 0 pts.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "Coloque um ponto em Cervo e um em Rooster. Cobrindo dois símbolos dá a ambos uma chance de pagar quando os três dados terra.",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "Divida a última aposta entre dois símbolos. O último rolo vai deixar os dois jogadores com 17 e 14. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1868,7 +1880,9 @@
         "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.": "用 + 和 − 在六个图案上分配 1 到 6 个虚拟积分，每个图案最多下注 3 分。选择“掷三颗骰子”来确认下注。下注的图案每出现一次，就赢得该图案的下注分数。如果一次都没出现，就扣除该图案的下注分数。结果会显示投掷者及每个下注图案的分数变化。双方各从 20 分开始。每人完成八个回合后，得分较高者获胜，同分则打平。",
         "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.": "每回合可在葫芦、蟹、鱼、鹿、鸡和虾上下注 1 到 6 个虚拟积分，每个图案最多 3 分。掷三颗骰子。下注的图案每出现一次，就赢得该图案的下注分数。如果一次都没出现，就扣除该图案的下注分数。双方各从 20 分开始，每人玩八回合。最终得分较高者获胜。同分则打平，若有奖池则平分。",
         "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.": "玩家 1 · 为 螃蟹 加一点 → 为 鱼 加一点 → 掷三颗骰子. 蟹和鱼之间分两点,每个符号的支付根据这些表情的滚动数量。 P1 掷骰 · 0 分.",
-        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "玩家 2 · 为 螃蟹 加一点 → 为 鱼 加一点 → 掷三颗骰子. 比较每个匹配符号的收益和任何缺失符号的损失。这些变化决定了净结果。 P2 掷骰 · 0 分."
+        "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.": "玩家 2 · 为 螃蟹 加一点 → 为 鱼 加一点 → 掷三颗骰子. 比较每个匹配符号的收益和任何缺失符号的损失。这些变化决定了净结果。 P2 掷骰 · 0 分.",
+        "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land.": "将一个点放在鹿上,一个点放在公鸡上。覆盖两个符号,让其中任何一个有机会在三骰子着陆时支付。",
+        "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win.": "最后一个赌注在两个符号之间。 最后一张赌注会留下两个玩家17和14个。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Bầu cua cá cọp",
@@ -1906,7 +1920,100 @@
         "text": "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot."
       },
       {
-        "text": "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts.",
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": "Player 1 · Add one point to Crab → Add one point to Fish → Roll three dice. Spread two points between crab and fish. Each symbol pays according to how many of those faces are rolled. P1 rolled · 0 pts."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "text": "Place one point on Deer and one on Rooster. Covering two symbols gives either of them a chance to pay when the three dice land."
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "list": [
@@ -1920,7 +2027,45 @@
         }
       },
       {
-        "text": "Player 2 · Add one point to Crab → Add one point to Fish → Roll three dice. Compare the gain on each matching symbol with the loss on any symbol that missed. Those changes determine the net result. P2 rolled · 0 pts.",
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
         "move": {
           "a": "bet",
           "list": [
@@ -1932,6 +2077,59 @@
             0
           ]
         }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "a": "bet",
+          "list": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "text": "Split the last bet between two symbols. The last roll will leave the two players with 17 and 14. Player 1 will win."
       }
     ]
   }

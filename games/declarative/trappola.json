@@ -6509,7 +6509,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Score combinaciones y ganar valiosos trucos sobre dos ofertas. No hay traje de triunfo.",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Jugador 1 · Cambiar mano\nIntercambia la mano para buscar una mejor combinación de rangos.",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Jugador 1 · Conservar mano\nQuédate con la mano nueva. Otro intercambio podría sacrificar cartas que ya funcionan juntas.",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Jugador 2 · Conservar mano\nEl siguiente jugador también se mantiene. Sin triunfos, seguir el palo de plomo y preservar las cartas altas se vuelven importantes."
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Jugador 2 · Conservar mano\nEl siguiente jugador también se mantiene. Sin triunfos, seguir el palo de plomo y preservar las cartas altas se vuelven importantes.",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "Jugador 2 · Jugar Q♥\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 43 / 43, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "board_turn": "Tu turno",
@@ -6571,7 +6572,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Les combinaisons de score et gagner des tours de valeur sur deux offres. Il n'y a pas de combinaison de prime.",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Joueur 1 · Échanger la main\nÉchangez la main pour trouver une meilleure combinaison de rangs.",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Joueur 1 · Garder la main\nGardez la nouvelle main. Un autre échange pourrait sacrifier des cartes qui travaillent déjà ensemble.",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Joueur 2 · Garder la main\nLe prochain joueur se maintient également. Sans croupion, suivre le costume de tête et conserver les cartes hautes deviennent importantes."
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Joueur 2 · Garder la main\nLe prochain joueur se maintient également. Sans croupion, suivre le costume de tête et conserver les cartes hautes deviennent importantes.",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "Joueur 2 · Jouer Q♥\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 43 / 43, dans l’ordre des joueurs. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_turn": "À vous de jouer",
@@ -6633,7 +6635,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Gewinnen Sie Kombinationen und gewinnen Sie wertvolle Tricks über zwei Angebote. Es gibt keinen Trumpfanzug.",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Spieler 1 · Hand tauschen\nTauschen Sie die Hand, um eine bessere Kombination von Rängen zu suchen.",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Spieler 1 · Hand behalten\nBehalte die neue Hand. Ein weiterer Austausch könnte Karten opfern, die bereits zusammen funktionieren.",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Spieler 2 · Hand behalten\nDer nächste Spieler hält auch. Ohne Trumpf, der Bleifarbe folgen und hohe Karten erhalten, werden wichtig."
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Spieler 2 · Hand behalten\nDer nächste Spieler hält auch. Ohne Trumpf, der Bleifarbe folgen und hohe Karten erhalten, werden wichtig.",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "Spieler 2 · Q♥ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 43 / 43 betragen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "board_turn": "Du bist am Zug",
@@ -6695,7 +6698,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Marcar combinações e ganhar truques valiosos sobre duas ofertas. Não há nenhum atum de triunfo.",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Jogador 1 · Trocar mão\nTroque a mão para buscar uma melhor combinação de filas.",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Jogador 1 · Manter mão\nMantém a mão nova. Outra troca poderia sacrificar cartões que já trabalham juntos.",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Jogador 2 · Manter mão\nO próximo jogador também mantém. Sem trunfos, seguir o terno de chumbo e preservar cartas altas tornam-se importantes."
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Jogador 2 · Manter mão\nO próximo jogador também mantém. Sem trunfos, seguir o terno de chumbo e preservar cartas altas tornam-se importantes.",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "Jogador 2 · Jogar Q♥\nIsso decidirá a última vaza da distribuição. Os placares finais serão 43 / 43, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "board_turn": "Sua vez",
@@ -6757,7 +6761,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "分数组合 赢得宝贵的技巧 以两笔交易。没有王牌西装",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "玩家 1 · 换牌\n交换手 寻求更好的组合 列队。",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "玩家 1 · 留牌\n保持新手。另一种交换可以使已经合作的牺牲卡。",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "玩家 2 · 留牌\n下一个玩家也会保持。没有王牌, 紧跟领头西装和保存高牌变得很重要 。"
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "玩家 2 · 留牌\n下一个玩家也会保持。没有王牌, 紧跟领头西装和保存高牌变得很重要 。",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "玩家 2 · 打出 Q♥\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为43 / 43。 这局将以平局结束。"
       },
       "client_strings": {
         "board_turn": "轮到你了",
@@ -6819,7 +6824,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "स्कोर संयोजन और दो प्रस्तावों पर मूल्यवान चाल जीतें। कोई ट्रम्प नहीं है।",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "खिलाड़ी 1 · हाथ बदलें\nरैंकों के बेहतर संयोजन की तलाश करने के लिए हाथ बदलें।",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "खिलाड़ी 1 · हाथ रखें\nनया हाथ रखें। एक और एक्सचेंज कार्ड की बलिदान कर सकता है जो पहले से ही एक साथ काम कर रहे हैं।",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "खिलाड़ी 2 · हाथ रखें\nअगले खिलाड़ी भी रहते हैं। बिना ट्रिप्स के, शीर्ष सूट का पालन करना और उच्च कार्ड बनाए रखना महत्वपूर्ण हो जाता है।"
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "खिलाड़ी 2 · हाथ रखें\nअगले खिलाड़ी भी रहते हैं। बिना ट्रिप्स के, शीर्ष सूट का पालन करना और उच्च कार्ड बनाए रखना महत्वपूर्ण हो जाता है।",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "खिलाड़ी 2 · Q♥ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 43 / 43 होंगे। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "board_turn": "आपकी बारी",
@@ -6881,7 +6887,8 @@
         "Score combinations and win valuable tricks over two deals. There is no trump suit.": "نقاط مجموعات والفوز الحيل قيمة على صفقتين. لا يوجد دعوى ترامب.",
         "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "اللاعب 1 · تبديل اليد\nتبادل اليد للحصول على مزيج أفضل من الرتب.",
         "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "اللاعب 1 · الاحتفاظ باليد\nحافظ على اليد الجديدة. تبادل آخر يمكن أن يضحي بالبطاقات التي تعمل بالفعل معًا.",
-        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "اللاعب 2 · الاحتفاظ باليد\nاللاعب التالي يحتفظ أيضا. مع عدم وجود أوراق رابحة ، يصبح اتباع البدلة الرئيسية والحفاظ على البطاقات العالية أمرًا مهمًا."
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "اللاعب 2 · الاحتفاظ باليد\nاللاعب التالي يحتفظ أيضا. مع عدم وجود أوراق رابحة ، يصبح اتباع البدلة الرئيسية والحفاظ على البطاقات العالية أمرًا مهمًا.",
+        "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw.": "اللاعب 2 · العب Q♥\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 43 / 43 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_turn": "دورك",
@@ -7080,8 +7087,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Score combinations and win valuable tricks over two deals. There is no trump suit.",
-        "move": null
+        "text": "Score combinations and win valuable tricks over two deals. There is no trump suit."
       },
       {
         "text": "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.",
@@ -7100,6 +7106,202 @@
         "move": {
           "action": "keep"
         }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "action": "exchange"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        },
+        "text": "Player 2 · Play Q♥\nThis will settle the last trick of the deal. The final scores will be 43 / 43 in seat order. The game will end in a draw."
       }
     ]
   }

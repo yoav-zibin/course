@@ -970,8 +970,9 @@
         "How to play": "كيفية اللعب",
         "Get both chickens to the finish.": "أوصل دجاجتيك إلى خط النهاية.",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "اللاعب 1 · ارمِ النرد. لفة أولا لمعرفة مدى الدجاج واحد يمكن أن تتحرك. يمكنك اختيار الدجاج بعد تعلم المسافة.",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "اللاعب 1 · حرّك الدجاجة 1 إلى الخانة 2. تحرك الدجاج 1 اثنين من المساحات نحو النهاية. تحقق من مكان كل تحرك ممكن لأن الهبوط على منافس يرسله إلى المنزل.",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "اللاعب 2 · ارمِ النرد. تبدأ كل القطع من المربع 0 والنهاية هي المربع 12."
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "حرك أول دجاجة أربعة مربعات. وسوف تستخدم لفة كاملة ، ونقل أن الدجاج ثلث الطريق إلى النهاية.",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "لفة لاعب 2. سوف لفة تحديد أي هبوط المربعات للمقارنة قبل اختيار الدجاج.",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "تقدم الدجاجة الثانية إلى النهاية. سيكون كل من الدجاج لاعب 1 المنزل. لاعب 1 سيفوز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1009,8 +1010,9 @@
         "How to play": "So wird gespielt",
         "Get both chickens to the finish.": "Bringe beide Hühner ins Ziel.",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Spieler 1 · Würfeln. Roll zuerst, um zu sehen, wie weit ein Huhn bewegen kann. Sie wählen das Huhn nach dem Lernen der Distanz.",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Spieler 1 · Ziehe Huhn 1 auf Feld 2. Bewegen Sie Huhn 1 zwei Räume in Richtung Ziel. Überprüfen Sie, wo jede mögliche Bewegung landet, weil Landung auf einem Rivalen schickt es nach Hause.",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Spieler 2 · Würfeln. Alle Figuren starten auf Feld 0, das Ziel ist Feld 12."
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "Bewegen Sie das erste Huhn vier Quadrate. Es wird die volle Rolle verwenden, bewegen, dass Huhn ein Drittel des Weges zum Ziel.",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "Rolle für Spieler 2. Die Rolle wird festlegen, welche Landeplätze vor der Auswahl eines Huhns zu vergleichen sind.",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "Vorrücken Sie das zweite Huhn ins Ziel. Beide Spieler 1 . Hühner werden zu Hause sein. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -1048,8 +1050,9 @@
         "How to play": "Cómo jugar",
         "Get both chickens to the finish.": "Lleva tus dos gallinas a la meta.",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Jugador 1 · Tirar el dado. Primero rueda para ver hasta dónde se puede mover un pollo. Elige el pollo después de aprender la distancia.",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Jugador 1 · Mueve la gallina 1 a la casilla 2. Mueva el pollo 1 dos espacios hacia la meta. Compruebe donde cada posible movimiento aterriza porque aterrizar en un rival lo envía a casa.",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Jugador 2 · Tirar el dado. Todas las piezas empiezan en la casilla 0 y la meta es la casilla 12."
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "Mueva el primer pollo cuatro cuadrados. Utilizará el rollo completo, moviendo ese pollo un tercio del camino hasta el final.",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "Roll for Player 2. El rollo determinará qué plazas de aterrizaje comparar antes de elegir un pollo.",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "Avance el segundo pollo hasta la meta. Ambos pollos del jugador 1 estarán en casa. Jugador 1 ganará."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1087,8 +1090,9 @@
         "How to play": "Comment jouer",
         "Get both chickens to the finish.": "Amenez vos deux poules à l’arrivée.",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Joueur 1 · Lancer le dé. Roulez d'abord pour voir jusqu'où un poulet peut se déplacer. Vous choisissez le poulet après avoir appris la distance.",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Joueur 1 · Avancez la poule 1 sur la case 2. Déplacez le poulet 1 deux espaces vers l'arrivée. Vérifiez où chaque déplacement possible atterrit parce que l'atterrissage sur un rival l'envoie à la maison.",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Joueur 2 · Lancer le dé. Tous les pions partent de la case 0 et l'arrivée est la case 12."
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "Déplacez le premier poulet quatre carrés. Il utilisera le rouleau complet, en déplaçant ce poulet un tiers du chemin jusqu'à la finale.",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "Roule pour le joueur 2. Le roule déterminera quels carrés de débarquement à comparer avant de choisir un poulet.",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "Avancez le deuxième poulet jusqu'à l'arrivée. Les deux poulets joueurs 1 , seront à la maison. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1126,8 +1130,9 @@
         "How to play": "कैसे खेलें",
         "Get both chickens to the finish.": "दोनों मुर्गियों को अंतिम खाने तक पहुँचाएँ।",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "खिलाड़ी 1 · पासा फेंकें. पहले यह देखने के लिए कि कितनी दूर तक एक मुर्गी चल सकती है, चित्रा चुन लीजिए. दूरी सीखने के बाद आप मुर्गी चुन लेते हैं.",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "खिलाड़ी 1 · मुर्गी 1 को खाने 2 पर ले जाएँ. मुर्गी 1 को अंत की तरफ ले जाएँ ।",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "खिलाड़ी 2 · पासा फेंकें. सारे मोहरे खाना 0 से शुरू होते हैं और अंत खाना 12 है।"
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "पहले मुर्गी चार वर्गों को हिलािये. यह पूरा रोल प्रयोग करेगा, जो कि अंत तक की एक तिहाई मुर्गी है.",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "खिलाड़ी 2 के लिए पाँसा फेंकें यह निर्धारित करेगा कि कौन सा वर्ग दाखिल होगा किसी मुर्गी को चुनने से पहले.",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "दूसरा मुर्गी को खत्म करने के लिए आगे बढ़ा दीजिए ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1165,8 +1170,9 @@
         "How to play": "Como jogar",
         "Get both chickens to the finish.": "Leve as duas galinhas até a chegada.",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Jogador 1 · Lançar o dado. Role primeiro para ver até onde uma galinha pode se mover. Você escolhe a galinha depois de aprender a distância.",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Jogador 1 · Mova a galinha 1 até a casa 2. Mova frango 1 dois espaços para o final. Verifique onde cada possível movimento aterrissam porque aterrar em um rival o envia para casa.",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Jogador 2 · Lançar o dado. Todas as peças começam na casa 0 e a meta é a casa 12."
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "Mova o primeiro frango quatro quadrados. Ele vai usar o rolo completo, movendo aquele frango um terço do caminho para o acabamento.",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "Rolo para o jogador 2. O rolo irá determinar quais quadrados de aterragem para comparar antes de escolher um frango.",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "Avance a segunda galinha para o final. Ambas as galinhas do jogador 1 . será em casa. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1204,8 +1210,9 @@
         "How to play": "玩法",
         "Get both chickens to the finish.": "让你的两只小鸡都到达终点。",
         "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "玩家 1 · 掷骰子. 先看鸡能跑多远,再学远再选鸡",
-        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "玩家 1 · 将小鸡 1 移至第 2 格. 将鸡鸡的12个空位移到终点。 请检查每个空位移到哪里, 因为降落在对手身上, 就会送它回家 。",
-        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "玩家 2 · 掷骰子. 所有棋子从第0格出发，终点是第12格。"
+        "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish.": "将第一个鸡四方位移动。 它会用全滚, 将鸡移到最后的三分之一。",
+        "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken.": "滚动为玩家2。 滚动将决定选择鸡之前要比较的着陆方块。",
+        "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win.": "将第二只鸡推到终点。 玩家一的两只鸡都会回家。 玩家一将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1241,23 +1248,160 @@
         "text": "Get both chickens to the finish."
       },
       {
-        "text": "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.",
+        "move": {
+          "roll": 1
+        },
+        "text": "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance."
+      },
+      {
+        "move": {
+          "piece": 0
+        },
+        "text": "Move the first chicken four squares. It will use the full roll, moving that chicken a third of the way to the finish."
+      },
+      {
+        "move": {
+          "roll": 1
+        },
+        "text": "Roll for Player 2. The roll will determine which landing squares to compare before choosing a chicken."
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
         "move": {
           "roll": 1
         }
       },
       {
-        "text": "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.",
         "move": {
           "piece": 0
         }
       },
       {
-        "text": "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.",
         "move": {
           "roll": 1
         }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        },
+        "text": "Advance the second chicken to the finish. Both of Player 1’s chickens will be home. Player 1 will win."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

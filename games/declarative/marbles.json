@@ -1020,7 +1020,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "عندما تفرغ الحلقة يفوز صاحب أكبر عدد من الكريات؛ وفي التعادل يتشارك اللاعبون الفوز.",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "اللاعب 1 · رمية 2 (60%). الهدف لاثنين من الرخام. ضرب يفوز اثنين في وقت واحد، ولكن هذه اللقطة هي أقل موثوقية من تهدف لواحد. P1 (أنت): 2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "اللاعب 1 · رمية 2 (60%). لقطة ناجحة يكسب محاولة أخرى. اختيار نفس القوة يحافظ على نفس المفاضلة بين الدقة والمكافأة. P1 (أنت): 4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "اللاعب 1 · رمية 2 (60%). لقطة ناجحة يكسب محاولة أخرى. اختيار نفس القوة يحافظ على نفس المفاضلة بين الدقة والمكافأة. P1 (أنت): 4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "محاولة تسديدة اثنين من الرخام. ضربة سوف إزالة اثنين من الحلبة، ولكن فرصة النجاح هي فقط ستين في المئة.",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "اطلاق النار على الرخام المتبقية من الحلبة. أكبر مجموعة تنتمي إلى لاعب 1. لاعب 1 سيفوز."
       },
       "client_strings": {
         "last_hit": "أصابت الرمية الأخيرة",
@@ -1062,7 +1064,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "Ist der Ring leer, gewinnt, wer die meisten Murmeln hat; bei Gleichstand teilen sich die Spieler den Sieg.",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "Spieler 1 · Schuss 2 (60 %). Ziel für zwei Murmeln. Ein Treffer gewinnt zwei auf einmal, aber dieser Schuss ist weniger zuverlässig als das Ziel für einen. P1 (du): 2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Spieler 1 · Schuss 2 (60 %). Ein erfolgreicher Schuss verdient einen weiteren Versuch. Die Wahl der gleichen Stärke hält den gleichen Kompromiss zwischen Genauigkeit und Belohnung. P1 (du): 4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Spieler 1 · Schuss 2 (60 %). Ein erfolgreicher Schuss verdient einen weiteren Versuch. Die Wahl der gleichen Stärke hält den gleichen Kompromiss zwischen Genauigkeit und Belohnung. P1 (du): 4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "Versuchen Sie einen zwei-marble Schuss. Ein Treffer wird zwei aus dem Ring entfernen, aber die Chance auf Erfolg ist nur sechzig Prozent.",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "Schießen Sie den restlichen Marmor aus dem Ring. Die größere Sammlung wird zu Spieler 1 gehören. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "last_hit": "Letzter Schuss traf",
@@ -1104,7 +1108,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "Cuando el círculo queda vacío gana quien tenga más canicas; los empates comparten la victoria.",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "Jugador 1 · Tiro de 2 (60%). Apunta a dos canicas. Un golpe gana dos a la vez, pero esta toma es menos confiable que el objetivo de uno. P1 (tú): 2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Jugador 1 · Tiro de 2 (60%). Un tiro exitoso gana otro intento. Elegir la misma fuerza mantiene el mismo equilibrio entre precisión y recompensa. P1 (tú): 4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Jugador 1 · Tiro de 2 (60%). Un tiro exitoso gana otro intento. Elegir la misma fuerza mantiene el mismo equilibrio entre precisión y recompensa. P1 (tú): 4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "Prueba con un tiro de dos mármoles. Un golpe eliminará dos del anillo, pero la probabilidad de éxito es sólo el sesenta por ciento.",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "Dispara el mármol restante fuera del anillo. La colección más grande pertenecerá al jugador 1. Jugador 1 ganará."
       },
       "client_strings": {
         "last_hit": "Último tiro acertado",
@@ -1146,7 +1152,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "Quand le cercle est vide, le joueur avec le plus de billes gagne ; les égalités partagent la victoire.",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "Joueur 1 · Tir de 2 (60 %). Visez deux billes. Un succès gagne deux à la fois, mais ce tir est moins fiable que de viser un. P1 (vous) : 2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Joueur 1 · Tir de 2 (60 %). Un tir réussi gagne une autre tentative. Choisir la même force garde le même compromis entre précision et récompense. P1 (vous) : 4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Joueur 1 · Tir de 2 (60 %). Un tir réussi gagne une autre tentative. Choisir la même force garde le même compromis entre précision et récompense. P1 (vous) : 4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "Essayez un tir à deux points. Un coup va en enlever deux de l'anneau, mais les chances de succès sont seulement de 60 pour cent.",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "Tirez le marbre restant hors de l'anneau. La plus grande collection appartiendra au joueur 1. Le joueur 1 gagnera."
       },
       "client_strings": {
         "last_hit": "Dernier tir réussi",
@@ -1188,7 +1196,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "घेरा ख़ाली होने पर सबसे ज़्यादा कंचों वाला जीतता है; बराबरी पर जीत साझा होती है।",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "खिलाड़ी 1 · निशाना 2 (60%). दो कबलों का उद्देश्य. एक बार में दो हिट जीत, लेकिन यह शॉट एक के लिए उद्देश्य से कम भरोसेमंद है. P1 (आप): 2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "खिलाड़ी 1 · निशाना 2 (60%). एक सफल शॉट एक और प्रयास करता है । P1 (आप): 4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "खिलाड़ी 1 · निशाना 2 (60%). एक सफल शॉट एक और प्रयास करता है । P1 (आप): 4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "दो पेटबल शॉट कोशिश करो. एक हिट अंगूठी से दो हटा देगा, लेकिन सफलता की संभावना केवल साठ प्रतिशत है.",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "अंगूठी के बचे हुए कंचा को गोली मार. बड़े संग्रह खिलाड़ी 1 के लिए होंगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "last_hit": "पिछला निशाना लगा",
@@ -1230,7 +1240,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "Quando o círculo ficar vazio ganha quem tiver mais berlindes; os empates partilham a vitória.",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "Jogador 1 · Tiro de 2 (60%). Apontar para duas bolas. Um sucesso ganha dois ao mesmo tempo, mas este tiro é menos confiável do que apontar para um. P1 (você): 2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Jogador 1 · Tiro de 2 (60%). Uma tomada bem sucedida ganha outra tentativa. Escolher a mesma força mantém a mesma troca entre precisão e recompensa. P1 (você): 4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "Jogador 1 · Tiro de 2 (60%). Uma tomada bem sucedida ganha outra tentativa. Escolher a mesma força mantém a mesma troca entre precisão e recompensa. P1 (você): 4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "Tente um tiro de dois mármores. Um golpe removerá dois do anel, mas a chance de sucesso é apenas sessenta por cento.",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "Atire no mármore restante fora do anel. A coleção maior pertencerá ao jogador 1. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "last_hit": "Último tiro certeiro",
@@ -1272,7 +1284,9 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "When the ring is empty, the player with the most marbles wins; ties share the win.": "圈内弹珠打完后，赢得弹珠最多的玩家获胜；平局时共同获胜。",
         "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.": "玩家 1 · 击打2（60%）. 瞄准两颗弹珠,一击一中两胜,但这一枪比瞄准一枪更不可靠 P1（你）：2.",
-        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "玩家 1 · 击打2（60%）. 成功射击又赢得了另一次尝试。 选择同样的实力可以保持准确性和奖励之间的平衡。 P1（你）：4."
+        "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.": "玩家 1 · 击打2（60%）. 成功射击又赢得了另一次尝试。 选择同样的实力可以保持准确性和奖励之间的平衡。 P1（你）：4.",
+        "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent.": "试一试两码镜头。一击就会把两下从拳击场上除去, 但成功的机会只有60%。",
+        "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win.": "把剩下的大理石打出环形球 更大的收藏品属于1号玩家"
       },
       "client_strings": {
         "last_hit": "上次击球命中",
@@ -1310,16 +1324,43 @@
         "text": "When the ring is empty, the player with the most marbles wins; ties share the win."
       },
       {
-        "text": "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2.",
+        "move": {
+          "shot": 2
+        },
+        "text": "Player 1 · Shoot 2 (60%). Aim for two marbles. A hit wins two at once, but this shot is less reliable than aiming for one. P1 (you): 2."
+      },
+      {
+        "move": {
+          "shot": 2
+        },
+        "text": "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4."
+      },
+      {
+        "move": {
+          "shot": 2
+        },
+        "text": "Try a two-marble shot. A hit will remove two from the ring, but the chance of success is only sixty percent."
+      },
+      {
         "move": {
           "shot": 2
         }
       },
       {
-        "text": "Player 1 · Shoot 2 (60%). A successful shot earns another attempt. Choosing the same strength keeps the same tradeoff between accuracy and reward. P1 (you): 4.",
         "move": {
           "shot": 2
         }
+      },
+      {
+        "move": {
+          "shot": 2
+        }
+      },
+      {
+        "move": {
+          "shot": 1
+        },
+        "text": "Shoot the remaining marble out of the ring. The larger collection will belong to Player 1. Player 1 will win."
       }
     ]
   }

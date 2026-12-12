@@ -6137,7 +6137,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "وضع فروق الأسعار وتقليل القيمة المتبقية في يدك قبل طرق.",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "اللاعب 1 · ◇\nارسم من الأسهم للحصول على بطاقة تناسب انتشار.",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "اللاعب 1 · 8♠ → استبعد المختار\nتجاهل ثمانية من البستوني للحد من اليد. بطاقات لا مثيل لها تسهم في deadwood.",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "اللاعب 2 · ◇\nالخصم يرسم من الأسهم. التجاهل المعروف هو خيار آخر إذا أكمل مجموعة أو تشغيل."
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "اللاعب 2 · ◇\nالخصم يرسم من الأسهم. التجاهل المعروف هو خيار آخر إذا أكمل مجموعة أو تشغيل.",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "اللاعب 2 · 3♣ → اقرع بالورقة المحددة\nسيحسم مجموع نقاط الجزاء الأقل الفوز. ستكون النقاط النهائية 5 / 2 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "cards": "{count} أوراق",
@@ -6235,7 +6236,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "Legen Sie sich Spreads und reduzieren Sie den Wert in der Hand vor dem Klopfen.",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "Spieler 1 · ◇\nZiehen Sie aus dem Bestand, um eine Karte zu suchen, die zu einem Spread passt.",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "Spieler 1 · 8♠ → Auswahl abwerfen\nVerwerfen Sie die Pik-Acht, um die Hand zu reduzieren. Unerreichte Karten tragen zu Totholz bei.",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Spieler 2 · ◇\nDer Gegner zieht aus dem Bestand. Ein bekannter Rückwurf ist eine weitere Option, wenn er einen Satz oder Lauf beendet."
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Spieler 2 · ◇\nDer Gegner zieht aus dem Bestand. Ein bekannter Rückwurf ist eine weitere Option, wenn er einen Satz oder Lauf beendet.",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "Spieler 2 · 3♣ → Mit der ausgewählten Karte klopfen\nDie niedrigere Strafpunktzahl wird entscheiden. Die Endstände werden in Sitzreihenfolge 5 / 2 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "cards": "{count} Karten",
@@ -6333,7 +6335,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "Colocar los spreads y reducir el valor que queda en la mano antes de golpear.",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "Jugador 1 · ◇\nSacar del montón para buscar una carta que se ajuste a un spread.",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "Jugador 1 · 8♠ → Descartar selección\nDesechar el ocho de picas para reducir la mano. Tarjetas inigualables contribuyen a la madera muerta.",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Jugador 2 · ◇\nEl oponente saca del stock. Un descarte conocido es otra opción si completa un conjunto o ejecución."
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Jugador 2 · ◇\nEl oponente saca del stock. Un descarte conocido es otra opción si completa un conjunto o ejecución.",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "Jugador 2 · 3♣ → Tocar con la carta seleccionada\nEl menor total de penalizaciones decidirá la victoria. Las puntuaciones finales serán 5 / 2, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "cards": "{count} cartas",
@@ -6431,7 +6434,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "Déposez les spreads et réduisez la valeur laissée dans votre main avant de frapper.",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "Joueur 1 · ◇\nTirez de la bourse pour chercher une carte qui correspond à un écart.",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "Joueur 1 · 8♠ → Défausser la sélection\nJetez les huit piques pour réduire la main. Les cartes non appariées contribuent au bois mort.",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Joueur 2 · ◇\nL'adversaire tire de la masse. Un rejet connu est une autre option s'il complète un jeu ou un essai."
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Joueur 2 · ◇\nL'adversaire tire de la masse. Un rejet connu est une autre option s'il complète un jeu ou un essai.",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "Joueur 2 · 3♣ → Toquer avec la carte sélectionnée\nLe total de pénalités le plus bas déterminera le gagnant. Les scores finaux seront de 5 / 2, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "cards": "{count} cartes",
@@ -6529,7 +6533,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "स्प्रेड को नीचे रखें और अपने हाथ में छोड़ दिया गया मूल्य को कम करें, इससे पहले कि आप हिट करें।",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "खिलाड़ी 1 · ◇\nस्टॉक से बाहर निकलने के लिए एक कार्ड की तलाश करें जो एक प्रसारण के अनुरूप है।",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "खिलाड़ी 1 · 8♠ → चुने हुए पत्ते छोड़ें\nहाथ को कम करने के लिए आठ स्पाइड्स को छोड़ दें। अनमोल कार्ड डेडवुड में योगदान देते हैं।",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "खिलाड़ी 2 · ◇\nविरोधी स्टॉक से बाहर निकलता है। एक ज्ञात डिस्कार्ड एक और विकल्प है यदि यह एक सेट या चलाने के लिए पूरा करता है।"
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "खिलाड़ी 2 · ◇\nविरोधी स्टॉक से बाहर निकलता है। एक ज्ञात डिस्कार्ड एक और विकल्प है यदि यह एक सेट या चलाने के लिए पूरा करता है।",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "खिलाड़ी 2 · 3♣ → चुने हुए कार्ड से नॉक करो\nसबसे कम दंड अंक विजेता तय करेंगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 5 / 2 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "cards": "{count} कार्ड",
@@ -6627,7 +6632,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "Deite os espalho e reduza o valor deixado em sua mão antes de bater.",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "Jogador 1 · ◇\nDesenhe a partir do estoque para procurar um cartão que se encaixe num spread.",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "Jogador 1 · 8♠ → Descartar seleção\nDescarte o oito de espadas para reduzir a mão. Cartões incomparáveis contribuem para o deadwood.",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Jogador 2 · ◇\nO adversário tira do estoque. Uma descarta conhecida é outra opção se completar um conjunto ou executar."
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "Jogador 2 · ◇\nO adversário tira do estoque. Uma descarta conhecida é outra opção se completar um conjunto ou executar.",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "Jogador 2 · 3♣ → Bater com a carta selecionada\nO menor total de penalidades decidirá a vitória. Os placares finais serão 5 / 2, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "cards": "{count} cartas",
@@ -6725,7 +6731,8 @@
         "Lay down spreads and reduce the value left in your hand before knocking.": "放下利差,降低你手里留下的值,然后敲门。",
         "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.": "玩家 1 · ◇\n利用股票来寻找符合分布的卡片",
         "Player 1 · 8♠ → Discard selected\nDiscard the eight of spades to reduce the hand. Unmatched cards contribute to deadwood.": "玩家 1 · 8♠ → 弃掉所选牌\n丢弃黑桃 8 以减小手。 不匹配的卡片会让枯木成为成形。",
-        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "玩家 2 · ◇\n对手从鱼群中提取。 如果一个已知的弃鱼完成集或运行, 则该弃鱼是另一种选择 。"
+        "Player 2 · ◇\nThe opponent draws from the stock. A known discard is another option if it completes a set or run.": "玩家 2 · ◇\n对手从鱼群中提取。 如果一个已知的弃鱼完成集或运行, 则该弃鱼是另一种选择 。",
+        "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win.": "玩家 2 · 3♣ → 用所选牌敲牌\n罚分较低的一方将获胜。 按座位顺序，最终得分将为5 / 2。 玩家2将获胜。"
       },
       "client_strings": {
         "cards": "{count} 张牌",
@@ -6973,8 +6980,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Lay down spreads and reduce the value left in your hand before knocking.",
-        "move": null
+        "text": "Lay down spreads and reduce the value left in your hand before knocking."
       },
       {
         "text": "Player 1 · ◇\nDraw from the stock to seek a card that fits a spread.",
@@ -6993,6 +6999,298 @@
         "move": {
           "draw": "stock"
         }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "spread": [
+            1,
+            2,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 3
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 3
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "spread": [
+            1,
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "hit": {
+            "card": 2,
+            "spread": 0
+          }
+        }
+      },
+      {
+        "move": {
+          "knock": 0
+        },
+        "text": "Player 2 · 3♣ → Knock with the selected card\nThe lower penalty total will decide the winner. The final scores will be 5 / 2 in seat order. Player 2 will win."
       }
     ]
   }

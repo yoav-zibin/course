@@ -4666,7 +4666,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "En lugar de mover, puedes colocar una pieza de tu reserva sobre cualquier pila. Ganas cuando tu oponente no tiene ninguna pila que mover ni ninguna pieza de reserva que colocar.",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "El juego de apilar de Sid Sackson: mueve pilas según su altura, entierra las piezas enemigas y captura desde el fondo de las pilas demasiado altas: gana el último jugador que pueda mover.",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Jugador 1 · b7, pila de abajo arriba: Rojo → Mover 1 a b6. Mueva la pila a un cuadrado vecino para que la pieza superior determine quién controla la pila resultante. Rojo movió 1 · b7 → b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Jugador 2 · c6, pila de abajo arriba: Verde → Mover 1 a b6. Mover a la misma pila cambia quién la controla. Cuenta su nueva altura antes de planificar dónde puede ir. Verde movió 1 · c6 → b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Jugador 2 · c6, pila de abajo arriba: Verde → Mover 1 a b6. Mover a la misma pila cambia quién la controla. Cuenta su nueva altura antes de planificar dónde puede ir. Verde movió 1 · c6 → b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "Mueva la pieza roja de b5 a b6. Una pila de una pieza viaja un cuadrado, así que seleccione un cuadrado de aterrizaje vecino.",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "Coloca una pieza de reserva en el tablero. El oponente no podrá responder con un movimiento de pila legal. El jugador 1 ganará."
       },
       "client_strings": {
         "server_choose_a_different_square": "elige una casilla diferente",
@@ -4717,7 +4719,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Au lieu de bouger, vous pouvez placer une pièce de votre réserve au sommet de n'importe quelle pile. Vous gagnez quand votre adversaire n'a aucune pile à déplacer et aucune pièce de réserve à placer.",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Le jeu d'empilement de Sid Sackson : déplacez les piles selon leur hauteur, enterrez les pièces adverses et capturez par le bas des piles trop hautes — le dernier joueur capable de bouger gagne.",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Joueur 1 · b7, pile de bas en haut : Rouge → Déplacer 1 vers b6. Déplacez la pile sur un carré voisin afin que la pièce supérieure détermine qui contrôle la pile résultante. Rouge a déplacé 1 · b7 → b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Joueur 2 · c6, pile de bas en haut : Vert → Déplacer 1 vers b6. Déplacer sur la même pile change qui la contrôle. Comptez sa nouvelle hauteur avant de planifier où elle peut aller. Vert a déplacé 1 · c6 → b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Joueur 2 · c6, pile de bas en haut : Vert → Déplacer 1 vers b6. Déplacer sur la même pile change qui la contrôle. Comptez sa nouvelle hauteur avant de planifier où elle peut aller. Vert a déplacé 1 · c6 → b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "Déplacez la pièce rouge unique de b5 à b6. Une pile d'une pièce voyage un carré, alors sélectionnez un carré voisin.",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "Placez une pièce de réserve sur le tableau. L'adversaire sera incapable de répondre avec un mouvement de pile légale. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_choose_a_different_square": "choisissez une autre case",
@@ -4768,7 +4772,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Statt zu ziehen kannst du eine Figur aus deiner Reserve auf einen beliebigen Stapel setzen. Du gewinnst, wenn dein Gegner keinen Stapel mehr bewegen und keine Reservefigur mehr einsetzen kann.",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Sid Sacksons Stapelspiel: Bewege Stapel um ihre Höhe, begrabe gegnerische Figuren unter deinen und schlage vom Boden zu hoher Stapel — der letzte Spieler, der noch ziehen kann, gewinnt.",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Spieler 1 · b7, Stapel von unten nach oben: Rot → 1 nach b6 ziehen. Bewegen Sie den Stapel auf ein benachbartes Quadrat, so dass das obere Stück bestimmt, wer den resultierenden Stapel steuert. Rot zog 1 · b7 → b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Spieler 2 · c6, Stapel von unten nach oben: Grün → 1 nach b6 ziehen. Auf den gleichen Stapel zu bewegen ändert, wer es kontrolliert. Zählen Sie seine neue Höhe, bevor Sie planen, wohin es gehen kann. Grün zog 1 · c6 → b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Spieler 2 · c6, Stapel von unten nach oben: Grün → 1 nach b6 ziehen. Auf den gleichen Stapel zu bewegen ändert, wer es kontrolliert. Zählen Sie seine neue Höhe, bevor Sie planen, wohin es gehen kann. Grün zog 1 · c6 → b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "Bewegen Sie das einzelne rote Stück von b5 nach b6. Ein einteiliger Stapel reist ein Quadrat, so wählen Sie ein benachbartes Landungsquadrat.",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "Platzieren Sie ein Reservestück auf das Brett. Der Gegner kann nicht mit einem legalen Stapelzug antworten. Spieler 1 gewinnt."
       },
       "client_strings": {
         "server_choose_a_different_square": "wähle ein anderes Feld",
@@ -4819,7 +4825,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Em vez de mover, você pode colocar uma peça da sua reserva sobre qualquer pilha. Você vence quando o oponente não tem nenhuma pilha para mover nem peça de reserva para colocar.",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "O jogo de empilhar de Sid Sackson: mova pilhas pela sua altura, enterre peças inimigas e capture a partir do fundo das pilhas altas demais — vence o último jogador capaz de mover.",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Jogador 1 · b7, pilha de baixo para cima: Vermelho → Mover 1 para b6. Mova a pilha para um quadrado vizinho para que a peça superior determine quem controla a pilha resultante. Vermelho moveu 1 · b7 → b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Jogador 2 · c6, pilha de baixo para cima: Verde → Mover 1 para b6. Movendo-se para as mesmas mudanças da pilha que controlam-na. Conta a sua nova altura antes de planear para onde pode ir. Verde moveu 1 · c6 → b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Jogador 2 · c6, pilha de baixo para cima: Verde → Mover 1 para b6. Movendo-se para as mesmas mudanças da pilha que controlam-na. Conta a sua nova altura antes de planear para onde pode ir. Verde moveu 1 · c6 → b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "Mova a peça vermelha única de b5 para b6. Uma pilha de uma peça viaja um quadrado, então selecione um quadrado de aterragem vizinho.",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "Coloque uma peça de reserva no quadro. O adversário não poderá responder com um movimento legal. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_choose_a_different_square": "escolha uma casa diferente",
@@ -4870,7 +4878,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "你可以不移动，而把一枚后备棋子放到任何棋堆之上。当对手没有棋堆可移动、也没有后备棋子可放时，你获胜。",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Sid Sackson 的叠棋游戏：按棋堆的高度移动棋堆，把敌子埋在下方，并从过高的棋堆底部吃子——最后还能行动的玩家获胜。",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "玩家 1 · b7，从底到顶：红方 → 移动 1 枚至 b6. 将堆栈移动到相邻的广场, 由上方的块决定谁控制后端堆栈 。 红方移动了 1 枚 · b7 → b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "玩家 2 · c6，从底到顶：绿方 → 移动 1 枚至 b6. 移动到控制它的堆叠的更改。 在计划它可以去的地方之前先计数它的新高度 。 绿方移动了 1 枚 · c6 → b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "玩家 2 · c6，从底到顶：绿方 → 移动 1 枚至 b6. 移动到控制它的堆叠的更改。 在计划它可以去的地方之前先计数它的新高度 。 绿方移动了 1 枚 · c6 → b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "将单件红色片段从b5移到b6。 单件堆叠穿过一个方形, 所以选择一个相邻的着陆方形 。",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "在棋盘上放置一个保留区。 对手将无法以合法的堆叠动作回答。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "server_choose_a_different_square": "请选择其他格子",
@@ -4921,7 +4931,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "चलने के बजाय, आप अपनी आरक्षित गोटी किसी भी ढेर के ऊपर रख सकते हैं। आप तब जीतते हैं जब आपके प्रतिद्वंद्वी के पास चलने के लिए कोई ढेर और रखने के लिए कोई आरक्षित गोटी न हो।",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Sid Sackson का ढेर लगाने वाला खेल: ढेरों को उनकी ऊँचाई के बराबर चलें, दुश्मन की गोटियाँ अपने नीचे दबाएँ, और ज़रूरत से ऊँचे ढेरों के तल से मारें — जो खिलाड़ी सबसे अंत तक चल सके, वही जीतता है।",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "खिलाड़ी 1 · b7, नीचे से ऊपर: लाल → 1 गोटियाँ b6 पर चलाएँ. ढेर को पड़ोसी वर्ग में ले जाएँ इसलिए शीर्ष भाग निर्धारित करता है कि परिणाम स्टैक को कौन नियंत्रित करता है. लाल ने 1 गोटियाँ चलाईं · b7 → b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "खिलाड़ी 2 · c6, नीचे से ऊपर: हरा → 1 गोटियाँ b6 पर चलाएँ. एक ही ढेर में बदल कर आप उसे नियंत्रित करते हैं. योजना के पहले इसकी नयी ऊंचाई की गणना करें जहाँ यह जा सकते हैं. हरा ने 1 गोटियाँ चलाईं · c6 → b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "खिलाड़ी 2 · c6, नीचे से ऊपर: हरा → 1 गोटियाँ b6 पर चलाएँ. एक ही ढेर में बदल कर आप उसे नियंत्रित करते हैं. योजना के पहले इसकी नयी ऊंचाई की गणना करें जहाँ यह जा सकते हैं. हरा ने 1 गोटियाँ चलाईं · c6 → b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "5 से तियुप लाल टुकड़ा को ब6 तक ले जाएँ. एक से एक वर्ग में एक वर्ग है, तो एक पड़ोसी को उतर रहे वर्ग चुनें.",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "बोर्ड पर एक सुरक्षित टुकड़े रखें. विरोधी कानूनी स्टैक चाल के साथ जवाब में असमर्थ होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_choose_a_different_square": "कोई दूसरा खाना चुनें",
@@ -4972,7 +4984,9 @@
         "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "بدلًا من التحرك، يمكنك وضع قطعة من احتياطك فوق أي كومة. تفوز عندما لا يكون لدى خصمك أي كومة ليحركها ولا قطعة احتياط ليضعها.",
         "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "لعبة التكديس من Sid Sackson: حرّك الكومات بقدر ارتفاعها، وادفن قطع العدو تحت قطعك، وآسر من قاع الكومات الأطول من اللازم — آخر لاعب يستطيع التحرك يفوز.",
         "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "اللاعب 1 · b7، الكومة من الأسفل إلى الأعلى: الأحمر → حرّك 1 إلى b6. انقل المكدس إلى مربع مجاور بحيث تحدد القطعة العلوية من يتحكم في المكدس الناتج. حرّك الأحمر عدد 1 · b7 ← b6.",
-        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "اللاعب 2 · c6، الكومة من الأسفل إلى الأعلى: الأخضر → حرّك 1 إلى b6. الانتقال إلى نفس التغييرات كومة الذي يسيطر عليه. عد ارتفاعه الجديد قبل التخطيط حيث يمكن أن تذهب. حرّك الأخضر عدد 1 · c6 ← b6."
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "اللاعب 2 · c6، الكومة من الأسفل إلى الأعلى: الأخضر → حرّك 1 إلى b6. الانتقال إلى نفس التغييرات كومة الذي يسيطر عليه. عد ارتفاعه الجديد قبل التخطيط حيث يمكن أن تذهب. حرّك الأخضر عدد 1 · c6 ← b6.",
+        "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square.": "حرك القطعة الحمراء المفردة من b5 إلى b6. تسافر كومة قطعة واحدة مربعًا واحدًا ، لذا حدد مربع هبوط مجاورًا.",
+        "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win.": "ضع قطعة احتياطية على اللوحة. لن يتمكن الخصم من الإجابة بحركة كومة قانونية. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "server_choose_a_different_square": "اختر خانة مختلفة",
@@ -5164,18 +5178,298 @@
         "text": "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins."
       },
       {
-        "text": "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.",
         "move": {
           "from": 4,
           "to": 11
-        }
+        },
+        "text": "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6."
       },
       {
-        "text": "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.",
         "move": {
           "from": 12,
           "to": 11
+        },
+        "text": "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6."
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 11
+        },
+        "text": "Move the single red piece from b5 to b6. A one-piece stack travels one square, so select a neighboring landing square."
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 29
         }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "place": 27
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "place": 8
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "place": 38
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "place": 51
+        },
+        "text": "Place a reserve piece on the board. The opponent will be unable to answer with a legal stack move. Player 1 will win."
       }
     ]
   }

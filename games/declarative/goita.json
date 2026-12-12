@@ -176,7 +176,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "اللاعب 1 · هاجم بقطعة جندي. هجوم مع بيدق لإجبار الجدول على الرد بالمثل. الخروج في هجوم نهائي هو كيف تسجل الشراكة.",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "اللاعب 2 · دافع بقطعة جندي. الدفاع مع بيدق آخر لاتخاذ المبادرة. المدافع الناجح يختار الآن الهجوم التالي.",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "اللاعب 2 · هاجم بقطعة حصان. ومن يهاجم بآخر قطعته ولا يُصدّ يخرج فائزاً: يفوز فريقه بالجولة ويسجّل قيمة تلك القطعة الأخيرة — الملك 50، والرخ والفيل 40، والذهب والفضة 30، والحصان والرمح 20، والجندي 10."
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "اللاعب 2 · هاجم بقطعة حصان. ومن يهاجم بآخر قطعته ولا يُصدّ يخرج فائزاً: يفوز فريقه بالجولة ويسجّل قيمة تلك القطعة الأخيرة — الملك 50، والرخ والفيل 40، والذهب والفضة 30، والحصان والرمح 20، والجندي 10.",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "تمرير على اللعب المتبقية. سوف تحصل الشراكة المعارضة على 30 نقطة اليد. اللاعبين 2 و 4 سيفوزون معا."
       }
     },
     "de": {
@@ -214,7 +215,8 @@
         "How to play": "So wird gespielt",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "Spieler 1 · Mit Bauer angreifen. Angriff mit einem Bauer, um den Tisch zu zwingen, in der Art zu reagieren.",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "Spieler 2 · Mit Bauer verteidigen. Verteidigen Sie mit einem anderen Bauer, um die Initiative zu ergreifen. Der erfolgreiche Verteidiger wählt jetzt den nächsten Angriff.",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Spieler 2 · Mit Springer angreifen. Wer mit seinem letzten Stein angreift und nicht verteidigt wird, geht aus: Sein Team gewinnt die Runde und erhält den Wert dieses letzten Steins — König 50, Turm und Läufer 40, Gold und Silber 30, Springer und Lanze 20, Bauer 10."
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Spieler 2 · Mit Springer angreifen. Wer mit seinem letzten Stein angreift und nicht verteidigt wird, geht aus: Sein Team gewinnt die Runde und erhält den Wert dieses letzten Steins — König 50, Turm und Läufer 40, Gold und Silber 30, Springer und Lanze 20, Bauer 10.",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "Übergeben Sie das restliche Spiel. Die gegnerische Partnerschaft erhält die Hand . 30 Punkte. Spieler 2 und 4 gewinnen zusammen."
       }
     },
     "es": {
@@ -252,7 +254,8 @@
         "How to play": "Cómo jugar",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "Jugador 1 · Atacar con Peón. Ataque con un peón para forzar a la mesa a responder en especie. Salir en un ataque final es cómo una asociación anota.",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "Jugador 2 · Defender con Peón. Defiende con otro peón para tomar la iniciativa. El exitoso defensor ahora elige el próximo ataque.",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Jugador 2 · Atacar con Caballo. Quien ataca con su última pieza y no es defendido sale: su equipo gana la ronda y puntúa el valor de esa pieza final — rey 50, torre y alfil 40, oro y plata 30, caballo y lanza 20, peón 10."
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Jugador 2 · Atacar con Caballo. Quien ataca con su última pieza y no es defendido sale: su equipo gana la ronda y puntúa el valor de esa pieza final — rey 50, torre y alfil 40, oro y plata 30, caballo y lanza 20, peón 10.",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "Pasa el juego restante. La pareja de la oposición recibirá los 30 puntos de la mano. Los jugadores 2 y 4 ganarán juntos."
       }
     },
     "fr": {
@@ -290,7 +293,8 @@
         "How to play": "Comment jouer",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "Joueur 1 · Attaquer avec Pion. Attaque avec un pion pour forcer la table à répondre en nature. Sortir sur une attaque finale est comment un partenariat scores.",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "Joueur 2 · Défendre avec Pion. Défendez-vous avec un autre pion pour prendre l'initiative. Le défenseur qui a réussi choisit maintenant la prochaine attaque.",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Joueur 2 · Attaquer avec Cavalier. Un joueur qui attaque avec sa dernière pièce sans être défendu sort : son équipe gagne la manche et marque la valeur de cette pièce finale — roi 50, tour et fou 40, or et argent 30, cavalier et lance 20, pion 10."
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Joueur 2 · Attaquer avec Cavalier. Un joueur qui attaque avec sa dernière pièce sans être défendu sort : son équipe gagne la manche et marque la valeur de cette pièce finale — roi 50, tour et fou 40, or et argent 30, cavalier et lance 20, pion 10.",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "Passez sur le reste de la pièce. Le partenariat adverse recevra les 30 points de main. Les joueurs 2 et 4 gagneront ensemble."
       }
     },
     "hi": {
@@ -328,7 +332,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "खिलाड़ी 1 · प्यादा से हमला करें. एक अंतिम हमले पर निकल जाना कितना योग है ।",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "खिलाड़ी 2 · प्यादा से बचाव करें. अब एक सफल रक्षक अगले हमले का चुनाव करता है ।",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "खिलाड़ी 2 · घोड़ा से हमला करें. जो खिलाड़ी अपने अंतिम मोहरे से आक्रमण करता है और उसका बचाव नहीं होता, वह बाहर निकलता है: उसकी टीम राउंड जीतती है और उस अंतिम मोहरे का मूल्य पाती है — राजा 50, रूख और बिशप 40, सोना और चाँदी 30, घोड़ा और भाला 20, प्यादा 10।"
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "खिलाड़ी 2 · घोड़ा से हमला करें. जो खिलाड़ी अपने अंतिम मोहरे से आक्रमण करता है और उसका बचाव नहीं होता, वह बाहर निकलता है: उसकी टीम राउंड जीतती है और उस अंतिम मोहरे का मूल्य पाती है — राजा 50, रूख और बिशप 40, सोना और चाँदी 30, घोड़ा और भाला 20, प्यादा 10।",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "शेष खेलों पर पास. विरोधी साझेदारी हाथ के ३० मुद्दों को प्राप्त करेगी."
       }
     },
     "pt": {
@@ -366,7 +371,8 @@
         "How to play": "Como jogar",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "Jogador 1 · Atacar com Peão. Ataque com um peão para forçar a mesa a responder em espécie. Sair em um ataque final é como uma parceria marca.",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "Jogador 2 · Defender com Peão. Defenda com outro peão para tomar a iniciativa. O defensor bem sucedido agora escolhe o próximo ataque.",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Jogador 2 · Atacar com Cavalo. Quem ataca com sua última peça e não é defendido sai: sua equipe vence a rodada e marca o valor dessa peça final — rei 50, torre e bispo 40, ouro e prata 30, cavalo e lança 20, peão 10."
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "Jogador 2 · Atacar com Cavalo. Quem ataca com sua última peça e não é defendido sai: sua equipe vence a rodada e marca o valor dessa peça final — rei 50, torre e bispo 40, ouro e prata 30, cavalo e lança 20, peão 10.",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "Passe a jogada restante. A parceria oposta receberá a mão 30 pontos. Os jogadores 2 e 4 ganharão juntos."
       }
     },
     "zh": {
@@ -404,7 +410,8 @@
         "How to play": "玩法",
         "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.": "玩家 1 · 用步兵进攻. 以棋子攻击迫使表格以实物形式回应。 最终攻击是合伙关系如何得分的。",
         "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.": "玩家 2 · 用步兵防守. 成功捍卫者现在选择了下一次攻击",
-        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "玩家 2 · 用桂马进攻. 用最后一枚棋子进攻且无人防守的玩家获胜出局：其队伍赢得本局，并按该棋子的分值计分——王 50，飞车与角行 40，金将与银将 30，桂马与香车 20，步兵 10。"
+        "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.": "玩家 2 · 用桂马进攻. 用最后一枚棋子进攻且无人防守的玩家获胜出局：其队伍赢得本局，并按该棋子的分值计分——王 50，飞车与角行 40，金将与银将 30，桂马与香车 20，步兵 10。",
+        "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together.": "剩下的一局通过。对立的合伙关系将获得30分。 玩家2和4将一起赢。"
       }
     }
   },
@@ -2134,22 +2141,208 @@
         "text": "Attack with a piece, defend in kind, and go out on a blow nobody can match."
       },
       {
-        "text": "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores.",
         "move": {
           "attack": 24
-        }
+        },
+        "text": "Player 1 · Attack with Pawn. Attack with a pawn to force the table to respond in kind. Going out on a final attack is how a partnership scores."
       },
       {
-        "text": "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack.",
         "move": {
           "defend": 26
+        },
+        "text": "Player 2 · Defend with Pawn. Defend with another pawn to take the initiative. The successful defender now chooses the next attack."
+      },
+      {
+        "move": {
+          "attack": 15
+        },
+        "text": "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10."
+      },
+      {
+        "move": {
+          "defend": 14
         }
       },
       {
-        "text": "Player 2 · Attack with Knight. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10.",
         "move": {
-          "attack": 15
+          "attack": 22
         }
+      },
+      {
+        "move": {
+          "defend": 25
+        }
+      },
+      {
+        "move": {
+          "attack": 29
+        }
+      },
+      {
+        "move": {
+          "defend": 28
+        }
+      },
+      {
+        "move": {
+          "attack": 30
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "defend": 23
+        }
+      },
+      {
+        "move": {
+          "attack": 27
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "attack": 31
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "attack": 7
+        }
+      },
+      {
+        "move": {
+          "defend": 8
+        }
+      },
+      {
+        "move": {
+          "attack": 17
+        }
+      },
+      {
+        "move": {
+          "defend": 16
+        }
+      },
+      {
+        "move": {
+          "attack": 11
+        }
+      },
+      {
+        "move": {
+          "defend": 12
+        }
+      },
+      {
+        "move": {
+          "attack": 19
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "defend": 18
+        }
+      },
+      {
+        "move": {
+          "attack": 20
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "attack": 10
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "attack": 13
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Pass on the remaining play. The opposing partnership will receive the hand’s 30 points. Players 2 and 4 will win together."
       }
     ]
   }

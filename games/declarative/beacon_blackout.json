@@ -5802,9 +5802,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "Jugador 1 · Encender. El equipo necesita tiempo suficiente para distinguir un relé defectuoso de los otros quince.",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "Jugador 1 · Situar técnico 152. Colocar al primer ingeniero para que el equipo pueda empezar a investigar las estaciones.",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "Jugador 2 · Situar técnico 152. Colocar al segundo ingeniero antes de comenzar la misión.",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "Jugador 1 · Encender. El consejo está listo, ahora elige qué tipo de evidencia recoger.",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "Jugador 1 · Inspeccionar relé → Inspeccionar relé. La inspección abre dos perfiles de relé para que el equipo pueda comparar sus componentes.",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "Jugador 1 · Escanear estaciones. Escanee las estaciones para ganar puntos de movimiento y llegar a una fuente de evidencia."
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "La tormenta alcanzará el espacio 36 antes de que se identifique el relé defectuoso, terminando la misión del equipo. El equipo perderá."
       }
     },
     "fr": {
@@ -5851,9 +5849,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "Joueur 1 · Allumer. Choisissez la difficulté de départ. L'équipe a besoin de suffisamment de temps pour distinguer un relais défectueux des quinze autres.",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "Joueur 1 · Placer le technicien 152. Placez le premier ingénieur pour que l'équipe puisse commencer à enquêter sur les postes.",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "Joueur 2 · Placer le technicien 152. Placez le deuxième ingénieur avant de commencer la mission.",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "Joueur 1 · Allumer. Le conseil est prêt, et maintenant, choisissez le genre de preuve à recueillir.",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "Joueur 1 · Examiner le relais → Examiner le relais. L'inspection ouvre deux profils relais pour que l'équipe puisse comparer ses composants.",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "Joueur 1 · Scanner les stations. Les stations de balayage pour obtenir des points de déplacement et atteindre une source de preuves."
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "Avancez le virage. La tempête atteindra l'espace 36 avant que le relais défectueux ne soit identifié, mettant fin à la mission de l'équipe. L'équipe perdra."
       }
     },
     "de": {
@@ -5900,9 +5896,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "Spieler 1 · Einschalten. Wählen Sie die Startschwierigkeiten. Das Team braucht genug Zeit, um ein fehlerhaftes Relais von den anderen fünfzehn zu unterscheiden.",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "Spieler 1 · Techniker setzen 152. Stellen Sie den ersten Ingenieur, damit das Team mit der Untersuchung von Stationen beginnen kann.",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "Spieler 2 · Techniker setzen 152. Legen Sie den zweiten Ingenieur vor Beginn der Mission.",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "Spieler 1 · Einschalten. Wählen Sie jetzt, welche Art von Beweisen Sie sammeln.",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "Spieler 1 · Relais prüfen → Relais prüfen. Die Inspektion öffnet zwei Relaisprofile, damit das Team ihre Komponenten vergleichen kann.",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "Spieler 1 · Stationen scannen. Scanstationen, um Bewegungspunkte zu gewinnen und eine Quelle von Beweisen zu erreichen."
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "Der Sturm wird Raum 36 erreichen, bevor das fehlerhafte Relais identifiziert wird, und die Mission des Teams beenden."
       }
     },
     "pt": {
@@ -5949,9 +5943,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "Jogador 1 · Ligar. Escolha a dificuldade inicial. A equipe precisa de tempo suficiente para distinguir um relé defeituoso dos outros quinze.",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "Jogador 1 · Posicionar técnico 152. Coloque o primeiro engenheiro para que a equipa possa começar a investigar estações.",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "Jogador 2 · Posicionar técnico 152. Coloque o segundo engenheiro antes de iniciar a missão.",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "Jogador 1 · Ligar. Agora, escolha que tipo de provas recolher.",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "Jogador 1 · Inspecionar relé → Inspecionar relé. A inspecção abre dois perfis de relés para que a equipe possa comparar seus componentes.",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "Jogador 1 · Examinar estações. Scan estações para obter pontos de movimento e alcançar uma fonte de evidência."
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "A tempestade vai chegar ao espaço 36 antes de o relé defeituoso ser identificado, terminando a missão da equipa."
       }
     },
     "zh": {
@@ -5998,9 +5990,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "玩家 1 · 启动. 选择起始难度。 团队需要足够时间来区分一个错误的中继器和另外15个错误的中继器。",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "玩家 1 · 放置工程师 152. 安排第一位工程师 以便小组可以开始调查",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "玩家 2 · 放置工程师 152. 在任务开始前先将第二名工程师的位置放在。",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "玩家 1 · 启动. 董事会已经准备好了 现在选择要收集的证据",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "玩家 1 · 检查继电器 → 检查继电器. 检查打开两个中继器的配置图,以便小组能够比较其组件。",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "玩家 1 · 扫描站点. 扫描站以获得移动点和到达证据来源。"
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "风暴将到达36号太空, 才能确定有故障的中继器, 结束团队的任务。 团队将输掉。"
       }
     },
     "hi": {
@@ -6047,9 +6037,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "खिलाड़ी 1 · चालू करें. शुरू में हुई कठिनाई को चुनें. टीम को एक गलत दिशा में फर्क करने के लिए पर्याप्त समय चाहिए दूसरे पंद्रह से.",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "खिलाड़ी 1 · अभियंता रखें 152. पहले इंजीनियर को रखें ताकि टीम स्टेशनों की जाँच शुरू कर सके.",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "खिलाड़ी 2 · अभियंता रखें 152. मिशन शुरू करने से पहले दूसरे इंजीनियर को रखें.",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "खिलाड़ी 1 · चालू करें. बोर्ड तैयार है. अब चुन लीजिए कि किस तरह के सबूत इकट्ठा करने के लिए तैयार हैं.",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "खिलाड़ी 1 · रिले जाँचें → रिले जाँचें. दो लेप्विंग प्रोफाइल शुरू करते हैं ताकि टीम अपने अवयवों की तुलना कर सके.",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "खिलाड़ी 1 · स्टेशन जाँचें. आंदोलन के लिए स्कैन स्टेशनों का इस्तेमाल करके सबूत का एक स्रोत पहुँच गया ।"
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "यह दल इस नतीजे पर पहुँच जाएगा कि यह कब खत्म होगा ।"
       }
     },
     "ar": {
@@ -6096,9 +6084,7 @@
         "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.": "اللاعب 1 · شغل. اختيار صعوبة البداية. يحتاج الفريق إلى وقت كافٍ للتمييز بين تتابع واحد معيب من الخمسة عشر الأخرى.",
         "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.": "اللاعب 1 · ضع المهندس 152. ضع المهندس الأول حتى يتمكن الفريق من البدء في التحقيق في المحطات.",
         "Player 2 · Place engineer 152. Place the second engineer before starting the mission.": "اللاعب 2 · ضع المهندس 152. وضع المهندس الثاني قبل بدء المهمة.",
-        "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.": "اللاعب 1 · شغل. اللوحة جاهزة، والآن اختر أي نوع من الأدلة ستجمع",
-        "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.": "اللاعب 1 · افحص المرحل → افحص المرحل. يفتح Inspecting ملفين للتتابع حتى يتمكن الفريق من مقارنة مكوناته.",
-        "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.": "اللاعب 1 · امسح المحطات. محطات المسح الضوئي للحصول على نقاط الحركة والوصول إلى مصدر للأدلة."
+        "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose.": "تقدم المنعطف. ستصل العاصفة إلى الفضاء 36 قبل تحديد التتابع الخاطئ ، مما ينهي مهمة الفريق. سيخسر الفريق."
       }
     }
   },
@@ -6108,35 +6094,33 @@
         "text": "Find the faulty relay before the storm arrives."
       },
       {
-        "text": "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen.",
         "move": {
           "type": "configure",
           "difficulty": "easy",
           "first": 0
-        }
+        },
+        "text": "Player 1 · Power up. Choose the starting difficulty. The team needs enough time to distinguish one faulty relay from the other fifteen."
       },
       {
-        "text": "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations.",
         "move": {
           "type": "place",
           "cell": 152
-        }
+        },
+        "text": "Player 1 · Place engineer 152. Place the first engineer so the team can begin investigating stations."
       },
       {
-        "text": "Player 2 · Place engineer 152. Place the second engineer before starting the mission.",
         "move": {
           "type": "place",
           "cell": 152
-        }
+        },
+        "text": "Player 2 · Place engineer 152. Place the second engineer before starting the mission."
       },
       {
-        "text": "Player 1 · Power up. The board is ready. Now choose which kind of evidence to collect.",
         "move": {
           "type": "start"
         }
       },
       {
-        "text": "Player 1 · Inspect relay → Inspect relay. Inspecting opens two relay profiles so the team can compare their components.",
         "move": {
           "type": "open",
           "slots": [
@@ -6146,11 +6130,317 @@
         }
       },
       {
-        "text": "Player 1 · Scan stations. Scan stations to gain movement points and reach a source of evidence.",
         "move": {
           "type": "choose",
           "action": "clues"
         }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        }
+      },
+      {
+        "move": {
+          "type": "choose",
+          "action": "clues"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "advance"
+        },
+        "text": "Advance the turn. The storm will reach space 36 before the faulty relay is identified, ending the team’s mission. The team will lose."
       }
     ]
   }

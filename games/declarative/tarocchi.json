@@ -2506,7 +2506,8 @@
         "Nineteen tricks are played; the side with more points wins.": "تُلعب تسع عشرة أكلة؛ والجانب صاحب النقاط الأكثر يفوز.",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "اللاعب 2 · العب A♥. قيادة الآس للتنافس على خدعة تحتوي على بطاقات قيمة. يجلس شريكك مقابل ويشارك النتيجة.",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "اللاعب 3 · العب C♥. اتبع القلوب مع الفارس. حفظ ينسخ لحالة حيث لا يمكنك اتباع الدعوى بقيادة.",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "اللاعب 4 · العب K♥. النقاط: الملوك 5، الملكات 4، الفرسان 3، الأولاد 2، الحكمان XXI وI والمهرج 5 لكل منها، وكل ما عداها 1/2 (تُحسب النقاط مضاعفة)."
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "اللاعب 4 · العب K♥. النقاط: الملوك 5، الملكات 4، الفرسان 3، الأولاد 2، الحكمان XXI وI والمهرج 5 لكل منها، وكل ما عداها 1/2 (تُحسب النقاط مضاعفة).",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "لعب البطاقة الأخيرة من الصفقة. سوف مجموع بطاقة القبض على إعطاء الشراكة المعارضة النصر. اللاعبين 2 و 4 سيفوز معا."
       },
       "client_strings": {
         "title": "تاروتشي",
@@ -2545,7 +2546,8 @@
         "Nineteen tricks are played; the side with more points wins.": "Neunzehn Stiche werden gespielt; die Seite mit mehr Punkten gewinnt.",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Spieler 2 · A♥ spielen. Führen Sie ein Ass, um für einen Trick mit wertvollen Karten konkurrieren. Ihr Partner sitzt gegenüber und teilt das Ergebnis.",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Spieler 3 · C♥ spielen. Folgen Sie Herzen mit dem Cavalier. Speichern Sie Trumpfe für eine Situation, in der Sie nicht dem vorgeführten Anzug folgen können.",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Spieler 4 · K♥ spielen. Punkte: Könige 5, Damen 4, Reiter 3, Buben 2, Trümpfe XXI und I und der Narr je 5, alles andere 1/2 (die Punkte werden doppelt gezählt)."
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Spieler 4 · K♥ spielen. Punkte: Könige 5, Damen 4, Reiter 3, Buben 2, Trümpfe XXI und I und der Narr je 5, alles andere 1/2 (die Punkte werden doppelt gezählt).",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "Die Kartensummen geben der gegnerischen Partnerschaft den Sieg. Spieler 2 und 4 gewinnen zusammen."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2584,7 +2586,8 @@
         "Nineteen tricks are played; the side with more points wins.": "Se juegan diecinueve bazas; el bando con más puntos gana.",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Jugador 2 · Jugar A♥. Lidera un as para competir por un truco que contiene cartas valiosas. Tu pareja se sienta frente y comparte el resultado.",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Jugador 3 · Jugar C♥. Sigue los corazones con el caballero. Guarda triunfos para una situación en la que no puedas seguir el traje de plomo.",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Jugador 4 · Jugar K♥. Puntos: reyes 5, reinas 4, caballos 3, jotas 2, triunfos XXI y I y el Loco 5 cada uno, todo lo demás 1/2 (los puntos se cuentan doblados)."
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Jugador 4 · Jugar K♥. Puntos: reyes 5, reinas 4, caballos 3, jotas 2, triunfos XXI y I y el Loco 5 cada uno, todo lo demás 1/2 (los puntos se cuentan doblados).",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "Juega la última carta del trato. Los totales de la carta capturada darán la victoria a la pareja contraria. Los jugadores 2 y 4 ganarán juntos."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2623,7 +2626,8 @@
         "Nineteen tricks are played; the side with more points wins.": "Dix-neuf levées sont jouées ; le camp avec le plus de points gagne.",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Joueur 2 · Jouer A♥. Dirigez un as pour participer à un tour contenant des cartes précieuses. Votre partenaire est en face et partage le résultat.",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Joueur 3 · Jouer C♥. Suivez les cœurs avec le cavalier. Sauvez les atouts pour une situation où vous ne pouvez pas suivre le costume led.",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Joueur 4 · Jouer K♥. Points : rois 5, dames 4, cavaliers 3, valets 2, atouts XXI et I et l'Excuse 5 chacun, tout le reste 1/2 (les scores sont comptés doublés)."
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Joueur 4 · Jouer K♥. Points : rois 5, dames 4, cavaliers 3, valets 2, atouts XXI et I et l'Excuse 5 chacun, tout le reste 1/2 (les scores sont comptés doublés).",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "Jouez la dernière carte de l'accord. Les totaux de cartes capturées donnera au partenariat adverse la victoire. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2662,7 +2666,8 @@
         "Nineteen tricks are played; the side with more points wins.": "उन्नीस चालें खेली जाती हैं; अधिक अंकों वाला दल जीतता है।",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "खिलाड़ी 2 · A♥ खेलें. एक ऐसे चाल के लिए एक इक्का ले जाएँ जिसमें मूल्यवान कार्ड हैं ।",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "खिलाड़ी 3 · C♥ खेलें. एक ऐसे स्थिति के लिए जहाँ आप नेतृत्व सूट का पालन नहीं कर सकते, अनियंत्रित स्थिति के लिए अनियंत्रित के साथ के दिल का पालन करें.",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "खिलाड़ी 4 · K♥ खेलें. अंक: राजा 5, रानी 4, घुड़सवार 3, गुलाम 2, तुरुप XXI और I और मूर्ख प्रत्येक 5, बाकी सब 1/2 (अंक दोगुने गिने जाते हैं)।"
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "खिलाड़ी 4 · K♥ खेलें. अंक: राजा 5, रानी 4, घुड़सवार 3, गुलाम 2, तुरुप XXI और I और मूर्ख प्रत्येक 5, बाकी सब 1/2 (अंक दोगुने गिने जाते हैं)।",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "डील का अंतिम कार्ड खेलें.  जीत के साथ मिलकर रहेकार्ड कुल्स जीत दे. खिलाड़ी 2 और 4 एक साथ जीत जाएगा."
       },
       "client_strings": {
         "title": "तारोक्की",
@@ -2701,7 +2706,8 @@
         "Nineteen tricks are played; the side with more points wins.": "Jogam-se dezanove vazas; o lado com mais pontos vence.",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Jogador 2 · Jogar A♥. Leve um ás para competir por um truque contendo cartões valiosos. Seu parceiro fica em frente e compartilha o resultado.",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Jogador 3 · Jogar C♥. Siga os corações com o cavaleiro. Guarde trunfos para uma situação em que você não pode seguir o traje led.",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Jogador 4 · Jogar K♥. Pontos: reis 5, damas 4, cavaleiros 3, valetes 2, trunfos XXI e I e o Louco 5 cada, tudo o resto 1/2 (os pontos contam a dobrar)."
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Jogador 4 · Jogar K♥. Pontos: reis 5, damas 4, cavaleiros 3, valetes 2, trunfos XXI e I e o Louco 5 cada, tudo o resto 1/2 (os pontos contam a dobrar).",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "Jogue a última carta do acordo. Os totais de cartas capturadas dará a vitória à parceria oposta. Os jogadores 2 e 4 ganharão juntos."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2740,7 +2746,8 @@
         "Nineteen tricks are played; the side with more points wins.": "共打十九墩;得分多的一方获胜。",
         "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "玩家 2 · 打出 A♥. 领导 A 竞争 含有 贵重 牌 的 骗局 。 您的 合伙人 坐在 对面 , 分享 结果 。",
         "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "玩家 3 · 打出 C♥. 随从骑士的心。 省下大王, 以备无法跟随领队的动作。",
-        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "玩家 4 · 打出 K♥. 分值:K 5 分,Q 4 分,骑士 3 分,J 2 分,主牌 XXI、I 与愚者各 5 分,其余皆为 1/2 分(分数以双倍计)。"
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "玩家 4 · 打出 K♥. 分值:K 5 分,Q 4 分,骑士 3 分,J 2 分,主牌 XXI、I 与愚者各 5 分,其余皆为 1/2 分(分数以双倍计)。",
+        "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together.": "玩最后一张交易牌。 抓获的牌总数将会给对立伙伴带来胜利。 玩家 2 和 4 将一起赢 。"
       },
       "client_strings": {
         "title": "塔罗奇",
@@ -2868,22 +2875,388 @@
         "text": "Nineteen tricks are played; the side with more points wins."
       },
       {
-        "text": "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.",
         "move": {
           "card": 14
-        }
+        },
+        "text": "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result."
       },
       {
-        "text": "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.",
         "move": {
           "card": 25
+        },
+        "text": "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit."
+      },
+      {
+        "move": {
+          "card": 27
+        },
+        "text": "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled)."
+      },
+      {
+        "move": {
+          "card": 21
         }
       },
       {
-        "text": "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).",
         "move": {
-          "card": 27
+          "card": 28
         }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 77
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 55
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 57
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 58
+        }
+      },
+      {
+        "move": {
+          "card": 63
+        }
+      },
+      {
+        "move": {
+          "card": 64
+        }
+      },
+      {
+        "move": {
+          "card": 68
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 61
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 62
+        }
+      },
+      {
+        "move": {
+          "card": 59
+        }
+      },
+      {
+        "move": {
+          "card": 72
+        }
+      },
+      {
+        "move": {
+          "card": 73
+        }
+      },
+      {
+        "move": {
+          "card": 67
+        }
+      },
+      {
+        "move": {
+          "card": 66
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 76
+        }
+      },
+      {
+        "move": {
+          "card": 56
+        }
+      },
+      {
+        "move": {
+          "card": 60
+        }
+      },
+      {
+        "move": {
+          "card": 74
+        }
+      },
+      {
+        "move": {
+          "card": 75
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 71
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 65
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 70
+        }
+      },
+      {
+        "move": {
+          "card": 54
+        }
+      },
+      {
+        "move": {
+          "card": 69
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        },
+        "text": "Play the last card of the deal. The captured-card totals will give the opposing partnership the victory. Players 2 and 4 will win together."
       }
     ]
   }

@@ -3616,7 +3616,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "اللاعب 1 · فضة، +2 عملات · شراء · 3 · المتبقي: 20. شراء الفضة لزيادة القوة الشرائية للأيدي في المستقبل. وسوف تحتاج إلى دورة من خلال كومة تجاهل قبل أن يمكن رسمها. كومة التخلص: 1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "اللاعب 1 · إنهاء الدور. إنهاء بدوره لمسح اليد والرسم مرة أخرى. الفضة هي استثمار في المنعطفات في وقت لاحق. كومة التخلص: 6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "اللاعب 2 · إنهاء الدور. تنتهي اللعبة عندما تنفد المقاطعات أو عندما تفرغ أي ثلاث رزم من الإمداد.",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "اللاعب 1 · حديقة الحيوان، اسحب ٣ بطاقات إذا كانت أسماء البطاقات المتبقية في يدك مختلفة، وإلا فاسحب بطاقة واحدة · شراء · 3 · المتبقي: 10. حديقة الحيوان تسحب ثلاث بطاقات إذا لم يكن في يدك بطاقتان متطابقتان، وبطاقة واحدة خلاف ذلك؛ وأرض المعارض تساوي نقطتي نصر مقابل كل 5 بطاقات مختلفة في مجموعتك."
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "نهاية بدوره النهائي وحساب بطاقات النصر. سوف الطوابق يستحق 48 و 13 نقطة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "buy_button": "شراء · {cost}",
@@ -3689,7 +3689,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Spieler 1 · Silber, +2 Münzen · Kaufen · 3 · Übrig: 20. Kaufen Sie Silber, um die Kaufkraft der zukünftigen Hände zu erhöhen. Es muss durch den Ablagestapel zyklisch, bevor es gezogen werden kann. Ablage: 1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Spieler 1 · Zug beenden. Beenden Sie die Drehung, um die Hand zu reinigen und wieder zu zeichnen. Ablage: 6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Spieler 2 · Zug beenden. Das Spiel endet, wenn die Provinzen ausgehen oder drei Vorratsstapel leer sind.",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Spieler 1 · Menagerie, Ziehe 3 Karten, wenn alle übrigen Handkarten unterschiedliche Namen haben, sonst 1 · Kaufen · 3 · Übrig: 10. Die Menagerie zieht drei Karten, wenn deine Hand keine gleichen Karten enthält, sonst eine Karte; die Festwiese ist 2 Siegpunkte für je 5 verschiedene Karten in deinem Deck wert."
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "Beenden Sie den letzten Spielzug und zählen Sie die Siegeskarten. Die Karten werden 48 und 13 Punkte wert sein. Spieler 1 gewinnt."
       },
       "client_strings": {
         "buy_button": "Kaufen · {cost}",
@@ -3762,7 +3762,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Jugador 1 · Plata, +2 monedas · Comprar · 3 · Quedan: 20. Comprar plata para aumentar el poder de compra de las manos futuras. Necesitará para pasar por la pila de descartes antes de que pueda ser dibujado. Descartes: 1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Jugador 1 · Terminar turno. Finalizar el giro para limpiar la mano y dibujar de nuevo. La plata es una inversión en giros posteriores. Descartes: 6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Jugador 2 · Terminar turno. El juego termina cuando se agotan las Provincias o cuando tres pilas del suministro están vacías.",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Jugador 1 · Casa de fieras, Roba 3 si no hay nombres repetidos en el resto de tu mano, o 1 si los hay · Comprar · 3 · Quedan: 10. La Casa de fieras roba tres cartas si tu mano no tiene cartas iguales, y una carta en caso contrario; el Recinto ferial vale 2 puntos de victoria por cada 5 cartas diferentes de tu mazo."
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "Finalizar el turno final y contar las cartas de victoria. Las barajas tendrán valor de 48 y 13 puntos. El jugador 1 ganará."
       },
       "client_strings": {
         "buy_button": "Comprar · {cost}",
@@ -3835,7 +3835,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Joueur 1 · Argent, +2 pièces · Acheter · 3 · Restantes : 20. Achetez de l'argent pour augmenter le pouvoir d'achat des mains futures. Il faudra faire du vélo à travers la pile de déchets avant qu'il puisse être tiré. Défausse : 1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Joueur 1 · Terminer le tour. Finissez le tour pour dégager la main et redescendre. L'argent est un investissement dans les tours ultérieurs. Défausse : 6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Joueur 2 · Terminer le tour. La partie se termine quand les Provinces sont épuisées ou quand trois piles de la réserve sont vides.",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Joueur 1 · Ménagerie, Piochez 3 cartes si les cartes restantes en main ont toutes un nom différent, ou 1 sinon · Acheter · 3 · Restantes : 10. La Ménagerie pioche trois cartes si votre main n'a pas de cartes identiques, et une carte sinon ; le Champ de foire vaut 2 points de victoire pour 5 cartes différentes de votre deck."
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "Finissez le dernier tour et comptez les cartes de victoire. Les jeux de cartes seront de 48 et 13 points. Le joueur 1 gagnera."
       },
       "client_strings": {
         "buy_button": "Acheter · {cost}",
@@ -3908,7 +3908,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "खिलाड़ी 1 · चाँदी, +2 सिक्के · खरीदें · 3 · शेष: 20. भविष्य के लिए पैसा खरीदने के लिए पैसा खरीदने के लिए । त्याग ढेर: 1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "खिलाड़ी 1 · बारी समाप्त करें. हाथ साफ़ करने के लिए बारी बारी और फिर से आकर्षित. यह चांदी बाद में एक निवेश है. त्याग ढेर: 6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "खिलाड़ी 2 · बारी समाप्त करें. जब प्रांत समाप्त हो जाएँ या आपूर्ति के कोई तीन ढेर खाली हो जाएँ, तो खेल समाप्त हो जाता है।",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "खिलाड़ी 1 · पशुशाला, बचे हुए हाथ में नाम दोहराए न गए हों तो 3 कार्ड खींचें, वरना 1 · खरीदें · 3 · शेष: 10. यदि आपके हाथ में कोई दोहरा कार्ड नहीं है तो पशुशाला तीन कार्ड खींचती है, अन्यथा एक कार्ड; मेला आपके डेक के हर 5 अलग कार्डों पर 2 विजय अंक देता है।"
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "अंतिम बारी और जीत कार्ड की गणना करें. डेको 48 और 13 अंक होंगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "buy_button": "खरीदें · {cost}",
@@ -3981,7 +3981,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Jogador 1 · Prata, +2 moedas · Comprar · 3 · Restam: 20. Compre prata para aumentar o poder de compra de mãos futuras. Ele vai precisar de ciclo através da pilha de desembarque antes que possa ser desenhado. Descartes: 1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Jogador 1 · Terminar turno. Termine a virada para limpar a mão e desenhar novamente. A prata é um investimento em viradas posteriores. Descartes: 6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Jogador 2 · Terminar turno. O jogo termina quando as Províncias acabam ou quando três pilhas do suprimento estão vazias.",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Jogador 1 · Coleção de Animais, Compre 3 cartas se todos os nomes na mão restante forem diferentes, ou 1 se houver repetição · Comprar · 3 · Restam: 10. A Coleção de Animais compra três cartas se a sua mão não tiver cartas iguais, e uma carta caso contrário; a Feira vale 2 pontos de vitória para cada 5 cartas diferentes do seu baralho."
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "Termine a virada final e conte as cartas de vitória. Os baralhos valerão 48 e 13 pontos. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "buy_button": "Comprar · {cost}",
@@ -4054,7 +4054,7 @@
         "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "玩家 1 · 银，+2 金币 · 购买 · 3 · 剩余：20. 购买银币以增加未来手的购买力。 它需要在被提取之前从丢弃堆中循环。 弃牌堆：1.",
         "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "玩家 1 · 结束回合. 转弯结束, 手又拉, 银子是以后转。 弃牌堆：6.",
         "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "玩家 2 · 结束回合. 当行省耗尽或任意三个供应堆为空时，游戏结束。",
-        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "玩家 1 · 兽笼，若剩余手牌没有同名牌，则抽 3 张，否则抽 1 张 · 购买 · 3 · 剩余：10. 如果手牌中没有重复的牌，兽笼抽三张牌，否则抽一张牌；集市每 5 张不同的牌值 2 胜利点。"
+        "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win.": "最后转折结束, 计数胜利牌。 牌面将值48和13点。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "buy_button": "购买 · {cost}",
@@ -4120,28 +4120,618 @@
         "text": "Play varied cards for rewards to build the deck worth the most points."
       },
       {
-        "text": "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.",
+        "move": {
+          "buy": 1
+        },
+        "text": "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1."
+      },
+      {
+        "move": {
+          "end": true
+        },
+        "text": "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6."
+      },
+      {
+        "move": {
+          "end": true
+        },
+        "text": "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty."
+      },
+      {
+        "move": {
+          "buy": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
         "move": {
           "buy": 1
         }
       },
       {
-        "text": "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.",
         "move": {
           "end": true
         }
       },
       {
-        "text": "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.",
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
         "move": {
           "end": true
         }
       },
       {
-        "text": "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.",
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
         "move": {
           "buy": 6
         }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 5
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 7
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 5
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 5
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 4
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 4
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "buy": 5
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 4
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 4
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 3
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 4
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 7
+        }
+      },
+      {
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "move": {
+          "buy": 6
+        }
+      },
+      {
+        "move": {
+          "end": true
+        },
+        "text": "End the final turn and count the victory cards. The decks will be worth 48 and 13 points. Player 1 will win."
       }
     ]
   }

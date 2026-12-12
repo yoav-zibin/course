@@ -4877,7 +4877,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "إنهاء مع درجة منخفضة. بطاقتان من نفس الرتبة في عمود واحد تلغي كل منهما الأخرى.",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "خذ اثنين من القلوب المرئية. أنت تعرف أنها بطاقة منخفضة القيمة قبل الالتزام بالسحب.",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "مبادلة الاثنين في الفتحة الأولى. بطاقة منخفضة معروفة تحل محل واحدة من البطاقات غير المؤكدة في التخطيط.",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "يأخذ اللاعب الآخر ستة من الأندية بدلاً من الرسم الأعمى. قارن قيمتها مع إمكانية إقرانها في عمود."
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "يأخذ اللاعب الآخر ستة من الأندية بدلاً من الرسم الأعمى. قارن قيمتها مع إمكانية إقرانها في عمود.",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "الورقة 2 وجهها لأسفل. المجموع الأقل يفوز بالوعاء؛ والتساوي تعادل ويُقسم الوعاء. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 11 – 37."
       },
       "client_strings": {
         "choose_swap": "اضغط على ورقتك لتبديلها.",
@@ -4955,7 +4956,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "Beenden Sie mit einer niedrigen Punktzahl. Zwei Karten gleichen Ranges in einer Spalte stornieren einander.",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "Nehmen Sie die sichtbaren Herzen zwei. Sie wissen, es ist eine Low-Value-Karte, bevor Sie sich auf die Ziehung.",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "Tauschen Sie die beiden in den ersten Slot. Eine bekannte Low-Card ersetzt eine der unsicheren Karten im Layout.",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "Der andere Spieler nimmt die Kreuzsechs statt blind zu zeichnen. Vergleichen Sie seinen Wert mit der Möglichkeit, sie in einer Spalte zu koppeln."
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "Der andere Spieler nimmt die Kreuzsechs statt blind zu zeichnen. Vergleichen Sie seinen Wert mit der Möglichkeit, sie in einer Spalte zu koppeln.",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "Karte 2 verdeckt. Die niedrigere Summe gewinnt den Pot; Gleichstand ist ein Unentschieden und der Pot wird geteilt. Mit diesem Zug gewinnt P1. Endstand: 11 – 37."
       },
       "client_strings": {
         "choose_swap": "Tippe auf eine Karte zum Tauschen.",
@@ -5033,7 +5035,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "Termina con una puntuación baja. Dos cartas del mismo rango en una columna se cancelan unas a otras.",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "Tome el dos visible de corazones. Usted sabe que es una carta de bajo valor antes de comprometerse al sorteo.",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "Cambiar los dos en la primera ranura. Una carta baja conocida reemplaza una de las cartas inciertas en el diseño.",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "El otro jugador toma el seis de tréboles en lugar de dibujar a ciegas. Compare su valor con la posibilidad de emparejarlo en una columna."
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "El otro jugador toma el seis de tréboles en lugar de dibujar a ciegas. Compare su valor con la posibilidad de emparejarlo en una columna.",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "Carta 2 boca abajo. Gana el pot quien tenga el menor puntaje total; la igualdad es empate y el pot se reparte. Esta jugada dará la victoria a P1. Marcador final: 11 – 37."
       },
       "client_strings": {
         "choose_swap": "Toca tu carta para cambiarla.",
@@ -5111,7 +5114,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "Deux cartes du même rang dans une colonne s'annulent.",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "Prenez les deux cœurs visibles. Vous savez que c'est une carte de faible valeur avant de vous engager au tirage.",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "Échangez les deux dans la première fente. Une carte basse connue remplace une des cartes incertaines dans la mise en page.",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "L'autre joueur prend le six de clubs au lieu de dessiner aveugle. Comparez sa valeur avec la possibilité de l'apparier dans une colonne."
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "L'autre joueur prend le six de clubs au lieu de dessiner aveugle. Comparez sa valeur avec la possibilité de l'apparier dans une colonne.",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "Carte 2 face cachée. Le total le plus bas gagne le pot ; l'égalité est un match nul et le pot est partagé. Ce coup donnera la victoire à P1. Score final : 11 – 37."
       },
       "client_strings": {
         "choose_swap": "Touchez une carte à échanger.",
@@ -5189,7 +5193,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "कम अंक के साथ समाप्त करें. एक स्तम्भ में एक ही अक्षर के दो कार्ड एक दूसरे को रद्द करें.",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "दृश्य के दोनों ले लो. आप जानते हैं कि यह एक कम मूल्य के कार्ड है आकर्षित करने के लिए पहले.",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "पहले स्लॉट में दो को बांट. एक ज्ञात कार्ड खाका में एक दृढ़ कार्ड की जगह लेता है.",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "अन्य खिलाड़ी को अंधा बनाने के बजाय क्लब का छक्का लेता है. किसी स्तम्भ में इसे जोड़े की संभावना से तुलना करें."
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "अन्य खिलाड़ी को अंधा बनाने के बजाय क्लब का छक्का लेता है. किसी स्तम्भ में इसे जोड़े की संभावना से तुलना करें.",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "पत्ता 2 उल्टा. कम कुल अंक वाला पॉट जीतता है; बराबर अंक ड्रॉ है और पॉट बँट जाता है। इस चाल से P1 जीतेंगे। अंतिम स्कोर 11 – 37 होगा।"
       },
       "client_strings": {
         "choose_swap": "बदलने के लिए अपना पत्ता टैप करें।",
@@ -5267,7 +5272,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "Termine com uma pontuação baixa. Duas cartas do mesmo ranking em uma coluna cancelam-se mutuamente.",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "Pegue o visível dois de corações. Você sabe que é um cartão de baixo valor antes de se comprometer ao sorteio.",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "Troque os dois para o primeiro ranhão. Um cartão baixo conhecido substitui um dos cartões incertos no layout.",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "O outro jogador leva o seis de paus em vez de desenhar cego. Compare seu valor com a possibilidade de emparelhar em uma coluna."
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "O outro jogador leva o seis de paus em vez de desenhar cego. Compare seu valor com a possibilidade de emparelhar em uma coluna.",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "Carta 2 virada para baixo. O menor placar total vence o pote; placares iguais são empate e o pote é dividido. Esta jogada dará a vitória a P1. Placar final: 11 – 37."
       },
       "client_strings": {
         "choose_swap": "Toque na sua carta para trocar.",
@@ -5345,7 +5351,8 @@
         "Finish with a low score. Two cards of the same rank in one column cancel each other.": "完成低分。 单列两张牌同名, 相互取消 。",
         "Take the visible two of hearts. You know it is a low-value card before committing to the draw.": "取出红桃 2 的可见值。 您知道在进行绘图前, 这张卡片是低价值的 。",
         "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.": "将两个交换到第一个槽。 已知的低卡将替换布局中的不确定卡。",
-        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "另一个玩家取梅花 6 而不是绘制盲目的。 比较其值和将其配对在列中的可能性 。"
+        "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.": "另一个玩家取梅花 6 而不是绘制盲目的。 比较其值和将其配对在列中的可能性 。",
+        "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37.": "第 2 张 面朝下. 总分较低者赢得奖池；分数相同为平局，奖池平分。 这一步将让 P1 获胜。 最终比分为 11 – 37。"
       },
       "client_strings": {
         "choose_swap": "点按自己的牌进行交换。",
@@ -5569,22 +5576,98 @@
         "text": "Finish with a low score. Two cards of the same rank in one column cancel each other."
       },
       {
-        "text": "Take the visible two of hearts. You know it is a low-value card before committing to the draw.",
         "move": {
           "draw": "discard"
-        }
+        },
+        "text": "Take the visible two of hearts. You know it is a low-value card before committing to the draw."
       },
       {
-        "text": "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout.",
         "move": {
           "swap": 0
+        },
+        "text": "Swap the two into the first slot. A known low card replaces one of the uncertain cards in the layout."
+      },
+      {
+        "move": {
+          "draw": "discard"
+        },
+        "text": "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column."
+      },
+      {
+        "move": {
+          "swap": 2
         }
       },
       {
-        "text": "The other player takes the six of clubs instead of drawing blind. Compare its value with the possibility of pairing it in a column.",
         "move": {
-          "draw": "discard"
+          "draw": "stock"
         }
+      },
+      {
+        "move": {
+          "flip": 2
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "swap": 4
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "flip": 4
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "flip": 5
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "swap": 5
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "flip": 1
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "swap": 1
+        },
+        "text": "Card 2 face down. The lower total score wins the pot; equal scores are a draw and the pot is split. This move will give P1 the win. Final score: 11 – 37."
       }
     ]
   }

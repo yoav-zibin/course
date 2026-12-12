@@ -3147,7 +3147,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "سجل من خلال وضع مجموعات وركض مناسب. مزيج من سبعة بطاقات هو biriba.",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "اللاعب 1 · اسحب من الرزمة\nارسم من المخزون للحصول على بطاقة مع ترك كومة التجاهل وحدها.",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "اللاعب 1 · اختر K♣ → اختر K♦ → اختر K♥ → ادمج K♣ K♦ K♥\nضع ثلاث بطاقات معًا كمزيج. يمكن تمديد البطاقات على الطاولة لاحقًا.",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "اللاعب 1 · اختر 4♣ → اختر 4♣ → اختر 4♥ → ادمج 4♥ 4♣ 4♣\nاصنع مزيجًا آخر من اليد المتبقية. تفريغ يدك يفتح الوصول إلى الاحتياطي."
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "اللاعب 1 · اختر 4♣ → اختر 4♣ → اختر 4♥ → ادمج 4♥ 4♣ 4♣\nاصنع مزيجًا آخر من اليد المتبقية. تفريغ يدك يفتح الوصول إلى الاحتياطي.",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "اللاعب 2 · اختر 2♥ → ارمِ 2♥\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 2."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
@@ -3199,7 +3200,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Ergebnis durch Verlegen von Gruppen und passenden Lauf. Eine Sieben-Karten-Meldung ist eine Biriba.",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Spieler 1 · Vom Stapel ziehen\nZiehen Sie aus dem Talon, um eine Karte zu gewinnen, während Sie den Ablagestapel alleine lassen.",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Spieler 1 · K♣ auswählen → K♦ auswählen → K♥ auswählen → K♣ K♦ K♥ auslegen\nLegen Sie drei Karten als eine Meldung zusammen. Karten auf dem Tisch können später verlängert werden.",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Spieler 1 · 4♣ auswählen → 4♣ auswählen → 4♥ auswählen → 4♥ 4♣ 4♣ auslegen\nEine weitere Meldung von der restlichen Hand. Leeren Ihrer Hand öffnet den Zugang zum Reserve."
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Spieler 1 · 4♣ auswählen → 4♣ auswählen → 4♥ auswählen → 4♥ 4♣ 4♣ auslegen\nEine weitere Meldung von der restlichen Hand. Leeren Ihrer Hand öffnet den Zugang zum Reserve.",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "Spieler 2 · 2♥ auswählen → 2♥ ablegen\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
@@ -3251,7 +3253,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Puntuación por grupos de colocación y carreras adecuadas. Una fusión de siete cartas es una biriba.",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Jugador 1 · Robar del mazo\nSacar del montón para ganar una carta mientras se deja el montón de descartes solo.",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Jugador 1 · Seleccionar K♣ → Seleccionar K♦ → Seleccionar K♥ → Combinar K♣ K♦ K♥\nColoca tres cartas juntas como una mezcla. Las cartas sobre la mesa se pueden extender más tarde.",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Jugador 1 · Seleccionar 4♣ → Seleccionar 4♣ → Seleccionar 4♥ → Combinar 4♥ 4♣ 4♣\nHacer otra mezcla de la mano restante. Vaciando la mano se abre el acceso a la reserva."
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Jugador 1 · Seleccionar 4♣ → Seleccionar 4♣ → Seleccionar 4♥ → Combinar 4♥ 4♣ 4♣\nHacer otra mezcla de la mano restante. Vaciando la mano se abre el acceso a la reserva.",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "Jugador 2 · Seleccionar 2♥ → Descartar 2♥\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 2."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
@@ -3303,7 +3306,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Score en massoyant des groupes et des pistes adaptées. Une meld à sept cartes est une biriba.",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Joueur 1 · Piocher une carte\nDessinez à partir du stock pour gagner une carte tout en laissant la pile de déchets seule.",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Joueur 1 · Sélectionner K♣ → Sélectionner K♦ → Sélectionner K♥ → Combiner K♣ K♦ K♥\nPoser trois cartes ensemble comme une mélèze. Les cartes sur la table peuvent être prolongées plus tard.",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Joueur 1 · Sélectionner 4♣ → Sélectionner 4♣ → Sélectionner 4♥ → Combiner 4♥ 4♣ 4♣\nFaites une autre fusion de la main restante. Vider votre main ouvre l'accès à la réserve."
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Joueur 1 · Sélectionner 4♣ → Sélectionner 4♣ → Sélectionner 4♥ → Combiner 4♥ 4♣ 4♣\nFaites une autre fusion de la main restante. Vider votre main ouvre l'accès à la réserve.",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "Joueur 2 · Sélectionner 2♥ → Défausser 2♥\nCe coup videra la main du gagnant. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
@@ -3355,7 +3359,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "समूहों और अनुकूल दौड़ के माध्यम से स्कोर करें। एक सात-कार्ड मेडल एक Biriba है।",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "खिलाड़ी 1 · गड्डी से पत्ता लें\nएक कार्ड प्राप्त करने के लिए स्टॉक से बाहर निकलें, जबकि अकेले डिस्कार्ड बैल छोड़ दें।",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "खिलाड़ी 1 · K♣ चुनें → K♦ चुनें → K♥ चुनें → K♣ K♦ K♥ मिलाएँ\nतीन कार्ड एक साथ रखें, एक नोट के रूप में। टेबल पर कार्ड बाद में विस्तारित किया जा सकता है।",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "खिलाड़ी 1 · 4♣ चुनें → 4♣ चुनें → 4♥ चुनें → 4♥ 4♣ 4♣ मिलाएँ\nबाकी हाथ से एक और संदेश बनाएं। अपने हाथों को खाली करना आरक्षण तक पहुंच खोलता है।"
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "खिलाड़ी 1 · 4♣ चुनें → 4♣ चुनें → 4♥ चुनें → 4♥ 4♣ 4♣ मिलाएँ\nबाकी हाथ से एक और संदेश बनाएं। अपने हाथों को खाली करना आरक्षण तक पहुंच खोलता है।",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "खिलाड़ी 2 · 2♥ चुनें → 2♥ छोड़ें\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
@@ -3407,7 +3412,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Pontuação por grupos de colocação e corridas adequadas. Uma mistura de sete cartas é uma biriba.",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Jogador 1 · Comprar do monte\nDesce da pilha para ganhar um cartão enquanto deixa a pilha de descarte sozinha.",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Jogador 1 · Selecionar K♣ → Selecionar K♦ → Selecionar K♥ → Combinar K♣ K♦ K♥\nColoque três cartas juntas como uma mistura. As cartas na mesa podem ser estendidas mais tarde.",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Jogador 1 · Selecionar 4♣ → Selecionar 4♣ → Selecionar 4♥ → Combinar 4♥ 4♣ 4♣\nFaça outra mistura da mão restante. Esvaziando a mão abre o acesso à reserva."
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Jogador 1 · Selecionar 4♣ → Selecionar 4♣ → Selecionar 4♥ → Combinar 4♥ 4♣ 4♣\nFaça outra mistura da mão restante. Esvaziando a mão abre o acesso à reserva.",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "Jogador 2 · Selecionar 2♥ → Descartar 2♥\nEsta jogada esvaziará a mão do vencedor. O jogador 2 vencerá."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
@@ -3459,7 +3465,8 @@
         "Score by laying groups and suited runs. A seven-card meld is a biriba.": "分数,通过布置组和合适的跑步。7张卡片是二头蛇",
         "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "玩家 1 · 从牌库摸牌\n利用这些股票来获取一张卡片,而留下丢弃堆。",
         "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "玩家 1 · 选择 K♣ → 选择 K♦ → 选择 K♥ → 组合 K♣ K♦ K♥\n将三张牌合在一起作为焊接。桌上的牌可以稍后展期。",
-        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "玩家 1 · 选择 4♣ → 选择 4♣ → 选择 4♥ → 组合 4♥ 4♣ 4♣\n左手再缝一个焊接。空手打开保留地的通道。"
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "玩家 1 · 选择 4♣ → 选择 4♣ → 选择 4♥ → 组合 4♥ 4♣ 4♣\n左手再缝一个焊接。空手打开保留地的通道。",
+        "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win.": "玩家 2 · 选择 2♥ → 弃掉 2♥\n这一步将让胜者出完手牌。 玩家2将获胜。"
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
@@ -3626,8 +3633,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Score by laying groups and suited runs. A seven-card meld is a biriba.",
-        "move": null
+        "text": "Score by laying groups and suited runs. A seven-card meld is a biriba."
       },
       {
         "text": "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.",
@@ -3654,6 +3660,454 @@
             2
           ]
         }
+      },
+      {
+        "move": {
+          "discard": 82
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            34,
+            13,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            83
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            26,
+            44,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            41
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 6
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 49
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 8
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            106
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 100
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 3
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 71
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 73
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 87
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 64
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 69
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 59
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 68
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            92
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 98
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 32
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            43
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 60
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 103
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 94
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 31
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 19
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 55
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 105
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 12
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            85,
+            91,
+            72
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 50
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 25
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 18
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 97
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 96
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 104
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            39,
+            79,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 78
+        },
+        "text": "Player 2 · Select 2♥ → Discard 2♥\nThis play will empty the winning hand. Player 2 will win."
       }
     ]
   }

@@ -4234,7 +4234,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Atrapar la última real del oponente o llegar a la ciudadela opuesta. Las diferentes piezas tienen diferentes patrones de movimiento.",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Jugador 1 · Seleccionar Peón de Sah en f3 → Mover a f4\nAvancen el Shah empeñando un cuadrado. Los Peones necesitan un camino claro a sus filas de ascenso.",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Jugador 2 · Seleccionar Peón de Sah en f8 → Mover a f7\nEl peón contrario Shah también avanza, disputando el mismo archivo.",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Jugador 1 · Seleccionar Peón de Sah en f4 → Mover a f5\nAvance de nuevo. El camino de avance de un peón y sus opciones de captura diagonal son diferentes."
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Jugador 1 · Seleccionar Peón de Sah en f4 → Mover a f5\nAvance de nuevo. El camino de avance de un peón y sus opciones de captura diagonal son diferentes.",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "Jugador 1\nCon esta jugada se llegará a 80 movimientos tranquilos y se aplicará la regla de tablas. La partida terminará en empate."
       },
       "client_strings": {
         "title": "Ajedrez de Tamerlán",
@@ -4310,7 +4311,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Fallen Sie die letzten königlichen oder erreichen Sie die gegnerische Zitadelle. Die verschiedenen Stücke haben unterschiedliche Bewegungsmuster.",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Spieler 1 · Schah-Bauer auf f3 auswählen → Nach f4 ziehen\nVorrücken der Schah-Pfand ein Quadrat. Bauern brauchen einen klaren Weg zu ihrer Beförderung Reihen.",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Spieler 2 · Schah-Bauer auf f8 auswählen → Nach f7 ziehen\nDer gegnerische Schah-Pfand bewegt sich auch vorwärts und bestreitet dieselbe Akte.",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Spieler 1 · Schah-Bauer auf f4 auswählen → Nach f5 ziehen\nWieder vorrücken. Der Weg eines Bauern und seine diagonalen Aufnahmeoptionen sind unterschiedlich."
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Spieler 1 · Schah-Bauer auf f4 auswählen → Nach f5 ziehen\nWieder vorrücken. Der Weg eines Bauern und seine diagonalen Aufnahmeoptionen sind unterschiedlich.",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "Spieler 1\nMit diesem Zug sind 80 ruhige Züge erreicht. Damit greift die Remisregel. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "title": "Tamerlan-Schach",
@@ -4386,7 +4388,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Tracez le dernier royal de l'adversaire ou atteignez la citadelle adverse. Les différentes pièces ont des motifs de mouvement différents.",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Joueur 1 · Sélectionner Pion de Shah en f3 → Aller en f4\nAvancez le pion Shah sur une place. Les pions ont besoin d'un chemin clair vers leurs rangs de promotion.",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Joueur 2 · Sélectionner Pion de Shah en f8 → Aller en f7\nLe pion Shah adverse avance également, contestant le même dossier.",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Joueur 1 · Sélectionner Pion de Shah en f4 → Aller en f5\nAvancez encore. Le chemin d'un pion vers l'avant et ses options de capture diagonale sont différents."
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Joueur 1 · Sélectionner Pion de Shah en f4 → Aller en f5\nAvancez encore. Le chemin d'un pion vers l'avant et ses options de capture diagonale sont différents.",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "Joueur 1\nCe coup portera le compteur à 80 coups calmes, déclenchant la règle de partie nulle. La partie se terminera par un match nul."
       },
       "client_strings": {
         "title": "Échecs de Tamerlan",
@@ -4462,7 +4465,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Pressione a última real do oponente ou chegar à cidadela oposta. As diferentes peças têm diferentes padrões de movimento.",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Jogador 1 · Selecionar Peão de Xá em f3 → Mover para f4\nAvancem o peão Shah um quadrado. Peões precisam de um caminho claro para as suas fileiras de promoção.",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Jogador 2 · Selecionar Peão de Xá em f8 → Mover para f7\nO peão Shah também se move para a frente, contestando o mesmo arquivo.",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Jogador 1 · Selecionar Peão de Xá em f4 → Mover para f5\nAvance novamente. O caminho de um peão para a frente e as suas opções de captura diagonal são diferentes."
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Jogador 1 · Selecionar Peão de Xá em f4 → Mover para f5\nAvance novamente. O caminho de um peão para a frente e as suas opções de captura diagonal são diferentes.",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "Jogador 1\nCom esta jogada serão atingidos 80 lances tranquilos, acionando a regra de empate. A partida terminará empatada."
       },
       "client_strings": {
         "title": "Xadrez de Tamerlão",
@@ -4538,7 +4542,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "强奸对手的最后一位皇室 或到达对立城堡不同的碎片有不同的运动模式。",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "玩家 1 · 选择 f3 上的王兵 → 走到f4\n推进沙阿当兵的一广场养牛人需要一条通往晋升队伍的明确道路。",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "玩家 2 · 选择 f8 上的王兵 → 走到f7\n对方沙阿当子也向前推进 质疑同一案卷",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "玩家 1 · 选择 f4 上的王兵 → 走到f5\n重提。当铺的前进路径和对角捕捉选项是不同的。"
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "玩家 1 · 选择 f4 上的王兵 → 走到f5\n重提。当铺的前进路径和对角捕捉选项是不同的。",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "玩家 1\n这一步将使平静着法累计到80步，触发和棋规则。 这局将以平局结束。"
       },
       "client_strings": {
         "title": "帖木儿象棋",
@@ -4614,7 +4619,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "विरोधी के अंतिम रॉयल को पकड़ो या विपरीत सिटाडेल तक पहुंचें। विभिन्न टुकड़ों में अलग-अलग आंदोलन पैटर्न होते हैं।",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "खिलाड़ी 1 · f3 पर शाह का प्यादा चुनें → f4 पर चलें\nशह के सामने एक चौराहे का कवर किया गया है। Pawns को अपने प्रचार रैंकों के लिए एक स्पष्ट मार्ग की आवश्यकता है।",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "खिलाड़ी 2 · f8 पर शाह का प्यादा चुनें → f7 पर चलें\nविरोधी शह पाउंड भी आगे बढ़ता है, एक ही फ़ाइल का विरोध करता है।",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "खिलाड़ी 1 · f4 पर शाह का प्यादा चुनें → f5 पर चलें\nफिर से आगे बढ़ें। एक पाउंड के आगे का मार्ग और इसके डायगॉनिक पकड़ विकल्प अलग हैं।"
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "खिलाड़ी 1 · f4 पर शाह का प्यादा चुनें → f5 पर चलें\nफिर से आगे बढ़ें। एक पाउंड के आगे का मार्ग और इसके डायगॉनिक पकड़ विकल्प अलग हैं।",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "खिलाड़ी 1\nइस चाल से शांत चालों की गिनती 80 हो जाएगी और बराबरी का नियम लागू होगा। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "title": "तैमूर की शतरंज",
@@ -4690,7 +4696,8 @@
         "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "فخ آخر ملك الخصم أو الوصول إلى القلعة المعارضة. القطع المختلفة لها أنماط حركة مختلفة.",
         "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "اللاعب 1 · اختر بيدق الشاه على f3 → تحرك إلى f4\nتقدم الشاه بيدق مربع واحد. البيادق بحاجة إلى مسار واضح لرتب ترقيتهم.",
         "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "اللاعب 2 · اختر بيدق الشاه على f8 → تحرك إلى f7\nبيدق شاه الخصم يتحرك أيضا إلى الأمام، ويطعن في نفس الملف.",
-        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "اللاعب 1 · اختر بيدق الشاه على f4 → تحرك إلى f5\nتقدم مرة أخرى. مسار البيدق إلى الأمام وخيارات التقاط قطري مختلفة."
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "اللاعب 1 · اختر بيدق الشاه على f4 → تحرك إلى f5\nتقدم مرة أخرى. مسار البيدق إلى الأمام وخيارات التقاط قطري مختلفة.",
+        "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw.": "اللاعب 1\nستصل سلسلة النقلات الهادئة بهذه النقلة إلى 80، فتُطبَّق قاعدة التعادل. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "title": "شطرنج تيمورلنك",
@@ -4760,8 +4767,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.",
-        "move": null
+        "text": "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns."
       },
       {
         "text": "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.",
@@ -4786,6 +4792,833 @@
           "to": 60,
           "kind": "move"
         }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 39,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 70,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 49,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 84,
+          "to": 73,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 40,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 62,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 51,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 72,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 37,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 74,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 36,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 68,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 47,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 104,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 42,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 67,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 41,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 56,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 53,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 45,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 34,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 76,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 28,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 80,
+          "to": 69,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 16,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 81,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 69,
+          "to": 58,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 86,
+          "to": 75,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 15,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 93,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 64,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 66,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 43,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 55,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 82,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 15,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 81,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 5,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 94,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 104,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 7,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 82,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 15,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 5,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 93,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 82,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 29,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 84,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 105,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 103,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 94,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 4,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 106,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 107,
+          "to": 73,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 81,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 103,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 89,
+          "to": 80,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 106,
+          "to": 94,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 4,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 105,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 5,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 80,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 94,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 17,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 15,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 81,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 5,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 103,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 15,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 82,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 27,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 85,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 28,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 104,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 40,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 105,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 26,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 103,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 104,
+          "kind": "move"
+        },
+        "text": "Player 1\nThis move will bring the count to 80 quiet moves, triggering the draw rule. The game will end in a draw."
       }
     ]
   }

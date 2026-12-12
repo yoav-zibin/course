@@ -2377,7 +2377,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "تُوزَّع عليك وعلى خصمك ثلاث ورقات لكل منكما. يتصرف اللاعب الأول أولًا: تابع لتبقى في اليد، أو انسحب لتسليم الرهان إلى خصمك.",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "اربح الوعاء بيد أقوى من ثلاث أوراق أو عندما يطوي الخصم.",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "اللاعب 1 · متابعة\nدعوة للبقاء في اليد. الطي سوف يتنازل عن الوعاء على الفور.",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "اللاعب 2 · متابعة\nيتصل اللاعب الآخر أيضًا ، لذلك تتم مقارنة الأيدي. مزيج أقوى من ثلاث بطاقات يأخذ وعاء."
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "اللاعب 2 · متابعة\nجارِ الرهان لكشف اليدين. سيتغلب زوج الآس لدى اللاعب 1 على يد اللاعب 2 التي يتصدرها الملك. سيفوز اللاعب 1."
       },
       "client_strings": {
         "call_button": "متابعة",
@@ -2423,7 +2423,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Sie und Ihr Gegner erhalten je drei Karten. Der erste Spieler handelt zuerst: Gehen Sie mit, um in der Hand zu bleiben, oder passen Sie, um den Pot Ihrem Gegner zu überlassen.",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "Gewinnen Sie den Pot mit der stärkeren Drei-Karten-Hand oder wenn der Gegner faltet.",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Spieler 1 · Mitgehen\nRufen Sie an, um in der Hand zu bleiben. Falten würde den Topf sofort zugestehen.",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Spieler 2 · Mitgehen\nDer andere Spieler ruft auch an, so dass die Hände verglichen werden. Die stärkere Drei-Karten-Kombination nimmt den Pot."
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "Spieler 2 · Mitgehen\nGehe mit, um beide Hände aufzudecken. Das Asspaar von Spieler 1 wird die Hand von Spieler 2 mit König als höchster Karte schlagen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "call_button": "Mitgehen",
@@ -2469,7 +2469,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "A ti y a tu oponente os reparten tres cartas a cada uno. El primer jugador actúa primero: iguala para quedarte en la mano, o retírate para entregar el bote a tu oponente.",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "Ganar el bote con la mano más fuerte de tres cartas o cuando el oponente se pliega.",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Jugador 1 · Igualar\nLlamar para permanecer en la mano. Doblando se concedería el bote inmediatamente.",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Jugador 2 · Igualar\nEl otro jugador también llama, por lo que las manos se comparan. La combinación de tres cartas más fuerte toma el bote."
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "Jugador 2 · Igualar\nIguala para mostrar ambas manos. La pareja de ases del jugador 1 vencerá a la mano con rey alto del jugador 2. Ganará el jugador 1."
       },
       "client_strings": {
         "call_button": "Igualar",
@@ -2515,7 +2515,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Vous et votre adversaire recevez chacun trois cartes. Le premier joueur agit en premier : suivez pour rester dans la main, ou couchez-vous pour remettre le pot à votre adversaire.",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "Gagnez le pot avec la main plus forte à trois cartes ou lorsque l'adversaire se replie.",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Joueur 1 · Suivre\nAppel à rester dans la main. Pliage concéderait le pot immédiatement.",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Joueur 2 · Suivre\nL'autre joueur appelle aussi, donc les mains sont comparées. La combinaison plus forte de trois cartes prend le pot."
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "Joueur 2 · Suivre\nSuivez pour révéler les deux mains. La paire d’as du joueur 1 battra le roi haut du joueur 2. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "call_button": "Suivre",
@@ -2561,7 +2561,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "आपको और आपके प्रतिद्वंद्वी को तीन-तीन पत्ते दिए जाते हैं। पहला खिलाड़ी पहले कार्य करता है: हाथ में बने रहने के लिए कॉल करें, या पॉट प्रतिद्वंद्वी को सौंपने के लिए फ़ोल्ड करें।",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "कटोरे को मजबूत तीन-कार्ड हाथ से जीतें या जब विरोधी फ्लैट करता है।",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "खिलाड़ी 1 · कॉल\nहाथ में रहने के लिए बुलाओ। फ्लिंग तुरंत कटोरे को सौंप देगी।",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "खिलाड़ी 2 · कॉल\nदूसरे खिलाड़ी भी कॉल करता है, इसलिए हाथों की तुलना की जाती है। मजबूत तीन-कार्ड संयोजन कटोरे लेता है।"
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "खिलाड़ी 2 · कॉल\nकॉल करने पर दोनों हाथ खुलेंगे। खिलाड़ी 1 के दो इक्के खिलाड़ी 2 के राजा-ऊँचे हाथ को हरा देंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "call_button": "कॉल",
@@ -2607,7 +2607,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Você e seu oponente recebem três cartas cada um. O primeiro jogador age primeiro: pague para ficar na mão, ou desista para entregar o pote ao oponente.",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "Ganhe o pote com a mão mais forte de três cartas ou quando o adversário dobra.",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Jogador 1 · Pagar\nChame para ficar na mão. Dobrar iria conceder o pote imediatamente.",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Jogador 2 · Pagar\nO outro jogador também chama, então as mãos são comparadas. A combinação de três cartas mais forte leva o pote."
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "Jogador 2 · Pagar\nIguale para revelar as duas mãos. O par de ases do jogador 1 baterá o rei alto do jogador 2. O jogador 1 vencerá."
       },
       "client_strings": {
         "call_button": "Pagar",
@@ -2653,7 +2653,7 @@
         "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "你和对手各发三张牌。第一位玩家先行动：跟注以留在牌局中，或弃牌把奖池交给对手。",
         "Win the pot with the stronger three-card hand or when the opponent folds.": "用更强的三张牌手赢得球场 或者当对手折叠时",
         "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "玩家 1 · 跟注\n打电话叫人留在手边折价会立刻让出锅",
-        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "玩家 2 · 跟注\n其它玩家也打电话来, 手会比较。 更强的三张牌组合会把锅拿走 。"
+        "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win.": "玩家 2 · 跟注\n跟注后双方摊牌。玩家1的一对A将胜过玩家2以K为最大牌的散牌。 玩家1将获胜。"
       },
       "client_strings": {
         "call_button": "跟注",
@@ -2787,8 +2787,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Win the pot with the stronger three-card hand or when the opponent folds.",
-        "move": null
+        "text": "Win the pot with the stronger three-card hand or when the opponent folds."
       },
       {
         "text": "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.",
@@ -2797,10 +2796,10 @@
         }
       },
       {
-        "text": "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.",
         "move": {
           "action": "call"
-        }
+        },
+        "text": "Player 2 · Call\nCall to reveal both hands. Player 1’s pair of aces will beat Player 2’s king-high hand. Player 1 will win."
       }
     ]
   }

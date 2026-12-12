@@ -2370,7 +2370,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "حافظ على البغل ثابت أثناء تحميل العتاد. اللاعب الذي يجعل باك يخسر.",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "اللاعب 1 · 3\nتحميل أول قطعة من العتاد. يحمل البغل ، تاركاً اللاعب التالي خيارًا أكثر خطورة.",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "اللاعب 2 · 4\nالقطعة التالية تجعل البغل يربح. اللاعب الذي أضافها يفقد هذا المثال."
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "اللاعب 2\nحمّل قطعة أخرى. سيبقى البغل هادئًا، لكن إحدى القطع المتبقية قد تجعله يرفس.",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "اللاعب 1 · 4\nسيرفس البغل بسبب الحمل الإضافي، فيخسر من حمّله. سيفوز اللاعب 2."
       },
       "client_strings": {
         "bucking_piece": "القطعة التي تجعله يرفس",
@@ -2408,7 +2409,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "Halten Sie das Maultier beim Laden der Ausrüstung. Der Spieler, der es macht Buck verliert.",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "Spieler 1 · 3\nLaden Sie das erste Stück Gang. Das Maultier hält, so dass der nächste Spieler eine riskantere Wahl.",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "Spieler 2 · 4\nDas nächste Stück macht den Maultier-Buck. Der Spieler, der es hinzugefügt hat, verliert dieses Beispiel."
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "Spieler 2\nLade ein anderes Teil auf. Das Maultier bleibt ruhig, doch eines der übrigen Teile kann es noch ausschlagen lassen.",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "Spieler 1 · 4\nDas zusätzliche Gewicht wird das Maultier ausschlagen lassen. Wer es belädt, verliert. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "bucking_piece": "Auslösendes Teil",
@@ -2446,7 +2448,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "Mantenga la mula firme mientras carga el equipo. El jugador que hace que el dinero pierda.",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "Jugador 1 · 3\nCarga el primer pedazo de engranaje. La mula sostiene, dejando al siguiente jugador una opción más arriesgada.",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "Jugador 2 · 4\nLa siguiente pieza hace que la mula sea un buck. El jugador que la agregó pierde este ejemplo."
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "Jugador 2\nCarga otra pieza. La mula seguirá tranquila, pero una de las que quedan puede hacerla dar coces.",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "Jugador 1 · 4\nEl peso extra hará que la mula dé coces. Perderá quien la cargue. Ganará el jugador 2."
       },
       "client_strings": {
         "bucking_piece": "Pieza que hace cocear",
@@ -2484,7 +2487,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "Gardez la mule stable pendant le chargement. Le joueur qui la fait perdre perd.",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "Joueur 1 · 3\nChargez le premier morceau de vitesse. La mule tient, laissant au joueur suivant un choix plus risqué.",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "Joueur 2 · 4\nLa pièce suivante fait le dollar de mule. Le joueur qui l'a ajouté perd cet exemple."
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "Joueur 2\nChargez un autre objet. La mule restera calme, mais l’un des objets restants peut encore la faire ruer.",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "Joueur 1 · 4\nLe poids supplémentaire fera ruer la mule. La personne qui l’a chargée perdra. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "bucking_piece": "Pièce qui fait ruer",
@@ -2522,7 +2526,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "लोड करने के दौरान मल को स्थिर रखें। जिस खिलाड़ी ने इसे बनाया, वह हार गया।",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "खिलाड़ी 1 · 3\nपहला टुकड़ा गियर लोड करें। मलहम पकड़ता है, अगले खिलाड़ी को एक जोखिम भरा विकल्प छोड़ देता है।",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "खिलाड़ी 2 · 4\nअगला टुकड़ा म्यूले बैक बनाता है। जो खिलाड़ी इसे जोड़ता है वह इस उदाहरण को खो देता है।"
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "खिलाड़ी 2\nकोई दूसरा सामान लादें। खच्चर शांत रहेगा, लेकिन बचे हुए सामान में से एक उसे दुलत्ती मारने पर मजबूर करेगा।",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "खिलाड़ी 1 · 4\nअतिरिक्त वज़न से खच्चर दुलत्ती मारेगा। सामान रखने वाला खिलाड़ी हार जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "bucking_piece": "दुलत्ती वाला सामान",
@@ -2560,7 +2565,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "Mantenha a mula estável enquanto carrega o equipamento. O jogador que o faz ganhar perde.",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "Jogador 1 · 3\nCarregue a primeira peça de equipamento. A mula segura, deixando o próximo jogador uma escolha mais arriscada.",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "Jogador 2 · 4\nA peça seguinte faz o buck mula. O jogador que a acrescentou perde este exemplo."
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "Jogador 2\nCarregue outra peça. A mula continuará calma, mas uma das peças restantes ainda pode fazê-la dar um coice.",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "Jogador 1 · 4\nO peso extra fará a mula dar um coice. Quem colocar a carga perderá. O jogador 2 vencerá."
       },
       "client_strings": {
         "bucking_piece": "Peça que faz dar coices",
@@ -2598,7 +2604,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Keep the mule steady while loading gear. The player who makes it buck loses.": "在装货时保持骡子稳定输了的球员",
         "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.": "玩家 1 · 3\n装上第一件装备骡子坚持住 让下一个玩家选择更冒险",
-        "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.": "玩家 2 · 4\n下一块能制造一头骡子添加此选项的玩家将失去此示例 。"
+        "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck.": "玩家 2\n换一件装备放上去。骡子这次会保持平静，但剩下的装备中仍有一件会让它尥蹶子。",
+        "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win.": "玩家 1 · 4\n额外的重量将让骡子尥蹶子，放上这件行李的人会输。 玩家2将获胜。"
       },
       "client_strings": {
         "bucking_piece": "引发尥蹶子的装备",
@@ -2629,8 +2636,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Keep the mule steady while loading gear. The player who makes it buck loses.",
-        "move": null
+        "text": "Keep the mule steady while loading gear. The player who makes it buck loses."
       },
       {
         "text": "Player 1 · 3\nLoad the first piece of gear. The mule holds, leaving the next player a riskier choice.",
@@ -2639,10 +2645,16 @@
         }
       },
       {
-        "text": "Player 2 · 4\nThe next piece makes the mule buck. The player who added it loses this example.",
+        "move": {
+          "slot": 0
+        },
+        "text": "Player 2\nLoad a different piece of gear. The mule will stay calm, but one of the remaining pieces can still make it buck."
+      },
+      {
         "move": {
           "slot": 3
-        }
+        },
+        "text": "Player 1 · 4\nThe extra weight will make the mule buck. The player who loads it will lose. Player 2 will win."
       }
     ]
   }

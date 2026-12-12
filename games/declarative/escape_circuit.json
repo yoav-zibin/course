@@ -2014,7 +2014,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "Deslice los bloques para despejar una ruta para que su bloque de destino escape.",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "Jugador 1\nMueva la baldosa de bloqueo un cuadrado a un espacio abierto. No puede saltar sobre otro bloque.",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "Jugador 2\nEl oponente se enfrenta al mismo diseño y hace el mismo espacio en su propia bandeja.",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Jugador 1\nDeslice el siguiente obstáculo en el nuevo espacio. Planifique varias diapositivas delante para mantener el carril de salida despejado."
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Jugador 1\nDeslice el siguiente obstáculo en el nuevo espacio. Planifique varias diapositivas delante para mantener el carril de salida despejado.",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "Jugador 2\nEl segundo núcleo escapará en la misma ronda que el primero. La partida terminará en empate."
       },
       "client_strings": {
         "core": "Núcleo",
@@ -2052,7 +2053,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "Faites glisser les blocs pour dégager un itinéraire pour que votre bloc cible s'échappe.",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "Joueur 1\nDéplacez la tuile de blocage un carré dans un espace ouvert. Il ne peut pas sauter sur un autre bloc.",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "Joueur 2\nL'adversaire fait face au même plan et fait la même clairance sur son propre plateau.",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Joueur 1\nFaites glisser le prochain obstacle dans le nouvel espace. Planifiez plusieurs diapositives en avant pour garder la voie de sortie dégagée."
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Joueur 1\nFaites glisser le prochain obstacle dans le nouvel espace. Planifiez plusieurs diapositives en avant pour garder la voie de sortie dégagée.",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "Joueur 2\nLe second noyau s’échappera dans la même manche que le premier. La partie se terminera par un match nul."
       },
       "client_strings": {
         "core": "Noyau",
@@ -2090,7 +2092,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "Schieben Sie die Blöcke, um eine Route für Ihren Zielblock zu entkommen zu löschen.",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "Spieler 1\nVerschieben Sie die Sperrfliese ein Quadrat in einen offenen Raum. Sie kann nicht über einen anderen Block springen.",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "Spieler 2\nDer Gegner steht auf dem gleichen Grundriss und macht die gleiche Freiraum auf dem eigenen Tablett.",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Spieler 1\nSchieben Sie das nächste Hindernis in den neuen Raum. Planen Sie mehrere Dias vor, um die Ausfahrt Spur frei zu halten."
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Spieler 1\nSchieben Sie das nächste Hindernis in den neuen Raum. Planen Sie mehrere Dias vor, um die Ausfahrt Spur frei zu halten.",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "Spieler 2\nDer zweite Kern wird in derselben Runde entkommen wie der erste. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "core": "Kern",
@@ -2128,7 +2131,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "Deslize os blocos para limpar uma rota para o seu bloco alvo para escapar.",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "Jogador 1\nMova o bloco de um quadrado para um espaço aberto. Não pode saltar sobre outro bloco.",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "Jogador 2\nO oponente enfrenta o mesmo layout e faz a mesma autorização em sua própria bandeja.",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Jogador 1\nDeslize o próximo obstáculo para o novo espaço. Planeje vários deslizamentos à frente para manter a pista de saída livre."
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "Jogador 1\nDeslize o próximo obstáculo para o novo espaço. Planeje vários deslizamentos à frente para manter a pista de saída livre.",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "Jogador 2\nO segundo núcleo escapará na mesma rodada que o primeiro. A partida terminará empatada."
       },
       "client_strings": {
         "core": "Núcleo",
@@ -2166,7 +2170,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "滑动各个块来清除目标块逃跑的路线。",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "玩家 1\n将阻塞砖块中的一方块移动到一个空隙。 它不能跳过另一个街区 。",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "玩家 2\n对手面对同样的布局 并用自己的盘子 做同样的检查",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "玩家 1\n将下一个障碍滑入新空间。 计划前面的几张幻灯片, 以保持退出通道的清晰 。"
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "玩家 1\n将下一个障碍滑入新空间。 计划前面的几张幻灯片, 以保持退出通道的清晰 。",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "玩家 2\n第二块核心将与第一块在同一轮逃出。 这局将以平局结束。"
       },
       "client_strings": {
         "core": "核心",
@@ -2204,7 +2209,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "अपने लक्ष्य ब्लॉक से बचने के लिए एक मार्ग को साफ करने के लिए ब्लॉकों को स्लाइड करें।",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "खिलाड़ी 1\nब्लॉकिंग टाइल को एक वर्ग के लिए एक खुले स्थान में स्थानांतरित करें। वह किसी अन्य ब्लॉक से ऊपर नहीं जा सकता है।",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "खिलाड़ी 2\nविरोधी एक ही व्यवस्था का सामना करता है और अपने स्वयं के ट्रैक पर एक ही क्लीनर बनाता है।",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "खिलाड़ी 1\nअगले बाधा को नए स्थान में डाल दें। बाहर निकलने की लाइन को साफ रखने के लिए आगे कई स्लाइड्स तैयार करें।"
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "खिलाड़ी 1\nअगले बाधा को नए स्थान में डाल दें। बाहर निकलने की लाइन को साफ रखने के लिए आगे कई स्लाइड्स तैयार करें।",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "खिलाड़ी 2\nदूसरा कोर भी पहले वाले के साथ इसी दौर में निकल जाएगा। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "core": "कोर",
@@ -2242,7 +2248,8 @@
         "Slide the blocks to clear a route for your target block to escape.": "حرك الكتل لتمهيد الطريق لكتلة الهدف الخاص بك للهروب.",
         "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.": "اللاعب 1\nنقل البلاط حجب مربع واحد في مساحة مفتوحة. لا يمكن القفز فوق كتلة أخرى.",
         "Player 2\nThe opponent faces the same layout and makes the same clearance on their own tray.": "اللاعب 2\nالخصم يواجه نفس التصميم ويجعل نفس التخليص على الدرج الخاصة بهم.",
-        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "اللاعب 1\nانزلق العقبة التالية في الفضاء الجديد. خطط لعدة شرائح للأمام للحفاظ على ممر الخروج واضحًا."
+        "Player 1\nSlide the next obstacle into the new space. Plan several slides ahead to keep the exit lane clear.": "اللاعب 1\nانزلق العقبة التالية في الفضاء الجديد. خطط لعدة شرائح للأمام للحفاظ على ممر الخروج واضحًا.",
+        "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw.": "اللاعب 2\nسيخرج القلب الثاني في الجولة نفسها التي خرج فيها الأول. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "core": "القلب",
@@ -2274,8 +2281,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Slide the blocks to clear a route for your target block to escape.",
-        "move": null
+        "text": "Slide the blocks to clear a route for your target block to escape."
       },
       {
         "text": "Player 1\nMove the blocking tile one square into an open space. It cannot jump over another block.",
@@ -2297,6 +2303,217 @@
           "tile": 5,
           "to": 15
         }
+      },
+      {
+        "move": {
+          "tile": 5,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "tile": 0,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "tile": 0,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "tile": 7,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "tile": 7,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "tile": 7,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "tile": 7,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "tile": 2,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "tile": 2,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "tile": 1,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 1,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 3,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "tile": 3,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "tile": 5,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "tile": 5,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "tile": 7,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 7,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 2,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "tile": 2,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "tile": 4,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "tile": 4,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "tile": 9,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "tile": 9,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "tile": 6,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "tile": 6,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "tile": 0,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "tile": 0,
+          "to": 13
+        },
+        "text": "Player 2\nThe second core will escape in the same round as the first. The game will end in a draw."
       }
     ]
   }

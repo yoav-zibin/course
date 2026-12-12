@@ -4455,7 +4455,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "Superar a los demás o mantener la carta más alta cuando la baraja se agota para ganar la ronda.",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "Jugador 1 · 2 Sacerdote → Objetivo: jugador 2\nJuega al sacerdote para aprender la carta del oponente. Esa información privada puede guiar una suposición posterior.",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "Jugador 2 · 4 Doncella\nJuega a la Sierva para la protección. Otros jugadores no pueden apuntar a su propietario hasta su siguiente turno.",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Jugador 1 · 2 Sacerdote\nJuega a otro sacerdote. Con el oponente protegido, la oportunidad habitual de inspeccionar una mano es limitada."
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Jugador 1 · 2 Sacerdote\nJuega a otro sacerdote. Con el oponente protegido, la oportunidad habitual de inspeccionar una mano es limitada.",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "Jugador 2 · 5 Príncipe → Objetivo: jugador 1\nEl ganador conseguirá la ficha número 7 y alcanzará el objetivo de la partida. Ganará el jugador 2."
    },
    "client_strings": {
     "title": "Love Letter",
@@ -4508,7 +4509,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "Dépassez les autres ou tenez la carte la plus haute lorsque le jeu court pour gagner la ronde.",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "Joueur 1 · 2 Prêtre → Cible : joueur 2\nJouez au prêtre pour apprendre la carte de l'adversaire. Cette information privée peut guider une conjecture ultérieure.",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "Joueur 2 · 4 Servante\nJouer la Servante pour la protection. D'autres joueurs ne peuvent pas cibler son propriétaire jusqu'à leur prochain tour.",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Joueur 1 · 2 Prêtre\nJouer un autre prêtre. Avec l'adversaire protégé, la possibilité habituelle d'inspecter une main est limitée."
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Joueur 1 · 2 Prêtre\nJouer un autre prêtre. Avec l'adversaire protégé, la possibilité habituelle d'inspecter une main est limitée.",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "Joueur 2 · 5 Prince → Cible : joueur 1\nLe gagnant obtiendra son jeton numéro 7 et atteindra l’objectif de la partie. Le joueur 2 remportera la partie."
    },
    "client_strings": {
     "title": "Love Letter",
@@ -4561,7 +4563,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "Überdauert die anderen oder haltet die höchste Karte, wenn das Deck ausläuft, um die Runde zu gewinnen.",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "Spieler 1 · 2 Priester → Ziel: Spieler 2\nSpielen Sie den Priester, um die Karte des Gegners zu lernen. Diese privaten Informationen können eine spätere Vermutung leiten.",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "Spieler 2 · 4 Zofe\nSpielen Sie die Handmaid für Schutz. Andere Spieler können nicht auf ihren Besitzer bis zu ihrem nächsten Spielzug.",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Spieler 1 · 2 Priester\nSpielen Sie einen anderen Priester. Mit dem Gegner geschützt, ist die übliche Gelegenheit, eine Hand zu überprüfen begrenzt."
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Spieler 1 · 2 Priester\nSpielen Sie einen anderen Priester. Mit dem Gegner geschützt, ist die übliche Gelegenheit, eine Hand zu überprüfen begrenzt.",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "Spieler 2 · 5 Prinz → Ziel: Spieler 1\nDer Sieger wird den 7. Marker erhalten und damit das Spielziel erreichen. Spieler 2 wird gewinnen."
    },
    "client_strings": {
     "title": "Love Letter",
@@ -4614,7 +4617,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "Supere os outros ou mantenha a carta mais alta quando o baralho acaba para ganhar a rodada.",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "Jogador 1 · 2 Padre → Alvo: jogador 2\nJogue o Padre para aprender o cartão do adversário. Que informações privadas podem guiar um adivinhar mais tarde.",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "Jogador 2 · 4 Aia\nJogue a Serva de mão para proteção. Outros jogadores não podem apontar para o seu proprietário até a sua próxima volta.",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Jogador 1 · 2 Padre\nJogue outro padre. Com o oponente protegido, a oportunidade habitual de inspecionar uma mão é limitada."
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "Jogador 1 · 2 Padre\nJogue outro padre. Com o oponente protegido, a oportunidade habitual de inspecionar uma mão é limitada.",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "Jogador 2 · 5 Príncipe → Alvo: jogador 1\nO vencedor obterá sua ficha de número 7 e atingirá a meta da partida. O jogador 2 vencerá."
    },
    "client_strings": {
     "title": "Love Letter",
@@ -4667,7 +4671,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "向其他人走尽,或者当甲板跑出以赢得回合时,持有最高牌。",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "玩家 1 · 2 祭司 → 目标:玩家 2\n扮演神父来学习对手的名片。 私人信息可以指导以后的猜测。",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "玩家 2 · 4 侍女\n扮演保护的仆人其它玩家在下一回合之前无法瞄准其所有者 。",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "玩家 1 · 2 祭司\n玩另一个牧师。在对手得到保护的情况下,通常检查手的机会有限。"
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "玩家 1 · 2 祭司\n玩另一个牧师。在对手得到保护的情况下,通常检查手的机会有限。",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "玩家 2 · 5 王子 → 目标:玩家 1\n胜者将拿到第7枚标记，达到整场比赛的目标。 玩家2将获胜。"
    },
    "client_strings": {
     "title": "情书",
@@ -4720,7 +4725,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "दूसरों को बाहर निकालें या सबसे ऊंचा कार्ड रखें जब डेक रूट जीतने के लिए बाहर चला जाता है।",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "खिलाड़ी 1 · 2 पुजारी → लक्ष्य: खिलाड़ी 2\nविरोधी के कार्ड को सीखने के लिए पुजारी खेलते हैं। यह निजी जानकारी एक बाद की अनुमान के लिए मार्गदर्शन कर सकती है।",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "खिलाड़ी 2 · 4 दासी\nरक्षा के लिए हस्तमैथुन खेलते हैं। अन्य खिलाड़ी अपने मालिक को अगले दौर तक लक्षित नहीं कर सकते हैं।",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "खिलाड़ी 1 · 2 पुजारी\nएक और पुजारी खेलते हैं। प्रतिद्वंद्वी की रक्षा के साथ, एक हाथ की जांच करने का सामान्य अवसर सीमित है।"
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "खिलाड़ी 1 · 2 पुजारी\nएक और पुजारी खेलते हैं। प्रतिद्वंद्वी की रक्षा के साथ, एक हाथ की जांच करने का सामान्य अवसर सीमित है।",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "खिलाड़ी 2 · 5 राजकुमार → लक्ष्य: खिलाड़ी 1\nविजेता अपना टोकन संख्या 7 हासिल करके जीत का लक्ष्य पूरा करेगा। खिलाड़ी 2 जीतेगा।"
    },
    "client_strings": {
     "title": "Love Letter",
@@ -4773,7 +4779,8 @@
     "Outlast the others or hold the highest card when the deck runs out to win the round.": "تدوم أكثر من الآخرين أو تحمل أعلى بطاقة عندما ينفد سطح السفينة للفوز بالجولة.",
     "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.": "اللاعب 1 · 2 كاهن → الهدف: اللاعب 2\nالعب دور الكاهن لتعلم بطاقة الخصم. يمكن أن توجه هذه المعلومات الخاصة تخمينًا لاحقًا.",
     "Player 2 · 4 Handmaid\nPlay the Handmaid for protection. Other players cannot target its owner until their next turn.": "اللاعب 2 · 4 خادمة\nالعب دور الخادمة للحماية. لا يمكن للاعبين الآخرين استهداف مالكها حتى دورهم التالي.",
-    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "اللاعب 1 · 2 كاهن\nلعب كاهن آخر. مع حماية الخصم ، فإن الفرصة المعتادة لفحص اليد محدودة."
+    "Player 1 · 2 Priest\nPlay another Priest. With the opponent protected, the usual opportunity to inspect a hand is limited.": "اللاعب 1 · 2 كاهن\nلعب كاهن آخر. مع حماية الخصم ، فإن الفرصة المعتادة لفحص اليد محدودة.",
+    "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win.": "اللاعب 2 · 5 أمير → الهدف: اللاعب 1\nسيحصل الفائز على الرمز رقم 7 ليبلغ الهدف المطلوب. سيفوز اللاعب 2."
    },
    "client_strings": {
     "title": "رسالة حب",
@@ -4820,8 +4827,7 @@
  "walkthrough": {
   "steps": [
    {
-    "text": "Outlast the others or hold the highest card when the deck runs out to win the round.",
-    "move": null
+    "text": "Outlast the others or hold the highest card when the deck runs out to win the round."
    },
    {
     "text": "Player 1 · 2 Priest → Target Player 2\nPlay the Priest to learn the opponent's card. That private information can guide a later guess.",
@@ -4849,6 +4855,271 @@
      "target": null,
      "guess": null
     }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 7,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 3,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 4,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-2",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 4,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-2",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 4,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-2",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 4,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-2",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 4,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-2",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-1",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 4,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": null,
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 2,
+     "target": "walkthrough-player-2",
+     "guess": null
+    }
+   },
+   {
+    "move": {
+     "type": "play",
+     "card": 5,
+     "target": "walkthrough-player-1",
+     "guess": null
+    },
+    "text": "Player 2 · 5 Prince → Target Player 1\nThe winner will collect token number 7, reaching the match target. Player 2 will win."
    }
   ]
  }

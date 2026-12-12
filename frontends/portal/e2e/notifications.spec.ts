@@ -307,3 +307,35 @@ test('dismissing a floating chat alert preserves its badge and opening a new ale
   await expect(page).toHaveURL(new RegExp('#chat='+room+'$'));
   await expect(page.getByRole('heading',{name:'Ada',exact:true})).toBeVisible();
 });
+
+test('a foreground turn banner leaves the portrait board touch targets clear',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Turn alert recipient'));
+  const other=await createUser(request,uniqueName('Turn alert opponent'));
+  const game=await createGame(request,uniqueName('Portrait turn alert'));
+  const match=await createMatch(request,owner,game);
+  await acceptInvite(request,owner,other,match.id);
+  await move(request,other,match.id,0,0);
+  await loginAs(page,owner);
+  await page.setViewportSize({width:402,height:714});
+  const item={id:'portrait-turn',event:'turn',title:'Your turn',body:'Your opponent played.',
+    url:'/match/'+match.invite_code,created_at:new Date().toISOString(),read_at:null};
+  let items:typeof item[]=[];
+  await page.route('**/users/me/notifications?*',route=>route.fulfill({json:{items,next_cursor:null,unread_count:items.length}}));
+  const initial=page.waitForResponse(response=>response.url().includes('/users/me/notifications?'));
+  await page.goto('/portal#match='+match.id);
+  await initial;
+  const cell=page.getByRole('button',{name:'Cell 2',exact:true});
+  await expect(cell).toBeEnabled();
+  items=[item];
+  const banner=page.getByTestId('foreground-notification');
+  await expect(banner).toBeVisible({timeout:15000});
+  const board=page.getByTestId('game-stage');
+  await expect.poll(async()=>{
+    const boardBox=await board.boundingBox(),alertBox=await banner.boundingBox();
+    return !!boardBox&&!!alertBox&&boardBox.y+boardBox.height<=alertBox.y;
+  }).toBe(true);
+  await cell.click({trial:true});
+  await banner.getByRole('button',{name:'Dismiss',exact:true}).click();
+  await expect(banner).toHaveCount(0);
+  await expect(page.getByTestId('toolbar-notifications')).toContainText('Unread notifications: 1');
+});

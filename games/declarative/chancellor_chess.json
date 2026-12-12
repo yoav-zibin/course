@@ -2382,7 +2382,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "كش ملك الخصم. المستشار يجمع بين حركة الفارس والرخ.",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "اللاعب 1 · مستشار لدى الأبيض على f1 → انتقل إلى e3\nاقفز المستشار فوق خط البيدق إلى e3. لا حاجة إلى مسار واضح لهذه الخطوة على شكل فارس.",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "اللاعب 2 · بيدق لدى الأسود على a8 → انتقل إلى a6\nالأسود يتقدم في مربعين البيدق ، مدعيا الفضاء على الجناح.",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "اللاعب 1 · مستشار لدى الأبيض على e3 → انتقل إلى e4\nانزلق المستشار مباشرة إلى الملف الإلكتروني مثل الغراب. يمكن لقطعة واحدة استخدام أنماط الحركة على المنعطفات المختلفة."
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "اللاعب 1 · مستشار لدى الأبيض على e3 → انتقل إلى e4\nانزلق المستشار مباشرة إلى الملف الإلكتروني مثل الغراب. يمكن لقطعة واحدة استخدام أنماط الحركة على المنعطفات المختلفة.",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "اللاعب 1\nستتكرر الوضعية نفسها للمرة الثالثة بهذه النقلة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2421,7 +2422,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Schachmat der gegnerische König. Der Kanzler kombiniert die Bewegung eines Ritters und eines Hahns.",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Spieler 1 · Weiß · Kanzler auf f1 → Nach e3 ziehen\nÜber die Pfandlinie springen Sie den Kanzler zu e3. Für diesen ritterförmigen Zug ist kein klarer Weg erforderlich.",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Spieler 2 · Schwarz · Bauer auf a8 → Nach a6 ziehen\nSchwarz rückt die a-pawn zwei Quadrate, die Platz auf der Flanke.",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Spieler 1 · Weiß · Kanzler auf e3 → Nach e4 ziehen\nSchieben Sie den Kanzler wie ein Hahn die E-Datei gerade nach oben. Ein einzelnes Stück kann beide Bewegungsmuster auf verschiedenen Drehungen verwenden."
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Spieler 1 · Weiß · Kanzler auf e3 → Nach e4 ziehen\nSchieben Sie den Kanzler wie ein Hahn die E-Datei gerade nach oben. Ein einzelnes Stück kann beide Bewegungsmuster auf verschiedenen Drehungen verwenden.",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "Spieler 1\nNach diesem Zug wird dieselbe Stellung zum dritten Mal auftreten. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2460,7 +2462,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Jaque mate el rey contrario. El canciller combina el movimiento de un caballero y una torre.",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Jugador 1 · canciller de Blancas en f1 → Mover a e3\nSalta el canciller sobre la línea de peón a e3. No se necesita un camino claro para este movimiento en forma de caballero.",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Jugador 2 · peón de Negras en a8 → Mover a a6\nBlack avanza dos cuadras, reclamando espacio en el flanco.",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Jugador 1 · canciller de Blancas en e3 → Mover a e4\nDeslice el canciller hacia arriba del archivo electrónico como una torre. Una sola pieza puede utilizar ambos patrones de movimiento en diferentes giros."
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Jugador 1 · canciller de Blancas en e3 → Mover a e4\nDeslice el canciller hacia arriba del archivo electrónico como una torre. Una sola pieza puede utilizar ambos patrones de movimiento en diferentes giros.",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "Jugador 1\nEsta jugada repetirá una posición por tercera vez. La partida terminará en empate."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2499,7 +2502,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Vérifiez le roi adverse. Le chancelier combine le mouvement d'un chevalier et d'un rook.",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Joueur 1 · chancelier des Blancs en f1 → Déplacer en e3\nSautez le chancelier sur la ligne de pion à e3. Aucun chemin clair n'est nécessaire pour ce mouvement en forme de chevalier.",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Joueur 2 · pion des Noirs en a8 → Déplacer en a6\nLe noir avance le pion a deux carrés, revendiquant de l'espace sur le flanc.",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Joueur 1 · chancelier des Blancs en e3 → Déplacer en e4\nFaites glisser le chancelier droit vers le haut du fichier électronique comme un rook. Une seule pièce peut utiliser les deux motifs de mouvement sur différents tours."
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Joueur 1 · chancelier des Blancs en e3 → Déplacer en e4\nFaites glisser le chancelier droit vers le haut du fichier électronique comme un rook. Une seule pièce peut utiliser les deux motifs de mouvement sur différents tours.",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "Joueur 1\nCe coup fera apparaître la même position pour la troisième fois. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2538,7 +2542,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "विपरीत राजा की जांच करें। कैंसर एक नायक और एक रॉक के आंदोलन को जोड़ता है।",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "खिलाड़ी 1 · f1 पर सफ़ेद पक्ष का चांसलर → e3 पर चलें\nचैनल को ई 3 पर पवन लाइन से ऊपर ले जाओ। इस चट्टान-आकार के आंदोलन के लिए कोई स्पष्ट मार्ग आवश्यक नहीं है।",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "खिलाड़ी 2 · a8 पर काला पक्ष का प्यादा → a6 पर चलें\nकाले दो वर्गों को आगे बढ़ाता है, जो फ्लैंड पर स्थान की मांग करता है।",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "खिलाड़ी 1 · e3 पर सफ़ेद पक्ष का चांसलर → e4 पर चलें\nचैनल को सीधे ई-फ़ाइल को एक पत्थर की तरह खींचें। एक टुकड़ा विभिन्न मोड़ों पर दोनों आंदोलन पैटर्न का उपयोग कर सकता है।"
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "खिलाड़ी 1 · e3 पर सफ़ेद पक्ष का चांसलर → e4 पर चलें\nचैनल को सीधे ई-फ़ाइल को एक पत्थर की तरह खींचें। एक टुकड़ा विभिन्न मोड़ों पर दोनों आंदोलन पैटर्न का उपयोग कर सकता है।",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "खिलाड़ी 1\nइस चाल से वही स्थिति तीसरी बार बनेगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2577,7 +2582,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Checkmate o rei oposto. O chanceler combina o movimento de um cavaleiro e uma torre.",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Jogador 1 · chanceler das Brancas em f1 → Mover para e3\nSalte o chanceler sobre a linha de penhora para e3. Não é necessário caminho claro para este movimento em forma de cavaleiro.",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Jogador 2 · peão das Pretas em a8 → Mover para a6\nPreto avança os dois quadrados do a-pawn, reivindicando espaço no flanco.",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Jogador 1 · chanceler das Brancas em e3 → Mover para e4\nDeslize o chanceler para cima do arquivo eletrônico como uma torre. Uma única peça pode usar ambos os padrões de movimento em diferentes voltas."
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Jogador 1 · chanceler das Brancas em e3 → Mover para e4\nDeslize o chanceler para cima do arquivo eletrônico como uma torre. Uma única peça pode usar ambos os padrões de movimento em diferentes voltas.",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "Jogador 1\nEsta jogada repetirá uma posição pela terceira vez. A partida terminará empatada."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2616,7 +2622,8 @@
         "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "将对立的国王交还议长把骑士和骑士的动作 结合起来",
         "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "玩家 1 · 白方宰相位于f1 → 移到 e3\n跳过当铺的议长跳到 e3 。 不需要明确的路径来进行这个骑士形的动作 。",
         "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "玩家 2 · 黑方兵位于a8 → 移到 a6\n黑色推进了两片角的一只大awn 并占据了侧翼的空间",
-        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "玩家 1 · 白方宰相位于e3 → 移到 e4\n将议长像车一样直接从电子文件上滑动。 一块可以使用两种运动模式, 在不同方向上 。"
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "玩家 1 · 白方宰相位于e3 → 移到 e4\n将议长像车一样直接从电子文件上滑动。 一块可以使用两种运动模式, 在不同方向上 。",
+        "Player 1\nThis move will repeat a position for the third time. The game will end in a draw.": "玩家 1\n这一步将让同一局面第三次出现。 这局将以平局结束。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2650,8 +2657,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.",
-        "move": null
+        "text": "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook."
       },
       {
         "text": "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.",
@@ -2676,6 +2682,119 @@
           "to": 49,
           "promote": 0
         }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 30,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 18,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 22,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": 0
+        },
+        "text": "Player 1\nThis move will repeat a position for the third time. The game will end in a draw."
       }
     ]
   }

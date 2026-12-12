@@ -3348,7 +3348,8 @@
         "Be the last player standing.": "كن آخر لاعب باقٍ.",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "اللاعب 1 · العب 2 من الديناري. يؤدي الماس الصغيرة لبدء خدعة دون استخدام بطاقة قوية. أخذ واحد على الأقل خدعة الأمور لأن لاعب مع لا شيء يمكن القضاء عليها. الأكلة 1.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "اللاعب 2 · العب 5 من الديناري. اتبع الماس مع بطاقة أعلى. الفوز يعطي هذا اللاعب الرصاص ويضمن خدعة نحو البقاء على قيد الحياة. الأكلة الأخيرة · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "اللاعب 2 · العب 3 من السباتي. الفائز بالجولة يبدأ التالية."
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "اللاعب 2 · العب 3 من السباتي. الفائز بالجولة يبدأ التالية.",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "لعب اثنين من الأندية لإغلاق خدعة. الخصم سوف تنتهي دون خدعة ويتم ضرب بها. لاعب 1 سيفوز."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -3403,7 +3404,8 @@
         "Be the last player standing.": "Bleibe als letzter Spieler übrig.",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "Spieler 1 · Karo 2 spielen. Führen Sie einen kleinen Diamanten, um den Stich zu starten, ohne eine starke Karte. Mindestens einen Stich zu nehmen, weil ein Spieler mit keinem kann beseitigt werden. Stich 1.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "Spieler 2 · Karo 5 spielen. Folgen Sie Diamanten mit einer höheren Karte. Gewinnen gibt diesem Spieler die Führung und sichert einen Trick zum Überleben. Letzter Stich · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Spieler 2 · Kreuz 3 spielen. Wer den Stich gewinnt, spielt zum nächsten aus."
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Spieler 2 · Kreuz 3 spielen. Wer den Stich gewinnt, spielt zum nächsten aus.",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "Spielen Sie die beiden Clubs, um den Stich zu schließen. Der Gegner wird ohne einen Stich beenden und ausgeschlagen werden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -3458,7 +3460,8 @@
         "Be the last player standing.": "Sé el último jugador en pie.",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "Jugador 1 · Jugar 2 de diamantes. Llevar un diamante pequeño para comenzar el truco sin usar una carta fuerte. Tomar al menos un truco importa porque un jugador sin ninguno puede ser eliminado. Baza 1.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "Jugador 2 · Jugar 5 de diamantes. Siga los diamantes con una carta más alta. Ganar le da a este jugador el liderazgo y asegura un truco hacia la supervivencia. Última baza · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Jugador 2 · Jugar 3 de tréboles. Quien gana la baza abre la siguiente."
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Jugador 2 · Jugar 3 de tréboles. Quien gana la baza abre la siguiente.",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "Juega el dos de los clubes para cerrar el truco. El oponente terminará sin un truco y será noqueado. Jugador 1 ganará."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -3513,7 +3516,8 @@
         "Be the last player standing.": "Soyez le dernier joueur en lice.",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "Joueur 1 · Jouer 2 de carreau. Menez un petit diamant pour commencer l'astuce sans utiliser une carte forte. Prendre au moins une astuce est important parce qu'un joueur sans aucun peut être éliminé. Pli 1.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "Joueur 2 · Jouer 5 de carreau. Suivez les diamants avec une carte plus haute. Gagner donne à ce joueur la tête et assure un tour vers la survie. Dernier pli · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Joueur 2 · Jouer 3 de trèfle. Le gagnant de la levée ouvre la suivante."
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Joueur 2 · Jouer 3 de trèfle. Le gagnant de la levée ouvre la suivante.",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "Jouez les deux clubs pour fermer le tour. L'adversaire finira sans un tour et sera frappé dehors. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -3568,7 +3572,8 @@
         "Be the last player standing.": "अंतिम बचे खिलाड़ी बनें।",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "खिलाड़ी 1 · ईंट का 2 खेलें. एक छोटे से हीरे को एक मज़बूत कार्ड के बिना धोखा शुरू करने के लिए ले जाएँ । चाल 1.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "खिलाड़ी 2 · ईंट का 5 खेलें. उच्च कार्ड के साथ ईंट का अनुसरण करें. Dolt इस खिलाड़ी को नेतृत्व और बचाव के लिए एक चाल देता है. पिछली चाल · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "खिलाड़ी 2 · चिड़ी का 3 खेलें. बाज़ी जीतने वाला अगली बाज़ी की शुरुआत करता है।"
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "खिलाड़ी 2 · चिड़ी का 3 खेलें. बाज़ी जीतने वाला अगली बाज़ी की शुरुआत करता है।",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "चाल बंद करने के लिए चिड़ी की दुक्की को खेले. विरोधी बिना चाल के खत्म हो जाएगा और बाहर फेंका जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -3623,7 +3628,8 @@
         "Be the last player standing.": "Seja o último jogador em pé.",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "Jogador 1 · Jogar 2 de ouros. Leve um pequeno diamante para começar o truque sem usar uma carta forte. Tomar pelo menos um truque importa porque um jogador com nenhum pode ser eliminado. Vaza 1.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "Jogador 2 · Jogar 5 de ouros. Siga diamantes com uma carta mais alta. Ganhar dá a este jogador a liderança e garante um truque para a sobrevivência. Última vaza · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Jogador 2 · Jogar 3 de paus. Quem vence a vaza abre a próxima."
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "Jogador 2 · Jogar 3 de paus. Quem vence a vaza abre a próxima.",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "Jogue os dois de clubes para fechar o truque. O adversário vai terminar sem um truque e ser nocauteado. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -3678,7 +3684,8 @@
         "Be the last player standing.": "成为最后留下的玩家。",
         "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.": "玩家 1 · 打出 方块 2. 引导小钻石在不使用硬卡的情况下开始戏法。 至少要花一个把戏, 因为没有玩家的玩家可以被消灭 。 第 1 墩.",
         "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.": "玩家 2 · 打出 方块 5. 以更高的卡跟随钻石。 胜利给予这个玩家领先, 并获得生存的诀窍 。 上一墩 · P2.",
-        "Player 2 · Play 3 of clubs. The trick winner leads next.": "玩家 2 · 打出 梅花 3. 赢墩者领出下一墩。"
+        "Player 2 · Play 3 of clubs. The trick winner leads next.": "玩家 2 · 打出 梅花 3. 赢墩者领出下一墩。",
+        "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win.": "玩梅花 2 来关闭戏法。 对手将完成没有戏法的游戏并被击倒。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -3727,22 +3734,243 @@
         "text": "Be the last player standing."
       },
       {
-        "text": "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1.",
         "move": {
           "card": "2D"
+        },
+        "text": "Player 1 · Play 2 of diamonds. Lead a small diamond to start the trick without using a strong card. Taking at least one trick matters because a player with none can be eliminated. Trick 1."
+      },
+      {
+        "move": {
+          "card": "5D"
+        },
+        "text": "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2."
+      },
+      {
+        "move": {
+          "card": "3C"
+        },
+        "text": "Player 2 · Play 3 of clubs. The trick winner leads next."
+      },
+      {
+        "move": {
+          "card": "2C"
         }
       },
       {
-        "text": "Player 2 · Play 5 of diamonds. Follow diamonds with a higher card. Winning gives this player the lead and secures a trick toward survival. Last trick · P2.",
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "trump": "H"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
         "move": {
           "card": "5D"
         }
       },
       {
-        "text": "Player 2 · Play 3 of clubs. The trick winner leads next.",
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
         "move": {
           "card": "3C"
         }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "trump": "D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "trump": "H"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        },
+        "text": "Play the two of clubs to close the trick. The opponent will finish without a trick and be knocked out. Player 1 will win."
       }
     ]
   }

@@ -1554,7 +1554,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "Recoger tarjetas de alto valor para su asociación. La última carta que coincida con el rango de led toma el truco.",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "Lidera un seis de picas. Su rango, el seis, es lo que los jugadores más tarde necesitan para igualar.",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "El segundo jugador juega un siete de corazones. Un nuevo traje no cambia el rango que puede tomar el truco.",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "El socio juega un seis de diamantes. Ese partido de rango toma la delantera a pesar de que el traje difiere."
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "El socio juega un seis de diamantes. Ese partido de rango toma la delantera a pesar de que el traje difiere.",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "Jugar A♦. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria compartida a P1, P3. Marcador final: 70 – 50."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1589,7 +1590,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "Recueillir des cartes de grande valeur pour votre partenariat. La dernière carte correspondant au rang led prend le tour.",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "Dirigez un six de piques. Son rang, le six, est ce que les joueurs plus tard doivent faire.",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "Le deuxième joueur joue un sept de cœurs. Un nouveau costume ne change pas le rang qui peut prendre le tour.",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "Le partenaire joue un six de diamants. Ce match de rang prend la tête même si le costume diffère."
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "Le partenaire joue un six de diamants. Ce match de rang prend la tête même si le costume diffère.",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "Jouer A♦. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera une victoire commune à P1, P3. Score final : 70 – 50."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1624,7 +1626,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "Sammeln Sie hochwertige Karten für Ihre Partnerschaft. Die letzte Karte, die dem led Rang entspricht, nimmt den Stich.",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "Führen Sie eine Pik-Sechs. Sein Rang, die sechs, ist, was spätere Spieler müssen passen.",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "Der zweite Spieler spielt eine Herz-Sieb. Ein neuer Anzug ändert nicht den Rang, der den Stich nehmen kann.",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "Der Partner spielt eine Karo-Sechs. Dieses Rang-Match nimmt die Führung, obwohl der Anzug sich unterscheidet."
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "Der Partner spielt eine Karo-Sechs. Dieses Rang-Match nimmt die Führung, obwohl der Anzug sich unterscheidet.",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "A♦ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnen P1, P3 gemeinsam. Endstand: 70 – 50."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1659,7 +1662,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "Recolha cartões de alto valor para a sua parceria. A última carta que corresponde à classificação led leva o truque.",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "Leve um seis de espadas. Sua classificação, o seis, é o que os jogadores mais tarde precisam para combinar.",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "O segundo jogador joga um sete de corações. Um novo fato não muda a classificação que pode levar o truque.",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "O parceiro joga seis de diamantes, e a classificação é a primeira, apesar de o fato diferir."
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "O parceiro joga seis de diamantes, e a classificação é a primeira, apesar de o fato diferir.",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "Jogar A♦. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória conjunta a P1, P3. Placar final: 70 – 50."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1694,7 +1698,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "收集高价值卡片作为您的合伙关系。 最后一个匹配领导级别卡片的游戏由它来进行 。",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "黑桃六 其排名,六,是后玩家需要匹配的",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "第二个玩家播放红桃 7。 新西装不会改变可以接受的级别 。",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "合伙人玩6块钻石,排行榜比赛领先,尽管西装不同"
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "合伙人玩6块钻石,排行榜比赛领先,尽管西装不同",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "打出 A♦. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P1, P3 共同获胜。 最终比分为 70 – 50。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1729,7 +1734,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "अपनी साझेदारी के लिए उच्च मूल्य के कार्ड एकत्रित करें. अंतिम कार्ड जो जोड़ता है वह चाल लेता है.",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "इसके छः खंड हैं, जिनमें से छः खिलाड़ी आगे चलकर मेल - जोल रखने की ज़रूरत है ।",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "द्वितीय खिलाड़ी एक लाल रंग का सात खेलता है. एक नया सूट उस रैंक को नहीं बदलता है जो चाल चला सकता है.",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "साथी एक छः हीरे का खेलता है. यह प्रतियोगिता ले जाता है हालांकि सूट अलग होता है."
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "साथी एक छः हीरे का खेलता है. यह प्रतियोगिता ले जाता है हालांकि सूट अलग होता है.",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "A♦ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P1, P3 साथ जीतेंगे। अंतिम स्कोर 70 – 50 होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1764,7 +1770,8 @@
         "Collect high-value cards for your partnership. The last card matching the led rank takes the trick.": "جمع بطاقات عالية القيمة لشراكتك. آخر بطاقة مطابقة لرتبة قيادة يأخذ خدعة.",
         "Lead a six of spades. Its rank, the six, is what later players need to match.": "يؤدي ستة من البستوني. رتبتها ، الستة ، هي ما يحتاجه اللاعبون اللاحقون للمباراة.",
         "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.": "اللاعب الثاني يلعب سبعة قلوب. بدلة جديدة لا تغير الرتبة التي يمكن أن تأخذ الخدعة.",
-        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "الشريك يلعب ستّة من الماس، تلك المباراة تأخذ الصدارة رغم اختلاف البدلة"
+        "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.": "الشريك يلعب ستّة من الماس، تلك المباراة تأخذ الصدارة رغم اختلاف البدلة",
+        "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50.": "العب A♦. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة P1, P3 فوزاً مشتركاً. النتيجة النهائية: 70 – 50."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1797,22 +1804,268 @@
         "text": "Collect high-value cards for your partnership. The last card matching the led rank takes the trick."
       },
       {
-        "text": "Lead a six of spades. Its rank, the six, is what later players need to match.",
         "move": {
           "card": 43
-        }
+        },
+        "text": "Lead a six of spades. Its rank, the six, is what later players need to match."
       },
       {
-        "text": "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick.",
         "move": {
           "card": 31
+        },
+        "text": "The second player plays a seven of hearts. A new suit does not change the rank that can take the trick."
+      },
+      {
+        "move": {
+          "card": 17
+        },
+        "text": "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs."
+      },
+      {
+        "move": {
+          "card": 32
         }
       },
       {
-        "text": "The partner plays a six of diamonds. That rank match takes the lead even though the suit differs.",
         "move": {
-          "card": 17
+          "card": 18
         }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        },
+        "text": "Play A♦. This card will complete the final trick and settle the scores. This move will secure a shared victory for P1, P3. Final score: 70 – 50."
       }
     ]
   }

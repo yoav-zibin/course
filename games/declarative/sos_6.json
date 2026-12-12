@@ -18,7 +18,8 @@
         "The highest score wins.": "يفوز صاحب أعلى نتيجة.",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "اللاعب 1 · ضع S في الصف 4، العمود 4. وضع S لإنشاء نهاية محتملة واحدة من SOS في المستقبل. لا يسجل حتى يظهر النمط الكامل.",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "اللاعب 2 · ضع S في الصف 2، العمود 4. S آخر يعطي كلا اللاعبين مجموعات جديدة للبحث عنها. يمكن لـ O بين علامتي S مصطفتين بشكل مناسب إكمال الكلمة.",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "اللاعب 1 · اختر O → ضع O في الصف 3، العمود 4. تحصل على نقطة عن كل تسلسل جديد S–O–S في ثلاثة مربعات متتالية أفقيًا أو عموديًا أو قطريًا. النتيجة 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "اللاعب 1 · اختر O → ضع O في الصف 3، العمود 4. تحصل على نقطة عن كل تسلسل جديد S–O–S في ثلاثة مربعات متتالية أفقيًا أو عموديًا أو قطريًا. النتيجة 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "اكتب S في الفراغ الأخير. عد جميع التسلسلات المكتملة سيترك الدرجات عند عشرة و 14. سيفوز اللاعب 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -55,7 +56,8 @@
         "The highest score wins.": "Die höchste Punktzahl gewinnt.",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Spieler 1 · Setze S in Zeile 4, Spalte 4. Platzieren Sie ein S, um ein mögliches Ende eines zukünftigen SOS zu erstellen. Es punktet nicht, bis das volle Muster erscheint.",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Spieler 2 · Setze S in Zeile 2, Spalte 4. Ein weiteres S gibt beiden Spielern neue Kombinationen zu suchen. Ein O zwischen zwei entsprechend ausgerichteten S-Marken kann das Wort vervollständigen.",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Spieler 1 · O wählen → Setze O in Zeile 3, Spalte 4. Jedes neue S–O–S auf drei aufeinanderfolgenden Feldern waagerecht, senkrecht oder diagonal zählt einen Punkt. Punktestand 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Spieler 1 · O wählen → Setze O in Zeile 3, Spalte 4. Jedes neue S–O–S auf drei aufeinanderfolgenden Feldern waagerecht, senkrecht oder diagonal zählt einen Punkt. Punktestand 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "Schreiben Sie S in der letzten Leere. Zählen alle abgeschlossenen Sequenzen verlassen die Partituren auf zehn und 14. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -92,7 +94,8 @@
         "The highest score wins.": "Gana la puntuación más alta.",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Jugador 1 · Pon S en la fila 4, columna 4. Colocar una S para crear un posible final de un futuro SOS. No se anotará hasta que aparezca el patrón completo.",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Jugador 2 · Pon S en la fila 2, columna 4. Otro S da a ambos jugadores nuevas combinaciones para buscar. Un O entre dos marcas S alineadas adecuadamente puede completar la palabra.",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Jugador 1 · Elige O → Pon O en la fila 3, columna 4. Gana un punto por cada nuevo S–O–S en tres casillas consecutivas en horizontal, vertical o diagonal. Puntuación 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Jugador 1 · Elige O → Pon O en la fila 3, columna 4. Gana un punto por cada nuevo S–O–S en tres casillas consecutivas en horizontal, vertical o diagonal. Puntuación 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "Escribir S en el último espacio en blanco. Contando todas las secuencias completadas dejará los resultados a diez y 14. Jugador 2 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -129,7 +132,8 @@
         "The highest score wins.": "Le meilleur score gagne.",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Joueur 1 · Placez S à la ligne 4, colonne 4. Placez un S pour créer une fin possible d'un futur SOS. Il ne marque pas avant que le motif complet n'apparaisse.",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Joueur 2 · Placez S à la ligne 2, colonne 4. Un autre S donne aux deux joueurs de nouvelles combinaisons à rechercher. Un O entre deux marques S correctement alignées peut compléter le mot.",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Joueur 1 · Choisir O → Placez O à la ligne 3, colonne 4. Marquez un point pour chaque nouveau S–O–S sur trois cases consécutives, horizontalement, verticalement ou en diagonale. Score 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Joueur 1 · Choisir O → Placez O à la ligne 3, colonne 4. Marquez un point pour chaque nouveau S–O–S sur trois cases consécutives, horizontalement, verticalement ou en diagonale. Score 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "Écrire S dans le dernier blanc. Compter toutes les séquences terminées laissera les scores à dix et 14. Le joueur 2 gagnera."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -166,7 +170,8 @@
         "The highest score wins.": "सबसे अधिक अंक वाला जीतता है।",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "खिलाड़ी 1 · पंक्ति 4, स्तंभ 4 में S रखें. भविष्य में होनेवाले सोएस का एक संभावित अंत बनाने के लिए एक S रखें. यह स्कोर तब तक नहीं दिखाता जब तक पूरा पैटर्न प्रकट नहीं होता.",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "खिलाड़ी 2 · पंक्ति 2, स्तंभ 4 में S रखें. एक और एस दोनों खिलाड़ियों को नए खिलाड़ियों की तलाश करने के लिए देता है ।",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "खिलाड़ी 1 · O चुनें → पंक्ति 3, स्तंभ 4 में O रखें. क्षैतिज, लंबवत या तिरछी दिशा में लगातार तीन खानों में बनने वाले हर नए S–O–S के लिए एक अंक मिलता है। स्कोर 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "खिलाड़ी 1 · O चुनें → पंक्ति 3, स्तंभ 4 में O रखें. क्षैतिज, लंबवत या तिरछी दिशा में लगातार तीन खानों में बनने वाले हर नए S–O–S के लिए एक अंक मिलता है। स्कोर 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "अंतिम खाली खाली में लिखें. सभी पूर्ण अनुक्रमों को गिनती दस और १४ खिलाड़ी जीतेंगे."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -203,7 +208,8 @@
         "The highest score wins.": "Vence quem mais pontuar.",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Jogador 1 · Ponha S na linha 4, coluna 4. Coloque um S para criar um possível fim de um SOS futuro. Ele não marca até que o padrão completo apareça.",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Jogador 2 · Ponha S na linha 2, coluna 4. Outro S dá a ambos os jogadores novas combinações para procurar. Um O entre duas marcas S adequadamente alinhadas pode completar a palavra.",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Jogador 1 · Escolher O → Ponha O na linha 3, coluna 4. Ganhe um ponto por cada novo S–O–S em três casas consecutivas na horizontal, na vertical ou na diagonal. Pontuação 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Jogador 1 · Escolher O → Ponha O na linha 3, coluna 4. Ganhe um ponto por cada novo S–O–S em três casas consecutivas na horizontal, na vertical ou na diagonal. Pontuação 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "Escreva S no último branco. A contagem de todas as sequências completadas deixará os pontos em dez e 14. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -240,7 +246,8 @@
         "The highest score wins.": "得分最高者获胜。",
         "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "玩家 1 · 在第 4 行第 4 列放置 S. 将 S 移动到未来SOS 可能结束的地方。在出现完整模式之前,它不会得分。",
         "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "玩家 2 · 在第 2 行第 4 列放置 S. 另外一个 S 给两个玩家提供新的组合。 两个对齐的 S 标记之间的 O 能够完成该词 。",
-        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "玩家 1 · 选择 O → 在第 3 行第 4 列放置 O. 在 6×6 棋盘的任意空格填入 S 或 O。每次在横、竖或斜向连续三格中拼出新的 S–O–S，得一分。一步可得多分。得分后，只要棋盘未满就再走一步；未得分则轮到对方。棋盘填满后，分数较高者获胜，同分则平局。 得分 1 · 0."
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "玩家 1 · 选择 O → 在第 3 行第 4 列放置 O. 在 6×6 棋盘的任意空格填入 S 或 O。每次在横、竖或斜向连续三格中拼出新的 S–O–S，得一分。一步可得多分。得分后，只要棋盘未满就再走一步；未得分则轮到对方。棋盘填满后，分数较高者获胜，同分则平局。 得分 1 · 0.",
+        "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win.": "将所有完成的序列数数数后, 分数将分别为 10 和 14 。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2447,25 +2454,224 @@
         "text": "The highest score wins."
       },
       {
-        "text": "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.",
         "move": {
           "idx": 21,
           "letter": "S"
+        },
+        "text": "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears."
+      },
+      {
+        "move": {
+          "idx": 9,
+          "letter": "S"
+        },
+        "text": "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word."
+      },
+      {
+        "move": {
+          "idx": 15,
+          "letter": "O"
+        },
+        "text": "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0."
+      },
+      {
+        "move": {
+          "idx": 22,
+          "letter": "O"
         }
       },
       {
-        "text": "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.",
         "move": {
-          "idx": 9,
+          "idx": 23,
           "letter": "S"
         }
       },
       {
-        "text": "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.",
         "move": {
-          "idx": 15,
+          "idx": 16,
           "letter": "O"
         }
+      },
+      {
+        "move": {
+          "idx": 11,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 10,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 17,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 1,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 20,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 8,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 14,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 7,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 19,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 13,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 6,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 18,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 12,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 3,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 25,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 35,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 28,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 29,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 33,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 26,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 27,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 31,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 32,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 34,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 0,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 2,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 4,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 30,
+          "letter": "S"
+        }
+      },
+      {
+        "move": {
+          "idx": 24,
+          "letter": "O"
+        }
+      },
+      {
+        "move": {
+          "idx": 5,
+          "letter": "S"
+        },
+        "text": "Write S in the last blank. Counting all completed sequences will leave the scores at ten and 14. Player 2 will win."
       }
     ]
   }

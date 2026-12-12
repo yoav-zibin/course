@@ -27,33 +27,335 @@
         }
       },
       {
-        "text": "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.",
         "move": {
           "type": "check"
         }
       },
       {
-        "text": "Player 2 · Check\nCheck again and compare the turn card with the two private cards.",
         "move": {
           "type": "check"
         }
       },
       {
-        "text": "Player 1 · Check\nThe next check brings the river, the fifth and last community card.",
         "move": {
           "type": "check"
         }
       },
       {
-        "text": "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.",
         "move": {
-          "type": "check"
+          "type": "raise",
+          "to": 20
         }
       },
       {
-        "text": "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.",
         "move": {
-          "type": "check"
+          "type": "call"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "move": {
+          "type": "fold"
+        }
+      },
+      {
+        "text": "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.",
+        "move": {
+          "type": "call"
         }
       }
     ]
@@ -64,77 +366,49 @@
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "اللاعب 1 · جارِ 10\nاستدعاء رقائق عشرة إضافية لتتناسب مع أعمى كبير. كلا اللاعبين الآن عشرين رقائق ارتكبت.",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "اللاعب 2 · مرّر\nتحقق من العمياء الكبيرة. بدون زيادة ، تظهر البطاقات المجتمعية الثلاثة الأولى معًا.",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "اللاعب 2 · مرّر\nتحقق من التخبط للحفاظ على اليد في اللعب دون إضافة رقائق.",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "اللاعب 1 · مرّر\nيغلق الاختيار الثاني الرهان بالتخبط. تظهر بطاقة مشتركة رابعة عند المنعطف.",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "اللاعب 2 · مرّر\nتحقق مرة أخرى وقارن بطاقة الانعطاف مع بطاقتين خاصتين.",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "اللاعب 1 · مرّر\nالشيك التالي يجلب النهر، البطاقة الخامسة والأخيرة للمجتمع.",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "اللاعب 2 · مرّر\nتحقق من النهر. لم يعد هناك المزيد من بطاقات المجتمع لتحسين أي من اليدين.",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "اللاعب 1 · مرّر\nالاختيار النهائي يأخذ اليد لمواجهة. قارن أفضل مجموعة من خمس بطاقات لكل لاعب."
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "اللاعب 2 · جارِ 100\nستحسم هذه الحركة مصير الرهان. ستكون النقاط النهائية 0 / 2000 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
     },
     "de": {
       "Win chips by making the best five-card hand from your two private cards and the five shared cards, or by making opponents fold.": "Gewinnen Sie Chips, indem Sie die beste Hand mit fünf Karten aus Ihren beiden privaten Karten und den fünf geteilten Karten machen oder indem Sie Gegner folden.",
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "Spieler 1 · Call 10\nRufen Sie die zusätzlichen zehn Chips, um die Big Blind. Beide Spieler haben jetzt zwanzig Chips verpflichtet.",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "Spieler 2 · Check\nCheck von der Big Blind. Ohne Raise erscheinen die ersten drei Community-Karten zusammen.",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "Spieler 2 · Check\nÜberprüfen Sie den Flop, um die Hand im Spiel zu halten, ohne Chips hinzuzufügen.",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "Spieler 1 · Check\nDie zweite Prüfung schließt Flop-Wetten. Eine vierte gemeinsame Karte erscheint auf dem Turn.",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "Spieler 2 · Check\nÜberprüfen Sie erneut und vergleichen Sie die Spielzugkarte mit den beiden privaten Karten.",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "Spieler 1 · Check\nDer nächste Check bringt den Fluss, die fünfte und letzte Community-Karte.",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "Spieler 2 · Check\nÜberprüfen Sie den Fluss. Keine weiteren Community-Karten bleiben, um beide Hände zu verbessern.",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "Spieler 1 · Check\nDie letzte Prüfung nimmt die Hand zum Showdown. Vergleichen Sie die beste Fünf-Karten-Kombination für jeden Spieler."
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "Spieler 2 · Call 100\nMit diesem Zug wird der Pot entschieden. Die Endstände werden in Sitzreihenfolge 0 / 2000 betragen. Spieler 2 wird gewinnen."
     },
     "es": {
       "Win chips by making the best five-card hand from your two private cards and the five shared cards, or by making opponents fold.": "Gana fichas haciendo la mejor mano de cinco cartas de tus dos cartas privadas y las cinco cartas compartidas, o haciendo que los oponentes se doblen.",
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "Jugador 1 · Igualar 10\nLlame a los diez fichas adicionales para que coincidan con el ciego grande. Ambos jugadores ahora tienen veinte fichas comprometidas.",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "Jugador 2 · Pasar\nComprobar desde el ciego grande. Sin aumento, las tres primeras cartas comunitarias aparecen juntas.",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "Jugador 2 · Pasar\nCompruebe en el flop para mantener la mano en juego sin añadir fichas.",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "Jugador 1 · Pasar\nEl segundo cheque cierra las apuestas por flop. Una cuarta carta compartida aparece en el turno.",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "Jugador 2 · Pasar\nVerifique de nuevo y compare la tarjeta de turno con las dos tarjetas privadas.",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "Jugador 1 · Pasar\nEl siguiente cheque trae el río, la quinta y última tarjeta comunitaria.",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "Jugador 2 · Pasar\nRevisa el río. No quedan más tarjetas comunitarias para mejorar cada mano.",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "Jugador 1 · Pasar\nLa comprobación final toma la mano para mostrar. Compare la mejor combinación de cinco cartas para cada jugador."
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "Jugador 2 · Igualar 100\nEsta jugada decidirá el bote. Las puntuaciones finales serán 0 / 2000, en orden de asiento. Ganará el jugador 2."
     },
     "fr": {
       "Win chips by making the best five-card hand from your two private cards and the five shared cards, or by making opponents fold.": "Gagnez des jetons en faisant la meilleure main de cinq cartes de vos deux cartes privées et les cinq cartes partagées, ou en faisant plier les adversaires.",
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "Joueur 1 · Suivre 10\nAppelez les dix jetons supplémentaires pour correspondre au gros aveugle. Les deux joueurs ont maintenant vingt jetons engagés.",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "Joueur 2 · Checker\nVérifiez auprès du grand aveugle. Sans augmentation, les trois premières cartes communautaires apparaissent ensemble.",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "Joueur 2 · Checker\nVérifiez le flop pour garder la main en jeu sans ajouter de jetons.",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "Joueur 1 · Checker\nLa deuxième vérification ferme le pari de flop. Une quatrième carte partagée apparaît au tour.",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "Joueur 2 · Checker\nVérifiez encore et comparez la carte tour avec les deux cartes privées.",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "Joueur 1 · Checker\nLe prochain chèque apporte la rivière, la cinquième et dernière carte communautaire.",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "Joueur 2 · Checker\nVérifiez la rivière. Plus de cartes communautaires pour améliorer les deux mains.",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "Joueur 1 · Checker\nLa dernière vérification prend la main pour montrer. Comparez la meilleure combinaison de cinq cartes pour chaque joueur."
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "Joueur 2 · Suivre 100\nCe coup décidera de l’attribution du pot. Les scores finaux seront de 0 / 2000, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
     },
     "hi": {
       "Win chips by making the best five-card hand from your two private cards and the five shared cards, or by making opponents fold.": "अपने दो निजी कार्डों और पांच साझा कार्डों से सर्वश्रेष्ठ पांच-कार्ड हाथ बनाकर चिप्स जीतें, या प्रतिद्वंद्वियों को फ्लैट करके।",
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "खिलाड़ी 1 · कॉल 10\nबड़े अंधे को फिट करने के लिए अतिरिक्त दस चिप्स कॉल करें। दोनों खिलाड़ियों के पास अब 20 चिप्स हैं जो प्रतिबद्ध हैं।",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "खिलाड़ी 2 · चेक\nबड़े अंधा से देखो। बिना किसी वृद्धि के, पहले तीन समुदाय कार्ड एक साथ दिखाई देते हैं।",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "खिलाड़ी 2 · चेक\nचिप्स जोड़ने के बिना हाथ को खेल में रखने के लिए फ्लॉप पर जांच करें।",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "खिलाड़ी 1 · चेक\nदूसरा चेक फ्लॉप जुआ बंद करता है। चौथा साझा कार्ड घूमने पर दिखाई देता है।",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "खिलाड़ी 2 · चेक\nफिर से जांच करें और दो निजी कार्डों के साथ स्विच कार्ड की तुलना करें।",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "खिलाड़ी 1 · चेक\nअगले चेक नदी, पांचवें और अंतिम समुदाय कार्ड लाता है।",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "खिलाड़ी 2 · चेक\nनदी की जांच करें। अब कोई भी सामुदायिक कार्ड दोनों हाथों में सुधार करने के लिए नहीं रहता है।",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "खिलाड़ी 1 · चेक\nअंतिम चेक दिखाई देने के लिए हाथ लेता है। प्रत्येक खिलाड़ी के लिए सर्वश्रेष्ठ पांच कार्ड संयोजन की तुलना करें।"
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "खिलाड़ी 2 · कॉल 100\nइस चाल से दाँव की रकम का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 2000 होंगे। खिलाड़ी 2 जीतेगा।"
     },
     "pt": {
       "Win chips by making the best five-card hand from your two private cards and the five shared cards, or by making opponents fold.": "Ganha fichas fazendo a melhor mão de cinco cartas de seus dois cartões privados e os cinco cartões compartilhados, ou fazendo o adversários dobrar.",
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "Jogador 1 · Pagar 10\nChame os dez chips extra para combinar com o big blind. Ambos os jogadores agora têm vinte chips comprometidos.",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "Jogador 2 · Passar\nVerifiquem a partir do cego grande. Sem aumento, os três primeiros cartões da comunidade aparecem juntos.",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "Jogador 2 · Passar\nVerifique no flop para manter a mão em jogo sem adicionar fichas.",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "Jogador 1 · Passar\nA segunda verificação fecha as apostas de flop. Um quarto cartão compartilhado aparece na virada.",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "Jogador 2 · Passar\nVerifique novamente e compare o cartão de viragem com os dois cartões privados.",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "Jogador 1 · Passar\nO próximo cheque traz o rio, o quinto e último cartão comunitário.",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "Jogador 2 · Passar\nVerifique o rio. Não restam mais cartões comunitários para melhorar ambas as mãos.",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "Jogador 1 · Passar\nA verificação final leva a mão para o showdown. Compare a melhor combinação de cinco cartas para cada jogador."
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "Jogador 2 · Pagar 100\nEsta jogada decidirá o pote. Os placares finais serão 0 / 2000, na ordem dos assentos. O jogador 2 vencerá."
     },
     "zh": {
       "Win chips by making the best five-card hand from your two private cards and the five shared cards, or by making opponents fold.": "赢得筹码,通过做最好的五张牌手 从你的两张私人卡片和五张共享卡片, 或让对手折叠。",
       "Player 1 · Call 10\nCall the extra ten chips to match the big blind. Both players now have twenty chips committed.": "玩家 1 · 跟注 10\n调用额外的十块薯片来匹配大瞎子现在两个球员都投入了二十个筹码",
       "Player 2 · Check\nCheck from the big blind. With no raise, the first three community cards appear together.": "玩家 2 · 让牌\n从大瞎子那里找找看头三个社区卡会一起出现",
       "Player 2 · Check\nCheck on the flop to keep the hand in play without adding chips.": "玩家 2 · 让牌\n检查一下滑行键 保持手在播放中,不添加芯片。",
-      "Player 1 · Check\nThe second check closes flop betting. A fourth shared card appears on the turn.": "玩家 1 · 让牌\n第二张支票关闭了赌注第四张共享卡片在转弯时出现。",
-      "Player 2 · Check\nCheck again and compare the turn card with the two private cards.": "玩家 2 · 让牌\n再次检查并比较转折卡与两张私人卡。",
-      "Player 1 · Check\nThe next check brings the river, the fifth and last community card.": "玩家 1 · 让牌\n下次检查带来了河流, 第五张也是最后一张社区卡。",
-      "Player 2 · Check\nCheck the river. No more community cards remain to improve either hand.": "玩家 2 · 让牌\n检查河边不再有社区卡片可以改善这两张手。",
-      "Player 1 · Check\nThe final check takes the hand to showdown. Compare the best five-card combination for each player.": "玩家 1 · 让牌\n最后的检查将手拖到倒计时。 比较每个玩家最好的五张牌组合组合。"
+      "Player 2 · Call 100\nThis play will settle the pot. The final scores will be 0 / 2000 in seat order. Player 2 will win.": "玩家 2 · 跟注 100\n这一步将决定底池的归属。 按座位顺序，最终得分将为0 / 2000。 玩家2将获胜。"
     }
   }
 }

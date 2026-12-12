@@ -431,7 +431,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "اللاعب 1 · CORD\nتغيير L. إلى R. COLD يصبح CORD ، كلمة صالحة على بعد حرف واحد.",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "اللاعب 2 · CARD\nتغيير O إلى A للوصول إلى بطاقة. الكلمة الجديدة تبقي الحروف الثلاثة الأخرى.",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "اللاعب 1 · WARD\nتغيير C إلى W للوصول إلى WARD. فقط الحرف الأخير يختلف عن الهدف الآن.",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "اللاعب 2 · WARM\nتغيير D إلى M. WARM يلبي الهدف وينتهي اللعبة."
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "اللاعب 2 · WARM\nسيحوِّل تغيير هذا الحرف كلمة WARD إلى الكلمة المطلوبة WARM. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -463,7 +463,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Spieler 1 · CORD\nWechseln Sie L in R. COLD wird CORD, ein gültiges Wort ein Buchstabe entfernt.",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Spieler 2 · CARD\nWechseln Sie O zu A, um CARD zu erreichen. Das neue Wort hält die anderen drei Buchstaben.",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Spieler 1 · WARD\nÄndern Sie C in W, um WARD zu erreichen. Nur der letzte Buchstabe unterscheidet sich jetzt vom Ziel.",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Spieler 2 · WARM\nÄndern Sie D in M. WARM trifft das Ziel und beendet das Spiel."
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "Spieler 2 · WARM\nDer Wechsel dieses einen Buchstabens wird WARD in das Zielwort WARM verwandeln. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -495,7 +495,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Jugador 1 · CORD\nCambiar L a R. COLD se convierte en CORD, una palabra válida a una letra de distancia.",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Jugador 2 · CARD\nCambia O a A para llegar a la tarjeta. La nueva palabra guarda las otras tres letras.",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Jugador 1 · WARD\nCambie C a W para llegar a WARD. Sólo la letra final difiere del objetivo ahora.",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Jugador 2 · WARM\nCambiar D a M. WARM cumple con el objetivo y termina el juego."
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "Jugador 2 · WARM\nCambiar esa letra convertirá WARD en WARM, la palabra objetivo. Ganará el jugador 2."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -527,7 +527,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Joueur 1 · CORD\nChangez L en R. COLD devient CORD, un mot valide à une lettre.",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Joueur 2 · CARD\nChangez de O à A pour atteindre le CARD. Le nouveau mot garde les trois autres lettres.",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Joueur 1 · WARD\nChangez C en W pour atteindre WARD. Seule la dernière lettre diffère de la cible maintenant.",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Joueur 2 · WARM\nChangez D en M. WARM atteint la cible et termine le jeu."
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "Joueur 2 · WARM\nChanger cette lettre transformera WARD en WARM, le mot cible. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -559,7 +559,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "खिलाड़ी 1 · CORD\nR से L में परिवर्तन करें। COLD CORD बन जाता है, एक वैध शब्द एक पत्र दूर।",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "खिलाड़ी 2 · CARD\nकार्ड तक पहुंचने के लिए O से A में परिवर्तन करें। नए शब्द में अन्य तीन अक्षरों को रखा जाता है।",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "खिलाड़ी 1 · WARD\nWARD तक पहुंचने के लिए C से W में बदलें। केवल अंतिम पत्र अब लक्ष्य से अलग है।",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "खिलाड़ी 2 · WARM\nM से D में परिवर्तन वॉर्म लक्ष्य को पूरा करता है और खेल समाप्त होता है।"
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "खिलाड़ी 2 · WARM\nइस एक अक्षर को बदलने से WARD लक्ष्य शब्द WARM बन जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -591,7 +591,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Jogador 1 · CORD\nMudar L para R. COLD torna-se CORD, uma palavra válida uma letra de distância.",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Jogador 2 · CARD\nMude O para A para alcançar o CARD. A nova palavra mantém as outras três letras.",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Jogador 1 · WARD\nMude C para W para alcançar WARD. Apenas a letra final difere do alvo agora.",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Jogador 2 · WARM\nMudar D para M. WARM atinge o alvo e termina o jogo."
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "Jogador 2 · WARM\nMudar essa letra transformará WARD em WARM, a palavra-alvo. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_illegal": "Escolha uma jogada válida na sua vez.",
@@ -623,7 +623,7 @@
         "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "玩家 1 · CORD\n将L改为R. COLD变成CORD, 有效单字母。",
         "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "玩家 2 · CARD\n换成O到A 到达CARD。新词保留了其他三个字母",
         "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "玩家 1 · WARD\n更改 C 到 W 以达到向上调。 只有最后字母与目标有差异 。",
-        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "玩家 2 · WARM\nD改为MWARM达到目标,结束比赛"
+        "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win.": "玩家 2 · WARM\n换掉这个字母，WARD就会变成目标词WARM。 玩家2将获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -719,8 +719,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Change one letter at a time to turn COLD into WARM. Reach WARM to win.",
-        "move": null
+        "text": "Change one letter at a time to turn COLD into WARM. Reach WARM to win."
       },
       {
         "text": "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.",
@@ -741,10 +740,10 @@
         }
       },
       {
-        "text": "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.",
         "move": {
           "word": "WARM"
-        }
+        },
+        "text": "Player 2 · WARM\nChanging that one letter will turn WARD into WARM, the target word. Player 2 will win."
       }
     ]
   }

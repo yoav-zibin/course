@@ -1225,7 +1225,8 @@
         "Two players race to bank 300 points.": "يتسابق لاعبان لحفظ 300 نقطة. يجب حفظ 35 نقطة على الأقل أول مرة، ولا يمكن الحفظ إذا أدى إلى التعادل. تبدأ كل جولة بخمسة مكعبات. يعطي 5 أو 10 المنفرد قيمته، وتعطي ثلاثة أوجه متطابقة عشرة أضعاف قيمة الوجه. تكمل الشمس أعلى زوج أو تعطي 10 نقاط بمفردها. تعطي خمسة أوجه طبيعية متطابقة مئة ضعف قيمتها، وخمسة من 6 تفوز فورًا، وخمسة من 10 تخسر فورًا. تُوضع المكعبات المسجلة جانبًا. بعد الثلاثية يجب التسجيل مرة أخرى. إذا ظهر وجهها ثانيةً فتجاهل الرمية وأعد رمي المكعبات نفسها. عند تسجيل المكعبات الخمسة أعد رميها كلها. رمية بلا نقاط تنهي الدور وتفقد نقاطه غير المحفوظة.",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "اللاعب 1 · ارمِ 5 من المكعبات. لفة جميع المكعبات الخمسة لأنه لا توجد نقاط للبنك بعد. ضع جانبا وجوه التهديف قبل أن تقرر ما إذا كانت ستستمر.",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "اللاعب 1 · ارمِ 4 من المكعبات. لفة الأربعة المتبقية لتحسين مجموع بدوره. لفة أن عشرات لا شيء يمكن أن تمحو النقاط غير المصرفية.",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "اللاعب 2 · ارمِ 5 من المكعبات. يتسابق لاعبان لحفظ 300 نقطة. يجب حفظ 35 نقطة على الأقل أول مرة، ولا يمكن الحفظ إذا أدى إلى التعادل. تبدأ كل جولة بخمسة مكعبات. يعطي 5 أو 10 المنفرد قيمته، وتعطي ثلاثة أوجه متطابقة عشرة أضعاف قيمة الوجه. تكمل الشمس أعلى زوج أو تعطي 10 نقاط بمفردها. تعطي خمسة أوجه طبيعية متطابقة مئة ضعف قيمتها، وخمسة من 6 تفوز فورًا، وخمسة من 10 تخسر فورًا. تُوضع المكعبات المسجلة جانبًا. بعد الثلاثية يجب التسجيل مرة أخرى. إذا ظهر وجهها ثانيةً فتجاهل الرمية وأعد رمي المكعبات نفسها. عند تسجيل المكعبات الخمسة أعد رميها كلها. رمية بلا نقاط تنهي الدور وتفقد نقاطه غير المحفوظة."
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "اللاعب 2 · ارمِ 5 من المكعبات. يتسابق لاعبان لحفظ 300 نقطة. يجب حفظ 35 نقطة على الأقل أول مرة، ولا يمكن الحفظ إذا أدى إلى التعادل. تبدأ كل جولة بخمسة مكعبات. يعطي 5 أو 10 المنفرد قيمته، وتعطي ثلاثة أوجه متطابقة عشرة أضعاف قيمة الوجه. تكمل الشمس أعلى زوج أو تعطي 10 نقاط بمفردها. تعطي خمسة أوجه طبيعية متطابقة مئة ضعف قيمتها، وخمسة من 6 تفوز فورًا، وخمسة من 10 تخسر فورًا. تُوضع المكعبات المسجلة جانبًا. بعد الثلاثية يجب التسجيل مرة أخرى. إذا ظهر وجهها ثانيةً فتجاهل الرمية وأعد رمي المكعبات نفسها. عند تسجيل المكعبات الخمسة أعد رميها كلها. رمية بلا نقاط تنهي الدور وتفقد نقاطه غير المحفوظة.",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "البنك النقاط المتراكمة لاتخاذ النتيجة إلى 420 قبل لفة أخرى يمكن أن تفقد لهم. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1271,7 +1272,8 @@
         "Two players race to bank 300 points.": "Zwei Personen versuchen, 300 Punkte zu sichern. Beim ersten Sichern sind mindestens 35 nötig. Ein Gleichstand darf dabei nicht entstehen. Jeder Zug beginnt mit fünf Würfeln. Einzelne Fünfen und Zehnen zählen ihren Wert, ein Drilling dessen Zehnfaches. Die Sonne ergänzt das höchste Paar oder zählt allein 10. Fünf gleiche natürliche Seiten zählen das Hundertfache. Fünf Sechsen gewinnen, fünf Zehnen verlieren sofort. Wertungswürfel werden beiseitegelegt. Nach einem Drilling musst du erneut punkten. Erscheint dessen Zahl, wird der Wurf verworfen und wiederholt. Haben alle fünf Würfel gepunktet, würfle alle erneut. Ein Wurf ohne Punkte beendet den Zug und löscht die ungesicherten Punkte.",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "Spieler 1 · 5 Würfel werfen. Rollen Sie alle fünf Würfel, weil es noch keine Punkte zu Bank. Setzen Sie neben Punkte Gesichter, bevor Sie entscheiden, ob Sie fortfahren.",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "Spieler 1 · 4 Würfel werfen. Rollen Sie die restlichen vier, um die Runde insgesamt zu verbessern. Eine Rolle, die nichts punktet, kann die unbanked Punkte auslöschen.",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Spieler 2 · 5 Würfel werfen. Zwei Personen versuchen, 300 Punkte zu sichern. Beim ersten Sichern sind mindestens 35 nötig. Ein Gleichstand darf dabei nicht entstehen. Jeder Zug beginnt mit fünf Würfeln. Einzelne Fünfen und Zehnen zählen ihren Wert, ein Drilling dessen Zehnfaches. Die Sonne ergänzt das höchste Paar oder zählt allein 10. Fünf gleiche natürliche Seiten zählen das Hundertfache. Fünf Sechsen gewinnen, fünf Zehnen verlieren sofort. Wertungswürfel werden beiseitegelegt. Nach einem Drilling musst du erneut punkten. Erscheint dessen Zahl, wird der Wurf verworfen und wiederholt. Haben alle fünf Würfel gepunktet, würfle alle erneut. Ein Wurf ohne Punkte beendet den Zug und löscht die ungesicherten Punkte."
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Spieler 2 · 5 Würfel werfen. Zwei Personen versuchen, 300 Punkte zu sichern. Beim ersten Sichern sind mindestens 35 nötig. Ein Gleichstand darf dabei nicht entstehen. Jeder Zug beginnt mit fünf Würfeln. Einzelne Fünfen und Zehnen zählen ihren Wert, ein Drilling dessen Zehnfaches. Die Sonne ergänzt das höchste Paar oder zählt allein 10. Fünf gleiche natürliche Seiten zählen das Hundertfache. Fünf Sechsen gewinnen, fünf Zehnen verlieren sofort. Wertungswürfel werden beiseitegelegt. Nach einem Drilling musst du erneut punkten. Erscheint dessen Zahl, wird der Wurf verworfen und wiederholt. Haben alle fünf Würfel gepunktet, würfle alle erneut. Ein Wurf ohne Punkte beendet den Zug und löscht die ungesicherten Punkte.",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "Bankieren Sie die angesammelten Punkte, um die Punktzahl auf 420 zu nehmen, bevor eine andere Rolle sie verlieren kann. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1317,7 +1319,8 @@
         "Two players race to bank 300 points.": "Dos jugadores compiten por guardar 300 puntos.",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "Jugador 1 · Lanzar 5 dado(s). Rodar los cinco cubos porque no hay puntos a banco todavía. Deja de lado las caras de puntuación antes de decidir si continuar.",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "Jugador 1 · Lanzar 4 dado(s). Hacer rodar los cuatro restantes para mejorar el total de giros. Un rollo que no anota nada puede borrar los puntos no bancarios.",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Jugador 2 · Lanzar 5 dado(s). Una tirada sin puntos termina el turno y pierde los puntos sin guardar."
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Jugador 2 · Lanzar 5 dado(s). Una tirada sin puntos termina el turno y pierde los puntos sin guardar.",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "Banco de los puntos acumulados para tomar la puntuación a 420 antes de que otro rollo puede perderlos. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1363,7 +1366,8 @@
         "Two players race to bank 300 points.": "Deux joueurs tentent de mettre 300 points en banque.",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "Joueur 1 · Lancer 5 dé(s). Roulez les cinq cubes parce qu'il n'y a pas encore de points à la banque.",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "Joueur 1 · Lancer 4 dé(s). Roulez les quatre autres pour améliorer le total du tour. Un rouleau qui ne marque rien peut effacer les points non bancaires.",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Joueur 2 · Lancer 5 dé(s). Un lancer sans points termine le tour et fait perdre ses points non gardés."
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Joueur 2 · Lancer 5 dé(s). Un lancer sans points termine le tour et fait perdre ses points non gardés.",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "Faites les points accumulés pour prendre le score à 420 avant qu'un autre rouleau ne puisse les perdre. Le joueur 1 va gagner."
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1409,7 +1413,8 @@
         "Two players race to bank 300 points.": "दो खिलाड़ी 300 अंक जमा करने की दौड़ में हैं। पहली बार कम से कम 35 अंक जमा करें और प्रतिद्वंद्वी के कुल की बराबरी पर अंक जमा न करें। बारी पाँच पासों से शुरू करें। अकेले 5 या 10 का अंक उसी संख्या के बराबर है। तीन एक जैसे पासे संख्या के दस गुना अंक देते हैं। सूर्य सबसे बड़ी जोड़ी को तिकड़ी बनाता है, वरना अकेले 10 अंक देता है। बिना सूर्य के पाँच एक जैसे पासे संख्या के सौ गुना अंक देते हैं। पाँच 6 से तुरंत जीत और पाँच 10 से तुरंत हार होती है। अंक देने वाले पासे अलग रखे जाते हैं। तिकड़ी के बाद फिर अंक बनाएँ। उसकी संख्या फिर आए तो उसी रोल को रद्द करके उन्हीं पासों को दोबारा रोल करें। पाँचों पासे अंक दे चुके हों तो सभी को फिर रोल करें। बिना अंक वाला रोल बारी और बारी के जमा न किए गए अंक खत्म कर देता है।",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "खिलाड़ी 1 · 5 पासे रोल करें. सभी पांच घनों को फेंकें क्योंकि बैंक में अब तक कोई बिन्दु नहीं है. पूर्व मुख मुखपर सेट करने से पहले कि जारी रखें.",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "खिलाड़ी 1 · 4 पासे रोल करें. बचे हुए चार को कुल बढ़ाने के लिए रोल. एक रोल जो कि अंक अफफ्ॉगल्स बिंदु मिटा सकता है.",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "खिलाड़ी 2 · 5 पासे रोल करें. दो खिलाड़ी 300 अंक जमा करने की दौड़ में हैं। पहली बार कम से कम 35 अंक जमा करें और प्रतिद्वंद्वी के कुल की बराबरी पर अंक जमा न करें। बारी पाँच पासों से शुरू करें। अकेले 5 या 10 का अंक उसी संख्या के बराबर है। तीन एक जैसे पासे संख्या के दस गुना अंक देते हैं। सूर्य सबसे बड़ी जोड़ी को तिकड़ी बनाता है, वरना अकेले 10 अंक देता है। बिना सूर्य के पाँच एक जैसे पासे संख्या के सौ गुना अंक देते हैं। पाँच 6 से तुरंत जीत और पाँच 10 से तुरंत हार होती है। अंक देने वाले पासे अलग रखे जाते हैं। तिकड़ी के बाद फिर अंक बनाएँ। उसकी संख्या फिर आए तो उसी रोल को रद्द करके उन्हीं पासों को दोबारा रोल करें। पाँचों पासे अंक दे चुके हों तो सभी को फिर रोल करें। बिना अंक वाला रोल बारी और बारी के जमा न किए गए अंक खत्म कर देता है।"
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "खिलाड़ी 2 · 5 पासे रोल करें. दो खिलाड़ी 300 अंक जमा करने की दौड़ में हैं। पहली बार कम से कम 35 अंक जमा करें और प्रतिद्वंद्वी के कुल की बराबरी पर अंक जमा न करें। बारी पाँच पासों से शुरू करें। अकेले 5 या 10 का अंक उसी संख्या के बराबर है। तीन एक जैसे पासे संख्या के दस गुना अंक देते हैं। सूर्य सबसे बड़ी जोड़ी को तिकड़ी बनाता है, वरना अकेले 10 अंक देता है। बिना सूर्य के पाँच एक जैसे पासे संख्या के सौ गुना अंक देते हैं। पाँच 6 से तुरंत जीत और पाँच 10 से तुरंत हार होती है। अंक देने वाले पासे अलग रखे जाते हैं। तिकड़ी के बाद फिर अंक बनाएँ। उसकी संख्या फिर आए तो उसी रोल को रद्द करके उन्हीं पासों को दोबारा रोल करें। पाँचों पासे अंक दे चुके हों तो सभी को फिर रोल करें। बिना अंक वाला रोल बारी और बारी के जमा न किए गए अंक खत्म कर देता है।",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "इकट्ठा किए गए अंक 420 लेने के पहले ही 420 अंक ले लो इससे पहले कि एक और रोल उन्हें खो दे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1455,7 +1460,8 @@
         "Two players race to bank 300 points.": "Dois jogadores disputam para guardar 300 pontos.",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "Jogador 1 · Lançar 5 dado(s). Role os cinco cubos porque não há pontos para banco ainda. Reserve de lado as caras de pontuação antes de decidir se continuar.",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "Jogador 1 · Lançar 4 dado(s). Role os quatro restantes para melhorar o total de volta. Um rolo que nada marca pode eliminar os pontos não balcão.",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Jogador 2 · Lançar 5 dado(s). Uma jogada sem pontos encerra o turno e perde os pontos não guardados."
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "Jogador 2 · Lançar 5 dado(s). Uma jogada sem pontos encerra o turno e perde os pontos não guardados.",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "Banco os pontos acumulados para levar a pontuação para 420 antes de outro rolo pode perdê-los. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1501,7 +1507,8 @@
         "Two players race to bank 300 points.": "两人竞赛，先存满 300 分者获胜。",
         "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.": "玩家 1 · 掷 5 颗骰子. 将所有五个立方体卷起来, 因为还没有银行的点数。 在决定是否继续之前先先搁置评分表情 。",
         "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.": "玩家 1 · 掷 4 颗骰子. 剩下的四个滚动,以提高转折总数。一个一分不分的滚动,无法消除未划入的点。",
-        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "玩家 2 · 掷 5 颗骰子. 一次投掷未得分则回合结束，失去所有未存入的分数。"
+        "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.": "玩家 2 · 掷 5 颗骰子. 一次投掷未得分则回合结束，失去所有未存入的分数。",
+        "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win.": "累积的分数将得分率增加到420, 然后再换个球, 球员一号会赢"
       },
       "client_strings": {
         "title": "Cosmic Wimpout",
@@ -1544,22 +1551,313 @@
         "text": "Two players race to bank 300 points."
       },
       {
-        "text": "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue.",
+        "move": {
+          "a": "roll"
+        },
+        "text": "Player 1 · Roll 5 cube(s). Roll all five cubes because there are no points to bank yet. Set aside scoring faces before deciding whether to continue."
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points."
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points."
+      },
+      {
         "move": {
           "a": "roll"
         }
       },
       {
-        "text": "Player 1 · Roll 4 cube(s). Roll the remaining four to improve the turn total. A roll that scores nothing can wipe out the unbanked points.",
         "move": {
           "a": "roll"
         }
       },
       {
-        "text": "Player 2 · Roll 5 cube(s). A roll with no points ends your turn and loses its unbanked points.",
         "move": {
           "a": "roll"
         }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        },
+        "text": "Bank the accumulated points to take the score to 420 before another roll can lose them. Player 1 will win."
       }
     ]
   }

@@ -3330,7 +3330,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "Localiza cuatro átomos ocultos. El mismo diseño de átomo debe explicar cada resultado de rayos públicos.",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "Jugador 1 · Disparar un rayo desde la entrada 5\nFuego desde la entrada cinco. El rayo emerge a las siete, así que cambió de dirección dentro de la caja.",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "Jugador 2 · Disparar un rayo desde la entrada 23\nFuego desde la entrada 23. Su salida a 21 da una segunda restricción en las ubicaciones de átomos.",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Jugador 1 · Disparar un rayo desde la entrada 28\nFuego desde la entrada veintiocho. Surge a los diecisiete. Descarta cualquier diseño propuesto que no pueda producir los tres caminos."
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Jugador 1 · Disparar un rayo desde la entrada 28\nFuego desde la entrada veintiocho. Surge a los diecisiete. Descarta cualquier diseño propuesto que no pueda producir los tres caminos.",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "Jugador 2 · Disparar un rayo desde la entrada 32\nEsta es la jugada 32, la última permitida. La partida terminará en empate."
       },
       "client_strings": {
         "title": "Caja negra",
@@ -3390,7 +3391,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "Localisez quatre atomes cachés. La même disposition des atomes doit expliquer chaque résultat de rayon public.",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "Joueur 1 · Tirer un rayon depuis l'entrée 5\nLe feu de l'entrée 5. Le rayon émerge à sept, donc il a changé de direction à l'intérieur de la boîte.",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "Joueur 2 · Tirer un rayon depuis l'entrée 23\nFeu de l'entrée vingt-trois. Sa sortie à vingt-un donne une deuxième contrainte sur les emplacements de l'atome.",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Joueur 1 · Tirer un rayon depuis l'entrée 28\nFeu de l'entrée vingt-huit. Il émerge à dix-sept. Règler toute disposition proposée qui ne peut pas produire les trois chemins."
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Joueur 1 · Tirer un rayon depuis l'entrée 28\nFeu de l'entrée vingt-huit. Il émerge à dix-sept. Règler toute disposition proposée qui ne peut pas produire les trois chemins.",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "Joueur 2 · Tirer un rayon depuis l'entrée 32\nC’est le coup numéro 32, le dernier autorisé. La partie se terminera par un match nul."
       },
       "client_strings": {
         "title": "Boîte noire",
@@ -3450,7 +3452,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "Finde vier versteckte Atome. Dieselbe Atomanordnung muss jedes öffentliche Strahlergebnis erklären.",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "Spieler 1 · Einen Strahl von Eingang 5 feuern\nFeuer vom Eingang fünf. Der Strahl taucht um sieben auf, also änderte er die Richtung innerhalb der Box.",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "Spieler 2 · Einen Strahl von Eingang 23 feuern\nFeuer vom Eingang 23. Sein Ausgang bei 21 gibt eine zweite Einschränkung auf die Atom-Standorte.",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Spieler 1 · Einen Strahl von Eingang 28 feuern\nFeuer aus Eintrag achtundzwanzig. Es taucht auf siebzehn. Regel jede vorgeschlagene Layout, das nicht alle drei Wege produzieren kann."
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Spieler 1 · Einen Strahl von Eingang 28 feuern\nFeuer aus Eintrag achtundzwanzig. Es taucht auf siebzehn. Regel jede vorgeschlagene Layout, das nicht alle drei Wege produzieren kann.",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "Spieler 2 · Einen Strahl von Eingang 32 feuern\nDies ist Zug 32, der letzte erlaubte Zug. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "title": "Black Box",
@@ -3510,7 +3513,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "Localize quatro átomos escondidos. O mesmo layout átomo deve explicar todos os resultados de raios públicos.",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "Jogador 1 · Disparar um raio da entrada 5\nFogo da entrada 5. O raio emerge a sete, então mudou de direção dentro da caixa.",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "Jogador 2 · Disparar um raio da entrada 23\nFogo da entrada 23. A saída dele em 21 dá uma segunda constrição nas localizações dos átomos.",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Jogador 1 · Disparar um raio da entrada 28\nFogo da entrada vinte e oito. Emerge a dezessete. Descarte qualquer layout proposto que não possa produzir os três caminhos."
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "Jogador 1 · Disparar um raio da entrada 28\nFogo da entrada vinte e oito. Emerge a dezessete. Descarte qualquer layout proposto que não possa produzir os três caminhos.",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "Jogador 2 · Disparar um raio da entrada 32\nEsta é a jogada 32, a última permitida. A partida terminará empatada."
       },
       "client_strings": {
         "title": "Caixa Preta",
@@ -3570,7 +3574,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "定位四个隐藏原子。 相同的原子布局必须解释每个公共射线结果 。",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "玩家 1 · 从入口 5 发射光线\n第五号门开火光线在七点出现 所以改变了盒子内的方向",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "玩家 2 · 从入口 23 发射光线\n第23号门起火21号出口对原子位置造成第二个限制。",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "玩家 1 · 从入口 28 发射光线\n28号起火17岁时出现排除任何无法产生所有三种路径的拟议布局。"
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "玩家 1 · 从入口 28 发射光线\n28号起火17岁时出现排除任何无法产生所有三种路径的拟议布局。",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "玩家 2 · 从入口 32 发射光线\n这是第32步，也是允许的最后一步。 这局将以平局结束。"
       },
       "client_strings": {
         "title": "黑匣子",
@@ -3630,7 +3635,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "चार छिपे हुए परमाणुओं को ढूंढना एक ही परमाणु लेआउट को प्रत्येक सार्वजनिक रे परिणाम का वर्णन करना चाहिए।",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "खिलाड़ी 1 · प्रवेश 5 से किरण दागो\nआग से आउटपुट 5 रे सात बजे दिखाई देती है, इसलिए यह बॉक्स के अंदर दिशा बदलती है।",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "खिलाड़ी 2 · प्रवेश 23 से किरण दागो\nआग लगने के बाद 23 फीसदी इसके 21 पर बाहर निकलने से परमाणु स्थानों पर दूसरा प्रतिबंध होता है।",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "खिलाड़ी 1 · प्रवेश 28 से किरण दागो\nआग लगने के लिए आउटपुट में 20 फीसदी यह 17 में उभरता है। किसी भी प्रस्तावित लेआउट को बाहर निकालें जो सभी तीन मार्गों का उत्पादन नहीं कर सकता है।"
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "खिलाड़ी 1 · प्रवेश 28 से किरण दागो\nआग लगने के लिए आउटपुट में 20 फीसदी यह 17 में उभरता है। किसी भी प्रस्तावित लेआउट को बाहर निकालें जो सभी तीन मार्गों का उत्पादन नहीं कर सकता है।",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "खिलाड़ी 2 · प्रवेश 32 से किरण दागो\nयह चाल संख्या 32 है, जो आखिरी अनुमत चाल है। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "title": "ब्लैक बॉक्स",
@@ -3690,7 +3696,8 @@
         "Locate four hidden atoms. The same atom layout must explain every public ray result.": "حدد موقع أربع ذرات مخفية. نفس تخطيط الذرة يجب أن يفسر كل نتيجة الأشعة العامة.",
         "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.": "اللاعب 1 · إطلاق شعاع من المدخل 5\nإطلاق نار من المدخل الخامس يظهر الشعاع في السابعة، لذا غيّر اتجاهه داخل الصندوق.",
         "Player 2 · Fire a ray from entry 23\nFire from entry twenty-three. Its exit at twenty-one gives a second constraint on the atom locations.": "اللاعب 2 · إطلاق شعاع من المدخل 23\nإطلاق نار من المدخل 23 خروجها في واحد وعشرين يعطي القيد الثاني على مواقع الذرة.",
-        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "اللاعب 1 · إطلاق شعاع من المدخل 28\nالنار من دخول ثمانية وعشرين. يظهر في سبعة عشر. استبعاد أي تخطيط المقترحة التي لا يمكن أن تنتج كل المسارات الثلاثة."
+        "Player 1 · Fire a ray from entry 28\nFire from entry twenty-eight. It emerges at seventeen. Rule out any proposed layout that cannot produce all three paths.": "اللاعب 1 · إطلاق شعاع من المدخل 28\nالنار من دخول ثمانية وعشرين. يظهر في سبعة عشر. استبعاد أي تخطيط المقترحة التي لا يمكن أن تنتج كل المسارات الثلاثة.",
+        "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw.": "اللاعب 2 · إطلاق شعاع من المدخل 32\nهذه الحركة رقم 32، وهي الأخيرة المسموح بها. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "title": "الصندوق الأسود",
@@ -3887,8 +3894,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Locate four hidden atoms. The same atom layout must explain every public ray result.",
-        "move": null
+        "text": "Locate four hidden atoms. The same atom layout must explain every public ray result."
       },
       {
         "text": "Player 1 · Fire a ray from entry 5\nFire from entry five. The ray emerges at seven, so it changed direction inside the box.",
@@ -3907,6 +3913,152 @@
         "move": {
           "fire": 27
         }
+      },
+      {
+        "move": {
+          "fire": 0
+        }
+      },
+      {
+        "move": {
+          "fire": 1
+        }
+      },
+      {
+        "move": {
+          "fire": 2
+        }
+      },
+      {
+        "move": {
+          "fire": 3
+        }
+      },
+      {
+        "move": {
+          "fire": 5
+        }
+      },
+      {
+        "move": {
+          "fire": 6
+        }
+      },
+      {
+        "move": {
+          "fire": 7
+        }
+      },
+      {
+        "move": {
+          "fire": 8
+        }
+      },
+      {
+        "move": {
+          "fire": 9
+        }
+      },
+      {
+        "move": {
+          "fire": 10
+        }
+      },
+      {
+        "move": {
+          "fire": 11
+        }
+      },
+      {
+        "move": {
+          "fire": 12
+        }
+      },
+      {
+        "move": {
+          "fire": 13
+        }
+      },
+      {
+        "move": {
+          "fire": 14
+        }
+      },
+      {
+        "move": {
+          "fire": 15
+        }
+      },
+      {
+        "move": {
+          "fire": 16
+        }
+      },
+      {
+        "move": {
+          "fire": 17
+        }
+      },
+      {
+        "move": {
+          "fire": 18
+        }
+      },
+      {
+        "move": {
+          "fire": 19
+        }
+      },
+      {
+        "move": {
+          "fire": 20
+        }
+      },
+      {
+        "move": {
+          "fire": 21
+        }
+      },
+      {
+        "move": {
+          "fire": 23
+        }
+      },
+      {
+        "move": {
+          "fire": 24
+        }
+      },
+      {
+        "move": {
+          "fire": 25
+        }
+      },
+      {
+        "move": {
+          "fire": 26
+        }
+      },
+      {
+        "move": {
+          "fire": 28
+        }
+      },
+      {
+        "move": {
+          "fire": 29
+        }
+      },
+      {
+        "move": {
+          "fire": 30
+        }
+      },
+      {
+        "move": {
+          "fire": 31
+        },
+        "text": "Player 2 · Fire a ray from entry 32\nThis is move 32, the last move allowed. The game will end in a draw."
       }
     ]
   }

@@ -2167,7 +2167,7 @@
         "The first player to type the hidden word wins.": "أول من يكتب الكلمة المخفية يفوز.",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "اللاعب 1 · التخمين · ABOUT. حول يكشف أن ينتمي في الموضع الأول و O في الكلمة ولكن ليس في المركز الثالث. الحفاظ على تلك القرائن عند اختيار كلمة أخرى.",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "اللاعب 1 · التخمين · ALLOY. يحتفظ ALLOY بـ A المؤكد وينتقل O إلى المركز الرابع ، حيث يتحول إلى اللون الأخضر. يمكن استبعاد L و Y غير الناجح.",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "اللاعب 1 · التخمين · ARMOR. ARMOR يحتفظ الأول و O الرابع في حين استبدال الحروف المرفوضة. جميع الحروف الخمسة تتحول إلى اللون الأخضر ، وحل الكلمة في ثلاثة تخمينات."
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "خمن يا آرمور. كل الحروف الخمسة ستطابق السر في المواقع الصحيحة. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "draw": "لم يجد أحد الكلمة.",
@@ -2210,7 +2210,7 @@
         "The first player to type the hidden word wins.": "Wer zuerst das versteckte Wort tippt, gewinnt.",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "Spieler 1 · Tipp · ABOUT. ÜBER uns offenbart, dass A in die erste Position gehört und O in das Wort, aber nicht in die dritte Position. Behalten Sie diese Hinweise, wenn Sie ein anderes Wort wählen.",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "Spieler 1 · Tipp · ALLOY. ALLOY hält das bestätigte A und bewegt O auf die vierte Position, wo es grün wird. Das erfolglose L und Y kann ausgeschlossen werden.",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "Spieler 1 · Tipp · ARMOR. ARMOR hält A erste und O vierte, während die abgelehnten Buchstaben ersetzen. Alle fünf Buchstaben werden grün, das Wort in drei Vermutungen zu lösen."
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "Rate ARMOR. Alle fünf Buchstaben werden das Geheimnis in den richtigen Positionen entsprechen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "draw": "Niemand hat das Wort gefunden.",
@@ -2253,7 +2253,7 @@
         "The first player to type the hidden word wins.": "Gana quien escriba primero la palabra oculta.",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "Jugador 1 · Intento · ABOUT. ACERCA revela que A pertenece en la primera posición y O está en la palabra pero no en la tercera posición. Mantenga esas pistas al elegir otra palabra.",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "Jugador 1 · Intento · ALLOY. ALLOY mantiene la A confirmada y se mueve O a la cuarta posición, donde se vuelve verde. La L y Y fracasados pueden ser descartados.",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "Jugador 1 · Intento · ARMOR. ARMOR mantiene un primero y O cuarto mientras reemplaza las letras rechazadas. Las cinco letras se vuelven verdes, resolviendo la palabra en tres adivinanzas."
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "Adivina ARMOR, las cinco letras coinciden con el secreto en las posiciones correctas, el jugador 1 ganará."
       },
       "client_strings": {
         "draw": "Nadie encontró la palabra.",
@@ -2296,7 +2296,7 @@
         "The first player to type the hidden word wins.": "Le premier qui tape le mot caché gagne.",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "Joueur 1 · Proposition · ABOUT. À PROPOS révèle que A appartient à la première position et O est dans le mot mais pas dans la troisième position. Gardez ces indices lors du choix d'un autre mot.",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "Joueur 1 · Proposition · ALLOY. ALLOY maintient la A confirmée et déplace O à la quatrième position, où il devient vert. L'échec L et Y peuvent être écartés.",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "Joueur 1 · Proposition · ARMOR. ARMOR garde A premier et O quatrième tout en remplaçant les lettres rejetées. Les cinq lettres deviennent vertes, résolvant le mot en trois devinettes."
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "Les cinq lettres correspondent au secret dans les bonnes positions. Le joueur 1 gagnera."
       },
       "client_strings": {
         "draw": "Personne n'a trouvé le mot.",
@@ -2339,7 +2339,7 @@
         "The first player to type the hidden word wins.": "जो पहले छिपा शब्द लिख दे वही जीतता है।",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "खिलाड़ी 1 · अनुमान · ABOUT. इस बारे में हम सीखेंगे कि एक व्यक्‍ति शब्द में है और वह शब्द में है, लेकिन तीसरी जगह पर नहीं ।",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "खिलाड़ी 1 · अनुमान · ALLOY. सब कुछ पुष्टि ए और ओ को चौथी जगह तक जाता है, जहाँ यह हरा होता है. असफल L और Y बाहर राज किया जा सकता है.",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "खिलाड़ी 1 · अनुमान · ARMOR. हर अंक में तीन अनुमानों में शब्द का इस्तेमाल किया जाता है ।"
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "$ARMOR का अनुमान है. सभी पांच अक्षर सही पदों पर गुप्त मैच करेंगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "draw": "कोई शब्द नहीं खोज पाया।",
@@ -2382,7 +2382,7 @@
         "The first player to type the hidden word wins.": "Vence quem digitar primeiro a palavra oculta.",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "Jogador 1 · Palpite · ABOUT. A PROPRIEDADE revela que A pertence à primeira posição e O está na palavra, mas não na terceira posição. Mantenha essas pistas ao escolher outra palavra.",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "Jogador 1 · Palpite · ALLOY. ALLOY mantém o A confirmado e move O para a quarta posição, onde fica verde. O L e Y fracassados podem ser descartados.",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "Jogador 1 · Palpite · ARMOR. ARMOR mantém A primeiro e O quarto ao substituir as letras rejeitadas. Todas as cinco letras viram verde, resolvendo a palavra em três palpites."
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "As cinco letras correspondem ao segredo nas posições corretas."
       },
       "client_strings": {
         "draw": "Ninguém encontrou a palavra.",
@@ -2425,7 +2425,7 @@
         "The first player to type the hidden word wins.": "第一个输入隐藏单词的人获胜。",
         "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.": "玩家 1 · 猜测 · ABOUT. 约有消息显示A属于第一个位置,O属于第一个位置,O属于第一个位置,O属于第三个位置。选择另一个词时,要保留这些线索。",
         "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.": "玩家 1 · 猜测 · ALLOY. ALLOY 保留了确认的 A , 将 O 移动到第四 位, 绿色的 。 失败的 L 和 Y 会被排除 。",
-        "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.": "玩家 1 · 猜测 · ARMOR. ARMOR保留了 A 和 O 4, 替换了被拒信。 所有五个字母都绿化, 三个猜中解答了这个词 。"
+        "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win.": "猜猜阿莫,五封信都符合这个秘密"
       },
       "client_strings": {
         "draw": "没有人猜中单词。",
@@ -2465,22 +2465,22 @@
         "text": "The first player to type the hidden word wins."
       },
       {
-        "text": "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word.",
         "move": {
           "guess": "ABOUT"
-        }
+        },
+        "text": "Player 1 · Guess · ABOUT. ABOUT reveals that A belongs in the first position and O is in the word but not in the third position. Keep those clues when choosing another word."
       },
       {
-        "text": "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out.",
         "move": {
           "guess": "ALLOY"
-        }
+        },
+        "text": "Player 1 · Guess · ALLOY. ALLOY keeps the confirmed A and moves O to the fourth position, where it turns green. The unsuccessful L and Y can be ruled out."
       },
       {
-        "text": "Player 1 · Guess · ARMOR. ARMOR keeps A first and O fourth while replacing the rejected letters. All five letters turn green, solving the word in three guesses.",
         "move": {
           "guess": "ARMOR"
-        }
+        },
+        "text": "Guess ARMOR. All five letters will match the secret in the correct positions. Player 1 will win."
       }
     ]
   }

@@ -66,7 +66,11 @@ def roll(state: dict | None, today: dt.date) -> dict:
     if state.get("week") != monday:
         state.update(week=monday, points=0, seconds=0)
     if state.get("day") != today.isoformat():
-        state.update(day=today.isoformat(), progress={}, done=[], paid=[], bonus=False, played=[])
+        state.update(day=today.isoformat(), progress={}, eligible_progress={}, done=[], paid=[], bonus=False, played=[])
+    # A second lapse can occur while the first one is still revivable.
+    losses = dict(state.get("other_losses", {}))
+    if state["lost"] and state["lost_day"]:
+        losses[state["lost_day"]] = state["lost"]
     yesterday = today - dt.timedelta(days=1)
     if state["streak"] and state["last_day"] and _day(state["last_day"]) < yesterday:
         last = _day(state["last_day"])
@@ -75,11 +79,13 @@ def roll(state: dict | None, today: dt.date) -> dict:
             state["freezes"] -= missed
             state["last_day"] = yesterday.isoformat()
         else:
-            state["lost"] = state["streak"]
-            state["lost_day"] = (last + dt.timedelta(days=1)).isoformat()
+            losses[(last + dt.timedelta(days=1)).isoformat()] = state["streak"]
             state["streak"] = 0
-    if state["lost"] and (today - _day(state["lost_day"])).days > REVIVE_WINDOW_DAYS:
-        state.update(lost=0, lost_day=None)
+    losses = {day: size for day, size in losses.items()
+              if (today - _day(day)).days <= REVIVE_WINDOW_DAYS}
+    best_day = max(losses, key=lambda day: (losses[day], day), default=None)
+    state.update(lost=losses.pop(best_day) if best_day else 0, lost_day=best_day,
+                 other_losses=losses)
     return state
 
 
@@ -96,20 +102,25 @@ def record(state: dict | None, today: dt.date, events: dict[str, int],
     state = roll(state, today)
     progress, done = dict(state["progress"]), list(state["done"])
     paid = list(state.get("paid", []))
+    eligible = dict(state.get("eligible_progress", {}))
     earned = 0
     for mission, target, reward in MISSIONS:
         amount = events.get(mission, 0)
-        if amount <= 0 or mission in done:
+        if amount <= 0:
+            continue
+        if reward and pays and mission not in paid:
+            eligible[mission] = min(target, eligible.get(mission, 0) + amount)
+            if eligible[mission] == target:
+                earned += reward
+                paid.append(mission)
+        if mission in done:
             continue
         progress[mission] = min(target, progress.get(mission, 0) + amount)
         if progress[mission] >= target:
             done.append(mission)
             state["points"] += 1
             state["seconds"] += seconds
-            if reward and pays:
-                earned += reward
-                paid.append(mission)
-    state.update(progress=progress, done=done, paid=paid)
+    state.update(progress=progress, eligible_progress=eligible, done=done, paid=paid)
     # The last mission to finish may be one that never pays, so the bonus looks at
     # how the paying ones were earned, not at this activity.
     if (not state.get("bonus") and len(done) == len(MISSIONS)
@@ -139,7 +150,7 @@ def revive(state: dict | None, today: dt.date) -> dict:
     state["best"] = max(state["best"], state["streak"])
     if state["last_day"] != today.isoformat():
         state["last_day"] = (today - dt.timedelta(days=1)).isoformat()
-    state.update(lost=0, lost_day=None)
+    state.update(lost=0, lost_day=None, other_losses={})
     return state
 
 
@@ -177,15 +188,50 @@ def view(state: dict | None, today: dt.date) -> dict:
     }
 
 
-def merge(first: dict | None, second: dict | None) -> dict:
-    """When two accounts become one, keep the longer streak and the freezes."""
-    first, second = dict(first or {}), dict(second or {})
+def merge(first: dict | None, second: dict | None, today: dt.date) -> dict:
+    """Combine current-day activity and current-week standings on account merge."""
     if not first or not second:
-        return first or second
-    keep, other = sorted((first, second), key=lambda s: (s.get("streak", 0), s.get("best", 0)), reverse=True)
-    keep["best"] = max(keep.get("best", 0), other.get("best", 0))
-    keep["freezes"] = min(MAX_FREEZES, max(keep.get("freezes", 0), other.get("freezes", 0)))
-    return keep
+        return dict(first or second or {})
+    a, b = roll(first, today), roll(second, today)
+    keep, other = sorted((a, b), key=lambda state: (state["streak"], state["last_day"] or ""), reverse=True)
+    merged = dict(keep)
+    merged["best"] = max(a["best"], b["best"])
+    merged["freezes"] = max(a["freezes"], b["freezes"])
+    merged["paid"] = sorted(set(a.get("paid", ())) | set(b.get("paid", ())))
+    merged["bonus"] = bool(a.get("bonus") or b.get("bonus"))
+    merged["played"] = sorted(set(a.get("played", ())) | set(b.get("played", ())))
+    for key in ("progress", "eligible_progress"):
+        merged[key] = {name: min(target, a.get(key, {}).get(name, 0) + b.get(key, {}).get(name, 0))
+                       for name, target, _ in MISSIONS}
+    merged["done"] = [name for name, target, _ in MISSIONS if merged["progress"][name] >= target]
+    merged["points"] = a["points"] + b["points"] - len(a["done"]) - len(b["done"]) + len(merged["done"])
+    merged["seconds"] = a["seconds"] + b["seconds"]
+    losses = {}
+    for state in (a, b):
+        for day, size in {**state.get("other_losses", {}), state.get("lost_day"): state["lost"]}.items():
+            if day and size:
+                losses[day] = max(losses.get(day, 0), size)
+    merged.update(lost=0, lost_day=None, other_losses=losses)
+    if merged["done"] and merged["progress"]["moves"] and merged["last_day"] != today.isoformat():
+        merged["streak"] += 1
+        merged["last_day"] = today.isoformat()
+        merged["best"] = max(merged["best"], merged["streak"])
+        if merged["streak"] % FREEZE_EVERY_DAYS == 0 and other["last_day"] != today.isoformat():
+            merged["freezes"] = min(MAX_FREEZES, merged["freezes"] + 1)
+    return roll(merged, today)
+
+
+def reindex_merged_player(store, source, survivor, today: dt.date) -> None:
+    """Replace the absorbed player's board rows in the same operation as the merge."""
+    for game in source.game_rated_counts:
+        board = [row for row in store.get_leaderboard(game) if row["user_id"] != source.id]
+        store.put_leaderboard(game, ranked(board, survivor.id, survivor.game_ratings.get(game, 1500),
+                                           survivor.game_rated_counts[game]))
+    weekly = roll(survivor.daily, today)
+    if weekly["points"]:
+        key = "weekly:" + weekly["week"]
+        board = [row for row in store.get_leaderboard(key) if row["user_id"] != source.id]
+        store.put_leaderboard(key, ranked_week(board, survivor.id, weekly["points"], weekly["seconds"]))
 
 
 def ranked(entries: list[dict], user_id: str, rating: int, matches: int) -> list[dict]:

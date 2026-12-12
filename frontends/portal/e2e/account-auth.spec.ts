@@ -103,6 +103,21 @@ test('verified-account Google linking requires confirmation, ignores closed call
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
 });
 
+test('linked logins include configured and previously linked OAuth providers',async({page,request})=>{
+  const user=await createUser(request,'OAuth linked logins fixture');
+  user.linked=[{kind:'google'},{kind:'github',identifier:'github-fixture'},{kind:'microsoft',identifier:'microsoft-fixture'}];
+  await seedAccounts(page,[user]);
+  await verifiedSignInFixtures(page,[user]);
+  await page.route('**/auth/config',route=>route.fulfill({json:{oauth_providers:['github','discord']}}));
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  for(const label of ['Google (1)','Email (0)','Phone number (0)','GitHub (1)','Discord (0)','Microsoft (1)']){
+    await expect(page.getByText(label,{exact:true})).toBeVisible();
+  }
+  await expect(page.getByText('github-fixture',{exact:true})).toBeVisible();
+  await expect(page.getByText('microsoft-fixture',{exact:true})).toBeVisible();
+});
+
 test('switching saved accounts requires logout and explicit signed-out state survives reload',async({page,request})=>{
   const alice=await createUser(request,'Logout Alice fixture'),bob=await createUser(request,'Saved Bob fixture');
   await seedAccounts(page,[alice,bob]);await verifiedSignInFixtures(page,[alice,bob]);await page.goto('/portal');
@@ -191,4 +206,67 @@ test('linking Google survives reload when translation downloads fill browser sto
   await page.reload();
   await selectDrawerItem(page,'account');
   await expect(page.getByText(/Verified account ·/)).toBeVisible();
+});
+
+test('GitHub linking completes in a fresh tab with the original account',async({page,request,baseURL})=>{
+  const user=await createUser(request,'GitHub link fixture');
+  user.linked=[{kind:'google',identifier:'original'}];
+  await seedAccounts(page,[user]);
+  await verifiedSignInFixtures(page,[user]);
+  await page.route('**/auth/config',route=>route.fulfill({json:{oauth_providers:['github']}}));
+  await page.route('**/auth/oauth/github/link',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    await route.fulfill({json:{url:new URL('/fixture-provider?state=fixture-state',baseURL).href}});
+  });
+  await page.route('**/fixture-provider?state=fixture-state',route=>route.fulfill({contentType:'text/html',body:'Provider approval'}));
+  const callbackTab=await page.context().newPage();
+  await verifiedSignInFixtures(callbackTab,[user]);
+  await callbackTab.route('**/auth/oauth/github/link/complete',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    expect(route.request().postDataJSON()).toEqual({ticket:'verified-proof'});
+    user.linked.push({kind:'github',identifier:'fixture-github'});
+    await route.fulfill({json:{...user,user_id:user.id,linked_accounts:user.linked}});
+  });
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
+  await page.getByRole('button',{name:'Confirm link',exact:true}).click();
+  await expect(page.getByText('Or continue with',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Continue with GitHub',exact:true}).click();
+  await expect(page).toHaveURL(/fixture-provider/);
+  await callbackTab.goto('/portal#link-oauth=github&ticket=verified-proof');
+  await expect(callbackTab.getByText('GitHub (1)',{exact:true})).toBeVisible();
+  await expect(callbackTab.getByText('Google (1)',{exact:true})).toBeVisible();
+  await expect(callbackTab.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
+  await expect(callbackTab).toHaveURL(/\/portal$/);
+});
+
+test('an emailed account link returns to the requesting player',async({page,request})=>{
+  const user=await createUser(request,'Email link fixture');
+  user.linked=[{kind:'discord',identifier:'original'}];
+  await seedAccounts(page,[user]);
+  await verifiedSignInFixtures(page,[user]);
+  await page.route('**/auth/email/magic/start',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    await route.fulfill({json:{expires_in_seconds:900}});
+  });
+  await page.route('**/auth/email/magic/consume?link=true',async route=>{
+    expect(route.request().headers()['x-user-id']).toBe(user.id);
+    expect(route.request().postDataJSON()).toEqual({token:'email-proof'});
+    user.linked.push({kind:'email',identifier:'linked@example.test'});
+    await route.fulfill({json:{...user,user_id:user.id,linked_accounts:user.linked}});
+  });
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
+  await page.getByRole('button',{name:'Confirm link',exact:true}).click();
+  await page.getByRole('button',{name:'Continue with: Email',exact:true}).click();
+  await page.getByRole('textbox',{name:'Email',exact:true}).fill('linked@example.test');
+  await page.getByRole('button',{name:'Email me a sign-in link',exact:true}).click();
+  await expect(page.getByText(/Check your email for your sign-in link/)).toBeVisible();
+  await page.goto('about:blank');
+  await page.goto('/portal#link-email=email-proof');
+  await expect(page.getByText('Email (1)',{exact:true})).toBeVisible();
+  await expect(page.getByText('Discord (1)',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
 });

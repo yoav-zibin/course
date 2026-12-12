@@ -1828,7 +1828,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "شراء البضائع الثمينة في المزاد مع الاحتفاظ بما يكفي من المال للاستفادة من الرحلة.",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "اللاعب 1 · اسحب بضاعة\nارسم أول شحنة لتبدأ كثيرًا. الرسم مرة أخرى يمكن أن يزيد من قيمته وسيدفع منافسو السعر.",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "اللاعب 1 · اسحب بضاعة\nإضافة شحنة ثانية. الكثير يستخدم الآن أكثر من مساحة السفينة المشتري محدودة.",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "اللاعب 1 · ابدأ المزاد\nعرض الكثير في المزاد. قارن قيمتها مجتمعة مع تكلفة العرض التالي."
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "اللاعب 1 · ابدأ المزاد\nعرض الكثير في المزاد. قارن قيمتها مجتمعة مع تكلفة العرض التالي.",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "اللاعب 2\nستتحدد النتيجة بحسب النقد المتبقي بعد المزاد والبيع الأخيرين. ستكون المبالغ النقدية النهائية 98 / 153 / 132 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -1877,7 +1878,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "Kaufen Sie wertvolle Fracht bei der Auktion, während genug Geld, um von der Reise profitieren.",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "Spieler 1 · Ware ziehen\nZiehen Sie die erste Ladung, um eine Menge zu starten. Zeichnen wieder seinen Wert erhöhen kann und der Preis Rivalen zahlen.",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "Spieler 1 · Ware ziehen\nFügen Sie eine zweite Ladung. Das Los nutzt jetzt mehr von einem Käufer begrenzter Schiffsraum.",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Spieler 1 · Ware versteigern\nBieten Sie das Los bei der Auktion. Vergleichen Sie seinen kombinierten Wert mit den Kosten für das nächste Gebot."
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Spieler 1 · Ware versteigern\nBieten Sie das Los bei der Auktion. Vergleichen Sie seinen kombinierten Wert mit den Kosten für das nächste Gebot.",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "Spieler 2\nFür das Ergebnis zählt der Kassenstand nach der letzten Versteigerung und dem Verkauf. Die Geldbestände am Ende werden in Sitzreihenfolge 98 / 153 / 132 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -1926,7 +1928,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "Compra carga valiosa en subasta mientras guardas suficiente dinero para sacar provecho del viaje.",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "Jugador 1 · Robar carga\nDibuja la primera carga para empezar mucho. Dibujar de nuevo puede aumentar su valor y los rivales de precio pagarán.",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "Jugador 1 · Robar carga\nAñada una segunda carga. El lote ahora utiliza más del espacio limitado de un comprador.",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Jugador 1 · Subastar carga\nOfrecer el lote en la subasta. Comparar su valor combinado con el costo de la próxima oferta."
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Jugador 1 · Subastar carga\nOfrecer el lote en la subasta. Comparar su valor combinado con el costo de la próxima oferta.",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "Jugador 2\nEl resultado dependerá de el efectivo restante tras la última subasta y la venta. Los saldos finales serán 98 / 153 / 132, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -1975,7 +1978,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "Achetez des marchandises précieuses aux enchères tout en conservant suffisamment d'argent pour profiter du voyage.",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "Joueur 1 · Piocher\nDessiner la première cargaison pour commencer beaucoup. Dessiner à nouveau peut augmenter sa valeur et les prix rivaux paieront.",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "Joueur 1 · Piocher\nAjoutez une seconde cargaison. Le lot utilise maintenant plus de l'espace de navire limité d'un acheteur.",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Joueur 1 · Vendre aux enchères\nOffrez le lot aux enchères. Comparez sa valeur combinée avec le coût de la prochaine offre."
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Joueur 1 · Vendre aux enchères\nOffrez le lot aux enchères. Comparez sa valeur combinée avec le coût de la prochaine offre.",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "Joueur 2\nLe résultat dépendra de l’argent restant après les dernières enchères et la vente. Les sommes finales seront de 98 / 153 / 132, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -2024,7 +2028,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "बिक्री पर मूल्यवान माल खरीदें, जबकि यात्रा से लाभ उठाने के लिए पर्याप्त पैसा बनाए रखें।",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "खिलाड़ी 1 · माल खींचें\nबहुत कुछ शुरू करने के लिए पहला माल ले लो। फिर से ड्राइंग इसके मूल्य को बढ़ा सकती है और कीमत प्रतिद्वंद्वियों का भुगतान किया जाएगा।",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "खिलाड़ी 1 · माल खींचें\nएक दूसरा टर्मिनल जोड़ें। वर्तमान में, बहुतायत खरीदार के सीमित जहाज स्थान का अधिक उपयोग करती है।",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "खिलाड़ी 1 · नीलामी करें\nखरीदारी के लिए लाइसेंस की पेशकश इसके संयोजन मूल्य की तुलना अगले प्रस्ताव की लागत के साथ करें।"
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "खिलाड़ी 1 · नीलामी करें\nखरीदारी के लिए लाइसेंस की पेशकश इसके संयोजन मूल्य की तुलना अगले प्रस्ताव की लागत के साथ करें।",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "खिलाड़ी 2\nनतीजा आखिरी नीलामी और बिक्री के बाद बची हुई धनराशि से तय होगा। खिलाड़ियों के क्रम में अंत की धनराशियाँ 98 / 153 / 132 होंगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -2073,7 +2078,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "Compre carga valiosa no leilão, enquanto guarda dinheiro suficiente para lucrar com a viagem.",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "Jogador 1 · Comprar carga\nDesenhar a primeira carga a começar muito. Desenhar novamente pode aumentar o seu valor e os rivais de preço vão pagar.",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "Jogador 1 · Comprar carga\nAdicione uma segunda carga. O lote agora usa mais do espaço limitado de um comprador.",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Jogador 1 · Leiloar carga\nOfereça o lote no leilão. Compare o seu valor combinado com o custo da próxima oferta."
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "Jogador 1 · Leiloar carga\nOfereça o lote no leilão. Compare o seu valor combinado com o custo da próxima oferta.",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "Jogador 2\nO resultado dependerá de o dinheiro restante após o último leilão e a venda. Os saldos finais serão 98 / 153 / 132, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -2122,7 +2128,8 @@
         "Buy valuable cargo at auction while keeping enough money to profit from the voyage.": "在拍卖时购买贵重货物,同时保留足够的钱,从航行中获利。",
         "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.": "玩家 1 · 抽货物\n绘制第一批货物以开始很多。 再次绘制可以增加其价值, 价格对手将付出代价 。",
         "Player 1 · Draw cargo\nAdd a second cargo. The lot now uses more of a buyer's limited ship space.": "玩家 1 · 抽货物\n加上第二批货现在的货多的是买家有限的船位",
-        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "玩家 1 · 拍卖这批货\n拍卖时提供批次。 将其合并价值与下个出价的成本相比较 。"
+        "Player 1 · Auction cargo\nOffer the lot at auction. Compare its combined value with the cost of the next bid.": "玩家 1 · 拍卖这批货\n拍卖时提供批次。 将其合并价值与下个出价的成本相比较 。",
+        "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win.": "玩家 2\n胜负将取决于最后一场拍卖并结算后的现金余额。 按座位顺序，最终现金余额将为98 / 153 / 132。 玩家2将获胜。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2331,8 +2338,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Buy valuable cargo at auction while keeping enough money to profit from the voyage.",
-        "move": null
+        "text": "Buy valuable cargo at auction while keeping enough money to profit from the voyage."
       },
       {
         "text": "Player 1 · Draw cargo\nDraw the first cargo to start a lot. Drawing again can increase its value and the price rivals will pay.",
@@ -2351,6 +2357,357 @@
         "move": {
           "sell": true
         }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "move": {
+          "bid": 7
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 8
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 7
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 8
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 7
+        }
+      },
+      {
+        "move": {
+          "bid": 11
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 7
+        }
+      },
+      {
+        "move": {
+          "bid": 10
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        },
+        "text": "Player 2\nThe result will depend on cash remaining after the final auction and sale. The final cash totals will be 98 / 153 / 132 in seat order. Player 2 will win."
       }
     ]
   }

@@ -4785,7 +4785,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "Besiege rivalisierende Armeen auf einem Dreier-Board. Die dritte Armee kann einen Austausch zwischen den beiden anderen ausnutzen.",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "Shus Kanonen-Fang auf der ganzen Welt. Suchen Sie nach dem intervenierenden Bildschirm, der eine Kanonen-Fang möglich macht.",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei macht seine eigene Kanone an einer anderen Front. Der nächste Zug gehört Wu, nicht zurück zu Shu.",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "Wus Wagen nimmt die fortgeschrittene Shu Kanone. Eine erfolgreiche Ergreifung kann ein Stück offen für die dritte Armee lassen."
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "Wus Wagen nimmt die fortgeschrittene Shu Kanone. Eine erfolgreiche Ergreifung kann ein Stück offen für die dritte Armee lassen.",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "Shu übernehmen. Gegen den Angriff auf den König gibt es keine legale Verteidigung. Mit diesem Zug gewinnt P3."
       },
       "client_strings": {
         "title": "Schach der Drei Reiche",
@@ -4839,7 +4840,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "Derrota a los ejércitos rivales en una tabla de tres vías.",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "Shu captura el cañón en todo el tablero, busca la pantalla que intervenga y que haga posible una captura de cañón.",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei hace su propia captura de cañón en otro frente.",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "El carro de Wu toma el cañón Shu avanzado. Una captura exitosa puede dejar una pieza abierta al tercer ejército."
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "El carro de Wu toma el cañón Shu avanzado. Una captura exitosa puede dejar una pieza abierta al tercer ejército.",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "Reclamar a Shu. El ataque al rey no dejará ninguna defensa legal. Esta jugada dará la victoria a P3."
       },
       "client_strings": {
         "title": "Ajedrez de los Tres Reinos",
@@ -4893,7 +4895,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "La troisième armée peut exploiter un échange entre les deux autres.",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "Le canon de Shu capture à travers le tableau.",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei fait sa propre capture de canon sur un autre front. Le prochain mouvement appartient à Wu, pas de retour à Shu.",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "Le char de Wu prend le canon Shu avancé. Une capture réussie peut laisser une pièce ouverte à la troisième armée."
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "Le char de Wu prend le canon Shu avancé. Une capture réussie peut laisser une pièce ouverte à la troisième armée.",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "Prendre Shu. L’attaque contre le roi ne laissera aucune parade légale. Ce coup donnera la victoire à P3."
       },
       "client_strings": {
         "title": "Échecs des Trois Royaumes",
@@ -4947,7 +4950,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "Derrotar exércitos rivais num tabuleiro de três vias, o terceiro exército pode explorar uma troca entre os outros dois.",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "O canhão de Shu captura em todo o bordo.",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei faz a sua própria captura de canhão em outra frente. O próximo movimento pertence a Wu, não de volta a Shu.",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "O carro de Wu leva o canhão Shu avançado. Uma captura bem sucedida pode deixar uma peça aberta para o terceiro exército."
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "O carro de Wu leva o canhão Shu avançado. Uma captura bem sucedida pode deixar uma peça aberta para o terceiro exército.",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "Assumir Shu. O ataque ao rei não deixará nenhuma defesa legal. Esta jogada dará a vitória a P3."
       },
       "client_strings": {
         "title": "Xadrez dos Três Reinos",
@@ -5001,7 +5005,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "第三支军队可以利用其他两支军队之间的交换",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "舒的炮兵横扫了整个区域 寻找能让炮兵大炮大获的 干扰屏",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "魏威在另一条战线上 自己抓大炮 下一步是吴的,不是回舒",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "武军乘车攻占了先进的舒大炮 成功捕捉后,第三军可以攻下一小片"
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "武军乘车攻占了先进的舒大炮 成功捕捉后,第三军可以攻下一小片",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "接管蜀. 王将受到攻击，守方没有任何合法应对。 这一步将让 P3 获胜。"
       },
       "client_strings": {
         "title": "三国棋",
@@ -5055,7 +5060,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "तीनवे बोर्ड पर विरोधी सेना को हराएँ. तीसरी सेना दूसरे दो के बीच एक विनिमय का लाभ उठा सकती है.",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "ली के लेप के बोर्ड के पार ले सकते हैं. इस स्क्रीन के लिए देखें कि एक पारॉन कैप्चर संभव बनाता है.",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "वेनी अपनी खुद के सिवानॉन ले लेती है. अगली चाल ली के पीछे नहीं, वे वु के अंतर्गत आता है.",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "वमू के रथ में बड़ी लीपॉन है. एक सफल कैप्चर तीसरी सेना के लिए एक टुकड़ा छोड़ सकते हैं."
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "वमू के रथ में बड़ी लीपॉन है. एक सफल कैप्चर तीसरी सेना के लिए एक टुकड़ा छोड़ सकते हैं.",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "शू लें. राजा पर हमले से बचने की कोई वैध चाल नहीं रहेगी। इस चाल से P3 जीतेंगे।"
       },
       "client_strings": {
         "title": "तीन राज्यों की शतरंज",
@@ -5109,7 +5115,8 @@
         "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "هزيمة الجيوش المتنافسة على لوحة ثلاثية. يمكن للجيش الثالث استغلال التبادل بين الاثنين الآخرين.",
         "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "مدفع شو يلتقط في جميع المجالات. ابحث عن الشاشة المتداخلة التي تجعل التقاط المدفع ممكنًا.",
         "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "(وي) يقوم بأسر مدفعه الخاص على جبهة أخرى، الخطوة التالية تخص (وو) وليس (شو)",
-        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "عربة (وو) تأخذ مدفع (شو) المتقدم، القبض الناجح يمكن أن يترك قطعة مفتوحة للجيش الثالث"
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "عربة (وو) تأخذ مدفع (شو) المتقدم، القبض الناجح يمكن أن يترك قطعة مفتوحة للجيش الثالث",
+        "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win.": "ضم شو. لن يبقى أي دفاع قانوني أمام الهجوم على الملك. ستمنح هذه الحركة الفوز لـ P3."
       },
       "client_strings": {
         "title": "شطرنج الممالك الثلاث",
@@ -5160,28 +5167,498 @@
         "text": "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two."
       },
       {
-        "text": "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.",
         "move": {
           "from": 19,
           "to": 97,
           "kind": "move"
-        }
+        },
+        "text": "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible."
       },
       {
-        "text": "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.",
         "move": {
           "from": 64,
+          "to": 7,
+          "kind": "move"
+        },
+        "text": "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu."
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 97,
+          "kind": "move"
+        },
+        "text": "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army."
+      },
+      {
+        "move": {
+          "from": 8,
           "to": 7,
           "kind": "move"
         }
       },
       {
-        "text": "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.",
         "move": {
-          "from": 98,
-          "to": 97,
+          "from": 70,
+          "to": 91,
           "kind": "move"
         }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 91,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 85,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 37,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 21,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 65,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 97,
+          "to": 133,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 20,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 76,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 133,
+          "to": 129,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 37,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 81,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 129,
+          "to": 126,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 125,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 126,
+          "to": 128,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 82,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 76,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 128,
+          "to": 78,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 85,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 80,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 121,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 83,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 112,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 121,
+          "to": 119,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 72,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 109,
+          "to": 88,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 119,
+          "to": 123,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 39,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 80,
+          "to": 72,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 123,
+          "to": 117,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 51,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 81,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 117,
+          "to": 53,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 67,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 35,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 52,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 87,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 33,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 51,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 67,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 31,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 13,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 42,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 67,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 87,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 58,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 130,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 88,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 43,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 88,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 125,
+          "to": 37,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 32,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 52,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 122,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 49,
+          "kind": "claim"
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 15,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 130,
+          "to": 131,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 131,
+          "to": 122,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 132,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 122,
+          "to": 21,
+          "kind": "move"
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 3,
+          "kind": "claim"
+        },
+        "text": "Claim Shu. The attack on the king will leave the defending side without a legal escape. This move will give P3 the win."
       }
     ]
   }

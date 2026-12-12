@@ -39,11 +39,13 @@ import datetime as dt
 import json
 from dataclasses import replace
 
+from game_platform import engagement
 from game_platform.cosmetics import merged_cosmetics
 from game_platform.move_history import MoveHistory
 from game_platform.models import TokenMovement
 from game_platform.query_store import MOVE_ADAPTER
 from game_platform.ratings import merge_ratings
+from game_platform.store import transfer_game_vote
 
 MERGE_STAGES = (
     "check_matches",
@@ -53,6 +55,7 @@ MERGE_STAGES = (
     "invites",
     "experiment_assignments",
     "libraries",
+    "game_votes",
     "finalize",
 )
 
@@ -199,7 +202,8 @@ def _merge_stage_record(store, ref, stage, state, source_id, into_id):
             _save_stage(store, ref, job, stage, {**state, "complete": True})
             return True
         doc = docs[0]
-        record = store._decode(kind, doc.to_dict(), doc.reference)
+        record = (store._game_vote_of(doc.to_dict()) if stage == "game_votes"
+                  else store._decode(kind, doc.to_dict(), doc.reference))
         if record is not None:
             apply(store, record)
             counts = job.get("counts", {})
@@ -296,6 +300,9 @@ class _SharedActiveMatch(Exception):
 
 
 def _merge_stage_plan(stage, source_id, into_id):
+    if stage == "game_votes":
+        return (stage, [("user_id", "==", source_id)],
+                lambda store, vote: transfer_game_vote(store, vote, store.get_user(into_id)))
     if stage == "libraries":
         return (
             stage,
@@ -424,7 +431,8 @@ def _check_merge_lifecycle(store, source_id, into_id):
     return source, into
 
 
-def _merge_finalize(store, job):
+def _merge_finalize(store, job, *, today=None):
+    today = today or _now().date()
     source, into = _check_merge_lifecycle(store, job["source_id"], job["into_id"])
     if source.id == into.id:
         raise ValueError("cannot merge a user into itself")
@@ -483,6 +491,9 @@ def _merge_finalize(store, job):
         claimed_cosmetic_collection_ids=tuple(dict.fromkeys((*into.claimed_cosmetic_collection_ids, *source.claimed_cosmetic_collection_ids))),
         equipped_cosmetic_ids=worn,
         game_ratings=merge_ratings(into.game_ratings, source.game_ratings),
+        game_rated_counts={game: into.game_rated_counts.get(game, 0) + source.game_rated_counts.get(game, 0)
+                           for game in into.game_rated_counts.keys() | source.game_rated_counts.keys()},
+        daily=engagement.merge(into.daily, source.daily, today),
         friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *into.replaced_user_ids, *absorbed},
         previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
         - {into.id, *into.replaced_user_ids, *absorbed} - into.friend_ids - source.friend_ids,
@@ -511,6 +522,7 @@ def _merge_finalize(store, job):
         updated_at=_now(),
     )
     store.put_user(into)
+    engagement.reindex_merged_player(store, source, into, today)
     from game_platform.recruitment_history import mark_merged
     for uid in absorbed:
         old = store.get_user(uid)
@@ -528,7 +540,7 @@ def _merge_finalize(store, job):
                 claimed_cosmetic_collection_ids=(),
                 owned_cosmetic_ids=(),
                 equipped_cosmetic_ids=(),
-                game_ratings={},
+                game_ratings={}, game_rated_counts={}, daily={},
                 friend_ids=frozenset(),
                 previous_opponent_ids=frozenset(),
                 notifications=(),

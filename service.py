@@ -84,7 +84,7 @@ from game_platform.game_testing import (
     test_server_code,
 )
 from game_platform.push import LogPushNotifier, PushMessage, PushNotifier
-from game_platform.store import InMemoryStore, Store
+from game_platform.store import InMemoryStore, Store, transfer_game_vote
 from game_platform import translation as translation_module
 from game_platform.translation import Translator, TranslationService
 
@@ -1796,7 +1796,7 @@ class GamePlatform:
         email > guest); on ties the requested direction is kept.
 
         The caller must prove control of BOTH accounts: they authenticate as the
-        merged-away (replaced) user, and [into_password] must be the target's
+        requested source user, and [into_password] must be the target's
         password. Otherwise anyone could merge their own account into a victim's
         public user id and, since the replaced account's credentials then resolve
         to the survivor, act as the victim. Returns the surviving user.
@@ -1812,13 +1812,11 @@ class GamePlatform:
                 raise ForbiddenError(
                     "into_password is not the target account's password"
                 )
+            if self._resolve_replaced(source).id != caller_id:
+                raise ForbiddenError("only the source user can request the merge")
             source, target = self._merge_pair(
                 source, target, prefer_first_as_source=True
             )
-            if source.id != caller_id:
-                raise ForbiddenError(
-                    "only the merged-away user can request the merge"
-                )
             return self._merge_locked(source=source, into=target)
 
     def _merge_pair(
@@ -1858,6 +1856,8 @@ class GamePlatform:
         for match in self._store.list_matches_involving(from_user_id):
             if match.status != "over" and match.seat_of(from_user_id) is not None and match.seat_of(into_user_id) is not None:
                 raise ConflictError("wait until shared matches end before merging these accounts")
+        for vote in self._store.list_user_game_votes(from_user_id):
+            transfer_game_vote(self._store, vote, into)
         for assignment in self._store.list_experiment_assignments():
             if assignment.user_id != from_user_id:
                 continue
@@ -1959,6 +1959,7 @@ class GamePlatform:
             ):
                 invited_by = source_inviter
                 attribution = source
+        today = self._utc_today()
         owned_cosmetics, worn_cosmetics, refund = merged_cosmetics(into, source)
         self._record_token_movement(into, source.token_balance, reason="account_merged")
         self._record_token_movement(into, refund, reason="account_merged")
@@ -1980,7 +1981,7 @@ class GamePlatform:
                 game: into.game_rated_counts.get(game, 0) + source.game_rated_counts.get(game, 0)
                 for game in {*into.game_rated_counts, *source.game_rated_counts}
             },
-            daily=engagement.merge(into.daily, source.daily),
+            daily=engagement.merge(into.daily, source.daily, today),
             friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *replaced_ids},
             previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
             - {into.id, *replaced_ids} - into.friend_ids - source.friend_ids,
@@ -2012,6 +2013,7 @@ class GamePlatform:
             updated_at=self._clock(),
         )
         self._store.put_user(into)
+        engagement.reindex_merged_player(self._store, source, into, today)
         recruitment_history.mark_merged(self._store, source.id, into.id, at=self._clock())
         # The durable graph also collapses ancestry inside a merged account.
         # Keep the live pointer aligned, including an inviter deleted earlier.
@@ -6602,6 +6604,16 @@ class GamePlatform:
             if remaining != user.notifications:
                 self._store.put_user(replace(user, notifications=remaining))
 
+    @staticmethod
+    def _notification_group(item: UserNotification) -> tuple[str, str]:
+        if item.match_id:
+            return "match", item.match_id
+        if item.event not in ("audio", "video"):
+            room = parse_qs(urlsplit(item.url).fragment).get("chat", [""])[0]
+            if re.fullmatch(r"[0-9a-f]{64}", room):
+                return "chat", room
+        return "notification", item.id
+
     def list_notifications(self, *, caller: User, limit: int = 20,
                            cursor: str | None = None) -> dict[str, Any]:
         """Unread updates, newest per match, from the fresh authenticated account."""
@@ -6617,10 +6629,10 @@ class GamePlatform:
             if index is None:
                 raise InvalidRequestError("invalid notification cursor")
             start = index + 1
-        seen: set[str] = set()
+        seen: set[tuple[str, str]] = set()
         unread = []
         for index, item in enumerate(entries):
-            group = item.match_id or item.id
+            group = self._notification_group(item)
             if item.read_at is not None or group in seen:
                 continue
             seen.add(group)
@@ -6646,11 +6658,9 @@ class GamePlatform:
                 fields = parse_qs(urlsplit(item.url).fragment)
                 if all(key in fields for key in ("chat", "sender", "message")):
                     acknowledge(self._store, caller_id, fields["chat"][0], fields["sender"][0], fields["message"][0], "read")
-            dismissed_ids = tuple(
-                entry.id for entry in entries[index:]
-                if entry.id == item.id or item.match_id is not None
-                and entry.match_id == item.match_id
-            )
+            group = self._notification_group(item)
+            dismissed_ids = tuple(entry.id for entry in entries[index:]
+                                  if self._notification_group(entry) == group)
             now = self._clock()
             updated = tuple(
                 replace(entry, read_at=now) if entry.id in dismissed_ids and entry.read_at is None
@@ -7042,6 +7052,12 @@ class GamePlatform:
         with self._lock:
             old, totals = self._store.get_game_vote(game.id, caller.id)
             if old is None:
+                # A merge may have moved this vote since the initial account read.
+                active = self._resolve_replaced(self._require_user(caller.id))
+                if active.id != caller.id:
+                    caller = active
+                    old, totals = self._store.get_game_vote(game.id, caller.id)
+            if old is None:
                 self._check_vote_match(game.id, caller.id, match)
             now = self._clock()
             if comment is None:
@@ -7429,6 +7445,8 @@ class GamePlatform:
     def _update_match_ratings(
         self, match: Match, payout_order: dict[int, int | Fraction] | None,
     ) -> None:
+        if match.end_reason == "timed_out" and not self._enough_mission_moves(match):
+            return
         order = ratings.result_order(match, payout_order)
         if order is None:
             return
@@ -7498,10 +7516,12 @@ class GamePlatform:
         humans = [s.user_id for s in match.seats if s.kind == "human" and s.user_id]
         made: dict[str, int] = {}
         for move in match.moves[len(previous.moves):]:
+            if move.move == {"type": "player_left"}:
+                continue
             if move.made_by_user_id is not None and move.made_by_user_id in humans:
                 made[move.made_by_user_id] = made.get(move.made_by_user_id, 0) + 1
         winners: set[str] = set()
-        if previous.status != "over" and match.status == "over" and len(match.moves) >= engagement.MIN_MOVES_FOR_WIN:
+        if previous.status != "over" and match.status == "over" and self._enough_mission_moves(match):
             order = ratings.result_order(match, payout_order) or {}
             best = max(order.values(), default=0)
             places = {index for index, place in order.items() if best and place == best}
@@ -7531,6 +7551,18 @@ class GamePlatform:
             )
             self._record_daily(user_id, events, match_id=match.id, pays=people and verified,
                                game_id=match.game_id)
+
+    @staticmethod
+    def _enough_mission_moves(match: Match) -> bool:
+        minimum = engagement.MIN_MOVES_FOR_WIN
+        if len(match.moves) < minimum:
+            return False
+        # Each departed seat contributes at most one departure record. Only a
+        # short game near the threshold needs a history read.
+        departures = sum(not seat.active for seat in match.seats)
+        if len(match.moves) - departures >= minimum:
+            return True
+        return sum(move.move != {"type": "player_left"} for move in match.moves) >= minimum
 
     def _record_single_player_missions(self, previous: Match | None, snapshot: dict, caller_id: str) -> None:
         """Progress from a synced device match. It never pays tokens: the rules ran
@@ -7646,10 +7678,13 @@ class GamePlatform:
         caller = self._store.get_user(caller_id) if caller_id else None
         if caller is not None:
             caller = self._resolve_replaced(caller)
+        hidden = caller.blocked_user_ids if caller is not None else frozenset()
         entries, you_rank, rank = [], None, 0
         for row in self._store.get_leaderboard(game_id):
             if len(entries) >= engagement.LEADERBOARD_SHOWN and you_rank is not None:
                 break
+            if row["user_id"] in hidden:
+                continue
             user = self._store.get_user(row["user_id"])
             if user is None or user.replaced_by_user_id is not None or user.deletion_started_at is not None:
                 continue

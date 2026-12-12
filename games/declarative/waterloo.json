@@ -2084,7 +2084,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "تقدم وحدة قوية من A5 إلى A4. هو الآن خطوة أقرب إلى الطعن في الملف.",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "المنافس يجيب من A1 إلى A2. كلا الجانبين يتطوران على نفس الطريق.",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "تقدم إلى A3. الوحدات الآن متجاورة ، مما يجعل الصدام ممكنًا في الخطوة التالية.",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "هجوم من A2 إلى A3. تحقق من نتيجة مقارنة القوة قبل التخطيط للتقدم التالي."
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. ستقضي المواجهة الأخيرة على الوحدتين، ولن تتبقى قوات لأي طرف. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2129,7 +2129,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Vorrücken einer starken Einheit von A5 auf A4. Es ist jetzt ein Schritt näher an der Datei anzufechten.",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "Der Gegner antwortet von A1 auf A2. Beide Seiten entwickeln sich auf der gleichen Route.",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Vorwärts zur A3. Die Einheiten sind jetzt angrenzend, was einen Zusammenstoß im nächsten Zug möglich macht.",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Angriff von A2 in A3. Überprüfen Sie das Ergebnis des Stärkevergleichs, bevor Sie den nächsten Vorschuss planen."
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. Der letzte Kampf beseitigt beide Einheiten. Keine Seite behält Streitkräfte. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2174,7 +2174,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Avance una unidad fuerte de A5 a A4. Ahora es un paso más cerca de la impugnación del archivo.",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "Las respuestas del oponente de A1 a A2. Ambos lados se están desarrollando en la misma ruta.",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Avance a A3. Las unidades ahora son adyacentes, haciendo posible un choque en el siguiente movimiento.",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Ataque de A2 a A3. Compruebe el resultado de la comparación de resistencia antes de planificar el siguiente avance."
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. El último combate eliminará ambas unidades. Ningún bando conservará fuerzas. La partida terminará en empate."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2219,7 +2219,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Avancez une unité solide de A5 à A4. C'est maintenant un pas plus près de contester le dossier.",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "Les réponses de l'adversaire de A1 à A2. Les deux côtés se développent sur la même route.",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Avance vers l'A3. Les unités sont maintenant adjacentes, ce qui rend possible un choc sur le prochain mouvement.",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Attaque de A2 à A3. Vérifiez le résultat de la comparaison de la force avant de planifier la prochaine avance."
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. Le dernier combat éliminera les deux unités. Aucun camp ne gardera de forces. La partie se terminera par un match nul."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2264,7 +2264,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "A5 से A4 तक एक मजबूत इकाई को उन्नत करता है. यह फ़ाइल को प्रतियोगिता में लाने के लिए अब एक कदम है.",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "विरोधी उत्तर A1 से A2 तक. दोनों पक्षों एक ही रास्ते पर बढ़ रहे हैं.",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "ए3 में पहले से ही। इकाइयों अब एक निकट है, और अगली चाल पर एक संघर्ष संभव कर रही है।",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "A2 में से हमला. अगले पहले पहले योजना की तुलना में बल के परिणाम की जाँच करें."
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. आखिरी मुठभेड़ दोनों टुकड़ियाँ हटाएगी। किसी पक्ष की सेना नहीं बचेगी। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2309,7 +2309,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Avance uma unidade forte de A5 para A4. Agora é um passo mais perto de contestar o arquivo.",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "O adversário responde de A1 a A2. Ambos os lados estão se desenvolvendo na mesma rota.",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Avançar para A3. As unidades estão agora adjacentes, tornando possível um choque no próximo movimento.",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Ataque de A2 para A3. Verifique o resultado da comparação de força antes de planejar o próximo avanço."
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. O último combate eliminará as duas unidades. Nenhum lado ficará com forças. A partida terminará empatada."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2354,7 +2354,7 @@
         "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "将一个强大的单位从A5推进到A4, 更接近于对文件进行质疑。",
         "The opponent answers from A1 to A2. Both sides are developing on the same route.": "对方从A1到A2的回答 双方都在同一条路上发展",
         "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "向A3部队前进,部队现在相邻,因此在下一步行动时有可能发生冲突。",
-        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "从A2到A3攻击。 在计划下一个预发计划之前,先检查强度比较的结果。"
+        "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw.": "13 → 12. 最后一次交战将消灭双方仅存的部队，棋盘上不再有兵力。 对局将以平局结束。"
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2395,32 +2395,116 @@
         "text": "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares."
       },
       {
-        "text": "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.",
         "move": {
           "from": 20,
           "to": 15
-        }
+        },
+        "text": "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file."
       },
       {
-        "text": "The opponent answers from A1 to A2. Both sides are developing on the same route.",
         "move": {
           "from": 0,
           "to": 5
-        }
+        },
+        "text": "The opponent answers from A1 to A2. Both sides are developing on the same route."
       },
       {
-        "text": "Advance to A3. The units are now adjacent, making a clash possible on the next move.",
         "move": {
           "from": 15,
           "to": 10
-        }
+        },
+        "text": "Advance to A3. The units are now adjacent, making a clash possible on the next move."
       },
       {
-        "text": "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.",
         "move": {
           "from": 5,
           "to": 10
         }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 11
+        },
+        "text": "13 → 12. The final clash will remove both units. Neither side will have any strength left on the board. The game will end in a draw."
       }
     ]
   }

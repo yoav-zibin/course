@@ -4361,7 +4361,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Mueve a los seis contrabandistas al barco.",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "Juega el ancla para mover a un contrabandista desde el principio hasta el primer espacio abierto de anclaje.",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Juega a una estrella para traer a un segundo contrabandista a la ruta. Diferentes símbolos dan acceso a diferentes puntos de parada.",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "La primera estrella está ocupada, así que este contrabandista alcanza la siguiente estrella abierta más adelante."
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "La primera estrella está ocupada, así que este contrabandista alcanza la siguiente estrella abierta más adelante.",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "Jugar estrella → Bote. Gana el primer jugador con sus seis contrabandistas en el bote. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "boat": "Bote",
@@ -4423,7 +4424,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Déplacez les six passeurs vers le bateau. Une carte envoie un passeur au prochain symbole correspondant inoccupé.",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "Jouez l'ancre pour déplacer un passeur du début au premier espace ouvert.",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Jouer une étoile pour amener un deuxième passeur sur le parcours. Différents symboles donnent accès à différents points d'arrêt.",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Jouez une autre étoile dès le départ. La première étoile est occupée, donc ce passeur atteint la prochaine étoile ouverte plus loin."
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Jouez une autre étoile dès le départ. La première étoile est occupée, donc ce passeur atteint la prochaine étoile ouverte plus loin.",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "Jouer étoile → Barque. Le premier joueur avec ses six contrebandiers dans la barque gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "boat": "Barque",
@@ -4485,7 +4487,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Verschieben Sie alle sechs Schmuggler auf das Boot. Eine Karte sendet einen Schmuggler zum nächsten unbesetzten passenden Symbol.",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "Spielen Sie den Anker, um einen Schmuggler vom Start in den ersten offenen Ankerplatz zu bewegen.",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Spielen Sie einen Stern, um einen zweiten Schmuggler auf die Route zu bringen. Verschiedene Symbole geben Zugang zu verschiedenen Haltepunkten.",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Spielen Sie einen anderen Stern von Anfang an. Der erste Stern ist besetzt, so dass dieser Schmuggler den nächsten offenen Stern weiter voraus erreicht."
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Spielen Sie einen anderen Stern von Anfang an. Der erste Stern ist besetzt, so dass dieser Schmuggler den nächsten offenen Stern weiter voraus erreicht.",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "Stern spielen → Boot. Wer zuerst alle sechs Schmuggler im Boot hat, gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "boat": "Boot",
@@ -4547,7 +4550,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Movam os seis contrabandistas para o barco, e um cartão manda um contrabandista para o próximo símbolo de correspondência desocupado.",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "Jogue a âncora para mover um contrabandista do início para o primeiro espaço aberto.",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Jogue uma estrela para trazer um segundo contrabandista para a rota. Diferentes símbolos dão acesso a diferentes pontos de parada.",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Toque outra estrela desde o início. A primeira estrela está ocupada, então este contrabandista chega à próxima estrela aberta mais à frente."
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Toque outra estrela desde o início. A primeira estrela está ocupada, então este contrabandista chega à próxima estrela aberta mais à frente.",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "Jogar estrela → Barco. Vence o primeiro jogador com os seis contrabandistas no barco. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "boat": "Barco",
@@ -4609,7 +4613,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "将所有六个走私犯都移到船上,一张卡将走私犯送到下一个未占用的匹配符号处。",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "玩锚,将走私者从头移动到第一个打开的锚空间。",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "播放一个明星, 将第二个走私者带到路线上。 不同的符号允许进入不同的停止点 。",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "从一开始就播放另一个恒星。 第一个恒星被占用, 所以这个走私者会到达前面更远的下一个恒星。"
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "从一开始就播放另一个恒星。 第一个恒星被占用, 所以这个走私者会到达前面更远的下一个恒星。",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "打出星星 → 小船. 最先让六名走私者全部登船的玩家获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "boat": "小船",
@@ -4671,7 +4676,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "सभी छह प्रेरितों को नाव पर ले जाएँ. एक कार्ड को एक कप्पर अगले मेल खाते चिन्ह पर भेजता है.",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "एंकर को प्रारंभ से लेकर प्रथम ओपन- पीजीपी जगह तक ले जाने के लिए खेलें.",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "एक अन्य तस्कर को रास्ते पर लाने के लिए एक तारा बजाएँ. भिन्न चिह्नों को रोक सकते हैं.",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "प्रारंभ से एक और तारा बजाएँ. पहला तारा रोक रखा है, इसलिए यह थोर्निया अगले खुले तारे तक पहुँच जाता है."
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "प्रारंभ से एक और तारा बजाएँ. पहला तारा रोक रखा है, इसलिए यह थोर्निया अगले खुले तारे तक पहुँच जाता है.",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "तारा खेलें → नाव. जिसके छहों तस्कर सबसे पहले नाव में हों, वह जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "boat": "नाव",
@@ -4733,7 +4739,8 @@
         "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "انقلوا المهربين الستة إلى القارب. ترسل البطاقة مهربًا إلى رمز المطابقة غير المشغول التالي.",
         "Play the anchor to move a smuggler from the start to the first open anchor space.": "لعب مرساة لنقل مهرب من البداية إلى أول مساحة مرساة مفتوحة.",
         "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "تلعب نجمة لجلب مهرب الثاني على الطريق. رموز مختلفة تعطي الوصول إلى نقاط توقف مختلفة.",
-        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "لعب نجم آخر من البداية. يتم احتلال النجم الأول ، لذلك يصل هذا المهرب إلى النجم المفتوح التالي في الأمام."
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "لعب نجم آخر من البداية. يتم احتلال النجم الأول ، لذلك يصل هذا المهرب إلى النجم المفتوح التالي في الأمام.",
+        "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win.": "العب نجمة ← القارب. يفوز أول لاعب يصل مهرّبوه الستة إلى القارب. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "boat": "القارب",
@@ -4986,7 +4993,30 @@
         "text": "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol."
       },
       {
-        "text": "Play the anchor to move a smuggler from the start to the first open anchor space.",
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "A"
+        },
+        "text": "Play the anchor to move a smuggler from the start to the first open anchor space."
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "T"
+        },
+        "text": "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points."
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "T"
+        },
+        "text": "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead."
+      },
+      {
         "move": {
           "kind": "forward",
           "from": -1,
@@ -4994,20 +5024,532 @@
         }
       },
       {
-        "text": "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.",
         "move": {
           "kind": "forward",
           "from": -1,
+          "card": "C"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 3
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 2,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 2,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 7
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 14,
           "card": "T"
         }
       },
       {
-        "text": "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.",
+        "move": {
+          "kind": "back",
+          "from": 9
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 1,
+          "card": "W"
+        }
+      },
+      {
         "move": {
           "kind": "forward",
           "from": -1,
+          "card": "C"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 15,
           "card": "T"
         }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 6
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 5
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 5
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 4,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 6
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "C"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 11
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 4,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 4,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 6,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 15
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 11
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 4,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 5,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 8,
+          "card": "C"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 17
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 10,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 11
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 10,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 10,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 14,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 18
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 14,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 19
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 16,
+          "card": "T"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 16,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 27
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 21,
+          "card": "C"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 29
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 28
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 22,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 24,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 16,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 26
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 23,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 35
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 26,
+          "card": "T"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 30
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 31
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 23,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 28,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 10,
+          "card": "W"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 28
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 18,
+          "card": "T"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 35
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 26,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 28,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 34
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 22,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 34
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 32
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 31,
+          "card": "S"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 34
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 26,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 32,
+          "card": "L"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 34
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 14,
+          "card": "T"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 22,
+          "card": "C"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 32
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 32
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 31,
+          "card": "T"
+        }
+      },
+      {
+        "move": {
+          "kind": "back",
+          "from": 32
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 29,
+          "card": "A"
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "forward",
+          "from": 31,
+          "card": "T"
+        },
+        "text": "Play star → Boat. The first player with all six smugglers in the boat wins. This move will give P1 the win."
       }
     ]
   }

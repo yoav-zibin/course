@@ -1302,7 +1302,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "اللاعب 1 · اجمع الخشب (+2). خذ الخشب بينما تكون المساحة الخشبية مجانية. هذا يعطي الموارد لعمل بناء لاحق.",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "اللاعب 2 · اجمع الحجر (+2). تم استخدام مساحة الخشب ، لذلك المطالبة الحجر بدلا من ذلك. يتغير ترتيب مواضع العمال الموارد التي لا تزال متاحة.",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "اللاعب 1 · اجمع الحجر (+2). في النهاية يُحتسب كل 3 موارد متبقية بنقطة."
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "اللاعب 1 · اجمع الحجر (+2). في النهاية يُحتسب كل 3 موارد متبقية بنقطة.",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "ضع العامل الأخير. بعد تسجيل موارد الحديقة والبقايا ، سيكون المجموعان النهائيان مستويين. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -1371,7 +1372,8 @@
         "How to play": "So wird gespielt",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Spieler 1 · Holz sammeln (+2). Nehmen Sie Holz, während der Holzraum frei ist. Dies gibt Ressourcen für eine spätere Bauaktion.",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Spieler 2 · Stein sammeln (+2). Die Holzfläche wurde genutzt, so Anspruch Stein statt. Die Reihenfolge der Arbeiter Platzierungen ändert, welche Ressourcen weiterhin zur Verfügung.",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Spieler 1 · Stein sammeln (+2). Am Ende zählen je 3 übrige Ressourcen als 1 Punkt."
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Spieler 1 · Stein sammeln (+2). Am Ende zählen je 3 übrige Ressourcen als 1 Punkt.",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "Platzieren Sie den letzten Arbeiter. Nachdem der Park und Restressourcen gepunktet werden, werden die beiden letzten Gesamtsummen Ebene sein. Das Spiel wird in einer Ziehung enden."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -1440,7 +1442,8 @@
         "How to play": "Cómo jugar",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Jugador 1 · Recoger madera (+2). Tome madera mientras el espacio de madera es libre. Esto da recursos para una acción posterior de construcción.",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Jugador 2 · Recoger piedra (+2). El espacio de madera ha sido utilizado, así que reclama piedra en su lugar. El orden de colocación de trabajadores cambia los recursos que permanecen disponibles.",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Jugador 1 · Recoger piedra (+2). Al final cada 3 recursos sobrantes cuentan como 1 punto."
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Jugador 1 · Recoger piedra (+2). Al final cada 3 recursos sobrantes cuentan como 1 punto.",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "Coloca el último trabajador. Después del parque y los recursos sobrantes se anotan, los dos totales finales serán de nivel. El juego terminará en un empate."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1509,7 +1512,8 @@
         "How to play": "Comment jouer",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Joueur 1 · Récolter du bois (+2). Prenez du bois pendant que l'espace en bois est libre. Cela donne des ressources pour une action de construction ultérieure.",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Joueur 2 · Récolter de la pierre (+2). L'espace bois a été utilisé, donc revendiquer la pierre à la place. L'ordre des placements des travailleurs change les ressources qui restent disponibles.",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Joueur 1 · Récolter de la pierre (+2). À la fin, chaque lot de 3 ressources restantes vaut 1 point."
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Joueur 1 · Récolter de la pierre (+2). À la fin, chaque lot de 3 ressources restantes vaut 1 point.",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "Placez le dernier travailleur. Après que les ressources du parc et des restes soient notées, les deux derniers totaux seront de niveau. Le match se terminera par un tirage au sort."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -1578,7 +1582,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "खिलाड़ी 1 · लकड़ी जुटाएँ (+2). लकड़ी ले लीजिए जबकि लकड़ी खाली है ।",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "खिलाड़ी 2 · पत्थर जुटाएँ (+2). लकड़ी की जगह का इस्तेमाल किया गया है, इसलिए पत्थरों का दावा कीजिए ।",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "खिलाड़ी 1 · पत्थर जुटाएँ (+2). अंत में हर 3 बचे संसाधन 1 अंक गिने जाते हैं।"
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "खिलाड़ी 1 · पत्थर जुटाएँ (+2). अंत में हर 3 बचे संसाधन 1 अंक गिने जाते हैं।",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "आखिरी काम करनेवाले को रखें. पार्क और बायीं ओर के संसाधनों का अंक है, दो अंतिम कुल स्तर स्तर होगा. खेल ड्रा में खत्म होगा."
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -1647,7 +1652,8 @@
         "How to play": "Como jogar",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Jogador 1 · Recolher madeira (+2). Pegue madeira enquanto o espaço de madeira é livre. Isto dá recursos para uma ação posterior do edifício.",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Jogador 2 · Recolher pedra (+2). O espaço de madeira foi utilizado, então reivindicar pedra em vez. A ordem de colocação de trabalhadores muda quais recursos permanecem disponíveis.",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Jogador 1 · Recolher pedra (+2). No fim, cada 3 recursos restantes valem 1 ponto."
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Jogador 1 · Recolher pedra (+2). No fim, cada 3 recursos restantes valem 1 ponto.",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "Coloque o último trabalhador. Depois que o parque e os recursos sobrarem são marcados, os dois totais finais serão nível. O jogo terminará em um empate."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1716,7 +1722,8 @@
         "How to play": "玩法",
         "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "玩家 1 · 采集木材（+2）. 趁木质空间空闲时取木头, 这样就可以为以后的建筑行动提供资源 。",
         "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "玩家 2 · 采集石头（+2）. 工人安置顺序改变了仍然可利用的资源。",
-        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "玩家 1 · 采集石头（+2）. 结束时每3个剩余资源算1分。"
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "玩家 1 · 采集石头（+2）. 结束时每3个剩余资源算1分。",
+        "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw.": "放置最后一个工人。 在公园和剩余资源分到分数后, 最终的两组资源总数将达到等值。 游戏将结束一个平局 。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -1783,22 +1790,78 @@
         "text": "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points."
       },
       {
-        "text": "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.",
+        "move": {
+          "spot": 0
+        },
+        "text": "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action."
+      },
+      {
+        "move": {
+          "spot": 1
+        },
+        "text": "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available."
+      },
+      {
+        "move": {
+          "spot": 1
+        },
+        "text": "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point."
+      },
+      {
         "move": {
           "spot": 0
         }
       },
       {
-        "text": "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.",
+        "move": {
+          "spot": 3
+        }
+      },
+      {
+        "move": {
+          "spot": 2
+        }
+      },
+      {
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "move": {
+          "spot": 3
+        }
+      },
+      {
         "move": {
           "spot": 1
         }
       },
       {
-        "text": "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.",
+        "move": {
+          "spot": 4
+        }
+      },
+      {
+        "move": {
+          "spot": 3
+        }
+      },
+      {
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "move": {
+          "spot": 0
+        }
+      },
+      {
         "move": {
           "spot": 1
-        }
+        },
+        "text": "Place the last worker. After the park and leftover resources are scored, the two final totals will be level. The game will end in a draw."
       }
     ]
   }

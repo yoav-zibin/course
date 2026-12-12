@@ -1375,7 +1375,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "Descubre dos cartas. Una pareja suma uno y permite repetir. Un fallo pasa el turno; la siguiente carta oculta el fallo. Gana quien tenga más de las ocho parejas.",
         "Find matching pairs. A match scores one and earns another turn.": "Encontrar pares coincidentes. Una coincidencia resultados uno y gana otro turno.",
         "Turn one card face up. Remember both the picture and the square.": "Da vuelta una carta boca arriba. Recuerda tanto la imagen como el cuadrado.",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Revela otra tarjeta para probar un par. Las imágenes difieren, por lo que el turno pasa y sus ubicaciones se convierten en pistas."
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Revela otra tarjeta para probar un par. Las imágenes difieren, por lo que el turno pasa y sus ubicaciones se convierten en pistas.",
+        "Reveal the top left card to learn a new location before seeking its partner.": "Descubre la carta superior izquierda para memorizar otro lugar antes de buscar su pareja.",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "Así se descubrirá la última pareja. Esta jugada dará la victoria a P1. Marcador final: 6 – 2."
       },
       "client_strings": {
         "title": "Parejas de memoria",
@@ -1399,7 +1401,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "Retournez deux cartes. Une paire marque un point et permet de rejouer. Sinon le tour passe ; la prochaine carte masque les précédentes. Le plus de paires sur huit gagne.",
         "Find matching pairs. A match scores one and earns another turn.": "Trouver des paires de correspondances. Un match marque un et gagne un autre tour.",
         "Turn one card face up. Remember both the picture and the square.": "Tourne une carte en face. Souvenez-vous de l'image et de la place.",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Révélez une autre carte pour tester une paire. Les images diffèrent, de sorte que le tour passe et leurs emplacements deviennent des indices."
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Révélez une autre carte pour tester une paire. Les images diffèrent, de sorte que le tour passe et leurs emplacements deviennent des indices.",
+        "Reveal the top left card to learn a new location before seeking its partner.": "Retournez la carte en haut à gauche pour mémoriser un nouvel emplacement avant de chercher sa paire.",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "Cela révélera la dernière paire. Ce coup donnera la victoire à P1. Score final : 6 – 2."
       },
       "client_strings": {
         "title": "Jeu de mémoire",
@@ -1423,7 +1427,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "Decke zwei Karten auf. Ein Paar zählt einen Punkt und erlaubt einen weiteren Zug. Sonst wechselt der Zug; beim nächsten Aufdecken werden sie verdeckt. Die meisten der acht Paare gewinnen.",
         "Find matching pairs. A match scores one and earns another turn.": "Finde passende Paare. Ein Match punktet eins und verdient einen weiteren Zug.",
         "Turn one card face up. Remember both the picture and the square.": "Drehen Sie eine Karte offen nach oben. Denken Sie sowohl an das Bild als auch an das Quadrat.",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Zeigen Sie eine andere Karte, um für ein Paar zu testen. Die Bilder unterscheiden sich, so dass die Wendung vorbei und ihre Standorte Hinweise werden."
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Zeigen Sie eine andere Karte, um für ein Paar zu testen. Die Bilder unterscheiden sich, so dass die Wendung vorbei und ihre Standorte Hinweise werden.",
+        "Reveal the top left card to learn a new location before seeking its partner.": "Decke die Karte oben links auf und merke dir ihren Platz, bevor du den Partner suchst.",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "Damit wird das letzte Paar aufgedeckt. Mit diesem Zug gewinnt P1. Endstand: 6 – 2."
       },
       "client_strings": {
         "title": "Paare finden",
@@ -1447,7 +1453,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "Revele duas cartas. Um par vale um ponto e outra vez. Um erro passa a vez; a próxima carta esconde o erro. Quem tiver mais dos oito pares vence.",
         "Find matching pairs. A match scores one and earns another turn.": "Encontre pares correspondentes. Um jogo marca um e ganha outra volta.",
         "Turn one card face up. Remember both the picture and the square.": "Vire uma carta de cara para cima. Lembre-se tanto da imagem e o quadrado.",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Revelar outra carta para testar para um par. As imagens diferem, então a volta passa e seus locais se tornam pistas."
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "Revelar outra carta para testar para um par. As imagens diferem, então a volta passa e seus locais se tornam pistas.",
+        "Reveal the top left card to learn a new location before seeking its partner.": "Vire a carta do canto superior esquerdo para memorizar outro local antes de buscar seu par.",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "Isso revelará o último par. Esta jogada dará a vitória a P1. Placar final: 6 – 2."
       },
       "client_strings": {
         "title": "Jogo da memória",
@@ -1471,7 +1479,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "翻开两张牌。配对得一分并继续，否则换人，下次翻牌时盖住。八对牌中配对最多者获胜。",
         "Find matching pairs. A match scores one and earns another turn.": "找到对对对,一个得分的对一个 赚到另一个转折",
         "Turn one card face up. Remember both the picture and the square.": "一张牌张脸,记住照片和广场",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "另发一张牌来测试一对。图片不同,转弯路口和位置成为线索。"
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "另发一张牌来测试一对。图片不同,转弯路口和位置成为线索。",
+        "Reveal the top left card to learn a new location before seeking its partner.": "翻开左上角，先记住一张新牌的位置，再找它的配对。",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "这步将翻出最后一对相同的牌。 这一步将让 P1 获胜。 最终比分为 6 – 2。"
       },
       "client_strings": {
         "title": "记忆配对",
@@ -1495,7 +1505,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "दो पत्ते खोलें। जोड़ा मिले तो एक अंक और फिर बारी। न मिले तो बारी बदले; अगला पत्ता पिछला छिपाए। आठ में अधिक जोड़े जीतते हैं।",
         "Find matching pairs. A match scores one and earns another turn.": "जोडीयॉं ढुॅंढे",
         "Turn one card face up. Remember both the picture and the square.": "एक कार्ड का चेहरा पलटो. चित्र और वर्ग दोनों याद रखें.",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "एक जोड़े के लिए परीक्षण करने के लिए एक और कार्ड प्रकट करें ।"
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "एक जोड़े के लिए परीक्षण करने के लिए एक और कार्ड प्रकट करें ।",
+        "Reveal the top left card to learn a new location before seeking its partner.": "ऊपर बाईं ओर का पत्ता खोलकर उसकी जगह याद करें, फिर उसका जोड़ा खोजें।",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "इससे आखिरी मिलती जोड़ी खुल जाएगी। इस चाल से P1 जीतेंगे। अंतिम स्कोर 6 – 2 होगा।"
       },
       "client_strings": {
         "title": "याददाश्त के जोड़े",
@@ -1519,7 +1531,9 @@
         "Reveal two cards. A matching pair scores one and grants another turn. A mismatch passes the turn; the next reveal hides it. Most of eight pairs wins.": "اكشف بطاقتين. الزوج المتطابق يمنح نقطة ودورًا آخر. عند الاختلاف ينتقل الدور ويُخفى الزوج عند الكشف التالي. الأكثر من الأزواج الثمانية يفوز.",
         "Find matching pairs. A match scores one and earns another turn.": "العثور على أزواج مطابقة. مباراة عشرات واحد ويكسب بدوره آخر.",
         "Turn one card face up. Remember both the picture and the square.": "ارفعوا وجه بطاقة واحدة. تذكروا كلا من الصورة والمربع.",
-        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "كشف بطاقة أخرى لاختبار لزوج. تختلف الصور ، وبالتالي يمر الدور وتصبح مواقعها أدلة."
+        "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.": "كشف بطاقة أخرى لاختبار لزوج. تختلف الصور ، وبالتالي يمر الدور وتصبح مواقعها أدلة.",
+        "Reveal the top left card to learn a new location before seeking its partner.": "اكشف الورقة العلوية اليسرى لتتعلم مكاناً جديداً قبل البحث عن شريكتها.",
+        "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2.": "سيكشف ذلك آخر زوج متطابق. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 6 – 2."
       },
       "client_strings": {
         "title": "أزواج الذاكرة",
@@ -1541,16 +1555,508 @@
         "text": "Find matching pairs. A match scores one and earns another turn."
       },
       {
-        "text": "Turn one card face up. Remember both the picture and the square.",
+        "move": {
+          "cell": 4
+        },
+        "text": "Turn one card face up. Remember both the picture and the square."
+      },
+      {
+        "move": {
+          "cell": 3
+        },
+        "text": "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues."
+      },
+      {
+        "move": {
+          "cell": 0
+        },
+        "text": "Reveal the top left card to learn a new location before seeking its partner."
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
         "move": {
           "cell": 4
         }
       },
       {
-        "text": "Reveal another card to test for a pair. The pictures differ, so the turn passes and their locations become clues.",
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
         "move": {
           "cell": 3
         }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        },
+        "text": "This will reveal the final matching pair. This move will give P1 the win. Final score: 6 – 2."
       }
     ]
   }

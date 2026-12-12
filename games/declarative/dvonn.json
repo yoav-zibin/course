@@ -1680,7 +1680,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "تحكم في أطول مجموع من المداخن المتصلة. تختفي كومة مقطوعة من كل قطعة حمراء.",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "اللاعب 1\nأرض على مساحة محتلة. تتحكم القطعة العلوية الآن في المكدس الناتج.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "اللاعب 2\nيهبط الخصم على تلك الكومة ويسيطر من الأعلى.",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "اللاعب 1\nتشكل كومة ثانية. ارتفاعه يغير مسافة حركته المستقبلية ، ويجب أن يبقى متصلاً باللون الأحمر."
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "اللاعب 1\nتشكل كومة ثانية. ارتفاعه يغير مسافة حركته المستقبلية ، ويجب أن يبقى متصلاً باللون الأحمر.",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "اللاعب 2\nستتحدد النتيجة بحسب ارتفاع الأكوام الباقية التي يسيطر عليها كل جانب. سيفوز اللاعب 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1714,7 +1715,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Kontrollieren Sie die höchste Summe der angeschlossenen Stapel. Ein Stapel abgeschnitten von jedem roten Stück verschwindet.",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Spieler 1\nLand auf einem belegten Raum. Das obere Stück steuert nun den resultierenden Stapel.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Spieler 2\nDer Gegner landet auf diesem Stapel und übernimmt die Kontrolle von oben.",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Spieler 1\nFormieren Sie einen zweiten Stapel. Seine Höhe ändert seine zukünftige Bewegungsentfernung, und es muss mit Rot verbunden bleiben."
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Spieler 1\nFormieren Sie einen zweiten Stapel. Seine Höhe ändert seine zukünftige Bewegungsentfernung, und es muss mit Rot verbunden bleiben.",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Spieler 2\nFür das Ergebnis zählt die Höhe der kontrollierten, verbliebenen Stapel. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1748,7 +1750,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Controla el total más alto de pilas conectadas. Desaparece una pila cortada de cada pieza roja.",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Jugador 1\nAterrizar en un espacio ocupado. La pieza superior ahora controla la pila resultante.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Jugador 2\nEl oponente aterriza en esa pila y toma el control desde arriba.",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jugador 1\nForma una segunda pila. Su altura cambia su distancia de movimiento futuro, y debe permanecer conectado al rojo."
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jugador 1\nForma una segunda pila. Su altura cambia su distancia de movimiento futuro, y debe permanecer conectado al rojo.",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Jugador 2\nEl resultado dependerá de las alturas de las pilas supervivientes que controla cada lado. Ganará el jugador 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1782,7 +1785,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Contrôlez le plus grand total de piles connectées. Une pile coupée de chaque pièce rouge disparaît.",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Joueur 1\nAtterrissez sur un espace occupé. La pièce supérieure contrôle maintenant la pile résultante.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Joueur 2\nL'adversaire atterrit sur cette pile et prend le contrôle d'en haut.",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Joueur 1\nFormer une deuxième pile. Sa hauteur change sa distance de mouvement future, et il doit rester connecté au rouge."
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Joueur 1\nFormer une deuxième pile. Sa hauteur change sa distance de mouvement future, et il doit rester connecté au rouge.",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Joueur 2\nLe résultat dépendra de la hauteur des piles restantes contrôlées par chaque camp. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1816,7 +1820,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "कनेक्ट स्टैक की उच्चतम कुल नियंत्रण। हर लाल टुकड़े से एक स्टैक काट दिया जाता है।",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "खिलाड़ी 1\nजमीन पर एक कब्जे वाले स्थान पर। शीर्ष टुकड़ा अब परिणामस्वरूप स्टैक को नियंत्रित करता है।",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "खिलाड़ी 2\nविरोधी उस स्टैक पर उतरता है और ऊपर से नियंत्रण लेता है।",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "खिलाड़ी 1\nएक दूसरा स्टैक बनाएं। इसकी ऊंचाई अपने भविष्य के आंदोलन की दूरी को बदलती है, और यह लाल से जुड़ा रहना चाहिए।"
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "खिलाड़ी 1\nएक दूसरा स्टैक बनाएं। इसकी ऊंचाई अपने भविष्य के आंदोलन की दूरी को बदलती है, और यह लाल से जुड़ा रहना चाहिए।",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "खिलाड़ी 2\nनतीजा बचे हुए ढेरों की ऊँचाई और उन पर नियंत्रण से तय होगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1850,7 +1855,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Controle o total mais alto de pilhas conectadas. Uma pilha cortada de cada peça vermelha desaparece.",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Jogador 1\nAterrissar num espaço ocupado. A peça superior agora controla a pilha resultante.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Jogador 2\nO adversário aterrissa nessa pilha e toma o controle de cima.",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jogador 1\nFormar uma segunda pilha. Sua altura muda sua distância de movimento futura, e deve permanecer conectado ao vermelho."
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jogador 1\nFormar uma segunda pilha. Sua altura muda sua distância de movimento futura, e deve permanecer conectado ao vermelho.",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Jogador 2\nO resultado dependerá de as alturas das pilhas restantes controladas por cada lado. O jogador 2 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1884,7 +1890,8 @@
         "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "控制连接的堆叠的最高总数。所有的红色碎片都消失了",
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "玩家 1\n土地在被占领空间上顶端的块现在控制着由此产生的堆叠 。",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "玩家 2\n对手在堆叠上降落 控制着上面",
-        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "玩家 1\n第二堆。它的高度改变它未来的移动距离, 它必须保持与红色连接。"
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "玩家 1\n第二堆。它的高度改变它未来的移动距离, 它必须保持与红色连接。",
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "玩家 2\n胜负将取决于双方各自控制的存活棋叠的总高度。 玩家2将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2237,8 +2244,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.",
-        "move": null
+        "text": "Control the tallest total of connected stacks. A stack cut off from every red piece disappears."
       },
       {
         "text": "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.",
@@ -2263,6 +2269,175 @@
           "to": 24,
           "pass": false
         }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 27,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 13,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 25,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 25,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 25,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 26,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 29,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 10,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 25,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 2,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 31,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 4,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 34,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 8,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 36,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 10,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 36,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 31,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 4,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 31,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 7,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 26,
+          "pass": false
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 1,
+          "pass": false
+        },
+        "text": "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win."
       }
     ]
   }

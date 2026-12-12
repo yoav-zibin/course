@@ -3211,7 +3211,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "اربح جولتين، أو جولة واحدة عندما تتعادل الجولتان الأخريان، لتسجيل نقطة. أول من يصل إلى 5 نقاط يفوز بالمباراة.",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "اللاعب 2 · العب 4♦. يبدأ بالأربعة ليحتفظ بالملكة لمواجهة ورقة أقوى لاحقاً.",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "اللاعب 1 · العب 5♣. تغلب الخمسة الأربعة رغم اختلاف النوع، ويبدأ الفائز الجولة التالية.",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "اللاعب 1 · العب Q♦. بعد الفوز بالخمسة، يبدأ بالملكة سعياً إلى جولة ثانية تمنحه نقطة."
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "اللاعب 1 · العب Q♦. بعد الفوز بالخمسة، يبدأ بالملكة سعياً إلى جولة ثانية تمنحه نقطة.",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "العب 4♣. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 5 – 0."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -3269,7 +3270,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Gewinne zwei Stiche, oder einen Stich, wenn die anderen beiden gleich waren, um einen Punkt zu erzielen. Wer zuerst 5 Punkte hat, gewinnt die Partie.",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Spieler 2 · 4♦ spielen. Wer die Vier ausspielt, behält die Dame für eine stärkere Karte.",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Spieler 1 · 5♣ spielen. Die Fünf schlägt die Vier auch bei anderer Farbe. Der Gewinner spielt zum nächsten Stich aus.",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Spieler 1 · Q♦ spielen. Nach dem Stich mit der Fünf soll die Dame den zweiten Stich und damit einen Punkt holen."
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Spieler 1 · Q♦ spielen. Nach dem Stich mit der Fünf soll die Dame den zweiten Stich und damit einen Punkt holen.",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "4♣ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P1. Endstand: 5 – 0."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -3327,7 +3329,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Gana dos bazas, o una baza cuando las otras dos fueron empate, para sumar un punto. El primero en llegar a 5 puntos gana la partida.",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Jugador 2 · Jugar 4♦. Salir con un cuatro reserva la reina para hacer frente a una carta más alta después.",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Jugador 1 · Jugar 5♣. El cinco supera al cuatro incluso siendo de otro palo. Quien gana sale en la siguiente baza.",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Jugador 1 · Jugar Q♦. Tras ganar con el cinco, sale con la reina para intentar ganar la segunda baza que le daría un punto."
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Jugador 1 · Jugar Q♦. Tras ganar con el cinco, sale con la reina para intentar ganar la segunda baza que le daría un punto.",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "Jugar 4♣. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P1. Marcador final: 5 – 0."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -3385,7 +3388,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Remportez deux levées, ou une levée quand les deux autres sont nulles, pour marquer un point. Le premier à 5 points gagne la partie.",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Joueur 2 · Jouer 4♦. Entamer d’un quatre garde la dame pour affronter une carte plus forte ensuite.",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Joueur 1 · Jouer 5♣. Même d’une autre couleur, le cinq bat le quatre. Le gagnant entame le pli suivant.",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Joueur 1 · Jouer Q♦. Après avoir gagné avec le cinq, le joueur entame de la dame pour tenter de remporter le deuxième pli qui lui rapporterait un point."
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Joueur 1 · Jouer Q♦. Après avoir gagné avec le cinq, le joueur entame de la dame pour tenter de remporter le deuxième pli qui lui rapporterait un point.",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "Jouer 4♣. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P1. Score final : 5 – 0."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -3443,7 +3447,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "दो बाज़ियाँ जीतें, या जब अन्य दो बराबर हों तब एक बाज़ी जीतें, तो एक अंक मिलता है। पहले 5 अंक पाने वाला पूरा खेल जीतता है।",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "खिलाड़ी 2 · 4♦ खेलें. चार चलने से रानी बाद में किसी बड़े पत्ते का मुकाबला करने के लिए बचती है।",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "खिलाड़ी 1 · 5♣ खेलें. अलग सूट होने पर भी पाँच चार को हराता है। विजेता अगली बाज़ी शुरू करता है।",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "खिलाड़ी 1 · Q♦ खेलें. पाँच से एक बाज़ी जीतने के बाद खिलाड़ी रानी चलकर दूसरी बाज़ी और एक अंक पाने की कोशिश करता है।"
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "खिलाड़ी 1 · Q♦ खेलें. पाँच से एक बाज़ी जीतने के बाद खिलाड़ी रानी चलकर दूसरी बाज़ी और एक अंक पाने की कोशिश करता है।",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "4♣ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P1 जीतेंगे। अंतिम स्कोर 5 – 0 होगा।"
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -3501,7 +3506,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Vença duas vazas, ou uma vaza quando as outras duas empatarem, para marcar um ponto. O primeiro a chegar a 5 pontos vence a partida.",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Jogador 2 · Jogar 4♦. Sair com um quatro guarda a dama para enfrentar uma carta mais alta depois.",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Jogador 1 · Jogar 5♣. O cinco vence o quatro mesmo sendo de outro naipe. Quem vence sai na próxima vaza.",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Jogador 1 · Jogar Q♦. Depois de ganhar com o cinco, sai com a dama para tentar a segunda vaza que vale um ponto."
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Jogador 1 · Jogar Q♦. Depois de ganhar com o cinco, sai com a dama para tentar a segunda vaza que vale um ponto.",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "Jogar 4♣. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P1. Placar final: 5 – 0."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -3559,7 +3565,8 @@
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "赢得两墩，或者在另外两墩打平时赢得一墩，即可得到一分。先到 5 分者赢得整场比赛。",
         "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "玩家 2 · 出 4♦. 先出 4，把 Q 留到后面去应对较大的牌。",
         "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "玩家 1 · 出 5♣. 即使花色不同，5 也大过 4。赢家领出下一墩。",
-        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "玩家 1 · 出 Q♦. 用 5 赢了一墩后，领出 Q 争取再赢一墩得分。"
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "玩家 1 · 出 Q♦. 用 5 赢了一墩后，领出 Q 争取再赢一墩得分。",
+        "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0.": "出 4♣. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P1 获胜。 最终比分为 5 – 0。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -3713,22 +3720,48 @@
         "text": "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again."
       },
       {
-        "text": "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.",
         "move": {
           "card": "4D"
-        }
+        },
+        "text": "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later."
       },
       {
-        "text": "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.",
         "move": {
           "card": "5C"
+        },
+        "text": "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next."
+      },
+      {
+        "move": {
+          "card": "QD"
+        },
+        "text": "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score."
+      },
+      {
+        "move": {
+          "card": "QC"
         }
       },
       {
-        "text": "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.",
         "move": {
-          "card": "QD"
+          "card": "2S"
         }
+      },
+      {
+        "move": {
+          "action": "put"
+        }
+      },
+      {
+        "move": {
+          "action": "see"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        },
+        "text": "Play 4♣. This card will complete the final trick and settle the scores. This move will give P1 the win. Final score: 5 – 0."
       }
     ]
   }

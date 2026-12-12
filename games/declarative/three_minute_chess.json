@@ -3731,7 +3731,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Jugador 1 · Seleccionar pieza en f2 → Mover a f3\nEl blanco juega f3. El peón sale f2, debilitando la diagonal que protege al rey en e1.",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Jugador 2 · Seleccionar pieza en e7 → Mover a e5\nEl negro empuja e5. Mover el e-pawn abre la diagonal de la reina de d8 a h4.",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Jugador 1 · Seleccionar pieza en g2 → Mover a g4\nBlanco juega g4 para ganar espacio, pero ahora ni el bostezo ni el bostezo pueden bloquear una reina en h4.",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Jugador 2 · Seleccionar pieza en d8 → Mover a h4\nEl negro juega Qh4. La reina ataca e1 a través de g3 y f2, y el blanco no puede bloquear, capturar o escapar. Jaque mate."
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "Jugador 2 · Seleccionar pieza en d8 → Mover a h4\nEsta jugada dará jaque mate. El rey no podrá escapar del ataque. Ganará el jugador 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3788,7 +3788,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Joueur 1 · Choisir la pièce en f2 → Déplacer en f3\nWhite joue f3. Le pion laisse f2, affaiblissant la diagonale qui protège le roi sur e1.",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Joueur 2 · Choisir la pièce en e7 → Déplacer en e5\nNoir pousse e5. Déplacement du pion électronique ouvre la diagonale de la reine de d8 à h4.",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Joueur 1 · Choisir la pièce en g2 → Déplacer en g4\nWhite joue g4 pour gagner de l'espace, mais maintenant ni le f-pawn ni le g-pawn ne peuvent bloquer une reine sur h4.",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Joueur 2 · Choisir la pièce en d8 → Déplacer en h4\nBlack joue Qh4. La reine attaque e1 à travers g3 et f2, et White ne peut pas bloquer, capturer ou échapper. Checkmate."
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "Joueur 2 · Choisir la pièce en d8 → Déplacer en h4\nCe coup donnera échec et mat. Le roi ne pourra pas échapper à l’attaque. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -3845,7 +3845,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Spieler 1 · Figur auf f2 auswählen → Nach f3 ziehen\nWeiß spielt f3. Der Bauer Blätter f2, Schwächung der Diagonale, die den König auf e1 schützt.",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Spieler 2 · Figur auf e7 auswählen → Nach e5 ziehen\nSchwarz drückt e5. Bewegen der E-Pädchen öffnet die Diagonale der Königin von d8 auf h4.",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Spieler 1 · Figur auf g2 auswählen → Nach g4 ziehen\nWeiß spielt g4, um Platz zu gewinnen, aber jetzt kann weder die f-pawn noch die g-pawn eine Königin auf h4 blockieren.",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Spieler 2 · Figur auf d8 auswählen → Nach h4 ziehen\nSchwarz spielt Qh4. Die Königin greift e1 durch g3 und f2 an, und Weiß kann nicht blockieren, erfassen oder entkommen. Schachmatt."
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "Spieler 2 · Figur auf d8 auswählen → Nach h4 ziehen\nDieser Zug setzt matt. Der König wird dem Angriff nicht entkommen können. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -3902,7 +3902,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Jogador 1 · Selecionar peça em f2 → Mover para f3\nBranco joga f3. O peão deixa f2, enfraquecendo a diagonal que protege o rei em e1.",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Jogador 2 · Selecionar peça em e7 → Mover para e5\nPreto empurra e5. Mover o e-pawn abre a diagonal da rainha de d8 para h4.",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Jogador 1 · Selecionar peça em g2 → Mover para g4\nBranco joga g4 para ganhar espaço, mas agora nem o f-pawn nem o g-pawn podem bloquear uma rainha em h4.",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Jogador 2 · Selecionar peça em d8 → Mover para h4\nPreto joga Qh4. A rainha ataca e1 a g3 e f2, e o branco não pode bloquear, capturar ou escapar. Checkmate."
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "Jogador 2 · Selecionar peça em d8 → Mover para h4\nEsta jogada dará xeque-mate. O rei não poderá escapar do ataque. O jogador 2 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3959,7 +3959,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "玩家 1 · 选择 f2 上的棋子 → 移到 f3\n白人玩F3游戏 ⁇ 叶F2 削弱保护国王的对角线E1",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "玩家 2 · 选择 e7 上的棋子 → 移到 e5\n黑色推键e5将电子窗打开女王的对角从 D8 到 h4。",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "玩家 1 · 选择 g2 上的棋子 → 移到 g4\n白的玩G4来获得空间 但现在无论f -baw 或g -baw 都不能在h4上阻塞女王",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "玩家 2 · 选择 d8 上的棋子 → 移到 h4\n黑方玩 Qh4 。 女王通过 g3 和 f2 攻击 e1 , White 不能阻挡、 抓获或逃跑 。 将死 。"
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "玩家 2 · 选择 d8 上的棋子 → 移到 h4\n这一步将造成将死，对方的王无法逃脱攻击。 玩家2将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4016,7 +4016,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "खिलाड़ी 1 · f2 की गोटी चुनें → f3 पर चलें\nएफ 3 का सफेद खेल है। पाउंड फ्लोर F2 छोड़ देता है, जिससे यह डायगोनल कमजोर हो जाता है जो ई 1 पर राजा की रक्षा करता है।",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "खिलाड़ी 2 · e7 की गोटी चुनें → e5 पर चलें\nब्लैक पंप ई 5 ई-पॉर्न को स्थानांतरित करते हुए, रानी का डायगोनल डी 8 से एच 4 तक खुलता है।",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "खिलाड़ी 1 · g2 की गोटी चुनें → g4 पर चलें\nसफेद खेलते हैं g4 स्थान प्राप्त करने के लिए, लेकिन अब न तो f-pawn और न ही g-pawn h4 पर एक रानी को अवरुद्ध कर सकते हैं।",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "खिलाड़ी 2 · d8 की गोटी चुनें → h4 पर चलें\nब्लैक गेम Qh4 रानी G3 और F2 के माध्यम से e1 पर हमला करती है, और व्हाइट को अवरुद्ध नहीं किया जा सकता है, पकड़ लिया जा सकता है या भाग सकता है। चेकमेड"
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "खिलाड़ी 2 · d8 की गोटी चुनें → h4 पर चलें\nइस चाल से मात होगी। राजा हमले से नहीं बच सकेगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4073,7 +4073,7 @@
         "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "اللاعب 1 · حدد القطعة على f2 → انتقل إلى f3\nالأبيض يلعب f3. يترك البيدق f2 ، مما يضعف القطر الذي يحمي الملك على e1.",
         "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "اللاعب 2 · حدد القطعة على e7 → انتقل إلى e5\nالأسود يدفع e5. تحريك البيدق الإلكتروني يفتح قطري الملكة من d8 إلى h4.",
         "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "اللاعب 1 · حدد القطعة على g2 → انتقل إلى g4\nيلعب الأبيض g4 لكسب مساحة ، ولكن الآن لا يمكن للفراولة ولا للفاجن g منع الملكة على h4.",
-        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "اللاعب 2 · حدد القطعة على d8 → انتقل إلى h4\nالأسود يلعب Qh4. الملكة هجمات e1 من خلال g3 و f2، والأبيض لا يمكن منع، القبض أو الهروب. كش ملك."
+        "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win.": "اللاعب 2 · حدد القطعة على d8 → انتقل إلى h4\nستحقق هذه النقلة كش مات، فلن يستطيع الملك الإفلات من الهجوم. سيفوز اللاعب 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4123,8 +4123,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.",
-        "move": null
+        "text": "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal."
       },
       {
         "text": "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.",
@@ -4151,12 +4150,12 @@
         }
       },
       {
-        "text": "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.",
         "move": {
           "from": 59,
           "to": 31,
           "promo": null
-        }
+        },
+        "text": "Player 2 · Select piece on d8 → Move to h4\nThis move will give checkmate. The king cannot escape the attack. Player 2 will win."
       }
     ]
   }

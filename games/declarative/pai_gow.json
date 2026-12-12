@@ -3212,7 +3212,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "تقسيم أربعة الدومينو إلى زوج منخفض وزوج مرتفع. يجب على كل منهما التغلب على أزواج المصرفي المقابلة للفوز الرهان.",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "اللاعب 1 · رهان 100 رصيد\nالرهان مائة ساعة معتمدة قبل رؤية اليد. تحدد الحصة مقدار هذه الجولة يمكن أن تغير رصيدك.",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "اللاعب 1 · إبقاء الخلط والمتابعة\nقبول خلط بحيث يمكن التعامل مع البلاط.",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "اللاعب 1 · السفلى: 4·4  4·5 · العليا: 1·5  1·5\nتعيين الزوج مطابقة في اليد العليا. مقارنة البلاط اثنين آخرين كما اليد المنخفضة بدلا من وضع كل قوة في زوج واحد."
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "اللاعب 1 · السفلى: 4·4  4·5 · العليا: 1·5  1·5\nسيتغلب الزوجان على زوجَي المصرف. بعد عمولة قدرها 5 رقاقات سيكون الربح 95 رقاقة."
       },
       "client_strings": {
         "bankroll": "الرصيد {n} · الرهان {wager}",
@@ -3287,7 +3287,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "Teilen Sie vier Dominosteine in ein niedriges Paar und ein hohes Paar. Beide müssen die entsprechenden Paare des Bankers schlagen, um die Wette zu gewinnen.",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "Spieler 1 · 100 Kredite setzen\nWagen 100 Credits, bevor er die Hand sieht. Der Einsatz bestimmt, wie viel diese Runde Ihr Gleichgewicht verändern kann.",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "Spieler 1 · Mischung behalten; weiter\nAkzeptieren Sie die Shuffle, damit die Fliesen behandelt werden können.",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "Spieler 1 · Niedrig: 4·4  4·5 · Hoch: 1·5  1·5\nStellen Sie das passende Paar in der hohen Hand. Vergleichen Sie die anderen beiden Fliesen als die niedrige Hand, anstatt die ganze Stärke in einem Paar."
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "Spieler 1 · Niedrig: 4·4  4·5 · Hoch: 1·5  1·5\nBeide Paare werden die Paare der Bank schlagen. Nach 5 Chips Provision bleiben 95 Chips Gewinn."
       },
       "client_strings": {
         "bankroll": "Stand {n} · Einsatz {wager}",
@@ -3362,7 +3362,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "Dividir cuatro dominós en un par bajo y un par alto. Ambos deben vencer a los pares correspondientes del banquero para ganar la apuesta.",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "Jugador 1 · Apostar 100 créditos\nApuesta cien créditos antes de ver la mano. La apuesta determina cuánto puede cambiar tu balance esta ronda.",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "Jugador 1 · Mantener la mezcla; continuar\nAcepta el baraja para que las fichas puedan ser repartidas.",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "Jugador 1 · Bajas: 4·4  4·5 · Altas: 1·5  1·5\nEstablecer el par de emparejamiento en la mano alta. Comparar las otras dos fichas como la mano baja en lugar de poner toda la fuerza en un par."
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "Jugador 1 · Bajas: 4·4  4·5 · Altas: 1·5  1·5\nAmbas parejas vencerán a las del banquero. Tras 5 fichas de comisión, la ganancia será de 95 fichas."
       },
       "client_strings": {
         "bankroll": "Saldo {n} · apuesta {wager}",
@@ -3437,7 +3437,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "Divisez quatre dominos en une paire basse et une paire haute. Les deux doivent battre les paires correspondantes du banquier pour gagner le pari.",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "Joueur 1 · Miser 100 crédits\nParaître cent crédits avant de voir la main. Le pieu détermine combien ce tour peut changer votre équilibre.",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "Joueur 1 · Garder le mélange ; continuer\nAcceptez le mélange pour que les carreaux puissent être traités.",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "Joueur 1 · Basses : 4·4  4·5 · Hautes : 1·5  1·5\nRéglez la paire correspondante dans la main haute. Comparez les deux autres tuiles comme la main basse plutôt que de mettre toute la force dans une paire."
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "Joueur 1 · Basses : 4·4  4·5 · Hautes : 1·5  1·5\nLes deux paires battront celles de la banque. Après les 5 jetons de commission, le gain sera de 95 jetons."
       },
       "client_strings": {
         "bankroll": "Solde {n} · mise {wager}",
@@ -3512,7 +3512,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "चार डोमिनो को एक कम जोड़ी और एक उच्च जोड़ी में विभाजित करें। दोनों को प्रतिस्पर्धी जोड़े जीतने के लिए बैंकर के संबंधित जोड़ों को हराना होगा।",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "खिलाड़ी 1 · 100 क्रेडिट का दाँव\nहाथ देखने से पहले 100 क्रेडिट का भुगतान करें। प्रतिस्पर्धा यह निर्धारित करती है कि यह दौर आपके संतुलन को कितना बदल सकता है।",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "खिलाड़ी 1 · फेंटना रखें; आगे बढ़ें\nशॉफ को स्वीकार करें ताकि टाइलों को संभाल लिया जा सके।",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "खिलाड़ी 1 · नीची: 4·4  4·5 · ऊँची: 1·5  1·5\nउच्च हाथ में जोड़ने वाले जोड़े को स्थापित करें। बाकी दो टाइलों को कम हाथ के रूप में तुलना करें, बजाय सभी ताकत को एक जोड़ी में डाल दें।"
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "खिलाड़ी 1 · नीची: 4·4  4·5 · ऊँची: 1·5  1·5\nदोनों जोड़ियाँ बैंकर की जोड़ियों को हराएँगी। पाँच चिप कमीशन के बाद 95 चिप का मुनाफ़ा होगा।"
       },
       "client_strings": {
         "bankroll": "शेष {n} · दाँव {wager}",
@@ -3587,7 +3587,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "Divida quatro dominós em um par baixo e um par alto. Ambos devem bater os pares correspondentes do banqueiro para ganhar a aposta.",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "Jogador 1 · Apostar 100 créditos\nAposta cem créditos antes de ver a mão. A estaca determina quanto esta rodada pode mudar o seu equilíbrio.",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "Jogador 1 · Manter a mistura; continuar\nAceite o shuffle para que as telhas possam ser distribuídas.",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "Jogador 1 · Baixas: 4·4  4·5 · Altas: 1·5  1·5\nDefina o par correspondente na mão alta. Compare os outros dois azulejos como a mão baixa em vez de colocar toda a força em um par."
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "Jogador 1 · Baixas: 4·4  4·5 · Altas: 1·5  1·5\nOs dois pares vencerão os do banqueiro. Após a comissão de 5 fichas, o ganho será de 95."
       },
       "client_strings": {
         "bankroll": "Saldo {n} · aposta {wager}",
@@ -3662,7 +3662,7 @@
         "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.": "分成四只多米诺 分成一对低头和一对高头两人必须打赢银行家的对对才能赢得赌注",
         "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.": "玩家 1 · 下注100筹码\n赌一百分,然后才能看到手。赌注决定着这轮比赛能改变你平衡的程度。",
         "Player 1 · Keep the shuffle; continue\nAccept the shuffle so the tiles can be dealt.": "玩家 1 · 保留现有洗牌，继续\n接受打牌, 才能处理牌 。",
-        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.": "玩家 1 · 低牌：4·4  4·5 · 高牌：1·5  1·5\n将匹配的牌放在高手中。 比较其他两个牌子为低手牌, 而不是将所有的力量都放在一对中 。"
+        "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips.": "玩家 1 · 低牌：4·4  4·5 · 高牌：1·5  1·5\n两组牌都将胜过庄家。扣除5枚筹码的佣金，这手牌将净赚95枚筹码。"
       },
       "client_strings": {
         "bankroll": "余额{n} · 下注{wager}",
@@ -3823,8 +3823,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager.",
-        "move": null
+        "text": "Split four dominoes into a low pair and a high pair. Both must beat the banker's corresponding pairs to win the wager."
       },
       {
         "text": "Player 1 · Wager 100 credits\nWager one hundred credits before seeing the hand. The stake determines how much this round can change your balance.",
@@ -3839,10 +3838,10 @@
         }
       },
       {
-        "text": "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nSet the matching pair in the high hand. Compare the other two tiles as the low hand rather than putting all the strength in one pair.",
         "move": {
           "action": "set:EX"
-        }
+        },
+        "text": "Player 1 · Low: 4·4  4·5 · High: 1·5  1·5\nBoth pairs will beat the banker's pairs. After the 5-chip commission the hand will earn 95 chips."
       }
     ]
   }

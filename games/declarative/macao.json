@@ -891,7 +891,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "لفة لبدء المجموع. تحتاج إلى لفة واحدة على الأقل قبل أن تتمكن من اختيار البنك.",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "إقترب من التاسعة كلما اقتربت أكثر كلما زادت الوجوه الميتة",
         "Try once more and reach seven. A roll of three or higher would now bust.": "حاول مرة أخرى واذهب إلى سبعة لفة من ثلاثة أو أعلى ستنهار الآن",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "حافظ على سبعة. الخصم لديه هدف للفوز ، ولا يمكن أن تضيع سبعة الخاص بك إلى لفة سيئة."
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "احتفظ بـ 7 وأنهِ الدور. ثبّت سبع نقاط الآن. قد ترفع رمية أخرى المجموع فوق تسع فتفقده.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "ارمِ. ارمِ النرد لمحاولة تجاوز مجموع اللاعب الأول المثبّت.",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "ارمِ. سيتجاوز اللاعب الثاني تسع نقاط فيصبح رصيده صفراً مقابل سبع. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -929,7 +931,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "Roll, um eine Gesamt zu starten. Sie brauchen mindestens eine Rolle, bevor Sie wählen können, um Bank.",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Rollt wieder, um näher an neun zu kommen. Je näher ihr kommt, desto mehr sterben Gesichter werden euch daran vorbeibringen.",
         "Try once more and reach seven. A roll of three or higher would now bust.": "Noch einmal versuchen und sieben erreichen. Eine Rolle von drei oder höher würde jetzt brechen.",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "Der Gegner hat ein Ziel zu schlagen, und Ihre sieben kann nicht zu einer schlechten Rolle verloren gehen."
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "7 behalten und Zug beenden. Sichere jetzt sieben. Ein weiterer Wurf könnte neun überschreiten und die Punkte kosten.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Würfeln. Würfle, um den bereits gesicherten Wert des ersten Spielers zu schlagen.",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Würfeln. Der Wurf bringt den zweiten Spieler über neun. Damit stehen null Punkte gegen sieben. Mit diesem Zug gewinnt P1. Endstand: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -967,7 +971,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "Roll para iniciar un total. Necesitas al menos un rollo antes de que puedas elegir a banco.",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Mientras más te acerques, más caras te llevarán más allá.",
         "Try once more and reach seven. A roll of three or higher would now bust.": "Intenta una vez más y alcanza las siete, un rollo de tres o más, ahora se rompería.",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "El oponente tiene un objetivo que vencer, y tus siete no pueden perderse en un mal rollo."
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "Guardar 7 y terminar turno. Guarda siete ahora. Otra tirada podría superar nueve y perderías el total.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Lanzar. Tira para intentar superar el total ya guardado por el primer jugador.",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lanzar. La tirada hará que el segundo jugador pase de nueve y quede en cero frente a siete. Esta jugada dará la victoria a P1. Marcador final: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -1005,7 +1011,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "Roulez pour commencer un total. Vous avez besoin d'au moins un rouleau avant de choisir de banquer.",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Roulez encore pour vous rapprocher de neuf, plus vous vous rapprochez, plus vous aurez de visages morts.",
         "Try once more and reach seven. A roll of three or higher would now bust.": "Essayez encore une fois et atteindre sept. Un rouleau de trois ou plus allait maintenant tomber.",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "Gardez sept. L'adversaire a une cible à battre, et vos sept ne peuvent pas être perdus à un mauvais lancer."
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "Garder 7 et finir le tour. Gardez sept maintenant. Un autre lancer pourrait dépasser neuf et annuler le total.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Lancer. Lancez pour essayer de dépasser le total déjà assuré par le premier joueur.",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lancer. Le lancer fera dépasser neuf au deuxième joueur : son zéro laissera le sept en tête. Ce coup donnera la victoire à P1. Score final : 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -1043,7 +1051,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "कुल मिलाकर शुरू करने के लिए पाँसा फेंकें. बैंक में आप कम से कम एक रोल की जरूरत है.",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "नौ के निकट जाने के लिए दोबारा रोल. करीब है, और अधिक मृत्यु चेहरे आपको इसे पिछले ले जाएगा.",
         "Try once more and reach seven. A roll of three or higher would now bust.": "एक बार फिर सात बजे तक पहुँचने की कोशिश कीजिए ।",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "सात को रखें. विरोधी को मारने का लक्ष्य है, और आपका सात हार नहीं जा सकता."
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "7 रखें और बारी समाप्त करें. सात अंक बचाएँ। अगला फेंक नौ से ऊपर गया तो अंक चले जाएँगे।",
+        "Roll. Roll to try to beat the total already banked by the first player.": "फेंकें. पहले खिलाड़ी के जमा किए अंकों को पीछे छोड़ने के लिए पासा फेंकें।",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "फेंकें. दूसरा खिलाड़ी नौ से ऊपर जाकर शून्य रह जाएगा। सामने सात हैं। इस चाल से P1 जीतेंगे। अंतिम स्कोर 7 – 0 होगा।"
       },
       "client_strings": {
         "title": "Macao",
@@ -1081,7 +1091,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "Rola para começar um total. Você precisa de pelo menos um rolo antes de poder escolher fazer o banco.",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Role novamente para se aproximar de nove. Quanto mais perto você chegar, mais caras morrer vai levá-lo além dela.",
         "Try once more and reach seven. A roll of three or higher would now bust.": "Tente mais uma vez e alcance sete. Um rolo de três ou mais agora iria quebrar.",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "Mantém o 7o. O oponente tem um alvo para bater, e os teus 7 não podem ser perdidos para um mau rolamento."
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "Guardar 7 e encerrar a vez. Guarde sete agora. Outra rolagem pode passar de nove e zerar o total.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Lançar. Role para tentar superar o total já guardado pelo primeiro jogador.",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lançar. A rolagem fará o segundo jogador passar de nove. Ficará com zero contra sete. Esta jogada dará a vitória a P1. Placar final: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -1119,7 +1131,9 @@
         "Roll to start a total. You need at least one roll before you can choose to bank.": "滚动以开始一个总计。您需要至少一个滚动才能选择银行 。",
         "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "转动,再向九点方向走去,越靠近, 越多的死脸会越过它",
         "Try once more and reach seven. A roll of three or higher would now bust.": "再试一次,再达到七点 三个以上,现在就会爆裂",
-        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "保持7。对手有一个目标要击败, 你的7不能输给一个坏的一卷。"
+        "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "保留 7 点并结束回合. 现在保住七点，再掷若超过九点就会归零。",
+        "Roll. Roll to try to beat the total already banked by the first player.": "掷骰. 掷骰尝试超过首位玩家已经锁定的总分。",
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "掷骰. 第二位玩家这次会超过九点而归零，输给七点。 这一步将让 P1 获胜。 最终比分为 7 – 0。"
       },
       "client_strings": {
         "title": "Macao",
@@ -1171,9 +1185,21 @@
         }
       },
       {
-        "text": "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.",
         "move": {
           "a": "bank"
+        },
+        "text": "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out."
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Roll. Roll to try to beat the total already banked by the first player."
+      },
+      {
+        "text": "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.",
+        "move": {
+          "a": "roll"
         }
       }
     ]

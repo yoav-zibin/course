@@ -2662,7 +2662,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "اللاعب 1 · ★3\nاختر بطاقة للسرعة في الجولة. فكر في أي لعبة قد يصوت لها اللاعبون الآخرون.",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "اللاعب 2 · ●4\nاللاعب التالي يقدم بطاقة مختلفة قبل تصويت المجموعة.",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "اللاعب 3 · ◆3\nتقديم ثالث يكمل خيار آخر. قارن البطاقات بمجرد بدء مرحلة التصويت."
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "اللاعب 3 · ◆3\nتقديم ثالث يكمل خيار آخر. قارن البطاقات بمجرد بدء مرحلة التصويت.",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "اللاعب 3 · C: ●1\nستتحدد النتيجة بحسب الأصوات التي حصلت عليها حكايات اللاعبين. ستكون النقاط النهائية 2 / 1 / 0 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "hand_title": "بطاقات حكاياتك المبالغ فيها",
@@ -2703,7 +2704,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "Spieler 1 · ★3\nWählen Sie eine Karte für die Aufforderung der Runde. Betrachten Sie, welche die anderen Spieler wählen könnten.",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "Spieler 2 · ●4\nDer nächste Spieler legt eine andere Karte vor der Gruppenabstimmung ein.",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Spieler 3 · ◆3\nEine dritte Einreichung schließt eine andere Wahl ab. Vergleichen Sie die Karten, sobald die Abstimmungsphase beginnt."
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Spieler 3 · ◆3\nEine dritte Einreichung schließt eine andere Wahl ab. Vergleichen Sie die Karten, sobald die Abstimmungsphase beginnt.",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "Spieler 3 · C: ●1\nFür das Ergebnis zählt die Stimmenzahl für die Geschichten. Die Endstände werden in Sitzreihenfolge 2 / 1 / 0 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "hand_title": "Deine Lügengeschichten-Karten",
@@ -2744,7 +2746,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "Jugador 1 · ★3\nElija una carta para el prompt de la ronda. Considere cuál juego los otros jugadores podrían votar.",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "Jugador 2 · ●4\nEl siguiente jugador envía una carta diferente antes de que el grupo vote.",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Jugador 3 · ◆3\nUna tercera presentación completa otra opción. Compare las tarjetas una vez que la fase de votación comienza."
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Jugador 3 · ◆3\nUna tercera presentación completa otra opción. Compare las tarjetas una vez que la fase de votación comienza.",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "Jugador 3 · C: ●1\nEl resultado dependerá de los votos recibidos por las historias. Las puntuaciones finales serán 2 / 1 / 0, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "hand_title": "Tus cartas de historias exageradas",
@@ -2785,7 +2788,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "Joueur 1 · ★3\nChoisissez une carte pour l'invite de la ronde. Considérez pour qui jouer les autres joueurs pourraient voter.",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "Joueur 2 · ●4\nLe joueur suivant soumet une carte différente avant que le groupe ne vote.",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Joueur 3 · ◆3\nUne troisième soumission complète un autre choix. Comparez les cartes une fois la phase de vote commencée."
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Joueur 3 · ◆3\nUne troisième soumission complète un autre choix. Comparez les cartes une fois la phase de vote commencée.",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "Joueur 3 · C: ●1\nLe résultat dépendra de la quantité de votes reçus par les histoires. Les scores finaux seront de 2 / 1 / 0, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "hand_title": "Vos cartes d'histoires extravagantes",
@@ -2826,7 +2830,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "खिलाड़ी 1 · ★3\nरेंज के लिए एक कार्ड चुनें। विचार करें कि अन्य खिलाड़ी किस खेल के लिए वोट कर सकते हैं।",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "खिलाड़ी 2 · ●4\nअगले खिलाड़ी समूह वोट देने से पहले एक अलग कार्ड प्रस्तुत करता है।",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "खिलाड़ी 3 · ◆3\nएक तीसरा प्रस्ताव एक और विकल्प को पूरा करता है। वोटिंग चरण शुरू होने के बाद कार्ड की तुलना करें।"
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "खिलाड़ी 3 · ◆3\nएक तीसरा प्रस्ताव एक और विकल्प को पूरा करता है। वोटिंग चरण शुरू होने के बाद कार्ड की तुलना करें।",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "खिलाड़ी 3 · C: ●1\nनतीजा खिलाड़ियों की कहानियों को मिले वोटों की गिनती से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 2 / 1 / 0 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "hand_title": "आपके गप्पों के पत्ते",
@@ -2867,7 +2872,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "Jogador 1 · ★3\nEscolha uma carta para o prompt da rodada. Considere qual jogo os outros jogadores podem votar.",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "Jogador 2 · ●4\nO próximo jogador envia uma carta diferente antes dos votos do grupo.",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Jogador 3 · ◆3\nUma terceira submissão completa outra escolha. Compare os cartões quando a fase de votação começar."
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "Jogador 3 · ◆3\nUma terceira submissão completa outra escolha. Compare os cartões quando a fase de votação começar.",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "Jogador 3 · C: ●1\nO resultado dependerá de os votos dados às histórias. Os placares finais serão 2 / 1 / 0, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "hand_title": "As suas cartas de histórias exageradas",
@@ -2908,7 +2914,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.": "玩家 1 · ★3\n选择一个牌来显示回合的提示。 考虑其他玩家可以投票支持哪个玩家 。",
         "Player 2 · ●4\nThe next player submits a different card before the group votes.": "玩家 2 · ●4\n下一个玩家在组表决前提交不同的牌。",
-        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "玩家 3 · ◆3\n第三份申请完成另一个选择。在投票阶段开始后比较卡片。"
+        "Player 3 · ◆3\nA third submission completes another choice. Compare the cards once the voting phase begins.": "玩家 3 · ◆3\n第三份申请完成另一个选择。在投票阶段开始后比较卡片。",
+        "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win.": "玩家 3 · C: ●1\n胜负将取决于每位玩家的故事所得的票数。 按座位顺序，最终得分将为2 / 1 / 0。 玩家1将获胜。"
       },
       "client_strings": {
         "hand_title": "你的吹牛牌",
@@ -2942,8 +2949,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Tell tall tales with cards: each round everyone plays a card and the group votes for the most outrageous one.",
-        "move": null
+        "text": "Tell tall tales with cards: each round everyone plays a card and the group votes for the most outrageous one."
       },
       {
         "text": "Player 1 · ★3\nChoose a card for the round's prompt. Consider which play the other players might vote for.",
@@ -2962,6 +2968,82 @@
         "move": {
           "play": 0
         }
+      },
+      {
+        "move": {
+          "vote": 2
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 1
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 1
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "vote": 1
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        },
+        "text": "Player 3 · C: ●1\nThe result will depend on the votes cast for the players’ stories. The final scores will be 2 / 1 / 0 in seat order. Player 1 will win."
       }
     ]
   }

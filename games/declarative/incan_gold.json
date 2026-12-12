@@ -2235,8 +2235,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "اللاعب 1 · ابقَ\nالبقاء في مع اثنين من الكنز غير المقيد. كانت البطاقة الأولى تساوي خمسة ، وتقاسمها بين اثنين من المستكشفين مع فقدان الباقي.",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "اللاعب 2 · ابقَ\nالمستكشف الآخر يبقى أيضا. بطاقة الكنز التالية هي أحد عشر ، إضافة خمسة إلى كل سهم غير مصرفي.",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "اللاعب 1 · ابقَ\nالبقاء مع سبعة في خطر، على أمل أن البطاقة التالية تعطي المزيد من الكنز.",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "اللاعب 2 · احفظ 7 وغادر\nاللاعب الثاني يترك والبنوك سبعة. ولا يمكن للمخاطر اللاحقة أن تمس تلك النقاط.",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "اللاعب 1 · احفظ 7 وغادر\nبعد ظهور الخطر ، يغادر المستكشف الأخير مع سبعة أيضًا. كلاهما حصل على غنائمهم لهذه الحملة."
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "اللاعب 2 · ابقَ\nستتحدد النتيجة بحسب الكنز المحفوظ قبل انتهاء البعثة بتكرار الخطر. ستكون النقاط النهائية 0 / 0 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "hazard_0": "ثعبان",
@@ -2288,8 +2287,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Spieler 1 · Bleiben\nBleibt mit zwei unbankierten Schatz. Die erste Karte war fünf wert, geteilt zwischen zwei Entdeckern, wobei der Rest verloren ging.",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Spieler 2 · Bleiben\nDer andere Entdecker bleibt auch. Die nächste Schatzkarte ist elf, wobei jeder unbankierte Aktie fünf hinzugefügt werden.",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Spieler 1 · Bleiben\nBleiben Sie mit sieben in Gefahr, in der Hoffnung, die nächste Karte gibt mehr Schatz.",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Spieler 2 · 7 sichern und gehen\nDer zweite Spieler verlässt und bankiert sieben. Spätere Gefahren können diese Punkte nicht berühren.",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Spieler 1 · 7 sichern und gehen\nNach einer Gefahr geht der letzte Forscher mit sieben ebenfalls. Beide haben ihre Beute für diese Expedition gesichert."
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "Spieler 2 · Bleiben\nFür das Ergebnis zählt der gesicherte Schatz, bevor die wiederholte Gefahr die Expedition beendet. Die Endstände werden in Sitzreihenfolge 0 / 0 betragen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "hazard_0": "Schlange",
@@ -2341,8 +2339,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Jugador 1 · Seguir\nQuédate con dos tesoros no bancarios. La primera carta valía cinco, compartida entre dos exploradores con el resto perdido.",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Jugador 2 · Seguir\nEl otro explorador también se queda. La próxima tarjeta del tesoro es once, añadiendo cinco a cada acción no bancaria.",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Jugador 1 · Seguir\nQuédate con siete en riesgo, esperando que la próxima carta te dé más tesoro.",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Jugador 2 · Guarda 7 y sal\nEl segundo jugador sale y se va siete. Los riesgos posteriores no pueden tocar esos puntos.",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Jugador 1 · Guarda 7 y sal\nDespués de que aparezca un peligro, el último explorador se va con siete también. Ambos han asegurado su botín para esta expedición."
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "Jugador 2 · Seguir\nEl resultado dependerá de el tesoro asegurado antes de que el peligro repetido acabe con la expedición. Las puntuaciones finales serán 0 / 0, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "hazard_0": "Serpiente",
@@ -2394,8 +2391,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Joueur 1 · Rester\nRester avec deux trésors non bancaires. La première carte valait cinq, partagée entre deux explorateurs avec le reste perdu.",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Joueur 2 · Rester\nL'autre explorateur reste aussi. La prochaine carte au trésor est onze, en ajoutant cinq à chaque part non banked.",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Joueur 1 · Rester\nRestez avec sept personnes à risque, en espérant que la prochaine carte donne plus de trésor.",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Joueur 2 · Sauver 7 et partir\nLe deuxième joueur part et se range sept. Les dangers ultérieurs ne peuvent pas toucher ces points.",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Joueur 1 · Sauver 7 et partir\nAprès qu'un danger apparaît, le dernier explorateur part avec sept autres. Les deux ont sécurisé leur butin pour cette expédition."
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "Joueur 2 · Rester\nLe résultat dépendra de la quantité de trésor mis à l’abri avant le second danger identique. Les scores finaux seront de 0 / 0, dans l’ordre des joueurs. La partie se terminera par un match nul."
       },
       "client_strings": {
         "hazard_0": "Serpent",
@@ -2447,8 +2443,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "खिलाड़ी 1 · रुकें\nदो अनगिनत खजाने के साथ रहें। पहला कार्ड पांच के लायक था, जो दो अन्वेषकों के बीच साझा किया गया था और बाकी खो गए थे।",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "खिलाड़ी 2 · रुकें\nदूसरा शोधकर्ता भी रहता है। अगले खजाना कार्ड 11 है, जो प्रत्येक अखबार के हिस्से में पांच जोड़ता है।",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "खिलाड़ी 1 · रुकें\nसात के साथ जोखिम में रहें, उम्मीद है कि अगली कार्ड अधिक खजाना देगा।",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "खिलाड़ी 2 · 7 सुरक्षित कर निकलें\nदूसरा खिलाड़ी छोड़ देता है और सात बैंक करता है। बाद के खतरे इन बिंदुओं को नहीं छू सकते हैं।",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "खिलाड़ी 1 · 7 सुरक्षित कर निकलें\nएक खतरा दिखाई देने के बाद, अंतिम खोजकर्ता सात के साथ भी छोड़ देता है। दोनों ने इस अभियान के लिए अपनी लूट सुरक्षित रखी है।"
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "खिलाड़ी 2 · रुकें\nनतीजा दोबारा आए खतरे से अभियान खत्म होने से पहले बचाए गए खजाने से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 0 होंगे। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "hazard_0": "साँप",
@@ -2500,8 +2495,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Jogador 1 · Ficar\nFique com dois tesouros sem banco. O primeiro cartão valeu cinco, compartilhado entre dois exploradores com o resto perdido.",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Jogador 2 · Ficar\nO outro explorador fica também. O próximo cartão do tesouro é onze, adicionando cinco a cada ação não bancária.",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Jogador 1 · Ficar\nFique com sete em risco, esperando que o próximo cartão dê mais tesouro.",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Jogador 2 · Guarda 7 e sai\nO segundo jogador sai e sete bancos. Mais tarde os perigos não podem tocar esses pontos.",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Jogador 1 · Guarda 7 e sai\nDepois de um perigo aparecer, o último explorador parte com sete também. Ambos têm o seu saque para esta expedição."
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "Jogador 2 · Ficar\nO resultado dependerá de o tesouro guardado antes que o perigo repetido encerre a expedição. Os placares finais serão 0 / 0, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "hazard_0": "Cobra",
@@ -2553,8 +2547,7 @@
         "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "玩家 1 · 留下\n留下两个没存钱的宝藏第一张牌价值五块 由两位探险家共享 其余的丢失",
         "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "玩家 2 · 留下\n其他探险家也留下下一张财宝卡是11号,每张未存银行的股票加5块",
         "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "玩家 1 · 留下\n留着七个人在危险中,希望下一张卡片能给更多财宝",
-        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "玩家 2 · 存入 7 并离开\n第二个玩家离开, 银行七点。 以后的危险无法触及这些点 。",
-        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "玩家 1 · 存入 7 并离开\n危险出现后,最后的探险者也带着7个人离开两人都为这次探险抢了他们的战利品"
+        "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw.": "玩家 2 · 留下\n胜负将取决于同种危险再次出现使探险结束前已带回的财宝。 按座位顺序，最终得分将为0 / 0。 这局将以平局结束。"
       },
       "client_strings": {
         "hazard_0": "蛇",
@@ -2599,8 +2592,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.",
-        "move": null
+        "text": "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried."
       },
       {
         "text": "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.",
@@ -2621,16 +2613,110 @@
         }
       },
       {
-        "text": "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.",
         "move": {
-          "leave": 1
+          "go": 1
         }
       },
       {
-        "text": "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.",
         "move": {
-          "leave": 1
+          "go": 1
         }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "move": {
+          "go": 1
+        },
+        "text": "Player 2 · Stay in\nThe result will depend on treasure banked before the repeated hazard ends the expedition. The final scores will be 0 / 0 in seat order. The game will end in a draw."
       }
     ]
   }

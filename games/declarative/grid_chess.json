@@ -4472,7 +4472,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "كش ملك الخصم كل حركة قانونية يجب أن تعبر على الأقل واحدة من الحدود السميكة بين كتلتين من كتلتين",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "تقدم البيدق الإلكتروني من e2 إلى e4. خطوته المكونة من مربعين تعبر حدودًا سميكة وتطالب بالمركز.",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "الأسود يتحرك د-الثعبان من d7 إلى d5. البيادق المركزية اثنين الآن تهدد بعضها البعض عبر حدود كتلة.",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "التقاط من e4 إلى d5. يعمل التقاط البيدق القطري هنا لأن الوجهة في كتلة مختلفة."
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "التقاط من e4 إلى d5. يعمل التقاط البيدق القطري هنا لأن الوجهة في كتلة مختلفة.",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "اختر وزير الأسود على d4 → انتقل إلى e3. لن يبقى للملك المهدد أي مخرج قانوني. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4525,7 +4526,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Jeder legale Zug muss mindestens eine der dicken Grenzen zwischen zwei durch zwei Blöcke überschreiten.",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Vorrücken der E-Pähne von e2 auf e4. Sein zweieckiger Schritt überquert eine dicke Grenze und beansprucht die Mitte.",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "Schwarz bewegt die d-Pfand von d7 auf d5. Die beiden zentralen Pfanden bedrohen sich nun gegenseitig über eine Blockgrenze.",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Ein diagonaler Pfandfang funktioniert hier, weil das Ziel in einem anderen Block liegt."
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Ein diagonaler Pfandfang funktioniert hier, weil das Ziel in einem anderen Block liegt.",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "Schwarz Dame auf d4 auswählen → Nach e3 ziehen. Der angegriffene König kann dem Schach nicht mehr entkommen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4578,7 +4580,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Cada movimiento legal debe cruzar al menos uno de los límites gruesos entre dos por dos bloques.",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Avance el bostezo electrónico de e2 a e4. Su paso de dos cuadrados cruza un límite grueso y reclama el centro.",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "El negro mueve el plumón de d7 a d5. Los dos peones centrales ahora se amenazan entre sí a través de un límite de bloques.",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Captura de e4 a d5. Una captura diagonal de peón funciona aquí porque el destino está en un bloque diferente."
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Captura de e4 a d5. Una captura diagonal de peón funciona aquí porque el destino está en un bloque diferente.",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "Seleccionar dama de las Negras en d4 → Mover a e3. El rey amenazado quedará sin escapatoria legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4631,7 +4634,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Vérifiez le roi adverse. Chaque mouvement légal doit franchir au moins une des frontières épaisses entre deux blocs.",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Avancez le pion électronique de e2 à e4. Son pas de deux carrés franchit une frontière épaisse et revendique le centre.",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "Le noir déplace le pion d de 7 à d5. Les deux pions centraux se menacent maintenant l'un l'autre à travers une limite de bloc.",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Capture de e4 à d5. Une capture diagonale du pion fonctionne ici parce que la destination est dans un bloc différent."
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Capture de e4 à d5. Une capture diagonale du pion fonctionne ici parce que la destination est dans un bloc différent.",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "Choisir dame des Noirs en d4 → Déplacer en e3. Le roi menacé n’aura plus de parade légale. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4684,7 +4688,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "विरोधी राजा की जाँच करें. हर कानूनी चाल दो ब्लॉक के बीच में से कम एक मोटी सीमाओं को पार करना चाहिए.",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "E2 से ई4 तक ई-पल को उन्नत. इसके दो-ल-स्क चरण एक मोटी सीमा पार और केंद्र दावा करता है.",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "D7 से D-ple को काला खिसकाता है. दो मध्य पैदल अब एक दूसरे को ब्लॉक सीमा के पार धमकी देता है.",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "D4 से D5 तक कैप्चर. एक आयतन आड़ा कैप्चर करता है क्योंकि गंतव्य गंतव्य एक अलग ब्लॉक में है."
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "D4 से D5 तक कैप्चर. एक आयतन आड़ा कैप्चर करता है क्योंकि गंतव्य गंतव्य एक अलग ब्लॉक में है.",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "d4 पर काला का वज़ीर चुनें → e3 पर चलें. शह में घिरे राजा को बचाने की कोई वैध चाल नहीं रहेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4737,7 +4742,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Cada movimento legal deve atravessar pelo menos um dos limites entre dois blocos.",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Avance o e-pawn de e2 para e4. Seu passo de dois quadrados cruza um limite espesso e reivindica o centro.",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "Preto move o peão d de d7 para d5. Os dois peões centrais agora ameaçam-se um ao outro através de um limite de bloco.",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Captura de e4 para d5. Uma captura diagonal de peões funciona aqui porque o destino está em um bloco diferente."
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Captura de e4 para d5. Uma captura diagonal de peões funciona aqui porque o destino está em um bloco diferente.",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "Selecionar dama das Pretas em d4 → Mover para e3. O rei ameaçado ficará sem saída legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4790,7 +4796,8 @@
         "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "每一个合法行动都必须跨越两两两街区之间的 最深的边界",
         "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "将电子手关从e2推进到e4。它的两平方步跨过一个厚厚的边界,并占据中心。",
         "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "黑手党把D7的D-bawn移动到d5。 这两只中央棋子现在相互威胁,越过一个街区边界。",
-        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "从 e4 捕获到 d5. 一种对角当当量捕获在这里起作用, 因为目的地在不同的街区。"
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "从 e4 捕获到 d5. 一种对角当当量捕获在这里起作用, 因为目的地在不同的街区。",
+        "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win.": "选择d4的黑方后 → 移到 e3. 被将军的王将无路可逃。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4840,28 +4847,540 @@
         "text": "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks."
       },
       {
-        "text": "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.",
         "move": {
           "from": 12,
+          "to": 28,
+          "promo": ""
+        },
+        "text": "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center."
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promo": ""
+        },
+        "text": "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary."
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 35,
+          "promo": ""
+        },
+        "text": "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block."
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
           "to": 28,
           "promo": ""
         }
       },
       {
-        "text": "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.",
         "move": {
-          "from": 51,
+          "from": 19,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
           "to": 35,
           "promo": ""
         }
       },
       {
-        "text": "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.",
         "move": {
-          "from": 28,
+          "from": 13,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
           "to": 35,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 20,
+          "promo": ""
+        },
+        "text": "Select Black queen on d4 → Move to e3. The threatened king will have no legal escape. This move will give P2 the win."
       }
     ]
   }

@@ -1156,9 +1156,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Jugador 1 · Pasar. No seis significa que no hay ninguna salida legal del patio todavía, por lo que el primer jugador debe pasar. Tirada anterior: 1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Jugador 2 · Pasar. El segundo jugador también está esperando un seis. Pasando aquí es forzado, no una opción para quedarse atrás. Tirada anterior: 4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Jugador 1 · Pasar. Ninguno de los dos bandos tiene un peón en la pista, así que un no-seis no puede avanzar un peón diferente. Tirada anterior: 5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Jugador 2 · Pasar. El turno pasa de nuevo. Vea el siguiente dado: un seis cambios que se mueve peón están disponibles.",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Jugador 1 · Jugador 1, ficha 1. Usa el seis para sacar a peón 1 del patio. Rodando seis también gana otro turno. Tirada anterior: 6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Jugador 1 · Jugador 1, ficha 1. Mueve el mismo peón a lo largo de la pista. Una vez que un peón está fuera, los valores comunes de troquelado pueden avanzar. Tirada anterior: 5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "Trae el cuarto peón a casa. Con cada peón terminado, el jugador 1 ganará la carrera. Jugador 1 ganará."
       },
       "client_strings": {
         "turn": "Turno del jugador {n}",
@@ -1199,9 +1197,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Joueur 1 · Passer. Non six signifie qu'il n'y a pas encore de sortie légale de la cour, donc le premier joueur doit passer. Lancer précédent : 1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Joueur 2 · Passer. Le deuxième joueur attend aussi un six. Passer ici est forcé, pas un choix de rester derrière. Lancer précédent : 4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Joueur 1 · Passer. Aucun des deux côtés n'a de pion sur la piste, donc un non-six ne peut pas faire avancer un pion différent. Lancer précédent : 5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Joueur 2 · Passer. Le tour passe encore. Regardez la prochaine mort: un six changements qui se déplace pion sont disponibles.",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Joueur 1 · Joueur 1, pion 1. Utilisez les six pour faire sortir le pion 1 de la cour. Rouler six gagne également un autre tour. Lancer précédent : 6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Joueur 1 · Joueur 1, pion 1. Déplacez le même pion sur la piste. Une fois qu'un pion est sorti, les valeurs de la mort ordinaire peuvent l'avancer. Lancer précédent : 5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "Ramène le quatrième pion à la maison. Chaque pion terminé, le joueur 1 gagnera la course. Le joueur 1 gagnera."
       },
       "client_strings": {
         "turn": "Au tour du joueur {n}",
@@ -1242,9 +1238,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Spieler 1 · Aussetzen. Keine sechs bedeutet, dass es noch keinen legalen Weg aus dem Hof gibt, also muss der erste Spieler passieren. Letzter Wurf: 1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Spieler 2 · Aussetzen. Der zweite Spieler wartet auch auf eine Sechs. Hierhin zu gehen ist erzwungen, keine Wahl, zurück zu bleiben. Letzter Wurf: 4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Spieler 1 · Aussetzen. Keine Seite hat einen Pfand auf der Strecke, so dass ein Nicht-Sechs kann nicht einen anderen Pfand vorrücken. Letzter Wurf: 5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Spieler 2 · Aussetzen. Der Turn geht wieder vorbei. Beobachten Sie den nächsten sterben: eine sechs Veränderungen, die Bauer bewegt sind verfügbar.",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Spieler 1 · Spieler 1, Figur 1. Mit den sechs Pfand 1 aus dem Hof zu bringen. Rollen sechs verdient auch eine weitere Runde. Letzter Wurf: 6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Spieler 1 · Spieler 1, Figur 1. Verschieben Sie denselben Pfand entlang der Strecke. Sobald ein Pfand aus ist, können gewöhnliche sterben Werte es voranbringen. Letzter Wurf: 5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "Bringen Sie die vierte Bauer nach Hause. Mit jeder Bauer beendet, Spieler 1 wird das Rennen gewinnen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "turn": "Spieler {n} ist am Zug",
@@ -1285,9 +1279,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Jogador 1 · Passar. Não há seis significa que não há nenhuma saída legal do quintal ainda, por isso o primeiro jogador deve passar. Lançamento anterior: 1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Jogador 2 · Passar. O segundo jogador também está esperando por um seis. Passar aqui é forçado, não uma escolha para ficar atrás. Lançamento anterior: 4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Jogador 1 · Passar. Nenhum dos lados tem um peão na pista, por isso um não-seis não pode avançar um peão diferente. Lançamento anterior: 5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Jogador 2 · Passar. A virada passa novamente. Assista ao próximo morrer: seis mudanças que movimentos de peões estão disponíveis.",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Jogador 1 · Jogador 1, peão 1. Use o seis para trazer peão 1 fora do quintal. Rolling seis também ganha outra volta. Lançamento anterior: 6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Jogador 1 · Jogador 1, peão 1. Mova o mesmo peão ao longo da pista. Uma vez que um peão está fora, os valores comuns podem avançar. Lançamento anterior: 5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "Traga o quarto peão para casa. Com cada peão terminado, o jogador 1 vai ganhar a corrida. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "turn": "Vez do jogador {n}",
@@ -1328,9 +1320,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "玩家 1 · 跳过. 6号代表没有合法通道离开院子 所以第一个玩家必须经过 上次点数：1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "玩家 2 · 跳过. 第二个玩家也在等待一个 6。 必须通过这里是被迫的, 而不是选择留在后面 。 上次点数：4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "玩家 1 · 跳过. 任何一方都没有一个棋子,所以一个非六国人不能 推进另一个棋子。 上次点数：5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "玩家 2 · 跳过. 转转转传票。 注意下一人死亡: 可用六处更改, 棋子移动 。",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "玩家 1 · 玩家 1，棋子 1. 用六号把当子一从院子里带出来 滚六号也换了另一圈 上次点数：6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "玩家 1 · 玩家 1，棋子 1. 将棋子沿着轨道移动。 一旦棋子出来, 普通的死法值可以推进它 。 上次点数：5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "将第四把棋子带回家 每把棋子都完场 球员一号会赢"
       },
       "client_strings": {
         "turn": "玩家 {n} 的回合",
@@ -1371,9 +1361,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "खिलाड़ी 1 · बारी छोड़ें. कोई छः मतलब नहीं हैं, अब तक या तो कोई कानूनी रास्ता नहीं है, इसलिए पहले खिलाड़ी को होना चाहिए । पिछला पासा: 1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "खिलाड़ी 2 · बारी छोड़ें. दूसरे खिलाड़ी छः का इंतज़ार कर रहे हैं । पिछला पासा: 4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "खिलाड़ी 1 · बारी छोड़ें. ट्रैक में कोई पैदल नहीं है, इसलिए गैर- प्रारूप एक भिन्न पैदल पहले से ही नहीं चल सकता. पिछला पासा: 5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "खिलाड़ी 2 · बारी छोड़ें. बारी फिर से आगे देखें:",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "खिलाड़ी 1 · खिलाड़ी 1, गोटी 1. छह का उपयोग यार्ड से पैदल 1 लाने के लिए करें. आगे बढ़ने के लिए 6 और भी प्रयास करता है. पिछला पासा: 6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "खिलाड़ी 1 · खिलाड़ी 1, गोटी 1. एक बार जब पैदल बाहर होता है, तो साधारण मृत्यु मान इसे पहले से ही आगे बढ़ा सकते हैं । पिछला पासा: 5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "चौथे पैदल के घर को लाओ. हर पैदल पूरा होने पर खिलाड़ी 1 जीता. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "turn": "खिलाड़ी {n} की बारी",
@@ -1414,9 +1402,7 @@
         "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "اللاعب 1 · تمرير. لا يعني رقم ستة أنه لا يوجد مخرج قانوني من الفناء بعد ، لذلك يجب على اللاعب الأول المرور. الرمية السابقة: 1.",
         "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "اللاعب 2 · تمرير. اللاعب الثاني ينتظر أيضا ستة. المرور هنا مجبر ، وليس خيارًا للبقاء خلفه. الرمية السابقة: 4.",
         "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "اللاعب 1 · تمرير. لا يوجد بيدق على المسار ، لذلك لا يمكن لغير الستة دفع بيدق مختلف. الرمية السابقة: 5.",
-        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "اللاعب 2 · تمرير. الدور يمر مرة أخرى. مشاهدة يموت المقبل: ستة تغييرات التي التحركات بيدق المتاحة.",
-        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "اللاعب 1 · اللاعب 1، البيدق 1. استخدم الستة لجلب البيدق 1 من الفناء. المتداول ستة أيضا يكسب بدوره آخر. الرمية السابقة: 6.",
-        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "اللاعب 1 · اللاعب 1، البيدق 1. حرك نفس البيدق على طول المسار. بمجرد خروج البيدق ، يمكن لقيم الموت العادية أن تدفعه. الرمية السابقة: 5."
+        "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win.": "أحضر البيدق الرابع إلى المنزل. مع كل بيدق انتهى ، سيفوز اللاعب 1 بالسباق. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "turn": "دور اللاعب {n}",
@@ -1454,40 +1440,703 @@
         "text": "Get all four pawns home first."
       },
       {
-        "text": "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.",
+        "move": {
+          "pawn": -1
+        },
+        "text": "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1."
+      },
+      {
+        "move": {
+          "pawn": -1
+        },
+        "text": "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4."
+      },
+      {
+        "move": {
+          "pawn": -1
+        },
+        "text": "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5."
+      },
+      {
         "move": {
           "pawn": -1
         }
       },
       {
-        "text": "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.",
-        "move": {
-          "pawn": -1
-        }
-      },
-      {
-        "text": "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.",
-        "move": {
-          "pawn": -1
-        }
-      },
-      {
-        "text": "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.",
-        "move": {
-          "pawn": -1
-        }
-      },
-      {
-        "text": "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.",
         "move": {
           "pawn": 0
         }
       },
       {
-        "text": "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.",
         "move": {
           "pawn": 0
         }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 2
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        }
+      },
+      {
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "move": {
+          "pawn": 3
+        },
+        "text": "Bring the fourth pawn home. With every pawn finished, Player 1 will win the race. Player 1 will win."
       }
     ],
     "vary_seed": true

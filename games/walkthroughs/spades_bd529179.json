@@ -1,0 +1,393 @@
+{
+  "game_id": "bd529179-8b31-4710-ae50-75e66a48d8b0",
+  "name": "Spades",
+  "server_code_sha256": "4caa38e61ef4d4d8503134635351ffb9ddc819501b1e38f52bcac512817961af",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win tricks using the strongest card in the suit led or a spade as trump.",
+        "move": null
+      },
+      {
+        "text": "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.",
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "text": "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.",
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "text": "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.",
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "14S"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "11S"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "12S"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "13S"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "13D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "11C"
+        }
+      },
+      {
+        "move": {
+          "card": "12C"
+        }
+      },
+      {
+        "move": {
+          "card": "13C"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "11H"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "11D"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "14D"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "13H"
+        }
+      },
+      {
+        "move": {
+          "card": "12H"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "collect": true
+        }
+      },
+      {
+        "move": {
+          "card": "14H"
+        }
+      },
+      {
+        "move": {
+          "card": "12D"
+        }
+      },
+      {
+        "move": {
+          "card": "14C"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "text": "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.",
+        "move": {
+          "collect": true
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "الفوز الحيل باستخدام أقوى بطاقة في الدعوى أدى أو مجرفة كما ترامب.",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "اللاعب 4 · 2♥\nواجعل القلبين يهتديان إلى الحق، واجعلهما من أصحاب الباطل.",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "اللاعب 1 · 4♠\nإعزفي على البستوني. يمكن لترامب أن يأخذ زمام المبادرة على القلب.",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "اللاعب 2 · 7♠\nالأسم الأعلى يتفوق على الرابح الأول. عندما تظهر عدة أوراق رابحة ، قارن صفوفهم.",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "جمع خدعة النهائي. يمكن الآن مقارنة العطاءات مع الحيل التي اتخذت فعلا, وسوف لاعب 3 الفوز على نقاط."
+    },
+    "de": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "Gewinnen Sie Stiche mit der stärksten Karte in der Farbe geführt oder ein Spaten als Trumpf.",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "Spieler 4 · 2♥\nFührt die Herzen beide, indem ihr die Herzen als die zu folgenden Sitten anlegt.",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "Spieler 1 · 4♠\nSpielen Sie einen Spaten. Ein Trumpf kann die Führung über ein Herz übernehmen.",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "Spieler 2 · 7♠\nEin höherer Spaten übertrifft den ersten Trumpf. Wenn mehrere Trumpfe erscheinen, vergleichen Sie ihre Ränge.",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "Sammeln Sie den letzten Stich. Die Gebote können jetzt mit den tatsächlich vergebenen Tricks verglichen werden, und Spieler 3 gewinnt auf Punkten."
+    },
+    "es": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "Ganar trucos usando la carta más fuerte en el traje led o una pala como triunfo.",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "Jugador 4 · 2♥\nDirige los dos corazones, poniendo los corazones como el ejemplo a seguir.",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "Jugador 1 · 4♠\nToca una pala. Un triunfo puede tomar la delantera sobre un corazón.",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "Jugador 2 · 7♠\nUna pala más alta supera el primer triunfo. Cuando aparezcan varios triunfos, comparen sus filas.",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "Recoge el truco final. Las ofertas ahora se pueden comparar con los trucos realmente tomados, y el jugador 3 ganará en puntos."
+    },
+    "fr": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "Gagnez des tours en utilisant la carte la plus forte dans le costume led ou une pique comme truffe.",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "Joueur 4 · 2♥\nMenez les deux cœurs, en mettant les cœurs comme suit.",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "Joueur 1 · 4♠\nJouer un pique. Un croupion peut prendre la tête sur un cœur.",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "Joueur 2 · 7♠\nUne pique plus élevée dépasse la première croupe. Quand plusieurs croupes apparaissent, comparez leurs rangs.",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "Recueillir le dernier tour. Les offres peuvent maintenant être comparées avec les tours effectivement pris, et le joueur 3 gagnera sur les points."
+    },
+    "hi": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "जीतने के लिए ट्रिक्स में सबसे मजबूत कार्ड का उपयोग कर सूट लीड या एक स्पाइड के रूप में ट्रम्प।",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "खिलाड़ी 4 · 2♥\nदो दिलों का नेतृत्व करें, अपने दिलों को अनुसरण करने के लिए उपयुक्त रखें।",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "खिलाड़ी 1 · 4♠\nएक स्पाइड खेलते हैं। एक ट्रम्प दिल के ऊपर नेतृत्व ले सकता है।",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "खिलाड़ी 2 · 7♠\nएक उच्च स्पाइड पहले ट्रम्प को पार करता है। जब कई ट्रिप्स दिखाई देते हैं, तो उनकी रैंकों की तुलना करें।",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "अंतिम चाल को एकत्रित करें. अब आदेशों की तुलना वास्तव में ली जा सकती है, और खिलाड़ी ३ बिन्दुओं पर जीतेंगे."
+    },
+    "pt": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "Ganhe truques usando a carta mais forte no terno led ou uma espada como trunfo.",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "Jogador 4 · 2♥\nConduza os dois corações, colocando os corações como o fato a seguir.",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "Jogador 1 · 4♠\nToca uma pá. Um trunfo pode liderar um coração.",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "Jogador 2 · 7♠\nUma espada superior ultrapassa o primeiro trunfo. Quando vários trunfos aparecerem, comparem suas fileiras.",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "Recolha o truque final. As licitações agora podem ser comparadas com os truques realmente tomados, e o jogador 3 vai ganhar em pontos."
+    },
+    "zh": {
+      "Win tricks using the strongest card in the suit led or a spade as trump.": "以最强的牌打赢球 以西装上最强的牌 或以铁杆为王",
+      "Player 4 · 2♥\nLead the two of hearts, setting hearts as the suit to follow.": "玩家 4 · 2♥\n引导红桃 2 , 使红心成为可跟随的。",
+      "Player 1 · 4♠\nPlay a spade. A trump can take the lead over a heart.": "玩家 1 · 4♠\n弹奏曲子。一个王牌可以领先于一个心脏",
+      "Player 2 · 7♠\nA higher spade overtakes the first trump. When several trumps appear, compare their ranks.": "玩家 2 · 7♠\n更高级的黑猩猩超越了第一个王位。 当数个王位出现时,他们要比较一下他们的军衔。",
+      "Collect the final trick. The bids can now be compared with the tricks actually taken, and Player 3 will win on points.": "收集最后的把戏。 现在可以比较出价与实际的把戏, 玩家三将在分数上获胜 。"
+    }
+  }
+}

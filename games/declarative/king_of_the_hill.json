@@ -298,10 +298,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "الأبيض يتقدم e-pawn مربعين. هذا مسح e2 حتى يتمكن الملك من مغادرة مربع البداية.",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "يستخدم الأسود بيدق الجناح لأخذ مساحة. هذا لا يفعل سوى القليل لتحدي طريق الملك عبر المركز.",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "الأبيض الخطوات الملك لE2. قد الملك الاقتراب من تلة مربع واحد في وقت واحد، ولكن قد لا تدخل الاختيار.",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "الأسود يدفع نفس بيدق الجناح. الأبيض لا يزال لديه طريق دون عائق على الملف الإلكتروني.",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "الأبيض يصل إلى e3 ، بجانب كل من e4 و d4. يجب أن تتحكم القطع السوداء الآن في مربعات الدخول لإيقاف الفوز.",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "الأسود يتقدم بيدق الجناح آخر ويترك d4 دون حراسة. المواد لا تزال حتى ، ولكن التل يتعرض.",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "خطوات بيضاء إلى d4 ويفوز على الفور. لم يتم فحص الأسود أبداً ؛ وصل الملك إلى التل بأمان."
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "اختر ملك على e3 → انتقل إلى d4. تفوز بكش مات أو بنقل ملكك نقلة قانونية إلى d4 أو e4 أو d5 أو e5. ستمنح هذه الحركة الفوز لـ P1."
       }
     },
     "de": {
@@ -352,10 +349,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "Weiß rückt die E-Pädchen zwei Quadrate. Dies klärt e2 so kann der König seinen Startplatz verlassen.",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "Schwarz benutzt eine flankierende Pfand, um Raum zu nehmen. Das tut wenig, um die Route des Königs durch die Mitte herauszufordern.",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "Weiß tritt den König zu e2. Ein König kann sich dem Hügel ein Quadrat nach dem anderen nähern, darf aber nie in die Prüfung eintreten.",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "Schwarz schiebt dieselbe Flanke. Weiß hat noch eine ungehinderte Route auf der E-Datei.",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Weiß erreicht e3, neben e4 und d4. Die schwarzen Stücke müssen nun die Eingabefelder steuern, um den Sieg zu stoppen.",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "Schwarz geht einen weiteren Flankepfaun voran und lässt d4 unbewacht. Material ist noch gleichmäßig, aber der Hügel ist freigelegt.",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Weiße Schritte zu d4 und gewinnt sofort. Schwarz wurde nie kontrolliert; der König erreichte den Hügel sicher."
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "Wähle König auf e3 → Nach d4 ziehen. Du gewinnst durch Schachmatt oder einen legalen Königszug nach d4, e4, d5 oder e5. Mit diesem Zug gewinnt P1."
       }
     },
     "es": {
@@ -406,10 +400,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "White avanza el e-pawn dos cuadrados. Esto limpia e2 para que el rey pueda dejar su cuadrado de partida.",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "Black usa un peón de flanco para tomar espacio, pero eso no hace mucho para desafiar la ruta del rey a través del centro.",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "Blanco pasos el rey a e2. Un rey puede acercarse a la colina de un cuadrado a la vez, pero nunca puede entrar en cheque.",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "El negro empuja el mismo peón del flanco. White todavía tiene una ruta sin obstáculos en el archivo electrónico.",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Blanco alcanza e3, junto a e4 y d4. Las piezas negras deben ahora controlar los cuadrados de entrada para detener la victoria.",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "El negro avanza otro peón del flanco y deja d4 sin protección. El material sigue siendo uniforme, pero la colina está expuesta.",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Pasos blancos a d4 y gana inmediatamente. Negro nunca fue jaquemated; el rey llegó a la colina a salvo."
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "Elige rey en e3 → Mover a d4. Ganas con jaque mate o si tu rey llega legalmente a d4, e4, d5 o e5. Esta jugada dará la victoria a P1."
       }
     },
     "fr": {
@@ -460,10 +451,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "Le blanc avance le pion e deux carrés. Cela permet de dégager e2 pour que le roi puisse laisser sa place de départ.",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "Black utilise un pion pour prendre de l'espace. Cela fait peu de défi à la route du roi à travers le centre.",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "Le roi blanc monte à e2. Un roi peut approcher la colline une place à la fois, mais ne peut jamais entrer dans le chèque.",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "Le blanc a toujours une route dégagée sur le fichier électronique.",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Les pièces noires doivent maintenant contrôler les carrés d'entrée pour arrêter la victoire.",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "Le noir avance un autre pion de flanc et laisse d4 sans surveillance. Le matériel est encore uniforme, mais la colline est exposée.",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Blanc marche à d4 et gagne immédiatement. Noir n'a jamais été vérifié; le roi a atteint la colline en toute sécurité."
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "Sélectionnez · roi en e3 → Aller en d4. Gagnez par mat ou en amenant légalement votre roi en d4, e4, d5 ou e5. Ce coup donnera la victoire à P1."
       }
     },
     "hi": {
@@ -514,10 +502,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "सफेद प्रेस Ephpls दो वर्ग. यह ई2 स्पष्ट है ताकि राजा इसके प्रारंभ वर्ग छोड़ सकते हैं.",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "काला किनारा लेने के लिए जगह लेने के लिए एक दिशा पैदल उपयोग करता है. यह कुछ भी नहीं है केंद्र के माध्यम से राजा के मार्ग को चुनौती देना.",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "राजा को ई2 के लिए सफेद कदम. एक राजा शायद एक समय पर एक वर्ग में एक वर्ग के पास जा सकता है, लेकिन कभी भी चेक नहीं किया जा सकता.",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "काला को एक ही दिशा पैदल को ढकेलता है. सफेद अभी भी एक अनबर्जित मार्ग है e-file पर.",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "सफेद तक पहुँचता है E3, अगला ई4 और D4. काला टुकड़े अब प्रविष्टि वर्ग को नियंत्रित करना होगा जीतने के लिए.",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "ब्लैक प्रेस एक अन्य दिशा पैदल आगे बढ़ती है और D4 बिना रखे छोड़ देता है ।",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "D4 और जीत के लिए सफेद कदम. ब्लैक को कभी नहीं जाँचा गया था; राजा सुरक्षित रूप से पहाड़ी पर पहुँच गया."
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "e3 पर राजा चुनें → d4 पर चलें. शह-मात देकर या अपने राजा को कानूनी चाल से d4, e4, d5 या e5 पर ले जाकर जीतें। इस चाल से P1 जीतेंगे।"
       }
     },
     "pt": {
@@ -568,10 +553,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "White avança o e-pawn dois quadrados. Isto limpa e2 para que o rei possa deixar o seu quadrado de partida.",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "O preto usa um peão de flanco para tomar espaço, o que faz pouco para desafiar a rota do rei através do centro.",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "White passos o rei para e2. Um rei pode se aproximar da colina um quadrado de cada vez, mas pode nunca entrar cheque.",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "O preto empurra o mesmo peão de flanco. O branco ainda tem uma rota livre no arquivo eletrônico.",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Branco atinge e3, ao lado de e4 e d4. As peças pretas agora devem controlar os quadrados de entrada para parar a vitória.",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "Preto avança outro peão flanco e deixa d4 desprotegido. Material ainda está quieto, mas a colina é exposta.",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Passos brancos para d4 e ganha imediatamente. Preto nunca foi checkmated; o rei chegou à colina com segurança."
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "Selecione rei em e3 → Mover para d4. Vença por xeque-mate ou levando legalmente seu rei a d4, e4, d5 ou e5. Esta jogada dará a vitória a P1."
       }
     },
     "zh": {
@@ -622,10 +604,7 @@
         "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "白种人先进电子手awn两方形,这可以清除e2,这样国王就可以离开起点方形。",
         "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "黑衣人用侧翼棋子占着太空 很难挑战国王穿过中心的道路",
         "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "国王可以一次进入山丘 一次一个广场 但永远不能进入",
-        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "黑衣人推着同样的侧翼棋子 白衣人电子文件上还有一条未受阻碍的路线",
-        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "白种人到达e3, 靠近e4和d4。 黑块现在必须控制进入方块以阻止胜利。",
-        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "黑黑的从侧面向另一侧推进,D4没有防守。 材料仍然平衡,但山丘暴露。",
-        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "白步走D4, 立即获胜。 黑从没有被检查过; 国王安全到达山丘 。"
+        "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win.": "选择e3上的王 → 走到d4. 将杀对手，或将己方的王合法走到d4、e4、d5或e5，即获胜。 这一步将让 P1 获胜。"
       }
     }
   },
@@ -4877,31 +4856,30 @@
         "text": "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route."
       },
       {
-        "text": "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.",
         "move": {
           "from": 12,
           "to": 28,
           "promo": ""
-        }
+        },
+        "text": "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square."
       },
       {
-        "text": "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.",
         "move": {
           "from": 48,
           "to": 40,
           "promo": ""
-        }
+        },
+        "text": "Black uses a flank pawn to take space. That does little to challenge the king's route through the center."
       },
       {
-        "text": "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.",
         "move": {
           "from": 4,
           "to": 12,
           "promo": ""
-        }
+        },
+        "text": "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check."
       },
       {
-        "text": "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.",
         "move": {
           "from": 40,
           "to": 32,
@@ -4909,7 +4887,6 @@
         }
       },
       {
-        "text": "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.",
         "move": {
           "from": 12,
           "to": 20,
@@ -4917,7 +4894,6 @@
         }
       },
       {
-        "text": "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.",
         "move": {
           "from": 49,
           "to": 41,
@@ -4925,12 +4901,12 @@
         }
       },
       {
-        "text": "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.",
         "move": {
           "from": 20,
           "to": 27,
           "promo": ""
-        }
+        },
+        "text": "Select King on e3 → Move to d4. Win by checkmate or by legally moving your king to d4, e4, d5 or e5. This move will give P1 the win."
       }
     ]
   }

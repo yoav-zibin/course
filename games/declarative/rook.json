@@ -1874,8 +1874,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "اللاعب 1 · مرّر. يترك التمرير العقد لمزايد آخر سيكون عليه الوفاء بمزايدته.",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "اللاعب 2 · زايد بـ 70. تتيح مزايدة افتتاحية متواضعة التنافس على العقد مع ترك المجال للأيدي الأقوى لرفع السعر.",
         "Player 3 · Pass. A failed contract loses the bid.": "اللاعب 3 · مرّر. يخسر الفريق قيمة عرضه إذا أخفق.",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "اللاعب 4 · مرّر. يجلس الشريكان متقابلين.",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "اللاعب 2 · استبعد 7 من البستوني. زايد على العش وتخلص من خمس بطاقات واختر الحكم."
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "العب 13 من الكبة. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة P2, P4 فوزاً مشتركاً. النتيجة النهائية: 135 – 345."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1925,8 +1924,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Spieler 1 · Passen. Wer passt, überlässt den Kontrakt einem anderen Spieler, der sein Gebot erfüllen muss.",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Spieler 2 · 70 bieten. Ein niedriges Einstiegsgebot hält den Kontrakt erreichbar und lässt stärkeren Händen Raum zum Erhöhen.",
         "Player 3 · Pass. A failed contract loses the bid.": "Spieler 3 · Passen. Ein verfehlter Kontrakt kostet das Gebot.",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Spieler 4 · Passen. Partner sitzen gegenüber.",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Spieler 2 · Pik 7 abwerfen. Biete für das Nest, lege fünf Karten ab und wähle Trumpf."
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "Herz 13 spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnen P2, P4 gemeinsam. Endstand: 135 – 345."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1976,8 +1974,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jugador 1 · Pasar. Pasar deja el contrato a otro postor, que tendrá que cumplir su oferta.",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jugador 2 · Pujar 70. Una oferta inicial moderada permite aspirar al contrato sin impedir que suban las manos más fuertes.",
         "Player 3 · Pass. A failed contract loses the bid.": "Jugador 3 · Pasar. Un contrato fallido resta la puja.",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Jugador 4 · Pasar. Las parejas se sientan enfrente.",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Jugador 2 · Descartar 7 de Picas. Puja por el nido, descarta cinco cartas y elige triunfo."
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "Jugar 13 de Corazones. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria compartida a P2, P4. Marcador final: 135 – 345."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2027,8 +2024,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Joueur 1 · Passer. Passer laisse le contrat à un autre enchérisseur, qui devra tenir sa promesse.",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Joueur 2 · Enchère 70. Une première enchère modeste permet de viser le contrat sans empêcher les mains plus fortes de surenchérir.",
         "Player 3 · Pass. A failed contract loses the bid.": "Joueur 3 · Passer. Un contrat manqué coûte la mise.",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Joueur 4 · Passer. Les partenaires se font face.",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Joueur 2 · Écarter 7 de Pique. Enchérissez pour le nid, écartez cinq cartes et choisissez l’atout."
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "Jouer 13 de Cœur. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera une victoire commune à P2, P4. Score final : 135 – 345."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2078,8 +2074,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "खिलाड़ी 1 · पास. पास करने पर ठेका किसी और बोली लगाने वाले के पास रहता है, जिसे अपनी बोली पूरी करनी होगी।",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "खिलाड़ी 2 · 70 की बोली. कम शुरुआती बोली से ठेका मिल सकता है और मज़बूत हाथ वाले खिलाड़ी बोली बढ़ा सकते हैं।",
         "Player 3 · Pass. A failed contract loses the bid.": "खिलाड़ी 3 · पास. बोली विफल होने पर बोली के अंक कटते हैं।",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "खिलाड़ी 4 · पास. साझेदार आमने-सामने बैठते हैं।",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "खिलाड़ी 2 · हुकुम का 7 छोड़ें. घोंसले के लिए बोली लगाएँ, पाँच पत्ते छोड़ें और तुरुप चुनें।"
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "पान का 13 खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2, P4 साथ जीतेंगे। अंतिम स्कोर 135 – 345 होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2129,8 +2124,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jogador 1 · Passar. Passar deixa o contrato para outro jogador, que terá de cumprir o lance.",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jogador 2 · Licitar 70. Um lance inicial moderado deixa o contrato ao alcance e dá espaço para mãos fortes aumentarem.",
         "Player 3 · Pass. A failed contract loses the bid.": "Jogador 3 · Passar. Um contrato falhado custa o valor da licitação.",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Jogador 4 · Passar. Parceiros sentam-se frente a frente.",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Jogador 2 · Descartar 7 de Espadas. Licita pelo ninho, descarta cinco cartas e escolhe trunfo."
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "Jogar 13 de Copas. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória conjunta a P2, P4. Placar final: 135 – 345."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2180,8 +2174,7 @@
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "玩家 1 · 跳过. 放弃叫牌，把合约交给别人，得标的人必须兑现自己的叫价。",
         "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "玩家 2 · 叫牌 70. 从较低的叫价开始争取合约，有强牌的玩家仍可加叫。",
         "Player 3 · Pass. A failed contract loses the bid.": "玩家 3 · 跳过. 未达合约扣除叫分。",
-        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "玩家 4 · 跳过. 对座搭档。",
-        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "玩家 2 · 弃掉 黑桃 7. 竞叫赢取底牌，弃五张并定主花色。"
+        "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345.": "打出 红桃 13. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2, P4 共同获胜。 最终比分为 135 – 345。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2357,34 +2350,1158 @@
         "text": "First team to 300 wins, or highest score after 30 deals."
       },
       {
-        "text": "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.",
+        "move": {
+          "pass": true
+        },
+        "text": "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid."
+      },
+      {
+        "move": {
+          "bid": 70
+        },
+        "text": "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 3 · Pass. A failed contract loses the bid."
+      },
+      {
         "move": {
           "pass": true
         }
       },
       {
-        "text": "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.",
+        "move": {
+          "discard": 44
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "discard": 19
+        }
+      },
+      {
+        "move": {
+          "discard": 46
+        }
+      },
+      {
+        "move": {
+          "discard": 7
+        }
+      },
+      {
+        "move": {
+          "trump": 2
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
         "move": {
           "bid": 70
         }
       },
       {
-        "text": "Player 3 · Pass. A failed contract loses the bid.",
+        "move": {
+          "discard": 30
+        }
+      },
+      {
+        "move": {
+          "discard": 17
+        }
+      },
+      {
+        "move": {
+          "discard": 46
+        }
+      },
+      {
+        "move": {
+          "discard": 35
+        }
+      },
+      {
+        "move": {
+          "discard": 36
+        }
+      },
+      {
+        "move": {
+          "trump": 2
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
         "move": {
           "pass": true
         }
       },
       {
-        "text": "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.",
         "move": {
           "pass": true
         }
       },
       {
-        "text": "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.",
+        "move": {
+          "bid": 70
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "discard": 17
+        }
+      },
+      {
         "move": {
           "discard": 44
         }
+      },
+      {
+        "move": {
+          "discard": 6
+        }
+      },
+      {
+        "move": {
+          "discard": 33
+        }
+      },
+      {
+        "move": {
+          "discard": 9
+        }
+      },
+      {
+        "move": {
+          "trump": 0
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 70
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "discard": 4
+        }
+      },
+      {
+        "move": {
+          "discard": 17
+        }
+      },
+      {
+        "move": {
+          "discard": 44
+        }
+      },
+      {
+        "move": {
+          "discard": 6
+        }
+      },
+      {
+        "move": {
+          "discard": 22
+        }
+      },
+      {
+        "move": {
+          "trump": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 70
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "discard": 17
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "discard": 31
+        }
+      },
+      {
+        "move": {
+          "discard": 44
+        }
+      },
+      {
+        "move": {
+          "discard": 19
+        }
+      },
+      {
+        "move": {
+          "trump": 0
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 52
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        },
+        "text": "Play 13 of Hearts. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 135 – 345."
       }
     ]
   }

@@ -4714,7 +4714,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "Gana capturando la T de tu oponente, o llevando tu propia T a la casilla de la esquina más baja del lado opuesto del tablero.",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "Jugador 1 · Última jugada  e8 → g5. En tu turno, mueve una pieza: deslízala cualquier distancia por su terraza (puedes saltar sobre tus propias piezas, pero no sobre las del rival, y nunca a través del centro del tablero), sube una casilla, baja una casilla en línea recta, o captura moviéndote en diagonal hacia abajo sobre una pieza igual o más pequeña, incluso una tuya.",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "Jugador 2 · Última jugada  d1 → a4. Observa qué espacios aún puede alcanzar el rival. Quitarle uno puede importar tanto como ganar otro.",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Jugador 1 · Última jugada  g5 → g4. Una de tus piezas más pequeñas es tu T."
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Jugador 1 · Última jugada  g5 → g4. Una de tus piezas más pequeñas es tu T.",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "Blancas, 2 en h3, nivel 2 → Capturar en g2. Gana capturando la T de tu oponente, o llevando tu propia T a la casilla de la esquina más baja del lado opuesto del tablero. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4770,7 +4771,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "Gagnez en capturant le T de votre adversaire, ou en amenant votre propre T sur la case du coin le plus bas du côté opposé du plateau.",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "Joueur 1 · Dernier coup  e8 → g5. À votre tour, déplacez une pièce : glissez-la de n'importe quelle distance le long de sa terrasse (vous pouvez sauter par-dessus vos propres pièces, mais pas celles de l'adversaire, et jamais à travers le centre du plateau), montez d'une case, descendez d'une case tout droit, ou capturez en vous déplaçant en diagonale vers le bas sur une pièce égale ou plus petite — même l'une des vôtres.",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "Joueur 2 · Dernier coup  d1 → a4. Surveillez les cases encore accessibles à l’autre camp. En fermer une peut compter autant qu’en gagner une.",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Joueur 1 · Dernier coup  g5 → g4. L'une de vos plus petites pièces est votre T."
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Joueur 1 · Dernier coup  g5 → g4. L'une de vos plus petites pièces est votre T.",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "Blancs, pièce 2 en h3, niveau 2 → Prendre en g2. Gagnez en capturant le T de votre adversaire, ou en amenant votre propre T sur la case du coin le plus bas du côté opposé du plateau. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4826,7 +4828,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "Gewinne, indem du das T deines Gegners schlägst oder dein eigenes T auf das tiefste Eckfeld auf der anderen Brettseite bringst.",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "Spieler 1 · Letzter Zug  e8 → g5. In deinem Zug bewege eine Figur: Gleite beliebig weit entlang ihrer Terrasse (du darfst über deine eigenen Figuren springen, aber nicht über die des Gegners, und niemals über die Brettmitte), steige ein Feld hinauf, steige ein Feld geradeaus hinab, oder schlage, indem du diagonal abwärts auf eine gleich große oder kleinere Figur ziehst — sogar auf eine eigene.",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "Spieler 2 · Letzter Zug  d1 → a4. Behalte erreichbare Felder der Gegenseite im Blick. Ein Feld zu versperren kann so wertvoll sein wie eines zu gewinnen.",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Spieler 1 · Letzter Zug  g5 → g4. Eine deiner kleinsten Figuren ist dein T."
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Spieler 1 · Letzter Zug  g5 → g4. Eine deiner kleinsten Figuren ist dein T.",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "Weiß, Figur 2 auf h3, Ebene 2 → Auf g2 schlagen. Gewinne, indem du das T deines Gegners schlägst oder dein eigenes T auf das tiefste Eckfeld auf der anderen Brettseite bringst. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4882,7 +4885,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "Vença capturando o T do seu adversário, ou levando o seu próprio T à casa do canto mais baixo no lado oposto do tabuleiro.",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "Jogador 1 · Última jogada  e8 → g5. Na sua vez, mova uma peça: deslize-a qualquer distância ao longo do seu terraço (pode saltar sobre as suas próprias peças, mas não sobre as do adversário, e nunca através do centro do tabuleiro), suba uma casa, desça uma casa em linha reta, ou capture movendo-se na diagonal para baixo sobre uma peça igual ou menor — até uma das suas.",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "Jogador 2 · Última jogada  d1 → a4. Observe as casas ainda acessíveis ao adversário. Tirar uma opção dele pode valer tanto quanto ganhar uma.",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Jogador 1 · Última jogada  g5 → g4. Uma das suas peças mais pequenas é o seu T."
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "Jogador 1 · Última jogada  g5 → g4. Uma das suas peças mais pequenas é o seu T.",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "Brancas, peça 2 em h3, nível 2 → Capturar em g2. Vença capturando o T do seu adversário, ou levando o seu próprio T à casa do canto mais baixo no lado oposto do tabuleiro. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4938,7 +4942,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "吃掉对手的 T 获胜，或把自己的 T 移到棋盘对面最低的角格获胜。",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "玩家 1 · 上一手  e8 → g5. 轮到你时，移动一枚棋子：沿它所在的台阶任意滑动（可以越过自己的棋子，但不能越过对手的棋子，也永远不能穿过棋盘中心）、向上爬一格、笔直向下一格，或斜向下移动到一枚大小相同或更小的棋子上将其吃掉——甚至可以吃自己的棋子。",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "玩家 2 · 上一手  d1 → a4. 留意对方还能走到哪些位置。封住对方的一条路，有时和自己多占一格同样重要。",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "玩家 1 · 上一手  g5 → g4. 你最小的棋子之一是你的 T。"
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "玩家 1 · 上一手  g5 → g4. 你最小的棋子之一是你的 T。",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "白方 2，h3，第 2 层 → 吃掉 g2 的棋子. 吃掉对手的 T 获胜，或把自己的 T 移到棋盘对面最低的角格获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4994,7 +4999,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "प्रतिद्वंद्वी की T मारकर जीतें, या अपनी T को बोर्ड के दूसरी ओर के सबसे निचले कोने वाले खाने पर पहुँचाकर जीतें।",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "खिलाड़ी 1 · पिछली चाल  e8 → g5. अपनी बारी में, एक गोटी चलें: उसे उसकी छत के साथ कितनी भी दूर खिसकाएँ (आप अपनी गोटियों के ऊपर से कूद सकते हैं, लेकिन प्रतिद्वंद्वी की गोटियों के ऊपर से नहीं, और बोर्ड के केंद्र को कभी पार नहीं कर सकते), एक खाना ऊपर चढ़ें, एक खाना सीधे नीचे उतरें, या तिरछे नीचे जाकर बराबर या छोटी गोटी को मारें — अपनी गोटी को भी।",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "खिलाड़ी 2 · पिछली चाल  d1 → a4. देखें कि विरोधी अब भी किन खानों तक पहुँच सकता है। उसका रास्ता रोकना अपने लिए जगह बनाने जितना अहम हो सकता है।",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "खिलाड़ी 1 · पिछली चाल  g5 → g4. आपकी सबसे छोटी गोटियों में से एक आपकी T है।"
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "खिलाड़ी 1 · पिछली चाल  g5 → g4. आपकी सबसे छोटी गोटियों में से एक आपकी T है।",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "सफ़ेद 2, h3, स्तर 2 → g2 पर मोहरा लें. प्रतिद्वंद्वी की T मारकर जीतें, या अपनी T को बोर्ड के दूसरी ओर के सबसे निचले कोने वाले खाने पर पहुँचाकर जीतें। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5050,7 +5056,8 @@
         "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board.": "افز بأسر قطعة T الخاصة بخصمك، أو بإيصال قطعة T الخاصة بك إلى مربع الزاوية الأدنى في الجانب المقابل من اللوحة.",
         "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.": "اللاعب 1 · النقلة الأخيرة  e8 ← g5. في دورك، حرّك قطعة واحدة: ازلقها أي مسافة على طول مصطبتها (يمكنك القفز فوق قطعك، لكن ليس فوق قطع الخصم، ولا عبر مركز اللوحة أبدًا)، أو اصعد مربعًا واحدًا، أو انزل مربعًا واحدًا بشكل مستقيم، أو اسر قطعة بالتحرك قطريًا إلى الأسفل فوق قطعة مساوية أو أصغر — حتى لو كانت من قطعك.",
         "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "اللاعب 2 · النقلة الأخيرة  d1 ← a4. راقب الخانات التي لا يزال الخصم قادرًا على بلوغها. قد يكون سدّ إحداها بمثل أهمية كسب خانة.",
-        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "اللاعب 1 · النقلة الأخيرة  g5 ← g4. إحدى أصغر قطعك هي قطعة T الخاصة بك."
+        "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.": "اللاعب 1 · النقلة الأخيرة  g5 ← g4. إحدى أصغر قطعك هي قطعة T الخاصة بك.",
+        "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win.": "الأبيض، القطعة 2 في h3، المستوى 2 → أسر القطعة في g2. افز بأسر قطعة T الخاصة بخصمك، أو بإيصال قطعة T الخاصة بك إلى مربع الزاوية الأدنى في الجانب المقابل من اللوحة. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5340,25 +5347,158 @@
         "text": "Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board."
       },
       {
-        "text": "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own.",
         "move": {
           "from": 4,
           "to": 30
-        }
+        },
+        "text": "Player 1 · Last move  e8 → g5. On your turn, move one piece: slide any distance along its terrace (you may jump over your own pieces, but not your opponent's, and never across the centre of the board), climb one square up, step one square straight down, or capture by moving diagonally down onto a piece of equal or smaller size — even your own."
       },
       {
-        "text": "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.",
         "move": {
           "from": 59,
           "to": 32
-        }
+        },
+        "text": "Player 2 · Last move  d1 → a4. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one."
       },
       {
-        "text": "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T.",
         "move": {
           "from": 30,
           "to": 38
+        },
+        "text": "Player 1 · Last move  g5 → g4. One of your smallest pieces is your T."
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 44
         }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 59
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 60
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 54
+        },
+        "text": "White 2, h3, level 2 → Capture at g2. Win by capturing your opponent's T, or by moving your own T onto the lowest corner square on the far side of the board. This move will give P1 the win."
       }
     ]
   }

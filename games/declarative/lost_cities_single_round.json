@@ -3351,7 +3351,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "Construye expediciones en orden ascendente y gana lo suficiente para cubrir el costo inicial de veinte puntos de cada expedición.",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "Abrir una expedición roja con un ocho. Eso añade ocho puntos hacia su costo, pero las cartas rojas más bajas ya no se pueden jugar allí.",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "Dibuja desde la cubierta para rellenar tu mano sin tener que hacer un descarte visible. Cada descarte de cubierta también acerca el extremo.",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "El oponente comienza una expedición roja separada con un diez. Esa carta alta ayuda a pagar su costo, pero deja poco espacio por encima de él."
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "El oponente comienza una expedición roja separada con un diez. Esa carta alta ayuda a pagar su costo, pero deja poco espacio por encima de él.",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "Robar del mazo. Robar la última carta activará el recuento de las expediciones. Esta jugada dará la victoria a P1. Marcador final: -21 – -35."
       }
     },
     "fr": {
@@ -3418,7 +3419,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "Construisez des expéditions en ordre ascendant et gagnez suffisamment pour couvrir le coût de départ de chaque expédition en vingt points.",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "Ouvrez une expédition rouge avec un huit. Cela ajoute huit points à son coût, mais les cartes rouges inférieures ne peuvent plus être jouées là.",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "Dessinez du pont pour remplir votre main sans prendre de déchets visibles. Chaque dessin de pont rapproche également la fin.",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "L'adversaire commence une expédition rouge séparée avec un dix. Cette carte haute contribue à payer son coût, mais laisse peu de place au-dessus."
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "L'adversaire commence une expédition rouge séparée avec un dix. Cette carte haute contribue à payer son coût, mais laisse peu de place au-dessus.",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "Piocher dans le paquet. Piocher la dernière carte déclenchera le décompte des expéditions. Ce coup donnera la victoire à P1. Score final : -21 – -35."
       }
     },
     "de": {
@@ -3485,7 +3487,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "Baue Expeditionen in aufsteigender Reihenfolge und verdiene genug, um die 20-Punkte-Startkosten jeder Expedition zu decken.",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "Öffne eine rote Expedition mit einer Acht. Das addiert acht Punkte zu seinen Kosten, aber niedrigere rote Karten können dort nicht mehr gespielt werden.",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "Ziehen Sie vom Deck, um Ihre Hand ohne einen sichtbaren Abwurf wieder aufzufüllen. Jedes Deck zieht bringt auch das Ende näher.",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "Der Gegner startet eine separate rote Expedition mit einer zehn. Diese hohe Karte hilft, ihre Kosten zu bezahlen, lässt aber wenig Raum darüber."
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "Der Gegner startet eine separate rote Expedition mit einer zehn. Diese hohe Karte hilft, ihre Kosten zu bezahlen, lässt aber wenig Raum darüber.",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "Vom Stapel ziehen. Das Ziehen der letzten Karte löst die Wertung der Expeditionen aus. Mit diesem Zug gewinnt P1. Endstand: -21 – -35."
       }
     },
     "pt": {
@@ -3552,7 +3555,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "Construir expedições em ordem ascendente e ganhar o suficiente para cobrir o custo inicial de vinte pontos de cada expedição.",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "Abra uma expedição vermelha com um oito. Isso adiciona oito pontos para o seu custo, mas cartas vermelhas menores não podem mais ser jogadas lá.",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "Desenhe do deck para encher a mão sem tirar uma devolução visível. Cada deck draw também traz o fim mais perto.",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "O adversário inicia uma expedição vermelha separada com um dez. Esse cartão alto ajuda a pagar o seu custo, mas deixa pouco espaço acima dele."
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "O adversário inicia uma expedição vermelha separada com um dez. Esse cartão alto ajuda a pagar o seu custo, mas deixa pouco espaço acima dele.",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "Comprar do baralho. Comprar a última carta iniciará a pontuação das expedições. Esta jogada dará a vitória a P1. Placar final: -21 – -35."
       }
     },
     "zh": {
@@ -3619,7 +3623,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "建造远征 以上行顺序 并赚取足够的收入 以支付每个远征的 二十点起步费用。",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "红外探险会以八次打开。 这会增加8点成本, 但红卡会降低, 不能再在那里玩了。",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "从甲板上抽出来重新填充你的手,而不采取可见的丢弃物。每张甲板上绘制的每个牌子都拉近了终点。",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "对手用10次发动一次红色探险 高卡能支付费用 但上面留了一点空间"
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "对手用10次发动一次红色探险 高卡能支付费用 但上面留了一点空间",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "从牌库摸牌. 抽走牌库最后一张牌，就要结算各支探险队的分数。 这一步将让 P1 获胜。 最终比分为 -21 – -35。"
       }
     },
     "hi": {
@@ -3686,7 +3691,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "बढ़ते क्रम में अभियान बनाएं और प्रत्येक अभियान के बीस-घन-घन लागत को कवर करने के लिए पर्याप्त पैसा.",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "एक आठ से लाल अभियान खोलें. यह आठ मुद्दों को उसके लागत की ओर ले जाता है, लेकिन नीचे लाल कार्ड अब नहीं बजाया जा सकता.",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "डेक से अपना हाथ फिर से भरने के लिए मत कीजिए ताकि दृश्‍य बंद न हो जाए ।",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "विरोधी एक अलग लाल रास्ते पर दस बार गया ।"
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "विरोधी एक अलग लाल रास्ते पर दस बार गया ।",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "गड्डी से लें. गड्डी का आखिरी पत्ता खींचने से अभियानों की गणना शुरू होगी। इस चाल से P1 जीतेंगे। अंतिम स्कोर -21 – -35 होगा।"
       }
     },
     "ar": {
@@ -3753,7 +3759,8 @@
         "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost.": "بناء البعثات في ترتيب تصاعدي وكسب ما يكفي لتغطية تكلفة بدء كل رحلة عشرين نقطة.",
         "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.": "فتح رحلة حمراء مع ثمانية. وهذا يضيف ثماني نقاط نحو تكلفتها ، ولكن لم يعد من الممكن لعب البطاقات الحمراء المنخفضة هناك.",
         "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.": "ارسم من سطح السفينة لإعادة ملء يدك دون إلقاء أي نبذ مرئي. كل رسم سطح يجلب النهاية أقرب.",
-        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "يبدأ الخصم رحلة حمراء منفصلة بعشرة. تساعد تلك البطاقة العالية في دفع تكلفتها ، ولكنها تترك مساحة صغيرة فوقها."
+        "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.": "يبدأ الخصم رحلة حمراء منفصلة بعشرة. تساعد تلك البطاقة العالية في دفع تكلفتها ، ولكنها تترك مساحة صغيرة فوقها.",
+        "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35.": "اسحب من الرزمة. سحب آخر ورقة من الرزمة سيطلق حساب نقاط الرحلات الاستكشافية. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: -21 – -35."
       }
     }
   },
@@ -4028,29 +4035,414 @@
         "text": "Build expeditions in ascending order and earn enough to cover each expedition's twenty-point starting cost."
       },
       {
-        "text": "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there.",
         "move": {
           "kind": "play",
           "handIndex": 1,
           "dest": "exp",
           "color": "red"
-        }
+        },
+        "text": "Open a red expedition with an eight. That adds eight points toward its cost, but lower red cards can no longer be played there."
       },
       {
-        "text": "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer.",
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        },
+        "text": "Draw from the deck to refill your hand without taking a visible discard. Every deck draw also brings the end closer."
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 1,
+          "dest": "exp",
+          "color": "red"
+        },
+        "text": "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it."
+      },
+      {
         "move": {
           "kind": "draw",
           "source": "deck"
         }
       },
       {
-        "text": "The opponent starts a separate red expedition with a ten. That high card helps pay its cost, but leaves little room above it.",
+        "move": {
+          "kind": "play",
+          "handIndex": 6,
+          "dest": "exp",
+          "color": "green"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 3,
+          "dest": "exp",
+          "color": "blue"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 3,
+          "dest": "exp",
+          "color": "blue"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 6,
+          "dest": "exp",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 7,
+          "dest": "exp",
+          "color": "white"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 3,
+          "dest": "discard",
+          "color": "green"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
         "move": {
           "kind": "play",
           "handIndex": 1,
           "dest": "exp",
           "color": "red"
         }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 0,
+          "dest": "discard",
+          "color": "red"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 0,
+          "dest": "discard",
+          "color": "red"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 3,
+          "dest": "discard",
+          "color": "green"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 0,
+          "dest": "discard",
+          "color": "blue"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 6,
+          "dest": "exp",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 5,
+          "dest": "discard",
+          "color": "white"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 4,
+          "dest": "discard",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 7,
+          "dest": "exp",
+          "color": "white"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 0,
+          "dest": "discard",
+          "color": "red"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 1,
+          "dest": "discard",
+          "color": "blue"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 3,
+          "dest": "exp",
+          "color": "green"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 5,
+          "dest": "exp",
+          "color": "green"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 0,
+          "dest": "discard",
+          "color": "blue"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 2,
+          "dest": "discard",
+          "color": "green"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 7,
+          "dest": "exp",
+          "color": "white"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 5,
+          "dest": "discard",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 3,
+          "dest": "discard",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 6,
+          "dest": "discard",
+          "color": "white"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 5,
+          "dest": "exp",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "handIndex": 6,
+          "dest": "discard",
+          "color": "yellow"
+        }
+      },
+      {
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        },
+        "text": "Draw from deck. Taking the final card from the deck will trigger scoring of the expeditions. This move will give P1 the win. Final score: -21 – -35."
       }
     ]
   }

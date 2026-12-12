@@ -4573,8 +4573,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Colocar en B8. El negro juega B8, una línea desde la esquina. Se lleva un posible punto de escape para cualquier piedra blanca a lo largo del borde superior.",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Colocar en B9. Blanco intenta B9. El borde limita sus libertades a A9 y C9, ya que B8 ya está ocupado.",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Colocar en C9. El blanco ahora tiene una sola libertad, A9. Esta amenaza de captura inmediata se llama atari.",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Colocar en A9. Blanco se extiende a A9 para conectar las dos piedras. Ahora comparten una última libertad en A8.",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Colocar en A8. Los rellenos negros A8. Ambas piedras blancas conectadas desaparecen juntas. Cuenta vecinos vacíos a lo largo de las líneas para ver por qué el espacio diagonal no pudo salvarlos."
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "Aceptar puntuación. Acepta la posición para confirmar el recuento de territorio después de que ambos pasaron. Esta jugada dará la victoria a P1."
       }
     },
     "fr": {
@@ -4636,8 +4635,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Jouer en B8. Black joue B8, une ligne dans le coin. Il enlève un point d'évasion possible pour toute pierre blanche le long du bord supérieur.",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Jouer en B9. White tente B9. Le bord limite ses libertés à A9 et C9, puisque B8 est déjà occupé.",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Jouer en C9. Black ferme C9. White n'a plus qu'une seule liberté, A9. Cette menace immédiate de capture est appelée atari.",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Jouer en A9. Le blanc s'étend jusqu'à l'A9 pour relier les deux pierres.",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Jouer en A8. Les deux pierres blanches reliées disparaissent ensemble. Comptez les voisins vides le long des lignes pour voir pourquoi l'espace diagonal ne pouvait pas les sauver."
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "Accepter le score. Acceptez la position pour confirmer le décompte des territoires après les deux passes. Ce coup donnera la victoire à P1."
       }
     },
     "de": {
@@ -4699,8 +4697,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Auf B8 setzen. Schwarz spielt B8, eine Linie in von der Ecke. Es nimmt einen möglichen Fluchtpunkt für jeden weißen Stein entlang der oberen Kante.",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Auf B9 setzen. Weiß versucht B9. Der Rand begrenzt seine Freiheiten auf A9 und C9, da B8 bereits besetzt ist.",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Auf C9 setzen. Schwarz schließt C9. Weiß hat jetzt nur noch eine Freiheit, A9. Diese unmittelbare Fangdrohung wird Atari genannt.",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Auf A9 setzen. Weiß erstreckt sich bis A9, um die beiden Steine zu verbinden. Sie teilen jetzt eine letzte Freiheit bei A8.",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Auf A8 setzen. Schwarz füllt A8. Beide miteinander verbundenen weißen Steine verschwinden zusammen. Zählen Sie leere Nachbarn entlang der Linien, um zu sehen, warum diagonalen Raum konnte sie nicht retten."
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "Wertung bestätigen. Bestätige die Stellung, um nach beiderseitigem Passen die Gebietswertung abzuschließen. Mit diesem Zug gewinnt P1."
       }
     },
     "pt": {
@@ -4762,8 +4759,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Jogar em B8. Preto joga B8, uma linha no canto. Ele tira um possível ponto de escape para qualquer pedra branca ao longo da borda superior.",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Jogar em B9. Branco tenta B9. A borda limita suas liberdades para A9 e C9, uma vez que B8 já está ocupado.",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Jogar em C9. Preto fecha C9. Branco agora tem apenas uma liberdade, A9. Esta ameaça de captura imediata é chamada atari.",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Jogar em A9. Branco estende-se para A9 para ligar as duas pedras. Agora compartilham uma última liberdade em A8.",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Jogar em A8. Preto preto preenche A8. Ambas pedras brancas conectadas desaparecem juntas. Contar vizinhos vazios ao longo das linhas para ver por que o espaço diagonal não poderia salvá-las."
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "Aceitar pontuação. Aceite a posição para confirmar a contagem de território depois dos dois passes. Esta jogada dará a vitória a P1."
       }
     },
     "zh": {
@@ -4825,8 +4821,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "落子于 B8. 黑牌B8, 角落的一条线, 将上边缘任何白石的逃生点移走。",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "落子于 B9. 白试B9. 边缘限制其自由为A9和C9,因为B8已经有人占据。",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "落子于 C9. 黑黑C9. 白现在只有一个自由,A9. 即刻的抓捕威胁叫阿塔里",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "落子于 A9. 白的延伸至 A9 连接两个石头, 现在他们在A8 拥有最后的自由。",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "落子于 A8. 黑填黑填色 A8 。 连接的白色石头一起消失。 沿着线数空邻居, 了解对角空间为何无法拯救它们 。"
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "接受比分. 双方停着后，接受当前局面即可确认数地结果。 这一步将让 P1 获胜。"
       }
     },
     "hi": {
@@ -4888,8 +4883,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "B8 पर रखें. ब्लैक एवर्ट B8, कोने से एक लाइन. यह ऊपरी किनारे के साथ किसी भी सफेद पत्थर के लिए संभव भागने बिंदु ले जाता है.",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "B9 पर रखें. B9 और सी9 के लिए सीमा सीमा सीमा सीमा सीमा, क्योंकि B8 पहले ही व्यस्त है.",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "C9 पर रखें. ब्लैक बंद सी9. व्हाइट अब केवल एक ही स्वतंत्रता है, A9. यह तत्काल कैप्चर खतरा है जर को बुलाया जाता है.",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "A9 पर रखें. अब वे A8 में एक अंतिम स्वतंत्रता का हिस्सा हैं.",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "A8 पर रखें. ब्लैक ए8 में सफेद पत्थरों से जुड़े हुए दोनों ही टुकड़े एक - साथ गायब हो जाते हैं ।"
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "स्कोर स्वीकार करें. दोनों के पास करने के बाद क्षेत्र की गिनती पक्की करने के लिए स्थिति स्वीकार करें। इस चाल से P1 जीतेंगे।"
       }
     },
     "ar": {
@@ -4951,8 +4945,7 @@
         "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "ضع عند B8. يلعب الأسود B8 ، سطر واحد من الزاوية. يأخذ بعيدا نقطة الهروب المحتملة لأي حجر أبيض على طول الحافة العليا.",
         "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "ضع عند B9. الأبيض يحاول B9. الحد الأقصى لحافة الحريات إلى A9 و C9، منذ B8 المحتلة بالفعل.",
         "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "ضع عند C9. الأسود يغلق C9. الأبيض الآن لديه حرية واحدة فقط ، A9. يسمى هذا التهديد الفوري للقبض على أتاري.",
-        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "ضع عند A9. الأبيض يمتد إلى A9 لربط الحجرين. انهم الآن يشتركون في الحرية الأخيرة في A8.",
-        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "ضع عند A8. الأسود يملأ A8. كلا الحجارة البيضاء المتصلة تختفي معا. عد الجيران فارغة على طول الخطوط لمعرفة لماذا الفضاء قطري لا يمكن حفظها."
+        "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win.": "قبول النتيجة. اقبل الوضعية لتثبيت حساب المناطق بعد تمرير اللاعبين. ستمنح هذه الحركة الفوز لـ P1."
       }
     }
   },
@@ -4962,39 +4955,58 @@
         "text": "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears."
       },
       {
-        "text": "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.",
         "move": {
           "action": "place",
           "cell": 10
-        }
+        },
+        "text": "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge."
       },
       {
-        "text": "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.",
         "move": {
           "action": "place",
           "cell": 1
-        }
+        },
+        "text": "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied."
       },
       {
-        "text": "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.",
         "move": {
           "action": "place",
           "cell": 2
-        }
+        },
+        "text": "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari."
       },
       {
-        "text": "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.",
         "move": {
           "action": "place",
           "cell": 0
         }
       },
       {
-        "text": "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.",
         "move": {
           "action": "place",
           "cell": 9
         }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "accept"
+        }
+      },
+      {
+        "move": {
+          "action": "accept"
+        },
+        "text": "Accept score. Accept the position to confirm the territory count after both players passed. This move will give P1 the win."
       }
     ]
   }

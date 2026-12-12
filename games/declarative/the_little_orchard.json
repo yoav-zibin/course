@@ -2003,7 +2003,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "اللاعب 1 · استخدام هذه الإعدادات\nتعيين الغراب في موقعه البداية لإعطاء الفريق المسار الكامل للعمل مع.",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "اللاعب 1 · خلط البطاقات والبدء\nخلط بطاقات الذاكرة وابدأ. مواقعهم الآن تبقى ثابتة للعبة.",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "اللاعب 1 · رمي نرد الألوان\nلفة يموت اللون لمعرفة أي الزهور يمكن التحقيق فيها.",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "اللاعب 1 · البطاقة 1 · أصفر\nتحويل زهرة مطابقة. تذكر الصورة حتى لو لم يكافئ الفريق هذه المرة."
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "اللاعب 1 · البطاقة 1 · أصفر\nسيصل الغراب إلى الشجرة قبل جمع كل الكرز، فيخسر الفريق."
       },
       "client_strings": {
         "blue": "أزرق",
@@ -2069,7 +2069,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "Spieler 1 · Diese Einstellungen verwenden\nSetze den Raben an seine Ausgangsposition, um dem Team den vollen Weg zur Arbeit zu geben.",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "Spieler 1 · Mischen und beginnen\nMischen Sie die Speicherkarten und beginnen. Ihre Positionen bleiben nun für das Spiel fixiert.",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "Spieler 1 · Den Farbwürfel werfen\nRollen Sie die Farbe sterben, um herauszufinden, welche Blumen untersucht werden können.",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "Spieler 1 · Karte 1 · Gelb\nDrehen Sie eine passende Blume. Denken Sie daran, das Bild, auch wenn es nicht belohnen das Team dieses Mal."
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "Spieler 1 · Karte 1 · Gelb\nDer Rabe wird den Baum erreichen, bevor alle Kirschen geerntet sind. Das Team verliert."
       },
       "client_strings": {
         "blue": "Blau",
@@ -2135,7 +2135,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "Jugador 1 · Usar estos ajustes\nEstablezca el cuervo en su posición de inicio para dar al equipo el camino completo para trabajar.",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "Jugador 1 · Barajar y empezar\nRebana las tarjetas de memoria y comienza. Sus posiciones ahora permanecen fijas para el juego.",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "Jugador 1 · Lanzar el dado de colores\nHacer rodar el color morir para averiguar qué flores se pueden investigar.",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "Jugador 1 · Carta 1 · amarillo\nGira una flor que coincida. Recuerda la foto aunque esta vez no recompense al equipo."
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "Jugador 1 · Carta 1 · amarillo\nEl cuervo llegará al árbol antes de que se recojan todas las cerezas y el equipo perderá."
       },
       "client_strings": {
         "blue": "azul",
@@ -2201,7 +2201,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "Joueur 1 · Utiliser ces réglages\nRéglez le corbeau à sa position de départ pour donner à l'équipe la voie complète pour travailler avec.",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "Joueur 1 · Mélanger et commencer\nSimulez les cartes mémoire et commencez. Leurs positions restent maintenant fixes pour le jeu.",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "Joueur 1 · Lancer le dé de couleurs\nRouler la couleur meurent pour trouver quelles fleurs peuvent être étudiées.",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "Joueur 1 · Carte 1 · jaune\nTourner une fleur correspondante. Rappelez-vous l'image même si elle ne récompense pas l'équipe cette fois."
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "Joueur 1 · Carte 1 · jaune\nLe corbeau atteindra l’arbre avant la récolte de toutes les cerises, ce qui fera perdre l’équipe."
       },
       "client_strings": {
         "blue": "bleu",
@@ -2267,7 +2267,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "खिलाड़ी 1 · ये विकल्प चुनें\nअपने प्रारंभिक स्थिति में रस्सी को स्थापित करें ताकि टीम के साथ काम करने के लिए पूर्ण मार्ग प्रदान किया जा सके।",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "खिलाड़ी 1 · पत्ते मिलाएँ और शुरू करें\nस्मृति कार्ड को शूफ करें और शुरू करें। उनकी स्थिति अब खेल के लिए निश्चित रहती है।",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "खिलाड़ी 1 · रंग वाला पासा फेंकें\nयह पता लगाने के लिए रंग मर जाता है कि कौन से फूलों की जांच की जा सकती है।",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "खिलाड़ी 1 · पत्ता 1 · पीला\nएक फिट फूल को बदल दें। याद रखें कि तस्वीर भी अगर यह टीम को इस बार इनाम नहीं देती है।"
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "खिलाड़ी 1 · पत्ता 1 · पीला\nसभी चेरी तोड़ने से पहले कौआ पेड़ तक पहुँच जाएगा, इसलिए टीम हार जाएगी।"
       },
       "client_strings": {
         "blue": "नीला",
@@ -2333,7 +2333,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "Jogador 1 · Usar estas definições\nAjuste o corvo na sua posição inicial para dar à equipe o caminho completo para trabalhar com.",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "Jogador 1 · Baralhar e começar\nMude os cartões de memória e comece. Suas posições agora permanecem fixas para o jogo.",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "Jogador 1 · Lançar o dado de cores\nRolar a cor morre para descobrir quais flores podem ser investigadas.",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "Jogador 1 · Carta 1 · amarelo\nVire uma flor correspondente. Lembre-se da imagem mesmo que não recompense a equipe desta vez."
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "Jogador 1 · Carta 1 · amarelo\nO corvo chegará à árvore antes da coleta de todas as cerejas, e a equipe perderá."
       },
       "client_strings": {
         "blue": "azul",
@@ -2399,7 +2399,7 @@
         "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.": "玩家 1 · 使用这些设置\n设置乌鸦在起步位置 给团队提供全部工作路径",
         "Player 1 · Shuffle and begin\nShuffle the memory cards and begin. Their positions now stay fixed for the game.": "玩家 1 · 洗牌并开始\n洗掉记忆卡,开始他们的位置现在固定在游戏上",
         "Player 1 · Roll the color die\nRoll the color die to find out which flowers can be investigated.": "玩家 1 · 掷彩色骰子\n花卷的颜色会死 以找出哪些花可以调查",
-        "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.": "玩家 1 · 第1张卡 · 黄色\n转一朵相配的花记住这张照片 即使这次不奖励球队"
+        "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose.": "玩家 1 · 第1张卡 · 黄色\n渡鸦将先于采完樱桃的队员抵达树前，全队会输。"
       },
       "client_strings": {
         "blue": "蓝色",
@@ -2628,8 +2628,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect the cherries together before the raven reaches the tree. Remember what is under each flower.",
-        "move": null
+        "text": "Collect the cherries together before the raven reaches the tree. Remember what is under each flower."
       },
       {
         "text": "Player 1 · Use these settings\nSet the raven at its starting position to give the team the full path to work with.",
@@ -2653,11 +2652,235 @@
         }
       },
       {
-        "text": "Player 1 · Card 1 · yellow\nTurn a matching flower. Remember the picture even if it does not reward the team this time.",
         "move": {
           "type": "flip",
           "card": 0
         }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "type": "continue"
+        }
+      },
+      {
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "move": {
+          "type": "flip",
+          "card": 0
+        },
+        "text": "Player 1 · Card 1 · yellow\nThe raven will reach the tree before all the cherries are collected, so the team will lose."
       }
     ]
   }

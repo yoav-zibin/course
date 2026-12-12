@@ -3542,7 +3542,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "اللاعب 1 · اسحب بلاطة. رسم لإضافة بلاط إلى الكثير المزاد المشترك. أكبر الكثير هو أكثر قيمة ولكن أيضا أكثر جاذبية لمقدمي العطاءات المتنافسة. P1 سحب: مسلة.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "اللاعب 2 · اسحب بلاطة. إضافة بلاط آخر بدلا من الدعوة إلى مزاد. مقارنة الكثير المتزايد مع بلاط الشمس لا تزال متاحة للعطاءات. P2 سحب: إله.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "اللاعب 1 · اسحب بلاطة. بعد أربع مجموعات ينتهي العصر وتُحتسب نقاط البلاطات.",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "اللاعب 2 · ادعُ إلى مزاد. زايِد بألواح الشمس على مجموعات بلاطات مصرية وسجّل نقاطًا أكثر من منافسيك في 3 عصور."
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "تمرير على المزاد النهائي. سوف تسجل المقتنيات 16 وعشر نقاط بعد الحقبة النهائية. لاعب 1 سيفوز."
       },
       "client_strings": {
         "call_button": "ادعُ إلى مزاد",
@@ -3619,7 +3619,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Spieler 1 · Ein Plättchen ziehen. Ziehen Sie, um eine Kachel auf die gemeinsame Auktion zu fügen. Eine größere Menge ist wertvoller, aber auch attraktiver für rivalisierende Bieter. P1 zieht: Obelisk.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Spieler 2 · Ein Plättchen ziehen. Fügen Sie eine andere Kachel anstatt rufen Sie eine Auktion. Vergleichen Sie das wachsende Grundstück mit der Sonne Kacheln noch für Gebote zur Verfügung. P2 zieht: Gott.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Spieler 1 · Ein Plättchen ziehen. Nach vier Losen endet die Epoche und die Plättchen werden gewertet.",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Spieler 2 · Eine Auktion ausrufen. Biete mit deinen Sonnen auf Lose ägyptischer Plättchen und erziele in 3 Epochen mehr Punkte als deine Gegner."
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "Pass auf die endgültige Auktion. Die Bestände werden 16 und zehn Punkte nach der letzten Epoche. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "call_button": "Eine Auktion ausrufen",
@@ -3696,7 +3696,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Jugador 1 · Robar una ficha. Dibuja para añadir un azulejo al lote de subasta compartida. Un lote más grande es más valioso, pero también más atractivo para los postores rivales. P1 roba: Obelisco.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Jugador 2 · Robar una ficha. Agregue otro azulejo en lugar de llamar a una subasta. Compare el lote creciente con las baldosas de sol todavía disponibles para las ofertas. P2 roba: Dios.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Jugador 1 · Robar una ficha. Después de cuatro lotes, la época termina y se puntúan las fichas.",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Jugador 2 · Convocar una subasta. Puja con tus soles por lotes de fichas egipcias y anota más puntos que tus rivales en 3 épocas."
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "Pasa la subasta final. Las participaciones anotarán 16 y diez puntos después de la época final. Jugador 1 ganará."
       },
       "client_strings": {
         "call_button": "Convocar una subasta",
@@ -3773,7 +3773,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Joueur 1 · Piocher une tuile. Dessiner pour ajouter une tuile au lot d'enchères partagé. Un plus grand lot est plus précieux mais aussi plus attrayant pour les soumissionnaires rivaux. P1 pioche : Obélisque.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Joueur 2 · Piocher une tuile. Ajoutez une autre tuile plutôt que d'appeler une vente aux enchères. Comparez le terrain en croissance avec les tuiles solaires encore disponibles pour les offres. P2 pioche : Dieu.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Joueur 1 · Piocher une tuile. Après quatre lots, l'époque se termine et les tuiles sont marquées.",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Joueur 2 · Lancer une enchère. Enchérissez avec vos soleils pour des lots de tuiles égyptiennes et marquez plus de points que vos rivaux en 3 époques."
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "Passez à la dernière vente aux enchères. Les participations marqueront 16 et 10 points après l'époque finale. Le joueur 1 gagnera."
       },
       "client_strings": {
         "call_button": "Lancer une enchère",
@@ -3850,7 +3850,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "खिलाड़ी 1 · एक टाइल खींचें. साझा स्वादिष्ट बहुत से टाइल जोड़ने के लिए बनाएँ. एक बड़ी बहुत अधिक मूल्यवान है लेकिन और भी अधिक विरोधी को अनुकूल . P1 ने ओबिलिस्क खींचा.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "खिलाड़ी 2 · एक टाइल खींचें. सूर्य टाइलों के साथ बढ़ती हुई बहुत सारी संख्या अब भी बोली के लिए उपलब्ध है. P2 ने देवता खींचा.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "खिलाड़ी 1 · एक टाइल खींचें. चार लॉट के बाद युग समाप्त होता है और टाइलों के अंक गिने जाते हैं।",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "खिलाड़ी 2 · नीलामी बुलाएँ. अपने सूरजों से मिस्र की टाइलों के लॉट पर बोली लगाएँ और 3 युगों में विरोधियों से ज़्यादा अंक बनाएँ।"
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "अंतिम चित्रपर पास. पिछले 1 खिलाड़ी के बाद जो अंक हैं वे 16 तथा दस बिन्दुओं को अंतिम 1 से जीतेंगे."
       },
       "client_strings": {
         "call_button": "नीलामी बुलाएँ",
@@ -3927,7 +3927,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Jogador 1 · Comprar uma peça. Desenhar para adicionar um azulejo ao lote de leilão compartilhado. Um lote maior é mais valioso, mas também mais atraente para os licitadores rivais. P1 comprou: Obelisco.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Jogador 2 · Comprar uma peça. Adicione outra telha em vez de chamar um leilão. Compare o lote crescente com as telhas solares ainda disponíveis para as propostas. P2 comprou: Deus.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Jogador 1 · Comprar uma peça. Depois de quatro lotes, a época termina e as peças são pontuadas.",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Jogador 2 · Convocar um leilão. Dê lances com seus sóis por lotes de peças egípcias e marque mais pontos que seus rivais em 3 épocas."
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "Passar no leilão final. As posses vão marcar 16 e dez pontos depois da época final. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "call_button": "Convocar um leilão",
@@ -4004,7 +4004,7 @@
         "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "玩家 1 · 抽一张牌. 绘制图来为共享拍卖批次添加一块牌。 更大的块更有价值, 但也对竞争对手更有吸引力 。 P1 抽到方尖碑.",
         "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "玩家 2 · 抽一张牌. 添加另一张瓷砖而不是叫拍卖。 比较不断增长的批量和仍然可供投标的太阳牌。 P2 抽到神.",
         "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "玩家 1 · 抽一张牌. 四个竞拍品结束后，时代结束并计分。",
-        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "玩家 2 · 宣布竞拍. 用你的太阳牌竞拍埃及牌组，在 3 个时代中比对手获得更多分数。"
+        "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win.": "最终拍卖通过 持股将在最后的时代后 得分16分10分"
       },
       "client_strings": {
         "call_button": "宣布竞拍",
@@ -4188,28 +4188,328 @@
         "text": "After three epochs, the most points wins."
       },
       {
-        "text": "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.",
         "move": {
           "action": "draw"
-        }
+        },
+        "text": "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk."
       },
       {
-        "text": "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.",
         "move": {
           "action": "draw"
-        }
+        },
+        "text": "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God."
       },
       {
-        "text": "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.",
         "move": {
           "action": "draw"
-        }
+        },
+        "text": "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored."
       },
       {
-        "text": "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.",
         "move": {
           "action": "call"
         }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 2
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 5
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 2
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 2
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 5
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 11
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 5
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 2
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 5
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 5
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 2
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 5
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 8
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 2
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "move": {
+          "action": "bid",
+          "sun": 8
+        }
+      },
+      {
+        "move": {
+          "action": "pass"
+        },
+        "text": "Pass on the final auction. The holdings will score 16 and ten points after the final epoch. Player 1 will win."
       }
     ]
   }

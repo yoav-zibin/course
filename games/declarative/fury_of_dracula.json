@@ -1347,7 +1347,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "يحاول دراكولا البقاء مختبئا. يفوز الصيادون من خلال العثور على المدينة التي يحتلها.",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "اللاعب 1 · انتقل إلى Athens\nاختر مدينة للخطوة الافتتاحية. تتبع ما يمكن للصيادين رؤيته بالفعل.",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "اللاعب 2 · انتقل إلى Paris\nالخطوة الثانية تغطي مدينة مختلفة. نشر البحث يساعد على اختبار الطرق الممكنة.",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "اللاعب 1 · انتقل إلى Budapest\nانتقل إلى بودابست. قارن أدلة المسار المتاحة مع المدن التي يمكن للصيادين الوصول إليها بعد ذلك."
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "اللاعب 1 · انتقل إلى Budapest\nانتقل إلى بودابست. قارن أدلة المسار المتاحة مع المدن التي يمكن للصيادين الوصول إليها بعد ذلك.",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "اللاعب 2 · انتقل إلى Rome\nبهذه الحركة ستنتهي الجولة 12. سيفوز اللاعب 1."
       },
       "client_strings": {
         "choose_action": "اختر مدينة مميزة أو ابقَ مكانك.",
@@ -1415,7 +1416,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "Dracula versucht, versteckt zu bleiben. Die Jäger gewinnen, indem sie die Stadt finden, die er besetzt.",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "Spieler 1 · Nach Athens ziehen\nWählen Sie eine Stadt für die Eröffnung bewegen. Halten Sie den Überblick über das, was die Jäger tatsächlich sehen können.",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "Spieler 2 · Nach Paris ziehen\nEin zweiter Zug deckt eine andere Stadt ab. Durch die Verbreitung der Suche können mögliche Routen getestet werden.",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Spieler 1 · Nach Budapest ziehen\nNach Budapest ziehen. Vergleichen Sie die verfügbaren Spuren mit den Städten, die die Jäger als nächstes erreichen konnten."
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Spieler 1 · Nach Budapest ziehen\nNach Budapest ziehen. Vergleichen Sie die verfügbaren Spuren mit den Städten, die die Jäger als nächstes erreichen konnten.",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "Spieler 2 · Nach Rome ziehen\nDamit endet Runde 12. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "choose_action": "Wähle eine markierte Stadt oder bleib.",
@@ -1483,7 +1485,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "Drácula trata de mantenerse oculta. Los cazadores ganan encontrando la ciudad que ocupa.",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "Jugador 1 · Ve a Athens\nElija una ciudad para el movimiento de apertura. Mantenga un registro de lo que los cazadores pueden ver en realidad.",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "Jugador 2 · Ve a Paris\nUn segundo movimiento cubre una ciudad diferente. La extensión de la búsqueda ayuda a probar posibles rutas.",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Jugador 1 · Ve a Budapest\nMudarse a Budapest. Compare las pistas de pista disponibles con las ciudades que los cazadores podrían alcanzar a continuación."
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Jugador 1 · Ve a Budapest\nMudarse a Budapest. Compare las pistas de pista disponibles con las ciudades que los cazadores podrían alcanzar a continuación.",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "Jugador 2 · Ve a Rome\nAsí terminará la ronda 12. Ganará el jugador 1."
       },
       "client_strings": {
         "choose_action": "Elige una ciudad resaltada o quédate.",
@@ -1551,7 +1554,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "Dracula essaie de rester caché. Les chasseurs gagnent en trouvant la ville qu'il occupe.",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "Joueur 1 · Aller à Athens\nChoisissez une ville pour le déménagement d'ouverture. Gardez une trace de ce que les chasseurs peuvent réellement voir.",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "Joueur 2 · Aller à Paris\nUn second déplacement couvre une ville différente. La diffusion de la recherche aide à tester les itinéraires possibles.",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Joueur 1 · Aller à Budapest\nDéplacez-vous à Budapest. Comparez les indices de piste disponibles avec les villes que les chasseurs pourraient atteindre."
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Joueur 1 · Aller à Budapest\nDéplacez-vous à Budapest. Comparez les indices de piste disponibles avec les villes que les chasseurs pourraient atteindre.",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "Joueur 2 · Aller à Rome\nCela terminera la manche 12. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "choose_action": "Choisissez une ville en surbrillance ou restez.",
@@ -1619,7 +1623,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "ड्रैकूला छिपा रहने की कोशिश कर रहा है। शिकारियों ने उस शहर को ढूंढकर जीत हासिल की जिसे वह कब्जा कर लेता है।",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "खिलाड़ी 1 · Athens जाएँ\nखुलने के लिए एक शहर चुनें। यह देखना सुनिश्चित करें कि शिकारी वास्तव में क्या देख सकते हैं।",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "खिलाड़ी 2 · Paris जाएँ\nदूसरा कदम एक अलग शहर को कवर करता है। खोज का विस्तार संभावित मार्गों का परीक्षण करने में मदद करता है।",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "खिलाड़ी 1 · Budapest जाएँ\nबौद्ध में जाने के लिए। उपलब्ध ट्रेल पथों की तुलना उन शहरों के साथ करें जिनके लिए शिकारी अगले तक पहुंच सकते हैं।"
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "खिलाड़ी 1 · Budapest जाएँ\nबौद्ध में जाने के लिए। उपलब्ध ट्रेल पथों की तुलना उन शहरों के साथ करें जिनके लिए शिकारी अगले तक पहुंच सकते हैं।",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "खिलाड़ी 2 · Rome जाएँ\nइससे दौर 12 पूरा होगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "choose_action": "हाइलाइट किया गया शहर चुनें या वहीं रहें।",
@@ -1687,7 +1692,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "Drácula tenta ficar escondido. Os caçadores ganham encontrando a cidade que ele ocupa.",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "Jogador 1 · Ir para Athens\nEscolha uma cidade para o movimento de abertura. Mantenha o controle do que os caçadores podem realmente ver.",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "Jogador 2 · Ir para Paris\nUm segundo movimento cobre uma cidade diferente. Difundir a pesquisa ajuda a testar rotas possíveis.",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Jogador 1 · Ir para Budapest\nMova-se para Budapeste. Compare as pistas disponíveis com as cidades que os caçadores poderiam alcançar a seguir."
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "Jogador 1 · Ir para Budapest\nMova-se para Budapeste. Compare as pistas disponíveis com as cidades que os caçadores poderiam alcançar a seguir.",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "Jogador 2 · Ir para Rome\nIsso encerrará a rodada 12. O jogador 1 vencerá."
       },
       "client_strings": {
         "choose_action": "Escolha uma cidade destacada ou fique.",
@@ -1755,7 +1761,8 @@
         "Dracula tries to stay hidden. The hunters win by finding the city he occupies.": "德古拉试图隐藏。猎人找到了他所占领的城市 赢得了胜利",
         "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.": "玩家 1 · 前往Athens\n选择一个城市作为开始移动的选项。 跟踪猎人实际看到的 。",
         "Player 2 · Go to Paris\nA second move covers a different city. Spreading the search helps test possible routes.": "玩家 2 · 前往Paris\n第二步覆盖不同的城市。 扩大搜索有助于测试可能的路线。",
-        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "玩家 1 · 前往Budapest\n移动到布达佩斯。 比较现有的线索和猎人可以到达的下一个城市。"
+        "Player 1 · Go to Budapest\nMove to Budapest. Compare the available trail clues with the cities the hunters could reach next.": "玩家 1 · 前往Budapest\n移动到布达佩斯。 比较现有的线索和猎人可以到达的下一个城市。",
+        "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win.": "玩家 2 · 前往Rome\n这一步将结束第12轮。 玩家1将获胜。"
       },
       "client_strings": {
         "choose_action": "选择高亮城市，或留在原地。",
@@ -1959,8 +1966,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Dracula tries to stay hidden. The hunters win by finding the city he occupies.",
-        "move": null
+        "text": "Dracula tries to stay hidden. The hunters win by finding the city he occupies."
       },
       {
         "text": "Player 1 · Go to Athens\nChoose a city for the opening move. Keep track of what the hunters can actually see.",
@@ -1979,6 +1985,112 @@
         "move": {
           "city": 7
         }
+      },
+      {
+        "move": {
+          "city": 3
+        }
+      },
+      {
+        "move": {
+          "city": 9
+        }
+      },
+      {
+        "move": {
+          "city": 8
+        }
+      },
+      {
+        "move": {
+          "city": 6
+        }
+      },
+      {
+        "move": {
+          "city": 9
+        }
+      },
+      {
+        "move": {
+          "city": 4
+        }
+      },
+      {
+        "move": {
+          "city": 6
+        }
+      },
+      {
+        "move": {
+          "city": 3
+        }
+      },
+      {
+        "move": {
+          "city": 4
+        }
+      },
+      {
+        "move": {
+          "city": 8
+        }
+      },
+      {
+        "move": {
+          "city": 3
+        }
+      },
+      {
+        "move": {
+          "city": 9
+        }
+      },
+      {
+        "move": {
+          "city": 8
+        }
+      },
+      {
+        "move": {
+          "city": 6
+        }
+      },
+      {
+        "move": {
+          "city": 9
+        }
+      },
+      {
+        "move": {
+          "city": 4
+        }
+      },
+      {
+        "move": {
+          "city": 6
+        }
+      },
+      {
+        "move": {
+          "city": 3
+        }
+      },
+      {
+        "move": {
+          "city": 4
+        }
+      },
+      {
+        "move": {
+          "city": 8
+        }
+      },
+      {
+        "move": {
+          "city": 3
+        },
+        "text": "Player 2 · Go to Rome\nThis will finish round 12. Player 1 will win."
       }
     ]
   }

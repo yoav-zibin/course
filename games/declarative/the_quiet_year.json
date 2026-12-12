@@ -2386,7 +2386,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "خذ عنصرًا عالي القيمة للتسجيل على الفور. يبدأ لونه أيضًا مجموعة مكافآت محتملة.",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "يأخذ المنافس عنصرًا آخر عالي القيمة من نفس المجموعة. بمجرد أخذ هذا العنصر المحدد ، لم يعد متاحًا لك.",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "خذ عنصرًا آخر وقارن لونه بما تحمله بالفعل. لا تزال القيمة المطبوعة الأصغر قيمة جديرة بالاهتمام إذا ساعدت في إكمال مجموعة."
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "خذ عنصرًا آخر وقارن لونه بما تحمله بالفعل. لا تزال القيمة المطبوعة الأصغر قيمة جديرة بالاهتمام إذا ساعدت في إكمال مجموعة.",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. نتيجتك هي مجموع عناصرك مضافًا إليه 5 نقاط مكافأة عن كل لون تملكه كاملًا (4 عناصر). ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -2423,7 +2424,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Nehmen Sie einen hochwertigen Artikel, um sofort zu punkten. Seine Farbe startet auch eine mögliche Bonussammlung.",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "Der Rivale nimmt einen anderen hochwertigen Gegenstand aus dem gleichen Pool. Einmal genommen, ist dieser bestimmte Gegenstand nicht mehr für Sie verfügbar.",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Nehmen Sie ein anderes Element und vergleichen Sie seine Farbe mit dem, was Sie bereits halten. Ein kleinerer gedruckter Wert kann sich noch lohnen, wenn es hilft, ein Set zu vervollständigen."
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Nehmen Sie ein anderes Element und vergleichen Sie seine Farbe mit dem, was Sie bereits halten. Ein kleinerer gedruckter Wert kann sich noch lohnen, wenn es hilft, ein Set zu vervollständigen.",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. Deine Punktzahl ist die Summe deiner Gegenstände plus 5 Bonuspunkte für jede Farbe, die du vollständig besitzt (4 Gegenstände). Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -2460,7 +2462,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Tome un elemento de alto valor para anotar inmediatamente. Su color también comienza una posible colección de bonos.",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "El rival toma otro artículo de alto valor de la misma piscina. Una vez tomado, ese artículo en particular ya no está disponible para usted.",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Tome otro elemento y compare su color con lo que ya tiene. Un valor impreso más pequeño puede seguir siendo útil si ayuda a completar un conjunto."
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Tome otro elemento y compare su color con lo que ya tiene. Un valor impreso más pequeño puede seguir siendo útil si ayuda a completar un conjunto.",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. Tu puntuación es la suma de tus objetos más 5 puntos de bonificación por cada color que tengas completo (4 objetos). Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2497,7 +2500,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Prenez un élément de haute valeur pour marquer immédiatement. Sa couleur commence également une collection de bonus possible.",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "Le rival prend un autre article de grande valeur de la même piscine. Une fois pris, cet article particulier n'est plus disponible pour vous.",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Prenez un autre élément et comparez sa couleur avec ce que vous avez déjà. Une valeur imprimée plus petite peut encore être utile si elle aide à compléter un ensemble."
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Prenez un autre élément et comparez sa couleur avec ce que vous avez déjà. Une valeur imprimée plus petite peut encore être utile si elle aide à compléter un ensemble.",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. Votre score est le total de vos objets plus 5 points de bonus pour chaque couleur que vous possédez en entier (4 objets). Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -2534,7 +2538,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "अधिकतम मूल्य- मूल्य वस्तु को तुरंत अंक करने के लिए लें. इसका रंग भी संभव बिस्कुट संग्रह शुरू होता है.",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "विरोधी एक ही पूल से एक और उच्च मूल्यक वस्तु लेता है. एक बार लिया, कि विशेष वस्तु अब आप के लिए उपलब्ध नहीं है.",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "एक छोटे - से मुद्रित मूल्य तब भी लाभदायक हो सकता है जब यह एक सेट को पूरा करने में मदद करता है ।"
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "एक छोटे - से मुद्रित मूल्य तब भी लाभदायक हो सकता है जब यह एक सेट को पूरा करने में मदद करता है ।",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (4 वस्तुएँ) पर 5 बोनस अंक मिलते हैं। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -2571,7 +2576,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Pegue um item de alto valor para marcar imediatamente. Sua cor também começa uma possível coleção de bônus.",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "O rival toma outro item de alto valor do mesmo pool. Uma vez tomado, esse item em particular não está mais disponível para você.",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Pegue outro item e compare a sua cor com o que você já segura. Um valor impresso menor ainda pode valer a pena se ele ajudar a completar um conjunto."
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Pegue outro item e compare a sua cor com o que você já segura. Um valor impresso menor ainda pode valer a pena se ele ajudar a completar um conjunto.",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. A sua pontuação é o total dos seus objetos mais 5 pontos de bónus por cada cor que tenha completa (4 objetos). Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2608,7 +2614,8 @@
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "立即拿高值项目计分。 其颜色也开始可能收藏奖金 。",
         "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "对手从同一个游泳池中取出另一个高价值物品。 一旦拿下, 特定物品就不再可供您使用 。",
-        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "取另一个项并将其颜色与您已经持有的颜色比较。 如果有助于完成一组, 较小的打印值仍然值 。"
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "取另一个项并将其颜色与您已经持有的颜色比较。 如果有助于完成一组, 较小的打印值仍然值 。",
+        "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win.": "1. 你的得分是你拿到的物品总分，再加上每集齐一种颜色（4件）的5分奖励。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -2641,22 +2648,68 @@
         "text": "Over a quiet year your community picks projects; collect all four of one kind for a big bonus."
       },
       {
-        "text": "Take a high-value item to score immediately. Its color also starts a possible bonus collection.",
         "move": {
           "take": 3
-        }
+        },
+        "text": "Take a high-value item to score immediately. Its color also starts a possible bonus collection."
       },
       {
-        "text": "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.",
         "move": {
           "take": 7
+        },
+        "text": "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you."
+      },
+      {
+        "move": {
+          "take": 1
+        },
+        "text": "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set."
+      },
+      {
+        "move": {
+          "take": 5
         }
       },
       {
-        "text": "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.",
         "move": {
-          "take": 1
+          "take": 6
         }
+      },
+      {
+        "move": {
+          "take": 0
+        }
+      },
+      {
+        "move": {
+          "take": 4
+        }
+      },
+      {
+        "move": {
+          "take": 10
+        }
+      },
+      {
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "move": {
+          "take": 8
+        }
+      },
+      {
+        "move": {
+          "take": 9
+        }
+      },
+      {
+        "move": {
+          "take": 11
+        },
+        "text": "1. Your score is the total of your items plus 5 bonus points for each colour you hold completely (4 items). This move will give P1 the win."
       }
     ]
   }

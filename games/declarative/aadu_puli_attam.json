@@ -2690,7 +2690,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Las cabras tratan de atrapar a todos los tigres. Los tigres tratan de saltar y capturar cinco cabras antes de que sean enjaulados.",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Colocar una cabra en el punto 12. Colocar una cabra en un punto vacío. Las cabras tempranas reclaman espacio, pero dejar un punto de aterrizaje vacío más allá de una cabra puede invitar a un salto.",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Seleccionar tigre en el punto 1 → Mover al punto 6. Escalona un tigre a lo largo de una línea hasta un punto vacío. Mantener rutas abiertas importa más que perseguir a una sola cabra en una esquina.",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Colocar una cabra en el punto 18. Agregue una segunda cabra a la manada. Mire a lo largo de las líneas dibujadas para ambas rutas de escape para cerrar y saltos que los tigres podrían hacer."
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Colocar una cabra en el punto 18. Agregue una segunda cabra a la manada. Mire a lo largo de las líneas dibujadas para ambas rutas de escape para cerrar y saltos que los tigres podrían hacer.",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "Seleccionar tigre en el punto 4 → Capturar saltando al punto 6. Los tigres ganan capturando cinco cabras. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Un tigre solo puede saltar sobre una cabra.",
@@ -2752,7 +2753,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Les chèvres essaient de piéger tous les tigres. Les tigres essaient de sauter et de capturer cinq chèvres avant qu'elles ne soient en boîte.",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Poser une chèvre au point 12. Placez une chèvre sur un point vide. Les chèvres précoces revendiquent de l'espace, mais laisser un point d'atterrissage vide au-delà d'une chèvre peut inviter un saut.",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Sélectionner le tigre au point 1 → Aller au point 6. Étape un tigre le long d'une ligne à un point vide. Garder des routes ouvertes importe plus que de chasser une seule chèvre dans un coin.",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Poser une chèvre au point 18. Ajoutez une seconde chèvre au troupeau. Regardez le long des lignes tracées pour les deux voies de fuite pour fermer et saute les tigres pourraient faire."
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Poser une chèvre au point 18. Ajoutez une seconde chèvre au troupeau. Regardez le long des lignes tracées pour les deux voies de fuite pour fermer et saute les tigres pourraient faire.",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "Sélectionner le tigre au point 4 → Capturer en sautant au point 6. Les tigres gagnent en capturant cinq chèvres. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Un tigre ne peut sauter que par-dessus une chèvre.",
@@ -2814,7 +2816,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Die Ziegen versuchen, alle Tiger zu fangen. Die Tiger versuchen, zu springen und fünf Ziegen zu fangen, bevor sie eingeboxt sind.",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Ziege auf Punkt 12 setzen. Legen Sie eine Ziege auf einen leeren Punkt. Frühe Ziegen beanspruchen Raum, aber einen leeren Landepunkt hinter einer Ziege verlassen kann einen Sprung einladen.",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Tiger auf Punkt 1 wählen → Auf Punkt 6 ziehen. Treten Sie einen Tiger entlang einer Linie zu einem leeren Punkt. Halten offene Routen zählt mehr als eine einzelne Ziege in eine Ecke zu jagen.",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Ziege auf Punkt 18 setzen. Fügen Sie eine zweite Ziege zur Herde. Schauen Sie entlang der gezeichneten Linien für beide Fluchtwege zu schließen und springt die Tiger machen könnte."
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Ziege auf Punkt 18 setzen. Fügen Sie eine zweite Ziege zur Herde. Schauen Sie entlang der gezeichneten Linien für beide Fluchtwege zu schließen und springt die Tiger machen könnte.",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "Tiger auf Punkt 4 wählen → Zum Fang auf Punkt 6 springen. Die Tiger gewinnen, indem sie fünf Ziegen schlagen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Ein Tiger kann nur über eine Ziege springen.",
@@ -2876,7 +2879,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Os cabritos tentam prender todos os tigres, os tigres tentam saltar e capturar cinco cabritos antes de serem encaixados.",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Colocar uma cabra no ponto 12. Coloque uma cabra num ponto vazio. As cabras cedo reclamam espaço, mas deixando um ponto de aterrissagem vazio além de uma cabra pode convidar um salto.",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Selecionar tigre no ponto 1 → Mover para o ponto 6. Passar um tigre ao longo de uma linha para um ponto vazio. Mantendo rotas abertas importa mais do que perseguir uma única cabra em um canto.",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Colocar uma cabra no ponto 18. Adicione uma segunda cabra ao rebanho. Olhe ao longo das linhas traçadas para ambas as rotas de fuga para fechar e saltos os tigres poderiam fazer."
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Colocar uma cabra no ponto 18. Adicione uma segunda cabra ao rebanho. Olhe ao longo das linhas traçadas para ambas as rotas de fuga para fechar e saltos os tigres poderiam fazer.",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "Selecionar tigre no ponto 4 → Capturar saltando para o ponto 6. Os tigres vencem capturando cinco cabras. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Um tigre só pode pular sobre uma cabra.",
@@ -2938,7 +2942,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "山羊试图困住所有的老虎 老虎试图跳下去抓5只山羊",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "在点 12 放山羊. 早期山羊要求有空间,但离开山羊以外的空着陆点可以引起跳跃。",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "选择点 1 上的老虎 → 移动到点 6. 老虎沿着一条线走到一个空点。 保持开放路线比把一只山羊赶到角落更重要。",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "在点 18 放山羊. 沿着这条线看 这两条逃生路线都能够 关闭和跳跃老虎们可以做的。"
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "在点 18 放山羊. 沿着这条线看 这两条逃生路线都能够 关闭和跳跃老虎们可以做的。",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "选择点 4 上的老虎 → 跳到点 6 吃子. 老虎吃掉五只山羊获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "老虎只能跳过山羊。",
@@ -3000,7 +3005,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "ये शेर, पाँच बकरे पकड़ने की कोशिश करते हैं ।",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "बिंदु 12 पर बकरी रखें. बकरी को एक खाली जगह पर रखिए ।",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "बिंदु 1 पर बाघ चुनें → बिंदु 6 पर जाएँ. एक शेर को एक जगह पर एक नज़र डालने के लिए कदम उठाइए ।",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "बिंदु 18 पर बकरी रखें. झुंड में एक और बकरी जोड़िए ।"
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "बिंदु 18 पर बकरी रखें. झुंड में एक और बकरी जोड़िए ।",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "बिंदु 4 पर बाघ चुनें → पकड़ने के लिए बिंदु 6 तक कूदें. बाघ पाँच बकरियाँ मारकर जीतते हैं। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "बाघ केवल बकरी के ऊपर से कूद सकता है।",
@@ -3062,7 +3068,8 @@
         "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "تحاول الماعز فخ جميع النمور. تحاول النمور القفز والقبض على خمسة ماعز قبل أن يتم محاصرتهم.",
         "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "ضع ماعزًا عند النقطة 12. ضع عنزة على نقطة فارغة. تطالب الماعز المبكرة بمساحة ، لكن ترك نقطة هبوط فارغة وراء الماعز يمكن أن يدعو إلى القفز.",
         "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "اختر النمر عند النقطة 1 → انتقل إلى النقطة 6. خطوة نمر على طول خط إلى نقطة فارغة. الحفاظ على الطرق المفتوحة أكثر أهمية من مطاردة عنزة واحدة في الزاوية.",
-        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "ضع ماعزًا عند النقطة 18. أضف عنزة ثانية إلى القطيع. انظر على طول الخطوط المرسومة لكل من طرق الهروب لإغلاق والقفزات التي يمكن أن يصنعها النمور."
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "ضع ماعزًا عند النقطة 18. أضف عنزة ثانية إلى القطيع. انظر على طول الخطوط المرسومة لكل من طرق الهروب لإغلاق والقفزات التي يمكن أن يصنعها النمور.",
+        "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win.": "اختر النمر عند النقطة 4 → اقفز إلى النقطة 6 للأسر. تفوز النمور بأسر خمس عنزات. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "لا يستطيع النمر القفز إلا فوق عنزة.",
@@ -3119,23 +3126,281 @@
         "text": "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in."
       },
       {
-        "text": "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.",
         "move": {
           "to": 11
+        },
+        "text": "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump."
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5
+        },
+        "text": "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner."
+      },
+      {
+        "move": {
+          "to": 17
+        },
+        "text": "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make."
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6
         }
       },
       {
-        "text": "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.",
         "move": {
-          "from": 0,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 4,
           "to": 5
         }
       },
       {
-        "text": "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.",
         "move": {
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 22,
           "to": 17
         }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5
+        },
+        "text": "Select tiger at point 4 → Capture by jumping to point 6. Tigers win by capturing five goats. This move will give P2 the win."
       }
     ]
   }

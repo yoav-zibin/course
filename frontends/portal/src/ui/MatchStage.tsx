@@ -67,6 +67,12 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     if(Platform.OS==='web'&&view) (view as unknown as HTMLElement).inert=sendingMove;
   },[sendingMove]);
   const owner=Boolean(p.account&&[p.account.id,p.account.canonical_user_id,p.profile?.id].includes(match.owner_user_id)),local=Boolean(match.localMode),seat=match.players.find(player=>player.active!==false&&(match.localMode==='computer'?player.kind==='human':player.user_id===p.account?.id)),participant=local||Boolean(seat),waiting=match.status==='waiting_for_players',over=match.status==='over';
+  const voteMatchScope=JSON.stringify([p.baseUrl,p.account?.id,match.id]);
+  const playedWhileOpen=useRef('');
+  useEffect(()=>{
+    if(match.status==='ongoing')playedWhileOpen.current=voteMatchScope;
+    else if(playedWhileOpen.current!==voteMatchScope)playedWhileOpen.current='';
+  },[voteMatchScope,match.status]);
   const canPlayAgain=over&&(singlePlayer?(owner||local):participant);
   const canDeletePrivate=singlePlayer&&(owner||local);
   const deleteDisabled=p.loading||!p.network||Boolean(match.cloud_pending||match.pending||match.conflict);
@@ -203,7 +209,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         {!singlePlayer&&showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
         {playAgainButton}{shareButton}
       </Row>}
-    {over&&p.account&&<GameVoteCard match={match} gameTitle={gameTitle}/>}
+    {over&&p.account&&playedWhileOpen.current===voteMatchScope&&<GameVoteCard key={voteMatchScope} match={match} gameTitle={gameTitle}/>}
     {singlePlayer&&waiting?<Card>{owner&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
       :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>

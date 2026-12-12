@@ -1214,7 +1214,8 @@
         "How to play": "كيفية اللعب",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "اللاعب 1 · ضع وحدة في المنطقة 3. المنطقة 3 تساوي ثلاث نجوم. أخذه بينما هو فارغ يؤمن موقعًا قيمًا دون المخاطرة بمعركة. 7 نقطة · 5 في الاحتياط.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "اللاعب 2 · ضع وحدة في المنطقة 7. المنطقة 7 هي أيضا تستحق ثلاث نجوم. يدعي هذا الرد منطقة قيمة في حين أن اللاعب الأول لديه وحدة واحدة فقط في لهم. 7 نقطة · 5 في الاحتياط.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "اللاعب 1 · ضع وحدة في المنطقة 1. كل وحدة تأتي من احتياطي محدود. وازن بين التوسع وتعزيز منطقة تسيطر عليها."
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "اللاعب 1 · ضع وحدة في المنطقة 1. كل وحدة تأتي من احتياطي محدود. وازن بين التوسع وتعزيز منطقة تسيطر عليها.",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "تمرير على الإجراء النهائي. المناطق والوحدات الموجودة بالفعل على الخريطة ستقرر النتيجة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1273,7 +1274,8 @@
         "How to play": "So wird gespielt",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Spieler 1 · Einheit in Region 3 setzen. Region 3 ist drei Sterne wert. Es zu nehmen, während es leer ist, sichert eine wertvolle Position, ohne eine Schlacht zu riskieren. 7 Pkt. · 5 Reserve.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Spieler 2 · Einheit in Region 7 setzen. Region 7 ist auch wert drei Sterne. Diese Antwort behauptet, eine wertvolle Region, während der erste Spieler hat nur eine Einheit in ihrer. 7 Pkt. · 5 Reserve.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Spieler 1 · Einheit in Region 1 setzen. Jede Einheit kommt aus einem begrenzten Vorrat. Wäge eine Ausbreitung gegen die Sicherung einer eigenen Region ab."
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Spieler 1 · Einheit in Region 1 setzen. Jede Einheit kommt aus einem begrenzten Vorrat. Wäge eine Ausbreitung gegen die Sicherung einer eigenen Region ab.",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "Geben Sie die letzte Aktion. Die Regionen und Einheiten, die bereits auf der Karte werden das Ergebnis entscheiden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1332,7 +1334,8 @@
         "How to play": "Cómo jugar",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Jugador 1 · Colocar una unidad en la región 3. La región 3 vale tres estrellas, y tomarla mientras está vacía asegura una posición valiosa sin arriesgarse a una batalla. 7 pts · 5 en reserva.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Jugador 2 · Colocar una unidad en la región 7. La región 7 también vale tres estrellas. Esta respuesta afirma que es una región valiosa, mientras que el primer jugador tiene sólo una unidad en la suya. 7 pts · 5 en reserva.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Jugador 1 · Colocar una unidad en la región 1. Cada unidad sale de una reserva limitada. Compara el valor de expandirte con la seguridad de reforzar una región que ya controlas."
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Jugador 1 · Colocar una unidad en la región 1. Cada unidad sale de una reserva limitada. Compara el valor de expandirte con la seguridad de reforzar una región que ya controlas.",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "Pasa la acción final. Las regiones y unidades que ya están en el mapa decidirán el resultado. El jugador 1 ganará."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1391,7 +1394,8 @@
         "How to play": "Comment jouer",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Joueur 1 · Placer une unité en région 3. La région 3 vaut trois étoiles. Prendre la place vide assure une position précieuse sans risquer une bataille. 7 pts · 5 en réserve.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Joueur 2 · Placer une unité en région 7. La région 7 vaut également trois étoiles. Cette réponse prétend une région précieuse alors que le premier joueur n'a qu'une unité dans la leur. 7 pts · 5 en réserve.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Joueur 1 · Placer une unité en région 1. Chaque unité provient d’une réserve limitée. Comparez l’intérêt de vous étendre à celui de renforcer une région acquise."
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Joueur 1 · Placer une unité en région 1. Chaque unité provient d’une réserve limitée. Comparez l’intérêt de vous étendre à celui de renforcer une région acquise.",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "Passez sur l'action finale. Les régions et unités déjà sur la carte décideront du résultat. Le joueur 1 gagnera."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1450,7 +1454,8 @@
         "How to play": "कैसे खेलें",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "खिलाड़ी 1 · क्षेत्र 3 में इकाई रखें. क्षेत्र 3 तीन तारों के मूल्य के योग्य है । 7 अंक · 5 रिज़र्व में.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "खिलाड़ी 2 · क्षेत्र 7 में इकाई रखें. क्षेत्र ७ तीन तारों के भी मूल्य के योग्य है । 7 अंक · 5 रिज़र्व में.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "खिलाड़ी 1 · क्षेत्र 1 में इकाई रखें. हर इकाई सीमित भंडार से आती है। फैलने के लाभ की तुलना अपने क्षेत्र की सुरक्षा से करें।"
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "खिलाड़ी 1 · क्षेत्र 1 में इकाई रखें. हर इकाई सीमित भंडार से आती है। फैलने के लाभ की तुलना अपने क्षेत्र की सुरक्षा से करें।",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "अंतिम क्रिया पर पास. क्षेत्र और इकाई पहले से ही नक्शा पर निर्धारित करेगा कि परिणाम क्या होगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1509,7 +1514,8 @@
         "How to play": "Como jogar",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Jogador 1 · Colocar uma unidade na região 3. A Região 3 vale três estrelas, enquanto está vazia, assegura uma posição valiosa sem arriscar uma batalha. 7 pts · 5 na reserva.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Jogador 2 · Colocar uma unidade na região 7. A Região 7 vale também três estrelas. Esta resposta afirma uma região valiosa, enquanto o primeiro jogador tem apenas uma unidade na sua. 7 pts · 5 na reserva.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Jogador 1 · Colocar uma unidade na região 1. Cada unidade sai de uma reserva limitada. Compare expandir seu território com reforçar uma região que já controla."
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Jogador 1 · Colocar uma unidade na região 1. Cada unidade sai de uma reserva limitada. Compare expandir seu território com reforçar uma região que já controla.",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "Passar a ação final. As regiões e unidades já no mapa decidirão o resultado. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1568,7 +1574,8 @@
         "How to play": "玩法",
         "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "玩家 1 · 在区域 3 放置一个单位. 区域3值三星 空着时取而代之 就能不冒险地保住有价值的位置 7 分 · 后备 5.",
         "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "玩家 2 · 在区域 7 放置一个单位. 区域7也值三颗星,答复称这是一个有价值的区域,而第一个玩家只有一个单元。 7 分 · 后备 5.",
-        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "玩家 1 · 在区域 1 放置一个单位. 可调动的兵力有限。在开拓新地区与巩固己方据点之间作出取舍。"
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "玩家 1 · 在区域 1 放置一个单位. 可调动的兵力有限。在开拓新地区与巩固己方据点之间作出取舍。",
+        "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win.": "传递最后行动。 地图上已经列出的区域和单位将决定结果。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1625,22 +1632,99 @@
         "text": "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map."
       },
       {
-        "text": "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 2
+        },
+        "text": "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve."
+      },
+      {
+        "move": {
+          "place": 6
+        },
+        "text": "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve."
+      },
+      {
+        "move": {
+          "place": 0
+        },
+        "text": "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold."
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
         "move": {
           "place": 2
         }
       },
       {
-        "text": "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.",
         "move": {
           "place": 6
         }
       },
       {
-        "text": "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.",
         "move": {
-          "place": 0
+          "place": 1
         }
+      },
+      {
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        },
+        "text": "Pass on the final action. The regions and units already on the map will decide the result. Player 1 will win."
       }
     ]
   }

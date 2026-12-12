@@ -118,7 +118,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "Continúa la historia, administra la tensión y la reserva comunes y consigue la mayor puntuación.",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "Jugador 1 · “We spend a rope to cross the gorge.”. Escriba que el equipo gasta una cuerda, luego elija Gastar. Una reserva paga por dos escenas completas y dos puntos mientras la tensión cae. Puntuación 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "Jugador 2 · “The far bridge begins to shake.”. Elevar las apuestas escribiendo que el puente comienza a temblar. El aumento gana dos puntos y repone una reserva, pero aumenta la tensión por dos. Puntuación 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Jugador 1 · “Our scout finds a steady crossing.”. Encontrar un cruce constante encaja Facilidad. Elimina hasta dos tensiones, termina una escena y evita acercarse a una crisis. Puntuación 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Jugador 1 · “Our scout finds a steady crossing.”. Encontrar un cruce constante encaja Facilidad. Elimina hasta dos tensiones, termina una escena y evita acercarse a una crisis. Puntuación 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "Ingrese la notación final de coincidencia. La entrada correcta pondrá al Jugador 1 por delante de 11 a 10. El Jugador 1 ganará."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -158,7 +159,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "Poursuivez l’histoire, gérez la tension et la réserve communes et obtenez le meilleur score.",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "Joueur 1 · “We spend a rope to cross the gorge.”. Écrivez que l'équipe dépense une corde, puis choisissez Dépenser. Une réserve paie pour deux scènes terminées et deux points pendant que la tension tombe. Score 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "Joueur 2 · “The far bridge begins to shake.”. Levez les enjeux en écrivant que le pont commence à trembler. Levez gagne deux points et réapprovisionne une réserve, mais augmente la tension de deux. Score 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Joueur 1 · “Our scout finds a steady crossing.”. Trouver un passage régulier s'adapte à la facilité. Il élimine jusqu'à deux tensions, termine une scène et évite de se rapprocher d'une crise. Score 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Joueur 1 · “Our scout finds a steady crossing.”. Trouver un passage régulier s'adapte à la facilité. Il élimine jusqu'à deux tensions, termine une scène et évite de se rapprocher d'une crise. Score 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "Entrez la notation finale correspondante. La bonne entrée placera le joueur 1 devant 11 à 10. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -198,7 +200,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "Erzählt die Geschichte weiter, verwaltet Spannung und Vorrat und sammelt die meisten Punkte.",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "Spieler 1 · “We spend a rope to cross the gorge.”. Schreiben Sie, dass das Team ein Seil ausgibt, dann wählen Sie Ausgeben. Eine Reserve zahlt für zwei vollendete Szenen und zwei Punkte, während Spannung fällt. Punktestand 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "Spieler 2 · “The far bridge begins to shake.”. Heben Sie die Einsätze, indem Sie schreiben, dass die Brücke beginnt zu schütteln. Steigen verdient zwei Punkte und füllt eine Reserve, aber erhöht Spannung um zwei. Punktestand 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Spieler 1 · “Our scout finds a steady crossing.”. Eine gleichmäßige Kreuzung zu finden passt leicht. Es entfernt bis zu zwei Spannungen, beendet eine Szene und vermeidet, näher an eine Krise heranzukommen. Punktestand 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Spieler 1 · “Our scout finds a steady crossing.”. Eine gleichmäßige Kreuzung zu finden passt leicht. Es entfernt bis zu zwei Spannungen, beendet eine Szene und vermeidet, näher an eine Krise heranzukommen. Punktestand 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "Geben Sie die letzte passende Notation ein. Der richtige Eintrag setzt Spieler 1 vor 11 bis zehn. Spieler 1 gewinnt."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -238,7 +241,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "Continue a história, gira a tensão e a reserva comuns e obtenha a maior pontuação.",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "Jogador 1 · “We spend a rope to cross the gorge.”. Escreva que a equipe gasta uma corda, depois escolha Gastar. Uma reserva paga por duas cenas completas e dois pontos enquanto a tensão cai. Pontuação 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "Jogador 2 · “The far bridge begins to shake.”. Levante as estacas escrevendo que a ponte começa a tremer. Levante ganha dois pontos e reabastece uma reserva, mas aumenta a tensão em dois. Pontuação 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Jogador 1 · “Our scout finds a steady crossing.”. Encontrar um cruzamento estável encaixa Fácil. Remove até duas tensões, termina uma cena e evita se aproximar de uma crise. Pontuação 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "Jogador 1 · “Our scout finds a steady crossing.”. Encontrar um cruzamento estável encaixa Fácil. Remove até duas tensões, termina uma cena e evita se aproximar de uma crise. Pontuação 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "Digite a notação final de correspondência. A entrada correta irá colocar o jogador 1 à frente 11 a 10. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -278,7 +282,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "续写故事，管理共享的紧张度与储备，争取最高分。",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "玩家 1 · “We spend a rope to cross the gorge.”. 写下团队花一绳,然后选择支出。一个储备支付两个完整的场景和两个点,同时紧张程度下降。 得分 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "玩家 2 · “The far bridge begins to shake.”. 提高赌注的方式是写下桥开始摇晃的文字。 提高筹码能赚到两分,补充储备,但会增加两分紧张。 得分 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "玩家 1 · “Our scout finds a steady crossing.”. 稳定地寻找一个稳定的交叉点适合 Ease 。 它能消除多达两个紧张点, 结束一个场景, 避免更接近危机。 得分 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "玩家 1 · “Our scout finds a steady crossing.”. 稳定地寻找一个稳定的交叉点适合 Ease 。 它能消除多达两个紧张点, 结束一个场景, 避免更接近危机。 得分 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "输入匹配的最后一个标记。 正确的条目将让玩家 1 提前11到 10 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -318,7 +323,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "कहानी आगे बढ़ाएँ, साझा तनाव और भंडार संभालें और सबसे ज़्यादा अंक जुटाएँ।",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "खिलाड़ी 1 · “We spend a rope to cross the gorge.”. लिखिए कि टीम एक रस्सी को मज़बूत करती है और फिर खर्च करती है । स्कोर 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "खिलाड़ी 2 · “The far bridge begins to shake.”. दो मुद्दे बनाइए और एक - साथ मिलकर काम कीजिए, लेकिन दो से तनाव को बढ़ा दीजिए । स्कोर 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "खिलाड़ी 1 · “Our scout finds a steady crossing.”. दो तनाव दूर हो जाते हैं, जो एक दृश्‍य को पूरा करता है और संकट के क़रीब नहीं जाता । स्कोर 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "खिलाड़ी 1 · “Our scout finds a steady crossing.”. दो तनाव दूर हो जाते हैं, जो एक दृश्‍य को पूरा करता है और संकट के क़रीब नहीं जाता । स्कोर 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "अंतिम मेल खाने वाले अंक भरें. सही प्रविष्टि को 1 से 10 तक आगे रखने के लिए खिलाड़ी 1 पहले ही डाल देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -358,7 +364,8 @@
         "Add to the story, manage shared tension and reserve, and finish with the most points.": "تابع القصة وأدر التوتر والاحتياطي المشتركين واجمع أكبر عدد من النقاط.",
         "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.": "اللاعب 1 · “We spend a rope to cross the gorge.”. اكتب أن الفريق ينفق حبلًا ، ثم اختر الإنفاق. يدفع احتياطي واحد لمشاهدتين مكتملتين ونقطتين أثناء انخفاض التوتر. النتيجة 2 · 0.",
         "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.": "اللاعب 2 · “The far bridge begins to shake.”. رفع الرهانات عن طريق الكتابة أن الجسر يبدأ في هز. رفع يكسب نقطتين ويغذي احتياطي ، ولكن يزيد التوتر بمقدار نقطتين. النتيجة 2 · 2.",
-        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "اللاعب 1 · “Our scout finds a steady crossing.”. العثور على معبر ثابت يناسب سهولة. يزيل ما يصل إلى اثنين من التوتر ، وينهي مشهد واحد ويتجنب الاقتراب من الأزمة. النتيجة 3 · 2."
+        "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.": "اللاعب 1 · “Our scout finds a steady crossing.”. العثور على معبر ثابت يناسب سهولة. يزيل ما يصل إلى اثنين من التوتر ، وينهي مشهد واحد ويتجنب الاقتراب من الأزمة. النتيجة 3 · 2.",
+        "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win.": "أدخل رمز المطابقة النهائي. الإدخال الصحيح سيضع اللاعب 1 قبل 11 إلى عشرة. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1717,25 +1724,74 @@
         "text": "Add to the story, manage shared tension and reserve, and finish with the most points."
       },
       {
-        "text": "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0.",
         "move": {
           "index": 2,
           "entry": "We spend a rope to cross the gorge."
-        }
+        },
+        "text": "Player 1 · “We spend a rope to cross the gorge.”. Write that the team spends a rope, then choose Spend. One reserve pays for two completed scenes and two points while tension falls. Score 2 · 0."
       },
       {
-        "text": "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2.",
         "move": {
           "index": 0,
           "entry": "The far bridge begins to shake."
-        }
+        },
+        "text": "Player 2 · “The far bridge begins to shake.”. Raise the stakes by writing that the bridge starts to shake. Raise earns two points and replenishes a reserve, but increases tension by two. Score 2 · 2."
       },
       {
-        "text": "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2.",
         "move": {
           "index": 1,
           "entry": "Our scout finds a steady crossing."
+        },
+        "text": "Player 1 · “Our scout finds a steady crossing.”. Finding a steady crossing fits Ease. It removes up to two tension, finishes one scene and avoids moving closer to a crisis. Score 3 · 2."
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "◆ ↔ … ✦"
         }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "▲ +2 … ✦"
+        }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "◆ ↔ … ✦"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "▲ +2 … ✦"
+        }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "◆ ↔ … ✦"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "▲ +2 … ✦"
+        }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "◆ ↔ … ✦"
+        }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "◆ ↔ … ✦"
+        },
+        "text": "Enter the final matching notation. The correct entry will put Player 1 ahead 11 to ten. Player 1 will win."
       }
     ]
   }

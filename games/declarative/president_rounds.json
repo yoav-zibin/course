@@ -4069,7 +4069,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "اسحب يدك بالكامل في أقرب وقت ممكن. تطابق العدد المطلوب من البطاقات عند متابعة اللعب.",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "قيادة ثلاثة نوادي. يطلب اللعب ببطاقة واحدة من اللاعبين اللاحقين الرد بالعزاب.",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "يتبع الماس الثلاثة في نفس الرتبة. شاهد كيف يتغير المقعد التالي بعد استجابة متساوية المرتبة.",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "لعب أربعة من القلوب. فإنه يدق على المرتبة السابقة مع الحفاظ على أقوى بطاقات لوقت لاحق."
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "لعب أربعة من القلوب. فإنه يدق على المرتبة السابقة مع الحفاظ على أقوى بطاقات لوقت لاحق.",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → العب المختار (1). أفرغ يدك أولًا في كل جولة لتسجيل نقطتين (والثاني يسجل نقطة)؛ أول من يصل إلى 6 نقاط يفوز بالمباراة. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 2 – 6 – 1."
       },
       "client_strings": {
         "hint_follow": "الكومة {count} من رتبة {rank}: العب {count} من رتبة أعلى، أو نفس الرتبة لتخطي اللاعب التالي، أو مرّر.",
@@ -4175,7 +4176,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "Bieten Sie Ihre gesamte Hand so früh wie möglich. Passen Sie die erforderliche Anzahl an Karten, wenn Sie ein Spiel verfolgen.",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "Führen Sie eine einzelne Drei von Vereinen. Ein ein-Karten-Spiel bittet spätere Spieler, mit Singles zu reagieren.",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "Die Diamanten drei folgen im gleichen Rang. Beobachten Sie, wie sich der nächste Sitz nach einer Gleichrangigkeitsreaktion ändert.",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Spielen Sie eine Herz-Vier. Es schlägt den vorherigen Rang, während die stärkeren Karten für später."
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Spielen Sie eine Herz-Vier. Es schlägt den vorherigen Rang, während die stärkeren Karten für später.",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → Auswahl spielen (1). Leere deine Hand in jeder Runde als Erster, um 2 Punkte zu erhalten (der Zweite erhält 1); wer zuerst 6 Punkte erreicht, gewinnt die Partie. Mit diesem Zug gewinnt P2. Endstand: 2 – 6 – 1."
       },
       "client_strings": {
         "hint_follow": "Der Stapel ist {count} mit Rang {rank}: Spiele {count} eines höheren Rangs, denselben Rang, um den nächsten Spieler zu überspringen, oder passe.",
@@ -4281,7 +4283,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "Coloque toda su mano lo antes posible. Coincide con el número de cartas requerido cuando se sigue una jugada.",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "Lidera un solo tres de clubes. Una obra de una sola carta pide a los jugadores posteriores que respondan con sencillos.",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "El tres de diamantes sigue el mismo rango. Observe cómo cambia el siguiente asiento después de una respuesta de igual rango.",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Juega un cuatro de corazones. Bate el rango anterior mientras mantiene las cartas más fuertes para después."
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Juega un cuatro de corazones. Bate el rango anterior mientras mantiene las cartas más fuertes para después.",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → Jugar selección (1). Vacía tu mano primero en cada ronda para anotar 2 puntos (el segundo anota 1); el primero en llegar a 6 puntos gana la partida. Esta jugada dará la victoria a P2. Marcador final: 2 – 6 – 1."
       },
       "client_strings": {
         "hint_follow": "La pila es {count} de rango {rank}: juega {count} de un rango mayor, el mismo rango para saltar al siguiente jugador, o pasa.",
@@ -4387,7 +4390,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "Couvrez votre main le plus tôt possible. Faites correspondre le nombre de cartes requis lors de la suite d'une pièce.",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "Dirigez un seul trois de clubs. Une pièce à une carte demande aux joueurs de répondre avec des simples.",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "Les trois diamants suivent le même rang. Regardez comment le siège suivant change après une réponse de rang égal.",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Jouer un quatre de cœurs. Il bat le rang précédent tout en gardant les cartes plus fortes pour plus tard."
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Jouer un quatre de cœurs. Il bat le rang précédent tout en gardant les cartes plus fortes pour plus tard.",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → Jouer la sélection (1). Videz votre main en premier à chaque manche pour marquer 2 points (le deuxième en marque 1) ; le premier à 6 points gagne la partie. Ce coup donnera la victoire à P2. Score final : 2 – 6 – 1."
       },
       "client_strings": {
         "hint_follow": "La pile est de {count} de rang {rank} : jouez {count} d'un rang supérieur, le même rang pour sauter le joueur suivant, ou passez.",
@@ -4493,7 +4497,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "खेल के बाद शुरू होने पर सभी कार्डों की संख्या जोड़िए ।",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "एक एकल चिड़ी की तिक्की ले. एक-पंक्ति-में-चार खेल का खेल बाद में खिलाड़ी को एकल के साथ प्रतिक्रिया देने के लिए पूछता है.",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "एक ही तरफ ईंट की तिक्की एक ही तरफ के बाद आगे की सीट परिवर्तन देखें.",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "लाल पान का चार रंग खेलें. यह पिछले रैंक को मारता है जब तक कि बाद के लिये मजबूत कार्ड रखा जाता है."
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "लाल पान का चार रंग खेलें. यह पिछले रैंक को मारता है जब तक कि बाद के लिये मजबूत कार्ड रखा जाता है.",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → चयन खेलें (1). हर राउंड में सबसे पहले हाथ खाली करके 2 अंक पाएं (दूसरा 1 अंक पाता है); 6 अंक तक पहुंचने वाला पहला खिलाड़ी मैच जीतता है। इस चाल से P2 जीतेंगे। अंतिम स्कोर 2 – 6 – 1 होगा।"
       },
       "client_strings": {
         "hint_follow": "ढेर रैंक {rank} के {count} पत्तों का है: ऊंचे रैंक के {count} पत्ते खेलें, अगले खिलाड़ी को छोड़ने के लिए वही रैंक खेलें, या पास करें।",
@@ -4599,7 +4604,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "Apareça a mão inteira o mais cedo possível. Coordene o número de cartas necessário quando seguir um jogo.",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "Liderar um único três de clubes. Um jogo de uma carta pede aos jogadores mais tarde para responder com singles.",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "Os três de diamantes seguem na mesma posição. Observe como o próximo lugar muda após uma resposta igual-rank.",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Jogue um quatro de corações. Ele bate o ranking anterior, enquanto mantém as cartas mais fortes para mais tarde."
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "Jogue um quatro de corações. Ele bate o ranking anterior, enquanto mantém as cartas mais fortes para mais tarde.",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → Jogar seleção (1). Esvazie sua mão primeiro em cada rodada para marcar 2 pontos (o segundo marca 1); o primeiro a chegar a 6 pontos vence a partida. Esta jogada dará a vitória a P2. Placar final: 2 – 6 – 1."
       },
       "client_strings": {
         "hint_follow": "A pilha é {count} de valor {rank}: jogue {count} de um valor maior, o mesmo valor para pular o próximo jogador, ou passe.",
@@ -4705,7 +4711,8 @@
         "Shed your entire hand as early as possible. Match the required number of cards when following a play.": "尽早切换全部手。 跟踪播放时匹配所需的牌数 。",
         "Lead a single three of clubs. A one-card play asks later players to respond with singles.": "领导一个三个梅花。 一个单卡游戏要求后端玩家用单人手来回应。",
         "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.": "钻石 3 位同级, 注意下一座位在等级响应后的变化 。",
-        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "播放红桃 4 。 它比上一个级别高, 并且保留较强的牌, 供以后使用 。"
+        "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.": "播放红桃 4 。 它比上一个级别高, 并且保留较强的牌, 供以后使用 。",
+        "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1.": "J♥ → 打出所选牌（1）. 每轮第一个出完手牌得 2 分（第二名得 1 分）；率先达到 6 分赢得比赛。 这一步将让 P2 获胜。 最终比分为 2 – 6 – 1。"
       },
       "client_strings": {
         "hint_follow": "牌堆是 {count} 张 {rank}：打出 {count} 张更大的牌、相同牌面以跳过下一位玩家，或过牌。",
@@ -4963,7 +4970,6 @@
         "text": "Shed your entire hand as early as possible. Match the required number of cards when following a play."
       },
       {
-        "text": "Lead a single three of clubs. A one-card play asks later players to respond with singles.",
         "move": {
           "cards": [
             {
@@ -4971,10 +4977,661 @@
               "s": "C"
             }
           ]
+        },
+        "text": "Lead a single three of clubs. A one-card play asks later players to respond with singles."
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ]
+        },
+        "text": "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response."
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "H"
+            }
+          ]
+        },
+        "text": "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later."
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "D"
+            }
+          ]
         }
       },
       {
-        "text": "The three of diamonds follows at the same rank. Watch how the next seat changes after an equal-rank response.",
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 16,
+              "s": "SJ"
+            },
+            {
+              "r": 17,
+              "s": "BJ"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
         "move": {
           "cards": [
             {
@@ -4985,7 +5642,174 @@
         }
       },
       {
-        "text": "Play a four of hearts. It beats the previous rank while keeping the stronger cards for later.",
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
         "move": {
           "cards": [
             {
@@ -4994,6 +5818,801 @@
             }
           ]
         }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 16,
+              "s": "SJ"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 17,
+              "s": "BJ"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 6,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 7,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 12,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 16,
+              "s": "SJ"
+            },
+            {
+              "r": 17,
+              "s": "BJ"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 13,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "H"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 14,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 15,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 4,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 5,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 9,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "C"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 10,
+              "s": "D"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "S"
+            }
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            {
+              "r": 11,
+              "s": "H"
+            }
+          ]
+        },
+        "text": "J♥ → Play selected (1). Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match. This move will give P2 the win. Final score: 2 – 6 – 1."
       }
     ]
   }

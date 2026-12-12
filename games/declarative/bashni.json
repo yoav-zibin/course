@@ -3329,7 +3329,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "الاستيلاء على قمم أبراج معارضة وترك الخصم دون تحرك.",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "اللاعب 1 · حدد القطعة على a3 → انتقل إلى b4\nخطوة المدقق قطريا إلى الأمام. تقدم هادئ يجلب أقرب إلى قفزة محتملة.",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "اللاعب 2 · حدد القطعة على f6 → انتقل إلى g5\nيتقدم الخصم نحوه. في القبض عليه لاحقًا ، يصبح المدقق الأعلى فقط سجينًا.",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى a5\nتحرك إلى الأمام مرة أخرى. يمكن للاعب التالي الآن البحث عن قفزة وحمل المدقق الملتقط تحته."
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى a5\nتحرك إلى الأمام مرة أخرى. يمكن للاعب التالي الآن البحث عن قفزة وحمل المدقق الملتقط تحته.",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "اللاعب 1\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3369,7 +3370,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "Erobert die Gipfel der gegnerischen Türme und lasst den Gegner ohne Zug.",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "Spieler 1 · Figur auf a3 auswählen → Nach b4 ziehen\nSchritt ein Checker diagonal vorwärts. Ein leiser Vormarsch bringt es näher an einen möglichen Sprung.",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "Spieler 2 · Figur auf f6 auswählen → Nach g5 ziehen\nDer Gegner rückt darauf zu. In einer späteren Ergreifung wird nur der oberste Checker zum Gefangenen.",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Spieler 1 · Figur auf b4 auswählen → Nach a5 ziehen\nWeiter geht's wieder. Der nächste Spieler kann nun nach einem Sprung suchen und den gefangenen Checker darunter tragen."
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Spieler 1 · Figur auf b4 auswählen → Nach a5 ziehen\nWeiter geht's wieder. Der nächste Spieler kann nun nach einem Sprung suchen und den gefangenen Checker darunter tragen.",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "Spieler 1\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3409,7 +3411,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "Captura las torres de la oposición y deja al oponente sin movimiento.",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "Jugador 1 · Seleccionar pieza en a3 → Mover a b4\nPaso un chequero diagonalmente hacia adelante. Un avance silencioso lo acerca a un posible salto.",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "Jugador 2 · Seleccionar pieza en f6 → Mover a g5\nEl oponente avanza hacia él. En una captura posterior, sólo el mejor jugador se convierte en un prisionero.",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Jugador 1 · Seleccionar pieza en b4 → Mover a a5\nSigue adelante. El siguiente jugador ahora puede buscar un salto y llevar la ficha capturada debajo."
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Jugador 1 · Seleccionar pieza en b4 → Mover a a5\nSigue adelante. El siguiente jugador ahora puede buscar un salto y llevar la ficha capturada debajo.",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "Jugador 1\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3449,7 +3452,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "Capturez les sommets des tours adverses et laissez l'adversaire sans bouger.",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "Joueur 1 · Choisir la pièce en a3 → Déplacer en b4\nÉtape un checker diagonalement en avant. Une avance tranquille le rapproche d'un saut possible.",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "Joueur 2 · Choisir la pièce en f6 → Déplacer en g5\nL'adversaire avance vers elle. Dans une capture ultérieure, seul le premier vérificateur devient prisonnier.",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en a5\nAvancez encore. Le joueur suivant peut maintenant chercher un saut et porter le checker capturé en dessous."
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en a5\nAvancez encore. Le joueur suivant peut maintenant chercher un saut et porter le checker capturé en dessous.",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "Joueur 1\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3489,7 +3493,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "विपरीत टॉवरों के शीर्षों को पकड़ो और प्रतिद्वंद्वी को बिना किसी कदम के छोड़ दें।",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "खिलाड़ी 1 · a3 की गोटी चुनें → b4 पर चलें\nएक चेकर को डायगॉनिक रूप से आगे बढ़ाएं। एक शांत प्रगति इसे संभावित कूदने के करीब लाती है।",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "खिलाड़ी 2 · f6 की गोटी चुनें → g5 पर चलें\nविरोधी इस दिशा में आगे बढ़ रहे हैं। एक बाद में पकड़े जाने पर, केवल शीर्ष चेकर कैदी बन जाता है।",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "खिलाड़ी 1 · b4 की गोटी चुनें → a5 पर चलें\nफिर से आगे बढ़ो। अगला खिलाड़ी अब एक कूद की तलाश कर सकता है और पकड़े गए चेकर को नीचे ले जा सकता है।"
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "खिलाड़ी 1 · b4 की गोटी चुनें → a5 पर चलें\nफिर से आगे बढ़ो। अगला खिलाड़ी अब एक कूद की तलाश कर सकता है और पकड़े गए चेकर को नीचे ले जा सकता है।",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "खिलाड़ी 1\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3529,7 +3534,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "Capture os topos das torres opostas e deixe o oponente sem um movimento.",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "Jogador 1 · Selecionar peça em a3 → Mover para b4\nPasso um dama diagonal para a frente. Um avanço silencioso traz-o mais perto de um possível salto.",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "Jogador 2 · Selecionar peça em f6 → Mover para g5\nO oponente avança para ele. Em uma captura posterior, apenas o top checker se torna um prisioneiro.",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Jogador 1 · Selecionar peça em b4 → Mover para a5\nAvance novamente. O próximo jogador pode agora procurar um salto e carregar a dama capturada por baixo."
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "Jogador 1 · Selecionar peça em b4 → Mover para a5\nAvance novamente. O próximo jogador pode agora procurar um salto e carregar a dama capturada por baixo.",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "Jogador 1\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3569,7 +3575,8 @@
         "Capture the tops of opposing towers and leave the opponent without a move.": "抓住对立塔顶部 离开对手 毫无行动",
         "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.": "玩家 1 · 选择 a3 上的棋子 → 移到 b4\n向前走一步,对角跳棋。安静的前进 使它更接近可能的跳跃",
         "Player 2 · Select piece on f6 → Move to g5\nThe opponent advances toward it. In a later capture, only the top checker becomes a prisoner.": "玩家 2 · 选择 f6 上的棋子 → 移到 g5\n对手朝它前进在后来的捕捉中,只有顶级的抽查员成为囚犯。",
-        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "玩家 1 · 选择 b4 上的棋子 → 移到 a5\n继续向前移动。 下一个玩家现在可以寻找跳跃, 并携带抓取的棋子到下面 。"
+        "Player 1 · Select piece on b4 → Move to a5\nMove forward again. The next player can now look for a jump and carry the captured checker underneath.": "玩家 1 · 选择 b4 上的棋子 → 移到 a5\n继续向前移动。 下一个玩家现在可以寻找跳跃, 并携带抓取的棋子到下面 。",
+        "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win.": "玩家 1\n这一步之后，对手将无棋可走。 玩家1将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3603,8 +3610,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture the tops of opposing towers and leave the opponent without a move.",
-        "move": null
+        "text": "Capture the tops of opposing towers and leave the opponent without a move."
       },
       {
         "text": "Player 1 · Select piece on a3 → Move to b4\nStep a checker diagonally forward. A quiet advance brings it closer to a possible jump.",
@@ -3632,6 +3638,444 @@
             24
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            35,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            19,
+            5,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            10,
+            28,
+            10,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            24,
+            42,
+            56,
+            35,
+            53,
+            39,
+            21,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26,
+            40,
+            26,
+            40,
+            26,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            60,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            62,
+            55
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            58
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            44,
+            58,
+            44,
+            58
+          ]
+        },
+        "text": "Player 1\nAfter this move the opponent will have no legal reply. Player 1 will win."
       }
     ]
   }

@@ -5,11 +5,11 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.",
+        "text": "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.",
         "move": null
       },
       {
-        "text": "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.",
+        "text": "Lead a single eight of clubs. A one-card lead needs only one card in reply.",
         "move": {
           "lead": [
             "8C"
@@ -17,15 +17,15 @@
         }
       },
       {
-        "text": "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.",
+        "text": "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.",
         "move": {
           "play": [
-            "6S"
+            "7D"
           ]
         }
       },
       {
-        "text": "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.",
+        "text": "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.",
         "move": {
           "lead": [
             "10D",
@@ -34,65 +34,360 @@
         }
       },
       {
-        "text": "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.",
         "move": {
           "play": [
-            "6H",
+            "6S",
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "9S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "10S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10C",
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "AC",
+            "JC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim"
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
             "7D"
           ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10D",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "6S",
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "9S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "10S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10C",
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "AC",
+            "JC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim"
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10D",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "6S",
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "9S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "10S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10C",
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "AC",
+            "JC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim"
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10D",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "6S",
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "9S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "10S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10C",
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "AC",
+            "JC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "claim"
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10D",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "6S",
+            "6H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "9S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "10S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "lead": [
+            "10C",
+            "9C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "play": [
+            "AC",
+            "JC"
+          ]
+        }
+      },
+      {
+        "text": "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.",
+        "move": {
+          "action": "claim"
         }
       }
     ]
   },
   "tutorial_strings": {
-    "zh": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura，俄罗斯双人 A-十计分吃墩游戏：一次可领出一至三张同花色牌，宣称赢得 31 分——或以三张主牌立即获胜。",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "领导梅花 8 。 低卡在测试对手回复时没有卡点风险 。",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "使用黑桃 6 回答。 玩家 2 采取这个把戏, 并选择下一个领导 。",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "将钻石的10和9一起引向对方。 同一双卡片的西装铅迫使对手用两张卡片回答。",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "答案不能击败对方。 玩家2抓住了十分,保持领先,接近31分。"
-    },
-    "ar": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "بورا، لعبة الأكلات الروسية بالنقاط للاعبين: العب حتى ثلاث أوراق من نوع واحد، وادّعِ 31 نقطة مأسورة — أو اربح فورًا بثلاث أوراق حكم.",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "يقود ثمانية من الأندية. بطاقة منخفضة المخاطر لا نقاط بطاقة أثناء اختبار رد الخصم.",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "الإجابة مع ستة من البستوني. يأخذ اللاعب 2 هذه الخدعة ويحصل على اختيار الرصاص التالي.",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "يقود عشرة وتسعة من الماس معا. نفس الرصاص دعوى من اثنين من بطاقات يجبر الخصم للرد مع اثنين من البطاقات.",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "الرد فشل في التغلب على الزوج. لاعب 2 يلتقط النقاط العشر ويحافظ على الصدارة ، ويقترب من المطالبة 31."
+    "es": {
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Recoger las cartas de puntos en trucos. El líder puede poner varias cartas juntas si pertenecen a un palo.",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Lidera un solo ocho de tréboles. Un líder de una sola carta necesita sólo una carta en respuesta.",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Responde con el siete de diamantes. Renunciar a una carta baja mantiene valiosas cartas de vuelta para un truco más aventable.",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Lidera los diez y nueve de diamantes juntos. Ahora el otro jugador debe responder con dos cartas y batir a ambos para ganar el truco.",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "Reclamar 31. Al comienzo de una baza puedes reclamar 31 o más puntos capturados para ganar la mano; una reclamación falsa da dos puntos de partida a tu rival. Esta jugada dará la victoria a P2. Marcador final: 2 – 3."
     },
     "fr": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, le jeu russe de plis à points as-dix pour deux : entamez jusqu'à trois cartes d'une couleur, annoncez 31 points capturés — ou gagnez aussitôt avec trois atouts.",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Dirigez les huit de clubs. Une carte basse risque pas de points de carte tout en testant la réponse de l'adversaire.",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Répondez avec le six de pique. Le joueur 2 prend ce tour et obtient de choisir la prochaine piste.",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Menez ensemble les dix et neuf de diamants. Une tête de même combinaison de deux cartes force l'adversaire à répondre avec deux cartes.",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "La réponse ne parvient pas à battre la paire. Le joueur 2 capture les dix points et garde la tête, se rapprochant d'une revendication de 31."
-    },
-    "hi": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "बुरा, दो खिलाड़ियों का रूसी इक्का-दहला अंक-चाल खेल: एक रंग के तीन पत्ते तक चलो, 31 जीते अंकों का दावा करो — या तीन तुरुप से तुरंत जीतो।",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "कम कार्ड में ऐसे कई मुद्दे दिए गए हैं, जो विरोधी के जवाब को जाँचते वक्‍त कोई कार्ड नहीं देख सकते ।",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "हुकुम के छक्का के साथ जवाब दें. 2 खिलाड़ी इस चाल को लेता है और अगला नेतृत्व करने के लिए ले जाता है.",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "एक साथ दस और नौ का दस ले जाएँ. दो कार्डों की एक ही तरफ विरोधी को दो कार्ड के साथ उत्तर देने के लिए एक ही तरफ ले जाएँ.",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "खिलाड़ी 2 दस के मुद्दों को पकड़कर अगुवाई करता है और 31 के करीब रहता है ।"
-    },
-    "pt": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, o jogo russo de vazas por pontos ás-dez para dois: jogue até três cartas de um naipe, reivindique 31 pontos capturados — ou vença na hora com três trunfos.",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Leve o oito de clubes. Um cartão baixo arrisca nenhum ponto de cartão enquanto testa o adversário .",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Responda com o seis de espadas. Jogador 2 toma este truque e consegue escolher a próxima pista.",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Liderar os dez e nove de diamantes juntos. Um mesmo traje de duas cartas força o oponente a responder com duas cartas.",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "A resposta não bate o par. Player 2 captura os pontos dez e mantém a liderança, movendo-se mais perto de uma reivindicação de 31."
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Recueillir des cartes point en tours. Le leader peut mettre plusieurs cartes ensemble si elles appartiennent à un seul costume.",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Dirigez un seul huit de clubs. Une seule carte de tête a besoin d'une seule carte en réponse.",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Répondre avec le sept de diamants. Donner une carte basse garde les cartes précieuses pour un tour plus winnable.",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Dirigez les dix et neuf de diamants ensemble. Maintenant, l'autre joueur doit répondre avec deux cartes et battre les deux pour gagner le tour.",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "Annoncer 31. Au début d'un pli, vous pouvez annoncer 31 points capturés ou plus pour gagner la donne ; une annonce fausse donne deux points de partie à votre adversaire. Ce coup donnera la victoire à P2. Score final : 2 – 3."
     },
     "de": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, das russische Ass-Zehn-Punktstichspiel für zwei: spiele bis zu drei Karten einer Farbe, sage 31 eroberte Punkte an — oder gewinne sofort mit drei Trümpfen.",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Führen Sie die acht von Vereinen. Eine niedrige Karte riskiert keine Kartenpunkte, während die Gegner-Reaktion getestet wird.",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Antwort mit den Pik-Sechs. Spieler 2 nimmt diesen Trick und bekommt, um die nächste Führung zu wählen.",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Führen Sie die zehn und neun Diamanten zusammen. Eine gleiche Anzieh-Führung von zwei Karten zwingt den Gegner, mit zwei Karten zu antworten.",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "Die Antwort schlägt das Paar nicht. Spieler 2 fängt die zehn Punkte und hält die Führung, sich näher an einen Anspruch von 31."
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Sammeln Sie Punktkarten in Tricks. Der Führer kann mehrere Karten zusammen, wenn sie zu einer Farbe gehören.",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Führen Sie eine einzelne Acht von Vereinen. Eine eine Karte Blei braucht nur eine Karte in Antwort.",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Antwort mit den Diamanten. Eine niedrige Karte zu geben, hält wertvolle Karten zurück für einen gewinnbaren Trick.",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Führen Sie die zehn und neun Diamanten zusammen. Jetzt muss der andere Spieler mit zwei Karten antworten und beide schlagen, um den Stich zu gewinnen.",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "31 ansagen. Zu Beginn eines Stichs kannst du 31 oder mehr eroberte Punkte ansagen, um das Spiel zu gewinnen — eine falsche Ansage gibt deinem Gegner zwei Spielpunkte. Mit diesem Zug gewinnt P2. Endstand: 2 – 3."
     },
-    "es": {
-      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, el juego ruso de bazas por puntos as-diez para dos: juega hasta tres cartas de un palo, reclama 31 puntos capturados o gana al instante con tres triunfos.",
-      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Lidera el ocho de tréboles. Una carta baja no arriesga puntos de cartas mientras prueba la respuesta del oponente.",
-      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Contesta con el seis de picas. El jugador 2 toma este truco y consigue elegir la siguiente ventaja.",
-      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Lidera los diez y nueve de diamantes juntos. Una ventaja del mismo traje de dos cartas obliga al oponente a responder con dos cartas.",
-      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "La respuesta no supera al par. El jugador 2 captura los puntos de los diez y mantiene el liderato, acercándose a una reclamación de 31."
+    "pt": {
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Colete cartas pontuais em truques. O líder pode colocar várias cartas juntas se pertencem a um fato.",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Liderar um único oito de paus. Um lead de um cartão precisa apenas de um cartão em resposta.",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Responda com o sete de diamantes. Desistir de um cartão baixo mantém cartões valiosos de volta para um truque mais winnable.",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Liderar os dez e nove de diamantes juntos. Agora o outro jogador deve responder com duas cartas e bater ambos para ganhar o truque.",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "Reivindicar 31. No início de uma vaza, você pode reivindicar 31 ou mais pontos capturados para vencer a mão — uma reivindicação falsa dá dois pontos de partida ao oponente. Esta jogada dará a vitória a P2. Placar final: 2 – 3."
+    },
+    "zh": {
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "领头人可以一起打好几张牌",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "领导一个 8 个俱乐部。 单卡铅只需要一张卡片来回答。",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "放弃一张低卡可以让贵重卡 来做一个更能赢的把戏",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "将钻石的10和9一起引领到一起。现在,另一个玩家必须用两张牌回答,打两张,才能赢球。",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "宣称 31 分. 在一墩开始时，你可以宣称已赢得 31 分或更多以赢下这一副——宣称错误会让对方得两分。 这一步将让 P2 获胜。 最终比分为 2 – 3。"
+    },
+    "hi": {
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "समूहसंप के साथ बिंदु कार्ड ले जाएँ. नेता कई कार्ड एक सूट के हैं यदि वे एक साथ डाल सकते हैं.",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "चिड़ी का एक अट्ठा ले जाएँ. एक-एककार्ड ले जाएँ सिर्फ एक कार्ड को जवाब में.",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "एक कम कार्ड देने से पहले, एक और कार्ड बनाने से ज़्यादा जीत हासिल होती है ।",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "ईंट का दस और नहला को एकसाथ ले जाएँ. अब दूसरे खिलाड़ी को दो कार्ड के साथ जवाब देना होगा और दोनों को चाल जीतने के लिए हरा देना होगा.",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "31 का दावा करो. किसी चाल की शुरुआत में तुम 31 या अधिक जीते अंकों का दावा करके हाथ जीत सकते हो — गलत दावा विरोधी को दो खेल अंक देता है। इस चाल से P2 जीतेंगे। अंतिम स्कोर 2 – 3 होगा।"
+    },
+    "ar": {
+      "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "جمع بطاقات نقطة في الحيل. يمكن للقائد وضع عدة بطاقات معا إذا كانت تنتمي إلى دعوى واحدة.",
+      "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "قيادة ثمانية واحدة من الأندية. يحتاج الرصاص بطاقة واحدة فقط بطاقة واحدة في الرد.",
+      "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "الإجابة مع سبعة من الماس. التخلي عن بطاقة منخفضة يبقي بطاقات قيمة مرة أخرى لخدعة أكثر ربحا.",
+      "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "قيادة عشرة وتسعة من الماس معا. الآن يجب على اللاعب الآخر الإجابة ببطاقتين والفوز على كليهما للفوز بالخدعة.",
+      "Claim 31. At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. This move will give P2 the win. Final score: 2 – 3.": "ادّعِ 31. في بداية أكلة يمكنك ادعاء 31 نقطة مأسورة أو أكثر للفوز بالجولة — والادعاء الخاطئ يمنح خصمك نقطتين. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 2 – 3."
     }
   }
 }

@@ -5891,7 +5891,8 @@
         "Open three safes, carry all loot and escape together.": "افتحوا ثلاث خزن واهربوا جميعًا بكل الغنائم.",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "اللاعب 1 · ادخل البنك من 1 / A1. أدخل عند الزاوية لإنشاء غرفة بدء الفريق. الإجراءات المتبقية: 4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "اللاعب 1 · استطلع 1 / B1. قم بالالتقاط في الغرفة المجاورة قبل أن تمضي خطوة. معرفة هويته يساعد الفريق على اختيار طريق أكثر أمانا. الإجراءات المتبقية: 3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "اللاعب 1 · استطلع 1 / A2. نظرة خاطفة أسفل المدخل لمقارنة الطريق الثاني نحو الخزنة. الإجراءات المتبقية: 2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "اللاعب 1 · استطلع 1 / A2. نظرة خاطفة أسفل المدخل لمقارنة الطريق الثاني نحو الخزنة. الإجراءات المتبقية: 2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "انهي المنعطف. الحراس سيمسكون بالطاقم قبل أن يتمكن الجميع من الهرب بالنهب. الفريق سيخسر."
       },
       "client_strings": {
         "accept": "قبول",
@@ -6065,7 +6066,8 @@
         "Open three safes, carry all loot and escape together.": "Öffnet drei Tresore und flieht gemeinsam mit aller Beute.",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "Spieler 1 · Bei 1 / A1 in die Bank einsteigen. Geben Sie an der Ecke, um das Team zu etablieren Startraum. Verbleibende Aktionen: 4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "Spieler 1 · 1 / B1 ansehen. Blick in den angrenzenden Raum, bevor Sie einen Umzug. Wissen, seine Identität hilft dem Team wählen Sie eine sicherere Route. Verbleibende Aktionen: 3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Spieler 1 · 1 / A2 ansehen. Unter dem Eingang einen zweiten Weg zum Safe vergleichen. Verbleibende Aktionen: 2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Spieler 1 · 1 / A2 ansehen. Unter dem Eingang einen zweiten Weg zum Safe vergleichen. Verbleibende Aktionen: 2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "Die Wachen werden die Crew erwischen, bevor jeder mit der Beute entkommen kann."
       },
       "client_strings": {
         "accept": "Annehmen",
@@ -6239,7 +6241,8 @@
         "Open three safes, carry all loot and escape together.": "Abre tres cajas, lleva todo el botín y escapad juntos.",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "Jugador 1 · Entrar al banco por 1 / A1. Entra en la esquina para establecer la sala de salida del equipo. Acciones restantes: 4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "Jugador 1 · Observar 1 / B1. Piérdete en la habitación adyacente antes de pasar un movimiento. Conocer su identidad ayuda al equipo a elegir una ruta más segura. Acciones restantes: 3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Jugador 1 · Observar 1 / A2. Piérdete por debajo de la entrada para comparar una segunda ruta hacia la caja fuerte. Acciones restantes: 2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Jugador 1 · Observar 1 / A2. Piérdete por debajo de la entrada para comparar una segunda ruta hacia la caja fuerte. Acciones restantes: 2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "Los guardias atraparán a la tripulación antes de que todos puedan escapar con el botín, el equipo perderá."
       },
       "client_strings": {
         "accept": "Aceptar",
@@ -6413,7 +6416,8 @@
         "Open three safes, carry all loot and escape together.": "Ouvrez trois coffres et fuyez ensemble avec tout le butin.",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "Joueur 1 · Entrer dans la banque en 1 / A1. Entrez au coin pour établir la salle de départ de l'équipe. Actions restantes : 4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "Joueur 1 · Observer 1 / B1. Plongez dans la pièce adjacente avant de passer un mouvement. La connaissance de son identité aide l'équipe à choisir une route plus sûre. Actions restantes : 3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Joueur 1 · Observer 1 / A2. Peek sous l'entrée pour comparer une deuxième route vers le coffre. Actions restantes : 2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Joueur 1 · Observer 1 / A2. Peek sous l'entrée pour comparer une deuxième route vers le coffre. Actions restantes : 2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "Les gardes vont attraper l'équipage avant que tout le monde puisse s'échapper avec le butin."
       },
       "client_strings": {
         "accept": "Accepter",
@@ -6587,7 +6591,8 @@
         "Open three safes, carry all loot and escape together.": "तीन तिजोरियाँ खोलकर सारे माल के साथ सब मिलकर भागें।",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "खिलाड़ी 1 · 1 / A1 से बैंक में प्रवेश करें. टीम के प्रारंभ कक्ष स्थापित करने के लिए कोने पर दाखिल करें. बाकी कार्रवाइयाँ: 4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "खिलाड़ी 1 · 1 / B1 में झाँकें. एक कदम उठाने से पहले, एक साथ - साथ की गयी जगह पर जाते हुए, उस कमरे में जाते हुए वे एक - दूसरे से मिलने जाते हैं । बाकी कार्रवाइयाँ: 3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "खिलाड़ी 1 · 1 / A2 में झाँकें. सुरक्षा की ओर दूसरा मार्ग की तुलना करने के लिए द्वार के नीचे झांकना. बाकी कार्रवाइयाँ: 2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "खिलाड़ी 1 · 1 / A2 में झाँकें. सुरक्षा की ओर दूसरा मार्ग की तुलना करने के लिए द्वार के नीचे झांकना. बाकी कार्रवाइयाँ: 2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "गार्ड दल को पकड़ने के पहले हर कोई इसो के साथ भाग सकता है। टीम हार जाएगी।"
       },
       "client_strings": {
         "accept": "स्वीकारें",
@@ -6761,7 +6766,8 @@
         "Open three safes, carry all loot and escape together.": "Abra três cofres e escape com todos e todo o saque.",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "Jogador 1 · Entrar no banco por 1 / A1. Entrar na esquina para estabelecer a sala de partida da equipe. Ações restantes: 4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "Jogador 1 · Espiar 1 / B1. Olhe para a sala adjacente antes de passar um movimento. Saber sua identidade ajuda a equipe a escolher uma rota mais segura. Ações restantes: 3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Jogador 1 · Espiar 1 / A2. Olhe abaixo da entrada para comparar uma segunda rota em direção ao cofre. Ações restantes: 2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "Jogador 1 · Espiar 1 / A2. Olhe abaixo da entrada para comparar uma segunda rota em direção ao cofre. Ações restantes: 2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "Os guardas vão apanhar a tripulação antes que todos possam fugir com o saque."
       },
       "client_strings": {
         "accept": "Aceitar",
@@ -6935,7 +6941,8 @@
         "Open three safes, carry all loot and escape together.": "打开三个保险箱，携全部赃物一起逃脱。",
         "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.": "玩家 1 · 从1 / A1进入银行. 进入角落,建立团队的起步室。 剩余行动：4.",
         "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.": "玩家 1 · 窥视1 / B1. 了解他们的身份有助于小组选择一条更安全的道路。 剩余行动：3.",
-        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "玩家 1 · 窥视1 / A2. 入口下方的坡子比较 通往保险箱的第二条路线 剩余行动：2."
+        "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.": "玩家 1 · 窥视1 / A2. 入口下方的坡子比较 通往保险箱的第二条路线 剩余行动：2.",
+        "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose.": "警卫会抓住船员 以免所有人都拿不到抢的 球队会输"
       },
       "client_strings": {
         "accept": "接受",
@@ -7386,25 +7393,221 @@
         "text": "Open three safes, carry all loot and escape together."
       },
       {
-        "text": "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4.",
         "move": {
           "kind": "entry",
           "to": 0
-        }
+        },
+        "text": "Player 1 · Enter the bank at 1 / A1. Enter at the corner to establish the team’s starting room. Actions left: 4."
       },
       {
-        "text": "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3.",
         "move": {
           "kind": "peek",
           "to": 1
-        }
+        },
+        "text": "Player 1 · Peek at 1 / B1. Peek into the adjacent room before spending a move. Knowing its identity helps the team choose a safer route. Actions left: 3."
       },
       {
-        "text": "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2.",
         "move": {
           "kind": "peek",
           "to": 4
+        },
+        "text": "Player 1 · Peek at 1 / A2. Peek below the entrance to compare a second route toward the safe. Actions left: 2."
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 1,
+          "mode": 0
         }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 5,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 4,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "peek",
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 8,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "peek",
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "peek",
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "peek",
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 9,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 8,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 6,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 9,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "peek",
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 13,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "peek",
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 14,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "move",
+          "to": 15,
+          "mode": 0
+        }
+      },
+      {
+        "move": {
+          "kind": "end"
+        },
+        "text": "End the turn. The guards will catch the crew before everyone can escape with the loot. The team will lose."
       }
     ]
   }

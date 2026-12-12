@@ -2618,7 +2618,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "بناء مستقر من خمسة وحيد القرن قبل الخصم لا. لاعبين آخرين يمكن أن تتداخل مع مجموعتك.",
         "Draw a card to increase the choices in hand before deciding what to play.": "ارسم بطاقة لزيادة الخيارات المتاحة قبل أن تقرر ما الذي ستلعبه.",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "لعب وحيد القرن في مستقر. هذا يعزز حالة الفوز مباشرة ، ولكن أيضا يضع البطاقة حيث يمكن للمنافس استهدافها.",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "الخصم يوجه قبل التصرف. مشاهدة كلا الاسطبلات عند اتخاذ قرار بشأن ما إذا كان لإضافة وحيد القرن أو لعب بطاقة التخريبية."
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "الخصم يوجه قبل التصرف. مشاهدة كلا الاسطبلات عند اتخاذ قرار بشأن ما إذا كان لإضافة وحيد القرن أو لعب بطاقة التخريبية.",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "اسرق وحيد قرن → اسرق من P1. أول لاعب يجمع 5 وحيدات قرن في إسطبله يفوز. وإذا نفدت المجموعة، يفوز اللاعب صاحب أكبر عدد من وحيدات القرن. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "card_destroy": "دمّر وحيد قرن",
@@ -2694,7 +2695,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "Baue einen Stall aus fünf Einhörnern, bevor ein Gegner es tut. Andere Spieler können deine Sammlung stören.",
         "Draw a card to increase the choices in hand before deciding what to play.": "Ziehen Sie eine Karte, um die Auswahl in der Hand zu erhöhen, bevor Sie entscheiden, was zu spielen.",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "Spielen Sie ein Einhorn in den Stall. Dies führt den Gewinnzustand direkt voran, aber auch setzt die Karte, wo ein Rivale kann es Ziel.",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "Der Gegner zieht vor dem Handeln. Achten Sie auf beide Ställe, wenn Sie entscheiden, ob Sie ein Einhorn hinzufügen oder eine disruptive Karte spielen."
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "Der Gegner zieht vor dem Handeln. Achten Sie auf beide Ställe, wenn Sie entscheiden, ob Sie ein Einhorn hinzufügen oder eine disruptive Karte spielen.",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "Ein Einhorn stehlen → Von P1 stehlen. Der erste Spieler mit 5 Einhörnern in seinem Stall gewinnt. Wenn der Stapel leer ist, gewinnt der Spieler mit den meisten Einhörnern. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "card_destroy": "Ein Einhorn zerstören",
@@ -2770,7 +2772,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "Construye un establo de cinco unicornios antes de que lo haga un oponente. Otros jugadores pueden interferir con tu colección.",
         "Draw a card to increase the choices in hand before deciding what to play.": "Dibuja una carta para aumentar las opciones en la mano antes de decidir qué jugar.",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "Juega un unicornio en el establo. Esto avanza la condición de ganar directamente, pero también pone la carta donde un rival puede apuntarlo.",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "El oponente dibuja antes de actuar. Observa ambos establos al decidir si añadir un unicornio o jugar una carta disruptiva."
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "El oponente dibuja antes de actuar. Observa ambos establos al decidir si añadir un unicornio o jugar una carta disruptiva.",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "Robar un unicornio → Robar a P1. El primer jugador con 5 unicornios en su establo gana. Si el mazo se agota, gana el jugador con más unicornios. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "card_destroy": "Destruir un unicornio",
@@ -2846,7 +2849,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "Construire une écurie de cinq licornes avant qu'un adversaire ne le fasse. D'autres joueurs peuvent interférer avec votre collection.",
         "Draw a card to increase the choices in hand before deciding what to play.": "Dessinez une carte pour augmenter les choix en main avant de décider quoi jouer.",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "Jouez une licorne dans l'écurie. Cela avance la condition de victoire directement, mais met aussi la carte où un rival peut la cibler.",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "L'adversaire dessine avant d'agir. Regardez les deux écuries quand vous décidez d'ajouter une licorne ou de jouer une carte perturbatrice."
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "L'adversaire dessine avant d'agir. Regardez les deux écuries quand vous décidez d'ajouter une licorne ou de jouer une carte perturbatrice.",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "Voler une licorne → Voler à P1. Le premier joueur avec 5 licornes dans son étable gagne. Si la pioche s'épuise, le joueur avec le plus de licornes gagne. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "card_destroy": "Détruire une licorne",
@@ -2922,7 +2926,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "विरोधी के सामने पाँच जंगली जानवर का एक संतुलन बनाइए ।",
         "Draw a card to increase the choices in hand before deciding what to play.": "कौन - सा तरीका चुनने से पहले एक कार्ड बनाइए ।",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "एक पाड़की को स्थिर में खेलें. यह जीतने की स्थिति को सीधे ही बढ़ा देता है, लेकिन कार्ड को वहीं रख देता है जहाँ एक विरोधी उसे निशाना बना सकता है.",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "दोनों ही संतुलन देखते हैं जब यह निर्णय करते हैं कि एक अण्डृजातीय या अण्डा कार्ड जोड़ना है या नहीं ।"
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "दोनों ही संतुलन देखते हैं जब यह निर्णय करते हैं कि एक अण्डृजातीय या अण्डा कार्ड जोड़ना है या नहीं ।",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "एक यूनिकॉर्न चुराएँ → P1 से चुराएँ. अपने अस्तबल में 5 यूनिकॉर्न वाला पहला खिलाड़ी जीतता है। यदि गड्डी खत्म हो जाए, तो सबसे ज़्यादा यूनिकॉर्न वाला खिलाड़ी जीतता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "card_destroy": "एक यूनिकॉर्न नष्ट करें",
@@ -2998,7 +3003,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "Construa um estábulo de cinco unicórnios antes que um adversário faça. Outros jogadores podem interferir com sua coleção.",
         "Draw a card to increase the choices in hand before deciding what to play.": "Desenhe uma carta para aumentar as escolhas em mãos antes de decidir o que jogar.",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "Jogue um unicórnio no estábulo. Isso avança a condição de vitória diretamente, mas também coloca a carta onde um rival pode alvo-lo.",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "O adversário desenhar antes de agir. Assista ambos os estábulos ao decidir se adicionar um unicórnio ou jogar uma carta disruptiva."
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "O adversário desenhar antes de agir. Assista ambos os estábulos ao decidir se adicionar um unicórnio ou jogar uma carta disruptiva.",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "Roubar um unicórnio → Roubar de P1. O primeiro jogador com 5 unicórnios no seu estábulo vence. Se o baralho acabar, vence o jogador com mais unicórnios. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "card_destroy": "Destruir um unicórnio",
@@ -3074,7 +3080,8 @@
         "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection.": "在对手之前建立一个五只独角兽的稳定的马厩。 其他玩家可以干扰您的收藏 。",
         "Draw a card to increase the choices in hand before deciding what to play.": "绘制一张牌,在决定玩什么游戏之前,增加手头的选择。",
         "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.": "独角兽进入马厩。这直接推进了赢球的条件, 但也把牌放进对手可以瞄准的场景。",
-        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "对手在动作前画画。 在决定是增加独角兽还是玩破坏牌时, 注意两个马厩 。"
+        "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.": "对手在动作前画画。 在决定是增加独角兽还是玩破坏牌时, 注意两个马厩 。",
+        "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win.": "偷一只独角兽 → 从 P1 的马厩偷取. 第一个在马厩中拥有 5 只独角兽的玩家获胜。如果牌库耗尽，拥有最多独角兽的玩家获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "card_destroy": "摧毁一只独角兽",
@@ -3305,22 +3312,91 @@
         "text": "Build a stable of five unicorns before an opponent does. Other players can interfere with your collection."
       },
       {
-        "text": "Draw a card to increase the choices in hand before deciding what to play.",
         "move": {
           "draw": true
-        }
+        },
+        "text": "Draw a card to increase the choices in hand before deciding what to play."
       },
       {
-        "text": "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it.",
         "move": {
           "card": 3
+        },
+        "text": "Play a unicorn into the stable. This advances the win condition directly, but also puts the card where a rival can target it."
+      },
+      {
+        "move": {
+          "draw": true
+        },
+        "text": "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card."
+      },
+      {
+        "move": {
+          "card": 9
         }
       },
       {
-        "text": "The opponent draws before acting. Watch both stables when deciding whether to add a unicorn or play a disruptive card.",
         "move": {
           "draw": true
         }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 29,
+          "target": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 32,
+          "target": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 33,
+          "target": 0
+        },
+        "text": "Steal a Unicorn → Steal from P1. The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins. This move will give P2 the win."
       }
     ]
   }

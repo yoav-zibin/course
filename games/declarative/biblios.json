@@ -2063,7 +2063,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "جمع الكتب في خمس فئات. قيادة فئة لكسب نقاطها، وحفظ القطع النقدية لشراء الكتب التي يترك مشروع للمزاد.",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "اللاعب 1 · اختر البطاقة ◆ 3C. هذا الكتاب يكسب أيضا ثلاث عملات معدنية. أخذه يبني فئة مع توفير المال للمزاد. أخذ P1 بطاقة ◆ 3C وكسب 3 عملات.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "اللاعب 2 · اختر البطاقة ■ 3C. صياغة فئة مختلفة تبدأ مجموعة أخرى. سوف يصل كتاب بقايا المزاد ، حيث يكلف أخذه القطع النقدية. أخذ P2 بطاقة ■ 3C وكسب 3 عملات.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "اللاعب 1 · اختر البطاقة ● 1A. عند النهاية يمنح أعلى مجموع لقيم الكتب في كل فئة ثلاث نقاط."
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "اللاعب 1 · اختر البطاقة ● 1A. عند النهاية يمنح أعلى مجموع لقيم الكتب في كل فئة ثلاث نقاط.",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "تمرير على المزاد الأخير. جوائز الفئة الخمس ستترك اللاعبين في ست نقاط وتسع نقاط. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -2108,7 +2109,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Sammeln Sie Bücher in fünf Kategorien. Führen Sie eine Kategorie, um seine Punkte zu verdienen, und speichern Sie Münzen, um Bücher zu kaufen, die der Entwurf für die Auktion Blätter.",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Spieler 1 · Karte ◆ 3C wählen. Dieses Buch verdient auch drei Münzen. Nehmen es baut eine Kategorie, während Geld für die Auktion sparen. P1 nahm ◆ 3C und erhielt 3 Münzen.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Spieler 2 · Karte ■ 3C wählen. Die Erstellung einer anderen Kategorie beginnt eine weitere Sammlung. Das übrig gebliebene Buch wird die Auktion erreichen, wo es Münzen kostet. P2 nahm ■ 3C und erhielt 3 Münzen.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Spieler 1 · Karte ● 1A wählen. Am Ende bringt der höchste Buchwert jeder Kategorie 3 Punkte."
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Spieler 1 · Karte ● 1A wählen. Am Ende bringt der höchste Buchwert jeder Kategorie 3 Punkte.",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "Pass auf die letzte Auktion. Die fünf Kategorien Auszeichnungen verlassen die Spieler auf sechs und neun Punkte. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -2153,7 +2155,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Recoger libros en cinco categorías. Liderar una categoría para ganar sus puntos, y guardar monedas para comprar libros que el borrador deja para subasta.",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Jugador 1 · Elegir carta ◆ 3C. Este libro también gana tres monedas. Tomando que construye una categoría mientras que ahorra dinero para la subasta. P1 tomó ◆ 3C y ganó 3 monedas.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Jugador 2 · Elegir carta ■ 3C. La redacción de una categoría diferente comienza otra colección. El libro sobrante llegará a la subasta, donde tomarlo cuesta monedas. P2 tomó ■ 3C y ganó 3 monedas.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Jugador 1 · Elegir carta ● 1A. Al final, el mayor valor total en cada categoría da 3 puntos."
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Jugador 1 · Elegir carta ● 1A. Al final, el mayor valor total en cada categoría da 3 puntos.",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "Pasa la última subasta. Los cinco premios de categoría dejarán a los jugadores en seis y nueve puntos. Jugador 2 ganará."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -2198,7 +2201,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Recueillir des livres dans cinq catégories. Diriger une catégorie pour gagner ses points, et économiser des pièces pour acheter des livres que le projet laisse aux enchères.",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Joueur 1 · Choisir la carte ◆ 3C. Ce livre gagne également trois pièces. Prendre il construit une catégorie tout en économisant de l'argent pour la vente aux enchères. P1 a pris ◆ 3C et gagné 3 pièces.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Joueur 2 · Choisir la carte ■ 3C. La rédaction d'une autre catégorie commence une autre collection. Le livre restant atteindra l'enchère, où il coûtera des pièces. P2 a pris ■ 3C et gagné 3 pièces.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Joueur 1 · Choisir la carte ● 1A. À la fin, le total de valeur le plus élevé de chaque catégorie rapporte 3 points."
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Joueur 1 · Choisir la carte ● 1A. À la fin, le total de valeur le plus élevé de chaque catégorie rapporte 3 points.",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "Passez à la dernière vente aux enchères. Les cinq prix de catégorie laisseront les joueurs sur six et neuf points. Le joueur 2 gagnera."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -2243,7 +2247,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "एक वर्ग की ओर ले जाकर अपनी मुद्दों को प्राप्त करने के लिए, और उन पुस्तकों को जो आधुनिक खोज के लिए तैयार हैं खरीदिए ।",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "खिलाड़ी 1 · 3C पत्ता चुनें. यह किताब तीन सिक्के भी बनाती है । P1 ने ◆ 3C ली और 3 सिक्के पाए.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "खिलाड़ी 2 · ■ 3C पत्ता चुनें. एक अलग श्रेणी का चित्र बनाना एक और संग्रह की शुरूआत करता है । P2 ने ■ 3C ली और 3 सिक्के पाए.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "खिलाड़ी 1 · ● 1A पत्ता चुनें. अंत में हर श्रेणी में किताबों के सबसे ज़्यादा कुल मूल्य को 3 अंक मिलते हैं।"
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "खिलाड़ी 1 · ● 1A पत्ता चुनें. अंत में हर श्रेणी में किताबों के सबसे ज़्यादा कुल मूल्य को 3 अंक मिलते हैं।",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "अंतिम चित्रा पर पास. पांच वर्ग पुरस्कार छह और नौ बिंदुओं पर छोड़ देंगे. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -2288,7 +2293,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Colete livros em cinco categorias. Lider uma categoria para ganhar seus pontos, e poupe moedas para comprar livros que o projeto deixa para leilão.",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Jogador 1 · Escolher carta ◆ 3C. Este livro também ganha três moedas. Tomando-o constrói uma categoria enquanto economiza dinheiro para o leilão. P1 pegou ◆ 3C e ganhou 3 moedas.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Jogador 2 · Escolher carta ■ 3C. A elaboração de uma categoria diferente começa outra coleção. O livro sobrando chegará ao leilão, onde levando-o custa moedas. P2 pegou ■ 3C e ganhou 3 moedas.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Jogador 1 · Escolher carta ● 1A. No final, o maior valor total em cada categoria vale 3 pontos."
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Jogador 1 · Escolher carta ● 1A. No final, o maior valor total em cada categoria vale 3 pontos.",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "Passar no último leilão. Os cinco prémios categoria vai deixar os jogadores em seis e nove pontos. Jogador 2 vai ganhar."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -2333,7 +2339,8 @@
         "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "收藏书籍分为五类。 领导一个类别来赢得分数, 并存钱去购买草案留给拍卖的书籍。",
         "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "玩家 1 · 选择牌 ◆ 3C. 这本书也赚了三枚硬币, 把它作为拍卖的储蓄, 并成为了一种类别。 P1 拿走 ◆ 3C 并获得 3 枚金币.",
         "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "玩家 2 · 选择牌 ■ 3C. 起草不同的分类开始另集收藏。 剩下的书籍将到达拍卖地点, 拍卖成本为硬币。 P2 拿走 ■ 3C 并获得 3 枚金币.",
-        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "玩家 1 · 选择牌 ● 1A. 此 BuildPlay 变体支持 2–4 人，每人从 8 枚金币开始。四轮选书中，每位玩家每轮拿走一本正面朝上的书，并获得等同牌面数值的金币。每轮剩下的书加入拍卖队列。四本书依次拍卖，每次需加价 1–8 枚金币，且不得超过余额。放弃后须等下一件。最后剩下的出价者付款取书。无人出价则弃掉该书。拍卖结束后，每类书总值最高者得 3 分。同类平手时，该类书牌字母顺序最前者胜。总分最高者胜，最高分相同则平局。"
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "玩家 1 · 选择牌 ● 1A. 此 BuildPlay 变体支持 2–4 人，每人从 8 枚金币开始。四轮选书中，每位玩家每轮拿走一本正面朝上的书，并获得等同牌面数值的金币。每轮剩下的书加入拍卖队列。四本书依次拍卖，每次需加价 1–8 枚金币，且不得超过余额。放弃后须等下一件。最后剩下的出价者付款取书。无人出价则弃掉该书。拍卖结束后，每类书总值最高者得 3 分。同类平手时，该类书牌字母顺序最前者胜。总分最高者胜，最高分相同则平局。",
+        "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win.": "上届拍卖通过 五个分奖 将让球员在六点九分"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2479,22 +2486,138 @@
         "text": "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction."
       },
       {
-        "text": "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.",
         "move": {
           "card": 10
-        }
+        },
+        "text": "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins."
       },
       {
-        "text": "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.",
         "move": {
           "card": 13
+        },
+        "text": "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins."
+      },
+      {
+        "move": {
+          "card": 1
+        },
+        "text": "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points."
+      },
+      {
+        "move": {
+          "card": 17
         }
       },
       {
-        "text": "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.",
         "move": {
-          "card": 1
+          "card": 58
         }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "bid": 4
+        }
+      },
+      {
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Pass on the last auction. The five category awards will leave the players on six and nine points. Player 2 will win."
       }
     ]
   }

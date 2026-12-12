@@ -1274,7 +1274,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "تبادل جميع البطاقات الخمس. اليد الجديدة هي فرصة للعثور على بطاقات أكثر فائدة للحيل القادمة.",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "احتفظ بالخمسة الأصلية. هذا اللاعب يفضل يد معروفة على خطر الاستبدال.",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "يحتفظ اللاعب الثالث أيضًا. مع تسوية قرارات التبادل ، يمكن أن تبدأ الخدعة الأولى.",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "قيادة بطاقة. يجب على اللاعبين الذين يتبعون مراعاة قواعد اللعبة لمتابعة الدعوى وتوجيه الخدعة."
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "العب 9♠. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستنتهي المباراة بالتعادل. النتيجة النهائية: 1 – 2 – 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1316,7 +1316,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Tauschen Sie alle fünf Karten aus. Ein frisches Blatt ist die Chance, nützlichere Karten für die kommenden Tricks zu finden.",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Behalten Sie die ursprünglichen fünf. Dieser Spieler bevorzugt eine bekannte Hand, um das Risiko eines Ersatzes.",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "Der dritte Spieler hält auch. Mit den vereinbarten Tauschentscheidungen kann der erste Stich beginnen.",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Führen Sie eine Karte. Die Spieler, die folgen müssen die Spielregeln für die folgenden Farbe und Richtung des Stiches zu beachten."
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "9♠ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Die Partie endet damit unentschieden. Endstand: 1 – 2 – 2."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1358,7 +1358,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Cambiar las cinco cartas. Una mano nueva es una oportunidad para encontrar cartas más útiles para los trucos que vienen.",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Mantenga el cinco original. Este jugador prefiere una mano conocida al riesgo de un reemplazo.",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "El tercer jugador también se mantiene. Con las decisiones de intercambio resueltas, el primer truco puede comenzar.",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Los jugadores que sigan las reglas del juego deben cumplir con las reglas para seguir el juego y dirigir el truco."
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "Jugar 9♠. Esta carta cerrará la última baza y decidirá la puntuación. La partida terminará en empate. Marcador final: 1 – 2 – 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1400,7 +1400,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Échangez les cinq cartes. Une nouvelle main est une chance de trouver des cartes plus utiles pour les tours à venir.",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Gardez le cinq original. Ce joueur préfère une main connue au risque d'un remplacement.",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "Le troisième joueur se maintient également. Avec les décisions d'échange réglées, le premier tour peut commencer.",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Dirigez une carte. Les joueurs qui suivent doivent observer les règles du jeu pour suivre le costume et diriger l'astuce."
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "Jouer 9♠. Cette carte terminera le dernier pli et fixera les scores. La partie se terminera par un match nul. Score final : 1 – 2 – 2."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1442,7 +1442,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "सभी पांच कार्ड प्राप्त करें. आवधिक चाल के लिए और अधिक उपयोगी ताश का उपयोग करने का एक मौका है.",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "मूल पांच को रखें. यह खिलाड़ी बदले जाने के ख़तरे में एक ज्ञात हाथ पसन्द करता है.",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "तीसरे खिलाड़ी ने भी ऐसा ही किया ।",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "लीड. जो खिलाड़ी का पालन करते हैं उन्हें खेल के नियमों को सूट के अनुसार और चाल की ओर इशारा करना चाहिए."
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "9♠ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। खेल बराबरी पर खत्म होगा। अंतिम स्कोर 1 – 2 – 2 होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1484,7 +1484,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Troque todas as cinco cartas. Uma mão nova é uma chance de encontrar cartas mais úteis para os truques que vêm.",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Mantém os cinco originais. Este jogador prefere uma mão conhecida ao risco de uma substituição.",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "O terceiro jogador também mantém. Com as decisões de troca resolvidas, o primeiro truque pode começar.",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Leve uma carta. Os jogadores que seguem devem observar as regras do jogo para seguir o namoro e dirigir o truque."
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "Jogar 9♠. Esta carta encerrará a última vaza e definirá o placar. A partida terminará empatada. Placar final: 1 – 2 – 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1526,7 +1526,7 @@
         "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "换五张牌 换一手新鲜的牌 就能找到有用的牌来玩",
         "Keep the original five. This player prefers a known hand to the risk of a replacement.": "保留原版的 5。 此玩家更喜欢已知的手, 而不是替换的风险 。",
         "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "第三玩家也保留着。随着交易决定的解决,第一种技巧可以开始。",
-        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "领队牌 球员们要遵守游戏规则"
+        "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2.": "打出 9♠. 打出这张牌便结束最后一墩，结算分数。 对局将以平局结束。 最终比分为 1 – 2 – 2。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1658,7 +1658,6 @@
         "text": "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping."
       },
       {
-        "text": "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.",
         "move": {
           "discard": [
             48,
@@ -1667,25 +1666,96 @@
             45,
             44
           ]
-        }
+        },
+        "text": "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks."
       },
       {
-        "text": "Keep the original five. This player prefers a known hand to the risk of a replacement.",
         "move": {
           "discard": []
-        }
+        },
+        "text": "Keep the original five. This player prefers a known hand to the risk of a replacement."
       },
       {
-        "text": "The third player also keeps. With the exchange decisions settled, the first trick can begin.",
         "move": {
           "discard": []
-        }
+        },
+        "text": "The third player also keeps. With the exchange decisions settled, the first trick can begin."
       },
       {
-        "text": "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.",
         "move": {
           "card": 32
         }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        },
+        "text": "Play 9♠. This card will complete the final trick and settle the scores. The game will end in a draw. Final score: 1 – 2 – 2."
       }
     ]
   }

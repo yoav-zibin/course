@@ -2400,7 +2400,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "يتسابق لاعبان لإحراز ثلاث نقاط. لكل نقطة ملعب جديد من 8×10 مربعات ومرمى 2×1 عند كل طرف. يهاجم المقعد 1 شمالاً والمقعد 2 جنوباً. تبدأ الكرة في الوسط، وتحدد قرعة قابلة للتكرار أول من يبدأ. بعد كل نقطة يبدأ خاسرها على الملعب التالي.",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "اللاعب 1 · اركل نحو الشمال. ركلة الشمال على طول شريحة غير مستخدمة نحو الهدف المعاكس. لا يمكن رسم هذا الجزء مرة أخرى.",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "اللاعب 2 · اركل نحو الجنوب الشرقي. ركلة جنوب شرق لتغيير اتجاه الهجوم. ابحث عن الارتدادات التي تسمح ركلة أخرى قبل أن يتحرك الخصم.",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "اللاعب 1 · اركل نحو الشمال. الوصول إلى الصف الخلفي للمرمى يمنح نقطة فوراً للاعب الذي يهاجم ذلك المرمى، حتى في الهدف العكسي. الوصول إلى فتحة المرمى وحدها لا يكفي. إذا لم يبق مخرج غير مستخدم بعد الركلة، يخسر اللاعب المحاصر النقطة. بعدها تمحى الخطوط المرسومة وتعود الكرة للوسط. يفوز فوراً أول من يحرز ثلاث نقاط، بلا حد للوقت أو النقلات."
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "اللاعب 1 · اركل نحو الشمال. الوصول إلى الصف الخلفي للمرمى يمنح نقطة فوراً للاعب الذي يهاجم ذلك المرمى، حتى في الهدف العكسي. الوصول إلى فتحة المرمى وحدها لا يكفي. إذا لم يبق مخرج غير مستخدم بعد الركلة، يخسر اللاعب المحاصر النقطة. بعدها تمحى الخطوط المرسومة وتعود الكرة للوسط. يفوز فوراً أول من يحرز ثلاث نقاط، بلا حد للوقت أو النقلات.",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "ركلة في الهدف. الهدف الثالث الذي لم يتم الرد عليه سيغلق المباراة عند ثلاثة إلى صفر. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "attacks_north": "يهاجم شمالاً",
@@ -2468,7 +2469,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "Zwei Spieler spielen bis drei Punkte. Für jeden Punkt beginnt ein neues Feld mit 8×10 Kästchen und 2×1 großen Toren an beiden Enden. Sitz 1 greift nach Norden an, Sitz 2 nach Süden. Der Ball beginnt in der Mitte. Ein reproduzierbarer Münzwurf bestimmt den ersten Anstoß. Danach beginnt jeweils der Verlierer des Punkts auf dem nächsten Feld.",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "Spieler 1 · Schuss nach Norden. Tritt nach Norden entlang eines ungenutzten Segments in Richtung des gegnerischen Ziels. Dieses Segment kann nicht wieder gezeichnet werden.",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "Spieler 2 · Schuss nach Südosten. Kick Südosten, um die Richtung des Angriffs zu ändern. Suchen Sie nach Rebounds, die einen weiteren Kick erlauben, bevor der Gegner bewegt.",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Spieler 1 · Schuss nach Norden. Die hintere Torreihe gibt sofort einen Punkt an den Spieler, der dieses Tor angreift, auch bei einem Eigentor. Die Toröffnung allein zählt nicht. Bleibt nach dem Schuss kein freier Ausgang, verliert der eingeschlossene Schütze den Punkt. Lösche danach alle gezeichneten Linien und setze den Ball in die Mitte. Wer zuerst drei Punkte hat, gewinnt sofort. Es gibt keine Zeit- oder Zuggrenze."
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Spieler 1 · Schuss nach Norden. Die hintere Torreihe gibt sofort einen Punkt an den Spieler, der dieses Tor angreift, auch bei einem Eigentor. Die Toröffnung allein zählt nicht. Bleibt nach dem Schuss kein freier Ausgang, verliert der eingeschlossene Schütze den Punkt. Lösche danach alle gezeichneten Linien und setze den Ball in die Mitte. Wer zuerst drei Punkte hat, gewinnt sofort. Es gibt keine Zeit- oder Zuggrenze.",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "Kick in das Tor. Das dritte unangeantwortete Tor wird das Spiel bei drei bis null zu schließen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "attacks_north": "Greift nach Norden an",
@@ -2536,7 +2538,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "Dos jugadores intentan llegar a tres puntos. Cada punto usa un campo nuevo de 8×10 cuadrados con porterías de 2×1 en cada extremo. El asiento 1 ataca al norte y el 2 al sur. El balón empieza en el centro. Un sorteo reproducible elige el primer saque. Tras cada punto, saca quien lo perdió.",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "Jugador 1 · Chutar hacia Norte. Patea hacia el norte a lo largo de un segmento no utilizado hacia el objetivo opuesto. Ese segmento no puede ser dibujado de nuevo.",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "Jugador 2 · Chutar hacia Sureste. Patea al sureste para cambiar la dirección del ataque. Busca rebotes que permitan otra patada antes de que el oponente se mueva.",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Jugador 1 · Chutar hacia Norte. Llegar a la fila del fondo de una portería da inmediatamente un punto a quien la ataca, incluso en propia puerta. La boca de la portería no basta. Si tras un tiro no queda salida sin usar, el jugador atrapado pierde el punto. Después se borran todas las líneas y vuelve el balón al centro. El primero con tres puntos gana de inmediato; no hay límite de tiempo ni de jugadas."
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Jugador 1 · Chutar hacia Norte. Llegar a la fila del fondo de una portería da inmediatamente un punto a quien la ataca, incluso en propia puerta. La boca de la portería no basta. Si tras un tiro no queda salida sin usar, el jugador atrapado pierde el punto. Después se borran todas las líneas y vuelve el balón al centro. El primero con tres puntos gana de inmediato; no hay límite de tiempo ni de jugadas.",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "El tercer gol sin respuesta cerrará el partido a tres a cero. El jugador 1 ganará."
       },
       "client_strings": {
         "attacks_north": "Ataca al norte",
@@ -2604,7 +2607,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "Deux joueurs visent trois points. Chaque point utilise un nouveau terrain de 8×10 cases, avec des buts de 2×1 à chaque extrémité. Le siège 1 attaque au nord, le 2 au sud. Le ballon part du centre. Un tirage reproductible choisit le premier engagement. Après chaque point, le perdant engage sur le terrain suivant.",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "Joueur 1 · Tirer vers Nord. Démarrage vers le nord le long d'un segment inutilisé vers l'objectif adverse. Ce segment ne peut pas être tiré à nouveau.",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "Joueur 2 · Tirer vers Sud-est. Lancez-vous vers le sud-est pour changer la direction de l'attaque. Cherchez des rebonds qui permettent un autre coup de pied avant que l'adversaire ne bouge.",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Joueur 1 · Tirer vers Nord. Atteindre la rangée du fond du but donne immédiatement un point au joueur qui attaque ce but, même sur un but contre son camp. Atteindre son entrée ne suffit pas. Si aucun segment de sortie libre ne reste après le tir, le joueur bloqué perd le point. Effacez alors les traits et remettez le ballon au centre. Le premier à trois points gagne immédiatement, sans limite de temps ou de coups."
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Joueur 1 · Tirer vers Nord. Atteindre la rangée du fond du but donne immédiatement un point au joueur qui attaque ce but, même sur un but contre son camp. Atteindre son entrée ne suffit pas. Si aucun segment de sortie libre ne reste après le tir, le joueur bloqué perd le point. Effacez alors les traits et remettez le ballon au centre. Le premier à trois points gagne immédiatement, sans limite de temps ou de coups.",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "Le troisième but sans réponse clôturera le match à trois contre zéro. Le joueur 1 gagnera."
       },
       "client_strings": {
         "attacks_north": "Attaque au nord",
@@ -2672,7 +2676,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "दो खिलाड़ी पहले तीन अंक पाने के लिए खेलते हैं। हर अंक के लिए नया 8×10 खाने का मैदान और दोनों सिरों पर 2×1 खाने के गोल हैं। सीट 1 उत्तर की ओर और सीट 2 दक्षिण की ओर आक्रमण करती है। गेंद बीच से शुरू होती है। दोहराए जा सकने वाले सिक्का-उछाल से पहला खिलाड़ी चुना जाता है। हर अंक के बाद उस अंक को हारने वाला नए मैदान पर शुरू करता है।",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "खिलाड़ी 1 · उत्तर की ओर किक. विरोधी लक्ष्य की ओर उत्तर की ओर एक किक उत्तर की ओर कि. वह खण्ड फिर से निकाला नहीं जा सकता.",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "खिलाड़ी 2 · दक्षिण-पूर्व की ओर किक. हमला करने के दिशा में किक.",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "खिलाड़ी 1 · उत्तर की ओर किक. गोल की पिछली पंक्ति पर पहुँचने से तुरंत उस गोल की ओर आक्रमण करने वाले को एक अंक मिलता है, अपने गोल में डालने पर भी। केवल गोल के मुँह तक पहुँचना पर्याप्त नहीं। किक के बाद कोई अनखिंचा निकास न बचे तो फँसा हुआ खिलाड़ी अंक हारता है। हर अंक के बाद सभी खींची रेखाएँ मिटती हैं और गेंद बीच में लौटती है। पहले तीन अंक पाने वाला तुरंत जीतता है; समय या चालों की सीमा नहीं है।"
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "खिलाड़ी 1 · उत्तर की ओर किक. गोल की पिछली पंक्ति पर पहुँचने से तुरंत उस गोल की ओर आक्रमण करने वाले को एक अंक मिलता है, अपने गोल में डालने पर भी। केवल गोल के मुँह तक पहुँचना पर्याप्त नहीं। किक के बाद कोई अनखिंचा निकास न बचे तो फँसा हुआ खिलाड़ी अंक हारता है। हर अंक के बाद सभी खींची रेखाएँ मिटती हैं और गेंद बीच में लौटती है। पहले तीन अंक पाने वाला तुरंत जीतता है; समय या चालों की सीमा नहीं है।",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "लक्ष्य में किक. तीसरा हल करने का अगला लक्ष्य तीन से शून्य तक का प्रतियोगिता बन्द करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "attacks_north": "उत्तर की ओर आक्रमण",
@@ -2740,7 +2745,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "Dois jogadores tentam chegar a três pontos. Cada ponto usa um novo campo de 8×10 quadrados com balizas de 2×1 em cada extremo. O lugar 1 ataca a norte e o 2 a sul. A bola começa no centro. Um sorteio reproduzível decide o primeiro pontapé de saída. Depois de cada ponto, começa no campo seguinte quem perdeu esse ponto.",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "Jogador 1 · Rematar para Norte. Dirija para o norte ao longo de um segmento não utilizado para o objetivo oposto. Esse segmento não pode ser desenhado novamente.",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "Jogador 2 · Rematar para Sudeste. Bater a sudeste para mudar a direção do ataque. Procure rebotes que permitam outro chute antes que o oponente se mova.",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Jogador 1 · Rematar para Norte. Chegar à fila do fundo de uma baliza dá imediatamente um ponto a quem a ataca, mesmo num autogolo. A entrada da baliza não basta. Se após o remate não restar saída livre, o jogador bloqueado perde o ponto. Apagam-se todas as linhas e a bola volta ao centro. O primeiro com três pontos vence imediatamente; não há limite de tempo nem de jogadas."
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "Jogador 1 · Rematar para Norte. Chegar à fila do fundo de uma baliza dá imediatamente um ponto a quem a ataca, mesmo num autogolo. A entrada da baliza não basta. Se após o remate não restar saída livre, o jogador bloqueado perde o ponto. Apagam-se todas as linhas e a bola volta ao centro. O primeiro com três pontos vence imediatamente; não há limite de tempo nem de jogadas.",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "O terceiro gol sem resposta fechará a partida a três a zero. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "attacks_north": "Ataca a norte",
@@ -2808,7 +2814,8 @@
         "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.": "两名玩家争取先得三分。每分使用一块新的8×10格球场，两端各有2×1格球门。座位1向北进攻，座位2向南进攻。球从中心开始。可复现的抛硬币结果决定第一次开球者。之后每分由输掉该分的玩家在新球场开球。",
         "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.": "玩家 1 · 向北踢球. 向北踢一个未使用的部分, 向相反的目标前进。 无法再次绘制该部分 。",
         "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.": "玩家 2 · 向东南踢球. 向东南踢,以改变攻击方向。 寻找反弹, 允许对手移动前再踢一次 。",
-        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "玩家 1 · 向北踢球. 到达任一球门的后排点，立即给进攻该球门的玩家一分，乌龙球也一样。只到门口不算进球。如果踢球后没有未用的出口，被困住的踢球者输掉该分。每分后清除全部绘制线段，把球放回中心。先得三分者立即获胜，没有时间或步数限制。"
+        "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.": "玩家 1 · 向北踢球. 到达任一球门的后排点，立即给进攻该球门的玩家一分，乌龙球也一样。只到门口不算进球。如果踢球后没有未用的出口，被困住的踢球者输掉该分。每分后清除全部绘制线段，把球放回中心。先得三分者立即获胜，没有时间或步数限制。",
+        "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win.": "踢进球中。第三个未回答的目标将关闭比赛 3到0。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "attacks_north": "向北进攻",
@@ -2997,25 +3004,228 @@
         "text": "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch."
       },
       {
-        "text": "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again.",
         "move": {
           "type": "kick",
           "direction": 0
-        }
+        },
+        "text": "Player 1 · Kick North. Kick north along an unused segment toward the opposing goal. That segment cannot be drawn again."
       },
       {
-        "text": "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves.",
+        "move": {
+          "type": "kick",
+          "direction": 3
+        },
+        "text": "Player 2 · Kick Southeast. Kick southeast to change the direction of attack. Look for rebounds that allow another kick before the opponent moves."
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        },
+        "text": "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit."
+      },
+      {
         "move": {
           "type": "kick",
           "direction": 3
         }
       },
       {
-        "text": "Player 1 · Kick North. Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.",
         "move": {
           "type": "kick",
           "direction": 0
         }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 7
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 7
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 7
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 7
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 6
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 4
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 5
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 5
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 6
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 2
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 3
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 6
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 7
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 1
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 6
+        }
+      },
+      {
+        "move": {
+          "type": "kick",
+          "direction": 0
+        },
+        "text": "Kick into the goal. The third unanswered goal will close the match at three to zero. Player 1 will win."
       }
     ]
   }

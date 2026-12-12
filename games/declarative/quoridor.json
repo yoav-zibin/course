@@ -670,7 +670,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "Llegar al borde opuesto primero. Las paredes pueden retrasar a un oponente, pero deben dejar una ruta hacia el objetivo.",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "Jugador 1 · •\nMueve el peón hacia adelante un cuadrado por el archivo central.",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "Jugador 2 · •\nEl peón opuesto avanza a lo largo del mismo archivo. Ambos jugadores guardan sus paredes limitadas.",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Jugador 1 · •\nAvanzar de nuevo. Compare el paso adicional con el tiempo que un muro podría costar al oponente."
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Jugador 1 · •\nAvanzar de nuevo. Compare el paso adicional con el tiempo que un muro podría costar al oponente.",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "Jugador 2 · •\nEsta pieza llegará al borde opuesto. Ganará el jugador 2."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -768,7 +769,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "Atteindre le bord opposé d'abord. Les murs peuvent retarder un adversaire mais doivent laisser une route vers le but.",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "Joueur 1 · •\nDéplacez le pion vers l'avant un carré dans le fichier central.",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "Joueur 2 · •\nLe pion adverse avance le long du même fichier. Les deux joueurs sauvent leurs murs limités.",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Joueur 1 · •\nAvancez encore. Comparez l'étape supplémentaire avec le temps qu'un mur pourrait coûter à l'adversaire."
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Joueur 1 · •\nAvancez encore. Comparez l'étape supplémentaire avec le temps qu'un mur pourrait coûter à l'adversaire.",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "Joueur 2 · •\nCette pièce atteindra le bord opposé. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -866,7 +868,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "Erreiche zuerst den entgegengesetzten Rand. Wände können einen Gegner verzögern, müssen aber eine Route zum Ziel verlassen.",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "Spieler 1 · •\nVerschieben Sie den Bauer nach vorn ein Quadrat nach unten die zentrale Datei.",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "Spieler 2 · •\nDie gegnerische Bauer geht entlang der gleichen Datei. Beide Spieler speichern ihre begrenzten Wände.",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Spieler 1 · •\nWieder vorrücken. Vergleichen Sie den zusätzlichen Schritt mit der Zeit, die eine Wand den Gegner kosten könnte."
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Spieler 1 · •\nWieder vorrücken. Vergleichen Sie den zusätzlichen Schritt mit der Zeit, die eine Wand den Gegner kosten könnte.",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "Spieler 2 · •\nDiese Figur wird den gegenüberliegenden Rand erreichen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -964,7 +967,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "Alcance a borda oposta primeiro. As paredes podem atrasar um oponente, mas deve deixar uma rota para o gol.",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "Jogador 1 · •\nMova o peão para a frente um quadrado abaixo do arquivo central.",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "Jogador 2 · •\nO peão oposto avança ao longo do mesmo arquivo. Ambos os jogadores salvar as suas paredes limitadas.",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Jogador 1 · •\nAvance novamente. Compare o passo extra com o tempo que uma parede pode custar ao oponente."
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "Jogador 1 · •\nAvance novamente. Compare o passo extra com o tempo que uma parede pode custar ao oponente.",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "Jogador 2 · •\nEsta peça alcançará a borda oposta. O jogador 2 vencerá."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1062,7 +1066,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "先到对面边缘墙可以拖延对手,但必须离开通往目标的道路。",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "玩家 1 · •\n将当子向中央文件下移一个正方位。",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "玩家 2 · •\n反面的当铺沿同一文件前进两个球员都保留了有限的墙壁",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "玩家 1 · •\n再次前进。 比较额外的一步与墙壁可能使对手损失的时间 。"
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "玩家 1 · •\n再次前进。 比较额外的一步与墙壁可能使对手损失的时间 。",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "玩家 2 · •\n这枚棋子将抵达对边。 玩家2将获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -1160,7 +1165,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "पहले विपरीत किनारे पर पहुंचें। दीवारें एक विरोधी को देरी कर सकती हैं लेकिन लक्ष्य के लिए एक मार्ग छोड़ना चाहिए।",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "खिलाड़ी 1 · •\nपैनल को आगे एक वर्ग के नीचे केंद्रीय फ़ाइल में स्थानांतरित करें।",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "खिलाड़ी 2 · •\nविपरीत पाउंड एक ही फ़ाइल के साथ आगे बढ़ता है। दोनों खिलाड़ी अपनी सीमित दीवारों को बचाते हैं।",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "खिलाड़ी 1 · •\nफिर से आगे बढ़ें। अतिरिक्त कदम की तुलना करें जब एक दीवार विरोधी को खर्च कर सकती है।"
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "खिलाड़ी 1 · •\nफिर से आगे बढ़ें। अतिरिक्त कदम की तुलना करें जब एक दीवार विरोधी को खर्च कर सकती है।",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "खिलाड़ी 2 · •\nयह मोहरा सामने वाले किनारे पर पहुँच जाएगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -1258,7 +1264,8 @@
         "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.": "الوصول إلى الحافة المقابلة أولا. الجدران يمكن أن تؤخر الخصم ولكن يجب أن تترك الطريق إلى الهدف.",
         "Player 1 · •\nMove the pawn forward one square down the central file.": "اللاعب 1 · •\nحرّك البيدق إلى الأمام مربع واحد أسفل الملف المركزي.",
         "Player 2 · •\nThe opposing pawn advances along the same file. Both players save their limited walls.": "اللاعب 2 · •\nيتقدم البيدق المنافس على طول نفس الملف. كلا اللاعبين ينقذان جدرانهما المحدودة.",
-        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "اللاعب 1 · •\nتقدم مرة أخرى. قارن الخطوة الإضافية بالوقت الذي قد يكلف فيه الجدار الخصم."
+        "Player 1 · •\nAdvance again. Compare the extra step with the time a wall might cost the opponent.": "اللاعب 1 · •\nتقدم مرة أخرى. قارن الخطوة الإضافية بالوقت الذي قد يكلف فيه الجدار الخصم.",
+        "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win.": "اللاعب 2 · •\nستصل هذه القطعة إلى الحافة المقابلة. سيفوز اللاعب 2."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -1494,8 +1501,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal.",
-        "move": null
+        "text": "Reach the opposite edge first. Walls can delay an opponent but must leave a route to the goal."
       },
       {
         "text": "Player 1 · •\nMove the pawn forward one square down the central file.",
@@ -1520,6 +1526,84 @@
           "r": 6,
           "c": 4
         }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 2,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 5,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 3,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 4,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 5,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 3,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 6,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 2,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 7,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 1,
+          "c": 4
+        }
+      },
+      {
+        "move": {
+          "type": "pawn",
+          "r": 8,
+          "c": 4
+        },
+        "text": "Player 2 · •\nThis piece will reach the opposite edge. Player 2 will win."
       }
     ]
   }

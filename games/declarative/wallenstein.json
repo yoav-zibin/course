@@ -6223,7 +6223,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "نقاط من المقاطعات الخاضعة للرقابة والمباني والأغلبيات الإقليمية. اختر مكان نشر القوات وكيفية دفعها قبل حل الخطط.",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "اللاعب 1 · Lüneburg · انشر 5. دفع لنشر القوات في لونبورغ. تعزيز مقاطعة يساعد على حماية دخلها والمباني خلال الهجمات اللاحقة.",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "اللاعب 2 · Baden · انشر 5. اللاعب الثاني يقوي بادن بدلاً من ذلك. تأتي القوات من احتياطي محدود ، لذا قارن هذا التعزيز مع التوسع في مكان آخر.",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "اللاعب 3 · Hessen-Darmstadt · انشر 5. ابنِ قصرًا/كنيسة/مركز تجارة بـ3/2/1 نقود في موقع خالٍ، واحد من كل نوع للمقاطعة."
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "اللاعب 3 · Hessen-Darmstadt · انشر 5. ابنِ قصرًا/كنيسة/مركز تجارة بـ3/2/1 نقود في موقع خالٍ، واحد من كل نوع للمقاطعة.",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "حل الإجراء النهائي قبل تسجيل الشتاء الثاني. ستنتهي مقاطعات اللاعب 3 ومبانيه وأغلبياته إلى الأمام. اللاعب 3 سيفوز."
       },
       "client_strings": {
         "act": "نفّذ إجراءك المخطط",
@@ -6404,7 +6405,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "Ergebnis aus kontrollierten Landkreisen, Gebäuden und regionalen Mehrheiten. Wählen Sie, wo Truppen zu entsenden und wie Sie für sie zu bezahlen, bevor die Pläne zu lösen.",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "Spieler 1 · Lüneburg · 5 einsetzen. Zahlt euch für den Einsatz von Truppen nach Lüneburg. Die Verstärkung eines Landkreises hilft, seine Einnahmen und Gebäude bei späteren Angriffen zu schützen.",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "Spieler 2 · Baden · 5 einsetzen. Der zweite Spieler stärkt Baden statt. Truppen kommen aus einer begrenzten Reserve, so vergleichen Sie diese Verstärkung mit einer Erweiterung anderswo.",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Spieler 3 · Hessen-Darmstadt · 5 einsetzen. Baue Palast/Kirche/Handelsposten für 3/2/1 Taler auf freiem Platz, jeden Typ höchstens einmal je Grafschaft."
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Spieler 3 · Hessen-Darmstadt · 5 einsetzen. Baue Palast/Kirche/Handelsposten für 3/2/1 Taler auf freiem Platz, jeden Typ höchstens einmal je Grafschaft.",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "Lösen Sie die letzte Aktion vor dem zweiten Winter punkten. Spieler 3 s Grafschaften, Gebäude und Mehrheiten werden vor dem Ziel. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "act": "Geplante Aktion ausführen",
@@ -6585,7 +6587,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "Puntuación de condados controlados, edificios y mayorías regionales. Elija dónde desplegar tropas y cómo pagar por ellos antes de que los planes se resuelvan.",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "Jugador 1 · Lüneburg · desplegar 5. Pagar para desplegar tropas en Lüneburg. Reforzar un condado ayuda a proteger sus ingresos y edificios durante ataques posteriores.",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "Jugador 2 · Baden · desplegar 5. El segundo jugador fortalece Baden en su lugar. Tropas vienen de una reserva limitada, así que compare este refuerzo con una expansión en otro lugar.",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Jugador 3 · Hessen-Darmstadt · desplegar 5. Construye palacio/iglesia/mercado por 3/2/1 monedas en solar libre, máximo uno de cada tipo."
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Jugador 3 · Hessen-Darmstadt · desplegar 5. Construye palacio/iglesia/mercado por 3/2/1 monedas en solar libre, máximo uno de cada tipo.",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "Resolver la acción final antes de la segunda puntuación de invierno. Los condados, edificios y mayorías del jugador 3 terminarán por delante. Jugador 3 ganará."
       },
       "client_strings": {
         "act": "Resuelve tu acción planeada",
@@ -6766,7 +6769,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "Score des comtés, des bâtiments et des majorités régionales contrôlés. Choisissez où déployer des troupes et comment les payer avant que les plans ne se résolvent.",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "Joueur 1 · Lüneburg · déployer 5. Payer pour déployer des troupes à Lüneburg. Le renforcement d'un comté contribue à protéger ses revenus et ses bâtiments lors d'attaques ultérieures.",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "Joueur 2 · Baden · déployer 5. Le deuxième joueur renforce Baden à la place. Les troupes proviennent d'une réserve limitée, alors comparez ce renforcement avec une expansion ailleurs.",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Joueur 3 · Hessen-Darmstadt · déployer 5. Bâtissez palais/église/comptoir pour 3/2/1 pièces sur un site libre, un seul de chaque type par comté."
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Joueur 3 · Hessen-Darmstadt · déployer 5. Bâtissez palais/église/comptoir pour 3/2/1 pièces sur un site libre, un seul de chaque type par comté.",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "Résoudre l'action finale avant le deuxième score d'hiver. Le joueur 3 , les comtés, les bâtiments et les majorités finiront devant. Le joueur 3 gagnera."
       },
       "client_strings": {
         "act": "Résolvez votre action prévue",
@@ -6947,7 +6951,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "ऐसी जगहों पर जहाँ सैनिक तैनात करते हैं और उनके लिए योजना निर्धारित करने से पहले उन्हें भुगतान करना पड़ता है ।",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "खिलाड़ी 1 · Lüneburg · 5 तैनात. Logoneबर्ग में तैनात सैनिकों का भुगतान. एक राज्य की घोषणा करने से अपनी आमदनी और इमारतों की रक्षा होती है बाद में हमलों के दौरान.",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "खिलाड़ी 2 · Baden · 5 तैनात. दूसरे खिलाड़ी ने इसके बदले बुरे असर को और मज़बूत किया है ।",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "खिलाड़ी 3 · Hessen-Darmstadt · 5 तैनात. खाली स्थल पर 3/2/1 सिक्कों में महल/गिरजाघर/चौकी, हर प्रकार एक।"
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "खिलाड़ी 3 · Hessen-Darmstadt · 5 तैनात. खाली स्थल पर 3/2/1 सिक्कों में महल/गिरजाघर/चौकी, हर प्रकार एक।",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "द्वितीय सर्दियों के पहले आखिरी कार्यवाही को खत्म कीजिए ।"
       },
       "client_strings": {
         "act": "तय कार्रवाई पूरी करें",
@@ -7128,7 +7133,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "Pontuação de condados controlados, edifícios e majoridades regionais. Escolha onde enviar tropas e como pagar por eles antes dos planos resolver.",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "Jogador 1 · Lüneburg · mobilizar 5. Pagar para enviar tropas em Lüneburg. Reforçar um condado ajuda a proteger sua renda e edifícios durante ataques posteriores.",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "Jogador 2 · Baden · mobilizar 5. O segundo jogador fortalece Baden em vez disso. As tropas vêm de uma reserva limitada, então compare este reforço com uma expansão em outro lugar.",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Jogador 3 · Hessen-Darmstadt · mobilizar 5. Construa palácio/igreja/entreposto por 3/2/1 moedas num local livre, no máximo um de cada tipo."
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "Jogador 3 · Hessen-Darmstadt · mobilizar 5. Construa palácio/igreja/entreposto por 3/2/1 moedas num local livre, no máximo um de cada tipo.",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "Resolve a ação final antes do segundo inverno marcando. Jogador 3 , condados, edifícios e majoridades terminará à frente. Jogador 3 vai ganhar."
       },
       "client_strings": {
         "act": "Resolva a ação planejada",
@@ -7309,7 +7315,8 @@
         "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve.": "选择部署部队的地点,以及如何在计划解决前支付部队费用。",
         "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.": "玩家 1 · Lüneburg · 部署5军. 增援县有助于保护其收入和建筑物,",
         "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.": "玩家 2 · Baden · 部署5军. 第二个玩家反而加强巴登。部队来自有限的后备部队,因此将增援与其他地区的扩充作比较。",
-        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "玩家 3 · Hessen-Darmstadt · 部署5军. 在空建位花3/2/1钱建宫殿／教堂／商站，每郡每种至多一座。"
+        "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.": "玩家 3 · Hessen-Darmstadt · 部署5军. 在空建位花3/2/1钱建宫殿／教堂／商站，每郡每种至多一座。",
+        "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win.": "将在第二个冬季评分之前解决最后行动。 玩家三的县、 建筑物和多数将提前结束。 玩家三将获胜。"
       },
       "client_strings": {
         "act": "执行预定行动",
@@ -7743,22 +7750,498 @@
         "text": "Score from controlled counties, buildings and regional majorities. Choose where to deploy troops and how to pay for them before the plans resolve."
       },
       {
-        "text": "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks.",
+        "move": {
+          "action": 3
+        },
+        "text": "Player 1 · Lüneburg · deploy 5. Pay to deploy troops into Lüneburg. Reinforcing a county helps protect its income and buildings during later attacks."
+      },
+      {
+        "move": {
+          "action": 3
+        },
+        "text": "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere."
+      },
+      {
+        "move": {
+          "action": 3
+        },
+        "text": "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county."
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "plan": "FHPDOEhtqfv"
+        }
+      },
+      {
+        "move": {
+          "plan": "abdYGIctlUv"
+        }
+      },
+      {
+        "move": {
+          "plan": "kLeMrJZtKQv"
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
         "move": {
           "action": 3
         }
       },
       {
-        "text": "Player 2 · Baden · deploy 5. The second player strengthens Baden instead. Troops come from a limited reserve, so compare this reinforcement with an expansion elsewhere.",
+        "move": {
+          "action": 9
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 7
+        }
+      },
+      {
+        "move": {
+          "action": 11
+        }
+      },
+      {
+        "move": {
+          "action": 15
+        }
+      },
+      {
+        "move": {
+          "plan": "HFfDhEgpPOv"
+        }
+      },
+      {
+        "move": {
+          "plan": "bdITaGlrcYv"
+        }
+      },
+      {
+        "move": {
+          "plan": "LkKJXMQtZev"
+        }
+      },
+      {
         "move": {
           "action": 3
         }
       },
       {
-        "text": "Player 3 · Hessen-Darmstadt · deploy 5. Build a palace/church/trading post for 3/2/1 coins in a free site; at most one of each type per county.",
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
         "move": {
           "action": 3
         }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 7
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 8
+        }
+      },
+      {
+        "move": {
+          "plan": "PfFHqDuOEht"
+        }
+      },
+      {
+        "move": {
+          "plan": "dITYbuvGlet"
+        }
+      },
+      {
+        "move": {
+          "plan": "XakMKJZvQut"
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 12
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "plan": "AEHDOFhpGgt"
+        }
+      },
+      {
+        "move": {
+          "plan": "fTbYruUvIKt"
+        }
+      },
+      {
+        "move": {
+          "plan": "PJaMXQuvkZt"
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 11
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "plan": "fpEDAFvGhut"
+        }
+      },
+      {
+        "move": {
+          "plan": "UclYKbevdut"
+        }
+      },
+      {
+        "move": {
+          "plan": "TXMJZQaksut"
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 11
+        }
+      },
+      {
+        "move": {
+          "plan": "pfAHGDvwFut"
+        }
+      },
+      {
+        "move": {
+          "plan": "cUrYbKvweut"
+        }
+      },
+      {
+        "move": {
+          "plan": "QZsMauvTJXt"
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 20
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 23
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 11
+        },
+        "text": "Resolve the final action before the second winter scoring. Player 3’s counties, buildings and majorities will finish ahead. Player 3 will win."
       }
     ]
   }

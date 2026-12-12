@@ -4450,7 +4450,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "اللاعب 1 · ابقَ في Kitchen. ابق في المطبخ لتقديم اقتراح حول تلك الغرفة. يمكنك جمع المعلومات دون السفر إلى مكان آخر أولاً.",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "اللاعب 1 · Miss Scarlet. اقترح الآنسة سكارليت كمشتبه به. قد يستبعد الرد اللاحق إحدى البطاقات المسماة من الحل.",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "اللاعب 1 · Dagger. تتبع كل اقتراح: من لم يُظهر شيئًا يخبرك بقدر من أظهر.",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "اللاعب 2 · Ballroom. يرى الجميع الاقتراح ومن أظهر ورقة، لكنك وحدك ترى أي ورقة."
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "إنهاء الاتهام. المشتبه به والسلاح وغرفة تطابق البطاقات في المغلف. لاعب 2 سيفوز."
       },
       "client_strings": {
         "accuse_button": "تقديم اتهام",
@@ -4496,7 +4496,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "Spieler 1 · In Kitchen bleiben. Bleiben Sie in der Küche, um einen Vorschlag über diesen Raum zu machen. Sie können Informationen sammeln, ohne woanders zu reisen zuerst.",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "Spieler 1 · Miss Scarlet. Eine spätere Antwort kann eine der genannten Karten von der Lösung ausschließen.",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "Spieler 1 · Dagger. Verfolge jeden Vorschlag: Wer nichts zeigte, verrät so viel wie der, der zeigte.",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "Spieler 2 · Ballroom. Jeder sieht den Vorschlag und wer eine Karte gezeigt hat, aber nur du siehst, welche."
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "Beenden Sie die Anklage. Verdächtige, Waffe und Raum werden die Karten im Umschlag entsprechen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "accuse_button": "Anklage erheben",
@@ -4542,7 +4542,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "Jugador 1 · Quédate en Kitchen. Quédate en la cocina para hacer una sugerencia sobre esa habitación. Puedes recopilar información sin viajar a otro lugar primero.",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "Jugador 1 · Miss Scarlet. Sugiero a la Srta. Scarlet como sospechosa. Una respuesta posterior puede excluir una de las cartas nombradas de la solución.",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "Jugador 1 · Dagger. Sigue cada sugerencia: quién no mostró nada dice tanto como quién sí mostró.",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "Jugador 2 · Ballroom. Todos ven la sugerencia y quién mostró una carta, pero solo tú ves cuál."
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "Termina la acusación, el sospechoso, el arma y la habitación coincidirán con las cartas del sobre, el jugador 2 ganará."
       },
       "client_strings": {
         "accuse_button": "Hacer una acusación",
@@ -4588,7 +4588,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "Joueur 1 · Rester dans Kitchen. Restez dans la cuisine pour faire une suggestion sur cette pièce. Vous pouvez recueillir des informations sans voyager ailleurs d'abord.",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "Joueur 1 · Miss Scarlet. Suggérez à Mlle Scarlet comme suspecte. Une réponse ultérieure peut exclure une des cartes nommées de la solution.",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "Joueur 1 · Dagger. Suivez chaque suggestion : qui n'a rien montré en dit autant que qui a montré.",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "Joueur 2 · Ballroom. Tout le monde voit la suggestion et qui a montré une carte, mais vous seul voyez laquelle."
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "Finissez l'accusation. Le suspect, l'arme et la pièce seront les mêmes que les cartes dans l'enveloppe. Le joueur 2 va gagner."
       },
       "client_strings": {
         "accuse_button": "Faire une accusation",
@@ -4634,7 +4634,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "खिलाड़ी 1 · Kitchen में रहें. उस कमरे के बारे में सुझाव देने के लिए रसोई में रहिए ।",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "खिलाड़ी 1 · Miss Scarlet. कुछ लोग शायद कहें कि इस बारे में आपका क्या नज़रिया है ।",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "खिलाड़ी 1 · Dagger. हर सुझाव पर नज़र रखें: जिसने कुछ नहीं दिखाया, वह भी उतना ही बताता है जितना दिखाने वाला।",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "खिलाड़ी 2 · Ballroom. सुझाव और किसने कार्ड दिखाया, यह सभी देखते हैं, पर कार्ड कौन सा था यह केवल आप देखते हैं।"
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "आरोप पूरा करें. संदिग्ध हथियार, और कमरे में कार्ड जोड़ देगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "accuse_button": "आरोप लगाएँ",
@@ -4680,7 +4680,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "Jogador 1 · Ficar em Kitchen. Fique na cozinha para fazer uma sugestão sobre aquele quarto. Você pode reunir informações sem viajar em outro lugar primeiro.",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "Jogador 1 · Miss Scarlet. Sugira a Miss Scarlet como a suspeita. Uma resposta posterior pode excluir um dos cartões nomeados da solução.",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "Jogador 1 · Dagger. Acompanhe cada sugestão: quem não mostrou nada revela tanto quanto quem mostrou.",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "Jogador 2 · Ballroom. Todos veem a sugestão e quem mostrou uma carta, mas só você vê qual."
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "O suspeito, a arma e o quarto vão combinar com as cartas do envelope."
       },
       "client_strings": {
         "accuse_button": "Fazer uma acusação",
@@ -4726,7 +4726,7 @@
         "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.": "玩家 1 · 留在Kitchen. 留在厨房里,就那个房间提出建议。你可以收集信息,而不必先到别处去。",
         "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.": "玩家 1 · Miss Scarlet. 稍后的答复可以排除其中一张名牌。",
         "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.": "玩家 1 · Dagger. 跟踪每一次提议：谁什么都没出示，和谁出示了一样说明问题。",
-        "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.": "玩家 2 · Ballroom. 所有人都能看到提议内容以及谁出示了牌，但只有你能看到出示的是哪张。"
+        "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win.": "嫌犯 武器和房间都和信封里的牌吻合"
       },
       "client_strings": {
         "accuse_button": "发起指控",
@@ -4878,28 +4878,303 @@
         "text": "One suspect, one weapon and one room card are hidden in the envelope; the other 18 cards are dealt out."
       },
       {
-        "text": "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first.",
+        "move": {
+          "move_to": 0
+        },
+        "text": "Player 1 · Stay in Kitchen. Stay in the kitchen to make a suggestion about that room. You can gather information without traveling elsewhere first."
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution."
+      },
+      {
+        "move": {
+          "pick": 1
+        },
+        "text": "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did."
+      },
+      {
+        "move": {
+          "move_to": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 4
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
         "move": {
           "move_to": 0
         }
       },
       {
-        "text": "Player 1 · Miss Scarlet. Suggest Miss Scarlet as the suspect. A later reply may exclude one of the named cards from the solution.",
         "move": {
-          "pick": 0
+          "pick": 2
         }
       },
       {
-        "text": "Player 1 · Dagger. Track every suggestion: who showed nothing is as telling as who did.",
+        "move": {
+          "pick": 4
+        }
+      },
+      {
+        "move": {
+          "move_to": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
         "move": {
           "pick": 1
         }
       },
       {
-        "text": "Player 2 · Ballroom. Everyone sees the suggestion and who showed a card, but only you see which card.",
         "move": {
-          "move_to": 1
+          "move_to": 0
         }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "move_to": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 0
+        }
+      },
+      {
+        "move": {
+          "skip": true
+        }
+      },
+      {
+        "move": {
+          "move_to": 4
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 5
+        }
+      },
+      {
+        "move": {
+          "move_to": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 4
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 3
+        }
+      },
+      {
+        "move": {
+          "move_to": 0
+        }
+      },
+      {
+        "move": {
+          "skip": true
+        }
+      },
+      {
+        "move": {
+          "move_to": 4
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 5
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "move_to": 7
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 5
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 7
+        }
+      },
+      {
+        "move": {
+          "pick": 5
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 6
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "move_to": 7
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "accuse_start": true
+        }
+      },
+      {
+        "move": {
+          "pick": 2
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 7
+        },
+        "text": "Finish the accusation. The suspect, weapon and room will match the cards in the envelope. Player 2 will win."
       }
     ]
   }

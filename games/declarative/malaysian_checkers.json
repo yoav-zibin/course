@@ -5023,7 +5023,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "اللاعب 1 · قطعة من الجانب الفاتح في c3 → انتقل إلى d4\nتقدم من c3 إلى d4 للحصول على مساحة.",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "اللاعب 2 · قطعة من الجانب الداكن في b6 → انتقل إلى a5\nيخطو الخصم من b6 إلى a5 ، ويحرك المدقق نحو المعركة.",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "اللاعب 1 · قطعة من الجانب الفاتح في d4 → انتقل إلى c5\nتقدم من d4 إلى c5. تقع هذه الساحة الآن بين مدقق العدو وساحة الهبوط الفارغة.",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "اللاعب 2 · قطعة من الجانب الداكن في d6 → اقفز إلى b4\nيقفز الخصم فوق c5 إلى b4 ويأخذ المدقق المكشوف. تحقق من مساحات الهبوط قبل التقدم."
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · ملك من الجانب الداكن في e5 → اقفز إلى h8\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5068,7 +5068,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "Spieler 1 · Stein der Seite Hell auf c3 → Nach d4 ziehen\nVorrücken von c3 auf d4, um Platz zu gewinnen.",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "Spieler 2 · Stein der Seite Dunkel auf b6 → Nach a5 ziehen\nDer Gegner tritt von b6 auf a5 und bewegt einen Dame in Richtung Kampf.",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "Spieler 1 · Stein der Seite Hell auf d4 → Nach c5 ziehen\nVon d4 nach c5 vorrücken.Dieses Quadrat liegt jetzt zwischen einem feindlichen Checker und einem leeren Landeplatz.",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "Spieler 2 · Stein der Seite Dunkel auf d6 → Nach b4 springen\nDer Gegner springt über c5 bis b4 und nimmt den ausgesetzten Checker. Landeplätze vor dem Vorrücken überprüfen."
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Dame der Seite Dunkel auf e5 → Nach h8 springen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5113,7 +5113,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "Jugador 1 · Ficha del bando Claras en c3 → Mover a d4\nAvance de c3 a d4 para ganar espacio.",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "Jugador 2 · Ficha del bando Oscuras en b6 → Mover a a5\nEl oponente camina de b6 a a5, moviendo una contrabajista hacia la pelea.",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "Jugador 1 · Ficha del bando Claras en d4 → Mover a c5\nAvance de d4 a c5. Ese cuadrado ahora se encuentra entre un a cuadros enemigos y un cuadrado vacío de aterrizaje.",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "Jugador 2 · Ficha del bando Oscuras en d6 → Saltar a b4\nEl oponente salta sobre c5 a b4 y toma la marca expuesta. Compruebe los espacios de aterrizaje antes de avanzar."
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Dama del bando Oscuras en e5 → Saltar a h8\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5158,7 +5158,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "Joueur 1 · Pion du camp Clairs en c3 → Déplacer en d4\nAvance de c3 à d4 pour gagner de l'espace.",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "Joueur 2 · Pion du camp Foncés en b6 → Déplacer en a5\nL'adversaire passe de b6 à a5, en déplaçant un checker vers le combat.",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "Joueur 1 · Pion du camp Clairs en d4 → Déplacer en c5\nAvance de d4 à c5. Ce carré se trouve maintenant entre un checker ennemi et un carré d'atterrissage vide.",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "Joueur 2 · Pion du camp Foncés en d6 → Sauter sur b4\nL'adversaire saute sur c5 à b4 et prend le checker exposé. Vérifiez les espaces d'atterrissage avant de progresser."
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Dame du camp Foncés en e5 → Sauter sur h8\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5203,7 +5203,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "खिलाड़ी 1 · c3 पर हल्का पक्ष गोटी → d4 पर चलें\nC3 से D4 तक आगे बढ़ें और अंतरिक्ष प्राप्त करें।",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "खिलाड़ी 2 · b6 पर गहरा पक्ष गोटी → a5 पर चलें\nविरोधी कदम बी 6 से ए 5 तक, एक चेकर को लड़ाई की ओर स्थानांतरित करते हैं।",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "खिलाड़ी 1 · d4 पर हल्का पक्ष गोटी → c5 पर चलें\nD4 से C5 तक आगे बढ़ें। यह वर्ग अब एक दुश्मन चेकर और एक खाली लैंडिंग वर्ग के बीच स्थित है।",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "खिलाड़ी 2 · d6 पर गहरा पक्ष गोटी → b4 पर कूदें\nविरोधी c5 से b4 पर कूदता है और जो चेकर को ले जाता है। आगे बढ़ने से पहले लैंडिंग स्पेस की जांच करें।"
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · e5 पर गहरा पक्ष राजा → h8 पर कूदें\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5248,7 +5248,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "Jogador 1 · Peça do lado Claras em c3 → Mover para d4\nAvançar de c3 para d4 para ganhar espaço.",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "Jogador 2 · Peça do lado Escuras em b6 → Mover para a5\nO oponente passa de b6 para a5, movendo um verificador para a luta.",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "Jogador 1 · Peça do lado Claras em d4 → Mover para c5\nAvance de d4 para c5. Esse quadrado agora está entre um verificador inimigo e um quadrado vazio de aterragem.",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "Jogador 2 · Peça do lado Escuras em d6 → Saltar para b4\nO oponente salta sobre o c5 para o b4 e leva o verificador exposto. Verifique os espaços de aterragem antes de avançar."
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Dama do lado Escuras em e5 → Saltar para h8\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5293,7 +5293,7 @@
         "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.": "玩家 1 · 浅色方方棋子，位于c3 → 移到 d4\n从C3到D4 前进到获得空间",
         "Player 2 · Dark checker on b6 → Move to a5\nThe opponent steps from b6 to a5, moving a checker toward the fight.": "玩家 2 · 深色方方棋子，位于b6 → 移到 a5\n对手从B6步向A5步,移动一个棋子向战斗。",
         "Player 1 · Light checker on d4 → Move to c5\nAdvance from d4 to c5. That square now lies between an enemy checker and an empty landing square.": "玩家 1 · 浅色方方棋子，位于d4 → 移到 c5\n从d4到c5的预发款。那块广场现在位于敌军检查师和空降落广场之间",
-        "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.": "玩家 2 · 深色方方棋子，位于d6 → 跳到 b4\n对手跳过 C5 到 b4 , 并取下 暴露 检查器 。 在前进前先检查着陆空间 。"
+        "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 深色方方王棋，位于e5 → 跳到 h8\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5331,8 +5331,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture or block the opposing army, and reach the far rank to crown a king.",
-        "move": null
+        "text": "Capture or block the opposing army, and reach the far rank to crown a king."
       },
       {
         "text": "Player 1 · Light checker on c3 → Move to d4\nAdvance from c3 to d4 to gain space.",
@@ -5362,13 +5361,719 @@
         }
       },
       {
-        "text": "Player 2 · Dark checker on d6 → Jump to b4\nThe opponent jumps over c5 to b4 and takes the exposed checker. Check landing spaces before advancing.",
         "move": {
           "path": [
             19,
             33
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            35,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            58
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            60,
+            51
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            51,
+            42
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            35,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            62,
+            53
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            8
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            53,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            40,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            7
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            7,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            39,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            28
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            28,
+            7
+          ]
+        },
+        "text": "Player 2 · Dark king on e5 → Jump to h8\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

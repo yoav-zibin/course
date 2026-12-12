@@ -1416,7 +1416,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "اربح الحيل مع البطاقات القيمة فيها. لا توجد دعوى رابحة في هذه الصفقة.",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "قيادة الآس من القلوب. يحدد الدعوى وفرصة قوية لجمع الخدعة.",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "اللاعب التالي يتبع مع ملك القلوب. نقاطها الآن على المحك جنبا إلى جنب مع الآس.",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "يتبع جاك القلوب أيضا. حتى بطاقة أقل يمكن أن تزيد من قيمة الخدعة للفائز في نهاية المطاف."
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "يتبع جاك القلوب أيضا. حتى بطاقة أقل يمكن أن تزيد من قيمة الخدعة للفائز في نهاية المطاف.",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "العب 9♣. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P3. النتيجة النهائية: 23 – 0 – 37 – 0."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1447,7 +1448,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "Gewinnen Sie Tricks mit wertvollen Karten in ihnen. Es gibt keine Trumpffarbe in diesem Deal.",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "Führen Sie das Herz-Ass. Es stellt den Anzug und ist eine starke Chance, den Trick zu sammeln.",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "Der nächste Spieler folgt mit dem König der Herzen. Seine Punkte stehen jetzt auf dem Spiel zusammen mit dem Ass.",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "Auch der Herz-Buben folgt. Selbst eine niedrigere Karte kann den Wert des Stiches für den späteren Gewinner erhöhen."
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "Auch der Herz-Buben folgt. Selbst eine niedrigere Karte kann den Wert des Stiches für den späteren Gewinner erhöhen.",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "9♣ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P3. Endstand: 23 – 0 – 37 – 0."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1478,7 +1480,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "Ganar trucos con valiosas cartas en ellos. No hay ningún juego de triunfo en este trato.",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "Lidera el as de corazones. Se pone el traje y es una gran oportunidad de recoger el truco.",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "El siguiente jugador sigue con el rey de corazones. Sus puntos están ahora en juego junto con el as.",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "La jota de corazones también sigue. Incluso una carta inferior puede aumentar el valor del truco para el ganador final."
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "La jota de corazones también sigue. Incluso una carta inferior puede aumentar el valor del truco para el ganador final.",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "Jugar 9♣. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P3. Marcador final: 23 – 0 – 37 – 0."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1509,7 +1512,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "Gagnez des tours avec des cartes précieuses en elles. Il n'y a pas de combinaison de prime dans ce marché.",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "Menez l'as des cœurs. Il établit le costume et est une forte chance de recueillir l'as.",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "Le prochain joueur suit avec le roi des cœurs. Ses points sont maintenant en jeu avec l'as.",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "Même une carte inférieure peut augmenter la valeur de l'astuce pour le gagnant éventuel."
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "Même une carte inférieure peut augmenter la valeur de l'astuce pour le gagnant éventuel.",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "Jouer 9♣. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P3. Score final : 23 – 0 – 37 – 0."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1540,7 +1544,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "इस सौदा में कोई अटूट सूट नहीं है.",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "लाल पान का इक्का ले लो. यह सूट सेट करता है और एक मजबूत मौका है चाल इकट्ठा करने के लिए.",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "अगला खिलाड़ी दिल के राजा के साथ - साथ चलता है ।",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "एक कम कार्ड भी सफल होने की चाल को बढ़ा सकता है ।"
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "एक कम कार्ड भी सफल होने की चाल को बढ़ा सकता है ।",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "9♣ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P3 जीतेंगे। अंतिम स्कोर 23 – 0 – 37 – 0 होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1571,7 +1576,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "Ganhar truques com cartas valiosas neles. Não há nenhum trunfo neste negócio.",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "Liderar o ás de corações. Ele define o terno e é uma forte chance de recolher o truque.",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "O próximo jogador segue com o rei de corações. Os seus pontos estão agora em jogo junto com o ás.",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "O valete de corações também segue. Até uma carta inferior pode aumentar o valor do truque para o vencedor eventual."
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "O valete de corações também segue. Até uma carta inferior pode aumentar o valor do truque para o vencedor eventual.",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "Jogar 9♣. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P3. Placar final: 23 – 0 – 37 – 0."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1602,7 +1608,8 @@
         "Win tricks with valuable cards in them. There is no trump suit in this deal.": "赢的把戏有价值 交易中没有超能力",
         "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.": "领导红桃 A。 它设置了套装, 是一个收集诡计的绝好机会。",
         "The next player follows with the king of hearts. Its points are now at stake along with the ace.": "下一个玩家跟随红桃王。 其点数与王牌一起处于危险之中。",
-        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "红桃 J 也跟着来。 即使低卡也能提高最终获胜者的技巧价值。"
+        "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.": "红桃 J 也跟着来。 即使低卡也能提高最终获胜者的技巧价值。",
+        "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0.": "打出 9♣. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P3 获胜。 最终比分为 23 – 0 – 37 – 0。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1631,22 +1638,168 @@
         "text": "Win tricks with valuable cards in them. There is no trump suit in this deal."
       },
       {
-        "text": "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick.",
         "move": {
           "card": 38
-        }
+        },
+        "text": "Lead the ace of hearts. It sets the suit and is a strong chance to collect the trick."
       },
       {
-        "text": "The next player follows with the king of hearts. Its points are now at stake along with the ace.",
         "move": {
           "card": 37
+        },
+        "text": "The next player follows with the king of hearts. Its points are now at stake along with the ace."
+      },
+      {
+        "move": {
+          "card": 35
+        },
+        "text": "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner."
+      },
+      {
+        "move": {
+          "card": 34
         }
       },
       {
-        "text": "The jack of hearts follows too. Even a lower card can increase the value of the trick for the eventual winner.",
         "move": {
-          "card": 35
+          "card": 36
         }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        },
+        "text": "Play 9♣. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 23 – 0 – 37 – 0."
       }
     ]
   }

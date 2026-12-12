@@ -3688,7 +3688,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "ضع دبوسًا أقرب ما يمكن إلى موضع الذيل الخفي. يحصل كل لاعب على فرصتين.",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "اللاعب 1 · 11\nاختر بقعة مفتوحة للدبوس الأول. الهدف لا يزال مخفيا.",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "اللاعب 2 · 6\nيغطي الخصم جزءًا مختلفًا من اللوحة مع دبوسه الأول.",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "اللاعب 1 · 12\nضع دبوسًا ثانيًا لتغطية إمكانية أخرى. يتم تحديد أقرب دبوس عند الكشف عن الهدف."
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "اللاعب 1 · 12\nضع دبوسًا ثانيًا لتغطية إمكانية أخرى. يتم تحديد أقرب دبوس عند الكشف عن الهدف.",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "اللاعب 2 · 16\nسيحسم الكشف الأخير نتيجة الجولة. سيفوز اللاعب 2."
       },
       "client_strings": {
         "donkey_title": "الحمار: ضع دبوسًا",
@@ -3727,7 +3728,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Setzen Sie einen Pin so nah wie möglich an die versteckte Schwanzposition. Jeder Spieler bekommt zwei Chancen.",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Spieler 1 · 11\nWählen Sie einen offenen Platz für den ersten Pin. Das Ziel ist noch versteckt.",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Spieler 2 · 6\nDer Gegner deckt einen anderen Teil des Brettes mit seinem ersten Stift ab.",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Spieler 1 · 12\nLegen Sie einen zweiten Pin, um eine andere Möglichkeit zu decken. Der nächste Pin wird entschieden, wenn das Ziel enthüllt wird."
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Spieler 1 · 12\nLegen Sie einen zweiten Pin, um eine andere Möglichkeit zu decken. Der nächste Pin wird entschieden, wenn das Ziel enthüllt wird.",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "Spieler 2 · 16\nDas letzte Aufdecken wird die Runde entscheiden. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "donkey_title": "Esel: setze eine Nadel",
@@ -3766,7 +3768,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Ponga un pin lo más cerca posible de la posición oculta de la cola. Cada jugador tiene dos oportunidades.",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Jugador 1 · 11\nElija un lugar abierto para el primer pin. El objetivo sigue oculto.",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Jugador 2 · 6\nEl oponente cubre una parte diferente del tablero con su primer pin.",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Jugador 1 · 12\nColoca un segundo pin para cubrir otra posibilidad. El pin más cercano se decide cuando se revela el objetivo."
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Jugador 1 · 12\nColoca un segundo pin para cubrir otra posibilidad. El pin más cercano se decide cuando se revela el objetivo.",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "Jugador 2 · 16\nLa última revelación decidirá la ronda. Ganará el jugador 2."
       },
       "client_strings": {
         "donkey_title": "Burro: coloca una chincheta",
@@ -3805,7 +3808,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Mettez une épingle aussi près que possible de la position cachée de la queue. Chaque joueur a deux chances.",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Joueur 1 · 11\nChoisissez un endroit ouvert pour la première broche. La cible est encore cachée.",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Joueur 2 · 6\nL'adversaire couvre une partie différente du plateau avec leur première épingle.",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Joueur 1 · 12\nPlacez une deuxième broche pour couvrir une autre possibilité. La broche la plus proche est déterminée lorsque la cible est révélée."
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Joueur 1 · 12\nPlacez une deuxième broche pour couvrir une autre possibilité. La broche la plus proche est déterminée lorsque la cible est révélée.",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "Joueur 2 · 16\nLa dernière révélation décidera de la manche. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "donkey_title": "Âne : placez une épingle",
@@ -3844,7 +3848,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "एक पिन को छिपे हुए कंधे की स्थिति के जितना संभव हो उतना करीब रखें। प्रत्येक खिलाड़ी को दो मौके मिलते हैं।",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "खिलाड़ी 1 · 11\nपहले पिन के लिए एक खुला स्थान चुनें। लक्ष्य अभी भी छिपा हुआ है।",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "खिलाड़ी 2 · 6\nविरोधी अपने पहले पिन के साथ बोर्ड का एक अलग हिस्सा कवर करता है।",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "खिलाड़ी 1 · 12\nएक और संभावना को कवर करने के लिए दूसरा पिन रखें। निकटतम पिन तय किया जाता है जब लक्ष्य प्रकट होता है।"
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "खिलाड़ी 1 · 12\nएक और संभावना को कवर करने के लिए दूसरा पिन रखें। निकटतम पिन तय किया जाता है जब लक्ष्य प्रकट होता है।",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "खिलाड़ी 2 · 16\nआखिरी खुलासे से इस दौर का फैसला होगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "donkey_title": "गधा: एक पिन लगाएँ",
@@ -3883,7 +3888,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Coloque um pino o mais perto possível da posição de cauda escondida. Cada jogador tem duas chances.",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Jogador 1 · 11\nEscolha um local aberto para o primeiro pin. O alvo ainda está escondido.",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Jogador 2 · 6\nO oponente cobre uma parte diferente do quadro com seu primeiro pin.",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Jogador 1 · 12\nColoque um segundo pino para cobrir outra possibilidade. O pino mais próximo é decidido quando o alvo é revelado."
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Jogador 1 · 12\nColoque um segundo pino para cobrir outra possibilidade. O pino mais próximo é decidido quando o alvo é revelado.",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "Jogador 2 · 16\nA última revelação decidirá a rodada. O jogador 2 vencerá."
       },
       "client_strings": {
         "donkey_title": "Burro: coloque um alfinete",
@@ -3922,7 +3928,8 @@
         "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "尽可能靠近隐藏的尾部位置每个球员都有两次机会",
         "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "玩家 1 · 11\n为第一个针选择一个打开的位置。目标仍然隐藏着 。",
         "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "玩家 2 · 6\n对手用第一个针头 覆盖板的另一部分",
-        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "玩家 1 · 12\n设置第二个针以覆盖其他可能性。当目标被暴露时,将决定最近的针。"
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "玩家 1 · 12\n设置第二个针以覆盖其他可能性。当目标被暴露时,将决定最近的针。",
+        "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win.": "玩家 2 · 16\n最后一次揭晓将决定这一轮的结果。 玩家2将获胜。"
       },
       "client_strings": {
         "donkey_title": "驴子：插一枚图钉",
@@ -3953,8 +3960,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Put a pin as close as possible to the hidden tail position. Each player gets two chances.",
-        "move": null
+        "text": "Put a pin as close as possible to the hidden tail position. Each player gets two chances."
       },
       {
         "text": "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.",
@@ -3973,6 +3979,12 @@
         "move": {
           "cell": 11
         }
+      },
+      {
+        "move": {
+          "cell": 15
+        },
+        "text": "Player 2 · 16\nThe final reveal will settle the round. Player 2 will win."
       }
     ]
   }

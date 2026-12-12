@@ -1459,7 +1459,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Jugador 1 · Jugar 10♦. Lidera el diez de diamantes. Los socios comparten trucos, así que mira tanto el juego de tu pareja como el traje de triunfo.",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Jugador 2 · Jugar 6♦. Sigue los diamantes con una carta baja para conservar cartas más fuertes para un truco posterior.",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Jugador 3 · Jugar A♦. Gana el triunfo más alto o la carta más alta del palo inicial si no hay triunfo.",
-        "Player 4 · Play J♦. The winner leads the next trick.": "Jugador 4 · Jugar J♦. El ganador inicia la siguiente baza."
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "Juega el cinco de diamantes en el último truco. La asociación ganadora terminará siete trucos a seis. Jugadores 2 y 4 ganarán juntos."
       },
       "client_strings": {
         "title": "Whist",
@@ -1485,7 +1485,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Joueur 1 · Jouer 10♦. Dirigez les dix diamants. Les partenaires partagent des astuces, alors regardez à la fois votre partenaire jouer et le costume de croupion.",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Joueur 2 · Jouer 6♦. Suivez les diamants avec une carte basse pour préserver les cartes plus fortes pour un tour ultérieur.",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Joueur 3 · Jouer A♦. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée.",
-        "Player 4 · Play J♦. The winner leads the next trick.": "Joueur 4 · Jouer J♦. Le gagnant mène la levée suivante."
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "Jouez le cinq de diamants sur le dernier tour. Le partenariat gagnant finira sept tours à six. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "title": "Whist",
@@ -1511,7 +1511,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Spieler 1 · 10♦ spielen. Führen Sie die zehn Diamanten. Partner teilen Tricks, so beobachten Sie sowohl Ihre Partner spielen und den Trumpf Anzug.",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Spieler 2 · 6♦ spielen. Folgen Sie Diamanten mit einer niedrigen Karte, um stärkere Karten für einen späteren Stich zu erhalten.",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Spieler 3 · A♦ spielen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe.",
-        "Player 4 · Play J♦. The winner leads the next trick.": "Spieler 4 · J♦ spielen. Der Gewinner spielt den nächsten Stich aus."
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "Spielen Sie die fünf Diamanten auf dem letzten Stich. Die Gewinnerpartnerschaft wird sieben Stiche zu sechs beenden. Spieler 2 und 4 gewinnen zusammen."
       },
       "client_strings": {
         "title": "Whist",
@@ -1537,7 +1537,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Jogador 1 · Jogar 10♦. Leve o dez de diamantes. Parceiros compartilham truques, então veja o seu parceiro jogar e o fato de triunfo.",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Jogador 2 · Jogar 6♦. Siga diamantes com uma carta baixa para preservar cartas mais fortes para um truque posterior.",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Jogador 3 · Jogar A♦. O maior trunfo vence, ou a maior carta do naipe inicial se não houver trunfo.",
-        "Player 4 · Play J♦. The winner leads the next trick.": "Jogador 4 · Jogar J♦. Quem vence inicia a próxima vaza."
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "Jogue o cinco de diamantes no último truque. A parceria vencedora vai terminar sete truques para seis. Jogadores 2 e 4 vai ganhar juntos."
       },
       "client_strings": {
         "title": "Whist",
@@ -1563,7 +1563,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "玩家 1 · 打出 10♦. 领导钻石十大。 合伙人分享技巧,所以看好合伙人的戏和王牌。",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "玩家 2 · 打出 6♦. 跟着低卡钻石 保留更强的牌 以后再耍花招",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "玩家 3 · 打出 A♦. 有主牌时最大主牌获胜，否则首出花色中最大牌获胜。",
-        "Player 4 · Play J♦. The winner leads the next trick.": "玩家 4 · 打出 J♦. 赢家领出下一墩。"
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "将钻石的五块玩到最后。 胜者合作者将完成七块戏法。 玩家 2块和4块将一起赢。"
       },
       "client_strings": {
         "title": "惠斯特",
@@ -1589,7 +1589,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "खिलाड़ी 1 · 10♦ खेलें. साथ ही, अपने साथी के खेलों और दूसरे लोगों के साथ मिलकर काम कीजिए ।",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "खिलाड़ी 2 · 6♦ खेलें. एक बाद में चाल के लिए मजबूत कार्ड को सुरक्षित रखने के लिए ईंटों की नक़ल करें.",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "खिलाड़ी 3 · A♦ खेलें. सबसे बड़ा तुरुप जीतता है; तुरुप न होने पर शुरू हुए सूट का सबसे बड़ा पत्ता जीतता है।",
-        "Player 4 · Play J♦. The winner leads the next trick.": "खिलाड़ी 4 · J♦ खेलें. विजेता अगली चाल शुरू करता है।"
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "अंतिम चाल पर ईंट का पांच खेलें. जीतने वाले साझेदारी छह से खत्म हो जाएगा. खिलाड़ी 2 और 4 एक साथ जीते."
       },
       "client_strings": {
         "title": "व्हिस्ट",
@@ -1615,7 +1615,7 @@
         "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "اللاعب 1 · العب 10♦. قيادة عشرة من الماس. شركاء حصة الحيل, حتى مشاهدة كل من اللعب شريك حياتك وبدلة رابحة.",
         "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "اللاعب 2 · العب 6♦. اتبع الماس مع بطاقة منخفضة للحفاظ على بطاقات أقوى لخدعة في وقت لاحق.",
         "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "اللاعب 3 · العب A♦. تفوز أعلى ورقة حكم، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم.",
-        "Player 4 · Play J♦. The winner leads the next trick.": "اللاعب 4 · العب J♦. يبدأ الفائز اللمة التالية."
+        "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together.": "العب خمسة من الماس على الخدعة الأخيرة. سوف الشراكة الفائزة إنهاء سبع الحيل إلى ستة. اللاعبين 2 و 4 سوف يفوز معا."
       },
       "client_strings": {
         "title": "ويست",
@@ -1638,28 +1638,268 @@
         "text": "After thirteen tricks, the partnership with more tricks wins this single hand."
       },
       {
-        "text": "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.",
         "move": {
           "card": "10D"
-        }
+        },
+        "text": "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit."
       },
       {
-        "text": "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.",
         "move": {
           "card": "6D"
-        }
+        },
+        "text": "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick."
       },
       {
-        "text": "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.",
         "move": {
           "card": "14D"
-        }
+        },
+        "text": "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played."
       },
       {
-        "text": "Player 4 · Play J♦. The winner leads the next trick.",
         "move": {
           "card": "11D"
         }
+      },
+      {
+        "move": {
+          "card": "14H"
+        }
+      },
+      {
+        "move": {
+          "card": "11H"
+        }
+      },
+      {
+        "move": {
+          "card": "12C"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "13H"
+        }
+      },
+      {
+        "move": {
+          "card": "12H"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "11C"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "12S"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "12D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "13C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "11S"
+        }
+      },
+      {
+        "move": {
+          "card": "14S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "13D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "14C"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "13S"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        },
+        "text": "Play the five of diamonds on the last trick. The winning partnership will finish seven tricks to six. Players 2 and 4 will win together."
       }
     ]
   }

@@ -1865,7 +1865,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "الانتهاء من الهدايا الأكثر قيمة عندما يتم فتح آخر هدية ملفوفة.",
         "Open the first gift. Its value is now known, but another player can steal it.": "افتح الهدية الأولى. قيمتها معروفة الآن ، لكن لاعبًا آخر يمكنه سرقتها.",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "سرقة الهدية بدلا من المخاطرة مجهول واحد. لاعب نازحين يحصل الآن على الخيار التالي.",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "افتح هدية مختلفة ، حيث لا يمكنك أخذ نفس الهدية مباشرة إلى الخلف. هذا يضع قيمة ثانية معروفة في اللعب."
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "افتح هدية مختلفة ، حيث لا يمكنك أخذ نفس الهدية مباشرة إلى الخلف. هذا يضع قيمة ثانية معروفة في اللعب.",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "هدية مغلفة 8 · افتح. عند فتح الهدايا الثماني، يفوز صاحب أعلى مجموع للقيم. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "تبادل هدايا الفيل الأبيض",
@@ -1903,7 +1904,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "Beenden Sie mit den wertvollsten Geschenken, wenn das letzte verpackte Geschenk geöffnet wird.",
         "Open the first gift. Its value is now known, but another player can steal it.": "Öffnen Sie das erste Geschenk. Sein Wert ist jetzt bekannt, aber ein anderer Spieler kann es stehlen.",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Das offenbarte Geschenk stehlen statt ein unbekanntes zu riskieren. Der verdrängte Spieler bekommt jetzt die nächste Wahl.",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Öffnen Sie ein anderes Geschenk, da Sie nicht das gleiche Geschenk direkt zurück nehmen können. Dies setzt einen zweiten bekannten Wert ins Spiel."
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Öffnen Sie ein anderes Geschenk, da Sie nicht das gleiche Geschenk direkt zurück nehmen können. Dies setzt einen zweiten bekannten Wert ins Spiel.",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "Verpacktes Geschenk 8 · Öffnen. Sind alle acht offen, gewinnt der höchste Gesamtwert. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Wichteln",
@@ -1941,7 +1943,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "Termina con los regalos más valiosos cuando se abra el último regalo envuelto.",
         "Open the first gift. Its value is now known, but another player can steal it.": "Abre el primer regalo. Ahora se conoce su valor, pero otro jugador puede robarlo.",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Robar el regalo revelado en lugar de arriesgarse a uno desconocido. El jugador desplazado ahora obtiene la siguiente opción.",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Abrir un regalo diferente, ya que no se puede tomar el mismo regalo directamente de vuelta. Esto pone un segundo valor conocido en juego."
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Abrir un regalo diferente, ya que no se puede tomar el mismo regalo directamente de vuelta. Esto pone un segundo valor conocido en juego.",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "Regalo envuelto 8 · Abrir. Al abrir los ocho, gana el mayor valor total. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Intercambio de regalos del elefante blanco",
@@ -1979,7 +1982,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "Terminer avec les cadeaux les plus précieux lorsque le dernier cadeau emballé est ouvert.",
         "Open the first gift. Its value is now known, but another player can steal it.": "Ouvrez le premier cadeau. Sa valeur est maintenant connue, mais un autre joueur peut le voler.",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Voler le cadeau révélé plutôt que de risquer un inconnu. Le joueur déplacé obtient maintenant le prochain choix.",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Ouvrez un autre cadeau, car vous ne pouvez pas reprendre le même cadeau directement en arrière. Cela met une deuxième valeur connue en jeu."
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Ouvrez un autre cadeau, car vous ne pouvez pas reprendre le même cadeau directement en arrière. Cela met une deuxième valeur connue en jeu.",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "Cadeau emballé 8 · Ouvrir. Après huit ouvertures, le total le plus élevé gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Échange de cadeaux éléphant blanc",
@@ -2017,7 +2021,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "जब आखिरी मोती खोला जाता है तो सबसे अनमोल उपहार के साथ समाप्त होता है.",
         "Open the first gift. Its value is now known, but another player can steal it.": "पहला उपहार खोलें. इसका मूल्य अब ज्ञात है, लेकिन एक और खिलाड़ी इसे चुरा सकता है.",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "एक अज्ञात खतरा के बजाय प्रकट उपहार को स्लेचित करें.",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "एक अलग उपहार खोलें, क्योंकि आप एक ही उपहार को सही रूप से नहीं ले सकते ।"
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "एक अलग उपहार खोलें, क्योंकि आप एक ही उपहार को सही रूप से नहीं ले सकते ।",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "लिपटा उपहार 8 · खोलें. आठों उपहार खुलने पर सबसे अधिक कुल मूल्य वाला जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "व्हाइट एलिफेंट उपहार विनिमय",
@@ -2055,7 +2060,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "Termine com os presentes mais valiosos quando o último presente embrulhado é aberto.",
         "Open the first gift. Its value is now known, but another player can steal it.": "Abra o primeiro presente. O seu valor é agora conhecido, mas outro jogador pode roubá-lo.",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Roubar o presente revelado em vez de arriscar um desconhecido. O jogador deslocado agora recebe a próxima escolha.",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Abra um presente diferente, uma vez que você não pode aceitar o mesmo presente diretamente de volta. Isso coloca um segundo valor conhecido em jogo."
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Abra um presente diferente, uma vez que você não pode aceitar o mesmo presente diretamente de volta. Isso coloca um segundo valor conhecido em jogo.",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "Presente embrulhado 8 · Abrir. Quando os oito estiverem abertos, vence o maior valor total. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Troca de presentes do elefante branco",
@@ -2093,7 +2099,8 @@
         "Finish with the most valuable gifts when the last wrapped gift is opened.": "完成最珍贵的礼物 当最后的包裹礼物打开。",
         "Open the first gift. Its value is now known, but another player can steal it.": "打开第一件礼物,现在它的价值已经众所周知,但另一个玩家可以偷它。",
         "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "偷那些被透露的礼物 而不是冒一个未知的冒险",
-        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "打开不同的礼物, 因为您不能直接拿回同样的礼物。 这样可以让第二个已知的价值发挥作用 。"
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "打开不同的礼物, 因为您不能直接拿回同样的礼物。 这样可以让第二个已知的价值发挥作用 。",
+        "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win.": "未拆礼物 8 · 拆开. 八份礼物全部打开后，总价值最高者获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "白象礼物交换",
@@ -2129,22 +2136,98 @@
         "text": "Finish with the most valuable gifts when the last wrapped gift is opened."
       },
       {
-        "text": "Open the first gift. Its value is now known, but another player can steal it.",
         "move": {
           "gift": 0
+        },
+        "text": "Open the first gift. Its value is now known, but another player can steal it."
+      },
+      {
+        "move": {
+          "gift": 0
+        },
+        "text": "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice."
+      },
+      {
+        "move": {
+          "gift": 1
+        },
+        "text": "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play."
+      },
+      {
+        "move": {
+          "gift": 2
         }
       },
       {
-        "text": "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.",
         "move": {
-          "gift": 0
+          "gift": 4
         }
       },
       {
-        "text": "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.",
         "move": {
           "gift": 1
         }
+      },
+      {
+        "move": {
+          "gift": 2
+        }
+      },
+      {
+        "move": {
+          "gift": 5
+        }
+      },
+      {
+        "move": {
+          "gift": 1
+        }
+      },
+      {
+        "move": {
+          "gift": 2
+        }
+      },
+      {
+        "move": {
+          "gift": 0
+        }
+      },
+      {
+        "move": {
+          "gift": 4
+        }
+      },
+      {
+        "move": {
+          "gift": 6
+        }
+      },
+      {
+        "move": {
+          "gift": 4
+        }
+      },
+      {
+        "move": {
+          "gift": 6
+        }
+      },
+      {
+        "move": {
+          "gift": 3
+        }
+      },
+      {
+        "move": {
+          "gift": 5
+        }
+      },
+      {
+        "move": {
+          "gift": 7
+        },
+        "text": "Wrapped gift 8 · Open. After all eight gifts are open, the highest total value wins. This move will give P1 the win."
       }
     ]
   }

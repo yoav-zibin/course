@@ -3224,7 +3224,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Apunta a una banda de puntuación en lugar de cada truco. Demasiados trucos no pueden ganar nada.",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Jugador 2 · Jugar 2 de Campanas\nDirige las dos campanas. Un bajo plomo puede ayudar a mantener tu cuenta de trucos bajo control.",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Jugador 1 · Jugar 4 de Campanas\nEl cuatro de campanas sigue el juego y vence a los dos.",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Jugador 1 · Jugar 1 de Lunas\nLidera la de las lunas. Su poder especial puede afectar a quién conduce después incluso si el truco se pierde."
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Jugador 1 · Jugar 1 de Lunas\nLidera la de las lunas. Su poder especial puede afectar a quién conduce después incluso si el truco se pierde.",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "Jugador 1 · Jugar 9 de Lunas\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 8 / 21, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "current_trick_one": "Baza actual: {first}",
@@ -3317,7 +3318,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Visez un groupe de marquer plutôt que chaque tour. Trop de tours ne peuvent rien gagner.",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Joueur 2 · Jouer 2 de Cloches\nDirigez les deux cloches. Une faible avance peut aider à garder votre compte de tour sous contrôle.",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Joueur 1 · Jouer 4 de Cloches\nLes quatre cloches suivent la combinaison et battent les deux.",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Joueur 1 · Jouer 1 de Lunes\nDirigez celle des lunes. Sa puissance spéciale peut affecter qui mène ensuite même si le tour est perdu."
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Joueur 1 · Jouer 1 de Lunes\nDirigez celle des lunes. Sa puissance spéciale peut affecter qui mène ensuite même si le tour est perdu.",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "Joueur 1 · Jouer 9 de Lunes\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 8 / 21, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "current_trick_one": "Pli actuel : {first}",
@@ -3410,7 +3412,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Ziel für eine Scoring-Band anstatt jeden Trick. Zu viele Tricks können nichts verdienen.",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Spieler 2 · Glocken 2 spielen\nFühre die Glocken zwei. Ein geringer Bleigehalt kann helfen, Ihren Trick unter Kontrolle zu halten.",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Spieler 1 · Glocken 4 spielen\nDie Glocken vier folgen dem Anzug und schlagen die beiden.",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Spieler 1 · Monde 1 spielen\nFühren Sie den Mond. Seine besondere Kraft kann beeinflussen, wer als nächstes führt, auch wenn der Trick verloren geht."
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Spieler 1 · Monde 1 spielen\nFühren Sie den Mond. Seine besondere Kraft kann beeinflussen, wer als nächstes führt, auch wenn der Trick verloren geht.",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "Spieler 1 · Monde 9 spielen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 8 / 21 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "current_trick_one": "Aktueller Stich: {first}",
@@ -3503,7 +3506,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Apontar para uma banda de pontuação em vez de cada truque. Muitos truques não podem ganhar nada.",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Jogador 2 · Jogar 2 de Sinos\nLeva os dois sinos. Um chumbo baixo pode ajudar a manter a contagem de truques sob controle.",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Jogador 1 · Jogar 4 de Sinos\nO quatro de sinos segue o mesmo e bate os dois.",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Jogador 1 · Jogar 1 de Luas\nDirija a lua. Seu poder especial pode afetar quem lidera depois, mesmo que o truque esteja perdido."
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Jogador 1 · Jogar 1 de Luas\nDirija a lua. Seu poder especial pode afetar quem lidera depois, mesmo que o truque esteja perdido.",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "Jogador 1 · Jogar 9 de Luas\nIsso decidirá a última vaza da distribuição. Os placares finais serão 8 / 21, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "current_trick_one": "Vaza atual: {first}",
@@ -3596,7 +3600,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "瞄准一个得分乐队 而不是每个把戏太多的把戏赚不到什么",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "玩家 2 · 打出 铃铛2\n领头两钟。低铅能帮助控制你的计数",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "玩家 1 · 打出 铃铛4\n4个钟跟着西装 击败了2个钟",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "玩家 1 · 打出 月亮1\n领导月亮之一。它的特殊力量 影响谁 领导下一个即使失去了诡计。"
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "玩家 1 · 打出 月亮1\n领导月亮之一。它的特殊力量 影响谁 领导下一个即使失去了诡计。",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "玩家 1 · 打出 月亮9\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为8 / 21。 玩家2将获胜。"
       },
       "client_strings": {
         "current_trick_one": "当前墩：{first}",
@@ -3689,7 +3694,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "किसी भी ट्रिक्स के बजाय एक स्कोर बैंड के लिए आभारी। बहुत सारे ट्रिक्स कुछ भी नहीं कमा सकते हैं।",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "खिलाड़ी 2 · घंटियाँ का 2 खेलें\nदो ब्लेडों को ले लो। एक कम लीड आपके ट्रिक्स गिनती को नियंत्रित करने में मदद कर सकता है।",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "खिलाड़ी 1 · घंटियाँ का 4 खेलें\nचार गेंदबाजों के पास आते हैं और दोनों को हिट करते हैं।",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "खिलाड़ी 1 · चाँद का 1 खेलें\nचंद्रमा में से एक का नेतृत्व करें। इसकी विशेष शक्ति प्रभावित कर सकती है कि अगले कौन नेतृत्व करता है, भले ही चाल खो जाए।"
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "खिलाड़ी 1 · चाँद का 1 खेलें\nचंद्रमा में से एक का नेतृत्व करें। इसकी विशेष शक्ति प्रभावित कर सकती है कि अगले कौन नेतृत्व करता है, भले ही चाल खो जाए।",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "खिलाड़ी 1 · चाँद का 9 खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 8 / 21 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "current_trick_one": "मौजूदा चाल: {first}",
@@ -3782,7 +3788,8 @@
         "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "تهدف إلى تسجيل الفرقة بدلا من كل خدعة. الكثير من الحيل لا يمكن أن تكسب شيئا.",
         "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "اللاعب 2 · العب أجراس 2\nقدّم الأجراس. يمكن أن يساعد انخفاض الرصاص في الحفاظ على عدد الخدعة تحت السيطرة.",
         "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "اللاعب 1 · العب أجراس 4\nأربعة أجراس يتبع حذوها ويدق اثنين.",
-        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "اللاعب 1 · العب أقمار 1\nقد تقود القمر. قوتها الخاصة يمكن أن تؤثر على من يقود التالي حتى لو فقدت الحيلة."
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "اللاعب 1 · العب أقمار 1\nقد تقود القمر. قوتها الخاصة يمكن أن تؤثر على من يقود التالي حتى لو فقدت الحيلة.",
+        "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win.": "اللاعب 1 · العب أقمار 9\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 8 / 21 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "current_trick_one": "الأكلة الحالية: {first}",
@@ -4033,8 +4040,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.",
-        "move": null
+        "text": "Aim for a scoring band rather than every trick. Too many tricks can earn nothing."
       },
       {
         "text": "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.",
@@ -4053,6 +4059,412 @@
         "move": {
           "card": "1M"
         }
+      },
+      {
+        "move": {
+          "card": "3M"
+        }
+      },
+      {
+        "move": {
+          "fox_swap": "5M"
+        }
+      },
+      {
+        "move": {
+          "card": "1K"
+        }
+      },
+      {
+        "move": {
+          "card": "4K"
+        }
+      },
+      {
+        "move": {
+          "card": "2K"
+        }
+      },
+      {
+        "move": {
+          "card": "6K"
+        }
+      },
+      {
+        "move": {
+          "card": "3B"
+        }
+      },
+      {
+        "move": {
+          "fox_swap": null
+        }
+      },
+      {
+        "move": {
+          "card": "6B"
+        }
+      },
+      {
+        "move": {
+          "card": "8B"
+        }
+      },
+      {
+        "move": {
+          "card": "10B"
+        }
+      },
+      {
+        "move": {
+          "card": "7K"
+        }
+      },
+      {
+        "move": {
+          "card": "8K"
+        }
+      },
+      {
+        "move": {
+          "card": "9K"
+        }
+      },
+      {
+        "move": {
+          "card": "11K"
+        }
+      },
+      {
+        "move": {
+          "card": "10K"
+        }
+      },
+      {
+        "move": {
+          "card": "7M"
+        }
+      },
+      {
+        "move": {
+          "card": "11B"
+        }
+      },
+      {
+        "move": {
+          "card": "2M"
+        }
+      },
+      {
+        "move": {
+          "card": "4M"
+        }
+      },
+      {
+        "move": {
+          "card": "8M"
+        }
+      },
+      {
+        "move": {
+          "card": "10M"
+        }
+      },
+      {
+        "move": {
+          "card": "6M"
+        }
+      },
+      {
+        "move": {
+          "card": "11M"
+        }
+      },
+      {
+        "move": {
+          "card": "9M"
+        }
+      },
+      {
+        "move": {
+          "card": "1M"
+        }
+      },
+      {
+        "move": {
+          "card": "3M"
+        }
+      },
+      {
+        "move": {
+          "fox_swap": "5M"
+        }
+      },
+      {
+        "move": {
+          "card": "1K"
+        }
+      },
+      {
+        "move": {
+          "card": "4K"
+        }
+      },
+      {
+        "move": {
+          "card": "2K"
+        }
+      },
+      {
+        "move": {
+          "card": "6K"
+        }
+      },
+      {
+        "move": {
+          "card": "2B"
+        }
+      },
+      {
+        "move": {
+          "card": "4B"
+        }
+      },
+      {
+        "move": {
+          "card": "6B"
+        }
+      },
+      {
+        "move": {
+          "card": "10B"
+        }
+      },
+      {
+        "move": {
+          "card": "3B"
+        }
+      },
+      {
+        "move": {
+          "fox_swap": null
+        }
+      },
+      {
+        "move": {
+          "card": "8B"
+        }
+      },
+      {
+        "move": {
+          "card": "8K"
+        }
+      },
+      {
+        "move": {
+          "card": "11K"
+        }
+      },
+      {
+        "move": {
+          "card": "7K"
+        }
+      },
+      {
+        "move": {
+          "card": "9K"
+        }
+      },
+      {
+        "move": {
+          "card": "10K"
+        }
+      },
+      {
+        "move": {
+          "card": "7M"
+        }
+      },
+      {
+        "move": {
+          "card": "11B"
+        }
+      },
+      {
+        "move": {
+          "card": "2M"
+        }
+      },
+      {
+        "move": {
+          "card": "4M"
+        }
+      },
+      {
+        "move": {
+          "card": "8M"
+        }
+      },
+      {
+        "move": {
+          "card": "10M"
+        }
+      },
+      {
+        "move": {
+          "card": "6M"
+        }
+      },
+      {
+        "move": {
+          "card": "11M"
+        }
+      },
+      {
+        "move": {
+          "card": "9M"
+        }
+      },
+      {
+        "move": {
+          "card": "2B"
+        }
+      },
+      {
+        "move": {
+          "card": "4B"
+        }
+      },
+      {
+        "move": {
+          "card": "1M"
+        }
+      },
+      {
+        "move": {
+          "card": "3M"
+        }
+      },
+      {
+        "move": {
+          "fox_swap": "5M"
+        }
+      },
+      {
+        "move": {
+          "card": "1K"
+        }
+      },
+      {
+        "move": {
+          "card": "4K"
+        }
+      },
+      {
+        "move": {
+          "card": "2K"
+        }
+      },
+      {
+        "move": {
+          "card": "6K"
+        }
+      },
+      {
+        "move": {
+          "card": "3B"
+        }
+      },
+      {
+        "move": {
+          "fox_swap": null
+        }
+      },
+      {
+        "move": {
+          "card": "6B"
+        }
+      },
+      {
+        "move": {
+          "card": "8B"
+        }
+      },
+      {
+        "move": {
+          "card": "10B"
+        }
+      },
+      {
+        "move": {
+          "card": "7K"
+        }
+      },
+      {
+        "move": {
+          "card": "8K"
+        }
+      },
+      {
+        "move": {
+          "card": "9K"
+        }
+      },
+      {
+        "move": {
+          "card": "11K"
+        }
+      },
+      {
+        "move": {
+          "card": "10K"
+        }
+      },
+      {
+        "move": {
+          "card": "7M"
+        }
+      },
+      {
+        "move": {
+          "card": "11B"
+        }
+      },
+      {
+        "move": {
+          "card": "2M"
+        }
+      },
+      {
+        "move": {
+          "card": "4M"
+        }
+      },
+      {
+        "move": {
+          "card": "8M"
+        }
+      },
+      {
+        "move": {
+          "card": "10M"
+        }
+      },
+      {
+        "move": {
+          "card": "6M"
+        }
+      },
+      {
+        "move": {
+          "card": "11M"
+        }
+      },
+      {
+        "move": {
+          "card": "9M"
+        },
+        "text": "Player 1 · Play 9 of Moons\nThis will settle the last trick of the deal. The final scores will be 8 / 21 in seat order. Player 2 will win."
       }
     ]
   }

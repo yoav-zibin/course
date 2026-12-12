@@ -4357,7 +4357,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Jugador 2 · Elegir 8♦ → Elegir 7♦ → Elegir 8♣ → Cambiar 3\nCambiar tres cartas bajas por una oportunidad en rangos más altos o triunfos.",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Jugador 1 · Elegir A♠ → Elegir 9♦ → Cambiar 2\nEl oponente cambia dos, manteniendo el resto de la mano intacta.",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Jugador 2 · Jugar 10♦\nLidera el diez de diamantes para poner el traje. Con sólo dos jugadores activos la respuesta resolverá este truco.",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Jugador 1 · Jugar Q♦\nLa reina de diamantes sigue. En este ranking los diez le gana a la reina y gana el truco."
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "Jugador 1 · Jugar Q♣\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 8 / 7, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "current_trick_one": "Baza actual: {first}",
@@ -4462,7 +4462,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Joueur 2 · Choisir 8♦ → Choisir 7♦ → Choisir 8♣ → Échanger 3\nÉchangez trois cartes basses pour une chance à des grades supérieurs ou des truffes.",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Joueur 1 · Choisir A♠ → Choisir 9♦ → Échanger 2\nL'adversaire en échange deux, en maintenant le reste de la main intact.",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Joueur 2 · Jouer 10♦\nMenez les dix diamants pour mettre le costume. Avec seulement deux joueurs actifs, la réponse réglera ce tour.",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Joueur 1 · Jouer Q♦\nLa reine des diamants suit. Dans ce classement les dix bat la reine et gagne le tour."
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "Joueur 1 · Jouer Q♣\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 8 / 7, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "current_trick_one": "Pli en cours : {first}",
@@ -4567,7 +4567,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Spieler 2 · 8♦ auswählen → 7♦ auswählen → 8♣ auswählen → 3 tauschen\nTausche drei Karten für eine Chance auf höhere Ränge oder Trumpf.",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Spieler 1 · A♠ auswählen → 9♦ auswählen → 2 tauschen\nDer Gegner tauscht zwei aus, wobei der Rest der Hand intakt bleibt.",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Spieler 2 · 10♦ spielen\nFühren Sie die zehn Diamanten, um den Anzug. Mit nur zwei aktiven Spielern die Antwort wird diesen Trick zu regeln.",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Spieler 1 · Q♦ spielen\nDie Königin der Diamanten folgt. In dieser Rangliste schlagen die zehn die Königin und gewinnt den Trick."
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "Spieler 1 · Q♣ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 8 / 7 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "current_trick_one": "Aktueller Stich: {first}",
@@ -4672,7 +4672,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Jogador 2 · Selecionar 8♦ → Selecionar 7♦ → Selecionar 8♣ → Trocar 3\nTroque três cartas baixas por uma chance de mais altas ou trunfos.",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Jogador 1 · Selecionar A♠ → Selecionar 9♦ → Trocar 2\nO oponente troca dois, mantendo o resto da mão intacta.",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Jogador 2 · Jogar 10♦\nLeve o dez de diamantes para definir o fato. Com apenas dois jogadores ativos a resposta vai resolver este truque.",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Jogador 1 · Jogar Q♦\nA rainha de diamantes segue. Neste ranking os dez bate a rainha e ganha o truque."
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "Jogador 1 · Jogar Q♣\nIsso decidirá a última vaza da distribuição. Os placares finais serão 8 / 7, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "current_trick_one": "Vaza atual: {first}",
@@ -4777,7 +4777,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "玩家 2 · 选择 8♦ → 选择 7♦ → 选择 8♣ → 换牌 3\n交换三张低卡 换上高阶或王牌的机会",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "玩家 1 · 选择 A♠ → 选择 9♦ → 换牌 2\n对手交换了两个 保持手部其余部分完整",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "玩家 2 · 打出 10♦\n引导钻石的十位来设置诉讼。 只有两个活跃的玩家, 回答会解决这个难题。",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "玩家 1 · 打出 Q♦\n钻石王后跟着这十人胜过皇后 赢得了戏法"
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "玩家 1 · 打出 Q♣\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为8 / 7。 玩家1将获胜。"
       },
       "client_strings": {
         "current_trick_one": "当前墩：{first}",
@@ -4882,7 +4882,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "खिलाड़ी 2 · 8♦ चुनें → 7♦ चुनें → 8♣ चुनें → 3 बदलें\nतीन कम कार्डों को उच्च रैंकों या ट्रिप्स पर एक मौका के लिए बदलें।",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "खिलाड़ी 1 · A♠ चुनें → 9♦ चुनें → 2 बदलें\nविरोधी दो का आदान-प्रदान करता है, बाकी हाथ अस्थिर रखता है।",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "खिलाड़ी 2 · 10♦ खेलें\nदस डायमंडों को पहनने के लिए ले लो। केवल दो सक्रिय खिलाड़ियों के साथ, जवाब इस चाल को ठीक करेगा।",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "खिलाड़ी 1 · Q♦ खेलें\nडायमंड की रानी का अनुसरण इस रैंकिंग में, दस लोग रानी को मारते हैं और चाल जीतते हैं।"
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "खिलाड़ी 1 · Q♣ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 8 / 7 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "current_trick_one": "वर्तमान चाल: {first}",
@@ -4987,7 +4987,7 @@
         "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "اللاعب 2 · اختر 8♦ → اختر 7♦ → اختر 8♣ → بدّل 3\nتبادل ثلاث بطاقات منخفضة للحصول على فرصة في الرتب العليا أو ينسخ.",
         "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "اللاعب 1 · اختر A♠ → اختر 9♦ → بدّل 2\nيتبادل الخصم اثنين ، مع الحفاظ على بقية اليد سليمة.",
         "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "اللاعب 2 · العب 10♦\nقيادة عشرة من الماس لضبط الدعوى. مع اثنين فقط من اللاعبين النشطين الرد سوف تسوية هذه الخدعة.",
-        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "اللاعب 1 · العب Q♦\nملكة الماس يتبع. في هذا الترتيب يدق عشرة الملكة ويفوز خدعة."
+        "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win.": "اللاعب 1 · العب Q♣\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 8 / 7 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "current_trick_one": "الأكلة الحالية: {first}",
@@ -5234,8 +5234,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.",
-        "move": null
+        "text": "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once."
       },
       {
         "text": "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.",
@@ -5263,10 +5262,184 @@
         }
       },
       {
-        "text": "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.",
         "move": {
           "card": "QD"
         }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "discards": [
+            "8D",
+            "7D",
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "discards": [
+            "AS",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "discards": [
+            "8D",
+            "7D",
+            "8C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "discards": [
+            "AS",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        },
+        "text": "Player 1 · Play Q♣\nThis will settle the last trick of the deal. The final scores will be 8 / 7 in seat order. Player 1 will win."
       }
     ]
   }

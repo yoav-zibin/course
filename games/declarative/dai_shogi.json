@@ -7956,7 +7956,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "القبض على الملك المنافس أو ترك الخصم غير قادر على التحرك. القطع المختلفة لها طرق مختلفة عبر هذا المجلس الكبير.",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "المحرك الرأسي يصل على طول ملف مفتوح ويأخذ قطعة العدو. يمكن أن تصل الحركة الطويلة إلى ما وراء الرتب الأمامية.",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "يسترد البيدق في ساحة الهبوط. لا يزال من الممكن أن يترك التقاط بعيد المدى مهاجمه عرضة لرد قصير المدى.",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "الغراب يفتح خط ثان من الهجوم. قارن ملفه المفتوح مع القطع التي يمكن أن تجيب في النهاية البعيدة."
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "الغراب يفتح خط ثان من الهجوم. قارن ملفه المفتوح مع القطع التي يمكن أن تجيب في النهاية البعيدة.",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "اختر GB في b14 → انتقل إلى b15. وإن مرّت 40 نصف حركة دون فائز، تعادلت المباراة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -7996,7 +7997,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Erobern Sie den gegnerischen König oder lassen Sie den Gegner nicht bewegen können. Die verschiedenen Stücke haben verschiedene Routen über dieses große Brett.",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "Der vertikale Beweger reicht entlang einer offenen Datei und nimmt ein feindliches Stück. Lange Bewegung kann weit über die vorderen Ränge hinausreichen.",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Ein Bauer rekapituliert auf diesem Landeplatz. Eine Langstrecken-Erfassung kann seinen Angreifer immer noch einer Kurzstrecken-Antwort ausgesetzt lassen.",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Ein Hahn öffnet eine zweite Angriffslinie. Vergleichen Sie seine offene Datei mit den Stücken, die am Ende der Antwort stehen könnten."
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Ein Hahn öffnet eine zweite Angriffslinie. Vergleichen Sie seine offene Datei mit den Stücken, die am Ende der Antwort stehen könnten.",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "GB auf b14 wählen → Nach b15 ziehen. Vergehen 40 Halbzüge ohne Sieger, ist die Partie unentschieden. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -8036,7 +8038,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Capturar al rey contrario o dejar al oponente incapaz de moverse. Las diferentes piezas tienen diferentes rutas a través de este gran tablero.",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "El movimiento vertical alcanza a lo largo de un archivo abierto y toma una pieza enemiga. El movimiento largo puede llegar más allá de las filas delanteras.",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Una captura de largo alcance puede dejar a su atacante expuesto a una respuesta de corto alcance.",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Una torre abre una segunda línea de ataque. Compare su archivo abierto con las piezas que podrían responder en el extremo más lejano."
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Una torre abre una segunda línea de ataque. Compare su archivo abierto con las piezas que podrían responder en el extremo más lejano.",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "Elige GB en b14 → Mover a b15. Si pasan 40 pliegos sin ganador, la partida es tablas. La partida terminará en empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -8076,7 +8079,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Capturer le roi adverse ou laisser l'adversaire incapable de bouger. Les différents morceaux ont des itinéraires différents à travers cette grande carte.",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "Le mouvement vertical atteint le long d'un fichier ouvert et prend une pièce ennemie. Le long mouvement peut atteindre bien au-delà des rangs avant.",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Une capture à longue portée peut encore laisser son attaquant exposé à une réponse à courte portée.",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Un rook ouvre une deuxième ligne d'attaque. Comparez son fichier ouvert avec les pièces qui pourraient répondre à l'extrémité."
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Un rook ouvre une deuxième ligne d'attaque. Comparez son fichier ouvert avec les pièces qui pourraient répondre à l'extrémité.",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "Choisir GB sur b14 → Déplacer en b15. Si 40 plis passent sans vainqueur, la partie est nulle. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -8116,7 +8120,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "विरोधी राजा का मुकाबला कीजिए या विरोधी को जाने में असमर्थ रहने दें ।",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "खड़ी चाल एक खुले फ़ाइल के साथ आती है और एक दुश्मनी टुकड़े ले जाता है. लंबा चाल सामने की वर्ग के पार तक पहुँच सकती है.",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "एक पैदल फिर से उस तली वर्ग पर . एक लंबी दूरी से दूरी पकड़ अब भी एक छोटे से दूरी जवाब के लिए अपने हमले को छोड़ सकते हैं.",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "एक हाथी हमले की दूसरी रेखा खोल देता है ।"
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "एक हाथी हमले की दूसरी रेखा खोल देता है ।",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "b14 पर GB चुनें → b15 पर चलें. यदि 40 अर्ध-चालों में कोई विजेता न हो, तो खेल ड्रॉ होता है। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -8156,7 +8161,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Capture o rei oposto ou deixe o oponente incapaz de se mover. As diferentes peças têm rotas diferentes através deste grande tabuleiro.",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "O movimento vertical alcança ao longo de um arquivo aberto e leva uma peça inimiga. O movimento longo pode alcançar bem além das fileiras da frente.",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Um peão recupera a praça de aterragem, uma captura de longo alcance pode ainda deixar o atacante exposto a uma resposta de curto alcance.",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Uma torre abre uma segunda linha de ataque. Compare seu arquivo aberto com as peças que poderiam responder no extremo mais distante."
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Uma torre abre uma segunda linha de ataque. Compare seu arquivo aberto com as peças que poderiam responder no extremo mais distante.",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "Escolher GB em b14 → Mover para b15. Se 40 lances passarem sem vencedor, o jogo é empate. A partida terminará empatada."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -8196,7 +8202,8 @@
         "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "不同的碎片在大盘上有着不同的路径。",
         "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "垂直移动器沿着一个打开的文件, 并取取一个敌人的碎片。 长移动可以到达远超过前线。",
         "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "远程捕捉仍然可以让攻击者暴露在短距离回应中",
-        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "rook 打开第二线攻击。 比较它的打开文件与可以在远端回答的碎片 。"
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "rook 打开第二线攻击。 比较它的打开文件与可以在远端回答的碎片 。",
+        "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw.": "选择 b14 的 GB → 移到 b15. 若 40 个半回合无人获胜，则平局。 对局将以平局结束。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -8233,31 +8240,328 @@
         "text": "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board."
       },
       {
-        "text": "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.",
         "move": {
           "from": 165,
           "to": 45,
           "piece": null,
           "promote": false
-        }
+        },
+        "text": "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks."
       },
       {
-        "text": "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.",
         "move": {
           "from": 30,
           "to": 45,
           "piece": null,
           "promote": false
-        }
+        },
+        "text": "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply."
       },
       {
-        "text": "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.",
         "move": {
           "from": 167,
           "to": 47,
           "piece": null,
           "promote": false
+        },
+        "text": "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end."
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 47,
+          "piece": null,
+          "promote": false
         }
+      },
+      {
+        "move": {
+          "from": 168,
+          "to": 56,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 56,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 176,
+          "to": 48,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 48,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 177,
+          "to": 57,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 57,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 179,
+          "to": 59,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 59,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 166,
+          "to": 151,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 15,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 151,
+          "to": 136,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 30,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 136,
+          "to": 121,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 17,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 121,
+          "to": 106,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 27,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 106,
+          "to": 91,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 42,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 76,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 29,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 61,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 61,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 169,
+          "to": 154,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 30,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 154,
+          "to": 139,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 1,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 139,
+          "to": 124,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 124,
+          "to": 109,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 1,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 109,
+          "to": 94,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 79,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 79,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 170,
+          "to": 154,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 1,
+          "piece": null,
+          "promote": false
+        },
+        "text": "Select GB on b14 → Move to b15. If 40 plies pass with no winner, the game is drawn. The game will end in a draw."
       }
     ]
   }

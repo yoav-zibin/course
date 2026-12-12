@@ -10003,9 +10003,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "تقدموا بالدببة لفتح مساحة للرخ خلفها",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "الأسود يدفع مربعين من البيدق للحصول على الأرض. كلا الجانبين لا يزال لديهم كل أنواع القطع الخاصة بهم.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "الأبيض السلف بي-الثعبان لدعم queenside. التقاط قطري يغطي الآن a4.",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "الأسود السلف على a4، ووضع بيدقها في متناول بيدق b3.",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "الأبيض يلتقط على a4. إزالة بيدق واحد يساعد ، ولكن الأسود لا يزال لديه الآخرين من نفس النوع.",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "الغراب الأسود يستعيد أسفل فتح ملف. التحركات البيدق في وقت سابق هي ما أعطاها خط واضح."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "خذ الوزير على g1 بالرخ من h1. إنه آخر وزير للأسود، لذا سيحسم الأخذ المباراة لصالح الأبيض."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -10060,9 +10058,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Vorrücken Sie die a-pawn Raum für den Hahn dahinter zu öffnen.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Schwarz schiebt seine a-pawn zwei Quadrate, um Boden zu gewinnen. Beide Seiten haben immer noch alle ihre Stücktypen.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Weiß rückt die B-Pawn zur Unterstützung der Queenside. Seine Diagonale Erfassung umfasst jetzt a4.",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Schwarz rückt auf a4, indem er seine Spielfigur in die Reichweite des b3 Spielfigur.",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Weiß fängt auf a4. Entfernen eines Bauers hilft, aber Schwarz hat noch andere der gleichen Art.",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "Blacks Schacht rekapituliert die offene a-Datei. Die früheren Spielfiguren bewegten sich, was ihm eine klare Linie gab."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Schlage mit dem Turm von h1 die Dame auf g1. Sie ist die letzte schwarze Dame, deshalb gewinnt Weiß mit diesem Schlag."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -10117,9 +10113,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Avanzar el bostezo para abrir espacio para la torre detrás de él.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "El negro empuja su bosteza dos cuadrados para ganar terreno. Ambos lados todavía tienen todos sus tipos de piezas.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Blanco avanza el b-pawn para apoyar a la reina. Su captura diagonal ahora cubre a4.",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Black avanza hacia a4, poniendo su peón al alcance del peón b3.",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Capturas blancas en un4. Quitar un peón ayuda, pero Negro todavía tiene otros del mismo tipo.",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "Los primeros movimientos de peón fueron lo que le dio una línea clara."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Captura la dama de g1 con la torre de h1. Es la última dama negra, así que la captura dará la victoria a las blancas."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -10174,9 +10168,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Avancez le pion pour ouvrir l'espace pour le rook derrière.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Black pousse son a-pawn deux carrés pour gagner du terrain. Les deux côtés ont encore tous leurs types de pièces.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "White avance le b-pion pour soutenir le côté queen. Sa capture diagonale couvre maintenant a4.",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Le noir avance sur a4, plaçant son pion à la portée du pion b3.",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Captures blanches sur a4. Enlever un pion aide, mais Black a encore d'autres du même type.",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "Les coups de pion plus tôt ont donné une ligne claire."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Prenez la dame en g1 avec la tour de h1. C’est la dernière dame noire : sa capture donnera la victoire aux blancs."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -10231,9 +10223,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "उसके पीछे की जगह खोलने के लिए एक फिरौन को आगे बढ़ा.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "काला अपने दो वर्ग को उड़ाता है ताकि भूमि को प्राप्त करे. दोनों पक्षों में अब भी एक प्रकार की टुकड़ा है.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "व्हाइट प्रेस ने रानी के बगल में काम किया। इसका कवर अब एक 4 कवरिंग।",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "काला प्रगति एक 4 में है, अपने पैदल को ब3 पैदल तक रखने के लिए.",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "सफेद कैप्चर एक4 पर ले जाता है. एक पैदल को हटाना मदद करता है, लेकिन काला अभी भी अन्य एक ही तरह का है.",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "काला हाथी फिर से खुले फ़ाइल को नीचे रखता है. पहले की पैदल चल रही है जो उसे स्पष्ट पंक्ति दी गई."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "h1 के हाथी से g1 की रानी लें। यह काली ओर की आखिरी रानी है, इसलिए सफ़ेद की जीत होगी।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -10288,9 +10278,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Avance o peão a abrir espaço para a torre atrás dele.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Preto empurra seus dois quadrados a-pawn para ganhar terreno. Ambos os lados ainda têm todos os seus tipos de peça.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Branco avança o b-pawn para apoiar o Queenside. Sua captura diagonal agora cobre a4.",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Black avança em a4, colocando seu peão no alcance do peão b3.",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Capturas brancas em a4. Remover um peão ajuda, mas Black ainda tem outros do mesmo tipo.",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "A torre do preto recupera o arquivo aberto, os movimentos anteriores de peões são os que lhe deram uma linha clara."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Capture a dama em g1 com a torre de h1. É a última dama preta, então a captura dará a vitória às brancas."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -10345,9 +10333,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "将一只手当前 开开它后面的公鸡的空间",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "黑方推着它的两个角角来打地。 双方仍然拥有所有类型的碎片。",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "白白的推进了支持皇后侧的b-bawn。 其对角捕捉现在覆盖 A4 。",
-        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "黑进注到A4 将它的当子 放在B3当子的手里",
-        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "A4 上的白捕获。 移除一个当当头有帮助, 但Black 仍然有其他同类的。",
-        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "黑的马车从打开的文件里重新抓回 较早的当兵动作就是给它一个清晰的线条"
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "用 h1 的车吃掉 g1 的后。黑方的后将全部消失，白方因此获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -10398,31 +10384,30 @@
         "text": "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it."
       },
       {
-        "text": "Advance the a-pawn to open space for the rook behind it.",
         "move": {
           "from": 8,
           "to": 16,
           "promo": ""
-        }
+        },
+        "text": "Advance the a-pawn to open space for the rook behind it."
       },
       {
-        "text": "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.",
         "move": {
           "from": 48,
           "to": 32,
           "promo": ""
-        }
+        },
+        "text": "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types."
       },
       {
-        "text": "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.",
         "move": {
           "from": 9,
           "to": 17,
           "promo": ""
-        }
+        },
+        "text": "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4."
       },
       {
-        "text": "Black advances onto a4, placing its pawn in reach of the b3 pawn.",
         "move": {
           "from": 32,
           "to": 24,
@@ -10430,7 +10415,6 @@
         }
       },
       {
-        "text": "White captures on a4. Removing one pawn helps, but Black still has others of the same type.",
         "move": {
           "from": 17,
           "to": 24,
@@ -10438,12 +10422,173 @@
         }
       },
       {
-        "text": "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.",
         "move": {
           "from": 56,
           "to": 24,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6,
+          "promo": ""
+        },
+        "text": "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White."
       }
     ]
   }

@@ -1046,7 +1046,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "جمع البطاقات عن طريق الفوز التحديات من الرافعات والملكات والملوك والآسات.",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "اللاعب 1 · اقلب الورقة العلوية\nاقلب البطاقة العلوية على الكومة. البطاقات العادية تبني الجائزة دون بدء تحدي.",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "اللاعب 2 · اقلب الورقة العلوية\nالبطاقة التالية تنضم إلى الوعاء. لا يختار أي لاعب البطاقة التي سيكشف عنها.",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "اللاعب 1 · اقلب الورقة العلوية\nاقلب مرة أخرى. راقب بطاقة الوجه التي تجبر اللاعب الآخر على دفع المزيد من البطاقات."
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "اللاعب 1 · اقلب الورقة العلوية\nاقلب مرة أخرى. راقب بطاقة الوجه التي تجبر اللاعب الآخر على دفع المزيد من البطاقات.",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "اللاعب 2 · اقلب الورقة العلوية\nستتبقى لدى اللاعب 2 وحده أوراق ليقلبها. سيفوز اللاعب 2."
       },
       "client_strings": {
         "turn": "دور {name}",
@@ -1076,7 +1077,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Sammeln Sie die Karten, indem Sie Herausforderungen von Buben, Königen, Königen und Assen.",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Spieler 1 · Karte aufdecken\nDrehen Sie die oberste Karte auf den Stapel. Gewöhnliche Karten bauen den Preis, ohne eine Herausforderung zu starten.",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Spieler 2 · Karte aufdecken\nDie nächste oberste Karte schließt sich dem Pot an. Keiner Spieler wählt, welche Karte zu offenbaren ist.",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Spieler 1 · Karte aufdecken\nUmdrehen. Achten Sie auf eine Gesichtskarte, die den anderen Spieler zwingt, mehr Karten zu bezahlen."
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Spieler 1 · Karte aufdecken\nUmdrehen. Achten Sie auf eine Gesichtskarte, die den anderen Spieler zwingt, mehr Karten zu bezahlen.",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "Spieler 2 · Karte aufdecken\nNur Spieler 2 wird noch Karten zum Aufdecken haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "turn": "{name} ist am Zug",
@@ -1106,7 +1108,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Recoger las cartas ganando desafíos de jotas, reinas, reyes y ases.",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Jugador 1 · Voltear carta\nGire la carta de la cima sobre el montón. Las cartas ordinarias construyen el premio sin empezar un desafío.",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Jugador 2 · Voltear carta\nLa siguiente carta superior se une al bote. Ninguno de los jugadores elige qué carta revelar.",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Jugador 1 · Voltear carta\nVoltear de nuevo. Observe una carta cara que obliga al otro jugador a pagar más cartas."
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Jugador 1 · Voltear carta\nVoltear de nuevo. Observe una carta cara que obliga al otro jugador a pagar más cartas.",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "Jugador 2 · Voltear carta\nSolo al jugador 2 le quedarán cartas por voltear. Ganará el jugador 2."
       },
       "client_strings": {
         "turn": "Turno de {name}",
@@ -1136,7 +1139,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Recueillir les cartes en gagnant des défis de Jacks, reines, rois et as.",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Joueur 1 · Retourner la carte\nTournez la carte du haut sur la pile. Les cartes ordinaires construisent le prix sans commencer un défi.",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Joueur 2 · Retourner la carte\nLa carte supérieure suivante rejoint le pot. Aucun joueur ne choisit quelle carte révéler.",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Joueur 1 · Retourner la carte\nFlip encore. Surveillez une carte faciale qui force l'autre joueur à payer plus de cartes."
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Joueur 1 · Retourner la carte\nFlip encore. Surveillez une carte faciale qui force l'autre joueur à payer plus de cartes.",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "Joueur 2 · Retourner la carte\nSeul le joueur 2 aura encore des cartes à retourner. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "turn": "Au tour de {name}",
@@ -1166,7 +1170,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "जैक, रानी, राजाओं और एसी से चुनौतियों को जीतकर कार्ड इकट्ठा करें।",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "खिलाड़ी 1 · ऊपर का पत्ता पलटें\nशीर्ष कार्ड को पैलेट पर घुमाएं। सामान्य कार्ड एक चुनौती शुरू किए बिना पुरस्कार बनाते हैं।",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "खिलाड़ी 2 · ऊपर का पत्ता पलटें\nअगला शीर्ष कार्ड कटोरे में शामिल है। कोई भी खिलाड़ी नहीं चुनता कि कौन सा कार्ड प्रकट करने के लिए है।",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "खिलाड़ी 1 · ऊपर का पत्ता पलटें\nफिर से फ्लिप एक चेहरे कार्ड की जांच करें जो दूसरे खिलाड़ी को अधिक कार्ड का भुगतान करने के लिए मजबूर करता है।"
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "खिलाड़ी 1 · ऊपर का पत्ता पलटें\nफिर से फ्लिप एक चेहरे कार्ड की जांच करें जो दूसरे खिलाड़ी को अधिक कार्ड का भुगतान करने के लिए मजबूर करता है।",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "खिलाड़ी 2 · ऊपर का पत्ता पलटें\nसिर्फ खिलाड़ी 2 के पास पलटने के लिए पत्ते बचेंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "turn": "{name} की बारी",
@@ -1196,7 +1201,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Recolha as cartas ganhando desafios de valetes, rainhas, reis e ases.",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Jogador 1 · Virar carta\nVire a carta superior para a pilha. As cartas comuns constroem o prêmio sem começar um desafio.",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Jogador 2 · Virar carta\nA próxima carta superior junta-se ao pote. Nenhum jogador escolhe qual carta revelar.",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Jogador 1 · Virar carta\nVire novamente. Observe por uma carta de rosto que obrigue o outro jogador a pagar mais cartas."
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Jogador 1 · Virar carta\nVire novamente. Observe por uma carta de rosto que obrigue o outro jogador a pagar mais cartas.",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "Jogador 2 · Virar carta\nApenas o jogador 2 ainda terá cartas para virar. O jogador 2 vencerá."
       },
       "client_strings": {
         "turn": "Vez de {name}",
@@ -1226,7 +1232,8 @@
         "Collect the cards by winning challenges from jacks, queens, kings and aces.": "赢得来自杰克、皇后、国王和王牌的挑战 来收集牌",
         "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "玩家 1 · 翻开顶牌\n把牌顶翻到堆普通贺卡在建立奖项时没有引起挑战。",
         "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "玩家 2 · 翻开顶牌\n下一张牌顶端的牌会加入锅。 玩家不会选择要显示哪张牌 。",
-        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "玩家 1 · 翻开顶牌\n再翻转一次注意一张面牌 迫使对方支付更多卡。"
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "玩家 1 · 翻开顶牌\n再翻转一次注意一张面牌 迫使对方支付更多卡。",
+        "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win.": "玩家 2 · 翻开顶牌\n只有玩家2还有牌可翻。 玩家2将获胜。"
       },
       "client_strings": {
         "turn": "轮到 {name}",
@@ -1351,8 +1358,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect the cards by winning challenges from jacks, queens, kings and aces.",
-        "move": null
+        "text": "Collect the cards by winning challenges from jacks, queens, kings and aces."
       },
       {
         "text": "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.",
@@ -1371,6 +1377,357 @@
         "move": {
           "flip": true
         }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "move": {
+          "flip": true
+        },
+        "text": "Player 2 · Flip top card\nOnly Player 2 will still have cards to turn over. Player 2 will win."
       }
     ]
   }

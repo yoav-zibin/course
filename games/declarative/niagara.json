@@ -5453,7 +5453,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "اللاعب 1 · تثبيت 5\nقم بتدوير مجداف من خمسة. إنه يعطي الحركة ولكنه يساهم أيضًا في الخيارات التي تحدد التيار.",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "اللاعب 2 · تثبيت 5\nلاعب ثان أيضا يلتزم خمسة قبل رؤية جميع الخطط.",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "اللاعب 3 · تثبيت 1\nاللاعب الثالث يختار واحد. قارن المجاذيف المكشوفة قبل أن تقرر إلى أي مدى يمكن أن يسافر الزورق بأمان.",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "اللاعب 1 · الزورق 1 · الرصيف → المربع 3\nحرّك الزورق خارج الرصيف. يحتاج الطاقم إلى حركة كافية في وقت لاحق للعودة مع جواهره."
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "اللاعب 3 · الزورق 2 · الرصيف → المربع 2\nبهذه الحركة ستُضاف القطعة الأخيرة الناقصة إلى المجموعة الفائزة. سيفوز اللاعب 3."
       },
       "client_strings": {
         "actor": "دور {name}",
@@ -5530,7 +5530,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "Spieler 1 · 5 wählen\nEin Paddel von fünf einspielen. Es gibt Bewegung, aber auch zu den Entscheidungen, die den Strom bestimmen.",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "Spieler 2 · 5 wählen\nEin zweiter Spieler verpflichtet sich auch fünf, bevor er alle Pläne sieht.",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "Spieler 3 · 1 wählen\nDer dritte Spieler wählt einen. Vergleichen Sie die offenbarten Paddel, bevor Sie entscheiden, wie weit ein Kanu sicher reisen kann.",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "Spieler 1 · Kanu 1 · Steg → Feld 3\nBewegen Sie das Kanu aus dem Steg. Die Crew braucht später genug Bewegung, um mit ihren Edelsteinen zurückzukehren."
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "Spieler 3 · Kanu 2 · Steg → Feld 2\nDamit kommt das letzte fehlende Stück zur siegreichen Sammlung hinzu. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "actor": "{name} ist am Zug",
@@ -5607,7 +5607,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "Jugador 1 · Elegir 5\nEncomiende una paleta de cinco. Da movimiento pero también contribuye a las elecciones que determinan la corriente.",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "Jugador 2 · Elegir 5\nUn segundo jugador también compromete cinco antes de ver todos los planes.",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "Jugador 3 · Elegir 1\nEl tercer jugador elige uno. Compare las paletas reveladas antes de decidir hasta qué punto una canoa puede viajar con seguridad.",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "Jugador 1 · Canoa 1 · Embarcadero → Casilla 3\nSaque la canoa del embarcadero. La tripulación necesita movimiento suficiente más tarde para volver con sus gemas."
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "Jugador 3 · Canoa 2 · Embarcadero → Casilla 2\nAsí se añadirá la última pieza que falta en la colección ganadora. Ganará el jugador 3."
       },
       "client_strings": {
         "actor": "Turno de {name}",
@@ -5684,7 +5684,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "Joueur 1 · Engager 5\nCommit une pagaie de cinq. Elle donne du mouvement mais contribue aussi aux choix qui déterminent le courant.",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "Joueur 2 · Engager 5\nUn deuxième joueur en engage aussi cinq avant de voir tous les plans.",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "Joueur 3 · Engager 1\nLe troisième joueur en choisit un. Comparez les pagaies révélées avant de décider jusqu'où un canot peut voyager en toute sécurité.",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "Joueur 1 · Canoë 1 · Ponton → Case 3\nDéplacez le canot de la jetée. L'équipage a besoin de suffisamment de mouvement pour revenir avec ses pierres précieuses."
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "Joueur 3 · Canoë 2 · Ponton → Case 2\nCela ajoutera la dernière pièce manquante à la collection gagnante. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "actor": "À {name} de jouer",
@@ -5761,7 +5761,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "खिलाड़ी 1 · 5 चुनें\nएक पांच-पांच पैडल का चयन करें। यह आंदोलन देता है लेकिन वर्तमान को निर्धारित करने वाले विकल्पों में भी योगदान देता है।",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "खिलाड़ी 2 · 5 चुनें\nदूसरा खिलाड़ी भी सभी योजनाओं को देखने से पहले पांच कार्य करता है।",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "खिलाड़ी 3 · 1 चुनें\nतीसरे खिलाड़ी एक को चुनता है। यह तय करने से पहले कि कैनवस सुरक्षित रूप से कितनी दूरी पर यात्रा कर सकता है, उजागर किए गए पैडल की तुलना करें।",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "खिलाड़ी 1 · डोंगी 1 · घाट → खाना 3\nजेटी से कैनवस को बाहर निकालें। चालक दल को बाद में अपने गहने के साथ वापस आने के लिए पर्याप्त आंदोलन की आवश्यकता है।"
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "खिलाड़ी 3 · डोंगी 2 · घाट → खाना 2\nइससे जीतने वाले संग्रह का आखिरी हिस्सा जुड़ जाएगा। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "actor": "{name} की बारी",
@@ -5838,7 +5838,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "Jogador 1 · Escolher 5\nComite uma paleta de cinco. Dá movimento, mas também contribui para as escolhas que determinam a corrente.",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "Jogador 2 · Escolher 5\nUm segundo jogador também comete cinco antes de ver todos os planos.",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "Jogador 3 · Escolher 1\nO terceiro jogador escolhe um. Compare as pás reveladas antes de decidir até onde uma canoa pode viajar com segurança.",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "Jogador 1 · Canoa 1 · Cais → Espaço 3\nMova a canoa para fora do cais. A tripulação precisa de movimento suficiente mais tarde para voltar com suas jóias."
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "Jogador 3 · Canoa 2 · Cais → Espaço 2\nIsso acrescentará a última peça que falta à coleção vencedora. O jogador 3 vencerá."
       },
       "client_strings": {
         "actor": "Vez de {name}",
@@ -5915,7 +5915,7 @@
         "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.": "玩家 1 · 提交 5\n交接5个球桨。它既能移动,也能帮助选择决定当前。",
         "Player 2 · Commit 5\nA second player also commits five before seeing all the plans.": "玩家 2 · 提交 5\n第二个玩家在看到所有计划前还承诺5次。",
         "Player 3 · Commit 1\nThe third player chooses one. Compare the revealed paddles before deciding how far a canoe can safely travel.": "玩家 3 · 提交 1\n第三玩家选择一个。比较显示的桨,然后决定独木舟能安全行驶多远。",
-        "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.": "玩家 1 · 独木舟 1 · 码头 → 位置 3\n把独木舟移出码头机组人员以后需要足够的调动 才能带着宝石返回"
+        "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win.": "玩家 3 · 独木舟 2 · 码头 → 位置 2\n这将补齐获胜所需收藏中的最后一件。 玩家3将获胜。"
       },
       "client_strings": {
         "actor": "轮到 {name}",
@@ -6283,8 +6283,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bring a winning collection of gems safely back to the jetty. The river current moves the canoes.",
-        "move": null
+        "text": "Bring a winning collection of gems safely back to the jetty. The river current moves the canoes."
       },
       {
         "text": "Player 1 · Commit 5\nCommit a paddle of five. It gives movement but also contributes to the choices that determine the current.",
@@ -6305,10 +6304,525 @@
         }
       },
       {
-        "text": "Player 1 · Canoe 1 · Jetty → Space 3\nMove the canoe out from the jetty. The crew needs enough movement later to return with its gems.",
         "move": {
           "action": 2
         }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 8
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 5
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 10
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 8
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 9
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 6
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 3
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 2
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 4
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        }
+      },
+      {
+        "move": {
+          "action": 1
+        }
+      },
+      {
+        "move": {
+          "action": 0
+        },
+        "text": "Player 3 · Canoe 2 · Jetty → Space 2\nThis will add the last missing piece to the winning collection. Player 3 will win."
       }
     ]
   }

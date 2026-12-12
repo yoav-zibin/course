@@ -644,7 +644,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "تسع كرزات وقت فظيع لسكب الدلو.",
         "The first player to hold ten cherries in their bucket wins.": "وأول لاعب يمسك عشر كرزات في دلْوه يفوز.",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "اللاعب 1 · أدِر. تدور لنقل الكرز من الشجرة إلى دلو. يتم فرض النتيجة ، لذلك مشاهدة مجموع دلو بعد كل تدور. طائر · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "اللاعب 2 · أدِر. نتيجة الكلب يمكن أن يعود الكرز إلى الشجرة. يفوز دلو كامل ، لذلك يمكن أن تزيل المخاطر التقدم السابق. كلب · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "اللاعب 2 · أدِر. نتيجة الكلب يمكن أن يعود الكرز إلى الشجرة. يفوز دلو كامل ، لذلك يمكن أن تزيل المخاطر التقدم السابق. كلب · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "تدور مرة أخرى للاعب 1. سيحدد الرمز ما إذا كان الكرز ينتقل إلى السلة أو يعود إلى الشجرة.",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "تدور لجمع الكرز المتبقية. لاعب 2 سوف تفريغ الشجرة أولا. لاعب 2 سيفوز."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -677,7 +679,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "Neun Kirschen sind ein schrecklicher Zeitpunkt, den Eimer umzuwerfen.",
         "The first player to hold ten cherries in their bucket wins.": "Der erste Spieler mit zehn Kirschen in seinem Eimer gewinnt.",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Spieler 1 · Drehen. Drehen, um Kirschen vom Baum in den Eimer zu bewegen. Das Ergebnis wird erzwungen, so beobachten Sie den Eimer insgesamt nach jedem Dreh. Vogel · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Spieler 2 · Drehen. Ein Hund Ergebnis kann Kirschen zum Baum zurück. Ein voller Eimer gewinnt, so Gefahren können früher Fortschritt rückgängig machen. Hund · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Spieler 2 · Drehen. Ein Hund Ergebnis kann Kirschen zum Baum zurück. Ein voller Eimer gewinnt, so Gefahren können früher Fortschritt rückgängig machen. Hund · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "Drehen Sie erneut für Spieler 1. Das Symbol bestimmt, ob Kirschen in den Korb oder zurück auf den Baum ziehen.",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "Drehen Sie, um die restlichen Kirschen zu sammeln. Spieler 2 wird den Baum zuerst leeren. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -710,7 +714,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "Nueve cerezas es un momento terrible para volcar el cubo.",
         "The first player to hold ten cherries in their bucket wins.": "El primer jugador que tenga diez cerezas en su cubo gana.",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Jugador 1 · Girar. Girar para mover las cerezas del árbol en el cubo. El resultado se fuerza, así que ver el total del cubo después de cada giro. Pájaro · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Jugador 2 · Girar. Un resultado perro puede devolver cerezas al árbol. Un cubo lleno gana, por lo que los peligros pueden deshacer el progreso anterior. Perro · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Jugador 2 · Girar. Un resultado perro puede devolver cerezas al árbol. Un cubo lleno gana, por lo que los peligros pueden deshacer el progreso anterior. Perro · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "Gire de nuevo para el jugador 1. El símbolo determinará si las cerezas se mueven a la cesta o de nuevo al árbol.",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "Gira para recoger las cerezas restantes. El jugador 2 vaciará el árbol primero. El jugador 2 ganará."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -743,7 +749,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "Neuf cerises, c'est un terrible moment pour renverser le seau.",
         "The first player to hold ten cherries in their bucket wins.": "Le premier joueur à tenir dix cerises dans son seau gagne.",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Joueur 1 · Tourner. Tourner pour déplacer les cerises de l'arbre dans le seau. Le résultat est forcé, alors regardez le seau total après chaque tour. Oiseau · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Joueur 2 · Tourner. Un résultat chien peut retourner des cerises à l'arbre. Un seau complet gagne, de sorte que les dangers peuvent annuler les progrès antérieurs. Chien · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Joueur 2 · Tourner. Un résultat chien peut retourner des cerises à l'arbre. Un seau complet gagne, de sorte que les dangers peuvent annuler les progrès antérieurs. Chien · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "Le symbole déterminera si les cerises se déplacent vers le panier ou vers l'arbre.",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "Tourner pour recueillir les cerises restantes. Le joueur 2 videra l'arbre en premier. Le joueur 2 gagnera."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -776,7 +784,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "नौ चेरी पर बाल्टी गिरना सबसे बुरा समय है।",
         "The first player to hold ten cherries in their bucket wins.": "जिसकी बाल्टी में पहले दस चेरी हों, वह जीतता है।",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "खिलाड़ी 1 · घुमाएँ. इस तरह, एक - एक ही बोरी के बाद, उसे पूरी तरह हिलिए । चिड़िया · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "खिलाड़ी 2 · घुमाएँ. एक कुत्ते का परिणाम पेड़ के पास लौट सकता है । कुत्ता · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "खिलाड़ी 2 · घुमाएँ. एक कुत्ते का परिणाम पेड़ के पास लौट सकता है । कुत्ता · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "खिलाड़ी 1 के लिए फिर से स्पिन. चिह्न निर्धारित करेगा कि क्या कवर टोकरी में या पेड़ पर वापस जाना है.",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "शेष कवरों को इकट्ठा करने के लिए प्रक्षेपक चलाएं. खिलाड़ी 2 पहले वृक्ष को खाली करेगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -809,7 +819,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "Nove cerejas é um momento terrível para entornar o balde.",
         "The first player to hold ten cherries in their bucket wins.": "O primeiro jogador a ter dez cerejas no seu balde vence.",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Jogador 1 · Girar. Gire para mover as cerejas da árvore para o balde. O resultado é forçado, então observe o total do balde após cada giro. Pássaro · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Jogador 2 · Girar. Um resultado de cão pode devolver cerejas para a árvore. Um balde completo ganha, para que os riscos podem desfazer o progresso anterior. Cão · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Jogador 2 · Girar. Um resultado de cão pode devolver cerejas para a árvore. Um balde completo ganha, para que os riscos podem desfazer o progresso anterior. Cão · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "Gire novamente para o Jogador 1. O símbolo irá determinar se as cerejas se movem para a cesta ou voltar para a árvore.",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "Gire para recolher as cerejas restantes. O jogador 2 vai esvaziar a árvore primeiro. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -842,7 +854,9 @@
         "Nine cherries is a terrible time to spill the bucket.": "九颗樱桃时打翻桶是最糟的时机。",
         "The first player to hold ten cherries in their bucket wins.": "谁先在桶里装满十颗樱桃谁获胜。",
         "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "玩家 1 · 转盘. 转动以将樱桃从树上移到桶中。 结果是被迫的, 所以每次转动后看桶子总和 。 小鸟 · 0.",
-        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "玩家 2 · 转盘. 狗的狗结果可以把樱桃还给树。 满桶的胜算, 危险可以让早期的进步化为乌有。 小狗 · 0."
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "玩家 2 · 转盘. 狗的狗结果可以把樱桃还给树。 满桶的胜算, 危险可以让早期的进步化为乌有。 小狗 · 0.",
+        "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree.": "播放器 1 重新旋转, 符号将决定樱桃是移到篮子还是回到树上 。",
+        "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win.": "旋转以收集剩下的樱桃。 玩家 2 将先将树清空。 玩家 2 将赢得胜利 。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -952,16 +966,58 @@
         "text": "The first player to hold ten cherries in their bucket wins."
       },
       {
-        "text": "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.",
+        "move": {
+          "go": true
+        },
+        "text": "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Spin again for Player 1. The symbol will determine whether cherries move to the basket or back onto the tree."
+      },
+      {
         "move": {
           "go": true
         }
       },
       {
-        "text": "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.",
         "move": {
           "go": true
         }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Spin to collect the remaining cherries. Player 2 will empty the tree first. Player 2 will win."
       }
     ],
     "vary_seed": true

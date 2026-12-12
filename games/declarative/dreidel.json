@@ -811,7 +811,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "جمع رقائق من وعاء مشترك والحفاظ على ما يكفي للبقاء في اللعب.",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "اللاعب 1 · أدر الدريدل\nتدور لتحديد الإجراء. الوجه ، بدلاً من اختيار الحصة ، يقرر ما يحدث للوعاء.",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "اللاعب 2 · أدر الدريدل\nيدور اللاعب التالي مع الوعاء المحدث. تحقق مما إذا كانت النتيجة تدفع ، أو تأخذ رقائق أو تتركها بمفردها.",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "اللاعب 1 · أدر الدريدل\nتدور مرة أخرى. وعاء كامل يجعل الوجه الفائز أكثر قيمة."
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "اللاعب 1 · أدر الدريدل\nتدور مرة أخرى. وعاء كامل يجعل الوجه الفائز أكثر قيمة.",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "اللاعب 1 · أدر الدريدل\nستتحدد النتيجة بحسب من بقيت لديه رقاقات للاستمرار. ستكون النقاط النهائية 0 / 5 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -846,7 +847,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "Sammeln Sie Chips aus dem gemeinsamen Pot und halten Sie genug, um im Spiel zu bleiben.",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Spieler 1 · Dreidel drehen\nDrehen, um die Aktion zu bestimmen. Das Gesicht, anstatt eine Wahl des Einsatzes, entscheidet, was mit dem Topf passiert.",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Spieler 2 · Dreidel drehen\nDer nächste Spieler dreht mit dem aktualisierten Pot. Überprüfen Sie, ob das Ergebnis zahlt sich aus, nimmt Chips oder lässt sie allein.",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Spieler 1 · Dreidel drehen\nDrehen Sie sich noch mal. Ein voller Topf macht ein gewinnendes Gesicht wertvoller."
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Spieler 1 · Dreidel drehen\nDrehen Sie sich noch mal. Ein voller Topf macht ein gewinnendes Gesicht wertvoller.",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "Spieler 1 · Dreidel drehen\nFür das Ergebnis zählt der verbleibende Chipvorrat. Die Endstände werden in Sitzreihenfolge 0 / 5 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -881,7 +883,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "Recoger fichas de la olla compartida y mantener lo suficiente para permanecer en el juego.",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Jugador 1 · Girar el dreidel\nGirar para determinar la acción. La cara, en lugar de una elección de estaca, decide lo que le pasa a la olla.",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Jugador 2 · Girar el dreidel\nEl siguiente jugador gira con el bote actualizado. Compruebe si el resultado paga, toma fichas o los deja solos.",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Jugador 1 · Girar el dreidel\nGira otra vez. Un bote lleno hace una cara ganadora más valiosa."
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Jugador 1 · Girar el dreidel\nGira otra vez. Un bote lleno hace una cara ganadora más valiosa.",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "Jugador 1 · Girar el dreidel\nEl resultado dependerá de quién conserva fichas para seguir jugando. Las puntuaciones finales serán 0 / 5, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -916,7 +919,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "Recueillir des jetons dans le pot partagé et garder assez pour rester en jeu.",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Joueur 1 · Lancer la toupie\nTourner pour déterminer l'action. Le visage, plutôt qu'un choix de mise, décide ce qui arrive au pot.",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Joueur 2 · Lancer la toupie\nLe prochain joueur tourne avec le pot mis à jour. Vérifiez si le résultat paie, prend des jetons ou les laisse seuls.",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Joueur 1 · Lancer la toupie\nEncore un tour. Un pot complet rend un visage gagnant plus précieux."
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Joueur 1 · Lancer la toupie\nEncore un tour. Un pot complet rend un visage gagnant plus précieux.",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "Joueur 1 · Lancer la toupie\nLe résultat dépendra de la présence de jetons pour rester en jeu. Les scores finaux seront de 0 / 5, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -951,7 +955,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "साझा कटोरे से चिप्स इकट्ठा करें और खेल में रहने के लिए पर्याप्त रखें।",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "खिलाड़ी 1 · ड्रेडल घुमाएँ\nकार्रवाई को निर्धारित करने के लिए स्पिन करें। चेहरा, स्टैक का चयन करने के बजाय, यह तय करता है कि कटोरे में क्या होता है।",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "खिलाड़ी 2 · ड्रेडल घुमाएँ\nअगला खिलाड़ी अपडेट किए गए कटोरे के साथ स्पिन करता है। जांचें कि क्या परिणाम भुगतान करता है, चिप्स लेता है या उन्हें अकेले छोड़ देता है।",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "खिलाड़ी 1 · ड्रेडल घुमाएँ\nफिर से स्पिन एक पूर्ण कटोरा एक विजेता चेहरा अधिक मूल्यवान बनाता है।"
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "खिलाड़ी 1 · ड्रेडल घुमाएँ\nफिर से स्पिन एक पूर्ण कटोरा एक विजेता चेहरा अधिक मूल्यवान बनाता है।",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "खिलाड़ी 1 · ड्रेडल घुमाएँ\nनतीजा किस खिलाड़ी के पास खेल में रहने के लिए चिप बचते हैं से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 5 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -986,7 +991,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "Recolha fichas do pote compartilhado e manter o suficiente para permanecer em jogo.",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Jogador 1 · Girar o dreidel\nGire para determinar a ação. O rosto, em vez de uma escolha de estaca, decide o que acontece com o pote.",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Jogador 2 · Girar o dreidel\nO próximo jogador gira com o pote atualizado. Verifique se o resultado paga, toma fichas ou deixa-las sozinhas.",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Jogador 1 · Girar o dreidel\nGire novamente. Um pote cheio faz uma cara vencedora mais valioso."
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Jogador 1 · Girar o dreidel\nGire novamente. Um pote cheio faz uma cara vencedora mais valioso.",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "Jogador 1 · Girar o dreidel\nO resultado dependerá de quem ainda tem fichas para continuar no jogo. Os placares finais serão 0 / 5, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1021,7 +1027,8 @@
         "Collect chips from the shared pot and keep enough to stay in play.": "收集共享锅里的薯片 并保持足够 继续玩耍。",
         "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "玩家 1 · 转动陀螺\n旋转来确定动作 。脸,而不是选择赌注, 来决定锅的下场。",
         "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "玩家 2 · 转动陀螺\n下一个玩家会与更新的锅旋转。 检查结果是否有利, 是否取用芯片或留下他们 。",
-        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "玩家 1 · 转动陀螺\n再转一圈满锅能让赢的面孔更值钱"
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "玩家 1 · 转动陀螺\n再转一圈满锅能让赢的面孔更值钱",
+        "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win.": "玩家 1 · 转动陀螺\n胜负将取决于谁还有筹码留在场上。 按座位顺序，最终得分将为0 / 5。 玩家2将获胜。"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1050,8 +1057,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect chips from the shared pot and keep enough to stay in play.",
-        "move": null
+        "text": "Collect chips from the shared pot and keep enough to stay in play."
       },
       {
         "text": "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.",
@@ -1070,6 +1076,37 @@
         "move": {
           "a": "roll"
         }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        },
+        "text": "Player 1 · Spin dreidel\nThe result will depend on which player still has chips to stay in the game. The final scores will be 0 / 5 in seat order. Player 2 will win."
       }
     ]
   }

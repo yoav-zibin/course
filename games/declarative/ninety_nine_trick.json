@@ -4432,7 +4432,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Deja un gato y un seis de diamantes con un seis de tréboles. Los palos codifican el objetivo y estas cartas ya no están disponibles para jugar.",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "El segundo jugador elige un trío diferente. El objetivo es dejar una mano que realmente puede tomar su número codificado de trucos.",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "El último jugador reserva tres cartas. Con todas las ofertas comprometidas, las cartas restantes se convierten en las manos de juego.",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Liderar el as de clubes. Ganar es útil sólo si te mueve hacia tu oferta exacta, así que cuenta los trucos como caen."
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "Jugar Q♥. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P3. Marcador final: 6 – 11 – 40."
       },
       "client_strings": {
         "bid_code": "Código de apuesta: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4515,7 +4515,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Mettez de côté un jack et un six de diamants avec un six de clubs. Les costumes encodent la cible et ces cartes ne sont plus disponibles pour jouer.",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "Le deuxième joueur choisit un trio différent. Le but est de laisser une main qui peut réellement prendre son nombre de tours encodés.",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "Le dernier joueur met de côté trois cartes. Avec toutes les offres engagées, les cartes restantes deviennent les mains de jeu.",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Menez l'as des clubs. Gagner n'est utile que si elle vous pousse vers votre soumission exacte, donc comptez les tours comme ils tombent."
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "Jouer Q♥. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P3. Score final : 6 – 11 – 40."
       },
       "client_strings": {
         "bid_code": "Code d'enchère : ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4598,7 +4598,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Legen Sie einen Buben und eine Karo-Sechs mit einer Kreuz-Sechs beiseite. Die Anzüge kodieren das Ziel und diese Karten sind nicht mehr verfügbar.",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "Der zweite Spieler wählt ein anderes Trio. Ziel ist es, eine Hand zu lassen, die tatsächlich seine codierte Anzahl von Tricks nehmen kann.",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "Der letzte Spieler legt drei Karten beiseite. Mit allen Geboten, die abgegeben werden, werden die restlichen Karten die Spielhände.",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Führen Sie das Ass der Vereine. Gewinnen ist nur hilfreich, wenn es Sie auf Ihr genaues Gebot bewegt, so zählen Sie die Tricks, wie sie fallen."
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "Q♥ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P3. Endstand: 6 – 11 – 40."
       },
       "client_strings": {
         "bid_code": "Gebotscode: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4681,7 +4681,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Coloque de lado um valete e um seis de diamantes com um seis de paus. Os fatos codificam o alvo e estas cartas não estão mais disponíveis para jogar.",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "O segundo jogador escolhe um trio diferente. O objetivo é deixar uma mão que pode realmente tomar seu número codificado de truques.",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "O último jogador reserva três cartas. Com todas as ofertas comprometidas, as cartas restantes tornam-se as mãos de jogo.",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Lider o ás de clubes. Ganhar é útil apenas se ele o move para a sua oferta exata, então conte os truques como eles caem."
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "Jogar Q♥. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P3. Placar final: 6 – 11 – 40."
       },
       "client_strings": {
         "bid_code": "Código de lance: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4764,7 +4764,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "设置一插六方块和六块钻石,加上六块梅花。这些西装编码了目标,这些卡牌不再可供玩。",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "第二个玩家选择不同的三重棋。 目标是让一只手能够实际接受其编码数的技巧。",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "最后一位玩家保留了三张牌。所有出价都已经落实,剩下的牌就成了玩牌的手。",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "领导俱乐部 A。 赢球只有在你走向你的确切出价时才会有帮助, 所以数数他们跌落的技巧。"
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "打出 Q♥. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P3 获胜。 最终比分为 6 – 11 – 40。"
       },
       "client_strings": {
         "bid_code": "叫牌代码：♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4847,7 +4847,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "एक गुलाम और छः ईंट का छक्का क्लब के साथ एक स्थान तय करें. सूट असंपीडित करता है और ये पत्ते खेलने के लिए अब उपलब्ध नहीं हैं.",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "दूसरा खिलाड़ी एक भिन्न संख्या चुनता है. लक्ष्य है कि हाथ से जाने का लक्ष्य है कि वास्तव में इसके ढीले पड़ सकते हैं.",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "अंतिम खिलाड़ी तीन ताश के समूह को अलग करता है. सभी आदेशों के साथ शेष ताश का हाथ होता है.",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "चिड़ी का इक्का ले लो. जीत तभी मददगार होगी अगर यह आपको अपने सटीक बोली की ओर ले जाए, तो चाल की गिनती करें जब वे गिर जाते हैं."
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "Q♥ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P3 जीतेंगे। अंतिम स्कोर 6 – 11 – 40 होगा।"
       },
       "client_strings": {
         "bid_code": "बोली कोड: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4930,7 +4930,7 @@
         "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "ضع جانبا جاك وستة من الماس مع ستة من النوادي. تقوم البدلات بترميز الهدف وهذه البطاقات لم تعد متاحة للعب.",
         "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "يختار اللاعب الثاني ثلاثيًا مختلفًا. الهدف هو ترك يد يمكنها في الواقع أن تأخذ عددًا مشفرًا من الحيل.",
         "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "يضع اللاعب الأخير ثلاث بطاقات جانباً. مع جميع العطاءات الملتزم بها ، تصبح البطاقات المتبقية هي الأيدي التي تلعب.",
-        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "قيادة الآس من الأندية. الفوز مفيد فقط إذا كان يتحرك لك نحو محاولة بالضبط، لذلك عد الحيل لأنها تقع."
+        "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40.": "العب Q♥. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P3. النتيجة النهائية: 6 – 11 – 40."
       },
       "client_strings": {
         "bid_code": "رمز المزايدة: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -5130,40 +5130,494 @@
         "text": "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits."
       },
       {
-        "text": "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.",
         "move": {
           "bid": [
             "JD",
             "6D",
             "6C"
           ]
-        }
+        },
+        "text": "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play."
       },
       {
-        "text": "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.",
         "move": {
           "bid": [
             "AS",
             "8S",
             "AD"
           ]
-        }
+        },
+        "text": "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks."
       },
       {
-        "text": "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.",
         "move": {
           "bid": [
             "6S",
             "KD",
             "QD"
           ]
-        }
+        },
+        "text": "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands."
       },
       {
-        "text": "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.",
         "move": {
           "card": "AC"
         }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "bid": [
+            "10S",
+            "7S",
+            "JH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "bid": [
+            "6H",
+            "10D",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "bid": [
+            "JS",
+            "10H",
+            "8D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "bid": [
+            "6H",
+            "QD",
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "bid": [
+            "JD",
+            "6D",
+            "JC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "bid": [
+            "AS",
+            "10S",
+            "7S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        },
+        "text": "Play Q♥. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 6 – 11 – 40."
       }
     ]
   }

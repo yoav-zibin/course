@@ -1428,7 +1428,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "أكثر من 5 بعثات يُمكن أن يختفي الياقوت الذي لا يزال في الكهف إذا تكرر الفخ",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "البقاء في الكهف على أمل أن البطاقة التالية تجلب المزيد من الكنز. يتم اتخاذ القرار دون رؤية خيارات اللاعبين الآخرين.",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "المستكشف الآخر يبقى أيضا. مغادرة الآن من شأنه أن يضمن نصيبهم ، ولكن من شأنه أن يتخلى عن أي كنز اكتشف في وقت لاحق.",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "القرار الأخير يحل هذه الجولة من الاستكشاف. تتبع أنواع الفخاخ التي ظهرت بالفعل قبل اختيار البقاء مرة أخرى."
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "القرار الأخير يحل هذه الجولة من الاستكشاف. تتبع أنواع الفخاخ التي ظهرت بالفعل قبل اختيار البقاء مرة أخرى.",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "عُد إلى المخيم. تحفظ العودة الياقوت وتقسم ياقوت الطريق. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 2 – 15 – 10."
       },
       "client_strings": {
         "explore": "تابع الاستكشاف",
@@ -1469,7 +1470,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Über fünf Expeditionen die meisten Rubine. Rubine in der Höhle können verschwinden, wenn sich eine Falle wiederholt.",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Bleib in der Höhle, in der Hoffnung, dass die nächste Karte mehr Schätze bringt. Die Entscheidung wird getroffen, ohne die Entscheidungen der anderen Spieler zu sehen.",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Ein anderer Entdecker bleibt auch. Jetzt gehen würde ihren Anteil sichern, aber jeden Schatz später entdeckt aufgeben.",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "Die letzte Entscheidung löst diese Runde der Exploration. Verfolgen Sie, welche Fallentypen bereits erschienen sind, bevor Sie sich für einen erneuten Aufenthalt entscheiden."
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "Die letzte Entscheidung löst diese Runde der Exploration. Verfolgen Sie, welche Fallentypen bereits erschienen sind, bevor Sie sich für einen erneuten Aufenthalt entscheiden.",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "Zum Lager zurück. Beim Gehen sicherst du Rubine und teilst lose Rubine. Mit diesem Zug gewinnt P2. Endstand: 2 – 15 – 10."
       },
       "client_strings": {
         "explore": "Weiter erkunden",
@@ -1510,7 +1512,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Banco de los rubíes más de cinco expediciones. Rubies todavía en la cueva puede desaparecer si una trampa se repite.",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Quédate en la cueva esperando que la próxima carta traiga más tesoros. La decisión se toma sin ver las opciones de los otros jugadores.",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Otro explorador se queda también. Ir ahora aseguraría su parte, pero renunciaría a cualquier tesoro descubierto más tarde.",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "La última decisión resuelve esta ronda de exploración. Rastrear qué tipos de trampa ya han aparecido antes de elegir quedarse de nuevo."
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "La última decisión resuelve esta ronda de exploración. Rastrear qué tipos de trampa ya han aparecido antes de elegir quedarse de nuevo.",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "Volver al campamento. Salir guarda rubíes y reparte los sueltos. Esta jugada dará la victoria a P2. Marcador final: 2 – 15 – 10."
       },
       "client_strings": {
         "explore": "Explorar más",
@@ -1551,7 +1554,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Les rubis qui se trouvent encore dans la grotte peuvent disparaître si un piège se répète.",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Rester dans la grotte en espérant que la prochaine carte apporte plus de trésor. La décision est prise sans voir les choix des autres joueurs.",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Un autre explorateur reste aussi. En partant maintenant, il s'assurerait de sa part, mais renoncerait à tout trésor découvert plus tard.",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "La dernière décision résout cette série d'exploration. Tracez les types de pièges déjà apparu avant de choisir de rester à nouveau."
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "La dernière décision résout cette série d'exploration. Tracez les types de pièges déjà apparu avant de choisir de rester à nouveau.",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "Rentrer au camp. Sortir met les rubis à l’abri et partage ceux du chemin. Ce coup donnera la victoire à P2. Score final : 2 – 15 – 10."
       },
       "client_strings": {
         "explore": "Continuer",
@@ -1592,7 +1596,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "पाँच दफा से अधिक मूंगे के लिए सबसे प्रवाल को छोड़, गुफा में अब भी आग लगने लगती है, यदि एक जाल निकाला जाता है ।",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "गुफा में रहो अगली कार्ड के लिए और अधिक धन लाता है. निर्णय के बिना दूसरे खिलाड़ियों के चुनाव किए किया जाता है.",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "अब उनकी संपत्ति को छोड़ देना उनके लिए आसान होता, लेकिन बाद में खोज के किसी भी खज़ाने को त्याग देता ।",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "पिछले निर्णय से यह पता चलता है कि यह गोल - गोल गोल है ।"
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "पिछले निर्णय से यह पता चलता है कि यह गोल - गोल गोल है ।",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "शिविर लौटें. लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। इस चाल से P2 जीतेंगे। अंतिम स्कोर 2 – 15 – 10 होगा।"
       },
       "client_strings": {
         "explore": "आगे खोजें",
@@ -1633,7 +1638,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Banco os mais rubis sobre cinco expedições. Rubis ainda na caverna pode desaparecer se uma armadilha se repete.",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Fique na caverna esperando que a próxima carta traga mais tesouro. A decisão é tomada sem ver as escolhas dos outros jogadores.",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Outro explorador permanece também. Saindo agora iria garantir a sua parte, mas iria desistir de qualquer tesouro descoberto mais tarde.",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "A última decisão resolve esta ronda de exploração. Rastrear quais tipos de armadilhas já apareceram antes de escolher ficar novamente."
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "A última decisão resolve esta ronda de exploração. Rastrear quais tipos de armadilhas já apareceram antes de escolher ficar novamente.",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "Voltar ao acampamento. Sair guarda rubis e divide os que ficaram no caminho. Esta jogada dará a vitória a P2. Placar final: 2 – 15 – 10."
       },
       "client_strings": {
         "explore": "Explorar mais",
@@ -1674,7 +1680,8 @@
         "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "五个探险队中最红宝石的银行 洞穴里还有红宝石 如果陷阱重复 就会消失",
         "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "留在洞穴里 希望下一张卡能带来更多的宝藏",
         "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "另一位探险家也留下。现在离开会保证他们的份额,但以后会放弃任何发现宝藏。",
-        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "最后决定解决了这一轮勘探。 选择再次停留之前, 已经出现过哪些陷阱类型 。"
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "最后决定解决了这一轮勘探。 选择再次停留之前, 已经出现过哪些陷阱类型 。",
+        "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10.": "返回营地. 撤离存入红宝石并平分路上宝石。 这一步将让 P2 获胜。 最终比分为 2 – 15 – 10。"
       },
       "client_strings": {
         "explore": "继续探索",
@@ -1798,22 +1805,163 @@
         "text": "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats."
       },
       {
-        "text": "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.",
+        "move": {
+          "leave": false
+        },
+        "text": "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices."
+      },
+      {
+        "move": {
+          "leave": false
+        },
+        "text": "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later."
+      },
+      {
+        "move": {
+          "leave": false
+        },
+        "text": "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again."
+      },
+      {
         "move": {
           "leave": false
         }
       },
       {
-        "text": "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.",
         "move": {
           "leave": false
         }
       },
       {
-        "text": "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.",
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
         "move": {
           "leave": false
         }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        }
+      },
+      {
+        "move": {
+          "leave": true
+        },
+        "text": "Return to camp. Leaving banks your rubies and shares loose rubies with other leavers. This move will give P2 the win. Final score: 2 – 15 – 10."
       }
     ]
   }

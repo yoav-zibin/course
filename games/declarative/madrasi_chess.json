@@ -2139,7 +2139,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "تطوير فارس أبيض من g1 إلى f3. لا يزال بإمكانه التحرك بحرية لأنه لا يوجد فارس أسود يهاجمه.",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "الأسود يطور فارس من b8 إلى c6 ، والحفاظ على مربع مركزي في متناول الفارس.",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "الأبيض يقفز من f3 إلى e5. الفرسان على e5 و c6 يهاجمون بعضهم البعض الآن. كلاهما مشلول بدلاً من حرية التقاط بعضهما البعض.",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "الأسود يتقدم على البيدق بدلا من ذلك. الفارس المشلول يبقى على c6 حتى يتم كسر الهجوم المتبادل."
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "اختر حصان في c4 → انتقل إلى e5. سيؤدي تكرار الوضعية إلى إنهاء المباراة. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2191,7 +2191,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Entwickeln Sie den weißen Ritter von g1 bis f3. Er kann sich noch frei bewegen, weil kein schwarzer Ritter ihn angreift.",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "Schwarz entwickelt einen Ritter von b8 bis c6, der einen zentralen Platz in der Reichweite eines Ritters hält.",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Weiße Sprünge von f3 bis e5. Die Ritter auf e5 und c6 greifen sich jetzt an. Beide sind eher gelähmt als frei, sich gegenseitig zu fangen.",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "Schwarz rückt stattdessen die a-pawn. Der gelähmte Ritter bleibt auf c6, bis der gegenseitige Angriff gebrochen ist."
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "Springer auf c4 wählen → Nach e5 ziehen. Die Wiederholung der Stellung beendet die Partie. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2243,7 +2243,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Desarrolla el caballero blanco de g1 a f3. Todavía puede moverse libremente porque ningún caballero negro lo ataca.",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "El negro desarrolla un caballero de b8 a c6, manteniendo una plaza central al alcance de un caballero.",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Los caballeros de e5 y c6 se atacan entre sí. Ambos están paralizados en lugar de libres para capturarse.",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "El negro avanza el bostezo en su lugar. El caballero paralizado permanece en c6 hasta que el ataque mutuo se rompe."
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "Seleccionar caballo en c4 → Mover a e5. Repetir la posición pondrá fin a la partida. La partida terminará en empate."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2295,7 +2295,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Développez le chevalier blanc de g1 à f3. Il peut toujours se déplacer librement parce qu'aucun chevalier noir ne l'attaque.",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "Le noir développe un chevalier de b8 à c6, gardant une place centrale à portée de main d'un chevalier.",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Les chevaliers sur e5 et c6 s'attaquent maintenant. Les deux sont paralysés plutôt que libres de s'emparer.",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "Le chevalier paralysé reste sur le c6 jusqu'à ce que l'attaque mutuelle soit brisée."
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "Choisir cavalier en c4 → Déplacer en e5. Répéter la position mettra fin à la partie. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2347,7 +2347,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "g1 से F3 तक सफेद घोड़े को विकसित करें. यह अब भी मुक्त हो सकता है क्योंकि कोई काले घोड़े हमला नहीं करता.",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "ब्लैक को 7 से 6 तक का एक घोड़े मिलता है, एक घोड़े की पहुँच के भीतर एक केंद्रीय वर्ग रखने के लिए.",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "f3 से E5 तक सफेद कूद. घोड़े ई5 और 66 पर अब एक दूसरे पर हमला करते हैं. दोनों को मुक्त करने के बजाय एक दूसरे को पकड़ने के लिए.",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "ब्लैक प्रेस एक-पिंडर को आगे बढ़ा देती है. उसके लकवा मार गया घोड़े c6 पर रहता है जब तक कि आपसी हमले टूट जाता है."
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "c4 पर घोड़ा चुनें → e5 पर चलें. स्थिति दोहराने से खेल समाप्त होगा। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2399,7 +2399,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Desenvolver o cavaleiro branco de g1 para f3. Ainda pode mover-se livremente porque nenhum cavaleiro negro ataca-o.",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "Preto desenvolve um cavaleiro de b8 para c6, mantendo um quadrado central dentro do alcance de um cavaleiro.",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Branco salta de f3 para e5. Os cavaleiros em e5 e c6 agora atacam-se uns aos outros. Ambos são paralisados em vez de livres para capturar uns aos outros.",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "Preto avança o a-pawn em vez disso. O cavaleiro paralisado permanece em C6 até o ataque mútuo estar quebrado."
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "Selecionar cavalo em c4 → Mover para e5. Repetir a posição encerrará a partida. A partida terminará empatada."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2451,7 +2451,7 @@
         "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "白骑士从g1发展到f3, 仍然可以自由移动, 因为没有黑骑士攻击它。",
         "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "黑人培养了一位从B8到C6的骑士 将中央广场保留在骑士的控制范围内",
         "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "白跳跃从 f3 跳到 e5 。 e5 和 C6 上的骑士现在互相攻击。 两者都瘫痪,而不是自由捕捉对方。",
-        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "黑色的骑士在C6上停留 直到相互攻击破裂"
+        "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw.": "选择c4的马 → 移到 e5. 这步将重复局面，触发终局。 对局将以平局结束。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2500,36 +2500,211 @@
         "text": "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another."
       },
       {
-        "text": "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.",
         "move": {
           "from": 62,
           "to": 45,
           "promote": 0
-        }
+        },
+        "text": "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it."
       },
       {
-        "text": "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.",
         "move": {
           "from": 1,
           "to": 18,
           "promote": 0
-        }
+        },
+        "text": "Black develops a knight from b8 to c6, keeping a central square within a knight's reach."
       },
       {
-        "text": "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.",
         "move": {
           "from": 45,
           "to": 28,
           "promote": 0
-        }
+        },
+        "text": "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other."
       },
       {
-        "text": "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.",
         "move": {
           "from": 8,
           "to": 16,
           "promote": 0
         }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 32,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 24,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 33,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 34,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 26,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 18,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 34,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 28,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 34,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 28,
+          "promote": 0
+        },
+        "text": "Select knight on c4 → Move to e5. Repeating the position will end the game. The game will end in a draw."
       }
     ]
   }

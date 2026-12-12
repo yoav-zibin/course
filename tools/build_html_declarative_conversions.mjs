@@ -595,7 +595,7 @@ function packageFor(entry) {
       if (!COPY.errors[source]?.[i]) throw new Error(`Missing ${locale} server text: ${source}`);
       strings[key] = COPY.errors[source][i];
     }
-    const captions = Object.fromEntries(source.walkthrough.steps.map(({text}) =>
+    const captions = Object.fromEntries(source.walkthrough.steps.filter(step => step.text).map(({text}) =>
       [text, source.translations[locale].tutorial_strings[text]]));
     translations[locale] = {display_name:translatedTitle,short_description:metadata.rules[i],
       game_logic_rules:metadata.rules[i],game_ui_rules:metadata.ui[i],

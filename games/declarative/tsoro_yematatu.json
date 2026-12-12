@@ -893,7 +893,8 @@
         "Complete three in a marked straight line to win.": "ثلاث على خط مرسوم تفوز.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "العب في الموضع 2. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "العب في الموضع 3. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "العب في الموضع 4. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة."
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "العب في الموضع 4. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة.",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. ستكتمل بهذه الحركة سلسلة الفوز. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -930,7 +931,8 @@
         "Complete three in a marked straight line to win.": "Drei auf einer markierten Linie gewinnen.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf Feld 2 spielen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf Feld 3 spielen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf Feld 4 spielen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen."
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf Feld 4 spielen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen.",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. Damit ist die Gewinnreihe vollständig. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -967,7 +969,8 @@
         "Complete three in a marked straight line to win.": "Tres en línea marcada ganan.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Juega en la posición 2. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Juega en la posición 3. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Juega en la posición 4. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto."
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Juega en la posición 4. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto.",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. Así se completará la línea ganadora. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1004,7 +1007,8 @@
         "Complete three in a marked straight line to win.": "Trois sur une ligne tracée gagnent.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jouer en position 2. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jouer en position 3. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jouer en position 4. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point."
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jouer en position 4. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point.",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. Ce coup complétera la ligne gagnante. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1041,7 +1045,8 @@
         "Complete three in a marked straight line to win.": "बनी सीधी रेखा पर तीन से जीतें।",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "स्थान 2 पर खेलें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "स्थान 3 पर खेलें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "स्थान 4 पर खेलें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें."
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "स्थान 4 पर खेलें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें.",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. इससे जीत की कतार पूरी होगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1078,7 +1083,8 @@
         "Complete three in a marked straight line to win.": "Três numa linha marcada vencem.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jogar na posição 2. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jogar na posição 3. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jogar na posição 4. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto."
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jogar na posição 4. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto.",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. Isso completará a linha vencedora. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1115,7 +1121,8 @@
         "Complete three in a marked straight line to win.": "先在已画直线上连三子者胜。",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "在位置 2 落子. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
         "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "在位置 3 落子. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
-        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "在位置 4 落子. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。"
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "在位置 4 落子. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。",
+        "4 → 1. This will complete the winning line. This move will give P2 the win.": "4 → 1. 这一步将连成获胜的一线。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1149,28 +1156,162 @@
         "text": "Complete three in a marked straight line to win."
       },
       {
-        "text": "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.",
         "move": {
           "a": -1,
           "b": 1,
           "c": 0
+        },
+        "text": "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 2,
+          "c": 0
+        },
+        "text": "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 3,
+          "c": 0
+        },
+        "text": "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point."
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 4,
+          "c": 0
         }
       },
       {
-        "text": "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.",
         "move": {
           "a": -1,
+          "b": 5,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": -1,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 2,
+          "b": 3,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 1,
           "b": 2,
           "c": 0
         }
       },
       {
-        "text": "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.",
         "move": {
-          "a": -1,
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 2,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 6,
           "b": 3,
           "c": 0
         }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 6,
+          "b": 3,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 5,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 4,
+          "b": 5,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 4,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 0,
+          "c": 0
+        },
+        "text": "4 → 1. This will complete the winning line. This move will give P2 the win."
       }
     ]
   }

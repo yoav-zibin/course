@@ -4972,7 +4972,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "إفراغ يدك ويكون موقف المطالبة النهائية. لا يجب أن تتطابق البطاقات التي تم لعبها وجهاً لوجه مع ما تعلنه.",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "ضع أربع بطاقات على الوجه أسفل تحت الرتبة المطلوبة. لعب عدة بطاقات يلقي اليد بشكل أسرع ولكن يجعل المطالبة أكثر وضوحا.",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "الخصم يتيح المطالبة الوقوف ويضع أسفل بطاقة واحدة للرتبة المطلوبة التالية. التحدي بدلا من ذلك اختبار اللعب السابق.",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "استمر ببطاقة واحدة في المرتبة التالية. قبل كل لعبة ، قرر ما إذا كانت المطالبة الأخيرة قابلة للتصديق بما يكفي لتركها دون منازع."
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "استمر ببطاقة واحدة في المرتبة التالية. قبل كل لعبة ، قرر ما إذا كانت المطالبة الأخيرة قابلة للتصديق بما يكفي لتركها دون منازع.",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "اقبل الادعاء · يفوز P1. إذا لعبت أوراقك الأخيرة, تفوز بمجرد أن يرد اللاعب الآخر دون تحدي, أو يتحدى ويجد أن الادعاء كان صادقا; وإذا كشف الكذبة, تلتقط الكومة ويستمر اللعب. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "capped_draw": "تم بلوغ حد الحركات وكلا اليدين متساويتان — تعادل.",
@@ -5049,7 +5050,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "Leeren Sie Ihre Hand und haben den endgültigen Claimstand. Die Karten, die verdeckt gespielt werden, müssen nicht mit dem übereinstimmen, was Sie ankündigen.",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "Legen Sie vier Karten verdeckt unter den erforderlichen Rang. Mehrere Karten spielen, wirft die Hand schneller, aber macht den Anspruch auffälliger.",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "Der Gegner lässt den Anspruch stehen und legt eine Karte für den nächsten benötigten Rang ab. Herausfordernd würde stattdessen das vorherige Spiel testen.",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Beenden Sie die Aktion mit einer einzigen Karte auf dem nächsten Rang. Entscheiden Sie vor jedem Spiel, ob der letzte Anspruch glaubwürdig genug ist, um unbestritten zu lassen."
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Beenden Sie die Aktion mit einer einzigen Karte auf dem nächsten Rang. Entscheiden Sie vor jedem Spiel, ob der letzte Anspruch glaubwürdig genug ist, um unbestritten zu lassen.",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "Ansage akzeptieren · P1 gewinnt. Spielst du deine letzten Karten aus, gewinnst du, sobald der andere Spieler antwortet, ohne herauszufordern, oder herausfordert und feststellt, dass die Behauptung wahr war; entlarvt er die Lüge, nimmst du den Stapel und das Spiel geht weiter. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "capped_draw": "Das Zuglimit ist erreicht und beide Hände sind gleich: unentschieden.",
@@ -5126,7 +5128,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "Vacía tu mano y haz que el último puesto de reclamo. Las cartas jugadas boca abajo no tienen que coincidir con lo que anuncias.",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "Colocar cuatro cartas boca abajo bajo el rango requerido. Jugar varias cartas arroja la mano más rápido, pero hace que la reclamación sea más visible.",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "El oponente deja que la reclamación se mantenga firme y pone una carta para el siguiente rango requerido. Desafiando en lugar de ello probaría la jugada anterior.",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Continuar con una sola carta en el siguiente rango. Antes de cada juego, decidir si la última reclamación es lo suficientemente creíble como para dejar sin cuestionar."
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Continuar con una sola carta en el siguiente rango. Antes de cada juego, decidir si la última reclamación es lo suficientemente creíble como para dejar sin cuestionar.",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "Aceptar · P1 gana. Si juegas tus últimas cartas, ganas en cuanto el otro jugador responda sin desafiar, o desafíe y descubra que la declaración era verdadera; si descubre la mentira, recoges el pozo y el juego continúa. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "capped_draw": "Se alcanzó el límite de jugadas y ambas manos son iguales: empate.",
@@ -5203,7 +5206,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "Videz votre main et avez le dernier stand de réclamation. Les cartes jouées face vers le bas n'ont pas besoin de correspondre à ce que vous annoncez.",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "Poser quatre cartes face vers le bas sous le rang requis. Jouer plusieurs cartes verse la main plus rapidement, mais rend la revendication plus visible.",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "L'adversaire laisse la réclamation debout et dépose une carte pour le rang suivant requis. Challenging serait plutôt tester la lecture précédente.",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Continuer avec une seule carte sur le rang suivant. Avant chaque jeu, décider si la dernière revendication est suffisamment crédible pour laisser incontestée."
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Continuer avec une seule carte sur le rang suivant. Avant chaque jeu, décider si la dernière revendication est suffisamment crédible pour laisser incontestée.",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "Accepter · P1 gagne. Si vous jouez vos dernières cartes, vous gagnez dès que l'autre joueur répond sans défier, ou défie et découvre que l'annonce était vraie ; s'il démasque le mensonge, vous prenez la pile et la partie continue. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "capped_draw": "La limite de coups est atteinte et les deux mains sont égales : match nul.",
@@ -5280,7 +5284,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "खाली हाथ खाली कर अंतिम दावा है. कार्ड के नीचे नहीं बजता जो आप घोषित करते हैं.",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "अनेक कार्डों से हाथ तेजी से गिर जाता है लेकिन यह दावा और भी स्पष्ट बनाता है ।",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "विरोधी दावा करता है कि अगले आवश्यक वर्ग के लिए एक कार्ड डाल देता है. कबलचिंग बजाय पिछले खेल की जाँच करता.",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "अगले चरण में एक एकल कार्ड के साथ जारी रखें. हर नाटक से पहले, निर्णय लें कि अंतिम दावा ही वर्वंचित करने योग्य है कि क्या बाहर छोड़ दिया जाना है."
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "अगले चरण में एक एकल कार्ड के साथ जारी रखें. हर नाटक से पहले, निर्णय लें कि अंतिम दावा ही वर्वंचित करने योग्य है कि क्या बाहर छोड़ दिया जाना है.",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "दावा स्वीकार करें · P1 जीते. यदि आप अपने आखिरी पत्ते खेलते हैं, तो जैसे ही दूसरा खिलाड़ी बिना चुनौती दिए जवाब देता है, या चुनौती देकर पाता है कि दावा सच था, आप जीत जाते हैं; यदि वह झूठ पकड़ ले, तो आप ढेर उठाते हैं और खेल जारी रहता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "capped_draw": "चालों की सीमा पूरी हो गई और दोनों हाथ बराबर हैं - ड्रॉ।",
@@ -5357,7 +5362,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "Esvazie a mão e tenha a posição final de reivindicação. As cartas jogadas face para baixo não precisam corresponder ao que você anuncia.",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "Coloque quatro cartas cara abaixo sob a classificação necessária. Jogando várias cartas derrama a mão mais rápido, mas torna a reivindicação mais evidente.",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "O adversário deixa a reivindicação ficar e coloca para baixo uma carta para o próximo ranking requerido. Desafio seria, em vez disso, testar o jogo anterior.",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Continuar com uma única carta na próxima classificação. Antes de cada jogo, decidir se a última reivindicação é suficientemente credível para deixar inquestionável."
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "Continuar com uma única carta na próxima classificação. Antes de cada jogo, decidir se a última reivindicação é suficientemente credível para deixar inquestionável.",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "Aceitar · P1 vence. Se você jogar suas últimas cartas, vence assim que o outro jogador responder sem desafiar, ou desafiar e descobrir que a declaração era verdadeira; se ele desmascarar a mentira, você recolhe a pilha e o jogo continua. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "capped_draw": "O limite de jogadas foi atingido e as duas mãos são iguais: empate.",
@@ -5434,7 +5440,8 @@
         "Empty your hand and have the final claim stand. The cards played face down need not match what you announce.": "空空手而有最后的主张牌。 玩牌的面部不需要与您宣布的相匹配 。",
         "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.": "玩几张牌能更快地挥动手,但让申诉更加明显。",
         "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.": "对手让要求方站立,为下一个要求的级别下一张牌。 挑战反而会测试上一场戏。",
-        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "继续下一排的一张牌。 每次比赛之前, 都要决定最后一项索赔是否可信, 以便没有争议 。"
+        "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.": "继续下一排的一张牌。 每次比赛之前, 都要决定最后一项索赔是否可信, 以便没有争议 。",
+        "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win.": "接受声明 · P1获胜. 如果你打出了最后的手牌,只要对方回应时不质疑,或质疑后发现宣称是真的,你就获胜;如果对方抓住了谎言,你收走牌堆,游戏继续。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "capped_draw": "已达到步数上限且双方手牌相同——平局。",
@@ -5632,7 +5639,6 @@
         "text": "Empty your hand and have the final claim stand. The cards played face down need not match what you announce."
       },
       {
-        "text": "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous.",
         "move": {
           "challenge": false,
           "play": {
@@ -5643,10 +5649,10 @@
               23
             ]
           }
-        }
+        },
+        "text": "Lay four cards face down under the required rank. Playing several cards sheds the hand faster but makes the claim more conspicuous."
       },
       {
-        "text": "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play.",
         "move": {
           "challenge": false,
           "play": {
@@ -5654,10 +5660,10 @@
               25
             ]
           }
-        }
+        },
+        "text": "The opponent lets the claim stand and puts down one card for the next required rank. Challenging would instead test the previous play."
       },
       {
-        "text": "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged.",
         "move": {
           "challenge": false,
           "play": {
@@ -5665,7 +5671,179 @@
               13
             ]
           }
+        },
+        "text": "Continue with a single card on the next rank. Before each play, decide whether the last claim is believable enough to leave unchallenged."
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              18,
+              19,
+              20,
+              23
+            ]
+          }
         }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              13,
+              14,
+              18,
+              20
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              2,
+              8,
+              14,
+              20
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": true,
+          "play": null
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              4,
+              10,
+              11,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              2,
+              6,
+              13,
+              28
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              2,
+              6,
+              9
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              2,
+              12,
+              14,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              2,
+              5,
+              7,
+              9
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              5,
+              16,
+              20
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": true,
+          "play": null
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              0,
+              2,
+              4,
+              5
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              27,
+              29,
+              33,
+              43
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": {
+            "cards": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "challenge": false,
+          "play": null
+        },
+        "text": "Accept claim · P1 wins. If you play your last cards, you win as soon as the other player responds without challenging, or challenges and finds the claim was true; if they catch the lie, you take the pile and play continues. This move will give P1 the win."
       }
     ]
   }

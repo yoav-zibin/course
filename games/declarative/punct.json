@@ -3906,7 +3906,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "Sed los primeros en unir dos lados opuestos con una cadena de vuestros puntos superiores: vale cualquiera de las tres direcciones.",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "Jugador 1. Colocar una pieza de tres puntos para que pueda ayudar a conectar los lados opuestos. El PÜNCT marcado es el punto de referencia para su movimiento posterior.",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "Jugador 2. La respuesta comienza otra ruta. Considere qué puntos podrían ser cubiertos por una pieza posterior, ya que cubrir puede restringir el movimiento.",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Jugador 1 · Pieza angular, punto en el extremo izquierdo · ×2 → Pon el punto de color en la casilla 8. Una pieza con cualquier punto cubierto no puede moverse."
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Jugador 1 · Pieza angular, punto en el extremo izquierdo · ×2 → Pon el punto de color en la casilla 8. Una pieza con cualquier punto cubierto no puede moverse.",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "Coloca la pieza para que toque la cadena existente. La cadena conectará los dos bordes de tablero requeridos. El jugador 1 ganará."
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -3979,7 +3980,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "Soyez le premier à relier deux côtés opposés par une chaîne de vos points supérieurs — chacune des trois directions compte.",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "Joueur 1. Placez une pièce à trois points pour qu'elle puisse aider à relier les côtés opposés. Le PÜNCT marqué est le point de référence pour son mouvement ultérieur.",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "Joueur 2. La réponse commence par une autre voie. Considérez quels points pourraient être couverts par une pièce ultérieure, car le recouvrement peut restreindre les mouvements.",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Joueur 1 · Pièce angulaire, point à l'extrémité gauche · ×2 → Mettez le point coloré sur la case 8. Une pièce dont un point est couvert ne peut pas bouger."
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Joueur 1 · Pièce angulaire, point à l'extrémité gauche · ×2 → Mettez le point coloré sur la case 8. Une pièce dont un point est couvert ne peut pas bouger.",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "Placez la pièce de façon à toucher la chaîne existante. La chaîne reliera les deux bords de planche requis. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -4052,7 +4054,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "Verbinde als Erster zwei gegenüberliegende Seiten mit einer Kette deiner obersten Punkte — jede der drei Richtungen zählt.",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "Spieler 1. Platzieren Sie ein Dreipunktstück, damit es helfen kann, gegenüberliegende Seiten zu verbinden. Der markierte PÜNCT ist der Bezugspunkt für seine spätere Bewegung.",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "Spieler 2. Die Antwort beginnt einen anderen Weg. Betrachten Sie, welche Punkte von einem späteren Stück abgedeckt werden könnten, da die Abdeckung die Bewegung einschränken kann.",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Spieler 1 · Winkelstein, Punkt am linken Ende · ×2 → Setze den farbigen Punkt auf Feld 8. Ein Spielstein, bei dem irgendein Punkt bedeckt ist, kann sich nicht bewegen."
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Spieler 1 · Winkelstein, Punkt am linken Ende · ×2 → Setze den farbigen Punkt auf Feld 8. Ein Spielstein, bei dem irgendein Punkt bedeckt ist, kann sich nicht bewegen.",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "Legen Sie das Stück so berührt es die bestehende Kette. Die Kette verbindet die beiden erforderlichen Brettkanten. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -4125,7 +4128,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "Seja o primeiro a ligar dois lados opostos com uma cadeia dos seus pontos superiores — qualquer uma das três direções conta.",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "Jogador 1. Coloque uma peça de três pontos para que possa ajudar a conectar os lados opostos. O PÜNCT marcado é o ponto de referência para seu movimento posterior.",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "Jogador 2. A resposta começa outra rota. Considere quais pontos poderiam ser cobertos por uma peça posterior, uma vez que a cobertura pode restringir o movimento.",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Jogador 1 · Peça angular, ponto na extremidade esquerda · ×2 → Coloque o ponto colorido na casa 8. Uma peça com qualquer ponto coberto não pode se mover."
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "Jogador 1 · Peça angular, ponto na extremidade esquerda · ×2 → Coloque o ponto colorido na casa 8. Uma peça com qualquer ponto coberto não pode se mover.",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "Coloque a peça para que toque a cadeia existente. A cadeia irá conectar as duas bordas da placa requerida. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -4198,7 +4202,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "率先用你最上面的一串圆点把相对的两边连接起来——三个方向中任何一个都算。",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "玩家 1. 放置三点片段, 以便帮助连接对面。 标记的 PüNCT 是其以后移动的参考点 。",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "玩家 2. 答复开始另一条路径。 考虑后一段可以覆盖哪些点, 因为覆盖可以限制行动 。",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "玩家 1 · 拐角棋子，圆点在左端 · ×2 → 把彩色圆点放到格子 8. 任何圆点被覆盖的棋子都不能移动。"
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "玩家 1 · 拐角棋子，圆点在左端 · ×2 → 把彩色圆点放到格子 8. 任何圆点被覆盖的棋子都不能移动。",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "将此片移到它触摸到现有链条。 链条将连接两个所需的边。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -4271,7 +4276,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "अपने सबसे ऊपरी बिंदुओं की शृंखला से दो विपरीत किनारों को जोड़ने वाले पहले खिलाड़ी बनें — तीनों दिशाओं में से कोई भी चलती है।",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "खिलाड़ी 1. एक तीनडो टुकड़े रखें ताकि यह विपरीत पक्ष से कनेक्ट करने में मदद करे. चिह्नित Padact इस पर के आंदोलन का संदर्भ है.",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "खिलाड़ी 2. एक और रास्ता शुरू होता है जिससे एक बार फिर एक बार फिर एक पैर से ढक दिया जाता है ।",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "खिलाड़ी 1 · कोणीय मोहरा, बिंदु बाएँ सिरे पर · ×2 → रंगीन बिंदु खाने 8 पर रखें. जिस मोहरे का कोई बिंदु ढका हो, वह हिल नहीं सकता।"
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "खिलाड़ी 1 · कोणीय मोहरा, बिंदु बाएँ सिरे पर · ×2 → रंगीन बिंदु खाने 8 पर रखें. जिस मोहरे का कोई बिंदु ढका हो, वह हिल नहीं सकता।",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "टुकड़े को रखें ताकि वह मौजूदा जंजीर को छुए. यह श्रृंखला दो वांछित बोर्ड किनारे से कनेक्ट होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -4344,7 +4350,8 @@
         "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts.": "كونا أول من يصل جانبين متقابلين بسلسلة من نقاطكما العليا — أي اتجاه من الاتجاهات الثلاثة يُحتسب.",
         "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.": "اللاعب 1. ضع قطعة من ثلاث نقاط حتى تتمكن من المساعدة في توصيل الجانبين المتقابلين. P ⁇ NCT المعلمة هي النقطة المرجعية لحركتها اللاحقة.",
         "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.": "اللاعب 2. يبدأ الرد مسارًا آخر. النظر في النقاط التي يمكن تغطيتها بقطعة لاحقة ، لأن التغطية يمكن أن تقيد الحركة.",
-        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "اللاعب 1 · قطعة زاوية، النقطة في الطرف الأيسر · ×2 → ضع النقطة الملونة على الخانة 8. والقطعة التي تُغطى أي نقطة من نقاطها لا يمكن تحريكها."
+        "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.": "اللاعب 1 · قطعة زاوية، النقطة في الطرف الأيسر · ×2 → ضع النقطة الملونة على الخانة 8. والقطعة التي تُغطى أي نقطة من نقاطها لا يمكن تحريكها.",
+        "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win.": "ضع القطعة بحيث تلمس السلسلة الحالية. ستقوم السلسلة بتوصيل حواف اللوح المطلوبتين. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "PÜNCT",
@@ -4589,7 +4596,6 @@
         "text": "Be the first to link two opposite sides with a chain of your topmost dots — any of the three directions counts."
       },
       {
-        "text": "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement.",
         "move": {
           "place": 1,
           "cells": [
@@ -4598,10 +4604,10 @@
             40
           ],
           "punct": 17
-        }
+        },
+        "text": "Player 1. Place a three-dot piece so it can help connect opposite sides. The marked PÜNCT is the reference point for its later movement."
       },
       {
-        "text": "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement.",
         "move": {
           "place": 0,
           "cells": [
@@ -4610,10 +4616,10 @@
             194
           ],
           "punct": 183
-        }
+        },
+        "text": "Player 2. The reply starts another route. Consider which dots could be covered by a later piece, since covering can restrict movement."
       },
       {
-        "text": "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move.",
         "move": {
           "place": 3,
           "cells": [
@@ -4622,7 +4628,119 @@
             8
           ],
           "punct": 7
+        },
+        "text": "Player 1 · Angular piece, dot at the left end · ×2 → Put the coloured dot on space 8. A piece with any dot covered cannot move."
+      },
+      {
+        "move": {
+          "place": 4,
+          "cells": [
+            195,
+            204,
+            205
+          ],
+          "punct": 205
         }
+      },
+      {
+        "move": {
+          "place": 0,
+          "cells": [
+            53,
+            67,
+            82
+          ],
+          "punct": 67
+        }
+      },
+      {
+        "move": {
+          "place": 1,
+          "cells": [
+            129,
+            144,
+            158
+          ],
+          "punct": 129
+        }
+      },
+      {
+        "move": {
+          "place": 0,
+          "cells": [
+            1,
+            2,
+            3
+          ],
+          "punct": 2
+        }
+      },
+      {
+        "move": {
+          "place": 0,
+          "cells": [
+            206,
+            207,
+            208
+          ],
+          "punct": 207
+        }
+      },
+      {
+        "move": {
+          "place": 1,
+          "cells": [
+            4,
+            5,
+            6
+          ],
+          "punct": 4
+        }
+      },
+      {
+        "move": {
+          "place": 4,
+          "cells": [
+            200,
+            209,
+            210
+          ],
+          "punct": 210
+        }
+      },
+      {
+        "move": {
+          "place": 2,
+          "cells": [
+            15,
+            16,
+            27
+          ],
+          "punct": 16
+        }
+      },
+      {
+        "move": {
+          "place": 1,
+          "cells": [
+            201,
+            202,
+            203
+          ],
+          "punct": 201
+        }
+      },
+      {
+        "move": {
+          "place": 1,
+          "cells": [
+            83,
+            98,
+            113
+          ],
+          "punct": 83
+        },
+        "text": "Place the piece so it touches the existing chain. The chain will connect the two required board edges. Player 1 will win."
       }
     ]
   }

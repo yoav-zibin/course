@@ -5167,7 +5167,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "كش ملك الملك على متن أوسع. يجمع رئيس الأساقفة بين تحركات الفارس والأسقف.",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "اللاعب 1 · اختر رئيس الأساقفة لـالأبيض على c1 → انتقل إلى d3\nالقفز رئيس الأساقفة على خط البيدق مثل فارس للوصول إلى مربع نشط.",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "اللاعب 2 · اختر بيدق لـالأسود على h7 → انتقل إلى h5\nالأسود يتقدم بيدق الجناح، وترك غرفة رئيس الأساقفة لإظهار حركتها الأخرى.",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "اللاعب 1 · اختر رئيس الأساقفة لـالأبيض على d3 → انتقل إلى c4\nمزلق نفس رئيس الأساقفة قطريا مثل المطران. يمكن أن تختار إما نمط الحركة على كل منعطف."
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "اللاعب 1 · اختر رئيس الأساقفة لـالأبيض على d3 → انتقل إلى c4\nمزلق نفس رئيس الأساقفة قطريا مثل المطران. يمكن أن تختار إما نمط الحركة على كل منعطف.",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "اللاعب 2 · اختر ملك لـالأسود على g7 → انتقل إلى h6\nهذه الحركة رقم 300، وهي الأخيرة المسموح بها. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5219,7 +5220,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Schachmat der König auf dem breiteren Brett. Der Erzbischof kombiniert die Bewegungen eines Ritters und Bischofs.",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Spieler 1 · Weiß, Erzbischof auf c1 auswählen → Nach d3 ziehen\nÜber die Pfandlinie springen wie ein Ritter, um einen aktiven Platz zu erreichen.",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Spieler 2 · Schwarz, Bauer auf h7 auswählen → Nach h5 ziehen\nSchwarz rückt einen Seitenpfahl vor, verlässt den Erzbischofsraum, um seinen anderen Zug zu demonstrieren.",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Spieler 1 · Weiß, Erzbischof auf d3 auswählen → Nach c4 ziehen\nSchieben Sie den gleichen Erzbischof diagonal wie ein Bischof. Es kann entweder Bewegung Muster auf jeder Drehung wählen."
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Spieler 1 · Weiß, Erzbischof auf d3 auswählen → Nach c4 ziehen\nSchieben Sie den gleichen Erzbischof diagonal wie ein Bischof. Es kann entweder Bewegung Muster auf jeder Drehung wählen.",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "Spieler 2 · Schwarz, König auf g7 auswählen → Nach h6 ziehen\nDies ist Zug 300, der letzte erlaubte Zug. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5271,7 +5273,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Jaque mate al rey en la tabla más amplia. El arzobispo combina los movimientos de un caballero y obispo.",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Jugador 1 · Seleccionar arzobispo de Blancas en c1 → Mover a d3\nSalta al arzobispo sobre la línea de peón como un caballero para llegar a una plaza activa.",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Jugador 2 · Seleccionar peón de Negras en h7 → Mover a h5\nBlack avanza un peón del flanco, dejando la sala del arzobispo para demostrar su otro movimiento.",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jugador 1 · Seleccionar arzobispo de Blancas en d3 → Mover a c4\nDeslice el mismo arzobispo diagonalmente como un obispo. Puede elegir cualquiera de los patrones de movimiento en cada turno."
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jugador 1 · Seleccionar arzobispo de Blancas en d3 → Mover a c4\nDeslice el mismo arzobispo diagonalmente como un obispo. Puede elegir cualquiera de los patrones de movimiento en cada turno.",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "Jugador 2 · Seleccionar rey de Negras en g7 → Mover a h6\nEsta es la jugada 300, la última permitida. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5323,7 +5326,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Vérifiez le roi sur le tableau plus large. L'archevêque combine les mouvements d'un chevalier et d'un évêque.",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Joueur 1 · Sélectionner archevêque des Blancs en c1 → Déplacer en d3\nSautez l'archevêque sur la ligne de pions comme un chevalier pour atteindre une place active.",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Joueur 2 · Sélectionner pion des Noirs en h7 → Déplacer en h5\nLe noir avance un pion de flanc, laissant la salle de l'archevêque pour démontrer son autre mouvement.",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Joueur 1 · Sélectionner archevêque des Blancs en d3 → Déplacer en c4\nFaites glisser le même archevêque en diagonale comme un évêque. Il peut choisir l'un ou l'autre motif de mouvement à chaque tour."
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Joueur 1 · Sélectionner archevêque des Blancs en d3 → Déplacer en c4\nFaites glisser le même archevêque en diagonale comme un évêque. Il peut choisir l'un ou l'autre motif de mouvement à chaque tour.",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "Joueur 2 · Sélectionner roi des Noirs en g7 → Déplacer en h6\nC’est le coup numéro 300, le dernier autorisé. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5375,7 +5379,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "राजा को बड़े बोर्ड पर चेक करें। पुजारी एक नायक और पुजारी के आंदोलनों को जोड़ता है।",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "खिलाड़ी 1 · c1 पर सफ़ेद का आर्चबिशप चुनें → d3 पर चलें\nएक सक्रिय चौराहे तक पहुंचने के लिए एक नायक की तरह पाउंड लाइन पर आर्किटेक्ट को कूदें।",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "खिलाड़ी 2 · h7 पर काला का प्यादा चुनें → h5 पर चलें\nब्लैक एक फ्लैन पाउंड को आगे बढ़ाता है, अपने दूसरे कदम को दिखाने के लिए आर्किटेक्चर रूम छोड़ देता है।",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "खिलाड़ी 1 · d3 पर सफ़ेद का आर्चबिशप चुनें → c4 पर चलें\nएक ही आर्किटेक्चर को डायगोनल रूप से एक पुजारी के रूप में स्लाइड करें। यह प्रत्येक मोड़ पर किसी भी आंदोलन पैटर्न का चयन कर सकता है।"
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "खिलाड़ी 1 · d3 पर सफ़ेद का आर्चबिशप चुनें → c4 पर चलें\nएक ही आर्किटेक्चर को डायगोनल रूप से एक पुजारी के रूप में स्लाइड करें। यह प्रत्येक मोड़ पर किसी भी आंदोलन पैटर्न का चयन कर सकता है।",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "खिलाड़ी 2 · g7 पर काला का राजा चुनें → h6 पर चलें\nयह चाल संख्या 300 है, जो आखिरी अनुमत चाल है। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5427,7 +5432,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Checkmate o rei na prancha mais ampla. O arcebispo combina os movimentos de um cavaleiro e bispo.",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Jogador 1 · Selecionar arcebispo das Brancas em c1 → Mover para d3\nSalte o arcebispo sobre a linha de penhora como um cavaleiro para alcançar uma praça ativa.",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Jogador 2 · Selecionar peão das Pretas em h7 → Mover para h5\nBlack avança um peão de flanco, deixando o arcebispo para demonstrar o seu outro movimento.",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jogador 1 · Selecionar arcebispo das Brancas em d3 → Mover para c4\nDeslize o mesmo arcebispo diagonal como um bispo. Pode escolher qualquer um dos movimentos padrão em cada volta."
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jogador 1 · Selecionar arcebispo das Brancas em d3 → Mover para c4\nDeslize o mesmo arcebispo diagonal como um bispo. Pode escolher qualquer um dos movimentos padrão em cada volta.",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "Jogador 2 · Selecionar rei das Pretas em g7 → Mover para h6\nEsta é a jogada 300, a última permitida. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5479,7 +5485,8 @@
         "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "将国王在更宽的板块上交关大主教把骑士和主教的动作结合起来",
         "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "玩家 1 · 选择c1的白方大主教 → 移到 d3\n跳过当场 像个骑士一样 跳过大主教 到达一个活跃广场",
         "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "玩家 2 · 选择h7的黑方兵 → 移到 h5\n黑色的黑衣人从侧翼进进一个棋子 离开大主教房间 展示另一招",
-        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "玩家 1 · 选择d3的白方大主教 → 移到 c4\n向主教一样向右滑动。 它可以选择每个方向的移动模式 。"
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "玩家 1 · 选择d3的白方大主教 → 移到 c4\n向主教一样向右滑动。 它可以选择每个方向的移动模式 。",
+        "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw.": "玩家 2 · 选择g7的黑方王 → 移到 h6\n这是第300步，也是允许的最后一步。 这局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5525,8 +5532,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.",
-        "move": null
+        "text": "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop."
       },
       {
         "text": "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.",
@@ -5551,6 +5557,2086 @@
           "to": 32,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 65,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 65,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 76,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 69,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 69,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 70,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 70,
+          "to": 71,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 73,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 76,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 76,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 75,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 64,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 65,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promo": ""
+        },
+        "text": "Player 2 · Select Black king on g7 → Move to h6\nThis is move 300, the last move allowed. The game will end in a draw."
       }
     ]
   }

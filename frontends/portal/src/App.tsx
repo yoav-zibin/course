@@ -35,7 +35,7 @@ import {readLocalUiTest} from './platform/legacy';
 import {chatReceipt,notificationTarget} from './core/notifications';
 import {playerLink,matchInvitePath} from './core/links';
 import {callbackCode} from './platform/browser-login-protocol';
-import {subscribeAuthHandoff, takeStoredAuthResponse} from './platform/auth-handoff';
+import {subscribeAuthHandoff, takeStoredAuthResponse, takeOAuthLinkResult} from './platform/auth-handoff';
 import type {InAppNotification,Match} from './core/types';
 import {isSinglePlayerMatch} from './ui/match-kind';
 import {useNotificationDelivery} from './ui/useNotificationDelivery';
@@ -84,6 +84,8 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [, setThemeVersion] = useState(0);
   useEffect(() => { applyTheme(themeKey); setThemeVersion(version => version + 1); }, [themeKey]);
   const {width,height} = useWindowDimensions();
+  const [detailViewportHeight,setDetailViewportHeight] = useState(0);
+  const detailPadding = width < 600 ? 14 : 28;
   const insets=useSafeAreaInsets();
   const headerHeight=matchDockSize(width,insets,boardVisible).height+4;
   const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
@@ -112,14 +114,21 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   // handoff page leaves in shared device storage before returning to the portal.
   useEffect(()=>{
     if(Platform.OS!=='web'||!p.ready||!p.baseUrl)return;
+    const returningLink=/^#link-(email|oauth)=/.test(window.location.hash);
+    const link=takeOAuthLinkResult();
+    if(link){
+      setAccount(true);
+      void p.actions.completeOAuthLink(link.provider,link.ticket).catch(()=>{});
+    }
     let active=true;
-    void takeStoredAuthResponse().then(stored=>{if(active&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
+    void takeStoredAuthResponse().then(stored=>{if(active&&!link&&!returningLink&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
     const unsubscribe=subscribeAuthHandoff(p.baseUrl,auth=>{void p.actions.importLogin(auth).catch(()=>{});});
     return ()=>{active=false;unsubscribe();};
   },[p.ready,p.baseUrl]);
   const [account, setAccount] = useState<boolean|null>(null);
   const [menuDestination,setMenuDestination]=useState<'account'|'inbox'|null>(null);
   const content = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const revealSharedDraft=useCallback(()=>content.current?.scrollToEnd({animated:false}),[]);
   const [notice, setNotice] = useState('');
   const [inbox,setInbox] = useState<boolean|null>(null), [notificationBanner,setNotificationBanner] = useState<InAppNotification|null>(null);
   const analyticsId = p.ready && !localOnly && p.baseUrl === 'https://buildplay.fun'
@@ -221,11 +230,29 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     }
     await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[message]});
   };
+  const completingLink=useRef<string|null>(null);
   const receiveLink = async (raw: string | null, attributed=false) => {
     if(!raw)return;
     onCloseMatchMenu();
     const target=playerLink(raw,routeBase);
     const homeUrl=new URL(raw,routeBase);
+    const fragment=new URLSearchParams(homeUrl.hash.slice(1));
+    const emailToken=fragment.get('link-email'),provider=fragment.get('link-oauth');
+    const ticket=provider ? fragment.get('ticket') : null;
+    const proof=ticket||emailToken;
+    if(homeUrl.pathname==='/portal'&&proof&&homeUrl.origin===new URL(routeBase).origin){
+      if(completingLink.current===proof)return;
+      completingLink.current=proof;
+      try {
+        setAccount(true);
+        if(Platform.OS==='web'&&window.location.href===homeUrl.href)window.history.replaceState(null,'','/portal');
+        if(provider&&ticket)await p.actions.completeOAuthLink(provider,ticket);
+        else if(emailToken)await p.actions.completeEmailLink(emailToken);
+      } finally {
+        if(completingLink.current===proof)completingLink.current=null;
+      }
+      return;
+    }
     if(homeUrl.hostname==='expo-sharing'||(Platform.OS==='web'&&homeUrl.pathname==='/portal'&&homeUrl.searchParams.has('incoming'))){
       const draft=await readIncomingShare();
       if(draft?.items.length){
@@ -453,9 +480,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   },[notificationBanner?.id]);
   // Keep the dismissible in-app alert alongside the red unread-count icon.
   // Do not remove this alert without explicit approval from Yoav Zibin, including in response to pending bug reports.
+  const bannerBelowBoard=boardVisible&&notificationBanner?.event==='turn';
   const banner=notificationBanner&&!inbox&&!account&&!matchMenuOpen&&!incomingCall&&!call&&
-    <View pointerEvents="box-none" style={{position:'absolute',top:headerHeight+insets.top+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
-      <View accessibilityLiveRegion="polite" style={{width:'100%',maxWidth:380,backgroundColor:colors.raised,borderRadius:18,padding:10,gap:6,
+    <View pointerEvents="box-none" style={bannerBelowBoard
+      ? {marginHorizontal:12,marginVertical:4,alignItems:'center'}
+      : {position:'absolute',top:headerHeight+insets.top+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
+      <View testID="foreground-notification" accessibilityLiveRegion="polite" style={{width:'100%',maxWidth:380,backgroundColor:colors.raised,borderRadius:18,padding:10,gap:6,
         borderWidth:1,borderColor:colors.accent,boxShadow:'0 8px 24px rgba(0,0,0,0.45)',elevation:10}}>
         <Row><Copy small style={{flex:1,fontWeight:'700'}}>{copyText(chatBanner?'New chat message':'Notifications')}</Copy>
           <Button compact secondary label={copyText('Dismiss')} onPress={()=>setNotificationBanner(null)}>×</Button></Row>
@@ -496,7 +526,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       if(next.notificationId&&notificationScope.current===next.owner)await p.actions.readNotification(next.notificationId);
     });
   };
-  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
+  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} revealSharedDraft={revealSharedDraft} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const Leaderboard=screen==='leaderboard'?(require('./ui/Leaderboard') as typeof import('./ui/Leaderboard')).Leaderboard:null;
@@ -517,7 +547,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={drawerItems} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
-      : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
+      : screen==='games' ? p.selectedGameId ? <GameDetail viewportHeight={Math.max(0,detailViewportHeight-2*detailPadding)} /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
       : Calls ? <Calls key={chatScope} onCall={enterCall}/>
       : Store ? <Store/>
       : Leaderboard ? <Leaderboard/>
@@ -542,16 +572,19 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           contentContainerStyle={gameDetails?s.detailScrollContent:[s.content,gameVisible&&{maxWidth:920},fittedBoard?s.fittedBoard:{padding:width<600?14:28}]}
           keyboardShouldPersistTaps="handled"
           onLayout={contentKey==='games' ? event=>catalogViewport.resize(event.nativeEvent.layout.height)
-            : gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{layout}})=>recordDiagnosticEvent('game_detail_viewport',{
-              height:Math.round(layout.height),width:Math.round(layout.width),
-            }) : undefined}
+            : gameDetails ? ({nativeEvent:{layout}})=>{
+              setDetailViewportHeight(layout.height);
+              if(Platform.OS!=='web')recordDiagnosticEvent('game_detail_viewport',{
+                height:Math.round(layout.height),width:Math.round(layout.width),
+              });
+            } : undefined}
           onScroll={contentKey==='games' ? event=>catalogViewport.update(event.nativeEvent.contentOffset.y,event.nativeEvent.layoutMeasurement.height) : undefined}
           onContentSizeChange={gameDetails&&Platform.OS!=='web' ? (_,height)=>recordDiagnosticEvent('game_detail_content_size',{height:Math.round(height)}) : undefined}
           onScrollEndDrag={gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{contentOffset,contentSize,layoutMeasurement}})=>recordDiagnosticEvent('game_detail_scroll',{
             offset:Math.round(contentOffset.y),contentHeight:Math.round(contentSize.height),viewportHeight:Math.round(layoutMeasurement.height),
           }) : undefined}
           scrollEventThrottle={32}>
-          {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
+          {gameDetails?<View style={[s.content,s.detailContent,{padding:detailPadding}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
       {banner}

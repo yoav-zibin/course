@@ -2573,7 +2573,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "حرّك برجًا إلى الصف البعيد. يحدد اللون الذي تهبط عليه أي برج عدو يتحرك بعد ذلك.",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "اللاعب 1 · المربع b1، الأخضر، برج الأخضر أسود → انتقل إلى b7، البرتقالي (8)\nالبرج الأخضر يهبط على البرتقال، مما اضطر الخصم لاستخدام البرج البرتقالي.",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "اللاعب 2 · انتقل إلى a2، البنفسجي (6)\nالبرتقالي يهبط على الأرجواني. تلك الخطوة واحدة يختار البرج المقبل للاعب الأول.",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "اللاعب 1 · انتقل إلى f6، البني (1)\nالبرج الأرجواني يهبط على اللون البني. دائما تفقد برج منافسك مطابقة قبل اختيار الوجهة."
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "اللاعب 1 · انتقل إلى f6، البني (1)\nالبرج الأرجواني يهبط على اللون البني. دائما تفقد برج منافسك مطابقة قبل اختيار الوجهة.",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "اللاعب 1 · انتقل إلى f8، الأحمر (3)\nستصل هذه القطعة إلى الحافة المقابلة. سيفوز اللاعب 1."
       }
     },
     "de": {
@@ -2626,7 +2627,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Bewegen Sie einen Turm in die weite Reihe. Die Farbe, auf der Sie landen, bestimmt, welcher feindliche Turm sich als nächstes bewegt.",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Spieler 1 · Feld b1, grüner, schwarzer grüner Turm → Nach b7 ziehen, orangefarbener (8)\nDer grüne Turm landet auf orange, zwingt den Gegner, den orangen Turm zu benutzen.",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Spieler 2 · Nach a2 ziehen, violetter (6)\nOrange landet auf lila. Dieser einzelne Zug wählt den nächsten Turm für den ersten Spieler.",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Spieler 1 · Nach f6 ziehen, brauner (1)\nDer lila Turm landet auf braun. Immer überprüfen Sie Ihren Rivalen den passenden Turm, bevor Sie ein Ziel."
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Spieler 1 · Nach f6 ziehen, brauner (1)\nDer lila Turm landet auf braun. Immer überprüfen Sie Ihren Rivalen den passenden Turm, bevor Sie ein Ziel.",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "Spieler 1 · Nach f8 ziehen, roter (3)\nDiese Figur wird den gegenüberliegenden Rand erreichen. Spieler 1 wird gewinnen."
       }
     },
     "es": {
@@ -2679,7 +2681,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Mueva una torre a la fila más lejana. El color que usted aterriza en determina qué torre enemiga se mueve a continuación.",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Jugador 1 · Casilla b1, verde, torre verde negra → Mover a b7, naranja (8)\nLa torre verde aterriza en naranja, forzando al oponente a usar la torre naranja.",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Jugador 2 · Mover a a2, morada (6)\nNaranja aterriza en púrpura. Ese solo movimiento elige la siguiente torre para el primer jugador.",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Jugador 1 · Mover a f6, marrón (1)\nLa torre púrpura aterriza en marrón. Siempre inspeccionar la torre de su rival antes de elegir un destino."
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Jugador 1 · Mover a f6, marrón (1)\nLa torre púrpura aterriza en marrón. Siempre inspeccionar la torre de su rival antes de elegir un destino.",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "Jugador 1 · Mover a f8, roja (3)\nEsta pieza llegará al borde opuesto. Ganará el jugador 1."
       }
     },
     "fr": {
@@ -2732,7 +2735,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Déplacez une tour à la rangée la plus éloignée. La couleur que vous atterrissez détermine la tour ennemie qui se déplace ensuite.",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Joueur 1 · Case b1, verte, tour verte noire → Aller en b7, orange (8)\nLa tour verte atterrit sur l'orange, forçant l'adversaire à utiliser la tour orange.",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Joueur 2 · Aller en a2, violette (6)\nOrange atterrit sur le violet. Ce seul mouvement choisit la tour suivante pour le premier joueur.",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Joueur 1 · Aller en f6, marron (1)\nLa tour pourpre se pose sur le brun. Inspectez toujours la tour correspondante de votre rival avant de choisir une destination."
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Joueur 1 · Aller en f6, marron (1)\nLa tour pourpre se pose sur le brun. Inspectez toujours la tour correspondante de votre rival avant de choisir une destination.",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "Joueur 1 · Aller en f8, rouge (3)\nCette pièce atteindra le bord opposé. Le joueur 1 remportera la partie."
       }
     },
     "hi": {
@@ -2785,7 +2789,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "एक टॉवर को दूर की पंक्ति में स्थानांतरित करें। जिस रंग पर आप उतरते हैं, वह निर्धारित करता है कि दुश्मन टॉवर अगले कदम उठाता है।",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "खिलाड़ी 1 · वर्ग b1, हरी, काली हरी मीनार → b7 पर जाएँ, नारंगी (8)\nग्रीन टॉवर नारंगी पर उतरता है, जिससे प्रतिद्वंद्वी को नारंगी टॉवर का उपयोग करने के लिए मजबूर किया जाता है।",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "खिलाड़ी 2 · a2 पर जाएँ, बैंगनी (6)\nनारंगी भूमि पर पूरपल। यह एकल कदम पहले खिलाड़ी के लिए अगले टॉवर का चयन करता है।",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "खिलाड़ी 1 · f6 पर जाएँ, भूरी (1)\nपेरू टॉवर भूरे रंग पर उतरता है। हमेशा एक गंतव्य चुनने से पहले अपने प्रतिद्वंद्वी के मैच टॉवर की जांच करें।"
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "खिलाड़ी 1 · f6 पर जाएँ, भूरी (1)\nपेरू टॉवर भूरे रंग पर उतरता है। हमेशा एक गंतव्य चुनने से पहले अपने प्रतिद्वंद्वी के मैच टॉवर की जांच करें।",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "खिलाड़ी 1 · f8 पर जाएँ, लाल (3)\nयह मोहरा सामने वाले किनारे पर पहुँच जाएगा। खिलाड़ी 1 जीतेगा।"
       }
     },
     "pt": {
@@ -2838,7 +2843,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Mova uma torre para a fila mais distante. A cor em que você aterrissaria determina qual torre inimiga se move a seguir.",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Jogador 1 · Casa b1, verde, torre verde preta → Mover para b7, laranja (8)\nA torre verde aterra em laranja, forçando o oponente a usar a torre laranja.",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Jogador 2 · Mover para a2, roxa (6)\nLaranja aterra em roxo. Esse movimento escolhe a próxima torre para o primeiro jogador.",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Jogador 1 · Mover para f6, castanha (1)\nA torre roxa aterrissada em marrom. Inspeccione sempre a torre correspondente do seu rival antes de escolher um destino."
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Jogador 1 · Mover para f6, castanha (1)\nA torre roxa aterrissada em marrom. Inspeccione sempre a torre correspondente do seu rival antes de escolher um destino.",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "Jogador 1 · Mover para f8, vermelha (3)\nEsta peça alcançará a borda oposta. O jogador 1 vencerá."
       }
     },
     "zh": {
@@ -2891,7 +2897,8 @@
         "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "将塔移到远行。您所降落的颜色决定了敌人塔下一步移动。",
         "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "玩家 1 · 第b1格，绿色，黑方绿色塔 → 移到 b7，橙色（8）\n绿塔在橙色上降落 迫使对手使用橙色塔",
         "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "玩家 2 · 移到 a2，紫色（6）\n橙色土地紫色。单一个动作为第一个玩家选择下一塔。",
-        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "玩家 1 · 移到 f6，棕色（1）\n紫色塔在棕色上着陆在选择目的地之前 总是检查对手的匹配塔"
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "玩家 1 · 移到 f6，棕色（1）\n紫色塔在棕色上着陆在选择目的地之前 总是检查对手的匹配塔",
+        "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win.": "玩家 1 · 移到 f8，红色（3）\n这枚棋子将抵达对边。 玩家1将获胜。"
       }
     }
   },
@@ -3175,8 +3182,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Move a tower to the far row. The color you land on determines which enemy tower moves next.",
-        "move": null
+        "text": "Move a tower to the far row. The color you land on determines which enemy tower moves next."
       },
       {
         "text": "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.",
@@ -3198,6 +3204,49 @@
           "from": 5,
           "to": 45
         }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 61
+        },
+        "text": "Player 1 · Move to f8, Red (3)\nThis piece will reach the opposite edge. Player 1 will win."
       }
     ]
   }

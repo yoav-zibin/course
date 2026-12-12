@@ -2436,7 +2436,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "العب الشطرنج على رقعة عشرة في ثمانية. يجمع المستشار حركة القلعة والحصان، ورئيس الأساقفة الفيل والحصان. يتحرك الملك ثلاثة مربعات في التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل. يحدث التعادل أيضًا إذا لم يبق سوى الملكين، أو الملكين مع فيل أو حصان واحد.",
         "Checkmate wins.": "كش مات يفوز.",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "اللاعب 1 · اختر بيدق في a2 → انتقل إلى a4. يتقدم البيدق مربعين لكسب مساحة على الملف الخارجي وإطلاق الرخ وراءه.",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "اللاعب 2 · اختر حصان في b8 → انتقل إلى a6. تطوير الفارس نحو مربع نشط. تحريك قطعة من قيمة حتى قبل أن تتمكن من مهاجمة أي شيء."
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "اللاعب 2 · اختر حصان في b8 → انتقل إلى a6. تطوير الفارس نحو مربع نشط. تحريك قطعة من قيمة حتى قبل أن تتمكن من مهاجمة أي شيء.",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "دفع البيدق من a4 إلى a5. وسوف تكسب مساحة على الجناح والبدء في مهاجمة مربع قطري المقبل.",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "تحرك لتعطي الشيك. الملك المنافس لن يكون لديه رد قانوني. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2485,7 +2487,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Schach auf 10 mal 8. Kanzler vereint Turm und Springer, Erzbischof Läufer und Springer. Bei der Rochade zieht der König drei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis. Remis ist auch die Stellung mit nur zwei Königen oder zwei Königen und einem einzelnen Läufer oder Springer.",
         "Checkmate wins.": "Matt gewinnt.",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "Spieler 1 · Bauer auf a2 auswählen → Nach a4 ziehen. Der Bauer rückt zwei Quadrate vor, um Platz auf der äußeren Datei zu gewinnen und den Hahn dahinter freizulassen.",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Spieler 2 · Springer auf b8 auswählen → Nach a6 ziehen. Entwickeln Sie den Ritter in Richtung eines aktiven Platzes. Ein Stück heraus zu bewegen ist wertvoll, sogar bevor es alles angreifen kann."
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Spieler 2 · Springer auf b8 auswählen → Nach a6 ziehen. Entwickeln Sie den Ritter in Richtung eines aktiven Platzes. Ein Stück heraus zu bewegen ist wertvoll, sogar bevor es alles angreifen kann.",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "Drücken Sie die a-pawn von a4 nach a5. Es wird Raum auf der Flanke gewinnen und beginnen, die nächste diagonale Quadrat angreifen.",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "Der gegnerische König hat keine rechtliche Antwort. Spieler 1 gewinnt."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2534,7 +2538,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Ajedrez en 10 por 8. El canciller combina torre y caballo, y el arzobispo alfil y caballo. El enroque mueve el rey tres casillas. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas. También hay tablas si quedan solo los reyes, o los reyes y un único alfil o caballo.",
         "Checkmate wins.": "Gana el mate.",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "Jugador 1 · Elige peón en a2 → Mover a a4. El peón avanza dos cuadrados para ganar espacio en el archivo exterior y liberar la torre detrás de él.",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Jugador 2 · Elige caballo en b8 → Mover a a6. Desarrolla el caballero hacia un cuadrado activo. Mover una pieza es valioso incluso antes de que pueda atacar cualquier cosa."
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Jugador 2 · Elige caballo en b8 → Mover a a6. Desarrolla el caballero hacia un cuadrado activo. Mover una pieza es valioso incluso antes de que pueda atacar cualquier cosa.",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "Empuja el bostezo de a4 a a5. Ganará espacio en el flanco y comenzará a atacar el siguiente cuadrado diagonal.",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "El rey contrario no tendrá respuesta legal. El jugador 1 ganará."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2583,7 +2589,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Échecs sur 10 par 8. Le chancelier combine tour et cavalier, l’archevêque fou et cavalier. Le roi avance de trois cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle. La partie est aussi nulle s’il ne reste que les rois, ou les rois et un seul fou ou cavalier.",
         "Checkmate wins.": "Le mat gagne.",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "Joueur 1 · Choisir pion en a2 → Déplacer en a4. Le pion avance deux carrés pour gagner de l'espace sur le fichier extérieur et relâcher le rook derrière lui.",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Joueur 2 · Choisir cavalier en b8 → Déplacer en a6. Développez le chevalier vers un carré actif. Déplacer une pièce est précieux même avant qu'elle puisse attaquer n'importe quoi."
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Joueur 2 · Choisir cavalier en b8 → Déplacer en a6. Développez le chevalier vers un carré actif. Déplacer une pièce est précieux même avant qu'elle puisse attaquer n'importe quoi.",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "Poussez le pion de a4 à a5. Il gagnera de l'espace sur le flanc et commencera à attaquer la prochaine diagonale.",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "Déplacez-vous pour donner un chèque. Le roi adverse n'aura aucune réponse légale. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2632,7 +2640,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "10 गुणा 8 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा, आर्चबिशप ऊँट और घोड़े जैसा चलता है। कैसलिंग में राजा तीन घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी। केवल दोनों राजा, या दोनों राजा और एक ऊँट या घोड़ा बचने पर भी खेल बराबर होता है।",
         "Checkmate wins.": "मात से जीतें।",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "खिलाड़ी 1 · a2 पर प्यादा चुनें → a4 पर चलें. पैदल आगे बढ़ने की दो वर्गयों को बाहर फ़ाइल पर स्थान पाने के लिए आगे बढ़ा और चित्र को उसके पीछे छोड़ देता है.",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "खिलाड़ी 2 · b8 पर घोड़ा चुनें → a6 पर चलें. एक सक्रिय वर्ग की ओर घोड़े को विकसित करें. एक टुकड़ा बाहर ले जाना मूल्यवान है इससे पहले कि कुछ भी हो सकता है."
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "खिलाड़ी 2 · b8 पर घोड़ा चुनें → a6 पर चलें. एक सक्रिय वर्ग की ओर घोड़े को विकसित करें. एक टुकड़ा बाहर ले जाना मूल्यवान है इससे पहले कि कुछ भी हो सकता है.",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "एक 4 से 5 तक एक समुद्री डाकू को दबाएँ. यह दिशा में जगह प्राप्त होगी और अगले mapap वर्ग पर हमला शुरू होगा.",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "जाँच करने के लिए ले जाएँ. विरोधी राजा के पास कोई कानूनी प्रतिक्रिया नहीं होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2681,7 +2691,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Xadrez em 10 por 8. O chanceler combina torre e cavalo, e o arcebispo bispo e cavalo. No roque o rei move três casas. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam. Também há empate quando restam apenas os reis, ou os reis e um único bispo ou cavalo.",
         "Checkmate wins.": "Xeque-mate vence.",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "Jogador 1 · Escolher peão em a2 → Mover para a4. O peão avança dois quadrados para ganhar espaço no arquivo externo e libertar a torre por trás dele.",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Jogador 2 · Escolher cavalo em b8 → Mover para a6. Desenvolver o cavaleiro para um quadrado ativo. Mover uma peça para fora é valioso mesmo antes que ele possa atacar qualquer coisa."
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "Jogador 2 · Escolher cavalo em b8 → Mover para a6. Desenvolver o cavaleiro para um quadrado ativo. Mover uma peça para fora é valioso mesmo antes que ele possa atacar qualquer coisa.",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "Empurre o peão a de a4 para a5. Ele vai ganhar espaço no flanco e começar a atacar o próximo quadrado diagonal.",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "Mova-se para dar cheque. O rei oposto não terá resposta legal. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2730,7 +2742,9 @@
         "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "在 10×8 棋盘上下棋。大臣可像车或马走，主教骑士可像象或马走。易位时王移动三格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。 棋盘上只剩双王，或双王和一个象或马时，也判和。",
         "Checkmate wins.": "将死获胜。",
         "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.": "玩家 1 · 选择a2的兵 → 移到 a4. 棋子先进两方方 以获得外部文件的空间 并释放后面的木桩",
-        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "玩家 2 · 选择b8的马 → 移到 a6. 将骑士发展到一个活跃的广场。 移动一块块在它攻击任何东西之前 都很重要。"
+        "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.": "玩家 2 · 选择b8的马 → 移到 a6. 将骑士发展到一个活跃的广场。 移动一块块在它攻击任何东西之前 都很重要。",
+        "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square.": "将一只手从A4推到A5 侧翼空间会增加 并开始攻击下一个对角广场",
+        "Move to give check. The opposing king will have no legal response. Player 1 will win.": "移动以检查。 对方国王将没有法律回应。 玩家一将获胜 。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2778,20 +2792,407 @@
         "text": "Checkmate wins."
       },
       {
-        "text": "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it.",
         "move": {
           "from": 60,
           "to": 40,
           "promote": 0
-        }
+        },
+        "text": "Player 1 · Select Pawn on a2 → Move to a4. The pawn advances two squares to gain space on the outside file and release the rook behind it."
       },
       {
-        "text": "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything.",
         "move": {
           "from": 1,
           "to": 20,
           "promote": 0
+        },
+        "text": "Player 2 · Select Knight on b8 → Move to a6. Develop the knight toward an active square. Moving a piece out is valuable even before it can attack anything."
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 30,
+          "promote": 0
+        },
+        "text": "Push the a-pawn from a4 to a5. It will gain space on the flank and start attacking the next diagonal square."
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 25,
+          "promote": 0
         }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 52,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 42,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 43,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 64,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 64,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 42,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 31,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 38,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 37,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 37,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 19,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 29,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 8,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 15,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 17,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 1,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 37,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 26,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 17,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 31,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 35,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 25,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 19,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 34,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 29,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 45,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 38,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 41,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 41,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 9,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 22,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 5,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 24,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 23,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 26,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 14,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 4,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 6,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 14,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 3,
+          "promote": 0
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 5,
+          "promote": 0
+        },
+        "text": "Move to give check. The opposing king will have no legal response. Player 1 will win."
       }
     ]
   }

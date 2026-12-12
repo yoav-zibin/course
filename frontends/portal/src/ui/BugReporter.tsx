@@ -1,7 +1,7 @@
 import {visibleErrorMessage} from '../core/account-scope';
 import {copyText} from '../platform/i18n';
 import React,{useEffect,useRef,useState} from 'react';
-import {Image,Platform,ScrollView,View,useWindowDimensions} from 'react-native';
+import {Image,Platform,ScrollView,type TextInput,View,useWindowDimensions} from 'react-native';
 import Constants from 'expo-constants';
 import {Button,Copy,Field,Notice} from './components';
 import {BugReportDialog} from './BugReportDialog';
@@ -24,9 +24,9 @@ type CaptureContext = {
 // Native reports are presented inside the already-open Modal. Keep the input's
 // state in that rendered tree: relaying each controlled value through the
 // parent/modal effect can overwrite newer native keystrokes with an older value.
-function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}: {
+function BugReportForm({p,screenshot,captureError,captured,draft,inputRef,onClose,onSent}: {
   p:PortalState;screenshot:string|null;captureError:string;captured:CaptureContext;
-  draft:{current:string};onClose:()=>void;onSent:(submittedText:string)=>void;
+  draft:{current:string};inputRef:React.RefObject<React.ComponentRef<typeof TextInput>|null>;onClose:()=>void;onSent:(submittedText:string)=>void;
 }) {
   const [text,setText]=useState(draft.current),[error,setError]=useState(''),[sent,setSent]=useState<{id?:string}|null>(null);
   const [submitting,setSubmitting]=useState(false);
@@ -44,7 +44,7 @@ function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}
     {screenshot&&<Image source={{uri:screenshot}} accessibilityLabel={copyText("Screenshot captured before opening this report")} resizeMode="contain" style={{width:'100%',height:220,borderRadius:8,backgroundColor:'#10141f'}}/>}
     {captureError&&<Notice error>{copyText("Screenshot unavailable: {v0}",{v0:captureError})}</Notice>}
   </>;
-  const input=<Field label={copyText("Bug or feature request")} multiline value={text} onChangeText={value=>{draft.current=value;setText(value);}} maxLength={10000}/>;
+  const input=<Field ref={inputRef} label={copyText("Bug or feature request")} multiline value={text} onChangeText={value=>{draft.current=value;setText(value);}} maxLength={10000}/>;
   const sendError=error&&<Notice error>{error}</Notice>;
   const send=<Button disabled={text.trim().length<5||submitting||!p.ready||!p.baseUrl} onPress={async()=>{
       if(sending.current)return;
@@ -80,13 +80,15 @@ export function BugReporter({p,screen}: {p:PortalState;screen:string}) {
   const scope=JSON.stringify([p.baseUrl,p.account?.id??'visitor']);
   if(!accountDrafts.has(scope))accountDrafts.set(scope,{current:''});
   const draft=useRef(accountDrafts.get(scope)!).current;
+  const inputRef=useRef<React.ComponentRef<typeof TextInput>>(null);
   const busy=useRef(false),opened=useRef(false);
   const current=useRef({p,screen});current.current={p,screen};
   const mounted=useRef(true);
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
   const dimensions=useWindowDimensions();
   useEffect(()=>configureBugControl(()=>{
-    if(busy.current||opened.current)return;
+    if(opened.current){inputRef.current?.focus();return;}
+    if(busy.current)return;
     busy.current=true;
     const started=performance.now();
     recordDiagnosticEvent('bug_capture_started');
@@ -116,7 +118,7 @@ export function BugReporter({p,screen}: {p:PortalState;screen:string}) {
   }),[dimensions.width,dimensions.height]);
   const close=()=>{opened.current=false;setReport(null);recordDiagnosticEvent('bug_report_closed');};
   return <BugReportDialog visible={report!==null} title={copyText("Report a bug or feature request")} onClose={close} wide>
-    {report&&<BugReportForm p={p} screenshot={report.screenshot} captureError={report.error} captured={report.captured} draft={draft} onClose={close} onSent={submittedText=>{
+    {report&&<BugReportForm p={p} screenshot={report.screenshot} captureError={report.error} captured={report.captured} draft={draft} inputRef={inputRef} onClose={close} onSent={submittedText=>{
       // A late response must not erase edits made while it was in flight.
       if(draft.current===submittedText)draft.current='';
     }}/>}

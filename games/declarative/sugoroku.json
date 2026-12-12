@@ -1290,7 +1290,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "اللاعب 1 · اختر النقطة 1 → 1→3 [2]. قضاء اثنين لبدء المدقق على حلبة لها. نتطلع إلى الأمام لقطع معارضة التي يمكن أن تهبط على المدقق المكشوف.",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "اللاعب 1 · اختر النقطة 1 → 1→2 [1]. استخدم القالب الآخر لتحريك مدقق ثانٍ. يمكن أن تقدم العديد من لعبة الداما النشطة المزيد من الخيارات على لفة لاحقة.",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "اللاعب 2 · اختر النقطة 8 → 8→3 [5]. بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور."
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "اللاعب 2 · اختر النقطة 8 → 8→3 [5]. بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "استخدم الستة لنقل آخر مدقق خارجي إلى منطقة المنزل. جميع خمسة عشر من لعبة الداما لاعب 1 سيكون المنزل. لاعب 1 سيفوز."
       },
       "client_strings": {
         "bar_word": "الحاجز",
@@ -1328,7 +1329,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Spieler 1 · Punkt 1 auswählen → 1→3 [2]. Verbringen Sie die beiden, um einen Checker auf seinem Kurs zu starten. Schauen Sie nach vorn nach gegnerischen Teilen, die auf einem exponierten Checker landen könnten.",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Spieler 1 · Punkt 1 auswählen → 1→2 [1]. Verwenden Sie die andere sterben, um eine zweite Dame zu bewegen. Mehrere aktive Dame kann mehr Möglichkeiten auf einem späteren Roll bieten.",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Spieler 2 · Punkt 8 auswählen → 8→3 [5]. Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen."
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Spieler 2 · Punkt 8 auswählen → 8→3 [5]. Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "Verwenden Sie die sechs, um die letzte externe Dame in den Heimbereich zu bewegen. Alle fünfzehn Spieler 1 .s Dame wird dann zu Hause sein. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bar_word": "Bar",
@@ -1366,7 +1368,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Jugador 1 · Seleccionar punto 1 → 1→3 [2]. Gasta los dos para iniciar una verificación en su circuito. Mira hacia delante para piezas opuestas que podrían aterrizar en una verificación expuesta.",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Jugador 1 · Seleccionar punto 1 → 1→2 [1]. Utilice el otro morir para mover un segundo chequeo. Varias fichas activas pueden ofrecer más opciones en un rollo posterior.",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Jugador 2 · Seleccionar punto 8 → 8→3 [5]. Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos."
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Jugador 2 · Seleccionar punto 8 → 8→3 [5]. Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "Utilice los seis para mover el último checker exterior en el área de casa. Todos los quince de las damas del jugador 1 será entonces casa. Jugador 1 ganará."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -1404,7 +1407,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Joueur 1 · Sélectionner le point 1 → 1→3 [2]. Dépensez les deux pour lancer un checker sur son circuit. Regardez devant pour les pièces adverses qui pourraient atterrir sur un checker exposé.",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Joueur 1 · Sélectionner le point 1 → 1→2 [1]. Utilisez l'autre matrice pour déplacer un second vérificateur. Plusieurs vérificateurs actifs peuvent offrir plus de choix sur un rouleau ultérieur.",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Joueur 2 · Sélectionner le point 8 → 8→3 [5]. Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours."
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Joueur 2 · Sélectionner le point 8 → 8→3 [5]. Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "Utilisez le six pour déplacer le dernier vérificateur externe dans la zone d'accueil. Les quinze vérificateurs du joueur 1 , seront alors à la maison. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bar_word": "barre",
@@ -1442,7 +1446,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "खिलाड़ी 1 · बिंदु 1 चुनें → 1→3 [2]. दो को एक चेकर की शुरूआत करने के लिए खर्च कीजिए ।",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "खिलाड़ी 1 · बिंदु 1 चुनें → 1→2 [1]. दूसरी जाँच को चलने के लिए अन्य मृत्यु का प्रयोग करें ।",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "खिलाड़ी 2 · बिंदु 8 चुनें → 8→3 [5]. बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।"
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "खिलाड़ी 2 · बिंदु 8 चुनें → 8→3 [5]. बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "छ: का प्रयोग घर के बाहर चेक के बाहर के इलाके में ले जाने के लिए करें. 1 खिलाड़ी की जाँच तब होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "bar_word": "बार",
@@ -1480,7 +1485,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Jogador 1 · Selecionar ponto 1 → 1→3 [2]. Gaste os dois para iniciar um verificador em seu circuito. Olhe para a frente para peças opostas que poderiam aterrissar em um verificador exposto.",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Jogador 1 · Selecionar ponto 1 → 1→2 [1]. Use o outro morrer para mover um segundo checker. Vários checkers ativos podem oferecer mais opções em um rolamento posterior.",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Jogador 2 · Selecionar ponto 8 → 8→3 [5]. Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos."
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Jogador 2 · Selecionar ponto 8 → 8→3 [5]. Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "Use os seis para mover o último dama para a área de casa. Todos os quinze do dama do jogador 1 . então estará em casa. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -1518,7 +1524,8 @@
         "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。",
         "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "玩家 1 · 选择第1点 → 1→3 [2]. 花两个人在电路上开一个检查器 向前看 可以看到对面的碎片",
         "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "玩家 1 · 选择第1点 → 1→2 [1]. 使用另一个死来移动第二个复选器。 几个活动复选器可以在以后的滚动中提供更多选择 。",
-        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "玩家 2 · 选择第8点 → 8→3 [5]. 落在对手单枚棋子处会把它打到栏上。"
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "玩家 2 · 选择第8点 → 8→3 [5]. 落在对手单枚棋子处会把它打到栏上。",
+        "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win.": "使用 6 将最后一个外部检查器移入主区域。 玩家 1 的 15 个棋手将全部 回家。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "bar_word": "栏",
@@ -1669,28 +1676,1039 @@
         "text": "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win."
       },
       {
-        "text": "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.",
         "move": {
           "from": 0,
+          "to": 2,
+          "die": 2
+        },
+        "text": "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker."
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        },
+        "text": "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 2,
+          "die": 5
+        },
+        "text": "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar."
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 21,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 17,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 19,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 21,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 14,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 3,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 0,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 0,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 21,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 9,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 19,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 5,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 7,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 15,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 22,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 21,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 13,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 7,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 15,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 16,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 1,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 9,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 22,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 2,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 7,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 21,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 21,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 14,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 18,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 13,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 16,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 14,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 20,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 14,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 4,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 4,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 12,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 20,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 19,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 2,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 17,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 7,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 23,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 16,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 21,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 20,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 4,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 22,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 23,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 19,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 14,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 19,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 11,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 19,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 23,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 6,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 22,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 9,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 0,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 20,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 3,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 16,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 4,
           "to": 2,
           "die": 2
         }
       },
       {
-        "text": "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.",
         "move": {
-          "from": 0,
+          "from": 19,
+          "to": 13,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 18,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 18,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 14,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 0,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 9,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 1,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 15,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 10,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 23,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 3,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 4,
+          "die": 6
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 23,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 19,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 22,
+          "die": 3
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 13,
+          "die": 5
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 13,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 23,
+          "die": 2
+        }
+      },
+      {
+        "move": {
+          "from": -1,
+          "to": 20,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 5,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 22,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 17,
+          "die": 4
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3,
+          "die": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
           "to": 1,
           "die": 1
         }
       },
       {
-        "text": "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.",
         "move": {
-          "from": 7,
-          "to": 2,
-          "die": 5
-        }
+          "from": 17,
+          "to": 23,
+          "die": 6
+        },
+        "text": "Use the six to move the last outside checker into the home area. All fifteen of Player 1’s checkers will then be home. Player 1 will win."
       }
     ],
     "vary_seed": true

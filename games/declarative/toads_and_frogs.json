@@ -920,7 +920,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "اتخذ الخطوة القانونية الأخيرة. الضفدع يسافر يمينا والضفادع تسافر يسارا.",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "اللاعب 1 · حدد قطعة العلاجم في الخانة 3 → تقدّم إلى الخانة 4\nخطوة الضفدع في الفضاء المفتوح إلى الأمام. يتحرك كل حيوان في اتجاه واحد فقط.",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "اللاعب 2 · حدد قطعة الضفادع في الخانة 6 → تقدّم إلى الخانة 5\nتقدم ضفدع نحو الضفدع. يمكن أن تصبح الحيوانات المعارضة أحجار انطلاق للقفزات.",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "اللاعب 1 · حدد قطعة العلاجم في الخانة 2 → تقدّم إلى الخانة 3\nانقل ضفدعًا آخر إلى الفجوة. قبل التقدم ، تحقق مما إذا كانت الضفادع المعارضة ستحصل على رد قانوني."
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "اللاعب 1 · حدد قطعة العلاجم في الخانة 2 → تقدّم إلى الخانة 3\nانقل ضفدعًا آخر إلى الفجوة. قبل التقدم ، تحقق مما إذا كانت الضفادع المعارضة ستحصل على رد قانوني.",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · حدد قطعة الضفادع في الخانة 8 → تقدّم إلى الخانة 7\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_legal": "اختر حركة قانونية",
@@ -954,7 +955,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "Machen Sie den letzten legalen Schritt. Kröten reisen rechts und Frösche nach links.",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "Spieler 1 · Kröten, Feld 3, auswählen → Auf Feld 4 ziehen\nSchritt eine Kröte in den offenen Raum voraus. Jedes Tier bewegt sich in nur eine Richtung.",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "Spieler 2 · Frösche, Feld 6, auswählen → Auf Feld 5 ziehen\nVorrücken eines Froschs zur Kröte. Gegensätzliche Tiere können Sprungsteine für Sprünge werden.",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Spieler 1 · Kröten, Feld 2, auswählen → Auf Feld 3 ziehen\nBewegen Sie eine andere Kröte in die Lücke. Bevor Sie voranschreiten, überprüfen, ob die gegnerischen Frösche eine rechtliche Antwort haben."
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Spieler 1 · Kröten, Feld 2, auswählen → Auf Feld 3 ziehen\nBewegen Sie eine andere Kröte in die Lücke. Bevor Sie voranschreiten, überprüfen, ob die gegnerischen Frösche eine rechtliche Antwort haben.",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Frösche, Feld 8, auswählen → Auf Feld 7 ziehen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_legal": "Wähle einen erlaubten Zug",
@@ -988,7 +990,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "Haz el último movimiento legal. Los sapos viajan a la derecha y las ranas a la izquierda.",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "Jugador 1 · Selecciona Sapos, casilla 3 → Avanza a la casilla 4\nPase un sapo hacia el espacio abierto que se encuentra delante. Cada animal se mueve en una sola dirección.",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "Jugador 2 · Selecciona Ranas, casilla 6 → Avanza a la casilla 5\nAvanzar una rana hacia el sapo. Los animales opuestos pueden convertirse en piedras de escalonamiento para saltos.",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Jugador 1 · Selecciona Sapos, casilla 2 → Avanza a la casilla 3\nMueva otro sapo a la brecha. Antes de avanzar, compruebe si las ranas oponentes tendrán una respuesta legal."
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Jugador 1 · Selecciona Sapos, casilla 2 → Avanza a la casilla 3\nMueva otro sapo a la brecha. Antes de avanzar, compruebe si las ranas oponentes tendrán una respuesta legal.",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Selecciona Ranas, casilla 8 → Avanza a la casilla 7\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "server_legal": "Elige una jugada legal",
@@ -1022,7 +1025,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "Faites le dernier mouvement légal. Les crapauds voyagent à droite et les grenouilles voyagent à gauche.",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "Joueur 1 · Choisir Crapauds, case 3 → Avancer en case 4\nÉtape un crapaud dans l'espace ouvert devant. Chaque animal se déplace dans une seule direction.",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "Joueur 2 · Choisir Grenouilles, case 6 → Avancer en case 5\nAvancez une grenouille vers le crapaud. Les animaux qui s'opposent peuvent devenir des tremplins pour sauter.",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Joueur 1 · Choisir Crapauds, case 2 → Avancer en case 3\nDéplacez un autre crapaud dans l'écart. Avant de progresser, vérifiez si les grenouilles adverses auront une réponse légale."
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Joueur 1 · Choisir Crapauds, case 2 → Avancer en case 3\nDéplacez un autre crapaud dans l'écart. Avant de progresser, vérifiez si les grenouilles adverses auront une réponse légale.",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Choisir Grenouilles, case 8 → Avancer en case 7\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_legal": "Choisissez un coup légal",
@@ -1056,7 +1060,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "अंतिम कानूनी कदम उठाएं। उड़ान भरती है और उड़ान भरती है।",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "खिलाड़ी 1 · टोड, खाना 3, चुनें → खाना 4 पर चलें\nआगे खुले स्थान में एक टॉड डालें। प्रत्येक जानवर केवल एक दिशा में चलता है।",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "खिलाड़ी 2 · मेंढक, खाना 6, चुनें → खाना 5 पर चलें\nएक फ्रॉग को टॉड की ओर आगे बढ़ाएं। विरोधी जानवरों को कूदने के लिए चट्टानों में बदल सकते हैं।",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "खिलाड़ी 1 · टोड, खाना 2, चुनें → खाना 3 पर चलें\nएक और टॉड को अंतराल में स्थानांतरित करें। आगे बढ़ने से पहले, यह जांचें कि क्या विपरीत फ्रॉग के पास कानूनी प्रतिक्रिया होगी।"
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "खिलाड़ी 1 · टोड, खाना 2, चुनें → खाना 3 पर चलें\nएक और टॉड को अंतराल में स्थानांतरित करें। आगे बढ़ने से पहले, यह जांचें कि क्या विपरीत फ्रॉग के पास कानूनी प्रतिक्रिया होगी।",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · मेंढक, खाना 8, चुनें → खाना 7 पर चलें\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_legal": "वैध चाल चुनें",
@@ -1090,7 +1095,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "Faz o último movimento legal. Sapos viajam à direita e rãs à esquerda.",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "Jogador 1 · Selecione Sapos, casa 3 → Avance para a casa 4\nPasse um sapo para o espaço aberto à frente. Cada animal move-se em apenas uma direção.",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "Jogador 2 · Selecione Rãs, casa 6 → Avance para a casa 5\nAvancem um sapo para o sapo. Oposição animais podem se tornar pedras de passo para saltos.",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Jogador 1 · Selecione Sapos, casa 2 → Avance para a casa 3\nMova outro sapo para o gap. Antes de avançar, verifique se os sapos opostos terão uma resposta legal."
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "Jogador 1 · Selecione Sapos, casa 2 → Avance para a casa 3\nMova outro sapo para o gap. Antes de avançar, verifique se os sapos opostos terão uma resposta legal.",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Selecione Rãs, casa 8 → Avance para a casa 7\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_legal": "Escolha uma jogada válida",
@@ -1124,7 +1130,8 @@
         "Make the last legal move. Toads travel right and frogs travel left.": "采取最后的法律行动。青蛙往右走 青蛙往左走",
         "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.": "玩家 1 · 选择第 3 格的蟾蜍 → 走到第 4 格\n前面的空旷空间是一条小蛤末每个动物都朝着一个方向移动",
         "Player 2 · Select Frogs, cell 6 → Step to cell 5\nAdvance a frog toward the toad. Opposing animals can become stepping stones for jumps.": "玩家 2 · 选择第 6 格的青蛙 → 走到第 5 格\n把青蛙推到蛤蛙前面反对动物可以成为跳跃的垫脚石。",
-        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "玩家 1 · 选择第 2 格的蟾蜍 → 走到第 3 格\n将另一只蛤蛤蛤在距离上移开。 在前进之前, 请检查对立青蛙是否得到法律答复 。"
+        "Player 1 · Select Toads, cell 2 → Step to cell 3\nMove another toad into the gap. Before advancing, check whether the opposing frogs will have a legal reply.": "玩家 1 · 选择第 2 格的蟾蜍 → 走到第 3 格\n将另一只蛤蛤蛤在距离上移开。 在前进之前, 请检查对立青蛙是否得到法律答复 。",
+        "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 选择第 8 格的青蛙 → 走到第 7 格\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "server_legal": "请选择合法走法",
@@ -1152,8 +1159,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Make the last legal move. Toads travel right and frogs travel left.",
-        "move": null
+        "text": "Make the last legal move. Toads travel right and frogs travel left."
       },
       {
         "text": "Player 1 · Select Toads, cell 3 → Step to cell 4\nStep a toad into the open space ahead. Each animal moves in just one direction.",
@@ -1178,6 +1184,28 @@
           "b": 2,
           "c": 0
         }
+      },
+      {
+        "move": {
+          "a": 6,
+          "b": 5,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 7,
+          "b": 6,
+          "c": 0
+        },
+        "text": "Player 2 · Select Frogs, cell 8 → Step to cell 7\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

@@ -1135,7 +1135,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "أفرغ يدك عن طريق مطابقة البدلة النشطة أو أعلى رتبة. يمكن للبطاقات الخاصة تغيير الدعوى أو مقاطعة اللعب.",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "اللاعب 1 · العب A♥ → اختر ♠\nاستخدمي ace of hearts لتسمية البستوني. يجب على اللاعب التالي الآن النظر في البدلة الجديدة.",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "اللاعب 2 · العب 4♠\nأربعة البستوني يطابق الدعوى التي أعلنها الآس.",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "اللاعب 1 · العب 6♠\nلا يزال هناك بستوني آخر يواصل الدعوى. يمنحك الاحتفاظ ببطاقات من بدلات مختلفة طرقًا أكثر للرد لاحقًا."
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "اللاعب 1 · العب 6♠\nلا يزال هناك بستوني آخر يواصل الدعوى. يمنحك الاحتفاظ ببطاقات من بدلات مختلفة طرقًا أكثر للرد لاحقًا.",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "اللاعب 1 · العب 5♣\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 1."
       },
       "client_strings": {
         "draw": "اسحب {number}",
@@ -1173,7 +1174,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "Leeren Sie Ihre Hand, indem Sie die aktive Farbe oder den oberen Rang. Spezielle Karten können die Farbe ändern oder das Spiel unterbrechen.",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "Spieler 1 · A♥ spielen → ♠ wählen\nBenutze das Herz-Ass, um Pik zu nennen. Der nächste Spieler muss nun den neuen Anzug berücksichtigen.",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "Spieler 2 · 4♠ spielen\nDie Pik-Vier entspricht dem Anzug, der vom Ass erklärt wurde.",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Spieler 1 · 6♠ spielen\nEin weiterer Spaten setzt die Farbe fort. Karten verschiedener Farben zu behalten gibt Ihnen mehr Möglichkeiten, später zu reagieren."
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Spieler 1 · 6♠ spielen\nEin weiterer Spaten setzt die Farbe fort. Karten verschiedener Farben zu behalten gibt Ihnen mehr Möglichkeiten, später zu reagieren.",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "Spieler 1 · 5♣ spielen\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "draw": "Ziehe {number}",
@@ -1211,7 +1213,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "Vacía tu mano haciendo coincidir el palo activo o el rango superior. Las cartas especiales pueden cambiar el palo o interrumpir el juego.",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "Jugador 1 · Jugar A♥ → Elegir ♠\nUsa el as de corazones para nombrar picas. El siguiente jugador debe considerar el nuevo traje.",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "Jugador 2 · Jugar 4♠\nEl cuatro de picas coincide con el traje declarado por el as.",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Jugador 1 · Jugar 6♠\nOtra pala continúa el traje. Mantener cartas de diferentes palos te da más maneras de responder más tarde."
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Jugador 1 · Jugar 6♠\nOtra pala continúa el traje. Mantener cartas de diferentes palos te da más maneras de responder más tarde.",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "Jugador 1 · Jugar 5♣\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 1."
       },
       "client_strings": {
         "draw": "Robar {number}",
@@ -1249,7 +1252,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "Videz votre main en appartenant au costume actif ou au rang supérieur. Les cartes spéciales peuvent changer le costume ou interrompre le jeu.",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "Joueur 1 · Jouer A♥ → Choisir ♠\nUtilisez l'as de cœur pour nommer des piques. Le prochain joueur doit maintenant considérer le nouveau costume.",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "Joueur 2 · Jouer 4♠\nLes quatre piques correspondent au costume déclaré par l'as.",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Joueur 1 · Jouer 6♠\nUne autre pique continue le costume. Garder des cartes de différents costumes vous donne plus de moyens de répondre plus tard."
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Joueur 1 · Jouer 6♠\nUne autre pique continue le costume. Garder des cartes de différents costumes vous donne plus de moyens de répondre plus tard.",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "Joueur 1 · Jouer 5♣\nCe coup videra la main du gagnant. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "draw": "Piocher {number}",
@@ -1287,7 +1291,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "अपने हाथ को सक्रिय सूट या शीर्ष रैंक के अनुरूप करके खाली करें। विशेष कार्ड कपड़े बदल सकते हैं या खेल को बाधित कर सकते हैं।",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "खिलाड़ी 1 · A♥ खेलें → ♠ चुनें\nहृदय के एसी का उपयोग स्पाइड्स को नामित करने के लिए करें। अगले खिलाड़ी को अब नए कपड़े पर विचार करना होगा।",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "खिलाड़ी 2 · 4♠ खेलें\nचार स्पाइड्स एसी द्वारा घोषित सूट के अनुरूप हैं।",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "खिलाड़ी 1 · 6♠ खेलें\nएक और स्पाइडर आगे बढ़ रहा है। अलग-अलग सूटों के कार्ड रखने से आपको बाद में जवाब देने के अधिक तरीके मिलेंगे।"
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "खिलाड़ी 1 · 6♠ खेलें\nएक और स्पाइडर आगे बढ़ रहा है। अलग-अलग सूटों के कार्ड रखने से आपको बाद में जवाब देने के अधिक तरीके मिलेंगे।",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "खिलाड़ी 1 · 5♣ खेलें\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "draw": "खींचें {number}",
@@ -1325,7 +1330,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "Esvazie a mão combinando com o terno ativo ou com o topo. Cartões especiais podem mudar o terno ou interromper o jogo.",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "Jogador 1 · Jogar A♥ → Escolher ♠\nUse o ás de corações para nomear espadas. O próximo jogador deve agora considerar o novo fato.",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "Jogador 2 · Jogar 4♠\nO quatro de espadas corresponde ao fato declarado pelo ás.",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Jogador 1 · Jogar 6♠\nOutra espada continua o traje. Manter cartas de diferentes trajes dá-lhe mais maneiras de responder mais tarde."
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "Jogador 1 · Jogar 6♠\nOutra espada continua o traje. Manter cartas de diferentes trajes dá-lhe mais maneiras de responder mais tarde.",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "Jogador 1 · Jogar 5♣\nEsta jogada esvaziará a mão do vencedor. O jogador 1 vencerá."
       },
       "client_strings": {
         "draw": "Comprar {number}",
@@ -1363,7 +1369,8 @@
         "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.": "匹配活动西装或顶级, 空空手 。 特殊卡可以更改西装或中断播放 。",
         "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.": "玩家 1 · 打出 A♥ → 选择 ♠\n使用红桃 A 来命名黑桃。 下一个玩家现在必须考虑新西装 。",
         "Player 2 · Play 4♠\nThe four of spades matches the suit declared by the ace.": "玩家 2 · 打出 4♠\n黑桃 4 符合A宣布的西装",
-        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "玩家 1 · 打出 6♠\n另一支球队继续执行西装。 保持不同西装的卡片, 让你有更多方法稍后回应。"
+        "Player 1 · Play 6♠\nAnother spade continues the suit. Keeping cards of different suits gives you more ways to respond later.": "玩家 1 · 打出 6♠\n另一支球队继续执行西装。 保持不同西装的卡片, 让你有更多方法稍后回应。",
+        "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win.": "玩家 1 · 打出 5♣\n这一步将让胜者出完手牌。 玩家1将获胜。"
       },
       "client_strings": {
         "draw": "抽第 {number} 张",
@@ -1482,8 +1489,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play.",
-        "move": null
+        "text": "Empty your hand by matching the active suit or top rank. Special cards can change the suit or interrupt play."
       },
       {
         "text": "Player 1 · Play A♥ → Choose ♠\nUse the ace of hearts to name spades. The next player must now consider the new suit.",
@@ -1503,6 +1509,119 @@
         "move": {
           "card": 43
         }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 51,
+          "suit": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 12,
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        },
+        "text": "Player 1 · Play 5♣\nThis play will empty the winning hand. Player 1 will win."
       }
     ]
   }

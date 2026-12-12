@@ -819,7 +819,7 @@ export class PortalStore {
     if(this.localOnly||!account||!isOnline())return;
     const guard=this.capture(),scope=JSON.stringify([this.state.baseUrl,account.id]),day=new Date().toISOString().slice(0,10);
     const profile=this.state.profile,linked=account.linked??account.linked_accounts;
-    const verified=profile?.is_verified===true||account.is_verified===true||linked?.some((item:any)=>['google','email','phone'].includes(item?.kind))?true:profile?.is_verified??account.is_verified;
+    const verified=profile?.is_verified===true||account.is_verified===true||linked?.length?true:profile?.is_verified??account.is_verified;
     const lastDay=profile?.last_token_grant_day??account.last_token_grant_day,total=profile?.free_tokens_granted??account.free_tokens_granted;
     if(verified===false||lastDay>=day||typeof total==='number'&&total>=100||this.dailyLoginDays.get(scope)===day||(this.dailyLoginRetryAfter.get(scope)||0)>Date.now())return;
     const key=JSON.stringify([scope,day]);
@@ -1076,7 +1076,9 @@ export class PortalStore {
       guard();
       if (token === this.selection && (!matchId || this.state.selectedMatch?.id === matchId)) {
         this.clearGame();
-        this.patch({error:copyText('This game is unavailable. Open it again to retry, or choose another game.')});
+        this.patch({error:error.detail?.retired
+          ? copyText('{game} was removed from the catalog. Choose another game.', {game:error.detail.name})
+          : copyText('This game is unavailable. Open it again to retry, or choose another game.')});
       }
       return undefined;
     }
@@ -1112,7 +1114,7 @@ export class PortalStore {
         if (!isValidDownloadedGame(previous,id,version ?? previous?.version)) throw error;
         game = await this.cached(path);guard();
       }
-      if (version === undefined && game?.deleted === true) throw new ApiError(404, 'Game not found');
+      if (version === undefined && game?.deleted === true) throw new ApiError(404, 'Game not found', {retired:true, name:game.name});
       if (!game?.declarative_ui) throw new Error('This game uses an earlier renderer. Open a current game to play.');
       if (!isValidDownloadedGame(game,id,version ?? game.version)) throw new Error('The downloaded game package is incomplete or has the wrong version.');
     }
@@ -1358,11 +1360,10 @@ export class PortalStore {
     const id = response.user_id || response.id;
     if (!id || typeof response.password !== 'string' || !response.password) throw new Error('Invalid browser account response');
     const linked=response.linked_accounts??response.linked;
-    if(verifiedOnly&&(!Array.isArray(linked)||!linked.some((item:any)=>['google','email','phone'].includes(item?.kind))))throw new Error(copyText('Use a verified login in your browser to continue.'));
-    if (link && previous && previous.id !== id) {
-      // The browser handoff proves the newly verified account. Explicit linking
-      // also proves the original guest through headers; no credential enters a URL.
-      await this.api.request('POST', `/users/${encodeURIComponent(previous.id)}/merge`, { into_user_id: id, into_password: response.password }, previous); guard();intentGuard?.();
+    if(verifiedOnly&&(!Array.isArray(linked)||!linked.length))throw new Error(copyText('Use a verified login in your browser to continue.'));
+    if (link && previous && (previous.canonical_user_id || previous.id) !== id) {
+      // Request the original account as survivor on ties, just like provider linking.
+      await this.api.request('POST', `/users/${encodeURIComponent(id)}/merge`, { into_user_id: previous.id, into_password: previous.password }, {...response,id}); guard();intentGuard?.();
       // The backend chooses the stronger login as survivor. Either input's
       // credentials remain an alias; ask for the canonical account before saving.
       response = await this.api.request('GET', '/auth/me', undefined, { ...response, id }); guard();intentGuard?.();
@@ -2211,7 +2212,23 @@ export class PortalStore {
     },
     loadMoreGames: (kind: GameCarousel) => this.loadCarousel(kind, true),
     loadMore: (kind: ListKind) => this.perform(() => this.list(kind, true)),
-    selectGame: (id: string) => this.perform(() => this.selectGame(id)), selectMatch: (id: string, initialMatch?: Match) => this.perform(() => this.selectMatch(id, undefined, initialMatch)), clearMatch: () => this.clearMatch(), clearGame: () => this.clearGame(), importLogin: (response: any) => this.perform(() => this.saveLogin(response)),
+    completeEmailLink: (token:string) => this.perform(async()=>{
+      const guard=this.capture();
+      const auth=await this.request('POST','/auth/email/magic/consume?link=true',{token});
+      guard();
+      await this.saveLogin(auth);
+    }),
+    completeOAuthLink: (provider:string,ticket:string,intentGuard?:()=>void) => this.perform(async()=>{
+      const guard=this.capture();
+      intentGuard?.();
+      const auth=await this.request('POST','/auth/oauth/'+encodeURIComponent(provider)+'/link/complete',{ticket});
+      guard();intentGuard?.();
+      await this.saveLogin(auth,[],intentGuard);
+    }),
+    selectGame: (id: string) => this.perform(() => this.selectGame(id)), selectMatch: (id: string, initialMatch?: Match) => this.perform(() => this.selectMatch(id, undefined, initialMatch)), clearMatch: () => this.clearMatch(), clearGame: () => this.clearGame(), importLogin: (response: any) => this.perform(async()=>{
+      // Only an explicit link flow may change a signed-in account.
+      if(!this.state.account)await this.saveLogin(response);
+    }),
     guest: (name: string,intentGuard?:()=>void) => this.perform(() => this.guest(name,intentGuard)), requestCode: (method: 'email' | 'phone', value: string, delivery?: string) => this.perform(() => this.requestCode(method, value, delivery)),
     browserLogin: (link = false,intentGuard?:()=>void,verifiedOnly=false) => this.perform(() => this.browserLogin(link,intentGuard,verifiedOnly)),
     verifyCode: (method: 'email' | 'phone', id: string, code: string, name?: string, link?: boolean,intentGuard?:()=>void) => this.perform(() => this.verifyCode(method, id, code, name, link,intentGuard)), google: (token: string, link?: boolean,intentGuard?:()=>void) => this.perform(() => this.google(token, link,intentGuard)),

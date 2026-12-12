@@ -252,3 +252,22 @@ def test_game_card_ratings_read_at_most_one_batch() -> None:
         store.client.get_all = original
     assert len(calls) == 1, calls  # one batch (games whose totals are cached are not read again)
 
+
+
+@pytest.mark.parametrize("both_voted", [False, True])
+def test_merge_transfers_votes_comments_and_counts_only_one_player(api: Api, setup, both_voted):
+    owner, ann, game, match = setup
+    store = api.client.app.state.platform._store
+    if hasattr(store, "raw_put"):
+        store.raw_put(store.collection("meta").document("account_lookups"), {"ready": True})
+    if both_voted:
+        assert vote(api, owner, game, "up", match).status_code == 200
+    assert vote(api, ann, game, "down", match, comment="Show the score").status_code == 200
+    api.ok("POST", f"/users/{ann}/merge", as_user=ann,
+           json={"into_user_id": owner, "into_password": api.passwords_by_user_id[owner]})
+    current = api.ok("GET", f"/games/{game}/vote", as_user=owner)
+    assert (current["my_vote"], current["my_comment"]) == ("down", "Show the score")
+    assert not store.list_user_game_votes(ann)
+    assert totals(api, game) == (0, 1)
+    assert vote(api, owner, game, "up").status_code == 200
+    assert totals(api, game) == (1, 0)

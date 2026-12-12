@@ -1779,7 +1779,8 @@
         "Trap the opposing stones so they have no legal slide.": "Trampa las piedras opuestas para que no tengan diapositiva legal.",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Jugador 1 · Ficha de Negras en el punto 1 → Mueve al punto 3\nDeslice una piedra en el centro vacío. Su antigua posición se convierte en el único punto vacío.",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Jugador 2 · Ficha de Blancas en el punto 4 → Mueve al punto 1\nEl oponente utiliza el nuevo hueco. Las piezas sólo pueden deslizarse a lo largo de las conexiones marcadas.",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jugador 1 · Ficha de Negras en el punto 3 → Mueve al punto 4\nMuevase al siguiente punto vacío. Compruebe si el oponente todavía tiene una ruta conectada a él."
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jugador 1 · Ficha de Negras en el punto 3 → Mueve al punto 4\nMuevase al siguiente punto vacío. Compruebe si el oponente todavía tiene una ruta conectada a él.",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "Jugador 2 · Ficha de Blancas en el punto 4 → Mueve al punto 3\nEsta es la jugada 60, la última permitida. La partida terminará en empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1824,7 +1825,8 @@
         "Trap the opposing stones so they have no legal slide.": "Tracez les pierres adverses pour qu'elles n'aient pas de diapositive légale.",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Joueur 1 · Pion du camp Noir au point 1 → Glisser au point 3\nGlissez une pierre dans le centre vide. Sa position ancienne devient le seul point vacant.",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Joueur 2 · Pion du camp Blanc au point 4 → Glisser au point 1\nL'adversaire utilise la nouvelle ouverture. Les pièces ne peuvent glisser que le long des connexions marquées.",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Joueur 1 · Pion du camp Noir au point 3 → Glisser au point 4\nDéplacez-vous dans le point vide suivant. Vérifiez si l'adversaire a encore une route connectée à elle."
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Joueur 1 · Pion du camp Noir au point 3 → Glisser au point 4\nDéplacez-vous dans le point vide suivant. Vérifiez si l'adversaire a encore une route connectée à elle.",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "Joueur 2 · Pion du camp Blanc au point 4 → Glisser au point 3\nC’est le coup numéro 60, le dernier autorisé. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1869,7 +1871,8 @@
         "Trap the opposing stones so they have no legal slide.": "Fallen Sie die gegnerischen Steine, so dass sie keine legale Folie haben.",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Spieler 1 · Stein von Schwarz auf Punkt 1 → Zu Punkt 3 ziehen\nSchieben Sie einen Stein in die leere Mitte. Seine alte Position wird der einzige freie Punkt.",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Spieler 2 · Stein von Weiß auf Punkt 4 → Zu Punkt 1 ziehen\nDer Gegner verwendet die neue Lücke. Stücke können nur entlang der markierten Verbindungen schieben.",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Spieler 1 · Stein von Schwarz auf Punkt 3 → Zu Punkt 4 ziehen\nBewegen Sie sich in den nächsten leeren Punkt. Prüfen Sie, ob der Gegner noch eine verbundene Route zu ihm hat."
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Spieler 1 · Stein von Schwarz auf Punkt 3 → Zu Punkt 4 ziehen\nBewegen Sie sich in den nächsten leeren Punkt. Prüfen Sie, ob der Gegner noch eine verbundene Route zu ihm hat.",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "Spieler 2 · Stein von Weiß auf Punkt 4 → Zu Punkt 3 ziehen\nDies ist Zug 60, der letzte erlaubte Zug. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -1914,7 +1917,8 @@
         "Trap the opposing stones so they have no legal slide.": "Prendam as pedras opostas para não terem nenhum deslize legal.",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Jogador 1 · Peça de Pretas no ponto 1 → Mover para o ponto 3\nDeslize uma pedra para o centro vazio. Sua posição antiga torna-se o único ponto vazio.",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Jogador 2 · Peça de Brancas no ponto 4 → Mover para o ponto 1\nO adversário usa a nova lacuna. As peças só podem deslizar ao longo das conexões marcadas.",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jogador 1 · Peça de Pretas no ponto 3 → Mover para o ponto 4\nMova-se para o próximo ponto vazio. Verifique se o adversário ainda tem uma rota conectada a ele."
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jogador 1 · Peça de Pretas no ponto 3 → Mover para o ponto 4\nMova-se para o próximo ponto vazio. Verifique se o adversário ainda tem uma rota conectada a ele.",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "Jogador 2 · Peça de Brancas no ponto 4 → Mover para o ponto 3\nEsta é a jogada 60, a última permitida. A partida terminará empatada."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1959,7 +1963,8 @@
         "Trap the opposing stones so they have no legal slide.": "利用对立石来打,这样他们就没有合法的滑动片。",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "玩家 1 · 黑方棋子在第1点 → 移到第3点\n将一块石头滑入空心中心。 它的旧位置成为唯一的空位点 。",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "玩家 2 · 白方棋子在第4点 → 移到第1点\n对手使用新空格。 碎片只能沿着标记连接滑动 。",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "玩家 1 · 黑方棋子在第3点 → 移到第4点\n移动到下一个空点。 检查对手是否仍然有连接到它的路径 。"
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "玩家 1 · 黑方棋子在第3点 → 移到第4点\n移动到下一个空点。 检查对手是否仍然有连接到它的路径 。",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "玩家 2 · 白方棋子在第4点 → 移到第3点\n这是第60步，也是允许的最后一步。 这局将以平局结束。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2004,7 +2009,8 @@
         "Trap the opposing stones so they have no legal slide.": "विपरीत पत्थरों को पकड़ो ताकि उनके पास कानूनी स्लाइड न हो।",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "खिलाड़ी 1 · बिंदु 1 पर काले का पत्थर → बिंदु 3 पर सरकाएँ\nएक पत्थर को खाली केंद्र में डाल दें। इसकी पुरानी स्थिति एकमात्र खाली बिंदु बन जाती है।",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "खिलाड़ी 2 · बिंदु 4 पर सफ़ेद का पत्थर → बिंदु 1 पर सरकाएँ\nविरोधी नए अंतर का उपयोग करते हैं। टुकड़े केवल चिह्नित कनेक्शन के साथ स्लाइड कर सकते हैं।",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "खिलाड़ी 1 · बिंदु 3 पर काले का पत्थर → बिंदु 4 पर सरकाएँ\nअगले खाली बिंदु पर जाएं। जांचें कि क्या विरोधी अभी भी इसके लिए एक कनेक्ट मार्ग है।"
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "खिलाड़ी 1 · बिंदु 3 पर काले का पत्थर → बिंदु 4 पर सरकाएँ\nअगले खाली बिंदु पर जाएं। जांचें कि क्या विरोधी अभी भी इसके लिए एक कनेक्ट मार्ग है।",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "खिलाड़ी 2 · बिंदु 4 पर सफ़ेद का पत्थर → बिंदु 3 पर सरकाएँ\nयह चाल संख्या 60 है, जो आखिरी अनुमत चाल है। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -2049,7 +2055,8 @@
         "Trap the opposing stones so they have no legal slide.": "فخ الحجارة المتعارضة بحيث لا يكون لديهم شريحة قانونية.",
         "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "اللاعب 1 · حجر الأسود عند النقطة 1 → حرّك إلى النقطة 3\nانزلق حجراً إلى المركز الفارغ. يصبح موضعه القديم النقطة الوحيدة الشاغرة.",
         "Player 2 · White stone at point 4 → Slide to point 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "اللاعب 2 · حجر الأبيض عند النقطة 4 → حرّك إلى النقطة 1\nيستخدم الخصم الفجوة الجديدة. يمكن أن تنزلق القطع فقط على طول الاتصالات المميزة.",
-        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "اللاعب 1 · حجر الأسود عند النقطة 3 → حرّك إلى النقطة 4\nانتقل إلى النقطة الفارغة التالية. تحقق مما إذا كان الخصم لا يزال لديه طريق متصل به."
+        "Player 1 · Black stone at point 3 → Slide to point 4\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "اللاعب 1 · حجر الأسود عند النقطة 3 → حرّك إلى النقطة 4\nانتقل إلى النقطة الفارغة التالية. تحقق مما إذا كان الخصم لا يزال لديه طريق متصل به.",
+        "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw.": "اللاعب 2 · حجر الأبيض عند النقطة 4 → حرّك إلى النقطة 3\nهذه الحركة رقم 60، وهي الأخيرة المسموح بها. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2086,8 +2093,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Trap the opposing stones so they have no legal slide.",
-        "move": null
+        "text": "Trap the opposing stones so they have no legal slide."
       },
       {
         "text": "Player 1 · Black stone at point 1 → Slide to point 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.",
@@ -2109,6 +2115,349 @@
           "from": 2,
           "to": 3
         }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2
+        },
+        "text": "Player 2 · White stone at point 4 → Slide to point 3\nThis is move 60, the last move allowed. The game will end in a draw."
       }
     ]
   }

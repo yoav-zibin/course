@@ -10034,7 +10034,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "Rodear las piezas enemigas y reducir el ejército opuesto a dos. Las piezas permanecen en triángulos de su propio color.",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "Mueve al capitán de la luz al espacio abierto de la formación. Un capitán puede ayudar a completar un rodeo que los soldados comunes no pueden.",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "Dark mueve otra pieza hacia el concurso. Una captura requiere cerrar los espacios vecinos adecuados, no aterrizar en el objetivo.",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Un grupo puede cubrir más de los vecinos de un enemigo que una pieza aislada."
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Un grupo puede cubrir más de los vecinos de un enemigo que una pieza aislada.",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "Pieza clara en la celda 56 → Mover a la celda 36. Gana reduciendo el ejército enemigo a dos piezas. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "board_label": "Tablero",
@@ -10096,7 +10097,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "Surround des pièces ennemies et réduire l'armée adverse à deux. Les pièces restent sur des triangles de leur propre couleur.",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "Déplacez le capitaine léger dans l'espace ouvert de la formation. Un capitaine peut aider à compléter un environnement que les soldats ordinaires ne peuvent pas.",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "La sombre déplace une autre pièce vers le concours. Une capture nécessite de fermer les espaces voisins appropriés, pas d'atterrir sur la cible.",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Un groupe peut couvrir plus de voisins d'un ennemi qu'un morceau isolé ne peut."
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Un groupe peut couvrir plus de voisins d'un ennemi qu'un morceau isolé ne peut.",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "Pièce claire sur la cellule 56 → Aller sur la cellule 36. Gagnez en réduisant l'armée ennemie à deux pièces. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "board_label": "Plateau",
@@ -10158,7 +10160,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "Umschließen Sie feindliche Stücke und reduzieren Sie die gegnerische Armee auf zwei. Stücke bleiben auf Dreiecken ihrer eigenen Farbe.",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "Verschieben Sie den leichten Kapitän in den offenen Raum der Formation. Ein Kapitän kann helfen, eine Umgebung abzuschließen, die normale Soldaten nicht können.",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "Dark bewegt ein weiteres Stück in Richtung des Wettbewerbs. Eine Erfassung erfordert das Schließen der richtigen benachbarten Räume, nicht auf dem Ziel landen.",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Eine Gruppe kann mehr Nachbarn eines Feindes bedecken als ein isoliertes Stück."
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Eine Gruppe kann mehr Nachbarn eines Feindes bedecken als ein isoliertes Stück.",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "Helle Figur auf Zelle 56 → Nach Zelle 36 ziehen. Gewinne, indem du die feindliche Armee auf zwei Figuren reduzierst. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "board_label": "Brett",
@@ -10220,7 +10223,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "Enrole peças inimigas e reduza o exército oposto para dois. Peças permanecer em triângulos de sua própria cor.",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "Mova o capitão da luz para o espaço aberto da formação.",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "A Dark move outra peça para o concurso. Uma captura requer fechar os espaços vizinhos adequados, não aterrissar no alvo.",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Um grupo pode cobrir mais vizinhos de um inimigo do que uma peça isolada."
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "Um grupo pode cobrir mais vizinhos de um inimigo do que uma peça isolada.",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "Peça clara na célula 56 → Mover para a célula 36. Vença reduzindo o exército inimigo a duas peças. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "board_label": "Tabuleiro",
@@ -10282,7 +10286,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "包围敌人,将敌军减为两分 碎片留在他们自己的三角形上",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "船长可以帮助完成普通士兵无法完成的包围",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "黑暗又向比赛移动另一块。抓捕需要关闭适当的邻里空间,而不是降落在目标上。",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "一组人可以覆盖敌人的邻居 而不是孤立的一小块"
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "一组人可以覆盖敌人的邻居 而不是孤立的一小块",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "浅色棋子在格子 56 → 移动到格子 36. 将敌军减少到只剩两枚棋子即可获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "board_label": "棋盘",
@@ -10344,7 +10349,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "दुश्मन टुकड़े करके विरोधी सेना को दो से कम करो. टुकड़े अपने ही रंग के त्रिकोण पर रहते हैं.",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "प्रकाश कप्तान को निर्माण स्थान में ले जाएँ. एक कप्तान एक घेर पूरा करने में मदद कर सकता है कि साधारण सैनिकों नहीं कर सकते.",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "गहरे गहरे सागर में एक और टुकड़ा दौड़ता है ।",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "दूसरी लाइट टुकड़े आगे. एक समूह दुश्मन के पड़ोसियों से अधिक कवर कर सकता है एक अलग टुकड़े से."
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "दूसरी लाइट टुकड़े आगे. एक समूह दुश्मन के पड़ोसियों से अधिक कवर कर सकता है एक अलग टुकड़े से.",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "हल्का मोहरा खाने 56 पर → खाने 36 पर चलें. शत्रु सेना को दो मोहरों तक घटाकर जीतें. इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "board_label": "बोर्ड",
@@ -10406,7 +10412,8 @@
         "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color.": "قطع العدو المحيطة وتقليل الجيش المعارض إلى اثنين. تبقى القطع على مثلثات من لونها الخاص.",
         "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.": "نقل قائد الضوء في الفضاء المفتوح تشكيل. يمكن للكابتن المساعدة في إكمال محيط أن الجنود العاديين لا يستطيعون.",
         "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.": "الظلام يتحرك قطعة أخرى نحو المسابقة. يتطلب التقاط إغلاق المساحات المجاورة المناسبة ، وليس الهبوط على الهدف.",
-        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "تقدم قطعة خفيفة ثانية. يمكن للمجموعة تغطية جيران العدو أكثر من قطعة معزولة."
+        "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.": "تقدم قطعة خفيفة ثانية. يمكن للمجموعة تغطية جيران العدو أكثر من قطعة معزولة.",
+        "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win.": "قطعة فاتحة على الخلية 56 → انقل إلى الخلية 36. افوز بتقليص جيش العدو إلى قطعتين. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "board_label": "اللوحة",
@@ -10572,25 +10579,674 @@
         "text": "Surround enemy pieces and reduce the opposing army to two. Pieces stay on triangles of their own color."
       },
       {
-        "text": "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot.",
         "move": {
           "from": 100,
           "to": 102
-        }
+        },
+        "text": "Move the light captain into the formation's open space. A captain can help complete a surround that ordinary soldiers cannot."
       },
       {
-        "text": "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target.",
         "move": {
           "from": 11,
           "to": 9
+        },
+        "text": "Dark moves another piece toward the contest. A capture requires closing the proper neighboring spaces, not landing on the target."
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 31
+        },
+        "text": "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can."
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 52
         }
       },
       {
-        "text": "Advance a second light piece. A group can cover more of an enemy's neighbors than an isolated piece can.",
+        "move": {
+          "from": 29,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 13
+        }
+      },
+      {
         "move": {
           "from": 10,
           "to": 31
         }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 100
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 71
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 70
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 72
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 70,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 68
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 70
+        }
+      },
+      {
+        "move": {
+          "from": 111,
+          "to": 94
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 113,
+          "to": 115
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 92
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 87
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 71
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 68
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 85
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 70,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 77
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 96,
+          "to": 94
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 102,
+          "to": 104
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 72
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 66
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 117
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 58
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 55
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 35
+        },
+        "text": "Light piece on cell 56 → Move to cell 36. Win by reducing the enemy army to two pieces. This move will give P1 the win."
       }
     ]
   }

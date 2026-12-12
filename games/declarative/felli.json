@@ -2282,7 +2282,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "Captura todas las piezas enemigas para ganar. Si en tu turno no tienes ningún movimiento legal, pasas. Si pasan 300 jugadas sin ganador, la partida es empate.",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "Felli, el juego marroquí de los dos triángulos: seis piezas de marfil se enfrentan a seis de ébano en un tablero de 13 puntos unidos por el centro — salta para capturar, encadena tus saltos y captura todas las piezas enemigas; quien se queda sin movimiento legal simplemente pasa.",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "Jugador 1 · Marfil, punto 10 → Avanza al punto 7. Ivory toma la conexión central entre los dos triángulos.",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Jugador 2 · Pasar. Ebony no tiene movimiento disponible, por lo que pasar deja la posición intacta y devuelve la iniciativa a Ivory."
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Jugador 2 · Pasar. Ebony no tiene movimiento disponible, por lo que pasar deja la posición intacta y devuelve la iniciativa a Ivory.",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "Paso la pieza de marfil del punto 13 al punto 10. Entrará en el interior, donde más conexiones pueden conducir a un salto.",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "Saltar la última pieza enemiga. Con seis capturas, el jugador 1 habrá despejado el lado opuesto. Jugador 1 ganará."
       },
       "client_strings": {
         "pass_button": "Pasar",
@@ -2337,7 +2339,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "Prenez toutes les pièces ennemies pour gagner. Si vous n'avez aucun coup légal à votre tour, vous passez. Si 300 coups passent sans vainqueur, la partie est nulle.",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "Felli, le jeu marocain des deux triangles : six pièces ivoire affrontent six pièces ébène sur un plateau de 13 points reliés par le centre — sautez pour capturer, enchaînez vos sauts, et prenez toutes les pièces ennemies ; un joueur sans coup légal passe simplement son tour.",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "Joueur 1 · Ivoire, point 10 → Avancer au point 7. L'ivoire prend la liaison centrale entre les deux triangles. Cet espace contrôle le mouvement entre les moitiés.",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Joueur 2 · Passer. Ebony n'a pas de mouvement disponible, donc passer laisse la position intacte et retourne l'initiative à l'ivoire."
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Joueur 2 · Passer. Ebony n'a pas de mouvement disponible, donc passer laisse la position intacte et retourne l'initiative à l'ivoire.",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "Étapez la pièce d'ivoire du point 13 au point 10. Elle entrera dans l'intérieur, où plus de connexions peuvent conduire à un saut.",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "Sauter la dernière pièce ennemie. Avec six captures, le joueur 1 aura dégagé le côté adverse. Le joueur 1 gagnera."
       },
       "client_strings": {
         "pass_button": "Passer",
@@ -2392,7 +2396,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "Schlagen Sie alle feindlichen Steine, um zu gewinnen. Haben Sie in Ihrem Zug keinen legalen Zug, passen Sie. Vergehen 300 Züge ohne Sieger, ist die Partie unentschieden.",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "Felli, das marokkanische Spiel der zwei Dreiecke: Sechs Elfenbein-Steine stehen sechs Ebenholz-Steinen auf einem Brett mit 13 Punkten gegenüber, die in der Mitte verbunden sind — springen Sie zum Schlagen, verketten Sie Ihre Sprünge und schlagen Sie alle feindlichen Steine; ein Spieler ohne legalen Zug passt einfach.",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "Spieler 1 · Elfenbein, Punkt 10 → Ziehe zu Punkt 7. Elfenbein nimmt die zentrale Verbindung zwischen den beiden Dreiecken. Dieser Raum steuert die Bewegung zwischen den Hälften.",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Spieler 2 · Passen. Ebenholz hat keinen Zug zur Verfügung, so dass das Überschreiten der Position intakt bleibt und die Initiative an Elfenbein zurückgibt."
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Spieler 2 · Passen. Ebenholz hat keinen Zug zur Verfügung, so dass das Überschreiten der Position intakt bleibt und die Initiative an Elfenbein zurückgibt.",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "Schritt das Elfenbeinstück von Punkt 13 bis Punkt 10. Es wird in den Innenraum, wo mehr Verbindungen zu einem Sprung führen kann.",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "Springen Sie das letzte feindliche Stück. Mit sechs Captures, Spieler 1 hat die gegnerische Seite gelöscht. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "pass_button": "Passen",
@@ -2447,7 +2453,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "Capture todas as peças inimigas para vencer. Se você não tiver nenhum movimento legal na sua vez, você passa. Se passarem 300 jogadas sem vencedor, o jogo é empate.",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "Felli, o jogo marroquino dos dois triângulos: seis peças de marfim enfrentam seis de ébano em um tabuleiro de 13 pontos unidos pelo centro — salte para capturar, encadeie seus saltos e capture todas as peças inimigas; quem fica sem movimento legal simplesmente passa.",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "Jogador 1 · Marfim, ponto 10 → Avance ao ponto 7. O marfim toma a conexão central entre os dois triângulos. Esse espaço controla o movimento entre as metades.",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Jogador 2 · Passar. O ébano não tem nenhum movimento disponível, então passar deixa a posição intacta e devolve a iniciativa ao Marfim."
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "Jogador 2 · Passar. O ébano não tem nenhum movimento disponível, então passar deixa a posição intacta e devolve a iniciativa ao Marfim.",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "Passe a peça de marfim do ponto 13 para o ponto 10. Entrará no interior, onde mais conexões podem levar a um salto.",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "Salta a última peça inimiga. Com seis capturas, o jogador 1 terá eliminado o lado oposto. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "pass_button": "Passar",
@@ -2502,7 +2510,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "吃掉全部敌子即可获胜。若轮到你时无合法步可走，你就跳过本回合。若 300 步后仍无胜者，则为平局。",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "费利棋，摩洛哥的双三角棋戏：六枚象牙色棋子与六枚乌木色棋子在一块由中心相连的13点棋盘上对弈——跳吃、连吃，吃光对方所有棋子；无路可走的一方只需跳过回合。",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "玩家 1 · 象牙色，点 10 → 移到点 7. 象牙则占据两个三角之间的中心连接。 空间控制着两半之间的移动。",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "玩家 2 · 跳过. 欧邦没有可用的移动, 所以过路留下的位置没有变化 并且返回倡议 象牙。"
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "玩家 2 · 跳过. 欧邦没有可用的移动, 所以过路留下的位置没有变化 并且返回倡议 象牙。",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "象牙从13点步进10点 进入内地 更多的连接可以导致跳跃",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "跳过最后的敌人部分。 6个捕捉, 玩家 1 将会清除对立方。 玩家 1 将会赢 。"
       },
       "client_strings": {
         "pass_button": "跳过",
@@ -2557,7 +2567,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "जीतने के लिए दुश्मन की सभी गोटियाँ कब्ज़ा करें। यदि आपकी बारी में कोई वैध चाल नहीं है, तो आप बारी छोड़ देते हैं। यदि बिना विजेता के 300 चालें बीत जाती हैं, तो खेल ड्रॉ है।",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "फ़ेली, दो त्रिभुजों का मोरक्को का खेल: केंद्र से जुड़े 13 बिंदुओं वाले बोर्ड पर छह हाथीदांत गोटियाँ छह आबनूस गोटियों का सामना करती हैं — कब्ज़े के लिए छलांग लगाएँ, अपनी छलांगों को जोड़ें, और दुश्मन की सभी गोटियाँ कब्ज़ा करें; जिसके पास कोई वैध चाल न हो, वह बस बारी छोड़ देता है।",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "खिलाड़ी 1 · हाथीदाँत, बिंदु 10 → बिंदु 7 पर चलें. पोकर दो त्रिकोण के बीच केंद्र कनेक्शन लेता है. उस जगह पर HANFs के बीच की दूरी नियंत्रण.",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "खिलाड़ी 2 · चाल छोड़ें. एबोनी में कोई कदम नहीं है, इसलिए स्थिति को बरकरार रखने और जंग के लिए पहल करने के बाद स्थिति को सीमित कर देते हैं ।"
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "खिलाड़ी 2 · चाल छोड़ें. एबोनी में कोई कदम नहीं है, इसलिए स्थिति को बरकरार रखने और जंग के लिए पहल करने के बाद स्थिति को सीमित कर देते हैं ।",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "यह भीतरी भाग में प्रवेश करेगा, जहाँ और भी कनेक्शन एक कूद सकते हैं ।",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "अंतिम दुश्मन टुकड़ा को जम्प करें. छह कैप्चर के साथ, खिलाड़ी 1 ने विरोधी पक्ष को मंजूरी दे दी होगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "pass_button": "चाल छोड़ें",
@@ -2612,7 +2624,9 @@
         "Take all the enemy pieces to win. If you have no legal move on your turn, you pass. If 300 moves pass with no winner, the game is a draw.": "قم بأسر جميع قطع العدو لتفوز. إذا لم يكن لديك أي حركة قانونية في دورك، فتخطَّ دورك. إذا مرت 300 حركة دون فائز، فاللعبة تعادل.",
         "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes.": "فيلي، لعبة المثلثين المغربية: ست قطع عاجية تواجه ست قطع أبنوسية على لوحة من 13 نقطة متصلة بالمركز — اقفز للأسر، وسلسل قفزاتك، وآسر كل قطع العدو؛ ومن لا يملك أي حركة قانونية يتخطى دوره ببساطة.",
         "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.": "اللاعب 1 · العاجي، النقطة 10 → انتقل إلى النقطة 7. العاج يأخذ اتصال مركز بين المثلثين. أن الفضاء يتحكم الحركة بين نصفين.",
-        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "اللاعب 2 · تخطي. الأبنوس ليس لديه أي حركة متاحة ، لذلك يمر يترك الموقف سليما ويعيد المبادرة إلى العاج."
+        "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.": "اللاعب 2 · تخطي. الأبنوس ليس لديه أي حركة متاحة ، لذلك يمر يترك الموقف سليما ويعيد المبادرة إلى العاج.",
+        "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump.": "خطوة قطعة العاج من النقطة 13 إلى النقطة 10. وسوف تدخل الداخل، حيث المزيد من الاتصالات يمكن أن يؤدي إلى قفزة.",
+        "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win.": "القفز قطعة العدو الماضي. مع ستة يلتقط, لاعب 1 سوف يكون مسح الجانب المقابل. لاعب 1 سيفوز."
       },
       "client_strings": {
         "pass_button": "تخطي",
@@ -2663,17 +2677,155 @@
         "text": "Felli, the Moroccan game of two triangles: six ivory pieces face six ebony pieces on a 13-point board joined at the centre — leap to capture, chain your leaps, and take every enemy piece; a player left with no legal move simply passes."
       },
       {
-        "text": "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves.",
         "move": {
           "from": 9,
+          "to": 6
+        },
+        "text": "Player 1 · Ivory, point 10 → Step to point 7. Ivory takes the center connection between the two triangles. That space controls movement between the halves."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory."
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 9
+        },
+        "text": "Step the ivory piece from point 13 to point 10. It will enter the interior, where more connections can lead to a jump."
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 11,
           "to": 6
         }
       },
       {
-        "text": "Player 2 · Pass. Ebony has no available move, so passing leaves the position intact and returns the initiative to Ivory.",
         "move": {
-          "pass": true
+          "from": 1,
+          "to": 4
         }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 5
+        },
+        "text": "Jump the last enemy piece. With six captures, Player 1 will have cleared the opposing side. Player 1 will win."
       }
     ]
   }

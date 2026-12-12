@@ -11547,7 +11547,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "Rummy indio (Paplu) para dos jugadores: 13 cartas para cada uno de dos mazos, un comodín descubierto convierte todo un número en comodín, y la mano se gana declarando al menos dos escaleras — una de ellas pura.",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "Jugador 2 · Robar del mazo. Un sorteo de acciones le da al jugador una carta extra para ayudar a construir secuencias y conjuntos, incluyendo la secuencia pura requerida.",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "Jugador 2 · K♠ → Descartar K♠. Deseche el rey de picas para volver al tamaño de la mano requerido. Mantenga las tarjetas que pueden trabajar juntos en una declaración legal.",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Jugador 1 · Coger el descarte. No puedes descartar la carta que acabas de coger del pozo."
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Jugador 1 · Coger el descarte. No puedes descartar la carta que acabas de coger del pozo.",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "Declara la mano completada y desecha la carta de acabado. Los grupos presentados satisfarán la declaración ganadora. El jugador 1 ganará."
       },
       "client_strings": {
         "title": "Rummy indio",
@@ -11642,7 +11643,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "Le rami indien (Paplu) pour deux joueurs : 13 cartes chacun de deux jeux, un joker retourné rend tout un rang sauvage, et la donne se gagne en déclarant au moins deux suites — dont une pure.",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "Joueur 2 · Piocher. Un tirage au sort donne au joueur une carte supplémentaire pour aider à construire des séquences et des ensembles, y compris la séquence pure requise.",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "Joueur 2 · K♠ → Défausser K♠. Jeter le roi des piques pour revenir à la taille requise de la main. Gardez des cartes qui peuvent travailler ensemble dans une déclaration légale.",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Joueur 1 · Prendre la défausse. Vous ne pouvez pas défausser la carte que vous venez de prendre dans la défausse."
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Joueur 1 · Prendre la défausse. Vous ne pouvez pas défausser la carte que vous venez de prendre dans la défausse.",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "Déclarez la main remplie et jetez la carte de fin d'année. Les groupes soumis satisferont la déclaration gagnante. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Rami indien",
@@ -11737,7 +11739,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "Indisches Rommé (Paplu) für zwei Spieler: 13 Karten für jeden aus zwei Blättern, ein aufgedeckter Joker macht einen ganzen Rang zum Joker, und das Blatt wird gewonnen, indem man mindestens zwei Folgen meldet — eine davon rein.",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "Spieler 2 · Vom Stock ziehen. Ein Aktien-Ziehen gibt dem Spieler eine zusätzliche Karte, um Sequenzen und Sätze zu erstellen, einschließlich der erforderlichen reinen Sequenz.",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "Spieler 2 · K♠ → K♠ abwerfen. Verwerfen Sie den Pik-König, um wieder auf die erforderliche Handgröße zu gelangen. Halten Sie Karten, die in einer rechtlichen Erklärung zusammen arbeiten können.",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Spieler 1 · Den Abwurf nehmen. Sie können die Karte, die Sie gerade vom Stapel genommen haben, nicht abwerfen."
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Spieler 1 · Den Abwurf nehmen. Sie können die Karte, die Sie gerade vom Stapel genommen haben, nicht abwerfen.",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "Beschreiben Sie die fertige Hand und werfen Sie die fertige Karte ab. Die eingereichten Gruppen werden die Gewinnerklärung erfüllen. Spieler 1 gewinnt."
       },
       "client_strings": {
         "title": "Indisches Rommé",
@@ -11832,7 +11835,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "Rummy indiano (Paplu) para dois jogadores: 13 cartas para cada um de dois baralhos, um curinga virado torna todo um valor curinga, e a mão ganha-se declarando pelo menos duas sequências — uma delas pura.",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "Jogador 2 · Comprar do monte. Um empate de estoque dá ao jogador uma carta extra para ajudar a construir sequências e conjuntos, incluindo a sequência pura necessária.",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "Jogador 2 · K♠ → Descartar K♠. Descarte o rei de espadas para voltar ao tamanho de mão necessário. Guarde cartas que podem trabalhar juntos em uma declaração legal.",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Jogador 1 · Pegar o descarte. Não pode descartar a carta que acabou de pegar da pilha."
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "Jogador 1 · Pegar o descarte. Não pode descartar a carta que acabou de pegar da pilha.",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "Declare a mão completada e descarte o cartão de acabamento. Os grupos submetidos satisfazem a declaração vencedora. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Rummy indiano",
@@ -11927,7 +11931,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "双人印度拉米（Paplu）：每人从两副牌中发13张，翻开的一张鬼牌使整个点数成为百搭，申报至少两条顺子（其中一条为纯顺子）即可赢得本局。",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "玩家 2 · 从牌堆摸牌. 股票图纸给玩家多一张卡片,帮助构建序列和组装,包括所需的纯序。",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "玩家 2 · K♠ → 弃掉 K♠. 丢弃黑桃 K 以恢复到所需的手大小。 保留能够以法律声明方式共通的卡片 。",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "玩家 1 · 拿取弃牌. 您不能弃掉刚从弃牌堆拿取的牌。"
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "玩家 1 · 拿取弃牌. 您不能弃掉刚从弃牌堆拿取的牌。",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "宣布完成的手并丢弃最后的牌。 提交的组将满足获胜的申报。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "印度拉米",
@@ -12022,7 +12027,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "दो खिलाड़ियों के लिए इंडियन रमी (पापलू): दो गड्डियों से प्रत्येक को 13 पत्ते, एक पलटा जोकर पूरे एक रैंक को वाइल्ड बना देता है, और बाँट कम से कम दो सीक्वेंस — जिनमें एक शुद्ध हो — घोषित करके जीती जाती है।",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "खिलाड़ी 2 · स्टॉक से खींचें. स्टॉक ड्रा ने खिलाड़ी को एक अतिरिक्त कार्ड दिया है जो कि अनुक्रम बनाने में मदद करे तथा सेट करे, जिसमें जरूरी शुद्ध अनुक्रम भी शामिल है.",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "खिलाड़ी 2 · K♠ → K♠ छोड़ें. जरूरी हाथ आकार में वापस लाने के लिए हुकुम के राजा को फेंक दें. कार्ड रखिए जो एक कानूनी घोषणा में साथ काम कर सकते हैं.",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "खिलाड़ी 1 · डिस्कार्ड लें. आप वह पत्ता नहीं फेंक सकते जो आपने अभी ढेर से लिया है।"
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "खिलाड़ी 1 · डिस्कार्ड लें. आप वह पत्ता नहीं फेंक सकते जो आपने अभी ढेर से लिया है।",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "पूर्ण हाथ का प्रचार करो तथा पूरा हुआ कार्ड फेंक दो. धर्माधी समूह जीत की घोषणा को संतुष्ट करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "इंडियन रमी",
@@ -12117,7 +12123,8 @@
         "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure.": "الرومي الهندي (بابلو) للاعبين: ١٣ ورقة لكل لاعب من رزمتين، وجوكر مكشوف يجعل رتبة كاملة بديلة، وتُربح الجولة بإعلان تسلسلين على الأقل — أحدهما نقي.",
         "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.": "اللاعب 2 · اسحب من الرزمة. رسم الأسهم يعطي اللاعب بطاقة إضافية واحدة للمساعدة في بناء تسلسل ومجموعات، بما في ذلك تسلسل نقية المطلوبة.",
         "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.": "اللاعب 2 · K♠ → استبعد K♠. تخلص من ملك البستوني للعودة إلى حجم اليد المطلوبة. احتفظ بالبطاقات التي يمكن أن تعمل معًا في إعلان قانوني.",
-        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "اللاعب 1 · خذ المرمية. لا يمكنك رمي الورقة التي أخذتها للتو من الكومة."
+        "Player 1 · Take the discard. You cannot discard the card you just took from the pile.": "اللاعب 1 · خذ المرمية. لا يمكنك رمي الورقة التي أخذتها للتو من الكومة.",
+        "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win.": "أعلن عن اليد المكتملة وتجاهل بطاقة النهاية. سترضي المجموعات المقدمة الإعلان الفائز. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "رومي هندي",
@@ -12404,14 +12411,13 @@
         "text": "Indian Rummy (Paplu) for two players: 13 cards each from two packs, a turned-up joker makes a whole rank wild, and the deal is won by declaring at least two sequences — one of them pure."
       },
       {
-        "text": "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence.",
         "move": {
           "type": "draw",
           "from": "stock"
-        }
+        },
+        "text": "Player 2 · Draw from stock. A stock draw gives the player one extra card to help build sequences and sets, including the required pure sequence."
       },
       {
-        "text": "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration.",
         "move": {
           "type": "discard",
           "card": {
@@ -12419,14 +12425,325 @@
             "s": 0,
             "r": 13
           }
-        }
+        },
+        "text": "Player 2 · K♠ → Discard K♠. Discard the king of spades to get back to the required hand size. Keep cards that can work together in a legal declaration."
       },
       {
-        "text": "Player 1 · Take the discard. You cannot discard the card you just took from the pile.",
         "move": {
           "type": "draw",
           "from": "pile"
+        },
+        "text": "Player 1 · Take the discard. You cannot discard the card you just took from the pile."
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 1,
+            "s": 0,
+            "r": 11
+          }
         }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 0,
+            "r": 6
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 2,
+            "r": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 1,
+            "s": 1,
+            "r": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 3,
+            "r": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 1,
+            "r": 7
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 1,
+            "s": 0,
+            "r": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 0,
+            "r": 1
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 1,
+            "r": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 3,
+            "r": 11
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 1,
+            "s": 3,
+            "r": 12
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 2,
+            "r": 7
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 0,
+            "r": 5
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "discard",
+          "card": {
+            "d": 0,
+            "s": 0,
+            "r": 9
+          }
+        }
+      },
+      {
+        "move": {
+          "type": "draw",
+          "from": "stock"
+        }
+      },
+      {
+        "move": {
+          "type": "declare",
+          "finish": {
+            "d": 1,
+            "s": 2,
+            "r": 6
+          },
+          "groups": [
+            [
+              {
+                "d": 1,
+                "s": 1,
+                "r": 2
+              },
+              {
+                "d": 0,
+                "s": 2,
+                "r": 4
+              },
+              {
+                "d": 0,
+                "s": 3,
+                "r": 2
+              }
+            ],
+            [
+              {
+                "d": 1,
+                "s": 3,
+                "r": 5
+              },
+              {
+                "d": 0,
+                "s": 3,
+                "r": 6
+              },
+              {
+                "d": 0,
+                "s": 4,
+                "r": 0
+              }
+            ],
+            [
+              {
+                "d": 1,
+                "s": 0,
+                "r": 13
+              },
+              {
+                "d": 0,
+                "s": 1,
+                "r": 13
+              },
+              {
+                "d": 0,
+                "s": 2,
+                "r": 13
+              }
+            ],
+            [
+              {
+                "d": 1,
+                "s": 1,
+                "r": 1
+              },
+              {
+                "d": 0,
+                "s": 1,
+                "r": 11
+              },
+              {
+                "d": 1,
+                "s": 1,
+                "r": 12
+              },
+              {
+                "d": 1,
+                "s": 1,
+                "r": 13
+              }
+            ]
+          ]
+        },
+        "text": "Declare the completed hand and discard the finishing card. The submitted groups will satisfy the winning declaration. Player 1 will win."
       }
     ]
   }

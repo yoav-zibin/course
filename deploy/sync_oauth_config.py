@@ -1,29 +1,38 @@
-import json, os, shutil, sys, time
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
 
-payload_path = sys.argv[1]
-with open(payload_path) as f:
-    payload = json.load(f)
-os.unlink(payload_path)
+config_path = Path("/opt/game-platform/config.json")
+payload = json.load(sys.stdin)
+providers = {
+    name: {key: payload[name][key] for key in ("client_id", "client_secret", "redirect_uri")}
+    for name in ("github", "discord")
+}
 
-config_path = "/opt/game-platform/config.json"
-with open(config_path) as f:
-    config = json.load(f)
+with config_path.open() as source:
+    config = json.load(source)
+    oauth = config.setdefault("auth", {}).setdefault("oauth", {})
+    if all(oauth.get(name) == entry for name, entry in providers.items()):
+        print("OAuth configuration already current")
+        sys.exit(0)
 
-auth = config.setdefault("auth", {})
-oauth = auth.setdefault("oauth", {})
-for name in ("github", "discord"):
-    entry = payload[name]
-    oauth[name] = {
-        "client_id": entry["client_id"],
-        "client_secret": entry["client_secret"],
-        "redirect_uri": entry["redirect_uri"],
-    }
+    source.seek(0)
+    with tempfile.NamedTemporaryFile(
+        mode="w", dir=config_path.parent, prefix="config.json.bak-", delete=False
+    ) as backup:
+        shutil.copyfileobj(source, backup)
 
-stamp = time.strftime("%Y%m%d%H%M%S", time.gmtime())
-shutil.copy2(config_path, config_path + ".bak-" + stamp)
-
-tmp_path = config_path + ".tmp"
-with open(tmp_path, "w") as f:
-    json.dump(config, f, indent=2)
-os.replace(tmp_path, config_path)
+oauth.update(providers)
+with tempfile.NamedTemporaryFile(
+    mode="w", dir=config_path.parent, prefix="config.json.tmp-", delete=False
+) as output:
+    try:
+        json.dump(config, output, indent=2)
+        output.flush()
+        os.replace(output.name, config_path)
+    finally:
+        Path(output.name).unlink(missing_ok=True)
 print("OAUTH_CONFIG_SYNCED")

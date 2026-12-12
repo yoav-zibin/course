@@ -188,3 +188,18 @@ test('offline manual and automatic reports survive closing the page and send on 
   await expect.poll(()=>sent.some(report=>report.text===text && report.screenshot?.startsWith('data:image/jpeg;base64,'))).toBe(true);
   await expect.poll(()=>sent.some(report=>report.automatic && report.screenshot===null && report.text.includes(automatic))).toBe(true);
 });
+
+test('the bug button stays clickable above a later popover',async({page})=>{
+  await page.goto('/site-bug-fixture');
+  const bug=page.getByTestId('bug-report-button');
+  await expect(bug).toBeVisible();
+  await page.evaluate(()=>{
+    const cover=document.createElement('div');
+    cover.setAttribute('popover','manual');
+    cover.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none';
+    document.body.append(cover);
+    cover.showPopover();
+  });
+  await bug.click();
+  await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toBeVisible();
+});

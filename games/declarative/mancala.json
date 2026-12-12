@@ -1173,7 +1173,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Recoge más semillas en tu tienda. Cuenta desde un pozo antes de elegirlo para saber dónde aterrizará su semilla final.",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Levanta las cuatro semillas del segundo hoyo y sembralas una por una. El hoyo vaciado y los vecinos más llenos muestran la ruta.",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "El oponente siembra por su lado. Se utiliza la misma ruta circular, pero cada jugador salta la tienda del otro jugador.",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "El siguiente hoyo ahora contiene cinco semillas porque la siembra anterior añadió una. Recuérdela antes de predecir el punto de aterrizaje."
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "El siguiente hoyo ahora contiene cinco semillas porque la siembra anterior añadió una. Recuérdela antes de predecir el punto de aterrizaje.",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. Cuenta las semillas en los depósitos tras esta siembra. Esta jugada dará la victoria a P2. Marcador final: 13 – 35."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1198,7 +1199,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Recueillir plus de graines dans votre magasin. Comptez dans une fosse avant de le choisir afin que vous sachiez où sa graine finale atterrira.",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Soulevez les quatre graines du deuxième puits et les semez une par une. Le puits vidé et les voisins plus pleins montrent le chemin.",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "L'adversaire se reproduit de son côté. Le même chemin circulaire est utilisé, mais chaque joueur saute le magasin de l'autre joueur.",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "La fosse suivante contient maintenant cinq graines parce que le semis plus tôt en a ajouté une. Recomptez-la avant de prédire le lieu d'atterrissage."
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "La fosse suivante contient maintenant cinq graines parce que le semis plus tôt en a ajouté une. Recomptez-la avant de prédire le lieu d'atterrissage.",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. Après ce semis, comptez les graines dans les réserves. Ce coup donnera la victoire à P2. Score final : 13 – 35."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1223,7 +1225,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Sammle mehr Samen in deinem Laden. Zähle aus einer Grube, bevor du sie wählst, damit du weißt, wo ihr letzter Samen landet.",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Heben Sie die vier Samen aus der zweiten Grube und säen Sie sie eins nach dem anderen. Die geleerte Grube und vollere Nachbarn zeigen die Route.",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "Der Gegner sät von seiner Seite. Der gleiche kreisförmige Weg wird verwendet, aber jeder Spieler überspringt den Speicher des anderen Spielers.",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "Die nächste Grube enthält nun fünf Samen, weil die frühere Aussaat einen hinzugefügt hat. Zählen Sie sie vor der Vorhersage der Landestelle."
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "Die nächste Grube enthält nun fünf Samen, weil die frühere Aussaat einen hinzugefügt hat. Zählen Sie sie vor der Vorhersage der Landestelle.",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. Nach diesem Säen werden die Samen in den Speichern gezählt. Mit diesem Zug gewinnt P2. Endstand: 13 – 35."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1248,7 +1251,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Recolha mais sementes em sua loja. Conte de um poço antes de escolhê-lo para que você saiba onde a sua semente final vai pousar.",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Levante as quatro sementes do segundo poço e semeá-las um por um. O poço esvaziado e os vizinhos mais cheios mostram o caminho.",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "O oponente semeia do seu lado. O mesmo caminho circular é usado, mas cada jogador pula a loja do outro jogador.",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "O próximo poço agora contém cinco sementes porque a semeadura anterior adicionado uma. Recontar antes de prever o ponto de aterragem."
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "O próximo poço agora contém cinco sementes porque a semeadura anterior adicionado uma. Recontar antes de prever o ponto de aterragem.",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. Conte as sementes nos depósitos depois desta semeadura. Esta jogada dará a vitória a P2. Placar final: 13 – 35."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1273,7 +1277,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "在你的商店里收集更多的种子。 在选择种子之前从坑中计数, 这样你就能知道最终种子会落到哪里。",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "将四个种子从第二个坑中拔出,一个一个地播种。 清空的坑和更宽阔的邻居们展示了道路。",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "对手从他们的侧边种出。 使用相同的圆形路径, 但每个玩家跳过对方的仓库 。",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "下一个坑现在有五个种子,因为早先播种的种子增加了一个。在预测着陆点之前,再算一下。"
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "下一个坑现在有五个种子,因为早先播种的种子增加了一个。在预测着陆点之前,再算一下。",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. 这次播子后，数一数各自储槽里的种子。 这一步将让 P2 获胜。 最终比分为 13 – 35。"
       },
       "client_strings": {
         "title": "卡拉棋",
@@ -1298,7 +1303,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "उसे चुनने से पहले कि उसका आखिरी बीज कहाँ रहेगा, उस बारे में सोचिए ।",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "दूसरे गड़हे से चार बीज खोलकर एक ही में बो दो; खाली स्थान और अन्य पड़ोसी मार्ग दिखाते हैं।",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "विरोधी जो उनके पक्ष से निकलता है, वह बाह्य पथ उपयोग में आता है, परन्तु हर खिलाड़ी खिलाड़ी के लिए दूसरा खिलाड़ी चलता है.",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "अगली मंज़िल अब पाँच बीज हैं, क्योंकि पहले बीज बोने से पहले एक औरत ने बोया था ।"
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "अगली मंज़िल अब पाँच बीज हैं, क्योंकि पहले बीज बोने से पहले एक औरत ने बोया था ।",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. इस बुवाई के बाद भंडारों के बीज गिनें। इस चाल से P2 जीतेंगे। अंतिम स्कोर 13 – 35 होगा।"
       },
       "client_strings": {
         "title": "मंकला",
@@ -1323,7 +1329,8 @@
         "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "جمع المزيد من البذور في متجرك. عد من حفرة قبل اختياره حتى تعرف أين ستهبط بذرته النهائية.",
         "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "ارفع البذور الأربعة من الحفرة الثانية وزرعها واحدة تلو الأخرى. تظهر الحفرة الفارغة والجيران الأكثر اكتمالا الطريق.",
         "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "الخصم يزرع من جانبهم. يتم استخدام نفس المسار الدائري ، ولكن كل لاعب يتخطى متجر اللاعب الآخر.",
-        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "الحفرة التالية تحتوي الآن على خمس بذور لأن البذر السابق أضاف واحدة. أعد حسابها قبل التنبؤ بمكان الهبوط."
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "الحفرة التالية تحتوي الآن على خمس بذور لأن البذر السابق أضاف واحدة. أعد حسابها قبل التنبؤ بمكان الهبوط.",
+        "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35.": "4. بعد توزيع البذور، احسب ما في مخزني اللاعبين. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 13 – 35."
       },
       "client_strings": {
         "title": "منقلة",
@@ -1345,22 +1352,218 @@
         "text": "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land."
       },
       {
-        "text": "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.",
+        "move": {
+          "pit": 1
+        },
+        "text": "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route."
+      },
+      {
+        "move": {
+          "pit": 8
+        },
+        "text": "The opponent sows from their side. The same circular path is used, but each player skips the other player's store."
+      },
+      {
+        "move": {
+          "pit": 2
+        },
+        "text": "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot."
+      },
+      {
+        "move": {
+          "pit": 12
+        }
+      },
+      {
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
         "move": {
           "pit": 1
         }
       },
       {
-        "text": "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.",
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
         "move": {
           "pit": 8
         }
       },
       {
-        "text": "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.",
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 12
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 12
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 12
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
         "move": {
           "pit": 2
         }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        },
+        "text": "4. Count the seeds in the stores after this sowing move. This move will give P2 the win. Final score: 13 – 35."
       }
     ]
   }

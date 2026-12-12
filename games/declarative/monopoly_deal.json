@@ -1529,7 +1529,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "ثلاث مجموعات كاملة من العقارات أولا. المال في البنك يحمي الممتلكات الخاصة بك عندما يأتي الإيجار المستحق.",
         "Lay down a brown property. It begins a set that can later count toward victory.": "ضع عقار بني اللون. يبدأ مجموعة يمكن الاعتماد عليها لاحقًا نحو النصر.",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "يبدأ الخصم مجموعة خضراء. البطاقات على الطاولة تجعل تقدم كل لاعب مرئيًا.",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "إضافة خاصية حمراء لبدء لون ثان. عدة مجموعات جزئية تعطي خيارات، ولكن فقط مجموعات الانتهاء العد للفوز."
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "إضافة خاصية حمراء لبدء لون ثان. عدة مجموعات جزئية تعطي خيارات، ولكن فقط مجموعات الانتهاء العد للفوز.",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3 مليون → أودع 3 مليون. ومتى نفدت المجموعة، فازت أكبر المجموعات، ومال المصرف يكسر التعادل؛ والتعادل الباقي تعادل. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "color_names": "بني|أزرق فاتح|وردي|برتقالي|أحمر|أصفر|أخضر|أزرق غامق",
@@ -1579,7 +1580,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Füllen Sie drei Immobiliensätze zuerst. Geld in der Bank schützt Ihre Immobilien, wenn Miete fällig wird.",
         "Lay down a brown property. It begins a set that can later count toward victory.": "Legen Sie eine braune Eigenschaft. Es beginnt eine Menge, die später auf Sieg zählen kann.",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "Der Gegner startet ein grünes Set. Karten auf dem Tisch machen den Fortschritt jedes Spielers sichtbar.",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Fügen Sie eine rote Eigenschaft hinzu, um eine zweite Farbe zu starten. Mehrere Teilsätze geben Optionen, aber nur abgeschlossene Sätze zählen für den Gewinn."
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Fügen Sie eine rote Eigenschaft hinzu, um eine zweite Farbe zu starten. Mehrere Teilsätze geben Optionen, aber nur abgeschlossene Sätze zählen für den Gewinn.",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3 Mio.$ → 3 Mio.$ einzahlen. Geht das Deck aus, gewinnen die meisten Sätze, wobei Bankgeld einen Gleichstand bricht; ein verbleibender Gleichstand ist unentschieden. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "color_names": "braun|hellblau|rosa|orange|rot|gelb|grün|dunkelblau",
@@ -1629,7 +1631,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Completa tres conjuntos de propiedades primero. El dinero en el banco protege sus propiedades cuando el alquiler viene debido.",
         "Lay down a brown property. It begins a set that can later count toward victory.": "Pon una propiedad marrón. Comienza un set que puede contar más tarde hacia la victoria.",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "El oponente comienza un juego verde. Las cartas en la mesa hacen visible el progreso de cada jugador.",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Añadir una propiedad roja para iniciar un segundo color. Varios conjuntos parciales dan opciones, pero sólo se completan los conjuntos cuentan para el triunfo."
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Añadir una propiedad roja para iniciar un segundo color. Varios conjuntos parciales dan opciones, pero sólo se completan los conjuntos cuentan para el triunfo.",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3 M$ → Ingresar 3 M$. Cuando el mazo se acaba, ganan los mayores conjuntos, con el dinero del banco desempatando; un empate restante es tablas. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "color_names": "marrón|azul claro|rosa|naranja|rojo|amarillo|verde|azul oscuro",
@@ -1679,7 +1682,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Remplissez trois ensembles de biens d'abord. L'argent dans la banque protège vos biens lorsque le loyer vient à échéance.",
         "Lay down a brown property. It begins a set that can later count toward victory.": "Pose une propriété brune. Elle commence un ensemble qui peut compter plus tard vers la victoire.",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "L'adversaire commence un jeu vert. Les cartes sur la table rendent visible le progrès de chaque joueur.",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Ajoute une propriété rouge pour démarrer une deuxième couleur. Plusieurs jeux partiels donnent des options, mais seulement les jeux complétés comptent pour la victoire."
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Ajoute une propriété rouge pour démarrer une deuxième couleur. Plusieurs jeux partiels donnent des options, mais seulement les jeux complétés comptent pour la victoire.",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3 M$ → Mettre 3 M$ en banque. Quand le paquet s'épuise, le plus de séries gagne, l'argent en banque départageant ; une égalité restante est nulle. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "color_names": "marron|bleu clair|rose|orange|rouge|jaune|vert|bleu foncé",
@@ -1729,7 +1733,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "बैंक में पैसा आपके गुणों की रक्षा करता है जब आपको किराया लेने की ज़रूरत होती है ।",
         "Lay down a brown property. It begins a set that can later count toward victory.": "यह एक ऐसा सेट शुरू होता है जो आगे चलकर जीत हासिल कर सकता है ।",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "विरोधी हरे सेट से शुरू होता है. तालिका पर कार्ड को प्रत्येक खिलाड़ी की प्रगति दिखाई देता है.",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "एक दूसरे रंग की शुरूआत करने के लिए लाल गुण जोड़ें. कई आंशिक सेट विकल्प देते हैं, लेकिन सिर्फ जीत के लिए गणना सेट."
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "एक दूसरे रंग की शुरूआत करने के लिए लाल गुण जोड़ें. कई आंशिक सेट विकल्प देते हैं, लेकिन सिर्फ जीत के लिए गणना सेट.",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3 मिलियन → 3 मिलियन जमा करें. जब डेक खत्म हो जाए, तो सबसे ज़्यादा सेट जीतते हैं, बैंक का पैसा बराबरी तोड़ता है; शेष बराबरी ड्रॉ होती है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "color_names": "भूरा|हल्का नीला|गुलाबी|नारंगी|लाल|पीला|हरा|गहरा नीला",
@@ -1779,7 +1784,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Complete três conjuntos de propriedades primeiro. O dinheiro no banco protege suas propriedades quando o aluguel vem devido.",
         "Lay down a brown property. It begins a set that can later count toward victory.": "Deite uma propriedade marrom, começa um conjunto que pode mais tarde contar para a vitória.",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "O adversário inicia um conjunto verde. As cartas na mesa tornam visível o progresso de cada jogador.",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Adicione uma propriedade vermelha para iniciar uma segunda cor. Vários conjuntos parciais dão opções, mas apenas os conjuntos completados contam para a vitória."
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Adicione uma propriedade vermelha para iniciar uma segunda cor. Vários conjuntos parciais dão opções, mas apenas os conjuntos completados contam para a vitória.",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3 M$ → Depositar 3 M$. Quando o baralho acaba, os maiores conjuntos vencem, com o dinheiro do banco a desempatar; um empate restante é empate. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "color_names": "castanho|azul claro|rosa|laranja|vermelho|amarelo|verde|azul escuro",
@@ -1829,7 +1835,8 @@
         "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "银行的钱在房租到期时保护您的财产。",
         "Lay down a brown property. It begins a set that can later count toward victory.": "放下一块棕色的地产 开始一组可以算作胜利",
         "The opponent starts a green set. Cards on the table make each player's progress visible.": "对手开始一个绿色的组合。 桌上的牌让每个玩家的进度都可见 。",
-        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "添加红色属性以开始第二个颜色。 几个部分设置了选项, 但只有完成的赢项组合数 。"
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "添加红色属性以开始第二个颜色。 几个部分设置了选项, 但只有完成的赢项组合数 。",
+        "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win.": "3百万 → 存入3百万. 当牌堆抽完时，套装多者获胜，银行存款用于打破平手；仍平手则平局。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "color_names": "棕色|浅蓝色|粉色|橙色|红色|黄色|绿色|深蓝色",
@@ -2103,15 +2110,30 @@
         "text": "Complete three property sets first. Money in the bank protects your properties when rent comes due."
       },
       {
-        "text": "Lay down a brown property. It begins a set that can later count toward victory.",
         "move": {
           "card": 3,
           "target": -1,
           "take": -1
-        }
+        },
+        "text": "Lay down a brown property. It begins a set that can later count toward victory."
       },
       {
-        "text": "The opponent starts a green set. Cards on the table make each player's progress visible.",
+        "move": {
+          "card": 2,
+          "target": -1,
+          "take": -1
+        },
+        "text": "The opponent starts a green set. Cards on the table make each player's progress visible."
+      },
+      {
+        "move": {
+          "card": 4,
+          "target": -1,
+          "take": -1
+        },
+        "text": "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win."
+      },
+      {
         "move": {
           "card": 2,
           "target": -1,
@@ -2119,12 +2141,124 @@
         }
       },
       {
-        "text": "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.",
+        "move": {
+          "card": 3,
+          "target": 1,
+          "take": 0
+        }
+      },
+      {
+        "move": {
+          "card": -1,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "target": 1,
+          "take": 0
+        }
+      },
+      {
+        "move": {
+          "card": 8,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
         "move": {
           "card": 4,
           "target": -1,
           "take": -1
         }
+      },
+      {
+        "move": {
+          "card": 6,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 6,
+          "target": 0,
+          "take": 0
+        }
+      },
+      {
+        "move": {
+          "card": 9,
+          "target": 1,
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 9,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 13,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 12,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 10,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "target": -1,
+          "take": -1
+        },
+        "text": "$3M → Bank $3M. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. This move will give P2 the win."
       }
     ]
   }

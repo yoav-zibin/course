@@ -4532,7 +4532,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "اربح الحيل وسجل نقاطًا مع شريكك. تتغير البدلة الرابحة التي يمكن للبطاقات أن تتغلب على الصدارة.",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "اللاعب 4\nتجاهل أربع بطاقات بعد أخذ الأسهم. احتفظ بأقوى مجموعات للحيل القادمة.",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "اللاعب 1 · العب 2♦\nقيادة اثنين من الماس. بدءا منخفضة يمكن الحفاظ على بطاقات عالية للحيل في وقت لاحق.",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "اللاعب 2 · العب 3♦\nثلاثة من الماس يتبع الدعوى ويتجاوز الاثنين. تحقق من اللاعبين المتبقين قبل منح الخدعة."
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "اللاعب 2 · العب 3♦\nثلاثة من الماس يتبع الدعوى ويتجاوز الاثنين. تحقق من اللاعبين المتبقين قبل منح الخدعة.",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "اللاعب 1 · العب K♠\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. سيكون مجموعا نقاط الفريقين 0 / 1. سيفوز اللاعبون 2 و4 معًا."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4592,7 +4593,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Gewinnen Sie Tricks und Punkte mit Ihrem Partner. Die Trumpffarbe ändert, welche Karten die Führung schlagen können.",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Spieler 4\nVerwerfen Sie vier Karten nach dem Vorrat. Halten Sie die stärksten Kombinationen für die Tricks kommen.",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Spieler 1 · 2♦ spielen\nFühren Sie die Diamanten zwei. Ab niedrig kann hohe Karten für spätere Tricks zu bewahren.",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Spieler 2 · 3♦ spielen\nDie drei Diamanten folgen dem Anzug und überholen die beiden. Überprüfen Sie die restlichen Spieler, bevor der Trick vergeben."
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Spieler 2 · 3♦ spielen\nDie drei Diamanten folgen dem Anzug und überholen die beiden. Überprüfen Sie die restlichen Spieler, bevor der Trick vergeben.",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "Spieler 1 · K♠ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Punktestände der Teams werden 0 / 1 betragen. Die Spieler 2 und 4 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4652,7 +4654,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Ganar trucos y anotar honores con su pareja. El palo de triunfo cambia las cartas que pueden vencer a la ventaja.",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Jugador 4\nDeseche cuatro cartas después de tomar el stock. Mantenga las combinaciones más fuertes para los trucos que vienen.",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Jugador 1 · Jugar 2♦\nLidera el dos de diamantes. Empezando por abajo puede preservar cartas altas para trucos posteriores.",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Jugador 2 · Jugar 3♦\nEl tres de diamantes sigue el juego y supera a los dos. Compruebe los jugadores restantes antes de conceder el truco."
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Jugador 2 · Jugar 3♦\nEl tres de diamantes sigue el juego y supera a los dos. Compruebe los jugadores restantes antes de conceder el truco.",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "Jugador 1 · Jugar K♠\nAsí se resolverá la última baza del reparto. Los totales de las parejas serán 0 / 1. Ganarán juntos los jugadores 2 y 4."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4712,7 +4715,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Gagnez des tours et marquez des honneurs avec votre partenaire. Le costume de prime change quelles cartes peuvent battre le devant.",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Joueur 4\nJetez quatre cartes après avoir pris le stock. Gardez les combinaisons les plus fortes pour les tours à venir.",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Joueur 1 · Jouer 2♦\nDirigez les deux diamants. Le démarrage bas peut préserver les cartes hautes pour les tours ultérieurs.",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Joueur 2 · Jouer 3♦\nLes trois diamants suivent la combinaison et dépassent les deux. Vérifiez les joueurs restants avant d'attribuer le tour."
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Joueur 2 · Jouer 3♦\nLes trois diamants suivent la combinaison et dépassent les deux. Vérifiez les joueurs restants avant d'attribuer le tour.",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "Joueur 1 · Jouer K♠\nCela décidera de la dernière levée de la donne. Les totaux des équipes seront de 0 / 1. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4772,7 +4776,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "अपने साथी के साथ ट्रिक्स जीतें और सम्मानों को स्कोर करें। ट्रम्प को बदलने के लिए उपयुक्त है कि कार्ड शीर्ष पर हरा सकते हैं।",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "खिलाड़ी 4\nस्टॉक लेने के बाद चार कार्ड छोड़ दें। आने वाले ट्रिक्स के लिए सबसे मजबूत संयोजन रखें।",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "खिलाड़ी 1 · 2♦ खेलें\nदो हीरे का नेतृत्व करें। शुरुआत कम बाद के चालों के लिए उच्च कार्ड बनाए रख सकते हैं।",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "खिलाड़ी 2 · 3♦ खेलें\nतीन डायमंडों का अनुसरण होता है और दोनों को पार करता है। बाकी खिलाड़ियों को ट्रिक्स देने से पहले जांचें।"
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "खिलाड़ी 2 · 3♦ खेलें\nतीन डायमंडों का अनुसरण होता है और दोनों को पार करता है। बाकी खिलाड़ियों को ट्रिक्स देने से पहले जांचें।",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "खिलाड़ी 1 · K♠ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। दोनों जोड़ियों के कुल अंक 0 / 1 होंगे। खिलाड़ी 2 और 4 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4832,7 +4837,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Ganhe truques e marque honras com o seu parceiro. O trunfo muda que cartas podem vencer a liderança.",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Jogador 4\nDescarte quatro cartas depois de pegar o estoque. Mantenha as combinações mais fortes para os truques a vir.",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Jogador 1 · Jogar 2♦\nLeve o dois de diamantes. Começando baixo pode preservar cartas altas para truques posteriores.",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Jogador 2 · Jogar 3♦\nOs três de diamantes segue o traje e ultrapassa os dois. Verifique os jogadores restantes antes de atribuir o truque."
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Jogador 2 · Jogar 3♦\nOs três de diamantes segue o traje e ultrapassa os dois. Verifique os jogadores restantes antes de atribuir o truque.",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "Jogador 1 · Jogar K♠\nIsso decidirá a última vaza da distribuição. Os totais das duplas serão 0 / 1. Os jogadores 2 e 4 vencerão juntos."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4892,7 +4898,8 @@
         "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "和你搭档一起赢球和得分王牌能改变牌能打赢的场景",
         "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "玩家 4\n清盘后丢掉四张牌保持最强的组合 来把戏。",
         "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "玩家 1 · 出 2♦\n引领钻石的两个。开始低能保留高牌 以后的把戏。",
-        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "玩家 2 · 出 3♦\n钻石的三块跟着西装, 超过两块。 检查剩下的玩家, 然后才能授标 。"
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "玩家 2 · 出 3♦\n钻石的三块跟着西装, 超过两块。 检查剩下的玩家, 然后才能授标 。",
+        "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together.": "玩家 1 · 出 K♠\n这将决定本副牌的最后一墩。 两对搭档的总分将为0 / 1。 玩家2和4将共同获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5057,8 +5064,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.",
-        "move": null
+        "text": "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead."
       },
       {
         "text": "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.",
@@ -5082,6 +5088,237 @@
         "move": {
           "card": "3D"
         }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "3C"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        },
+        "text": "Player 1 · Play K♠\nThis will settle the last trick of the deal. The partnership totals will be 0 / 1. Players 2 and 4 will win together."
       }
     ]
   }

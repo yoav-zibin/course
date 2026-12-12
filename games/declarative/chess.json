@@ -3186,7 +3186,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "Jugador 1 · f2 → f3. Blanco empuja el bostezo. Soporta un avance en el centro, pero también descubre una diagonal que conduce al rey de Blanco.",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "Jugador 2 · e7 → e5. Negro ocupa el centro con un peón y abre la diagonal de la reina en d8 hacia h4.",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "Jugador 1 · g2 → g4. Blanco empuja el bostezo a continuación. Esto deja la diagonal debilitada abierta y elimina el peón que podría haber desafiado a una reina en h4.",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "Jugador 2 · d8 → h4. La reina alcanza h4 y ataca al rey en e1 a lo largo de la diagonal. Blanco no puede bloquear, capturar a la reina o escapar, por lo que este es jaquemate."
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "La reina de la diapositiva negra de d8 a h4. La diagonal abierta pondrá al rey de White en jaque sin escape legal. El jugador 2 ganará."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3288,7 +3288,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "Joueur 1 · f2 → f3. Le blanc pousse le f-pawn. Il soutient une avance au centre, mais découvre également une diagonale menant au roi de White.",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "Joueur 2 · e7 → e5. Le noir occupe le centre avec un pion et ouvre la diagonale de la reine sur d8 vers h4.",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "Joueur 1 · g2 → g4. Le blanc pousse le g-pawn suivant. Cela laisse la diagonale affaiblie ouverte et enlève le pion qui aurait pu défier une reine sur h4.",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "Joueur 2 · d8 → h4. La reine atteint h4 et attaque le roi sur e1 le long de la diagonale. Blanc ne peut pas bloquer, capturer la reine ou s'échapper, donc c'est un chéquier."
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "La diagonale ouverte mettra le roi blanc en échec sans aucune évasion légale. Le joueur 2 gagnera."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -3390,7 +3390,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "Spieler 1 · f2 → f3. White drückt die f-pawn. Es unterstützt einen Vorstoß in der Mitte, aber auch deckt eine Diagonale führt zu White-Mountain.",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "Spieler 2 · e7 → e5. Schwarz besetzt die Mitte mit einem Pfand und öffnet die Diagonale von der Königin auf d8 in Richtung h4.",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "Spieler 1 · g2 → g4. White drückt die g-pawn als nächstes. Dies lässt die geschwächte Diagonale offen und entfernt die pawn, die eine Königin auf h4 herausfordern könnte.",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "Spieler 2 · d8 → h4. Die Königin erreicht h4 und greift den König auf e1 entlang der Diagonale. Weiß kann nicht blockieren, die Königin zu fangen oder zu entkommen, so ist dies Schachmatt."
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "Slide Black s Königin von d8 zu h4. Die offene Diagonale wird White s König in Schach setzen, ohne legale Flucht. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -3492,7 +3492,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "Jogador 1 · f2 → f3. Branco empurra o peão f. Ele suporta um avanço no centro, mas também descobre uma diagonal que leva ao rei White.",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "Jogador 2 · e7 → e5. Preto ocupa o centro com um peão e abre a diagonal da rainha em d8 para h4.",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "Jogador 1 · g2 → g4. Branco empurra o peão g em seguida. Isto deixa a diagonal enfraquecida aberta e remove o peão que poderia ter desafiado uma rainha em h4.",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "Jogador 2 · d8 → h4. A rainha atinge h4 e ataca o rei em e1 ao longo da diagonal. Branco não pode bloquear, capturar a rainha ou escapar, então este é o mato de cheque."
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "Slide Black . rainha de d8 para h4. A diagonal aberta vai colocar White . rei em cheque sem fuga legal. Jogador 2 vai ganhar."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3594,7 +3594,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "玩家 1 · f2 → f3. 白种人推着风笛。 它支持中心的进展, 但也揭示了白种人国王的对角。",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "玩家 2 · e7 → e5. 黑衣人用一个棋子占据中心 开启从皇后的对角 向h4方向的D8",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "玩家 1 · g2 → g4. 白鼠接下来会推G- baun 。 这样会让被削弱的对角打开, 并移除在 h4 上挑战女王的棋子 。",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "玩家 2 · d8 → h4. 女王到达h4,然后在对角线的e1上攻击国王。 白不能阻挡、 抓捕女王或逃跑, 因此这是死囚。"
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "将黑皇后从 D8 滑至 h4 。 开放对角将让白王在无合法逃逸的情况下接受检查。 玩家二将获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -3696,7 +3696,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "खिलाड़ी 1 · f2 → f3. सफेद धक्का fphrols. यह केंद्र में एक आगे का समर्थन करता है, लेकिन सफेद राजा के लिए एक blanping भी एक bulping.",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "खिलाड़ी 2 · e7 → e5. एक पैदल के साथ केंद्र की काला- रेखा और D88 की ओर रानी से निकास खोलता है.",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "खिलाड़ी 1 · g2 → g4. सफेद धक्का आगे gpples. यह कमज़ोर blamock खुला छोड़ देता है और पैदल को हटा देता है कि D4 पर रानी को चुनौती दे सकता है.",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "खिलाड़ी 2 · d8 → h4. रानी D4 तक पहुँच जाता है और ई1 पर राजा पर हमला करता है। व्हाइट ब्लॉक, रानी को पकड़ नहीं सकता या बचने के लिए, तो यह चेकर है।"
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "D8 से D84 तक ब्लैक की रानी को स्लाइड करें. खुले रूप में व्हाइट के राजा को बिना कानूनी बचाव के जाँच में रखा जाएगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -3798,7 +3798,7 @@
         "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.": "اللاعب 1 · f2 → f3. الأبيض يدفع f-pawn. وهو يدعم تقدمًا في الوسط ، ولكنه يكشف أيضًا عن قطري يؤدي إلى ملك الأبيض.",
         "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.": "اللاعب 2 · e7 → e5. الأسود يحتل المركز مع بيدق ويفتح قطري من الملكة على d8 نحو h4.",
         "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.": "اللاعب 1 · g2 → g4. الأبيض يدفع g-pawn التالي. هذا يترك القطر الضعيف مفتوحًا ويزيل البيدق الذي كان يمكن أن يتحدى الملكة على h4.",
-        "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.": "اللاعب 2 · d8 → h4. الملكة تصل إلى h4 وتهاجم الملك على e1 على طول قطري. الأبيض لا يمكن منع، القبض على الملكة أو الهروب، لذلك هذا هو كش ملك."
+        "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win.": "ملكة Slide Black من d8 إلى h4. سيضع القطر المفتوح ملك الأبيض في الاختيار دون أي هروب قانوني. لاعب 2 سيفوز."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -4091,40 +4091,40 @@
         "text": "Trap the opposing king in check with no legal escape. This short game shows how two careless pawn moves can let a queen deliver checkmate."
       },
       {
-        "text": "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king.",
         "move": {
           "fr": 6,
           "fc": 5,
           "tr": 5,
           "tc": 5
-        }
+        },
+        "text": "Player 1 · f2 → f3. White pushes the f-pawn. It supports an advance in the center, but also uncovers a diagonal leading to White’s king."
       },
       {
-        "text": "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4.",
         "move": {
           "fr": 1,
           "fc": 4,
           "tr": 3,
           "tc": 4
-        }
+        },
+        "text": "Player 2 · e7 → e5. Black occupies the center with a pawn and opens the diagonal from the queen on d8 toward h4."
       },
       {
-        "text": "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4.",
         "move": {
           "fr": 6,
           "fc": 6,
           "tr": 4,
           "tc": 6
-        }
+        },
+        "text": "Player 1 · g2 → g4. White pushes the g-pawn next. This leaves the weakened diagonal open and removes the pawn that could have challenged a queen on h4."
       },
       {
-        "text": "Player 2 · d8 → h4. The queen reaches h4 and attacks the king on e1 along the diagonal. White cannot block, capture the queen or escape, so this is checkmate.",
         "move": {
           "fr": 0,
           "fc": 3,
           "tr": 4,
           "tc": 7
-        }
+        },
+        "text": "Slide Black’s queen from d8 to h4. The open diagonal will put White’s king in check with no legal escape. Player 2 will win."
       }
     ]
   }

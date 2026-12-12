@@ -2819,7 +2819,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gana bazas con tu compañero. Asiste al palo si puedes. Si no puedes asistir, juega un triunfo si tienes y supera el triunfo anterior si es posible.",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jugador 3 · Paso. Pasar deja el contrato a otro postor, que tendrá que cumplir su oferta.",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "Jugador 4 · Juego ♣. Al elegir tréboles, sus tres tréboles se vuelven triunfos capaces de superar cartas de otros palos.",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Jugador 3 · 9♥. Salir con un corazón deja otro en la mano por si se vuelve a salir de corazones."
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Jugador 3 · 9♥. Salir con un corazón deja otro en la mano por si se vuelve a salir de corazones.",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria compartida a P2, P4. Marcador final: 310 – 524."
       },
       "client_strings": {
         "west": "Oeste",
@@ -2871,7 +2872,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Remportez des plis avec votre partenaire. Fournissez à la couleur si possible. Sinon, coupez si vous le pouvez et surcoupez si possible.",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Joueur 3 · Passe. Passer laisse le contrat à un autre enchérisseur, qui devra tenir sa promesse.",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "Joueur 4 · Jouer ♣. En choisissant trèfle, le joueur fait de ses trois trèfles des atouts qui peuvent battre les autres couleurs.",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Joueur 3 · 9♥. Entamer d’un cœur en laisse un autre en main pour une prochaine entame à cœur."
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Joueur 3 · 9♥. Entamer d’un cœur en laisse un autre en main pour une prochaine entame à cœur.",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera une victoire commune à P2, P4. Score final : 310 – 524."
       },
       "client_strings": {
         "west": "Ouest",
@@ -2923,7 +2925,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gewinne Stiche mit deinem Partner. Bediene die Farbe, wenn möglich. Kannst du nicht bedienen, spiele möglichst Trumpf und übertrumpfe, wenn du kannst.",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Spieler 3 · Passen. Wer passt, überlässt den Kontrakt einem anderen Spieler, der sein Gebot erfüllen muss.",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "Spieler 4 · Spiele ♣. Mit Kreuz als Trumpf können die drei eigenen Kreuzkarten andere Farben stechen.",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Spieler 3 · 9♥. Das Ausspiel in Herz lässt noch Herz auf der Hand, falls erneut Herz angespielt wird."
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Spieler 3 · 9♥. Das Ausspiel in Herz lässt noch Herz auf der Hand, falls erneut Herz angespielt wird.",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnen P2, P4 gemeinsam. Endstand: 310 – 524."
       },
       "client_strings": {
         "west": "West",
@@ -2975,7 +2978,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Ganhe vazas com seu parceiro. Siga o naipe quando puder. Se não puder seguir, use trunfo se tiver e supere o trunfo anterior se for possível.",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jogador 3 · Passar. Passar deixa o contrato para outro jogador, que terá de cumprir o lance.",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "Jogador 4 · Jogar ♣. Ao escolher paus, transforma suas três cartas de paus em trunfos capazes de vencer outros naipes.",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Jogador 3 · 9♥. Sair com copas deixa outra carta de copas na mão para uma próxima saída desse naipe."
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "Jogador 3 · 9♥. Sair com copas deixa outra carta de copas na mão para uma próxima saída desse naipe.",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória conjunta a P2, P4. Placar final: 310 – 524."
       },
       "client_strings": {
         "west": "Oeste",
@@ -3027,7 +3031,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "与搭档合作赢得牌墩。能跟则跟；不能跟时有主则打主，有更大的主牌时必须盖过当前最大主牌。",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "玩家 3 · 跳过. 放弃叫牌，把合约交给别人，得标的人必须兑现自己的叫价。",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "玩家 4 · 叫 ♣. 选梅花为将牌，手中的三张梅花便能将吃其他花色。",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "玩家 3 · 9♥. 领出红桃后，手里还有红桃，下次领出红桃时仍能跟牌。"
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "玩家 3 · 9♥. 领出红桃后，手里还有红桃，下次领出红桃时仍能跟牌。",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P2, P4 共同获胜。 最终比分为 310 – 524。"
       },
       "client_strings": {
         "west": "西",
@@ -3079,7 +3084,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "अपने साथी के साथ बाज़ियाँ जीतें। संभव हो तो वही सूट डालें। उस सूट का पत्ता न हो तो तुरुप डालें, और संभव हो तो पिछले तुरुप से बड़ा पत्ता डालें।",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "खिलाड़ी 3 · पास. पास करने पर ठेका किसी और बोली लगाने वाले के पास रहता है, जिसे अपनी बोली पूरी करनी होगी।",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "खिलाड़ी 4 · ♣ खेलें. चिड़ी चुनने से हाथ के तीन चिड़ी तुरुप बन जाते हैं और दूसरे सूट को काट सकते हैं।",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "खिलाड़ी 3 · 9♥. पान चलने के बाद भी हाथ में पान बचता है, जिससे अगली बार उस सूट पर चला जा सके।"
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "खिलाड़ी 3 · 9♥. पान चलने के बाद भी हाथ में पान बचता है, जिससे अगली बार उस सूट पर चला जा सके।",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P2, P4 साथ जीतेंगे। अंतिम स्कोर 310 – 524 होगा।"
       },
       "client_strings": {
         "west": "पश्चिम",
@@ -3131,7 +3137,8 @@
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "افز بالأكلات مع شريكك. اتبع النوع إن أمكن. إذا تعذّر ذلك فالعب حكمًا إن كان معك، وتجاوز الحكم السابق إن استطعت.",
         "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "اللاعب 3 · تمرير. يترك التمرير العقد لمزايد آخر سيكون عليه الوفاء بمزايدته.",
         "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.": "اللاعب 4 · العب ♣. باختيار ♣ حكماً تصبح أوراق ♣ الثلاث في يده قادرة على التغلب على أوراق الأنواع الأخرى.",
-        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "اللاعب 3 · 9♥. يبدأ بورقة ♥ ويحتفظ بأخرى ليتبع النوع إذا بدأت به جولة لاحقة."
+        "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.": "اللاعب 3 · 9♥. يبدأ بورقة ♥ ويحتفظ بأخرى ليتبع النوع إذا بدأت به جولة لاحقة.",
+        "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524.": "J♥. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة P2, P4 فوزاً مشتركاً. النتيجة النهائية: 310 – 524."
       },
       "client_strings": {
         "west": "الغرب",
@@ -3181,22 +3188,668 @@
         "text": "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible."
       },
       {
-        "text": "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.",
+        "move": {
+          "pass": true
+        },
+        "text": "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid."
+      },
+      {
+        "move": {
+          "trump": 0
+        },
+        "text": "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits."
+      },
+      {
+        "move": {
+          "card": 12
+        },
+        "text": "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again."
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
         "move": {
           "pass": true
         }
       },
       {
-        "text": "Player 4 · Play ♣. Calling clubs makes the player's three clubs trump cards that can beat cards of other suits.",
         "move": {
-          "trump": 0
+          "pass": true
         }
       },
       {
-        "text": "Player 3 · 9♥. Leading a heart keeps the player's other heart available if hearts are led again.",
+        "move": {
+          "trump": 1
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
         "move": {
           "card": 12
         }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "trump": 1
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "trump": 1
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "trump": 1
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        },
+        "text": "J♥. This card will complete the final trick and settle the scores. This move will secure a shared victory for P2, P4. Final score: 310 – 524."
       }
     ]
   }

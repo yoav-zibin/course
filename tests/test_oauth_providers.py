@@ -317,6 +317,74 @@ def test_callback_creates_a_linked_account(monkeypatch: pytest.MonkeyPatch) -> N
     assert replay.status_code == 400
 
 
+@pytest.mark.parametrize("provider", ["github", "discord"])
+@pytest.mark.parametrize("already_registered", [False, True])
+def test_oauth_link_preserves_verified_account(monkeypatch, already_registered, provider):
+    api = _oauth_api(**{provider: OAuthProviderConfig(client_id="client", client_secret="secret")})
+    owner = api.new_user("Original player")
+    for kind in ("google", "email"):
+        api.platform.login_with_linked_account(
+            kind=kind, identifier="original@example.test", display_name="Original player", as_user_id=owner
+        )
+    profile = oauth_providers.ProviderProfile(identifier="777", display_name="Provider player")
+    monkeypatch.setattr(oauth_providers, "exchange_code", lambda *args, **kwargs: profile)
+    if already_registered:
+        separate, _ = api.platform.login_with_linked_account(
+            kind=provider, identifier="777", display_name="Provider player"
+        )
+
+    path = f"/auth/oauth/{provider}/link"
+    assert api.request("POST", path).status_code == 401
+    start = api.ok("POST", path, as_user=owner)
+    state = parse_qs(urlparse(start["url"]).query)["state"][0]
+    callback = api.client.get(f"/auth/oauth/{provider}/callback",
+                              params={"code": "code", "state": state}, follow_redirects=False)
+    assert callback.status_code == 303
+    target = urlparse(callback.headers["location"])
+    assert (target.netloc, target.path, target.query) == ("", "/portal", "")
+    result = parse_qs(target.fragment, strict_parsing=True)
+    assert result["link-oauth"] == [provider]
+    proof = {"ticket": result["ticket"][0]}
+    auth = api.ok("POST", path + "/complete", as_user=owner, json=proof)
+    assert auth["user_id"] == owner
+    assert auth["display_name"] == "Original player"
+    assert {a["kind"] for a in auth["linked_accounts"]} == {"google", "email", provider}
+    assert auth["merged_from_user_id"] == (separate.id if already_registered else None)
+    assert api.request("POST", path + "/complete", as_user=owner, json=proof).status_code == 400
+
+
+@pytest.mark.parametrize(("origin", "destination"), [
+    ("https://www.buildplay.fun", "www.buildplay.fun"),
+    ("https://elsewhere.example", ""),
+])
+def test_web_link_returns_only_to_a_buildplay_portal(origin, destination, monkeypatch):
+    api = _oauth_api(github=OAuthProviderConfig(client_id="client", client_secret="secret",
+                     redirect_uri="https://buildplay.fun/auth/oauth/github/callback"))
+    owner = api.new_user("Original")
+    start = api.request("POST", "/auth/oauth/github/link", as_user=owner, headers={"Origin": origin})
+    state = parse_qs(urlparse(start.json()["url"]).query)["state"][0]
+    monkeypatch.setattr(oauth_providers, "exchange_code", lambda *args, **kwargs: oauth_providers.ProviderProfile(identifier="777"))
+    callback = api.client.get("/auth/oauth/github/callback", params={"state": state, "code": "code"}, follow_redirects=False)
+    target = urlparse(callback.headers["location"])
+    assert (target.netloc, target.path) == (destination, "/portal")
+
+
+def test_native_link_proof_is_bound_to_initiating_account(monkeypatch):
+    api = _oauth_api(github=GITHUB)
+    owner, other = api.new_user("Original"), api.new_user("Other")
+    path = "/auth/oauth/github/link"
+    start = api.ok("POST", path + "?native=true", as_user=owner)
+    state = parse_qs(urlparse(start["url"]).query)["state"][0]
+    monkeypatch.setattr(oauth_providers, "exchange_code", lambda *args, **kwargs: oauth_providers.ProviderProfile(identifier="777"))
+    callback = api.client.get("/auth/oauth/github/callback", params={"state": state, "code": "code"}, follow_redirects=False)
+    url = urlparse(callback.headers["location"])
+    assert (url.scheme, url.netloc) == ("buildplay", "oauth-link")
+    query = parse_qs(url.query)
+    assert query["state"] == [state]
+    assert api.request("POST", path + "/complete", as_user=other, json={"ticket": query["ticket"][0]}).status_code == 400
+    assert api.ok("GET", "/auth/me", as_user=owner)["linked_accounts"] == []
+
+
 def test_callback_html_handoff_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     api = _oauth_api(github=GITHUB)
     start = api.client.get("/auth/oauth/github/start", follow_redirects=False)
@@ -409,6 +477,34 @@ def test_magic_link_get_consume_returns_the_session() -> None:
     )
     assert response.status_code == 200
     assert response.json()["email"] == "gina@example.com"
+
+
+def test_emailed_link_joins_accounts_only_with_the_requesting_session() -> None:
+    api, sender = _magic_api()
+    owner = api.new_user("Original")
+    api.platform.login_with_linked_account(kind="google", identifier="subject", display_name="Original", as_user_id=owner)
+    secondary, _ = api.platform.login_with_linked_account(kind="email", identifier="player@example.test", display_name="Second")
+    api.ok("POST", "/auth/email/magic/start", as_user=owner, json={"email": "player@example.test"})
+    url = urlparse(sender.sent[-1][1])
+    assert url.path == "/portal"
+    token = parse_qs(url.fragment)["link-email"][0]
+    path = "/auth/email/magic/consume?link=true"
+    assert api.client.get("/auth/email/magic/consume", params={"token": token}).status_code == 400
+    assert api.request("POST", path, as_user=api.new_user("Different account"), json={"token": token}).status_code == 400
+    result = api.ok("POST", path, as_user=owner, json={"token": token})
+    assert result["user_id"] == owner
+    assert result["merged_from_user_id"] == secondary.id
+    assert {item["kind"] for item in result["linked_accounts"]} == {"email", "google"}
+    assert api.request("POST", path, as_user=owner, json={"token": token}).status_code == 400
+
+
+def test_plain_sign_in_token_cannot_complete_a_portal_account_link() -> None:
+    api, sender = _magic_api()
+    api.ok("POST", "/auth/email/magic/start", json={"email": "player@example.test"})
+    proof = {"token": _token_from_sent(sender)}
+    response = api.request("POST", "/auth/email/magic/consume?link=true", as_user=api.new_user("Original"), json=proof)
+    assert response.status_code == 400
+    assert api.ok("POST", "/auth/email/magic/consume", json=proof)["email"] == "player@example.test"
 
 
 def test_magic_link_wrong_token_is_rejected() -> None:

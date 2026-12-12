@@ -3032,7 +3032,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "Completa una línea de cuatro piezas con un atributo común para ganar.",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "Jugador 1 · Pieza 5. Dale al oponente una pieza. Sus características visibles importan porque el oponente, no el dador, elige dónde aterriza.",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "Jugador 2 · Casilla 5 → Pieza 4. Coloca la pieza ofrecida y elige el siguiente regalo. Antes de regalarla, comprueba si completaría alguna línea para el oponente.",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Jugador 1 · Casilla 4 → Pieza 16. Cuatro en fila, columna o diagonal que compartan un atributo ganan."
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Jugador 1 · Casilla 4 → Pieza 16. Cuatro en fila, columna o diagonal que compartan un atributo ganan.",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "Coloca la pieza elegida en el tablero. Una línea de cuatro compartirá una característica común. El jugador 1 ganará."
       },
       "client_strings": {
         "title": "Quarto",
@@ -3061,7 +3062,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "Alignez quatre pièces partageant un attribut pour gagner.",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "Joueur 1 · Pièce 5. Donnez une pièce à l'adversaire. Ses caractéristiques visibles comptent parce que l'adversaire, pas le donneur, choisit où il atterrit.",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "Joueur 2 · Case 5 → Pièce 4. Placez la pièce offerte et choisissez le prochain cadeau. Avant de la donner, vérifiez si elle compléterait n'importe quelle ligne pour l'adversaire.",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Joueur 1 · Case 4 → Pièce 16. Quatre pièces en ligne, colonne ou diagonale partageant un attribut gagnent."
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Joueur 1 · Case 4 → Pièce 16. Quatre pièces en ligne, colonne ou diagonale partageant un attribut gagnent.",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "Placez la pièce choisie sur le tableau. Une ligne de quatre partagera une caractéristique commune. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Quarto",
@@ -3090,7 +3092,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "Vier Figuren in einer Linie mit einem gemeinsamen Merkmal gewinnen.",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "Spieler 1 · Figur 5. Geben Sie dem Gegner ein Stück. Seine sichtbaren Eigenschaften Materie, weil der Gegner, nicht der Geber, wählt, wo es landet.",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "Spieler 2 · Feld 5 → Figur 4. Legen Sie das angebotene Stück und wählen Sie das nächste Geschenk. Bevor Sie es weggeben, überprüfen, ob es eine Zeile für den Gegner abzuschließen würde.",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Spieler 1 · Feld 4 → Figur 16. Vier in einer Reihe, Spalte oder Diagonale mit einem gemeinsamen Merkmal gewinnen."
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Spieler 1 · Feld 4 → Figur 16. Vier in einer Reihe, Spalte oder Diagonale mit einem gemeinsamen Merkmal gewinnen.",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "Platzieren Sie das ausgewählte Stück auf das Brett. Eine Linie von vier teilen sich ein gemeinsames Feature. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Quarto",
@@ -3119,7 +3122,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "Quatro peças em linha com um atributo comum vencem.",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "Jogador 1 · Peça 5. Dê ao oponente uma peça. Suas características visíveis importam porque o oponente, não o doador, escolhe onde ele aterrissa.",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "Jogador 2 · Casa 5 → Peça 4. Coloque a peça oferecida e escolha o presente seguinte. Antes de dar-lhe, verifique se completaria qualquer linha para o adversário.",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Jogador 1 · Casa 4 → Peça 16. Quatro em linha, coluna ou diagonal com um atributo comum vencem."
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "Jogador 1 · Casa 4 → Peça 16. Quatro em linha, coluna ou diagonal com um atributo comum vencem.",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "Coloque a peça escolhida no quadro. Uma linha de quatro irá compartilhar um recurso comum. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Quarto",
@@ -3148,7 +3152,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "四子连成一线且共享一个属性即获胜。",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "玩家 1 · 棋子5. 给对手一个片段。 它的可见特征很重要, 因为对手而不是给付者选择它降落的位置 。",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "玩家 2 · 格5 → 棋子4. 放置提供的部分并选择下一个礼物。 在给予它之前, 请检查它是否为对手完成任何线条 。",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "玩家 1 · 格4 → 棋子16. 横、竖或斜线四子共享任一属性即获胜。"
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "玩家 1 · 格4 → 棋子16. 横、竖或斜线四子共享任一属性即获胜。",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "将选中的片段放在棋盘上。 4行将有一个共同的特性。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "夸托",
@@ -3177,7 +3182,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "एक साझा गुण वाली चार मोहरों की पंक्ति जीतती है।",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "खिलाड़ी 1 · मोहरा 5. विरोधी को एक टुकड़ा दीजिए ।",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "खिलाड़ी 2 · खाना 5 → मोहरा 4. दिए गए टुकड़ा को रखकर अगला उपहार चुने. इसे देने से पहले, जाँच करें कि यह विरोधी के लिए कोई रेखा पूरा करेगा या नहीं.",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "खिलाड़ी 1 · खाना 4 → मोहरा 16. पंक्ति, स्तंभ या विकर्ण में चार मोहरें एक गुण साझा करें तो जीत।"
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "खिलाड़ी 1 · खाना 4 → मोहरा 16. पंक्ति, स्तंभ या विकर्ण में चार मोहरें एक गुण साझा करें तो जीत।",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "चुने गए खण्ड को पट्ट में रखें. चार का एक पंक्ति एक साझा सुविधा मिलेगी. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "क्वार्टो",
@@ -3206,7 +3212,8 @@
         "Complete a line of four pieces sharing one attribute to win.": "أربعة قطع في خط تشترك في صفة واحدة تفوز.",
         "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.": "اللاعب 1 · القطعة 5. إعطاء الخصم قطعة. معالمه المرئية مهمة لأن الخصم ، وليس المانح ، يختار المكان الذي يهبط فيه.",
         "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.": "اللاعب 2 · الخلية 5 → القطعة 4. ضع القطعة المعروضة واختر الهدية التالية. قبل إعطائها ، تحقق مما إذا كانت ستكمل أي خط للخصم.",
-        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "اللاعب 1 · الخلية 4 → القطعة 16. أربعة في صف أو عمود أو قطر تشترك في صفة واحدة تفوز."
+        "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.": "اللاعب 1 · الخلية 4 → القطعة 16. أربعة في صف أو عمود أو قطر تشترك في صفة واحدة تفوز.",
+        "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win.": "ضع القطعة المختارة على اللوحة. سيشترك خط من أربعة في ميزة مشتركة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "كوارتو",
@@ -3232,27 +3239,126 @@
         "text": "Complete a line of four pieces sharing one attribute to win."
       },
       {
-        "text": "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands.",
         "move": {
           "type": "give",
           "piece": 4
-        }
+        },
+        "text": "Player 1 · Piece 5. Give the opponent a piece. Its visible features matter because the opponent, not the giver, chooses where it lands."
       },
       {
-        "text": "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent.",
         "move": {
           "type": "turn",
           "cell": 4,
           "give": 3
-        }
+        },
+        "text": "Player 2 · Cell 5 → Piece 4. Place the offered piece and choose the next gift. Before giving it away, check whether it would complete any line for the opponent."
       },
       {
-        "text": "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins.",
         "move": {
           "type": "turn",
           "cell": 3,
           "give": 15
+        },
+        "text": "Player 1 · Cell 4 → Piece 16. Four in a row, column or diagonal that share any one attribute - all tall, all dark, all round, all solid, and so on - wins."
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 10,
+          "give": 5
         }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 14,
+          "give": 6
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 12,
+          "give": 0
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 6,
+          "give": 13
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 2,
+          "give": 14
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 15,
+          "give": 8
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 1,
+          "give": 10
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 9,
+          "give": 9
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 7,
+          "give": 2
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 13,
+          "give": 7
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 5,
+          "give": 1
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 0,
+          "give": 12
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 11,
+          "give": 11
+        }
+      },
+      {
+        "move": {
+          "type": "turn",
+          "cell": 8,
+          "give": null
+        },
+        "text": "Place the chosen piece on the board. A line of four will share a common feature. Player 1 will win."
       }
     ]
   }

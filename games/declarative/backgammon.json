@@ -6280,7 +6280,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Lleva las quince fichas a tu zona final y luego sácalas. Gana quien saque primero las quince.",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "Jugador 1 · Lanzar un dado. Rollo de una apertura de dados. Su valor importa dos veces: determina quién comienza y contribuye al primer movimiento.",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "Jugador 2 · Lanzar un dado. El rodillo superior ahora comienza y llega a usar ambos dados de apertura.",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Jugador 2 · 12 → 17. Avance un chequero usando los cinco. El otro dado todavía está disponible para otro movimiento este turno."
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Jugador 2 · 12 → 17. Avance un chequero usando los cinco. El otro dado todavía está disponible para otro movimiento este turno.",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "Omita la marca en el último punto ocupado. Las quince fichas estarán fuera del tablero. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Backgammon (Declarative)",
@@ -6374,7 +6375,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Ramenez les quinze pions dans votre jan intérieur puis sortez-les. Le premier à sortir les quinze gagne.",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "Joueur 1 · Lancer un dé. Roulez une ouverture, laissez-vous aller. Sa valeur compte deux fois : elle détermine qui commence et contribue au premier mouvement.",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "Joueur 2 · Lancer un dé. Le rouleau supérieur commence maintenant et se sert des deux dés d'ouverture.",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Joueur 2 · 12 → 17. Avancez un vérificateur en utilisant les cinq. L'autre matrice est toujours disponible pour un autre mouvement ce tour."
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Joueur 2 · 12 → 17. Avancez un vérificateur en utilisant les cinq. L'autre matrice est toujours disponible pour un autre mouvement ce tour.",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "Éliminez le cocheur sur le dernier point occupé. Les quinze cocheurs seront tous hors du plateau. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Backgammon (Declarative)",
@@ -6468,7 +6470,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Bringe alle fünfzehn Steine ins Heimfeld und würfle sie dann aus. Wer zuerst alle entfernt, gewinnt.",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "Spieler 1 · Ein Würfel. Rollen Sie eine Öffnung sterben. Sein Wert zählt zweimal: es bestimmt, wer beginnt und trägt zum ersten Zug.",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "Spieler 2 · Ein Würfel. Die höhere Rolle beginnt jetzt und bekommt beide öffnenden Würfel zu verwenden.",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Spieler 2 · 12 → 17. Vorwärts ein Checker mit den fünf. Der andere Würfel ist noch für einen weiteren Zug in dieser Runde."
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Spieler 2 · 12 → 17. Vorwärts ein Checker mit den fünf. Der andere Würfel ist noch für einen weiteren Zug in dieser Runde.",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "Behalte den Checker auf dem letzten belegten Punkt ab. Alle fünfzehn Checker sind vom Brett. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Backgammon (Declarative)",
@@ -6562,7 +6565,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Leve as quinze peças para sua casa e depois retire-as. Vence quem primeiro retirar todas.",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "Jogador 1 · Lançar um dado. Role um abertura morrer. Seu valor importa duas vezes: determina quem começa e contribui para o primeiro movimento.",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "Jogador 2 · Lançar um dado. O rolo mais alto agora começa e começa a usar ambos os dados de abertura.",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Jogador 2 · 12 → 17. Avance um verificador usando o cinco. O outro morre ainda está disponível para outro movimento esta vez."
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "Jogador 2 · 12 → 17. Avance um verificador usando o cinco. O outro morre ainda está disponível para outro movimento esta vez.",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "Afastem a dama no último ponto ocupado, todos os quinze damas serão desligados, o jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Gamão (Declarative)",
@@ -6656,7 +6660,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "先将十五枚棋子全部移入内盘，再逐一移出。率先移出全部棋子者获胜。",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "玩家 1 · 掷一枚骰子. 滚动一个打开的死。它的价值有两个问题:它决定谁开始和贡献 第一次移动。",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "玩家 2 · 掷一枚骰子. 高滚动开始 并使用两个开盘骰子。",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "玩家 2 · 12 → 17. 使用 5 的 5 个 预选 。 另一 个 死 者 仍 可 换 另一 个 动作 。"
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "玩家 2 · 12 → 17. 使用 5 的 5 个 预选 。 另一 个 死 者 仍 可 换 另一 个 动作 。",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "停止最后一个空位点的检查。 所有15个的检查都退出棋盘。 玩家一将获胜 。"
       },
       "client_strings": {
         "title": "西洋双陆棋 (Declarative)",
@@ -6750,7 +6755,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "अपने पंद्रह गोटों को गृह क्षेत्र में लाकर बाहर निकालें। जो पहले सारे पंद्रह निकालता है, जीतता है।",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "खिलाड़ी 1 · एक पासा फेंकें. एक को खोलने के लिए एक बार फिर मरने पर. इसके मूल्य दो बार है: यह निर्धारित करता है कि कौन शुरू होता है और पहली चाल में योग देता है.",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "खिलाड़ी 2 · एक पासा फेंकें. उच्च रोलर अब शुरू होता है और दोनों खोलने वाले पॉंसा का उपयोग होता है.",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "खिलाड़ी 2 · 12 → 17. पांच का उपयोग कर एक चेकर को उन्नत करता है. अन्य मृत्यु अब भी अन्य चाल के लिए उपलब्ध है."
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "खिलाड़ी 2 · 12 → 17. पांच का उपयोग कर एक चेकर को उन्नत करता है. अन्य मृत्यु अब भी अन्य चाल के लिए उपलब्ध है.",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "अंतिम व्यस्त बिन्दु पर चेकर बंद करो. सभी पंद्रह चेक बोर्ड से बाहर होंगे. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "बैकगैमोन (Declarative)",
@@ -6844,7 +6850,8 @@
         "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "أوصل قطعك الخمس عشرة إلى منطقتك الداخلية ثم أخرجها. يفوز أول من يخرجها كلها.",
         "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.": "اللاعب 1 · ارم نردًا واحدًا. لفة واحدة يموت الافتتاح. قيمتها مهمة مرتين: فهي تحدد من يبدأ ويساهم في الخطوة الأولى.",
         "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.": "اللاعب 2 · ارم نردًا واحدًا. الأسطوانة العليا تبدأ الآن ويحصل على استخدام كل من فتح النرد.",
-        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "اللاعب 2 · 12 → 17. تقدم مدققاً باستخدام الخمسة، أما الآخر فلا يزال متاحاً لتحرك آخر في هذا المنعطف"
+        "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.": "اللاعب 2 · 12 → 17. تقدم مدققاً باستخدام الخمسة، أما الآخر فلا يزال متاحاً لتحرك آخر في هذا المنعطف",
+        "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win.": "تحمل المدقق في آخر نقطة محتلة. جميع خمسة عشر لعبة الداما ستكون خارج المجلس. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "الطاولة (Declarative)",
@@ -6935,24 +6942,1012 @@
         "text": "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins."
       },
       {
-        "text": "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move.",
+        "move": {
+          "action": "roll"
+        },
+        "text": "Player 1 · Roll one die. Roll one opening die. Its value matters twice: it determines who starts and contributes to the first move."
+      },
+      {
+        "move": {
+          "action": "roll"
+        },
+        "text": "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice."
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 11,
+          "to": 16
+        },
+        "text": "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn."
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 16,
+          "to": 20
+        }
+      },
+      {
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Player 2 · Roll one die. The higher roller now starts and gets to use both opening dice.",
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 2
+        }
+      },
+      {
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Player 2 · 12 → 17. Advance a checker using the five. The other die is still available for another move this turn.",
+        "move": {
+          "action": "move",
+          "from": 16,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 11,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 17,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 23,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 23,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 1,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 6,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 22
+        }
+      },
+      {
         "move": {
           "action": "move",
           "from": 11,
           "to": 16
         }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 9,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 14,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 19,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 16,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 13,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 19,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 21,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 9,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 16,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 19,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 16,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 15,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 21,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 6,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 20,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 11,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 11,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 0,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 3,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 21,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 21,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 0,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 17,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 16,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": "bar",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 6,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 6,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 7,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 6,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 18,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 4,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 2,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 0,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 4,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 22,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 1,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 20,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 4,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 5,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 1,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 4,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 10,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 2,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 3,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 14,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 17,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 3,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 2,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 2,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 2,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 19,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 1,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 1,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 12,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 22,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 0,
+          "to": "off"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "from": 0,
+          "to": "off"
+        },
+        "text": "Bear off the checker on the last occupied point. All fifteen checkers will be off the board. Player 1 will win."
       }
     ],
     "vary_seed": true

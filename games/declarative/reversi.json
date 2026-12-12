@@ -1941,7 +1941,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Termina con más discos de tu color. Un soporte legal de movimiento opuesto a los discos entre el nuevo disco y uno de los tuyos.",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Coloca un disco para que un disco opuesto se encuentre entre dos de los tuyos. El disco entre corchetes se voltea inmediatamente.",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "El oponente hace un soporte propio. Los colores pueden cambiar de nuevo, por lo que el plomo es temporal.",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construye otro soporte desde la nueva posición. Mira a lo largo de filas, columnas y diagonales para los discos que puedes voltear en un movimiento."
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construye otro soporte desde la nueva posición. Mira a lo largo de filas, columnas y diagonales para los discos que puedes voltear en un movimiento.",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "Casilla 50. Todas las casillas quedarán ocupadas. Cuenta las fichas de cada color. Esta jugada dará la victoria a P1. Marcador final: 37 – 27."
       },
       "client_strings": {
         "title": "Reversi",
@@ -1966,7 +1967,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Terminez avec plus de disques de votre couleur. Un move légalement des crochets opposant les disques entre le nouveau disque et l'un des vôtres.",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Placez un disque de sorte qu'un disque adverse se trouve entre deux de vos disques. Le disque entre crochets se retourne immédiatement.",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "L'adversaire fait un support de son propre. Les couleurs peuvent changer en arrière, donc la tête est temporaire.",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construisez un autre support à partir de la nouvelle position. Regardez le long des lignes, des colonnes et des diagonales pour les disques que vous pouvez basculer en un seul mouvement."
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construisez un autre support à partir de la nouvelle position. Regardez le long des lignes, des colonnes et des diagonales pour les disques que vous pouvez basculer en un seul mouvement.",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "Case 50. Toutes les cases seront occupées. Comptez les pièces de chaque couleur. Ce coup donnera la victoire à P1. Score final : 37 – 27."
       },
       "client_strings": {
         "title": "Reversi",
@@ -1991,7 +1993,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Beenden Sie mit mehr Discs Ihrer Farbe. Eine legale Bewegung Klammern gegenüber Scheiben zwischen der neuen Disc und einer Ihrer.",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Legen Sie eine Scheibe so, dass eine gegnerische Scheibe zwischen zwei von Ihnen liegt. Die geklammerte Scheibe dreht sofort.",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "Der Gegner macht eine eigene Klammer. Die Farben können sich zurück ändern, so dass die Führung temporär ist.",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Baue eine andere Halterung aus der neuen Position. Schaue Reihen, Spalten und Diagonalen für Scheiben entlang, die du in einem Zug drehen kannst."
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Baue eine andere Halterung aus der neuen Position. Schaue Reihen, Spalten und Diagonalen für Scheiben entlang, die du in einem Zug drehen kannst.",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "Feld 50. Alle Felder sind dann belegt. Zähle die Steine beider Farben. Mit diesem Zug gewinnt P1. Endstand: 37 – 27."
       },
       "client_strings": {
         "title": "Reversi",
@@ -2016,7 +2019,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Termine com mais discos de sua cor. Um movimento legal entre discos opostos entre o novo disco e um dos seus.",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Coloque um disco para que um disco oposto fique entre dois dos seus. O disco entre parênteses gira imediatamente.",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "O adversário faz um suporte deles próprios. As cores podem mudar de volta, por isso o chumbo é temporário.",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construa outro suporte da nova posição. Veja ao longo de linhas, colunas e diagonais para discos que você pode virar em um movimento."
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construa outro suporte da nova posição. Veja ao longo de linhas, colunas e diagonais para discos que você pode virar em um movimento.",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "Casa 50. Todas as casas ficarão ocupadas. Conte as peças de cada cor. Esta jogada dará a vitória a P1. Placar final: 37 – 27."
       },
       "client_strings": {
         "title": "Reversi",
@@ -2041,7 +2045,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "完成更多您的颜色光碟。 在新光碟和您的一张之间, 合法的移动括号可以对着磁盘 。",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "将盘片放置到您之间的对立盘片。 括号盘片会立即翻转 。",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "对手自己制造一个括号。 颜色可以反转, 所以铅是暂时的 。",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "从新位置另构建一个括号。 您可以在一动中翻转光碟, 以行、 列和对角线为对象 。"
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "从新位置另构建一个括号。 您可以在一动中翻转光碟, 以行、 列和对角线为对象 。",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "格50. 棋盘将填满，再分别统计两色棋子。 这一步将让 P1 获胜。 最终比分为 37 – 27。"
       },
       "client_strings": {
         "title": "黑白棋",
@@ -2066,7 +2071,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "अपने रंग के ज्यादा डिस्क के साथ समाप्त करें. एक कानूनी कदम नए डिस्क और अपने में से एक के बीच विरोधी डिस्क को पैक करता है.",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "डिस्क रखें ताकि विरोधी डिस्क आपका दो का हो। कोष्ठका डिस्क तुरंत उछालता है।",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "विरोधी अपना ध्यान अपनी तरफ रखता है ।",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "नए स्थान से एक और कोष्ठक बनाएँ. पंक्तियों, स्तम्भों और डिस्क के लिए चारों ओर देखें जो आप एक चाल में उछाल सकते हैं."
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "नए स्थान से एक और कोष्ठक बनाएँ. पंक्तियों, स्तम्भों और डिस्क के लिए चारों ओर देखें जो आप एक चाल में उछाल सकते हैं.",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "खाना 50. सभी खाने भर जाएँगे। दोनों रंगों की गोटियाँ गिनें। इस चाल से P1 जीतेंगे। अंतिम स्कोर 37 – 27 होगा।"
       },
       "client_strings": {
         "title": "रिवर्सी",
@@ -2091,7 +2097,8 @@
         "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "إنهاء مع المزيد من الأقراص من اللون الخاص بك. نقل قانوني بين قوسين تعارض الأقراص بين القرص الجديد واحد من يدكم.",
         "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "ضع قرصًا بحيث يقع قرص متعارض بين اثنين من الأقراص. القرص بين قوسين ينقلب على الفور.",
         "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "الخصم يجعل قوس من تلقاء نفسها. يمكن تغيير الألوان مرة أخرى ، وبالتالي فإن الرصاص مؤقت.",
-        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "بناء قوس آخر من الموقف الجديد. ابحث على طول الصفوف والأعمدة والأقطار عن الأقراص التي يمكنك قلبها في خطوة واحدة."
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "بناء قوس آخر من الموقف الجديد. ابحث على طول الصفوف والأعمدة والأقطار عن الأقراص التي يمكنك قلبها في خطوة واحدة.",
+        "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27.": "الخانة 50. ستمتلئ جميع الخانات؛ احسب قطع كل لون. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 37 – 27."
       },
       "client_strings": {
         "title": "ريفيرسي",
@@ -2113,22 +2120,308 @@
         "text": "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours."
       },
       {
-        "text": "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.",
         "move": {
           "cell": 26
-        }
+        },
+        "text": "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately."
       },
       {
-        "text": "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.",
         "move": {
           "cell": 18
+        },
+        "text": "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary."
+      },
+      {
+        "move": {
+          "cell": 19
+        },
+        "text": "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move."
+      },
+      {
+        "move": {
+          "cell": 34
         }
       },
       {
-        "text": "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.",
         "move": {
-          "cell": 19
+          "cell": 42
         }
+      },
+      {
+        "move": {
+          "cell": 44
+        }
+      },
+      {
+        "move": {
+          "cell": 41
+        }
+      },
+      {
+        "move": {
+          "cell": 29
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 37
+        }
+      },
+      {
+        "move": {
+          "cell": 45
+        }
+      },
+      {
+        "move": {
+          "cell": 30
+        }
+      },
+      {
+        "move": {
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "cell": 46
+        }
+      },
+      {
+        "move": {
+          "cell": 50
+        }
+      },
+      {
+        "move": {
+          "cell": 43
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "cell": 51
+        }
+      },
+      {
+        "move": {
+          "cell": 55
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 52
+        }
+      },
+      {
+        "move": {
+          "cell": 59
+        }
+      },
+      {
+        "move": {
+          "cell": 21
+        }
+      },
+      {
+        "move": {
+          "cell": 47
+        }
+      },
+      {
+        "move": {
+          "cell": 53
+        }
+      },
+      {
+        "move": {
+          "cell": 25
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 38
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 40
+        }
+      },
+      {
+        "move": {
+          "cell": 60
+        }
+      },
+      {
+        "move": {
+          "cell": 24
+        }
+      },
+      {
+        "move": {
+          "cell": 32
+        }
+      },
+      {
+        "move": {
+          "cell": 62
+        }
+      },
+      {
+        "move": {
+          "cell": 48
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 33
+        }
+      },
+      {
+        "move": {
+          "cell": 39
+        }
+      },
+      {
+        "move": {
+          "cell": 54
+        }
+      },
+      {
+        "move": {
+          "cell": 57
+        }
+      },
+      {
+        "move": {
+          "cell": 58
+        }
+      },
+      {
+        "move": {
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "cell": 56
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 31
+        }
+      },
+      {
+        "move": {
+          "cell": 61
+        }
+      },
+      {
+        "move": {
+          "cell": 63
+        }
+      },
+      {
+        "move": {
+          "cell": 49
+        },
+        "text": "Cell 50. All spaces will be claimed; count the pieces of each color. This move will give P1 the win. Final score: 37 – 27."
       }
     ]
   }

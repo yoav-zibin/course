@@ -2539,7 +2539,8 @@
         "Collect cargo and convert it into points over ten rounds.": "Recoge la carga y conviértala en puntos sobre diez rondas.",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "Jugador 1 · Construir · 1 madera + 1 lona · +2 pts\nGasta madera y lienzo para construir inmediatamente durante dos puntos.",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "Jugador 2 · Construir · 1 madera + 1 lona · +2 pts\nLa otra tripulación también construye. Ambos barcos han gastado carga que de otra manera podrían intercambiar.",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Jugador 1 · Navegar a Isla 4 · Madera\nNavega a la isla con madera para reponer el material necesario para otra construcción."
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Jugador 1 · Navegar a Isla 4 · Madera\nNavega a la isla con madera para reponer el material necesario para otra construcción.",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "Jugador 2 · Navegar a Isla 6 · Especia\nAsí terminará la ronda 10. Ganarán juntos los jugadores 1 y 2."
       },
       "client_strings": {
         "crew": "Equipo {n}",
@@ -2584,7 +2585,8 @@
         "Collect cargo and convert it into points over ten rounds.": "Recueillir le fret et le convertir en points sur dix tours.",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "Joueur 1 · Bâtir · 1 bois + 1 toile · +2 pts\nDépensez du bois et du toile pour construire immédiatement pour deux points.",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "Joueur 2 · Bâtir · 1 bois + 1 toile · +2 pts\nL'autre équipage construit aussi. Les deux bateaux ont maintenant dépensé du fret qu'ils pourraient autrement échanger.",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Joueur 1 · Naviguer vers Île 4 · Bois\nNaviguez sur l'île avec du bois pour reconstituer un matériau nécessaire à une autre construction."
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Joueur 1 · Naviguer vers Île 4 · Bois\nNaviguez sur l'île avec du bois pour reconstituer un matériau nécessaire à une autre construction.",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "Joueur 2 · Naviguer vers Île 6 · Épice\nCela terminera la manche 10. Les joueurs 1 et 2 gagneront ensemble."
       },
       "client_strings": {
         "crew": "Équipage {n}",
@@ -2629,7 +2631,8 @@
         "Collect cargo and convert it into points over ten rounds.": "Sammelt Fracht und wandelt sie in Punkte über zehn Runden um.",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "Spieler 1 · Bauen · 1 Holz + 1 Segeltuch · +2 Pkt\nVerbringen Sie Holz und Leinwand, um sofort für zwei Punkte zu bauen.",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "Spieler 2 · Bauen · 1 Holz + 1 Segeltuch · +2 Pkt\nDie andere Crew baut auch. Beide Boote haben jetzt Fracht ausgegeben, die sie sonst tauschen könnten.",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Spieler 1 · Segle nach Insel 4 · Holz\nSegeln Sie auf die Insel mit Holz, um ein Material für einen anderen Bau erforderlich aufzufüllen."
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Spieler 1 · Segle nach Insel 4 · Holz\nSegeln Sie auf die Insel mit Holz, um ein Material für einen anderen Bau erforderlich aufzufüllen.",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "Spieler 2 · Segle nach Insel 6 · Gewürz\nDamit endet Runde 10. Die Spieler 1 und 2 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "crew": "Crew {n}",
@@ -2674,7 +2677,8 @@
         "Collect cargo and convert it into points over ten rounds.": "Recolha carga e converta-a em pontos em dez rodadas.",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "Jogador 1 · Construir · 1 madeira + 1 lona · +2 pts\nGaste madeira e tela para construir imediatamente por dois pontos.",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "Jogador 2 · Construir · 1 madeira + 1 lona · +2 pts\nA outra tripulação também constrói. Ambos os barcos já gastaram carga que podiam negociar de outra forma.",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Jogador 1 · Navegar até Ilha 4 · Madeira\nNavegue para a ilha com madeira para reabastecer um material necessário para outra construção."
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "Jogador 1 · Navegar até Ilha 4 · Madeira\nNavegue para a ilha com madeira para reabastecer um material necessário para outra construção.",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "Jogador 2 · Navegar até Ilha 6 · Especiaria\nIsso encerrará a rodada 10. Os jogadores 1 e 2 vencerão juntos."
       },
       "client_strings": {
         "crew": "Equipe {n}",
@@ -2719,7 +2723,8 @@
         "Collect cargo and convert it into points over ten rounds.": "收集货物,将其转换为十轮以上点。",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "玩家 1 · 建造 · 1 木材 + 1 帆布 · +2 分\n花掉木材和帆布 立即建造两点",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "玩家 2 · 建造 · 1 木材 + 1 帆布 · +2 分\n其他船员也建起来了现在两艘船都已经耗尽了货物,否则它们本可以进行贸易。",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "玩家 1 · 驶往 4 号岛 · 木材\n乘船前往岛上,用木材补充另一座建筑所需的材料。"
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "玩家 1 · 驶往 4 号岛 · 木材\n乘船前往岛上,用木材补充另一座建筑所需的材料。",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "玩家 2 · 驶往 6 号岛 · 香料\n这一步将结束第10轮。 玩家1和2将共同获胜。"
       },
       "client_strings": {
         "crew": "船队 {n}",
@@ -2764,7 +2769,8 @@
         "Collect cargo and convert it into points over ten rounds.": "माल को इकट्ठा करें और इसे दस दौरों में बिंदुओं में परिवर्तित करें।",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "खिलाड़ी 1 · अड्डा · 1 लकड़ी + 1 पाल का कपड़ा · +2 अंक\nदो बिंदुओं के लिए तुरंत निर्माण करने के लिए लकड़ी और कैनवास खर्च करें।",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "खिलाड़ी 2 · अड्डा · 1 लकड़ी + 1 पाल का कपड़ा · +2 अंक\nदूसरी चालक दल भी काम कर रही है। दोनों जहाजों ने अब माल खर्च किया है कि वे अन्यथा व्यापार कर सकते हैं।",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "खिलाड़ी 1 · द्वीप 4 · लकड़ी जाएँ\nएक और निर्माण के लिए आवश्यक सामग्री को भरने के लिए द्वीप पर लकड़ी के साथ साइकिल करें।"
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "खिलाड़ी 1 · द्वीप 4 · लकड़ी जाएँ\nएक और निर्माण के लिए आवश्यक सामग्री को भरने के लिए द्वीप पर लकड़ी के साथ साइकिल करें।",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "खिलाड़ी 2 · द्वीप 6 · मसाला जाएँ\nइससे दौर 10 पूरा होगा। खिलाड़ी 1 और 2 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "crew": "दल {n}",
@@ -2809,7 +2815,8 @@
         "Collect cargo and convert it into points over ten rounds.": "جمع البضائع وتحويلها إلى نقاط على مدى عشر جولات.",
         "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.": "اللاعب 1 · بناء · 1 خشب + 1 قماش شراع · +2 نقطة\nتنفق الأخشاب والقماش لبناء فورا لمدة نقطتين.",
         "Player 2 · Build · 1 timber + 1 canvas · +2 pts\nThe other crew builds too. Both boats have now spent cargo they could otherwise trade.": "اللاعب 2 · بناء · 1 خشب + 1 قماش شراع · +2 نقطة\nالطاقم الآخر يبني أيضا. وقد أنفقت كلا القاربين الآن البضائع التي يمكن أن التجارة خلاف ذلك.",
-        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "اللاعب 1 · أبحر إلى الجزيرة 4 · خشب\nالإبحار إلى الجزيرة مع الأخشاب لتجديد المواد اللازمة لبناء آخر."
+        "Player 1 · Sail to Island 4 · Timber\nSail to the island with timber to replenish a material needed for another build.": "اللاعب 1 · أبحر إلى الجزيرة 4 · خشب\nالإبحار إلى الجزيرة مع الأخشاب لتجديد المواد اللازمة لبناء آخر.",
+        "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together.": "اللاعب 2 · أبحر إلى الجزيرة 6 · توابل\nبهذه الحركة ستنتهي الجولة 10. سيفوز اللاعبون 1 و2 معًا."
       },
       "client_strings": {
         "crew": "الطاقم {n}",
@@ -2848,8 +2855,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Collect cargo and convert it into points over ten rounds.",
-        "move": null
+        "text": "Collect cargo and convert it into points over ten rounds."
       },
       {
         "text": "Player 1 · Build · 1 timber + 1 canvas · +2 pts\nSpend timber and canvas to build immediately for two points.",
@@ -2869,6 +2875,105 @@
           "action": "sail",
           "target": 3
         }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 5
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 4
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 6
+        }
+      },
+      {
+        "move": {
+          "action": "build"
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 8
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 3
+        }
+      },
+      {
+        "move": {
+          "action": "deliver"
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 2
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 6
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 8
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 7
+        }
+      },
+      {
+        "move": {
+          "action": "deliver"
+        }
+      },
+      {
+        "move": {
+          "action": "build"
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 6
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 6
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 5
+        }
+      },
+      {
+        "move": {
+          "action": "sail",
+          "target": 5
+        },
+        "text": "Player 2 · Sail to Island 6 · Spice\nThis will finish round 10. Players 1 and 2 will win together."
       }
     ]
   }

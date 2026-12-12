@@ -5125,7 +5125,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Colocar cinco canicas en línea recta. Sandwiching dos canicas enemigas pueden quitarlas.",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Jugador 1 · Colocar una canica en el agujero 40\nColocar una canica para establecer el primer punto de una línea futura.",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Jugador 2 · Colocar una canica en el agujero 30\nEl oponente reclama un espacio cercano, limitando algunas direcciones para la expansión.",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Jugador 1 · Colocar una canica en el agujero 31\nColocar una segunda canica para desarrollar la línea. Observar si hay pares enemigos que se puedan entre corchetes."
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Jugador 1 · Colocar una canica en el agujero 31\nColocar una segunda canica para desarrollar la línea. Observar si hay pares enemigos que se puedan entre corchetes.",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "Jugador 1 · Colocar una canica en el agujero 49\nEsta jugada completará una línea de 5. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Boku",
@@ -5178,7 +5179,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Placez cinq marbres en ligne droite. Sandwiching deux marbres ennemis peuvent les enlever.",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Joueur 1 · Placer une bille dans le trou 40\nPlacez un marbre pour établir le premier point d'une future ligne.",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Joueur 2 · Placer une bille dans le trou 30\nL'adversaire revendique un espace proche, limitant certaines directions pour l'expansion.",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Joueur 1 · Placer une bille dans le trou 31\nPlacez un deuxième marbre pour développer la ligne. Veillez à trouver des paires ennemies qui peuvent être entre crochets."
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Joueur 1 · Placer une bille dans le trou 31\nPlacez un deuxième marbre pour développer la ligne. Veillez à trouver des paires ennemies qui peuvent être entre crochets.",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "Joueur 1 · Placer une bille dans le trou 49\nCe coup complétera un alignement de 5 pièces. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Boku",
@@ -5231,7 +5233,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Legen Sie fünf Murmeln in einer geraden Linie. Sandwiching zwei feindliche Murmeln können sie entfernen.",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Spieler 1 · Eine Murmel in Loch 40 setzen\nLegen Sie einen Marmor, um den ersten Punkt einer zukünftigen Linie zu etablieren.",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Spieler 2 · Eine Murmel in Loch 30 setzen\nDer Gegner beansprucht einen nahe gelegenen Raum, der einige Richtungen für die Expansion begrenzt.",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Spieler 1 · Eine Murmel in Loch 31 setzen\nLegen Sie einen zweiten Marmor, um die Linie zu entwickeln. Achten Sie auf feindliche Paare, die geklammert werden können."
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Spieler 1 · Eine Murmel in Loch 31 setzen\nLegen Sie einen zweiten Marmor, um die Linie zu entwickeln. Achten Sie auf feindliche Paare, die geklammert werden können.",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "Spieler 1 · Eine Murmel in Loch 49 setzen\nDieser Zug wird eine Reihe von 5 Steinen vervollständigen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Boku",
@@ -5284,7 +5287,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Coloque cinco bolas em linha reta. Sandwiching duas bolas inimigas podem removê-las.",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Jogador 1 · Colocar uma bola no buraco 40\nColoque um mármore para estabelecer o primeiro ponto de uma linha futura.",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Jogador 2 · Colocar uma bola no buraco 30\nO oponente reivindica um espaço próximo, limitando algumas direções para a expansão.",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Jogador 1 · Colocar uma bola no buraco 31\nColoque um segundo mármore para desenvolver a linha. Observe os pares inimigos que podem ser entrepontados."
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Jogador 1 · Colocar uma bola no buraco 31\nColoque um segundo mármore para desenvolver a linha. Observe os pares inimigos que podem ser entrepontados.",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "Jogador 1 · Colocar uma bola no buraco 49\nEsta jogada completará uma linha de 5 peças. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Boku",
@@ -5337,7 +5341,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "将五颗大理石放在直线上。两颗敌人的弹珠可以消除它们",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "玩家 1 · 在洞 40 放置一颗弹珠\n将大理石放在确定未来线的第一点。",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "玩家 2 · 在洞 30 放置一颗弹珠\n对方声称附近有空间 限制扩张方向",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "玩家 1 · 在洞 31 放置一颗弹珠\n将第二大理石放在开发线上。 注意可以置于括号内的敌对 。"
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "玩家 1 · 在洞 31 放置一颗弹珠\n将第二大理石放在开发线上。 注意可以置于括号内的敌对 。",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "玩家 1 · 在洞 49 放置一颗弹珠\n这一步将使5枚棋子连成一线。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Boku",
@@ -5390,7 +5395,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "एक सीधी लाइन में पांच मार्बल रखें। सैंडविच दो दुश्मन मार्बल उन्हें हटा सकते हैं।",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "खिलाड़ी 1 · छेद 40 में गोली रखें\nभविष्य की लाइन का पहला बिंदु स्थापित करने के लिए एक मार्मल रखें।",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "खिलाड़ी 2 · छेद 30 में गोली रखें\nविरोधी एक निकट स्थान का दावा करता है, विस्तार के लिए कुछ दिशाओं को सीमित करता है।",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "खिलाड़ी 1 · छेद 31 में गोली रखें\nलाइन को विकसित करने के लिए एक दूसरा मैमरबेल रखें। दुश्मन जोड़ों के लिए देखो, जिन्हें बख्तरबंद किया जा सकता है।"
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "खिलाड़ी 1 · छेद 31 में गोली रखें\nलाइन को विकसित करने के लिए एक दूसरा मैमरबेल रखें। दुश्मन जोड़ों के लिए देखो, जिन्हें बख्तरबंद किया जा सकता है।",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "खिलाड़ी 1 · छेद 49 में गोली रखें\nइस चाल से 5 मोहरों की एक पंक्ति पूरी होगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "Boku",
@@ -5443,7 +5449,8 @@
         "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "ضع خمس كرات في خط مستقيم. يمكن أن يزيلها شطيرة اثنين من كرات العدو.",
         "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "اللاعب 1 · ضع كرة في الثقب 40\nضع رخامًا لإنشاء النقطة الأولى لخط مستقبلي.",
         "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "اللاعب 2 · ضع كرة في الثقب 30\nيدعي الخصم مساحة قريبة ، مما يحد من بعض الاتجاهات للتوسع.",
-        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "اللاعب 1 · ضع كرة في الثقب 31\nضع رخامًا ثانيًا لتطوير الخط. راقب أزواج العدو التي يمكن وضعها بين قوسين."
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "اللاعب 1 · ضع كرة في الثقب 31\nضع رخامًا ثانيًا لتطوير الخط. راقب أزواج العدو التي يمكن وضعها بين قوسين.",
+        "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win.": "اللاعب 1 · ضع كرة في الثقب 49\nستكتمل بهذه النقلة سلسلة من 5 قطع على خط واحد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "بوكو",
@@ -5624,8 +5631,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.",
-        "move": null
+        "text": "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them."
       },
       {
         "text": "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.",
@@ -5644,6 +5650,37 @@
         "move": {
           "at": 30
         }
+      },
+      {
+        "move": {
+          "at": 21
+        }
+      },
+      {
+        "move": {
+          "at": 22
+        }
+      },
+      {
+        "move": {
+          "at": 14
+        }
+      },
+      {
+        "move": {
+          "at": 15
+        }
+      },
+      {
+        "move": {
+          "at": 9
+        }
+      },
+      {
+        "move": {
+          "at": 48
+        },
+        "text": "Player 1 · Place a marble on hole 49\nThis move will complete a line of 5. Player 1 will win."
       }
     ]
   }

@@ -2428,7 +2428,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "أجب عن كل معضلة في السر. اكسب نقطة عندما تتطابق إجابتك مع الأغلبية ، وتنتهي بأعلى درجة.",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "اللاعب 1 · كلب (1)\nاللاعب الأول يختار الكلب. لا يزال اللاعبون الآخرون لا يرون هذه الإجابة.",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "اللاعب 2 · كلب (1)\nاللاعب الثاني يختار الكلب بشكل مستقل أيضا. تنتظر عشرات حتى يتم التصويت.",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "اللاعب 3 · كلب (1)\nالثالث يختار أيضا الكلب. الثلاثة هم في الأغلبية ، لذلك يحصل كل منهم على نقطة."
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "اللاعب 3 · كلب (1)\nالثالث يختار أيضا الكلب. الثلاثة هم في الأغلبية ، لذلك يحصل كل منهم على نقطة.",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "اللاعب 3 · رقائق الحبوب (2)\nسيحسم الكشف الأخير نتيجة الجولة. ستكون النقاط النهائية 5 / 4 / 6 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2503,7 +2504,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Beantworten Sie jedes Dilemma im Geheimen. Verdienen Sie einen Punkt, wenn Ihre Antwort mit der Mehrheit übereinstimmt und mit der höchsten Punktzahl endet.",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Spieler 1 · 1. Einen Hund\nDer erste Spieler wählt den Hund. Die anderen Spieler können diese Antwort noch nicht sehen.",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Spieler 2 · 1. Einen Hund\nDer zweite Spieler wählt den Hund auch selbstständig. Die Punktzahlen warten, bis alle Stimmen bei sind.",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Spieler 3 · 1. Einen Hund\nDer dritte wählt auch den Hund. Alle drei sind in der Mehrheit, so dass jeder einen Punkt erhält."
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Spieler 3 · 1. Einen Hund\nDer dritte wählt auch den Hund. Alle drei sind in der Mehrheit, so dass jeder einen Punkt erhält.",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "Spieler 3 · 2. Müsli\nDas letzte Aufdecken wird die Runde entscheiden. Die Endstände werden in Sitzreihenfolge 5 / 4 / 6 betragen. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2578,7 +2580,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Contesta cada dilema en secreto. Gana un punto cuando tu respuesta coincida con la mayoría, y termina con la puntuación más alta.",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Jugador 1 · 1. Un perro\nEl primer jugador elige al perro. Los otros jugadores todavía no pueden ver esa respuesta.",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Jugador 2 · 1. Un perro\nEl segundo jugador elige independientemente al perro también. Las puntuaciones esperan hasta que todos los votos estén dentro.",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Jugador 3 · 1. Un perro\nEl tercero también elige al perro. Los tres son en la mayoría, por lo que cada uno recibe un punto."
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Jugador 3 · 1. Un perro\nEl tercero también elige al perro. Los tres son en la mayoría, por lo que cada uno recibe un punto.",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "Jugador 3 · 2. Cereales\nLa última revelación decidirá la ronda. Las puntuaciones finales serán 5 / 4 / 6, en orden de asiento. Ganará el jugador 3."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2653,7 +2656,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Répondez à chaque dilemme en secret. Gagnez un point lorsque votre réponse correspond à la majorité et terminez par le score le plus élevé.",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Joueur 1 · 1. Un chien\nLe premier joueur choisit le chien. Les autres joueurs ne voient toujours pas cette réponse.",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Joueur 2 · 1. Un chien\nLe deuxième joueur choisit le chien de façon indépendante. Les scores attendent que tous les votes soient dans.",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Joueur 3 · 1. Un chien\nLe troisième choisit aussi le chien. Les trois sont majoritaires, donc chacun reçoit un point."
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Joueur 3 · 1. Un chien\nLe troisième choisit aussi le chien. Les trois sont majoritaires, donc chacun reçoit un point.",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "Joueur 3 · 2. Céréales\nLa dernière révélation décidera de la manche. Les scores finaux seront de 5 / 4 / 6, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2728,7 +2732,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "प्रत्येक समस्या को गुप्त रूप से हल करें। एक बिंदु प्राप्त करें जब आपका जवाब बहुमत से मेल खाता है, और उच्चतम स्कोर के साथ समाप्त होता है।",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "खिलाड़ी 1 · 1. कुत्ता\nपहला खिलाड़ी कुत्ते को पकड़ता है। अन्य खिलाड़ी अभी भी इस जवाब को नहीं देख सकते हैं।",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "खिलाड़ी 2 · 1. कुत्ता\nदूसरा खिलाड़ी स्वतंत्र रूप से कुत्ते को भी चुनता है। सभी वोटों के आने तक इंतजार करें।",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "खिलाड़ी 3 · 1. कुत्ता\nतीसरे कुत्ते को भी चुनता है। सभी तीन बहुमत में हैं, इसलिए प्रत्येक को एक अंक मिलता है।"
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "खिलाड़ी 3 · 1. कुत्ता\nतीसरे कुत्ते को भी चुनता है। सभी तीन बहुमत में हैं, इसलिए प्रत्येक को एक अंक मिलता है।",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "खिलाड़ी 3 · 2. अनाज\nआखिरी खुलासे से इस दौर का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 5 / 4 / 6 होंगे। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2803,7 +2808,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Responda a cada dilema em segredo. Ganhe um ponto quando a sua resposta combina com a maioria, e termine com a pontuação mais alta.",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Jogador 1 · 1. Um cão\nO primeiro jogador escolhe o cão. Os outros jogadores ainda não conseguem ver essa resposta.",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Jogador 2 · 1. Um cão\nO segundo jogador independente escolhe o cão também. Pontuações esperar até todos os votos estão dentro.",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Jogador 3 · 1. Um cão\nO terceiro também escolhe o cão. Todos os três estão na maioria, por isso cada um recebe um ponto."
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Jogador 3 · 1. Um cão\nO terceiro também escolhe o cão. Todos os três estão na maioria, por isso cada um recebe um ponto.",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "Jogador 3 · 2. Cereais\nA última revelação decidirá a rodada. Os placares finais serão 5 / 4 / 6, na ordem dos assentos. O jogador 3 vencerá."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2878,7 +2884,8 @@
         "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "秘密回答每一个难题。 当答案与大多数人匹配时, 得分应该达到一定的分数, 然后以最高分结束。",
         "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "玩家 1 · 1. 狗\n第一位选手选狗其他球员仍然看不到答案。",
         "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "玩家 2 · 1. 狗\n第二个玩家也独立选择狗。 计分单等所有选票都投进去后再进行。",
-        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "玩家 3 · 1. 狗\n第三个人也选择狗。三人均为多数,所以每人得分。"
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "玩家 3 · 1. 狗\n第三个人也选择狗。三人均为多数,所以每人得分。",
+        "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win.": "玩家 3 · 2. 麦片\n最后一次揭晓将决定这一轮的结果。 按座位顺序，最终得分将为5 / 4 / 6。 玩家3将获胜。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2947,8 +2954,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.",
-        "move": null
+        "text": "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score."
       },
       {
         "text": "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.",
@@ -2967,6 +2973,82 @@
         "move": {
           "pick": 0
         }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        },
+        "text": "Player 3 · 2. Cereal\nThe final reveal will settle the round. The final scores will be 5 / 4 / 6 in seat order. Player 3 will win."
       }
     ]
   }

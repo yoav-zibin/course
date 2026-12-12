@@ -1120,7 +1120,8 @@
         "Trap the opposing stones so they have no legal slide.": "فخ الحجارة المتعارضة بحيث لا يكون لديهم شريحة قانونية.",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "اللاعب 1 · قطعة P1 عند النقطة 1 → العب في الموضع 3\nانزلق حجراً إلى المركز الفارغ. يصبح موضعه القديم النقطة الوحيدة الشاغرة.",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "اللاعب 2 · قطعة P2 عند النقطة 2 → العب في الموضع 1\nيستخدم الخصم الفجوة الجديدة. يمكن أن تنزلق القطع فقط على طول الاتصالات المميزة.",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "اللاعب 1 · قطعة P1 عند النقطة 3 → العب في الموضع 2\nانتقل إلى النقطة الفارغة التالية. تحقق مما إذا كان الخصم لا يزال لديه طريق متصل به."
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "اللاعب 1 · قطعة P1 عند النقطة 3 → العب في الموضع 2\nانتقل إلى النقطة الفارغة التالية. تحقق مما إذا كان الخصم لا يزال لديه طريق متصل به.",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · قطعة P2 عند النقطة 4 → العب في الموضع 5\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_legal": "اختر حركة قانونية",
@@ -1152,7 +1153,8 @@
         "Trap the opposing stones so they have no legal slide.": "Fallen Sie die gegnerischen Steine, so dass sie keine legale Folie haben.",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Spieler 1 · Stein von P1 auf Punkt 1 → Auf Feld 3 spielen\nSchieben Sie einen Stein in die leere Mitte. Seine alte Position wird der einzige freie Punkt.",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Spieler 2 · Stein von P2 auf Punkt 2 → Auf Feld 1 spielen\nDer Gegner verwendet die neue Lücke. Stücke können nur entlang der markierten Verbindungen schieben.",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Spieler 1 · Stein von P1 auf Punkt 3 → Auf Feld 2 spielen\nBewegen Sie sich in den nächsten leeren Punkt. Prüfen Sie, ob der Gegner noch eine verbundene Route zu ihm hat."
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Spieler 1 · Stein von P1 auf Punkt 3 → Auf Feld 2 spielen\nBewegen Sie sich in den nächsten leeren Punkt. Prüfen Sie, ob der Gegner noch eine verbundene Route zu ihm hat.",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Stein von P2 auf Punkt 4 → Auf Feld 5 spielen\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_legal": "Wähle einen erlaubten Zug",
@@ -1184,7 +1186,8 @@
         "Trap the opposing stones so they have no legal slide.": "Trampa las piedras opuestas para que no tengan diapositiva legal.",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Jugador 1 · Ficha de P1 en el punto 1 → Juega en la posición 3\nDeslice una piedra en el centro vacío. Su antigua posición se convierte en el único punto vacío.",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Jugador 2 · Ficha de P2 en el punto 2 → Juega en la posición 1\nEl oponente utiliza el nuevo hueco. Las piezas sólo pueden deslizarse a lo largo de las conexiones marcadas.",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jugador 1 · Ficha de P1 en el punto 3 → Juega en la posición 2\nMuevase al siguiente punto vacío. Compruebe si el oponente todavía tiene una ruta conectada a él."
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jugador 1 · Ficha de P1 en el punto 3 → Juega en la posición 2\nMuevase al siguiente punto vacío. Compruebe si el oponente todavía tiene una ruta conectada a él.",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Ficha de P2 en el punto 4 → Juega en la posición 5\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "server_legal": "Elige una jugada legal",
@@ -1216,7 +1219,8 @@
         "Trap the opposing stones so they have no legal slide.": "Tracez les pierres adverses pour qu'elles n'aient pas de diapositive légale.",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Joueur 1 · Pierre de P1 au point 1 → Jouer en position 3\nGlissez une pierre dans le centre vide. Sa position ancienne devient le seul point vacant.",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Joueur 2 · Pierre de P2 au point 2 → Jouer en position 1\nL'adversaire utilise la nouvelle ouverture. Les pièces ne peuvent glisser que le long des connexions marquées.",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Joueur 1 · Pierre de P1 au point 3 → Jouer en position 2\nDéplacez-vous dans le point vide suivant. Vérifiez si l'adversaire a encore une route connectée à elle."
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Joueur 1 · Pierre de P1 au point 3 → Jouer en position 2\nDéplacez-vous dans le point vide suivant. Vérifiez si l'adversaire a encore une route connectée à elle.",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Pierre de P2 au point 4 → Jouer en position 5\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_legal": "Choisissez un coup légal",
@@ -1248,7 +1252,8 @@
         "Trap the opposing stones so they have no legal slide.": "विपरीत पत्थरों को पकड़ो ताकि उनके पास कानूनी स्लाइड न हो।",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "खिलाड़ी 1 · P1 की गोटी, बिंदु 1 पर → स्थान 3 पर खेलें\nएक पत्थर को खाली केंद्र में डाल दें। इसकी पुरानी स्थिति एकमात्र खाली बिंदु बन जाती है।",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "खिलाड़ी 2 · P2 की गोटी, बिंदु 2 पर → स्थान 1 पर खेलें\nविरोधी नए अंतर का उपयोग करते हैं। टुकड़े केवल चिह्नित कनेक्शन के साथ स्लाइड कर सकते हैं।",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "खिलाड़ी 1 · P1 की गोटी, बिंदु 3 पर → स्थान 2 पर खेलें\nअगले खाली बिंदु पर जाएं। जांचें कि क्या विरोधी अभी भी इसके लिए एक कनेक्ट मार्ग है।"
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "खिलाड़ी 1 · P1 की गोटी, बिंदु 3 पर → स्थान 2 पर खेलें\nअगले खाली बिंदु पर जाएं। जांचें कि क्या विरोधी अभी भी इसके लिए एक कनेक्ट मार्ग है।",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · P2 की गोटी, बिंदु 4 पर → स्थान 5 पर खेलें\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_legal": "वैध चाल चुनें",
@@ -1280,7 +1285,8 @@
         "Trap the opposing stones so they have no legal slide.": "Prendam as pedras opostas para não terem nenhum deslize legal.",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Jogador 1 · Peça de P1 no ponto 1 → Jogar na posição 3\nDeslize uma pedra para o centro vazio. Sua posição antiga torna-se o único ponto vazio.",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Jogador 2 · Peça de P2 no ponto 2 → Jogar na posição 1\nO adversário usa a nova lacuna. As peças só podem deslizar ao longo das conexões marcadas.",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jogador 1 · Peça de P1 no ponto 3 → Jogar na posição 2\nMova-se para o próximo ponto vazio. Verifique se o adversário ainda tem uma rota conectada a ele."
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jogador 1 · Peça de P1 no ponto 3 → Jogar na posição 2\nMova-se para o próximo ponto vazio. Verifique se o adversário ainda tem uma rota conectada a ele.",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Peça de P2 no ponto 4 → Jogar na posição 5\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_legal": "Escolha uma jogada válida",
@@ -1312,7 +1318,8 @@
         "Trap the opposing stones so they have no legal slide.": "利用对立石来打,这样他们就没有合法的滑动片。",
         "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "玩家 1 · P1 的棋子，位于第 1 点 → 在位置 3 落子\n将一块石头滑入空心中心。 它的旧位置成为唯一的空位点 。",
         "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "玩家 2 · P2 的棋子，位于第 2 点 → 在位置 1 落子\n对手使用新空格。 碎片只能沿着标记连接滑动 。",
-        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "玩家 1 · P1 的棋子，位于第 3 点 → 在位置 2 落子\n移动到下一个空点。 检查对手是否仍然有连接到它的路径 。"
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "玩家 1 · P1 的棋子，位于第 3 点 → 在位置 2 落子\n移动到下一个空点。 检查对手是否仍然有连接到它的路径 。",
+        "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · P2 的棋子，位于第 4 点 → 在位置 5 落子\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "server_legal": "请选择合法走法",
@@ -1338,8 +1345,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Trap the opposing stones so they have no legal slide.",
-        "move": null
+        "text": "Trap the opposing stones so they have no legal slide."
       },
       {
         "text": "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.",
@@ -1364,6 +1370,70 @@
           "b": 1,
           "c": 0
         }
+      },
+      {
+        "move": {
+          "a": 4,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 4,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 2,
+          "b": 3,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 2,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 4,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "move": {
+          "a": 3,
+          "b": 4,
+          "c": 0
+        },
+        "text": "Player 2 · P2's stone at point 4 → Play at position 5\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

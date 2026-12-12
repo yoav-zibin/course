@@ -3471,8 +3471,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "اللاعب 1 · اختر دوك براون\nاختر دكتور براون. تحدد قوى بداية الشخصية كيف يمكنهم مساعدة الفريق.",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "اللاعب 2 · اختر جينيفر باركر\nاختيار جنيفر باركر كما الحرف الثاني لإعطاء الفريق مجموعة مختلفة من الصلاحيات.",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "اللاعب 1 · يبدأ P1\nاختر اللاعب الأول. قم بتنسيق الشخصيات بدلاً من التعامل مع أدوارهم كأجناس منفصلة.",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "اللاعب 1 · استخدم ارمِ معرفة للتحرك حتى 3\nاستخدم لفة المعرفة للحركة. تتيح الطاقة ما يصل إلى ثلاثة مسافات ، مما يمنح Doc اختيارًا من الوجهات.",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "اللاعب 1 · تحرك إلى منزل جورج\nانتقل إلى منزل جورج. الوصول إلى شخصيات القصة يضع الفريق في وضع يسمح له بالتأثير على مسار الحب."
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "اللاعب 2 · إنهاء الدور وتجديد القدرات\nسيختفي الجزء الأخير من صورة أسرة مكفلاي، فيخسر الفريق."
       },
       "client_strings": {
         "action_note": "الخيار المميز اقتراح. يرسل كل زر قرارًا قانونيًا كاملًا. يمكنك اختيار أي خيار متاح.",
@@ -3749,8 +3748,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "Spieler 1 · Doc Brown wählen\nWählen Sie Doc Brown. Die Starterkräfte eines Charakters bestimmen, wie sie dem Team helfen können.",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "Spieler 2 · Jennifer Parker wählen\nWählen Sie Jennifer Parker als zweiten Charakter, um dem Team eine andere Menge von Kräften zu geben.",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "Spieler 1 · P1 beginnt\nWählen Sie den ersten Spieler. Koordinieren Sie die Charaktere anstatt ihre Runden als separate Rassen zu behandeln.",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "Spieler 1 · Würfle Wissen für bis zu 3 Schritte nutzen\nVerwenden Sie Roll Knowledge für Bewegung. Die Leistung ermöglicht bis zu drei Räume, so dass Doc eine Auswahl an Zielen.",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "Spieler 1 · Nach Georges Haus bewegen\nUmzug ins George's House. Das Erreichen der Story-Charaktere versetzt das Team in die Lage, den Liebestrack zu beeinflussen."
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "Spieler 2 · Zug beenden und auffrischen\nDer letzte Teil des McFly-Fotos wird verblassen. Damit verliert das Team."
       },
       "client_strings": {
         "action_note": "Die hervorgehobene Option ist ein Vorschlag. Jede Taste übermittelt eine vollständige legale Entscheidung.",
@@ -4027,8 +4025,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "Jugador 1 · Elige a Doc Brown\nElige Doc Brown. Los poderes de arranque de un personaje determinan cómo pueden ayudar al equipo.",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "Jugador 2 · Elige a Jennifer Parker\nElija Jennifer Parker como el segundo personaje para dar al equipo un conjunto diferente de poderes.",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "Jugador 1 · P1 empieza\nElija el primer jugador. Coordine los personajes en lugar de tratar sus turnos como carreras separadas.",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "Jugador 1 · Usa Tira Saber para mover hasta 3\nUtilice Roll Knowledge para el movimiento. La potencia permite hasta tres espacios, dando Doc una elección de destinos.",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "Jugador 1 · Ve a Casa de George\nMuévase a la casa de George. Llegar a los personajes de la historia pone al equipo en posición de influir en la pista de amor."
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "Jugador 2 · Terminar turno y renovar\nSe borrará la última parte de la foto de los McFly y el equipo perderá."
       },
       "client_strings": {
         "action_note": "La opción resaltada es una sugerencia. Cada botón envía una decisión legal completa. Puedes elegir cualquier opción disponible.",
@@ -4305,8 +4302,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "Joueur 1 · Choisir Doc Brown\nChoisissez Doc Brown. Les pouvoirs de départ d'un personnage déterminent comment ils peuvent aider l'équipe.",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "Joueur 2 · Choisir Jennifer Parker\nChoisissez Jennifer Parker comme deuxième personnage pour donner à l'équipe un ensemble de pouvoirs différents.",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "Joueur 1 · P1 commence\nChoisissez le premier joueur. Coordonner les personnages plutôt que de traiter leurs tours comme des courses séparées.",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "Joueur 1 · Utiliser Lancer Savoir pour avancer jusqu'à 3\nUtilisez la Connaissance du Roll pour le mouvement. La puissance permet jusqu'à trois espaces, donnant à Doc un choix de destinations.",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "Joueur 1 · Aller à Maison de George\nDéménagez chez George. Atteindre les personnages de l'histoire place l'équipe en position d'influencer la piste de l'amour."
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "Joueur 2 · Finir le tour et réactiver\nLa dernière partie de la photo des McFly s’effacera et l’équipe perdra."
       },
       "client_strings": {
         "action_note": "Le choix surligné est conseillé. Chaque bouton transmet une décision légale complète. Choisissez librement.",
@@ -4583,8 +4579,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "खिलाड़ी 1 · डॉक ब्राउन चुनें\nडॉक ब्राउन का चयन करें। एक चरित्र के स्टार्टर शक्तियों को निर्धारित करता है कि वे टीम की मदद कैसे कर सकते हैं।",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "खिलाड़ी 2 · जेनिफर पार्कर चुनें\nजेनिफर पार्कर को दूसरा चरित्र के रूप में चुनें ताकि टीम को एक अलग सेट शक्तियां दी जा सके।",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "खिलाड़ी 1 · पहली बारी P1 की\nपहला खिलाड़ी चुनें। अपने चरित्रों को अलग-अलग नस्लों के रूप में व्यवहार करने के बजाय समन्वय करें।",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "खिलाड़ी 1 · ज्ञान फेंकें से 3 तक चलें\nआंदोलन के लिए रोल ज्ञान का उपयोग करें। शक्ति तीन स्थानों तक की अनुमति देती है, जो डॉक को गंतव्य का चयन करती है।",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "खिलाड़ी 1 · जॉर्ज का घर जाएँ\nजॉर्ज के घर में जाओ। कहानी के पात्रों तक पहुंचने से टीम को प्यार ट्रैक को प्रभावित करने की स्थिति में डाल दिया जाता है।"
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "खिलाड़ी 2 · बारी समाप्त कर ताज़ा करें\nमैकफ्लाई परिवार की तस्वीर का आखिरी हिस्सा मिट जाएगा, इसलिए टीम हार जाएगी।"
       },
       "client_strings": {
         "action_note": "उजला विकल्प सुझाव है। हर बटन एक पूरा वैध निर्णय भेजता है। कोई भी उपलब्ध विकल्प चुनें।",
@@ -4861,8 +4856,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "Jogador 1 · Escolha Doc Brown\nEscolha o Doc Brown. Os poderes de um personagem para iniciar determinam como podem ajudar a equipa.",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "Jogador 2 · Escolha Jennifer Parker\nEscolha Jennifer Parker como a segunda personagem para dar à equipe um conjunto diferente de poderes.",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "Jogador 1 · P1 começa\nEscolha o primeiro jogador. Coordene os personagens em vez de tratar seus turnos como corridas separadas.",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "Jogador 1 · Use Role Conhecimento para mover até 3\nUse o Roll Knowledge para o movimento. O poder permite até três espaços, dando ao Doc uma escolha de destinos.",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "Jogador 1 · Vá a Casa do George\nMova-se para a casa de George. Alcançando a história personagens coloca a equipe em posição para influenciar a pista de amor."
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "Jogador 2 · Termine e renove\nA última parte da foto dos McFly desaparecerá e a equipe perderá."
       },
       "client_strings": {
         "action_note": "A opção destacada é uma sugestão. Cada botão envia uma decisão legal completa. Escolha qualquer opção disponível.",
@@ -5139,8 +5133,7 @@
         "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.": "玩家 1 · 选择布朗博士\n选择布朗医生性格的起始力决定了他们如何能帮助团队",
         "Player 2 · Choose Jennifer Parker\nChoose Jennifer Parker as the second character to give the team a different set of powers.": "玩家 2 · 选择珍妮弗·帕克\n选择詹妮弗·帕克作为第二个角色 赋予团队不同的权力",
         "Player 1 · P1 takes the first turn\nChoose the first player. Coordinate the characters rather than treating their turns as separate races.": "玩家 1 · P1先行动\n选择第一个玩家。 协调字符, 而不是将转盘作为不同的赛跑处理 。",
-        "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.": "玩家 1 · 使用掷知识，最多移动3步\n使用滚动知识来移动。 电力允许最多三个空位, 给医生选择目的地 。",
-        "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.": "玩家 1 · 移至乔治家\n搬去乔治家进入故事人物 让团队能够影响爱情轨道"
+        "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose.": "玩家 2 · 结束回合并恢复\n麦克弗莱一家照片的最后一部分将消失，全队会输。"
       },
       "client_strings": {
         "action_note": "高亮选项仅为建议。每个按钮提交一个完整的合法决策。你可以自由选择。",
@@ -5772,8 +5765,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Get the DeLorean ready and bring George and Lorraine together by 10:04. The team needs both goals at the deadline.",
-        "move": null
+        "text": "Get the DeLorean ready and bring George and Lorraine together by 10:04. The team needs both goals at the deadline."
       },
       {
         "text": "Player 1 · Choose Doc Brown\nChoose Doc Brown. A character's starter powers determine how they can help the team.",
@@ -5797,18 +5789,1415 @@
         }
       },
       {
-        "text": "Player 1 · Use Roll Knowledge to move up to 3\nUse Roll Knowledge for movement. The power allows up to three spaces, giving Doc a choice of destinations.",
         "move": {
           "code": 4,
           "values": "1"
         }
       },
       {
-        "text": "Player 1 · Move to George's House\nMove to George's House. Reaching the story characters puts the team in position to influence the love track.",
         "move": {
           "code": 5,
           "values": "4,0"
         }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "5,10,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "16,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "4,2,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "0,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "2,3"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 22,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "10"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "2,0"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "5,18,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "9,1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "18,3"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "3,0,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "8,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "11,0"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 7,
+          "values": "0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "2,0"
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "5,13,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "0,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "16,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 26,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 26,
+          "values": "41"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "9,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "4,2,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 22,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "28"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "9,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "9,0"
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "1,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "24,20"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "8,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "10,3"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "11,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "18,3"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "32"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "1,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "9,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 7,
+          "values": "0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "2,0"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 2,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 27,
+          "values": "19"
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "1,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "0,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "1,1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "16,1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "2,3"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "24,20"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 13,
+          "values": "41,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "66"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "5,0,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "11,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "8,2"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "10"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "0,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "18,3"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "9,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 7,
+          "values": "0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 2,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 27,
+          "values": "3"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,0"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "5,11,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "16,1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "0,2"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 26,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 26,
+          "values": "23,30,1"
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "4,10,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "2,3"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 13,
+          "values": "41,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 22,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "28"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "9,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "7,0"
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 8,
+          "values": "6"
+        }
+      },
+      {
+        "move": {
+          "code": 23,
+          "values": "30"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "8"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "6,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "4,10,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "30,22"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "10,3"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 13,
+          "values": "43,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "9"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,1"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "11"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "18"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,1"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "24"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,1"
+        }
+      },
+      {
+        "move": {
+          "code": 7,
+          "values": "0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "6,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "5,0"
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 25,
+          "values": "8"
+        }
+      },
+      {
+        "move": {
+          "code": 2,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 27,
+          "values": "12"
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "1"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "4,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "2,1"
+        }
+      },
+      {
+        "move": {
+          "code": 7,
+          "values": "-1"
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "2,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "23,01"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "16,1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "0,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "2,3"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 13,
+          "values": "41,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "42"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "8"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "28"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "2,2"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 4,
+          "values": "9"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "9,0"
+        }
+      },
+      {
+        "move": {
+          "code": 5,
+          "values": "2,0"
+        }
+      },
+      {
+        "move": {
+          "code": 6,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "1,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "30,22"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "10,3"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "11,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "18,3"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "22,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 13,
+          "values": "43,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "24"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "1,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "24,20"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "0,2"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "23,01"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "1,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 15,
+          "values": "0"
+        }
+      },
+      {
+        "move": {
+          "code": 13,
+          "values": "41,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 16,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 12,
+          "values": "2"
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 8,
+          "values": "6"
+        }
+      },
+      {
+        "move": {
+          "code": 23,
+          "values": "43"
+        }
+      },
+      {
+        "move": {
+          "code": 23,
+          "values": "22"
+        }
+      },
+      {
+        "move": {
+          "code": 9,
+          "values": "0,-1,-1"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "22,12"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "2,3"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "3,0"
+        }
+      },
+      {
+        "move": {
+          "code": 10,
+          "values": "16,1"
+        }
+      },
+      {
+        "move": {
+          "code": 11,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 18,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "code": 3,
+          "values": ""
+        },
+        "text": "Player 2 · End turn and refresh\nThe last part of the McFly photo will fade, so the team will lose."
       }
     ]
   }

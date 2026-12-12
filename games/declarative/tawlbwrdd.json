@@ -7775,7 +7775,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "Guía al rey hasta el borde, o utiliza a los atacantes para cerrar sus rutas de escape.",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Jugador 1 · Atacante en H1 → Mover a I1\nDeslice a un atacante a lo largo del rango exterior para reposicionar el bloqueo.",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Jugador 2 · Defensor en F4 → Mover a F3\nUn defensor se mueve para crear una habitación cerca del rey. Compruebe qué carriles ahora conducen hacia el borde.",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Jugador 1 · Atacante en A4 → Mover a F4\nCambiar a otro atacante a través de una larga línea abierta. Un estrecho hueco puede convertirse en una ruta de escape si se deja sin vigilancia."
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Jugador 1 · Atacante en A4 → Mover a F4\nCambiar a otro atacante a través de una larga línea abierta. Un estrecho hueco puede convertirse en una ruta de escape si se deja sin vigilancia.",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "Jugador 2 · Rey en I9 → Mover a K9\nEl rey escapará de los atacantes. Ganará el jugador 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -7825,7 +7826,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "Guidez le roi jusqu'au bord, ou utilisez les attaquants pour fermer ses voies d'évasion.",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Joueur 1 · Attaquant en H1 → Déplacer en I1\nFaites glisser un attaquant le long du rang externe pour repositionner le blocus.",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Joueur 2 · Défenseur en F4 → Déplacer en F3\nUn défenseur se déplace pour créer de la place près du roi. Vérifiez quelles voies mènent maintenant vers le bord.",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Joueur 1 · Attaquant en A4 → Déplacer en F4\nPassez un autre attaquant sur une longue ligne ouverte. Un écart étroit peut devenir une voie d'évacuation si laissé sans surveillance."
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Joueur 1 · Attaquant en A4 → Déplacer en F4\nPassez un autre attaquant sur une longue ligne ouverte. Un écart étroit peut devenir une voie d'évacuation si laissé sans surveillance.",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "Joueur 2 · Roi en I9 → Déplacer en K9\nLe roi échappera aux attaquants. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -7875,7 +7877,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "Leite den König zum Rand oder benutze die Angreifer, um seine Fluchtwege zu schließen.",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Spieler 1 · Angreifer auf H1 → Nach I1 ziehen\nSchieben Sie einen Angreifer entlang des äußeren Ranges, um die Blockade neu zu positionieren.",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Spieler 2 · Verteidiger auf F4 → Nach F3 ziehen\nEin Verteidiger bewegt sich, um Raum in der Nähe des Königs zu schaffen. Überprüfen Sie, welche Spuren führen nun in Richtung der Kante.",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Spieler 1 · Angreifer auf A4 → Nach F4 ziehen\nVerschieben Sie einen anderen Angreifer über eine lange offene Linie. Eine schmale Lücke kann eine Fluchtroute werden, wenn unbewacht."
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Spieler 1 · Angreifer auf A4 → Nach F4 ziehen\nVerschieben Sie einen anderen Angreifer über eine lange offene Linie. Eine schmale Lücke kann eine Fluchtroute werden, wenn unbewacht.",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "Spieler 2 · König auf I9 → Nach K9 ziehen\nDer König wird den Angreifern entkommen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "Sie sind nicht am Zug",
@@ -7925,7 +7928,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "Guia o rei até a borda, ou usa os atacantes para fechar suas rotas de fuga.",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Jogador 1 · Atacante em H1 → Mover para I1\nDeslize um atacante ao longo da posição externa para reposicioná-lo.",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Jogador 2 · Defensor em F4 → Mover para F3\nUm defensor se move para criar espaço perto do rei. Verifique quais faixas agora levam para a borda.",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Jogador 1 · Atacante em A4 → Mover para F4\nMude outro atacante para uma longa linha aberta. Uma pequena brecha pode tornar-se uma rota de fuga se deixada desprotegida."
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Jogador 1 · Atacante em A4 → Mover para F4\nMude outro atacante para uma longa linha aberta. Uma pequena brecha pode tornar-se uma rota de fuga se deixada desprotegida.",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "Jogador 2 · Rei em I9 → Mover para K9\nO rei escapará dos atacantes. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -7975,7 +7979,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "引导国王到边缘 或利用攻击者关闭他的逃跑路线",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "玩家 1 · H1 的进攻棋子 → 移到 I1\n沿着外排的进攻者滑动 重新定位封锁。",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "玩家 2 · F4 的防守棋子 → 移到 F3\n维权者移动 创造空间靠近国王。检查哪个车道现在通往边缘",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "玩家 1 · A4 的进攻棋子 → 移到 F4\n将另一攻击者移到长长的开关上。 如果无人守卫, 缩小的缺口可能成为逃生通道。"
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "玩家 1 · A4 的进攻棋子 → 移到 F4\n将另一攻击者移到长长的开关上。 如果无人守卫, 缩小的缺口可能成为逃生通道。",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "玩家 2 · I9 的国王 → 移到 K9\n国王将突破进攻方的包围。 玩家2将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -8025,7 +8030,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "राजा को किनारे की ओर मार्गदर्शन करें, या हमलावरों का उपयोग अपने भागने के मार्गों को बंद करने के लिए करें।",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "खिलाड़ी 1 · H1 पर हमलावर → I1 पर चलें\nब्लॉक को पुनर्स्थापित करने के लिए बाहरी रैंकिंग के साथ एक हमलावर को स्लाइडिंग करें।",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "खिलाड़ी 2 · F4 पर रक्षक → F3 पर चलें\nएक रक्षक राजा के पास एक कमरा बनाने के लिए आगे बढ़ता है। देखें कि कौन सी लकड़ी अब किनारे की ओर ले जाती है।",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "खिलाड़ी 1 · A4 पर हमलावर → F4 पर चलें\nएक लंबी खुली लाइन के माध्यम से एक और हमलावर स्थानांतरित करें। एक संकीर्ण अंतराल एक भागने का रास्ता बन सकता है यदि बाईं ओर पतला हो जाता है।"
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "खिलाड़ी 1 · A4 पर हमलावर → F4 पर चलें\nएक लंबी खुली लाइन के माध्यम से एक और हमलावर स्थानांतरित करें। एक संकीर्ण अंतराल एक भागने का रास्ता बन सकता है यदि बाईं ओर पतला हो जाता है।",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "खिलाड़ी 2 · I9 पर राजा → K9 पर चलें\nराजा हमलावरों से बच निकलेगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी चाल नहीं है",
@@ -8075,7 +8081,8 @@
         "Guide the king to the edge, or use the attackers to close his escape routes.": "أو توجيه الملك إلى الحافة، أو استخدام المهاجمين لإغلاق طرق الهروب له.",
         "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "اللاعب 1 · مهاجم في H1 → انتقل إلى I1\nانزلق مهاجم على طول الرتبة الخارجية لإعادة وضع الحصار.",
         "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "اللاعب 2 · مدافع في F4 → انتقل إلى F3\nيتحرك المدافع لخلق غرفة بالقرب من الملك. تحقق من الممرات التي تؤدي الآن نحو الحافة.",
-        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "اللاعب 1 · مهاجم في A4 → انتقل إلى F4\nنقل مهاجم آخر عبر خط مفتوح طويل. يمكن أن تصبح الفجوة الضيقة طريق هروب إذا تركت دون حراسة."
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "اللاعب 1 · مهاجم في A4 → انتقل إلى F4\nنقل مهاجم آخر عبر خط مفتوح طويل. يمكن أن تصبح الفجوة الضيقة طريق هروب إذا تركت دون حراسة.",
+        "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win.": "اللاعب 2 · الملك في I9 → انتقل إلى K9\nسيفلت الملك من المهاجمين. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -8117,8 +8124,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Guide the king to the edge, or use the attackers to close his escape routes.",
-        "move": null
+        "text": "Guide the king to the edge, or use the attackers to close his escape routes."
       },
       {
         "text": "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.",
@@ -8140,6 +8146,121 @@
           "from": 77,
           "to": 82
         }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 105
+        }
+      },
+      {
+        "move": {
+          "from": 116,
+          "to": 117
+        }
+      },
+      {
+        "move": {
+          "from": 70,
+          "to": 103
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 116
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 94
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 115
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 72
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 63
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 87,
+          "to": 120
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 32
+        },
+        "text": "Player 2 · King on I9 → Move to K9\nThe king will escape the attackers. Player 2 will win."
       }
     ]
   }

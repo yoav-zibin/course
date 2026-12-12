@@ -390,13 +390,15 @@ class ScalablePlatform(GamePlatform):
             "experiment_assignments", [("user_id", "==", source.id)]
         ):
             jobs._merge_assignment(store, row, source.id, into.id)
+        for vote in store.list_user_game_votes(source.id):
+            jobs.transfer_game_vote(store, vote, into)
         for row in store._list_all("libraries", [("user_id", "==", source.id)]):
             jobs._merge_library(store, row, source.id, into.id)
         for row in store._list_all(
             "invites", [("participants", "array_contains", source.id)]
         ):
             jobs._merge_invite(store, row, source.id, into.id)
-        jobs._merge_finalize(store, {"source_id": source.id, "into_id": into.id})
+        jobs._merge_finalize(store, {"source_id": source.id, "into_id": into.id}, today=self._utc_today())
         return store.get_user(into.id)
 
     def admin_delete_user(self, user_id):

@@ -3478,7 +3478,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "حل ثلاثة أسئلة حول الجريمة قبل استنفاد بدل البحث.",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "اللاعب 1 · الصف 2، العمود 2: لم يُبحث فيه\nابحث عن موقع لدليل. يضيق دليل الصف أو العمود حيث يمكن أن تكون الإجابة.",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "اللاعب 2 · الصف 2، العمود 3: لم يُبحث فيه\nابحث في المربع التالي لإضافة معلومات. قارن القرائن قبل تسمية الموقع.",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "اللاعب 1 · الصف 2، العمود 4: لم يُبحث فيه\nابحث في مربع ثالث. تصبح الإجابة أكثر أمانًا عندما تشير أدلة الصف والعمود إلى نفس المكان."
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "اللاعب 1 · الصف 2، العمود 4: لم يُبحث فيه\nابحث في مربع ثالث. تصبح الإجابة أكثر أمانًا عندما تشير أدلة الصف والعمود إلى نفس المكان.",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "اللاعب 1 · أجب → الصف 4، العمود 5: مسرح الجريمة للسؤال 3 → أكّد الصف 4، العمود 5\nبهذه الحركة سيتحقق الهدف الأخير. سيفوز اللاعبون 1 و2 معًا."
       },
       "client_strings": {
         "case_failed": "فشلت القضية.",
@@ -3537,7 +3538,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "Lösen Sie drei Fragen über das Verbrechen, bevor Sie die Suchzulage erschöpfen.",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Spieler 1 · Zeile 2, Spalte 2: nicht durchsucht\nSuchen Sie einen Ort nach einem Hinweis. Eine Zeile oder Spalte Hinweis verengt, wo eine Antwort sein kann.",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Spieler 2 · Zeile 2, Spalte 3: nicht durchsucht\nSuchen Sie das nächste Quadrat, um Informationen hinzuzufügen. Vergleichen Sie die Hinweise, bevor Sie einen Standort benennen.",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Spieler 1 · Zeile 2, Spalte 4: nicht durchsucht\nSuchen Sie ein drittes Quadrat. Eine Antwort wird sicherer, wenn die Zeilen- und Spaltenhinweise auf den gleichen Ort zeigen."
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Spieler 1 · Zeile 2, Spalte 4: nicht durchsucht\nSuchen Sie ein drittes Quadrat. Eine Antwort wird sicherer, wenn die Zeilen- und Spaltenhinweise auf den gleichen Ort zeigen.",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "Spieler 1 · Antworten → Zeile 4, Spalte 5: Tatort für Frage 3 → Zeile 4, Spalte 5 bestätigen\nDamit wird das letzte Ziel erfüllt. Die Spieler 1 und 2 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "case_failed": "Fall gescheitert.",
@@ -3596,7 +3598,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "Resuelva tres preguntas sobre el crimen antes de agotar el margen de búsqueda.",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Jugador 1 · Fila 2, columna 2: sin buscar\nBusca una ubicación para una pista. Una pista de fila o columna se estrecha donde puede haber una respuesta.",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Jugador 2 · Fila 2, columna 3: sin buscar\nBusca el siguiente cuadrado para añadir información. Compara las pistas antes de nombrar una ubicación.",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Jugador 1 · Fila 2, columna 4: sin buscar\nBuscar un tercer cuadrado. Una respuesta se vuelve más segura cuando las pistas de fila y columna apuntan al mismo lugar."
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Jugador 1 · Fila 2, columna 4: sin buscar\nBuscar un tercer cuadrado. Una respuesta se vuelve más segura cuando las pistas de fila y columna apuntan al mismo lugar.",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "Jugador 1 · Responder → Fila 4, columna 5: escena del crimen para la pregunta 3 → Confirmar fila 4, columna 5\nAsí se completará el objetivo final. Ganarán juntos los jugadores 1 y 2."
       },
       "client_strings": {
         "case_failed": "Caso fallido.",
@@ -3655,7 +3658,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "Résoudre trois questions sur le crime avant d'épuiser l'indemnité de perquisition.",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Joueur 1 · Ligne 2, colonne 2 : non fouillé\nRecherche d'un emplacement pour un indice. Un indice de ligne ou de colonne rétrécit où une réponse peut être.",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Joueur 2 · Ligne 2, colonne 3 : non fouillé\nRecherchez le carré suivant pour ajouter des informations. Comparez les indices avant de nommer un emplacement.",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Joueur 1 · Ligne 2, colonne 4 : non fouillé\nRecherche d'un troisième carré. Une réponse devient plus sûre lorsque les indices de ligne et de colonne pointent au même endroit."
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Joueur 1 · Ligne 2, colonne 4 : non fouillé\nRecherche d'un troisième carré. Une réponse devient plus sûre lorsque les indices de ligne et de colonne pointent au même endroit.",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "Joueur 1 · Répondre → Ligne 4, colonne 5 : scène du crime pour la question 3 → Confirmer ligne 4, colonne 5\nCe coup permettra de remplir le dernier objectif. Les joueurs 1 et 2 gagneront ensemble."
       },
       "client_strings": {
         "case_failed": "Affaire ratée.",
@@ -3714,7 +3718,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "अपराध के बारे में तीन प्रश्नों को हल करें, इससे पहले कि आप खोज अनुदान को खत्म कर दें।",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 2: खोजा नहीं गया\nएक संकेत के लिए एक स्थान खोजें। एक पंक्ति या स्तंभ सूचकांक संकीर्ण है जहां जवाब हो सकता है।",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "खिलाड़ी 2 · पंक्ति 2, स्तंभ 3: खोजा नहीं गया\nजानकारी जोड़ने के लिए अगले वर्ग की तलाश करें। एक स्थान का नाम देने से पहले संकेतों की तुलना करें।",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 4: खोजा नहीं गया\nएक तीसरे वर्ग की तलाश करें। एक जवाब सुरक्षित हो जाता है जब पंक्ति और स्तंभ संकेत एक ही स्थान पर इंगित करते हैं।"
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 4: खोजा नहीं गया\nएक तीसरे वर्ग की तलाश करें। एक जवाब सुरक्षित हो जाता है जब पंक्ति और स्तंभ संकेत एक ही स्थान पर इंगित करते हैं।",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "खिलाड़ी 1 · उत्तर दें → पंक्ति 4, स्तंभ 5: प्रश्न 3 के लिए अपराध स्थल → पंक्ति 4, स्तंभ 5 की पुष्टि करें\nइससे आखिरी लक्ष्य पूरा हो जाएगा। खिलाड़ी 1 और 2 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "case_failed": "मामला विफल रहा।",
@@ -3773,7 +3778,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "Resolva três perguntas sobre o crime antes de esgotar o subsídio de busca.",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Jogador 1 · Linha 2, coluna 2: não buscado\nProcurar um local para uma pista. Uma pista de linha ou coluna estreita onde uma resposta pode ser.",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Jogador 2 · Linha 2, coluna 3: não buscado\nProcurar no próximo quadrado para adicionar informações. Compare as pistas antes de nomear um local.",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Jogador 1 · Linha 2, coluna 4: não buscado\nPesquisar um terceiro quadrado. Uma resposta se torna mais segura quando as pistas de linha e coluna apontam para o mesmo lugar."
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Jogador 1 · Linha 2, coluna 4: não buscado\nPesquisar um terceiro quadrado. Uma resposta se torna mais segura quando as pistas de linha e coluna apontam para o mesmo lugar.",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "Jogador 1 · Responder → Linha 4, coluna 5: cena do crime para a pergunta 3 → Confirmar linha 4, coluna 5\nCom isso o último objetivo será cumprido. Os jogadores 1 e 2 vencerão juntos."
       },
       "client_strings": {
         "case_failed": "Caso fracassado.",
@@ -3832,7 +3838,8 @@
         "Solve three questions about the crime before exhausting the search allowance.": "在用尽搜索津贴之前先解决三个关于犯罪的问题。",
         "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "玩家 1 · 第 2 行，第 2 列：未搜索\n搜索一个位置以查找线索。行或列线索缩小答案的大小。",
         "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "玩家 2 · 第 2 行，第 3 列：未搜索\n搜索下一个方块添加信息。在命名位置前比较线索 。",
-        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "玩家 1 · 第 2 行，第 4 列：未搜索\n搜索第三个方形。 当行和列线索指向同一地点时, 答案会更安全 。"
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "玩家 1 · 第 2 行，第 4 列：未搜索\n搜索第三个方形。 当行和列线索指向同一地点时, 答案会更安全 。",
+        "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together.": "玩家 1 · 作答 → 第 4 行，第 5 列：问题 3 的犯罪现场 → 确认第 4 行、第 5 列\n这一步将完成最后一个目标。 玩家1和2将共同获胜。"
       },
       "client_strings": {
         "case_failed": "案件失败。",
@@ -4043,8 +4050,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Solve three questions about the crime before exhausting the search allowance.",
-        "move": null
+        "text": "Solve three questions about the crime before exhausting the search allowance."
       },
       {
         "text": "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.",
@@ -4063,6 +4069,77 @@
         "move": {
           "search": 8
         }
+      },
+      {
+        "move": {
+          "search": 23
+        }
+      },
+      {
+        "move": {
+          "search": 19
+        }
+      },
+      {
+        "move": {
+          "search": 13
+        }
+      },
+      {
+        "move": {
+          "search": 2
+        }
+      },
+      {
+        "move": {
+          "search": 3
+        }
+      },
+      {
+        "move": {
+          "search": 0
+        }
+      },
+      {
+        "move": {
+          "search": 5
+        }
+      },
+      {
+        "move": {
+          "search": 18
+        }
+      },
+      {
+        "move": {
+          "search": 11
+        }
+      },
+      {
+        "move": {
+          "search": 17
+        }
+      },
+      {
+        "move": {
+          "search": 14
+        }
+      },
+      {
+        "move": {
+          "answer": 14
+        }
+      },
+      {
+        "move": {
+          "answer": 22
+        }
+      },
+      {
+        "move": {
+          "answer": 19
+        },
+        "text": "Player 1 · Answer → Row 4, column 5: crime scene for question 3 → Confirm row 4, column 5\nThis will complete the final objective. Players 1 and 2 will win together."
       }
     ]
   }

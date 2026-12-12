@@ -1147,10 +1147,8 @@
         "The first player to reach square 100 wins.": "Gana quien llegue primero a la casilla 100.",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "Jugador 1 · ↻ Girar. El giro de apertura determina el orden de giro. Todavía no mueve un símbolo a lo largo del tablero.",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "Jugador 2 · ↻ Girar. El segundo jugador gira para la comparación. Una vez que el orden se establece, los jugadores eligen sus fichas.",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "Jugador 2 · 👑. Mueve tu ficha hacia la casilla 100.",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "Jugador 1 · 🎩. Elige una ficha durante la preparación y toca Girar en tu turno.",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "Jugador 1 · ↻ Girar. Gira la ruleta para avanzar; sube si caes al pie de una escalera y baja si caes en una serpiente.",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "Jugador 2 · ↻ Girar. Gira la ruleta, sube por las escaleras y baja por las serpientes."
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "Elige la corona para el jugador 1. Marca el token cuya posición a seguir cuando la carrera comienza.",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "Gira para avanzar el último tramo del tablero. El jugador 1 llegará a la meta primero. El jugador 1 ganará."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1278,10 +1276,8 @@
         "The first player to reach square 100 wins.": "Le premier à atteindre la case 100 gagne.",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "Joueur 1 · ↻ Tourner. Le tour d'ouverture détermine l'ordre de tour. Il ne bouge pas encore un jeton le long du plateau.",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "Joueur 2 · ↻ Tourner. Le deuxième joueur tourne pour la comparaison. Une fois la commande réglée, les joueurs choisissent leurs jetons.",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "Joueur 2 · 👑. Déplacez votre pion vers la case 100.",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "Joueur 1 · 🎩. Choisissez un pion pendant la préparation, puis touchez Tourner à votre tour.",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "Joueur 1 · ↻ Tourner. Faites tourner la roue pour avancer ; montez si vous arrivez au pied d’une échelle et descendez si vous arrivez en haut d’une goulotte.",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "Joueur 2 · ↻ Tourner. Faites tourner la roue, montez les échelles et glissez dans les goulottes."
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "Choisissez la couronne pour le joueur 1. Il marque le jeton dont la position à suivre lorsque la course commence.",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "Tourner pour avancer la dernière partie du plateau. Le joueur 1 atteindra l'arrivée en premier. Le joueur 1 gagnera."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -1409,10 +1405,8 @@
         "The first player to reach square 100 wins.": "Wer Feld 100 zuerst erreicht, gewinnt.",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "Spieler 1 · ↻ Drehen. Der Öffnungsspin bestimmt die Drehreihenfolge. Er bewegt noch kein Token entlang des Brettes.",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "Spieler 2 · ↻ Drehen. Der zweite Spieler dreht sich um den Vergleich. Sobald die Reihenfolge festgelegt ist, wählen die Spieler ihre Token.",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "Spieler 2 · 👑. Bewege deine Figur bis Feld 100.",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "Spieler 1 · 🎩. Wähle zu Beginn eine Figur und tippe in deinem Zug auf Drehen.",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "Spieler 1 · ↻ Drehen. Drehe den Zeiger und ziehe entsprechend vor; auf einer Leiter steigst du hinauf, auf einer Rutsche hinunter.",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "Spieler 2 · ↻ Drehen. Drehe den Zeiger, steige Leitern hinauf und rutsche hinunter."
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "Wählen Sie die Krone für Spieler 1. Es markiert den Token, dessen Position zu folgen, wenn das Rennen beginnt.",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "Drehen Sie sich, um die letzte Spielstrecke des Brettes zu verbessern. Spieler 1 erreicht zuerst das Ziel. Spieler 1 gewinnt."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -1540,10 +1534,8 @@
         "The first player to reach square 100 wins.": "Vence quem chegar primeiro à casa 100.",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "Jogador 1 · ↻ Girar. A abertura determina a ordem de viragem. Ainda não move um símbolo ao longo da placa.",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "Jogador 2 · ↻ Girar. O segundo jogador gira para comparação. Uma vez que a ordem é estabelecida, os jogadores escolher seus símbolos.",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "Jogador 2 · 👑. Leve sua peça até a casa 100.",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "Jogador 1 · 🎩. Escolha uma peça na preparação e toque em Girar na sua vez.",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "Jogador 1 · ↻ Girar. Gire a roleta para avançar; suba ao cair no início de uma escada e desça ao cair no topo de um escorregador.",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "Jogador 2 · ↻ Girar. Gire a roleta, suba escadas e desça escorregadores."
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "Escolha a coroa para o Jogador 1. Marca a ficha cuja posição seguir quando a corrida começar.",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "Gire para avançar o último trecho do tabuleiro. O jogador 1 chegará primeiro ao fim. O jogador 1 ganhará."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1671,10 +1663,8 @@
         "The first player to reach square 100 wins.": "最先到达第 100 格者获胜。",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "玩家 1 · ↻ 转动. 打开旋转决定了转弯顺序。 它尚未沿着棋盘移动一个牌子 。",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "玩家 2 · ↻ 转动. 第二个玩家旋转以进行比较。 一旦顺序解决, 玩家将选择他们的指示 。",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "玩家 2 · 👑. 将棋子从起点移动到第 100 格。",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "玩家 1 · 🎩. 准备时选择棋子，轮到你时点击转动。",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "玩家 1 · ↻ 转动. 转动转盘并按点数前进；落在梯子底部时上升，落在滑道顶部时下降。",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "玩家 2 · ↻ 转动. 转动转盘前进，沿梯子上升并沿滑道下降。"
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "为玩家 1 选择王冠, 标记在比赛开始时所要跟随的牌子 。",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "旋转以推进棋盘的最后伸展。 玩家 1 将先到达终点。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -1802,10 +1792,8 @@
         "The first player to reach square 100 wins.": "100वें खाने पर पहले पहुँचने वाला जीतता है।",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "खिलाड़ी 1 · ↻ घुमाएँ. खोलने का यह कार्य एक उचित क्रम निर्धारित करता है ।",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "खिलाड़ी 2 · ↻ घुमाएँ. दूसरे खिलाड़ी तुलना करने के लिए हिसाब से चल रहे होते हैं ।",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "खिलाड़ी 2 · 👑. अपनी गोटी को शुरुआती स्थान से 100वें खाने तक ले जाएँ।",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "खिलाड़ी 1 · 🎩. शुरुआत में गोटी चुनें, फिर अपनी बारी पर घुमाएँ दबाएँ।",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "खिलाड़ी 1 · ↻ घुमाएँ. स्पिनर घुमाकर उतने खाने चलें; सीढ़ी के नीचे पहुँचने पर ऊपर जाएँ और साँप के सिर पर पहुँचने पर नीचे फिसलें।",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "खिलाड़ी 2 · ↻ घुमाएँ. स्पिनर घुमाएँ, सीढ़ियों से ऊपर जाएँ और साँपों से नीचे फिसलें।"
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "खिलाड़ी 1 के लिए ताज चुनें. यह चिह्न दिखाता है कि दौड़ शुरू होने पर किस स्थिति का पालन करना है.",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "बिसात के अंतिम हिस्से को बढ़ाने के लिए स्पिन. खिलाड़ी 1 पहली बार खत्म हो जाएगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -1933,10 +1921,8 @@
         "The first player to reach square 100 wins.": "يفوز أول من يصل إلى المربع 100.",
         "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.": "اللاعب 1 · ↻ تدوير. الدوران الافتتاحي يحدد ترتيب الدوران. لا يتحرك بعد رمزًا مميزًا على طول اللوحة.",
         "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.": "اللاعب 2 · ↻ تدوير. يدور اللاعب الثاني للمقارنة. بمجرد تسوية الطلب ، يختار اللاعبون رموزهم.",
-        "Player 2 · 👑. Move your token from the start toward square 100.": "اللاعب 2 · 👑. حرّك قطعتك من البداية نحو المربع 100.",
-        "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.": "اللاعب 1 · 🎩. اختر قطعة أثناء الإعداد ثم اضغط على التدوير في دورك.",
-        "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.": "اللاعب 1 · ↻ تدوير. أدر المؤشر للتحرك؛ اصعد إذا وصلت إلى أسفل سلم، وانزل إذا وصلت إلى أعلى منزلق.",
-        "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.": "اللاعب 2 · ↻ تدوير. أدر المؤشر، واصعد السلالم وانزل عبر المزالق."
+        "Choose the crown for Player 1. It marks the token whose position to follow when the race begins.": "اختر التاج للاعب 1. إنه يمثل الرمز المميز الذي يجب اتباع موقفه عند بدء السباق.",
+        "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win.": "تدور للمضي قدما في آخر امتداد من المجلس. لاعب 1 سيصل إلى النهاية أولا. لاعب 1 سيفوز."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -2248,43 +2234,222 @@
         "text": "The first player to reach square 100 wins."
       },
       {
-        "text": "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board.",
         "move": {
           "kind": "spin"
-        }
+        },
+        "text": "Player 1 · ↻ Spin. The opening spin determines turn order. It does not yet move a token along the board."
       },
       {
-        "text": "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens.",
         "move": {
           "kind": "spin"
-        }
+        },
+        "text": "Player 2 · ↻ Spin. The second player spins for comparison. Once order is settled, the players choose their tokens."
       },
       {
-        "text": "Player 2 · 👑. Move your token from the start toward square 100.",
         "move": {
           "kind": "select",
           "emoji": "👑"
-        }
+        },
+        "text": "Choose the crown for Player 1. It marks the token whose position to follow when the race begins."
       },
       {
-        "text": "Player 1 · 🎩. Choose a token during setup, then tap Spin on your turn.",
         "move": {
           "kind": "select",
           "emoji": "🎩"
         }
       },
       {
-        "text": "Player 1 · ↻ Spin. Spin to move the indicated number of spaces; climb a ladder when you land at its base and slide down a chute when you land at its top.",
         "move": {
           "kind": "spin"
         }
       },
       {
-        "text": "Player 2 · ↻ Spin. Spin to move along the numbered board, climb ladders, and slide down chutes.",
         "move": {
           "kind": "spin"
         }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        }
+      },
+      {
+        "move": {
+          "kind": "spin"
+        },
+        "text": "Spin to advance the last stretch of the board. Player 1 will reach the finish first. Player 1 will win."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

@@ -9,6 +9,8 @@ engine validates each call's result itself). The replay mirrors how the
 portal will play the same script locally, so a walkthrough that validates
 here steps through genuine positions only.
 """
+from itertools import product
+
 from game_platform.game_logic import GameLogic, GameLogicError, InvalidMoveError
 
 # Preserve the fixed opening of existing walkthroughs unless their author chooses a seed.
@@ -26,7 +28,42 @@ def _players(count):
     } for seat in range(count)]
 
 
-def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_counts, *, all_state_public=False):
+def _exhausts_short_game(logic, schema, players, initial, length, seed, vary_seed):
+    """Prove a finite move alphabet cannot reach another turn in this setup."""
+    fields = schema.get('properties', {})
+    if (schema.get('type') != 'object' or schema.get('additionalProperties') is not False
+            or set(schema.get('required', ())) != set(fields)):
+        return False
+    size = 1
+    for field in fields.values():
+        values = field.get('enum')
+        if not values:
+            return False
+        size *= len(values)
+        if size > 10:
+            return False
+    moves = [dict(zip(fields, values)) for values in product(*(field['enum'] for field in fields.values()))]
+    positions = [initial]
+    for index in range(length):
+        following = []
+        for position in positions:
+            for move in moves:
+                try:
+                    result = logic.call('applyMove', position['state'], position['turn'][0], move,
+                                        ctx={'players': players, 'pot': 0, 'move_count': index},
+                                        seed=(seed + index + 1) % (2**32) if vary_seed else seed)
+                except InvalidMoveError:
+                    continue
+                except GameLogicError:
+                    return False
+                if result.get('turn') is not None:
+                    following.append(result)
+        positions = following
+    return not positions
+
+
+def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_counts, *,
+                       all_state_public=False, retained_rules=False):
     """Replay [walkthrough] ({"steps": [{"text", "move"}, ...]}) against
     [server_code]. Returns a list of problems, each naming its step; an empty
     list means the walkthrough replays cleanly from the initial state."""
@@ -34,13 +71,17 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
     if not steps:
         return ['walkthrough has no steps']
     seed = walkthrough.get('seed', WALKTHROUGH_SEED)
-    players = _players(min(allowed_player_counts))
+    count = walkthrough.get('player_count') or min(allowed_player_counts)
+    if count not in allowed_player_counts:
+        return ['walkthrough player_count must be one of the supported seat counts']
+    players = _players(count)
     ctx = {'players': players, 'pot': 0, 'move_count': 0}
     logic = GameLogic(server_code, game_schemas=game_schemas)
     try:
         result = logic.call('newMatch', ctx=ctx, seed=seed)
     except Exception as exc:
         return [f'walkthrough cannot start: newMatch failed: {exc}']
+    initial = result
     state, turn = result.get('state'), result.get('turn')
     # Verified public games may omit the projection callback entirely. Older
     # public games with derived views still replay their actual projection.
@@ -56,6 +97,8 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
             continue
         if not turn:
             return [f'{label}: the game is already over, so this step\'s move cannot be played']
+        if move_count < 3 and not step.get('text'):
+            return [f'{label}: explain each of the first three moves']
         mover = turn[0]
         try:
             result = logic.call('applyMove', state, mover, move,
@@ -72,6 +115,13 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
         problems = _check_views(logic, state, viewers, {**ctx, 'move_count': move_count}, label, seed)
         if problems:
             return problems
+    if steps[-1].get('move') is None or not steps[-1].get('text'):
+        return ['the last walkthrough step must explain and play the finishing move']
+    if turn is not None:
+        return ['the finishing walkthrough move must end the match']
+    if move_count < 3 and not (retained_rules and len(allowed_player_counts) == 1 and _exhausts_short_game(
+            logic, game_schemas['move'], players, initial, move_count, seed, walkthrough.get('vary_seed'))):
+        return ['demonstrate at least three explained opening moves']
     return []
 
 

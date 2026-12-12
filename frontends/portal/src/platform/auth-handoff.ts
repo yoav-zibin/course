@@ -28,3 +28,18 @@ export async function takeStoredAuthResponse(): Promise<any | null> {
     return null;
   }
 }
+
+export function takeOAuthLinkResult(): {provider:string;ticket:string} | null {
+  try {
+    const storage=window.sessionStorage;
+    const raw=storage.getItem('buildplay.oauth-link-result');
+    if(!raw)return null;
+    storage.removeItem('buildplay.oauth-link-result');
+    const state=storage.getItem('buildplay.oauth-link-state');
+    storage.removeItem('buildplay.oauth-link-state');
+    const result=JSON.parse(raw);
+    return state && result?.state===state && typeof result.provider==='string' && typeof result.ticket==='string' ? result : null;
+  } catch {
+    return null;
+  }
+}

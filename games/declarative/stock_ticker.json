@@ -1370,7 +1370,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "بعد الجولة الأخيرة يفوز من يملك أكثر نقد مع الأسهم بالسعر الحالي؛ وفي التعادل يتشارك اللاعبون الفوز.",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "اللاعب 1 · اشترِ السهم 1 بسعر 10. اشتر سهم واحد بسعر عشرة. سينخفض رصيدك، ولكن يمكن أن تكتسب السهم قيمة إذا ارتفع سعره.",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "اللاعب 2 · اشترِ السهم 1 بسعر 10. لاعب آخر يشتري نفس الأسهم. قارن السعر التالي مع سعر الشراء قبل أن تقرر ما إذا كنت ستحتفظ أو تبيع.",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "اللاعب 1 · اشترِ السهم 1 بسعر 8. تبدأ ثلاثة أسهم بسعر 10 ولدى كل لاعب 30 نقدًا."
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "اللاعب 1 · اشترِ السهم 1 بسعر 8. تبدأ ثلاثة أسهم بسعر 10 ولدى كل لاعب 30 نقدًا.",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "شراء على بدوره السوق النهائي. سوف المحافظ اثنين تعطي لاعب 2 أكبر القيمة النهائية. لاعب 2 سيفوز."
       },
       "client_strings": {
         "buy_stock": "اشترِ السهم {stock} بسعر {price}",
@@ -1427,7 +1428,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Nach der letzten Runde gewinnt, wer das meiste Bargeld plus Aktien zum aktuellen Kurs hat; bei Gleichstand teilen sich die Spieler den Sieg.",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Spieler 1 · Aktie 1 für 10 kaufen. Kaufen Sie eine Aktie zu zehn. Ihr Bargeld fällt, aber die Aktie kann Wert gewinnen, wenn ihr Preis steigt.",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Spieler 2 · Aktie 1 für 10 kaufen. Ein anderer Spieler kauft den gleichen Aktienbestand. Vergleichen Sie den nächsten Preis mit dem Kaufpreis, bevor Sie entscheiden, ob Sie halten oder verkaufen.",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Spieler 1 · Aktie 1 für 8 kaufen. Drei Aktien starten bei Kurs 10 und jeder Spieler hat 30 Bargeld."
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Spieler 1 · Aktie 1 für 8 kaufen. Drei Aktien starten bei Kurs 10 und jeder Spieler hat 30 Bargeld.",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "Kaufen Sie auf dem endgültigen Markt Turn. Die beiden Portfolios geben Spieler 2 den größeren Endwert. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "buy_stock": "Aktie {stock} für {price} kaufen",
@@ -1484,7 +1486,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Tras la última ronda gana quien tenga más efectivo más acciones a precio actual; los empates comparten la victoria.",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Jugador 1 · Comprar acción 1 por 10. Compra una acción a diez. Tu efectivo cae, pero la acción puede ganar valor si su precio sube.",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Jugador 2 · Comprar acción 1 por 10. Otro jugador compra la misma acción. Compare el siguiente precio con el precio de compra antes de decidir si mantener o vender.",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Jugador 1 · Comprar acción 1 por 8. Tres acciones empiezan a precio 10 y cada jugador tiene 30 de efectivo."
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Jugador 1 · Comprar acción 1 por 8. Tres acciones empiezan a precio 10 y cada jugador tiene 30 de efectivo.",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "Comprar en el mercado final de vuelta. Las dos carteras le dará al jugador 2 el valor final más grande. Jugador 2 ganará."
       },
       "client_strings": {
         "buy_stock": "Comprar acción {stock} por {price}",
@@ -1541,7 +1544,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Après la dernière manche, le joueur avec le plus d'argent plus les actions au cours actuel gagne ; les égalités partagent la victoire.",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Joueur 1 · Acheter l'action 1 à 10. Achetez une part à dix. Votre argent chute, mais l'action peut gagner en valeur si son prix augmente.",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Joueur 2 · Acheter l'action 1 à 10. Un autre joueur achète le même stock. Comparez le prix suivant avec le prix d'achat avant de décider s'il faut tenir ou vendre.",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Joueur 1 · Acheter l'action 1 à 8. Trois actions démarrent au cours de 10 et chaque joueur a 30 d'argent."
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Joueur 1 · Acheter l'action 1 à 8. Trois actions démarrent au cours de 10 et chaque joueur a 30 d'argent.",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "Achetez au tour final du marché. Les deux portefeuilles donneront au joueur 2 la valeur finale la plus grande. Le joueur 2 gagnera."
       },
       "client_strings": {
         "buy_stock": "Acheter l'action {stock} à {price}",
@@ -1598,7 +1602,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "आख़िरी राउंड के बाद सबसे ज़्यादा नकद और मौजूदा क़ीमत पर शेयरों वाला खिलाड़ी जीतता है; बराबरी पर जीत साझा होती है।",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "खिलाड़ी 1 · 10 में शेयर 1 खरीदें. दस में से एक को खरीद लीजिए ।",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "खिलाड़ी 2 · 10 में शेयर 1 खरीदें. एक और खिलाड़ी एक ही पैसा खरीदता है ।",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "खिलाड़ी 1 · 8 में शेयर 1 खरीदें. तीन शेयर 10 की क़ीमत से शुरू होते हैं और हर खिलाड़ी के पास 30 नकद है।"
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "खिलाड़ी 1 · 8 में शेयर 1 खरीदें. तीन शेयर 10 की क़ीमत से शुरू होते हैं और हर खिलाड़ी के पास 30 नकद है।",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "अंतिम बाजार बारी पर खरीदो. दो पोर्टो खिलाड़ी 2 बड़ा अंतिम मूल्य देगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "buy_stock": "{price} में शेयर {stock} खरीदें",
@@ -1655,7 +1660,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Após a última ronda ganha quem tiver mais dinheiro mais ações ao preço atual; os empates partilham a vitória.",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Jogador 1 · Comprar ação 1 por 10. Compre uma ação a dez. O seu dinheiro cai, mas a ação pode ganhar valor se o seu preço subir.",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Jogador 2 · Comprar ação 1 por 10. Outro jogador compra o mesmo estoque. Compare o próximo preço com o preço de compra antes de decidir se deter ou vender.",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Jogador 1 · Comprar ação 1 por 8. Três ações começam ao preço 10 e cada jogador tem 30 de dinheiro."
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Jogador 1 · Comprar ação 1 por 8. Três ações começam ao preço 10 e cada jogador tem 30 de dinheiro.",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "Comprar na curva final do mercado. Os dois portfólios darão ao jogador 2 o valor final maior. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "buy_stock": "Comprar ação {stock} por {price}",
@@ -1712,7 +1718,8 @@
         "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "最后一轮后，现金加按当前股价计算的股份最多的玩家获胜；平局时共同获胜。",
         "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "玩家 1 · 以 10 买入股票 1. 10点买一股,你现金跌了,但如果价格上涨,股价会增加价值",
         "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "玩家 2 · 以 10 买入股票 1. 其它玩家购买同样的股票。 在决定持有还是出售之前, 比较下一张价格与购买价格 。",
-        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "玩家 1 · 以 8 买入股票 1. 三只股票起始价格为10，每位玩家有30现金。"
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "玩家 1 · 以 8 买入股票 1. 三只股票起始价格为10，每位玩家有30现金。",
+        "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win.": "最终市场回合买入。 这两场投资组合将给玩家 2 更大的最终价值。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "buy_stock": "以 {price} 买入股票 {stock}",
@@ -1766,22 +1773,68 @@
         "text": "After the last round the player with the most cash plus shares at current prices wins; ties share the win."
       },
       {
-        "text": "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.",
+        "move": {
+          "buy": 0
+        },
+        "text": "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises."
+      },
+      {
+        "move": {
+          "buy": 0
+        },
+        "text": "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell."
+      },
+      {
+        "move": {
+          "buy": 0
+        },
+        "text": "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash."
+      },
+      {
+        "move": {
+          "sell": 0
+        }
+      },
+      {
+        "move": {
+          "buy": 2
+        }
+      },
+      {
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "move": {
+          "sell": 0
+        }
+      },
+      {
         "move": {
           "buy": 0
         }
       },
       {
-        "text": "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.",
         "move": {
-          "buy": 0
+          "sell": 2
         }
       },
       {
-        "text": "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.",
+        "move": {
+          "hold": 1
+        }
+      },
+      {
+        "move": {
+          "sell": 0
+        }
+      },
+      {
         "move": {
           "buy": 0
-        }
+        },
+        "text": "Buy on the final market turn. The two portfolios will give Player 2 the larger final value. Player 2 will win."
       }
     ]
   }

@@ -7421,7 +7421,8 @@
         "The first player to claim three trophies wins.": "El primer jugador que reclame tres trofeos gana.",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "Jugador 1 · amarillo 2 → Jugar en el lado de P1 del salto 3. Una tarjeta amarilla baja es útil en su propio lado de esta llanura porque la suma más baja gana el lúpulo.",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "Jugador 2 · azul 1 → Jugar en el lado de P2 del salto 1. Coloque la tarjeta azul donde el cubo azul lo pide. Cualquiera de los lados es legal, así que compare el terreno y los totales antes de cometer.",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Jugador 1 · amarillo 12 → Jugar en el lado de P1 del salto 4. Guarda cartas altas para las montañas: el amarillo 12 hace que esta montaña sea totalmente difícil de vencer."
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Jugador 1 · amarillo 12 → Jugar en el lado de P1 del salto 4. Guarda cartas altas para las montañas: el amarillo 12 hace que esta montaña sea totalmente difícil de vencer.",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "Comercia con cubos y reclamar el trofeo azul. Completará la colección ganadora de trofeos. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Balloon Cup",
@@ -7497,7 +7498,8 @@
         "The first player to claim three trophies wins.": "Le premier joueur à réclamer trois trophées gagne.",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "Joueur 1 · jaune 2 → Jouer du côté de P1 au saut 3. Une carte jaune basse est utile de votre côté de cette plaine parce que la somme inférieure gagne le houblon.",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "Joueur 2 · bleu 1 → Jouer du côté de P2 au saut 1. Placez la carte bleue où le cube bleu appelle. De chaque côté est légal, alors comparez le terrain et les totaux avant de commettre.",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Joueur 1 · jaune 12 → Jouer du côté de P1 au saut 4. Sauvegardez des cartes hautes pour les montagnes : le jaune 12 rend cette montagne totale difficile à battre."
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Joueur 1 · jaune 12 → Jouer du côté de P1 au saut 4. Sauvegardez des cartes hautes pour les montagnes : le jaune 12 rend cette montagne totale difficile à battre.",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "Faites des cubes et revendiquez le trophée bleu. Il complétera la collection de trophées gagnantes. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Balloon Cup",
@@ -7573,7 +7575,8 @@
         "The first player to claim three trophies wins.": "Wer zuerst drei Trophäen nimmt, gewinnt.",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "Spieler 1 · Gelb 2 → Auf P1s Seite von Etappe 3 spielen. Eine niedriggelbe Karte ist auf Ihrer eigenen Seite dieser Ebene nützlich, weil die niedrigere Summe den Hopfen gewinnt.",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "Spieler 2 · Blau 1 → Auf P2s Seite von Etappe 1 spielen. Legen Sie die blaue Karte, wo der blaue Würfel dafür benötigt. Beide Seiten sind legal, also vergleichen Sie das Gelände und die Summen vor dem Begehen.",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Spieler 1 · Gelb 12 → Auf P1s Seite von Etappe 4 spielen. Sparen Sie hohe Karten für Berge: Die gelbe 12 macht diesen Berg insgesamt schwer zu schlagen."
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Spieler 1 · Gelb 12 → Auf P1s Seite von Etappe 4 spielen. Sparen Sie hohe Karten für Berge: Die gelbe 12 macht diesen Berg insgesamt schwer zu schlagen.",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "Tauschen Sie Würfel und behaupten Sie die blaue Trophäe. Es wird die gewinnende Trophäe Sammlung. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Balloon Cup",
@@ -7649,7 +7652,8 @@
         "The first player to claim three trophies wins.": "O primeiro jogador a reivindicar três troféus vence.",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "Jogador 1 · amarelo 2 → Jogar no lado de P1 no salto 3. Um cartão amarelo baixo é útil no seu próprio lado desta planície porque a soma inferior ganha o salto.",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "Jogador 2 · azul 1 → Jogar no lado de P2 no salto 1. Coloque o cartão azul onde o cubo azul chama por ele. Qualquer lado é legal, então compare o terreno e os totais antes de cometer.",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Jogador 1 · amarelo 12 → Jogar no lado de P1 no salto 4. Guarde cartas altas para montanhas: o amarelo 12 torna esta montanha total difícil de vencer."
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "Jogador 1 · amarelo 12 → Jogar no lado de P1 no salto 4. Guarde cartas altas para montanhas: o amarelo 12 torna esta montanha total difícil de vencer.",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "Troca cubos e reivindicar o troféu azul. Ele irá completar a coleção de troféus vencedor. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Balloon Cup",
@@ -7725,7 +7729,8 @@
         "The first player to claim three trophies wins.": "先领取三座奖杯的玩家获胜。",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "玩家 1 · 黄 2 → 在航程 3 的 P1 一侧出牌. 低黄卡可以用来你自己 的平原一面 因为低价赢得了跳跃",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "玩家 2 · 蓝 1 → 在航程 1 的 P2 一侧出牌. 将蓝色卡牌放在蓝色立方体调用的地方。 任何一方都是合法的, 所以在投入前先比较地形和总计 。",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "玩家 1 · 黄 12 → 在航程 4 的 P1 一侧出牌. 拯救山顶高牌:黄色12号让山很难打。"
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "玩家 1 · 黄 12 → 在航程 4 的 P1 一侧出牌. 拯救山顶高牌:黄色12号让山很难打。",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "交易方块 并获得蓝色奖杯 将完成冠军奖杯的收藏"
       },
       "client_strings": {
         "title": "气球杯",
@@ -7801,7 +7806,8 @@
         "The first player to claim three trophies wins.": "जो खिलाड़ी पहले तीन ट्रॉफ़ियाँ लेता है, वह जीतता है।",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "खिलाड़ी 1 · पीला 2 → उड़ान 3 में P1 की ओर खेलें. कम पीला कार्ड आपके अपने ही पक्ष में उपयोगी है क्योंकि कम योग के x-अक्ष जीतता है.",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "खिलाड़ी 2 · नीला 1 → उड़ान 1 में P2 की ओर खेलें. नीला कार्ड जहाँ नीले घन की माँग होती है वहीं रखें. या तो तरफ वैध है, तो मैदान और कुल कोश में कीजिए.",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "खिलाड़ी 1 · पीला 12 → उड़ान 4 में P1 की ओर खेलें. पहाड़ों के लिए उच्च कार्ड सहेजें: पीला 12 इस पहाड़ को हराना कुल मुश्‍किल बनाता है ।"
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "खिलाड़ी 1 · पीला 12 → उड़ान 4 में P1 की ओर खेलें. पहाड़ों के लिए उच्च कार्ड सहेजें: पीला 12 इस पहाड़ को हराना कुल मुश्‍किल बनाता है ।",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "ट्रे घनों और नीला ट्रॉफ़ी का दावा करते हैं. यह जीतने वाले ट्रॉपटर को पूरा करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "बैलून कप",
@@ -7877,7 +7883,8 @@
         "The first player to claim three trophies wins.": "أول لاعب يطالب بثلاثة كؤوس يفوز.",
         "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.": "اللاعب 1 · أصفر 2 → العب في جانب P1 من القفزة 3. بطاقة صفراء منخفضة مفيدة على الجانب الخاص بك من هذا السهل لأن المبلغ السفلي يفوز القفزة.",
         "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.": "اللاعب 2 · أزرق 1 → العب في جانب P2 من القفزة 1. ضع البطاقة الزرقاء حيث يستدعي المكعب الأزرق ذلك. أي من الجانبين قانوني ، لذلك قارن التضاريس والمجاميع قبل الالتزام.",
-        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "اللاعب 1 · أصفر 12 → العب في جانب P1 من القفزة 4. حفظ بطاقات عالية للجبال: الأصفر 12 يجعل هذا الجبل الإجمالي من الصعب التغلب عليها."
+        "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.": "اللاعب 1 · أصفر 12 → العب في جانب P1 من القفزة 4. حفظ بطاقات عالية للجبال: الأصفر 12 يجعل هذا الجبل الإجمالي من الصعب التغلب عليها.",
+        "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win.": "مكعبات التجارة والمطالبة الكأس الأزرق. وسوف تكمل جمع الكأس الفائز. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "كأس البالون",
@@ -8223,28 +8230,559 @@
         "text": "The first player to claim three trophies wins."
       },
       {
-        "text": "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop.",
         "move": {
           "card": "yellow-2",
+          "tile": 2,
+          "side": 0
+        },
+        "text": "Player 1 · yellow 2 → Play on P1’s side of hop 3. A low yellow card is useful on your own side of this plain because the lower sum wins the hop."
+      },
+      {
+        "move": {
+          "card": "blue-1",
+          "tile": 0,
+          "side": 1
+        },
+        "text": "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing."
+      },
+      {
+        "move": {
+          "card": "yellow-12",
+          "tile": 3,
+          "side": 0
+        },
+        "text": "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat."
+      },
+      {
+        "move": {
+          "card": "yellow-1",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "gray-1",
+          "tile": 1,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-3",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "blue-9",
+          "tile": 1,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-11",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "blue-11",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-12",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-6",
           "tile": 2,
           "side": 0
         }
       },
       {
-        "text": "Player 2 · blue 1 → Play on P2’s side of hop 1. Place the blue card where the blue cube calls for it. Either side is legal, so compare the terrain and the totals before committing.",
         "move": {
-          "card": "blue-1",
+          "card": "yellow-8",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "blue-7",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-4",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-10",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-13",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "gray-10",
+          "tile": 1,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-5",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "gray-13",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "blue-3",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-2",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-12",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-3",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-1",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "blue-13",
+          "tile": 1,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-9",
           "tile": 0,
           "side": 1
         }
       },
       {
-        "text": "Player 1 · yellow 12 → Play on P1’s side of hop 4. Save high cards for mountains: the yellow 12 makes this mountain total difficult to beat.",
         "move": {
-          "card": "yellow-12",
+          "card": "red-3",
+          "tile": 1,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-7",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-1",
+          "tile": 1,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-13",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-13",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-9",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-2",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-11",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "gray-4",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-10",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "blue-7",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "blue-5",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "blue-1",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-3",
+          "tile": 1,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-4",
+          "tile": 1,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "gray-1",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-4",
           "tile": 3,
           "side": 0
         }
+      },
+      {
+        "move": {
+          "card": "gray-7",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-8",
+          "tile": 1,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "blue-3",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "blue-13",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "blue-9",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-5",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-13",
+          "tile": 1,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-6",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-6",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-7",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-9",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-13",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-12",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-1",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-1",
+          "tile": 1,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-11",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-9",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-13",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-8",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-3",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-12",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "gray-10",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "green-10",
+          "tile": 0,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "red-4",
+          "tile": 2,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-2",
+          "tile": 0,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-11",
+          "tile": 2,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "gray-4",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "claim": "yellow"
+        }
+      },
+      {
+        "move": {
+          "claim": "gray"
+        }
+      },
+      {
+        "move": {
+          "card": "gray-1",
+          "tile": 3,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "card": "green-3",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "gray-13",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "yellow-5",
+          "tile": 3,
+          "side": 0
+        }
+      },
+      {
+        "move": {
+          "card": "red-2",
+          "tile": 1,
+          "side": 1
+        }
+      },
+      {
+        "move": {
+          "claim": "green"
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "claim": "blue",
+          "trade": true
+        },
+        "text": "Trade cubes and claim the blue trophy. It will complete the winning trophy collection. Player 1 will win."
       }
     ]
   }

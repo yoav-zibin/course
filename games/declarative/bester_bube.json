@@ -1589,7 +1589,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "اربح معظم الحيل في الصفقة. تعلم أي الرافعات تفوق البطاقات العادية لبدلاتهم.",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "يؤدي جاك البستوني. تحقق من علاقتها دعوى ترامب قبل مقارنتها إلى جاك العادي.",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "تسعة البستوني يتبع الرصاص. يمكن أن تضع الدعوى التالية بطاقة أضعف في خدعة لا يمكنك الفوز بها.",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "الآس البستوني يتبع أيضا. قارن قواعد ترامب وجاك لترتيب الرتب العادية قبل أن تقرر من يقود التالي."
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "الآس البستوني يتبع أيضا. قارن قواعد ترامب وجاك لترتيب الرتب العادية قبل أن تقرر من يقود التالي.",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "العب K♠. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P3. النتيجة النهائية: 1 – 0 – 4."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1623,7 +1624,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Gewinnen Sie die meisten Tricks im Deal. Erfahren Sie, welche Buben die gewöhnlichen Karten ihrer Anzüge übertreffen.",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Führen Sie den Pik-Buben. Überprüfen Sie seine Beziehung zu dem Trumpfanzug, bevor Sie ihn mit einem gewöhnlichen Buben vergleichen.",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "Die Pik-Neun folgt der Spur. Nach der Farbe kann eine schwächere Karte in einen Stich, den Sie nicht gewinnen können, stecken.",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "Das Pik-Ass folgt auch. Vergleichen Sie Trumpf- und Jack-Regeln mit der normalen Rangfolge, bevor Sie entscheiden, wer als nächstes führt."
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "Das Pik-Ass folgt auch. Vergleichen Sie Trumpf- und Jack-Regeln mit der normalen Rangfolge, bevor Sie entscheiden, wer als nächstes führt.",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "K♠ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P3. Endstand: 1 – 0 – 4."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1657,7 +1659,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Ganar la mayoría de trucos en el trato. Aprenda que Jacks supera a las cartas ordinarias de sus trajes.",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Lidera la jota de picas. Revisa su relación con el traje de triunfo antes de compararlo con un gato ordinario.",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "El nueve de picas sigue la delantera. Seguir el palo puede poner una carta más débil en un truco que no se puede ganar.",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "El as de picas también sigue. Compare las reglas de triunfo y jack con el orden normal de rango antes de decidir quién lidera a continuación."
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "El as de picas también sigue. Compare las reglas de triunfo y jack con el orden normal de rango antes de decidir quién lidera a continuación.",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "Jugar K♠. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P3. Marcador final: 1 – 0 – 4."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1691,7 +1694,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Gagnez le plus de tours dans l'affaire. Apprenez qui vacille sur les cartes ordinaires de leurs costumes.",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Dirigez le jack de piques. Vérifiez sa relation avec le costume de la croupe avant de le comparer à un jack ordinaire.",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "Le neuf de pique suit la piste. Le costume suivant peut mettre une carte plus faible dans un tour que vous ne pouvez pas gagner.",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "L'as de pique suit également. Comparez les règles de la trompette et du jack à l'ordre normal de classement avant de décider qui mène ensuite."
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "L'as de pique suit également. Comparez les règles de la trompette et du jack à l'ordre normal de classement avant de décider qui mène ensuite.",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "Jouer K♠. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P3. Score final : 1 – 0 – 4."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1725,7 +1729,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "इस मामले में सबसे बड़ी चाल विनती. सीखिए कि कौन अपने सूट के साधारण कार्ड को दबाता है.",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "एक आम गुलाम की तुलना करने से पहले, उसके रिश्‍ते की तुलना एक आम जानवर के साथ कीजिए ।",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "हुकुम का नहला ले जाएँ. सूट के अनुसार एक कमजोर कार्ड को एक चाल में डाल सकते हैं जो आप जीत नहीं सकते.",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "और यह भी कि कौन आगे आता है, यह तय करने से पहले कि कौन - सा काम करता है, इस बारे में दूसरे नियम की तुलना कीजिए ।"
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "और यह भी कि कौन आगे आता है, यह तय करने से पहले कि कौन - सा काम करता है, इस बारे में दूसरे नियम की तुलना कीजिए ।",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "K♠ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P3 जीतेंगे। अंतिम स्कोर 1 – 0 – 4 होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1759,7 +1764,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Ganhe a maioria dos truques no negócio. Aprenda quais vales acima dos cartões comuns de seus fatos.",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Lide o valete de espadas. Verifique a relação com o fato de trunfo antes de o comparar com um valete comum.",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "O nove de espadas segue a liderança. Seguir o terno pode colocar uma carta mais fraca em um truque que você não pode ganhar.",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "O ás de espadas também segue. Compare o trunfo e regras de Jack com a ordem normal de classificação antes de decidir quem lidera a seguir."
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "O ás de espadas também segue. Compare o trunfo e regras de Jack com a ordem normal de classificação antes de decidir quem lidera a seguir.",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "Jogar K♠. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P3. Placar final: 1 – 0 – 4."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1793,7 +1799,8 @@
         "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "了解谁比他们西装的普通牌更靠前",
         "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "领头黑桃 J。 检查它与王牌西装的关系, 然后再比较它和普通的 J 。",
         "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "黑桃 9 跟随领先。 追击可以将较弱的牌放入一个你赢不了的游戏中 。",
-        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "黑桃 A 也随之而来。 在决定下一个谁领先之前, 将王牌和王牌规则与普通的军衔顺序进行比较 。"
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "黑桃 A 也随之而来。 在决定下一个谁领先之前, 将王牌和王牌规则与普通的军衔顺序进行比较 。",
+        "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4.": "打出 K♠. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P3 获胜。 最终比分为 1 – 0 – 4。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1825,22 +1832,83 @@
         "text": "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits."
       },
       {
-        "text": "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.",
         "move": {
           "card": 48
-        }
+        },
+        "text": "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack."
       },
       {
-        "text": "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.",
         "move": {
           "card": 46
+        },
+        "text": "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win."
+      },
+      {
+        "move": {
+          "card": 51
+        },
+        "text": "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next."
+      },
+      {
+        "move": {
+          "card": 6
         }
       },
       {
-        "text": "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.",
         "move": {
-          "card": 51
+          "card": 36
         }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        },
+        "text": "Play K♠. This card will complete the final trick and settle the scores. This move will give P3 the win. Final score: 1 – 0 – 4."
       }
     ]
   }

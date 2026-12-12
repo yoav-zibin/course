@@ -1427,7 +1427,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "إفراغ الأسهم واليد من خلال لعب رتبة واحدة أعلى أو أقل من أي بطاقة المركز.",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "العب على كومة الوسط التي تكون أعلى بجانب بطاقتك في المرتبة. هذا يفتح بطاقة أعلى جديدة للبناء عليها.",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "العب على نفس الكومة مرة أخرى. يمكنك المتابعة بينما لديك رتبة مجاورة.",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "التبديل إلى كومة أخرى لجعل اللعب الثالث. تشغيل ثلاث بطاقات كاملة، وبالتالي فإن الخصم يتصرف المقبل."
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "التبديل إلى كومة أخرى لجعل اللعب الثالث. تشغيل ثلاث بطاقات كاملة، وبالتالي فإن الخصم يتصرف المقبل.",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "اختر K♥ → العب على الكومة 2 · Q♥. ستنفد بذلك أوراق اليد وتنتهي الجولة. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1463,7 +1464,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "Leeren Sie Ihren Bestand und Ihre Hand, indem Sie einen Rang über oder unter der Mittelkarte spielen.",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "Spielen Sie auf dem mittleren Stapel, dessen oberstes Spiel neben Ihrer Karte im Rang. Dies öffnet eine neue oberste Karte zum Aufbau.",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "Spielen Sie wieder auf dem gleichen Stapel. Sie können fortfahren, während Sie einen benachbarten Rang haben.",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Wechseln Sie auf den anderen Stapel, um ein drittes Spiel zu machen. Der Drei-Karten-Lauf ist abgeschlossen, so dass der Gegner als nächstes wirkt."
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Wechseln Sie auf den anderen Stapel, um ein drittes Spiel zu machen. Der Drei-Karten-Lauf ist abgeschlossen, so dass der Gegner als nächstes wirkt.",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "K♥ auswählen → Auf Stapel 2 spielen · Q♥. Danach ist die Hand leer und die Runde beendet. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1499,7 +1501,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "Vacía tu montón y mano jugando un rango por encima o por debajo de cualquier carta central.",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "Jugar en el montón central cuya parte superior está junto a tu carta en rango. Esto abre una nueva carta de la cima para construir.",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "Juega en esa misma pila de nuevo. Puedes continuar mientras tengas un rango vecino.",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Cambia a la otra pila para hacer un tercer juego. La ejecución de tres cartas está completa, por lo que el oponente actúa a continuación."
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Cambia a la otra pila para hacer un tercer juego. La ejecución de tres cartas está completa, por lo que el oponente actúa a continuación.",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "Elegir K♥ → Jugar en pila 2 · Q♥. La mano se quedará sin cartas y terminará el reparto. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1535,7 +1538,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "Videz votre stock et votre main en jouant un rang au-dessus ou au-dessous de l'une ou l'autre carte centrale.",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "Jouez sur la pile centrale dont le haut est à côté de votre carte en rang. Cela ouvre une nouvelle carte supérieure sur laquelle vous pouvez construire.",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "Jouez encore sur cette même pile. Vous pouvez continuer pendant que vous avez un rang voisin.",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Passez à l'autre pile pour faire une troisième lecture. La course à trois cartes est terminée, donc l'adversaire agit ensuite."
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Passez à l'autre pile pour faire une troisième lecture. La course à trois cartes est terminée, donc l'adversaire agit ensuite.",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "Choisir K♥ → Poser sur la pile 2 · Q♥. Ce coup videra la main et terminera la donne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1571,7 +1575,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "या तो केंद्र कार्ड के नीचे या नीचे एक स्थान पर या नीचे दिए एक स्थान पर खेलकर अपना सामान और हाथ खाली कर लीजिए.",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "केंद्र में ढेरों खेलें जिसका शीर्ष आपके कार्ड के बगल में है. यह एक नया शीर्ष कार्ड बनाने के लिये खोलता है.",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "फिर उसी ढेर पर दोबारा खेलें. आप एक पड़ोसी के पद को रख सकते हैं.",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "दूसरे ढेर में एक तीसरे खेल बनाने के लिए स्विच करें. तीन-कार्ड रन पूरा हो गया है, इसलिए विरोधी कार्य करता है."
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "दूसरे ढेर में एक तीसरे खेल बनाने के लिए स्विच करें. तीन-कार्ड रन पूरा हो गया है, इसलिए विरोधी कार्य करता है.",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "K♥ चुनें → ढेर 2 पर खेलें · Q♥. इससे हाथ के सभी पत्ते खत्म होंगे और दौर पूरा होगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1607,7 +1612,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "Esvazie seu estoque e mão jogando um ranking acima ou abaixo de qualquer carta central.",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "Jogar na pilha central cujo topo está ao lado da sua carta em ranking. Isto abre uma nova carta superior para construir.",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "Jogue na mesma pilha novamente. Você pode continuar enquanto você tem um ranking vizinho.",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Mude para a outra pilha para fazer uma terceira jogada. A execução de três cartas está completa, então o adversário atua a seguir."
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "Mude para a outra pilha para fazer uma terceira jogada. A execução de três cartas está completa, então o adversário atua a seguir.",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "Selecionar K♥ → Jogar na pilha 2 · Q♥. Com isso a mão ficará vazia e a rodada terminará. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1643,7 +1649,8 @@
         "Empty your stock and hand by playing one rank above or below either center card.": "清空你的股票和手 玩一个级别 上或下 中间卡。",
         "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.": "在牌牌旁边的牌堆中播放。 这将打开一个新的牌堆, 并进行扩展 。",
         "Play on that same pile again. You may continue while you have a neighboring rank.": "在同一堆堆放的堆放上再玩一次。 您可以在有邻级时继续 。",
-        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "切换到另一堆以进行第三个播放。 3张牌运行已完成, 对手会接着操作 。"
+        "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.": "切换到另一堆以进行第三个播放。 3张牌运行已完成, 对手会接着操作 。",
+        "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win.": "选择 K♥ → 打到牌堆 2 · Q♥. 打完手里的牌，这一局便结束。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1768,25 +1775,307 @@
         "text": "Empty your stock and hand by playing one rank above or below either center card."
       },
       {
-        "text": "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on.",
         "move": {
           "card": 50,
           "p": 1
+        },
+        "text": "Play on the center pile whose top is next to your card in rank. This opens a new top card to build on."
+      },
+      {
+        "move": {
+          "card": 38,
+          "p": 1
+        },
+        "text": "Play on that same pile again. You may continue while you have a neighboring rank."
+      },
+      {
+        "move": {
+          "card": 31,
+          "p": 0
+        },
+        "text": "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next."
+      },
+      {
+        "move": {
+          "card": 45,
+          "p": 0
         }
       },
       {
-        "text": "Play on that same pile again. You may continue while you have a neighboring rank.",
         "move": {
-          "card": 38,
+          "card": 26,
           "p": 1
         }
       },
       {
-        "text": "Switch to the other pile to make a third play. The three-card run is complete, so the opponent acts next.",
         "move": {
-          "card": 31,
+          "card": 14,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 39,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 2,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 16,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 46,
           "p": 0
         }
+      },
+      {
+        "move": {
+          "card": 43,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 6,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 51,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 12,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 49,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 48,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 8,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 30,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "card": 35,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 23,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 9,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 21,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 42,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "card": 41,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "card": 33,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 3,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "card": 47,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 15,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "card": 40,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 34,
+          "p": 0
+        }
+      },
+      {
+        "move": {
+          "card": 32,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 5,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 19,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 44,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 17,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 18,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "card": 36,
+          "p": 1
+        }
+      },
+      {
+        "move": {
+          "card": 37,
+          "p": 1
+        },
+        "text": "Select K♥ → Play on pile 2 · Q♥. This will empty the hand and end the deal. This move will give P1 the win."
       }
     ]
   }

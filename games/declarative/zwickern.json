@@ -1237,7 +1237,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "التقاط بطاقات الجدول مع قيم متساوية أو مجموعات التي تضيف إلى بطاقة لعبت. مسح الجدول يكسب مكافأة اكتساح; أعلى درجة نهائية يفوز.",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "اللاعب 1 · اختر 6♥ · القيمة 6 → العب 6♥. لعب ستة لالتقاط قيم الجدول المؤهلة. أخذ بطاقات يساهم الآن في النتيجة النهائية ويمكن إعداد اكتساح في وقت لاحق.",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "اللاعب 2 · اختر A♣ · القيمة 14 → العب A♣. الآس له قيمة التقاط أربعة عشر هنا. قارن هذه القيمة مع كل من البطاقات الفردية والمجموعات على الطاولة.",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "اللاعب 1 · اختر Q♦ · القيمة 3 → العب Q♦. زفيكر مختصر للاعبين. يبدأ كل لاعب بأربع أوراق وتوضع أربع أوراق على الطاولة. العب ورقة في دورك. تأخذ تلقائيًا الأوراق المساوية لها في القيمة والمجموعات المنفصلة التي يساوي مجموعها قيمتها، أو تبقى على الطاولة إن لم تأخذ شيئًا. الأوراق المرقمة بقيم أرقامها. J = 2 وQ = 3 وK = 11 وA = 14. لا توجد مجموعات مبنية أو أوراق جوكر. إخلاء الطاولة يمنح نقطة. توزع أربع أوراق جديدة لكل لاعب عندما تنفد اليدان. بعد آخر يد يأخذ آخر لاعب قام بالأخذ باقي أوراق الطاولة بلا مكافأة إخلاء. تساوي 10♦ ثلاث نقاط وتساوي 2♣ وكل آس نقطة، ويمنح أخذ أكثر من نصف الرزمة نقطة. يفوز الأعلى نقاطًا والتساوي تعادل."
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "اللاعب 1 · اختر Q♦ · القيمة 3 → العب Q♦. زفيكر مختصر للاعبين. يبدأ كل لاعب بأربع أوراق وتوضع أربع أوراق على الطاولة. العب ورقة في دورك. تأخذ تلقائيًا الأوراق المساوية لها في القيمة والمجموعات المنفصلة التي يساوي مجموعها قيمتها، أو تبقى على الطاولة إن لم تأخذ شيئًا. الأوراق المرقمة بقيم أرقامها. J = 2 وQ = 3 وK = 11 وA = 14. لا توجد مجموعات مبنية أو أوراق جوكر. إخلاء الطاولة يمنح نقطة. توزع أربع أوراق جديدة لكل لاعب عندما تنفد اليدان. بعد آخر يد يأخذ آخر لاعب قام بالأخذ باقي أوراق الطاولة بلا مكافأة إخلاء. تساوي 10♦ ثلاث نقاط وتساوي 2♣ وكل آس نقطة، ويمنح أخذ أكثر من نصف الرزمة نقطة. يفوز الأعلى نقاطًا والتساوي تعادل.",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "العب البطاقة الأخيرة وسجل اللقطات. لاعب 2 سوف ينتهي إلى الأمام ثماني نقاط إلى أربعة. لاعب 2 سيفوز."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1285,7 +1286,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "Erfassen Sie Tischkarten mit gleichen Werten oder Kombinationen, die zur gespielten Karte hinzufügen. Das Löschen des Tisches verdient einen Sweep-Bonus; die höhere Endnote gewinnt.",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "Spieler 1 · 6♥ wählen · Wert 6 → 6♥ spielen. Spielen Sie die sechs, um die zulässigen Tabellenwerte zu erfassen. Karten zu nehmen trägt jetzt zur Endnote bei und kann einen späteren Sweep einrichten.",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "Spieler 2 · A♣ wählen · Wert 14 → A♣ spielen. Das Ass hat hier einen Erfassungswert von vierzehn. Vergleichen Sie diesen Wert mit einzelnen Karten und Kombinationen auf dem Tisch.",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Spieler 1 · Q♦ wählen · Wert 3 → Q♦ spielen. Kurzes Zwicker für zwei. Jeder erhält vier Karten, vier weitere liegen auf dem Tisch. Spiele pro Zug eine Karte. Sie fängt automatisch gleichwertige Karten und getrennte Gruppen mit gleicher Summe. Ohne Fang bleibt sie liegen. Zahlenkarten zählen ihren Zahlenwert. J = 2, Q = 3, K = 11, A = 14. Es gibt keine Stapelbildung und keine Joker. Abräumen bringt 1 Punkt. Sind beide Hände leer, erhält jeder vier neue Karten. Nach der letzten Hand nimmt der letzte Fänger die übrigen Tischkarten ohne Abräumbonus. 10♦ zählt 3 Punkte, 2♣ und jedes Ass je 1, mehr als die Hälfte der Karten zählt 1. Die höhere Punktzahl gewinnt. Gleichstand ist unentschieden."
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Spieler 1 · Q♦ wählen · Wert 3 → Q♦ spielen. Kurzes Zwicker für zwei. Jeder erhält vier Karten, vier weitere liegen auf dem Tisch. Spiele pro Zug eine Karte. Sie fängt automatisch gleichwertige Karten und getrennte Gruppen mit gleicher Summe. Ohne Fang bleibt sie liegen. Zahlenkarten zählen ihren Zahlenwert. J = 2, Q = 3, K = 11, A = 14. Es gibt keine Stapelbildung und keine Joker. Abräumen bringt 1 Punkt. Sind beide Hände leer, erhält jeder vier neue Karten. Nach der letzten Hand nimmt der letzte Fänger die übrigen Tischkarten ohne Abräumbonus. 10♦ zählt 3 Punkte, 2♣ und jedes Ass je 1, mehr als die Hälfte der Karten zählt 1. Die höhere Punktzahl gewinnt. Gleichstand ist unentschieden.",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "Spielen Sie die letzte Karte und punkten Sie die Aufnahmen. Spieler 2 wird acht Punkte vor vier beenden. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1333,7 +1335,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "Capturar cartas de mesa con valores iguales o combinaciones que se suman a la carta jugada. Limpiar la mesa gana un bono de barrido; la puntuación final más alta gana.",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "Jugador 1 · Elegir 6♥ · valor 6 → Jugar 6♥. Juega los seis para capturar los valores de la tabla elegibles. Tomar cartas ahora contribuye a la puntuación final y puede configurar un barrido posterior.",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "Jugador 2 · Elegir A♣ · valor 14 → Jugar A♣. El as tiene un valor de captura de catorce aquí. Compare ese valor con las cartas individuales y combinaciones en la tabla.",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Jugador 1 · Elegir Q♦ · valor 3 → Jugar Q♦. Se empieza con cuatro cartas por persona y cuatro en la mesa."
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Jugador 1 · Elegir Q♦ · valor 3 → Jugar Q♦. Se empieza con cuatro cartas por persona y cuatro en la mesa.",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "Juega la última carta y anotar las capturas. Jugador 2 terminará por delante ocho puntos a cuatro. Jugador 2 ganará."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1381,7 +1384,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "Capturez des cartes de table avec des valeurs égales ou des combinaisons qui ajoutent à la carte jouée. Effacer la table gagne un bonus de balayage; le score final plus élevé gagne.",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "Joueur 1 · Choisir 6♥ · valeur 6 → Jouer 6♥. Jouer les six pour capturer les valeurs de table admissibles. Prendre des cartes contribue maintenant au score final et peut configurer un balayage ultérieur.",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "Joueur 2 · Choisir A♣ · valeur 14 → Jouer A♣. L'as a une valeur de capture de quatorze ici. Comparez cette valeur avec les cartes individuelles et les combinaisons sur la table.",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Joueur 1 · Choisir Q♦ · valeur 3 → Jouer Q♦. Distribuez quatre cartes à chacun et quatre sur la table."
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Joueur 1 · Choisir Q♦ · valeur 3 → Jouer Q♦. Distribuez quatre cartes à chacun et quatre sur la table.",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "Joue la dernière carte et marque les captures. Le joueur 2 finira devant huit points à quatre. Le joueur 2 gagnera."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1429,7 +1433,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "कार्ड में जोड़ने के लिए तालिका कार्ड समान मान या संयोजन कैप्चर करें. तालिका को साफ करने पर बोनोबोवास होता है, उच्च अंतिम अंक जीता.",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "खिलाड़ी 1 · 6♥ चुनें · मान 6 → 6♥ खेलें. तालिका मूल्यों को लाने के लिए छह खेलें. ताश को अब अंतिम अंक में लाने में मदद करता है और बाद में स्वीप बना सकते हैं.",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "खिलाड़ी 2 · A♣ चुनें · मान 14 → A♣ खेलें. इक्का में 14 का कैप्चर मूल्य है. उस मूल्य की तुलना उस व्यक्‍तिगत कार्ड और मेज पर संयोजन के साथ करें.",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "खिलाड़ी 1 · Q♦ चुनें · मान 3 → Q♦ खेलें. दो लोगों के लिए छोटा Zwicker। शुरुआत में हर खिलाड़ी को चार पत्ते और मेज़ पर चार पत्ते मिलते हैं। अपनी बारी में एक पत्ता खेलें। वह अपने मान के बराबर पत्ते और उसी योग वाले अलग-अलग समूह अपने आप पकड़ता है। कुछ न पकड़ने पर वह मेज़ पर रहता है। संख्या वाले पत्तों का मान उनकी संख्या है। J = 2, Q = 3, K = 11, A = 14। ढेर नहीं बनते और जोकर नहीं हैं। मेज़ साफ़ करने पर 1 अंक मिलता है। दोनों के पत्ते खत्म होने पर चार-चार नए पत्ते बाँटें। आखिरी हाथ के बाद अंतिम बार पकड़ने वाला बाकी पत्ते लेता है, बिना मेज़ साफ़ करने के बोनस के। 10♦ के 3 अंक, 2♣ और हर इक्के का 1 अंक और आधी से ज़्यादा गड्डी पकड़ने का 1 अंक है। अधिक अंक वाला जीतता है। बराबर अंक पर ड्रॉ है।"
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "खिलाड़ी 1 · Q♦ चुनें · मान 3 → Q♦ खेलें. दो लोगों के लिए छोटा Zwicker। शुरुआत में हर खिलाड़ी को चार पत्ते और मेज़ पर चार पत्ते मिलते हैं। अपनी बारी में एक पत्ता खेलें। वह अपने मान के बराबर पत्ते और उसी योग वाले अलग-अलग समूह अपने आप पकड़ता है। कुछ न पकड़ने पर वह मेज़ पर रहता है। संख्या वाले पत्तों का मान उनकी संख्या है। J = 2, Q = 3, K = 11, A = 14। ढेर नहीं बनते और जोकर नहीं हैं। मेज़ साफ़ करने पर 1 अंक मिलता है। दोनों के पत्ते खत्म होने पर चार-चार नए पत्ते बाँटें। आखिरी हाथ के बाद अंतिम बार पकड़ने वाला बाकी पत्ते लेता है, बिना मेज़ साफ़ करने के बोनस के। 10♦ के 3 अंक, 2♣ और हर इक्के का 1 अंक और आधी से ज़्यादा गड्डी पकड़ने का 1 अंक है। अधिक अंक वाला जीतता है। बराबर अंक पर ड्रॉ है।",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "अंतिम ताश और अंक खेल खेलें. खिलाड़ी 2 आठ बिन्दुओं पर पहले से ही खत्म हो जाएगा."
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1477,7 +1482,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "Capture cartas de mesa com valores ou combinações iguais que adicionam à carta jogada. Limpar a mesa ganha um bônus de varredura; a pontuação final mais alta ganha.",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "Jogador 1 · Escolher 6♥ · valor 6 → Jogar 6♥. Jogue os seis para capturar valores de tabela elegíveis. Tomar cartas agora contribui para a pontuação final e pode configurar uma varredura posterior.",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "Jogador 2 · Escolher A♣ · valor 14 → Jogar A♣. O ás tem um valor de captura de catorze aqui. Compare esse valor com as duas cartas individuais e combinações na mesa.",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Jogador 1 · Escolher Q♦ · valor 3 → Jogar Q♦. Comece com quatro cartas para cada pessoa e quatro na mesa."
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "Jogador 1 · Escolher Q♦ · valor 3 → Jogar Q♦. Comece com quatro cartas para cada pessoa e quatro na mesa.",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "Jogue a última carta e marque as capturas. O jogador 2 vai terminar à frente oito pontos para quatro. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1525,7 +1531,8 @@
         "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins.": "以相等值或组合值的抓取表卡或组合值添加到玩牌。 清理表可获得一笔扫荡奖金; 更高的最后得分获胜 。",
         "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.": "玩家 1 · 选择 6♥ · 点数 6 → 打出 6♥. 玩六等游戏以捕捉合格表值。 获取牌现在有助于最后的得分, 可以设置稍后的扫描 。",
         "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.": "玩家 2 · 选择 A♣ · 点数 14 → 打出 A♣. ACA 的捕捉值为 14。 比较此值时, 将单个卡片和组合组合牌放在桌上 。",
-        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "玩家 1 · 选择 Q♦ · 点数 3 → 打出 Q♦. 双人简易 Zwicker。开局每人四张手牌，桌面四张。每回合打出一张牌，自动吃掉点数相同的单牌及点数之和相同的各组牌。无法吃牌时，该牌留在桌面。数字牌按牌面计值。J = 2，Q = 3，K = 11，A = 14。不叠牌，不使用鬼牌。清桌得 1 分。双方手牌用完后各补发四张。最后一手结束时，最后一次吃牌的玩家收走桌面余牌，无清桌奖励。10♦ 得 3 分，2♣ 和每张 A 各得 1 分，吃到过半数的牌再得 1 分。分数最高者获胜，同分则平局。"
+        "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.": "玩家 1 · 选择 Q♦ · 点数 3 → 打出 Q♦. 双人简易 Zwicker。开局每人四张手牌，桌面四张。每回合打出一张牌，自动吃掉点数相同的单牌及点数之和相同的各组牌。无法吃牌时，该牌留在桌面。数字牌按牌面计值。J = 2，Q = 3，K = 11，A = 14。不叠牌，不使用鬼牌。清桌得 1 分。双方手牌用完后各补发四张。最后一手结束时，最后一次吃牌的玩家收走桌面余牌，无清桌奖励。10♦ 得 3 分，2♣ 和每张 A 各得 1 分，吃到过半数的牌再得 1 分。分数最高者获胜，同分则平局。",
+        "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win.": "播放最后一张牌并得分捕捉。 玩家 2 将完成八点到四点。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1668,22 +1675,248 @@
         "text": "Capture table cards with equal values or combinations that add to the played card. Clearing the table earns a sweep bonus; the higher final score wins."
       },
       {
-        "text": "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep.",
         "move": {
           "card": 30
-        }
+        },
+        "text": "Player 1 · Select 6♥ · value 6 → Play 6♥. Play the six to capture eligible table values. Taking cards now contributes to the final score and can set up a later sweep."
       },
       {
-        "text": "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table.",
         "move": {
           "card": 12
+        },
+        "text": "Player 2 · Select A♣ · value 14 → Play A♣. The ace has a capture value of fourteen here. Compare that value with both individual cards and combinations on the table."
+      },
+      {
+        "move": {
+          "card": 23
+        },
+        "text": "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table."
+      },
+      {
+        "move": {
+          "card": 6
         }
       },
       {
-        "text": "Player 1 · Select Q♦ · value 3 → Play Q♦. Start with four cards each and four on the table.",
         "move": {
-          "card": 23
+          "card": 50
         }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        },
+        "text": "Play the last card and score the captures. Player 2 will finish ahead eight points to four. Player 2 will win."
       }
     ]
   }

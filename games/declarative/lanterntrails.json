@@ -7088,7 +7088,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "Jugador 1 · Empezar junto a A2 → Entrada en A2, izquierda, arriba. Comience la linterna en una puerta de borde libre. La primera ficha colocada delante de ella determinará su ruta. Ámbar salió desde A2.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "Jugador 2 · ◉ 22. El segundo jugador elige una puerta de salida diferente. Cada jugador debe anticipar a dónde llevarán las rutas compartidas. Jade salió desde F5.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "Jugador 1 · Loseta 2 de tu mano → Colocar loseta. Rotar y colocar una baldosa para enviar la linterna a lo largo de su nuevo camino. Rastrear hasta el final antes de confirmar. Ámbar colocó una loseta en A2.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "Jugador 2 · Loseta 3 de tu mano → Girar loseta en sentido antihorario → Girar loseta en sentido antihorario → Colocar loseta. Un farol que llega al borde queda fuera, y dos faroles que se encuentran quedan fuera los dos."
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "Colocar la baldosa sin girarla. Ambas linternas seguirán sus caminos hasta el mismo final y compartirán el resultado. El juego terminará en un empate."
       },
       "client_strings": {
         "title": "Senderos de Faroles",
@@ -7173,7 +7173,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "Joueur 1 · Partir près de A2 → Entrée en A2, à gauche, en haut. Commencez la lanterne à une porte de bord libre. La première tuile placée devant elle déterminera son itinéraire. Départ de Ambre en A2.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "Joueur 2 · ◉ 22. Le deuxième joueur choisit une porte de départ différente. Chaque joueur doit prévoir où les chemins partagés mèneront. Départ de Jade en F5.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "Joueur 1 · Tuile 2 de votre main → Poser la tuile. Rotation et placer une tuile pour envoyer la lanterne le long de son nouveau chemin. Tracez-la jusqu'à la fin avant de confirmer. Ambre a posé une tuile en A2.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "Joueur 2 · Tuile 3 de votre main → Tourner la tuile dans le sens antihoraire → Tourner la tuile dans le sens antihoraire → Poser la tuile. Une lanterne qui atteint le bord est éliminée, et deux lanternes qui se rencontrent sont éliminées toutes les deux."
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "Pose la tuile sans la tourner. Les deux lanternes suivront ses chemins à la même fin et partageront le résultat. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "title": "Sentiers de Lanternes",
@@ -7258,7 +7258,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "Spieler 1 · Bei A2 starten → Tor bei A2, links, oben. Starten Sie die Laterne an einem freien Randtor. Die erste Kachel vor ihm platziert wird seine Route bestimmen. Bernstein startete bei A2.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "Spieler 2 · ◉ 22. Der zweite Spieler wählt ein anderes Starttor. Jeder Spieler muss vorhersehen, wohin die geteilten Pfade führen werden. Jade startete bei F5.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "Spieler 1 · Plättchen 2 auf deiner Hand → Plättchen legen. Drehen und legen Sie eine Fliese, um die Laterne auf ihrem neuen Weg zu senden. Bernstein legte ein Plättchen auf A2.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "Spieler 2 · Plättchen 3 auf deiner Hand → Plättchen gegen den Uhrzeigersinn drehen → Plättchen gegen den Uhrzeigersinn drehen → Plättchen legen. Eine Laterne, die den Rand erreicht, scheidet aus, und zwei Laternen, die sich treffen, scheiden beide aus."
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "Legen Sie die Fliese, ohne es zu drehen. Beide Laternen werden ihre Pfade zum gleichen Ende folgen und teilen das Ergebnis. Das Spiel wird in einem Unentschieden enden."
       },
       "client_strings": {
         "title": "Laternenpfade",
@@ -7343,7 +7343,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "Jogador 1 · Começar junto a A2 → Entrada em A2, esquerda, em cima. Comece a lanterna em um portão livre borda. O primeiro azulejo colocado na frente dela irá determinar a sua rota. Âmbar começou em A2.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "Jogador 2 · ◉ 22. O segundo jogador escolhe um portão de partida diferente. Cada jogador deve antecipar onde os caminhos compartilhados irão levar. Jade começou em F5.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "Jogador 1 · Peça 2 da sua mão → Colocar peça. Rote e coloque uma telha para enviar a lanterna ao longo do seu novo caminho. Trace-a até o fim antes de confirmar. Âmbar colocou uma peça em A2.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "Jogador 2 · Peça 3 da sua mão → Girar peça no sentido anti-horário → Girar peça no sentido anti-horário → Colocar peça. Uma lanterna que chega à borda sai do jogo, e duas lanternas que se encontram saem as duas."
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "Coloque a telha sem virar. Ambas as lanternas seguirão seus caminhos para o mesmo fim e compartilhar o resultado. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "title": "Trilhas de Lanternas",
@@ -7428,7 +7428,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "玩家 1 · 从A2旁出发 → A2的入口，左边靠上. 灯笼在自由边门前起动 前面第一个瓷砖将决定其路线 琥珀从A2出发.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "玩家 2 · ◉ 22. 第二个玩家选择不同的起始门。 每个玩家必须预知共享路径将引导到哪个方向 。 翠玉从F5出发.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "玩家 1 · 手中第 2 块 → 放置水道板. 旋转并放置一个牌, 发送灯笼沿着新路径。 追踪到最后, 然后再确认 。 琥珀在A2放了一块板.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "玩家 2 · 手中第 3 块 → 逆时针旋转水道板 → 逆时针旋转水道板 → 放置水道板. 漂到棋盘边缘的灯笼出局，两盏相遇的灯笼一起出局。"
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "平铺砖砖, 不转动它。 两盏灯将沿着同一端走, 并分享结果。 游戏将以平局结束 。"
       },
       "client_strings": {
         "title": "灯笼水道",
@@ -7513,7 +7513,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "खिलाड़ी 1 · A2 के पास से शुरू करें → A2 का द्वार, बाएँ, ऊपर. एक मुक्त किनारा फाटक के पास वाले हिस्से को शुरू करें. अंबर ने A2 से शुरुआत की.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "खिलाड़ी 2 · ◉ 22. द्वितीय खिलाड़ी एक भिन्न प्रारंभ गेट चुनता है. प्रत्येक खिलाड़ी को यह तय करना होगा कि कहाँ साझा पथ ली जाएंगी. जेड ने F5 से शुरुआत की.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "खिलाड़ी 1 · आपके हाथ की टाइल 2 → टाइल रखें. इसके नये पथ के साथ एक टाइल को भेजते हुए उसकी जगह घुमाएँ. इसकी पुष्टि के पहले की पुष्टि में इसकी पता करे. अंबर ने A2 पर टाइल रखी.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "खिलाड़ी 2 · आपके हाथ की टाइल 3 → टाइल घड़ी की उल्टी दिशा में घुमाएँ → टाइल घड़ी की उल्टी दिशा में घुमाएँ → टाइल रखें. किनारे तक पहुँचने वाली लालटेन बाहर हो जाती है, और मिलने वाली दो लालटेनें दोनों बाहर हो जाती हैं।"
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "टाइल को घुमाकर रखो, दोनों अंकले उसी छोर पर होंगी और परिणाम में भाग लेंगे. खेल का अंत होगा."
       },
       "client_strings": {
         "title": "लालटेन की राहें",
@@ -7598,7 +7598,7 @@
         "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.": "اللاعب 1 · ابدأ بجوار A2 → بوابة عند A2، يسار، أعلى. بدء فانوس في بوابة الحافة الحرة. أول البلاط وضعت أمامه سوف تحدد طريقها. بدأ كهرماني عند A2.",
         "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.": "اللاعب 2 · ◉ 22. يختار اللاعب الثاني بوابة انطلاق مختلفة. يجب على كل لاعب توقع المكان الذي ستقود إليه المسارات المشتركة. بدأ يشمي عند F5.",
         "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.": "اللاعب 1 · البلاطة 2 في يدك → ضع البلاطة. تدوير ووضع البلاط لإرسال فانوس على طول مسارها الجديد. تتبع ذلك إلى النهاية قبل تأكيد. وضع كهرماني بلاطة عند A2.",
-        "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.": "اللاعب 2 · البلاطة 3 في يدك → أدر البلاطة عكس عقارب الساعة → أدر البلاطة عكس عقارب الساعة → ضع البلاطة. الفانوس الذي يصل إلى حافة اللوح يخرج، والفانوسان اللذان يلتقيان يخرجان معًا."
+        "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw.": "وضع البلاط دون تحويله. سوف يتبع كلا الفوانيس مساراته إلى نفس النهاية ويشارك النتيجة. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "title": "دروب الفوانيس",
@@ -7679,30 +7679,204 @@
         "text": "The last lantern on the river wins; lanterns that go out together, or that remain when all 35 tiles are played, share the win."
       },
       {
-        "text": "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2.",
         "move": {
           "gate": 45
-        }
+        },
+        "text": "Player 1 · Start next to A2 → Gate at A2, left, upper. Start the lantern at a free edge gate. The first tile placed in front of it will determine its route. Amber started at A2."
       },
       {
-        "text": "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5.",
         "move": {
           "gate": 21
-        }
+        },
+        "text": "Player 2 · ◉ 22. The second player chooses a different starting gate. Each player must anticipate where the shared paths will lead. Jade started at F5."
       },
       {
-        "text": "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2.",
         "move": {
           "tile": 7,
           "rotation": 0
-        }
+        },
+        "text": "Player 1 · Tile 2 in your hand → Place tile. Rotate and place a tile to send the lantern along its new path. Trace it to the end before confirming. Amber placed a tile at A2."
       },
       {
-        "text": "Player 2 · Tile 3 in your hand → Turn tile counterclockwise → Turn tile counterclockwise → Place tile. A lantern that reaches the edge of the board is out, and two lanterns that meet are both out.",
         "move": {
           "tile": 16,
           "rotation": 2
         }
+      },
+      {
+        "move": {
+          "tile": 14,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 4,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 17,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 15,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 9,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 18,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 20,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 2,
+          "rotation": 3
+        }
+      },
+      {
+        "move": {
+          "tile": 6,
+          "rotation": 3
+        }
+      },
+      {
+        "move": {
+          "tile": 8,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 25,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 13,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 34,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 1,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 12,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 28,
+          "rotation": 3
+        }
+      },
+      {
+        "move": {
+          "tile": 3,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 0,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 21,
+          "rotation": 3
+        }
+      },
+      {
+        "move": {
+          "tile": 11,
+          "rotation": 2
+        }
+      },
+      {
+        "move": {
+          "tile": 26,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 29,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 22,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 33,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 31,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 30,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 32,
+          "rotation": 1
+        }
+      },
+      {
+        "move": {
+          "tile": 27,
+          "rotation": 0
+        }
+      },
+      {
+        "move": {
+          "tile": 23,
+          "rotation": 0
+        },
+        "text": "Lay the tile without turning it. Both lanterns will follow its paths to the same end and share the result. The game will end in a draw."
       }
     ]
   }

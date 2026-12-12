@@ -1751,7 +1751,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "المطالبة بمقاعد قيمة وجمع الألوان المطابقة للمكافآت الزوج.",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "اللاعب 1 · D، 3 ن\nاختر المقعد D المكون من ثلاث نقاط للتسجيل على الفور وبدء الزوج.",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "اللاعب 2 · C، 3 ن\nيأخذ الخصم ثلاث نقاط C. يختفي كل مقعد من الخيارات المشتركة.",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "اللاعب 1 · D، 3 ن\nخذ D الثاني. مطابقة المقعد الأول يكسب مكافأة الزوج وكذلك قيمة المقعد."
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "اللاعب 1 · D، 3 ن\nخذ D الثاني. مطابقة المقعد الأول يكسب مكافأة الزوج وكذلك قيمة المقعد.",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "اللاعب 2 · B، 1 ن\nستتحدد النتيجة بحسب قيم المقاعد ومكافآت الألوان المتطابقة. سيفوز اللاعب 1."
       },
       "client_strings": {
         "over_none": "انتهت المباراة.",
@@ -1789,7 +1790,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "Beanspruchen Sie wertvolle Sitze und sammeln Sie passende Farben für Paar Boni.",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "Spieler 1 · D, 3 Pkt.\nWählen Sie den Drei-Punkt-D-Sitz, um sofort zu punkten und ein Paar zu starten.",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "Spieler 2 · C, 3 Pkt.\nDer Gegner nimmt einen Dreipunkt C. Jeder Platz verschwindet aus den gemeinsamen Entscheidungen.",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Spieler 1 · D, 3 Pkt.\nNehmen Sie die zweite D. Passend zum ersten Sitz verdient den Paarbonus sowie den Sitzwert."
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Spieler 1 · D, 3 Pkt.\nNehmen Sie die zweite D. Passend zum ersten Sitz verdient den Paarbonus sowie den Sitzwert.",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "Spieler 2 · B, 1 Pkt.\nFür das Ergebnis zählt der Wert der Sitze mit Prämien für passende Farben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "over_none": "Die Partie ist beendet.",
@@ -1827,7 +1829,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "Reclamar asientos valiosos y recoger colores que coincidan para bonos de pareja.",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "Jugador 1 · D, 3 pt\nElija el asiento D de tres puntos para anotar inmediatamente y comenzar un par.",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "Jugador 2 · C, 3 pt\nEl oponente toma un C de tres puntos. Cada asiento tomado desaparece de las opciones compartidas.",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Jugador 1 · D, 3 pt\nTome la segunda D. Coincidiendo con el primer asiento gana el bono de pareja, así como el valor del asiento."
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Jugador 1 · D, 3 pt\nTome la segunda D. Coincidiendo con el primer asiento gana el bono de pareja, así como el valor del asiento.",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "Jugador 2 · B, 1 pt\nEl resultado dependerá de el valor de los asientos y los bonos por colores iguales. Ganará el jugador 1."
       },
       "client_strings": {
         "over_none": "La partida terminó.",
@@ -1865,7 +1868,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "Réclamez des sièges précieux et collectez des couleurs correspondantes pour les bonus de paire.",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "Joueur 1 · D, 3 pt\nChoisissez le siège en trois points D pour marquer immédiatement et commencer une paire.",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "Joueur 2 · C, 3 pt\nL'adversaire prend un C à trois points. Chaque siège pris disparaît des choix partagés.",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Joueur 1 · D, 3 pt\nPrenez le deuxième D. Le premier siège gagne le bonus de la paire ainsi que la valeur du siège."
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Joueur 1 · D, 3 pt\nPrenez le deuxième D. Le premier siège gagne le bonus de la paire ainsi que la valeur du siège.",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "Joueur 2 · B, 1 pt\nLe résultat dépendra de la valeur des sièges et les primes de couleurs assorties. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "over_none": "La partie est terminée.",
@@ -1903,7 +1907,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "मूल्यवान सीटों का दावा करें और जोड़े के बोनस के लिए फिट रंगों को इकट्ठा करें।",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "खिलाड़ी 1 · D, 3 अंक\nतुरंत स्कोर करने के लिए तीन-पॉइंट सीट D का चयन करें और एक जोड़ी शुरू करें।",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "खिलाड़ी 2 · C, 3 अंक\nप्रतिद्वंद्वी को तीन अंक सी मिलती है। प्रत्येक सीट साझा विकल्पों से गायब हो जाती है।",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "खिलाड़ी 1 · D, 3 अंक\nदूसरा डी ले लो। पहली सीट के साथ मिलकर, जोड़े का बोनस और सीट मूल्य भी कमाते हैं।"
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "खिलाड़ी 1 · D, 3 अंक\nदूसरा डी ले लो। पहली सीट के साथ मिलकर, जोड़े का बोनस और सीट मूल्य भी कमाते हैं।",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "खिलाड़ी 2 · B, 1 अंक\nनतीजा सीटों के मूल्य और मेल खाते रंगों के बोनस से तय होगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "over_none": "खेल समाप्त हो गया।",
@@ -1941,7 +1946,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "Reclamar lugares valiosos e coletar cores combinadas para bônus de par.",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "Jogador 1 · D, 3 pt\nEscolha o assento de três pontos D para marcar imediatamente e começar um par.",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "Jogador 2 · C, 3 pt\nO adversário toma um C de três pontos. Cada lugar tomado desaparece das escolhas compartilhadas.",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Jogador 1 · D, 3 pt\nTome o segundo D. A correspondência do primeiro lugar ganha o bônus do par, bem como o valor do banco."
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "Jogador 1 · D, 3 pt\nTome o segundo D. A correspondência do primeiro lugar ganha o bônus do par, bem como o valor do banco.",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "Jogador 2 · B, 1 pt\nO resultado dependerá de o valor dos assentos e os bônus de cores iguais. O jogador 1 vencerá."
       },
       "client_strings": {
         "over_none": "A partida terminou.",
@@ -1979,7 +1985,8 @@
         "Claim valuable seats and collect matching colors for pair bonuses.": "要求贵重的座位 收集配对颜色 以换取对夫妇奖金",
         "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.": "玩家 1 · D，3 分\n选择三点D的位子, 立即得分并开始对一对 。",
         "Player 2 · C, 3 pt\nThe opponent takes a three-point C. Each seat taken disappears from the shared choices.": "玩家 2 · C，3 分\n对手得三分C每一个席位都从共同的选择中消失。",
-        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "玩家 1 · D，3 分\n第二D号,拿第二D号与第一席相匹配,既能赚到配对奖金,又能赚到座次价值。"
+        "Player 1 · D, 3 pt\nTake the second D. Matching the first seat earns the pair bonus as well as the seat value.": "玩家 1 · D，3 分\n第二D号,拿第二D号与第一席相匹配,既能赚到配对奖金,又能赚到座次价值。",
+        "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win.": "玩家 2 · B，1 分\n胜负将取决于座位价值和同色奖励。 玩家1将获胜。"
       },
       "client_strings": {
         "over_none": "比赛已结束。",
@@ -2011,8 +2018,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Claim valuable seats and collect matching colors for pair bonuses.",
-        "move": null
+        "text": "Claim valuable seats and collect matching colors for pair bonuses."
       },
       {
         "text": "Player 1 · D, 3 pt\nChoose the three-point D seat to score immediately and start a pair.",
@@ -2031,6 +2037,32 @@
         "move": {
           "take": 3
         }
+      },
+      {
+        "move": {
+          "take": 6
+        }
+      },
+      {
+        "move": {
+          "take": 4
+        }
+      },
+      {
+        "move": {
+          "take": 1
+        }
+      },
+      {
+        "move": {
+          "take": 5
+        }
+      },
+      {
+        "move": {
+          "take": 7
+        },
+        "text": "Player 2 · B, 1 pt\nThe result will depend on seat values and bonuses for matching colors. Player 1 will win."
       }
     ]
   }

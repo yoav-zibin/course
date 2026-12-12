@@ -2836,7 +2836,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "أفرغ يدك عن طريق مطابقة رتبة أو رمز البطاقة العليا.",
         "Play the triangle two. The next card must now match either its triangle or its two.": "العب المثلث الثاني. يجب أن تتطابق البطاقة التالية الآن إما مثلثها أو مثلثين.",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "يحتفظ الخصم بالاثنين ولكن يغير الرمز إلى مربع. مباراة رتبة كافية.",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "لعب مربع واحد على مربع اثنين. بعد الرمز يعمل الآن على الرغم من تغيير رتبة."
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "لعب مربع واحد على مربع اثنين. بعد الرمز يعمل الآن على الرغم من تغيير رتبة.",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. يفوز أول من يلعب كل بطاقاته. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "cards_count": "{count} بطاقات",
@@ -2879,7 +2880,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "Leeren Sie Ihre Hand, indem Sie den Rang oder das Symbol der obersten Karte anpassen.",
         "Play the triangle two. The next card must now match either its triangle or its two.": "Spiel das Dreieck zwei. Die nächste Karte muss nun entweder mit ihrem Dreieck oder mit ihren beiden Karten übereinstimmen.",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "Der Gegner behält die beiden, ändert aber das Symbol auf ein Quadrat. Ein Rang-Match ist ausreichend.",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Spielen Sie das Quadrat eins auf dem Quadrat zwei. Nach dem Symbol funktioniert jetzt, obwohl der Rang ändert."
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Spielen Sie das Quadrat eins auf dem Quadrat zwei. Nach dem Symbol funktioniert jetzt, obwohl der Rang ändert.",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. Wer zuerst alle Karten gespielt hat, gewinnt. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "cards_count": "{count} Karten",
@@ -2922,7 +2924,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "Vacía tu mano haciendo coincidir el rango o símbolo de la carta superior.",
         "Play the triangle two. The next card must now match either its triangle or its two.": "La siguiente carta debe coincidir con su triángulo o con sus dos.",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "El oponente mantiene los dos, pero cambia el símbolo a un cuadrado. Un partido de rango es suficiente.",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jugar el cuadrado uno en el cuadrado dos. Siguiendo el símbolo ahora funciona a pesar de que el rango cambia."
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jugar el cuadrado uno en el cuadrado dos. Siguiendo el símbolo ahora funciona a pesar de que el rango cambia.",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. Gana el primero que juegue todas sus cartas. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -2965,7 +2968,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "Videz votre main en fonction du rang ou du symbole de la carte supérieure.",
         "Play the triangle two. The next card must now match either its triangle or its two.": "Jouez le triangle deux. La carte suivante doit maintenant correspondre soit à son triangle, soit à ses deux.",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "L'adversaire garde les deux, mais change le symbole en carré. Un match de rang est suffisant.",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jouer le carré sur le carré deux. Suivre le symbole fonctionne maintenant même si le rang change."
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jouer le carré sur le carré deux. Suivre le symbole fonctionne maintenant même si le rang change.",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. Le premier à jouer toutes ses cartes gagne. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "cards_count": "{count} cartes",
@@ -3008,7 +3012,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "शीर्ष कार्ड के अक्षर या प्रतीक से अपना हाथ खाली करें",
         "Play the triangle two. The next card must now match either its triangle or its two.": "त्रिभुज दो खेलें. अगला कार्ड अब इसका त्रिभुज या इसके दो कार्ड से मेल खाए.",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "विरोधी दो पर बना रहता है लेकिन चिन्ह को वर्ग में बदल देता है. एक मैच पर्याप्त है.",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "वर्ग 1 को एक वर्ग में खेलें. प्रतीक के बाद भी वह काम करता है हालांकि वर्ग परिवर्तनों को करता है."
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "वर्ग 1 को एक वर्ग में खेलें. प्रतीक के बाद भी वह काम करता है हालांकि वर्ग परिवर्तनों को करता है.",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. अपने सारे पत्ते सबसे पहले खेलने वाला जीतता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "cards_count": "{count} पत्ते",
@@ -3051,7 +3056,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "Esvazia a mão combinando com o ranking ou símbolo da carta superior.",
         "Play the triangle two. The next card must now match either its triangle or its two.": "Jogue o triângulo dois. A próxima carta deve agora corresponder ou ao seu triângulo ou ao seu dois.",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "O oponente mantém os dois, mas muda o símbolo para um quadrado. Uma luta de classificação é suficiente.",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jogue o quadrado no quadrado dois. Seguindo o símbolo agora funciona, mesmo que a classificação muda."
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jogue o quadrado no quadrado dois. Seguindo o símbolo agora funciona, mesmo que a classificação muda.",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. Ganha o primeiro a jogar todas as cartas. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3094,7 +3100,8 @@
         "Empty your hand by matching the rank or symbol of the top card.": "匹配顶级卡片的级别或符号, 将手空空 。",
         "Play the triangle two. The next card must now match either its triangle or its two.": "播放三角形 2。 下一张牌现在必须匹配三角形或两张。",
         "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "对手保留两个, 但将符号更改为方形。 级别匹配即可 。",
-        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "在 2 平方 中播放 方 。 符号后面的现在仍然有效, 尽管级别有变化 。"
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "在 2 平方 中播放 方 。 符号后面的现在仍然有效, 尽管级别有变化 。",
+        "●5. The first player to play all their cards wins. This move will give P2 the win.": "●5. 最先出完所有牌的玩家获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "cards_count": "{count} 张牌",
@@ -3132,22 +3139,138 @@
         "text": "Empty your hand by matching the rank or symbol of the top card."
       },
       {
-        "text": "Play the triangle two. The next card must now match either its triangle or its two.",
         "move": {
           "play": 3
-        }
+        },
+        "text": "Play the triangle two. The next card must now match either its triangle or its two."
       },
       {
-        "text": "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.",
+        "move": {
+          "play": 0
+        },
+        "text": "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient."
+      },
+      {
+        "move": {
+          "play": 0
+        },
+        "text": "Play the square one on the square two. Following the symbol now works even though the rank changes."
+      },
+      {
         "move": {
           "play": 0
         }
       },
       {
-        "text": "Play the square one on the square two. Following the symbol now works even though the rank changes.",
         "move": {
           "play": 0
         }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 4
+        }
+      },
+      {
+        "move": {
+          "play": 5
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        },
+        "text": "●5. The first player to play all their cards wins. This move will give P2 the win."
       }
     ]
   }

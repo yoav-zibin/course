@@ -4228,7 +4228,8 @@
         "The lowest card each round loses a life.": "La carta más baja de cada ronda pierde una vida.",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Jugador 2 · Cambiar con P3. Una tarjeta baja se arriesga a perder una vida. El intercambio pasa ese riesgo a un vecino, a menos que el vecino puede bloquear el intercambio con un rey. P2 cambió cartas con P3.",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Jugador 3 · Cambiar con P1. Un rey bloquea este intercambio. El jugador que quería una carta mejor debe mantener el ya mantenido. ¡Cucú! P1 mostró un Rey, así que P3. se queda su carta.",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Jugador 1 · Quedarme mi carta. Las cartas van del Rey, el más alto, al As, el más bajo, y los palos no importan."
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Jugador 1 · Quedarme mi carta. Las cartas van del Rey, el más alto, al As, el más bajo, y los palos no importan.",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "Cambiar la carta final. Comparar las manos le costará al último rival una vida. Jugador 1 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4276,7 +4277,8 @@
         "The lowest card each round loses a life.": "La carte la plus basse de chaque manche fait perdre une vie.",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Joueur 2 · Échanger avec P3. Une carte basse risque de perdre une vie. L'échange passe ce risque à un voisin, à moins que le voisin puisse bloquer l'échange avec un roi. P2 a échangé sa carte avec P3.",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Joueur 3 · Échanger avec P1. Un roi bloque cet échange. Le joueur qui voulait une meilleure carte doit garder celui déjà tenu. Coucou ! P1 a montré un Roi, donc P3. garde sa carte.",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Joueur 1 · Garder ma carte. Les cartes vont du Roi, la plus haute, à l'As, la plus basse, et les couleurs ne comptent pas."
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Joueur 1 · Garder ma carte. Les cartes vont du Roi, la plus haute, à l'As, la plus basse, et les couleurs ne comptent pas.",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "Échanger la carte finale. Comparer les mains coûtera la dernière rivale une vie. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4324,7 +4326,8 @@
         "The lowest card each round loses a life.": "Die niedrigste Karte jeder Runde kostet ein Leben.",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Spieler 2 · Mit P3 tauschen. Eine niedrige Karte riskiert, ein Leben zu verlieren. Tauschen geht dieses Risiko an einen Nachbarn, es sei denn, der Nachbar kann den Tausch mit einem König blockieren. P2 tauschte Karten mit P3.",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Spieler 3 · Mit P1 tauschen. Ein König blockiert diesen Tausch. Der Spieler, der eine bessere Karte wollte, muss die bereits gehaltene behalten. Kuckuck! P1 zeigte einen König, also. behält P3 seine Karte.",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Spieler 1 · Meine Karte behalten. Die Karten reichen vom König, dem höchsten, bis zum Ass, dem niedrigsten, und Farben spielen keine Rolle."
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Spieler 1 · Meine Karte behalten. Die Karten reichen vom König, dem höchsten, bis zum Ass, dem niedrigsten, und Farben spielen keine Rolle.",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "Tauschen Sie die letzte Karte. Vergleich der Hände kostet den letzten Rivalen ein Leben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4372,7 +4375,8 @@
         "The lowest card each round loses a life.": "A carta mais baixa de cada rodada perde uma vida.",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Jogador 2 · Trocar com P3. Um cartão baixo arrisca perder uma vida. Troca passa esse risco para um vizinho, a menos que o vizinho possa bloquear a troca com um rei. P2 trocou de carta com P3.",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Jogador 3 · Trocar com P1. Um rei bloqueia esta troca. O jogador que queria uma carta melhor deve manter a que já tinha. Cuco! P1 mostrou um Rei, então P3. fica com sua carta.",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Jogador 1 · Ficar com minha carta. As cartas vão do Rei, a mais alta, ao Ás, a mais baixa, e os naipes não importam."
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Jogador 1 · Ficar com minha carta. As cartas vão do Rei, a mais alta, ao Ás, a mais baixa, e os naipes não importam.",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "Troca o cartão final. Comparar as mãos vai custar a última rival uma vida. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4420,7 +4424,8 @@
         "The lowest card each round loses a life.": "意大利布谷鸟游戏的标准牌版本：每人一张牌、三条命——留牌或换牌，但国王会喊“布谷！”并阻止交换。每轮最小的牌失去一条命。",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "玩家 2 · 与 P3 交换. 低卡风险会失去生命。 换换将风险传给邻居, 除非邻居能阻止与国王的互换。 P2 与 P3 交换了牌。",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "玩家 3 · 与 P1 交换. 阻止了交换。 想要更好的牌的玩家必须保持已经的牌。 布谷！P1 亮出了国王，所以 P3. 保留自己的牌。",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "玩家 1 · 保留我的牌. 牌面从最大的国王到最小的尖，花色不影响。"
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "玩家 1 · 保留我的牌. 牌面从最大的国王到最小的尖，花色不影响。",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "交换最后一张牌。比较双手将花费最后对手的生命。 玩家一将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4468,7 +4473,8 @@
         "The lowest card each round loses a life.": "हर राउंड का सबसे छोटा पत्ता एक जीवन खोता है।",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "खिलाड़ी 2 · P3 से बदलो. एक कम कार्ड के जोखिम जीवन को खोने के जोखिम । P2 ने P3 से पत्ता बदला।",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "खिलाड़ी 3 · P1 से बदलो. एक राजा इस बदले में ब्लॉक. खिलाड़ी जो एक बेहतर कार्ड चाहता था पहले से ही आयोजित रखना चाहिए. कुकू! P1 ने राजा दिखाया, इसलिए P3. अपना पत्ता रखता है।",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "खिलाड़ी 1 · मेरा पत्ता रखो. पत्ते राजा, सबसे ऊँचे, से इक्का, सबसे नीचे, तक होते हैं, और रंग मायने नहीं रखते।"
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "खिलाड़ी 1 · मेरा पत्ता रखो. पत्ते राजा, सबसे ऊँचे, से इक्का, सबसे नीचे, तक होते हैं, और रंग मायने नहीं रखते।",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "अंतिम कार्ड को रिप किया जा रहा है. हाथों की तुलना करने पर पिछले विरोधी को जीवन मिलेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4516,7 +4522,8 @@
         "The lowest card each round loses a life.": "الورقة الأدنى في كل جولة تخسر روحًا.",
         "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "اللاعب 2 · التبديل مع P3. بطاقة منخفضة خطر فقدان الحياة. المبادلة يمر هذا الخطر إلى الجار، إلا إذا كان الجار يمكن منع المبادلة مع الملك. بدّل P2 الأوراق مع P3.",
         "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "اللاعب 3 · التبديل مع P1. الملك يمنع هذا التبادل. اللاعب الذي يريد بطاقة أفضل يجب أن يحتفظ بالبطاقة التي سبق أن احتفظ بها. وقواق! أظهر P1 ملكًا، لذا يحتفظ P3. بورقته.",
-        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "اللاعب 1 · الاحتفاظ بورقتي. تتراوح الأوراق من الملك، الأعلى، إلى الآس، الأدنى، والأشكال لا تهم."
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "اللاعب 1 · الاحتفاظ بورقتي. تتراوح الأوراق من الملك، الأعلى، إلى الآس، الأدنى، والأشكال لا تهم.",
+        "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win.": "مبادلة البطاقة النهائية. مقارنة اليدين سيكلف المنافس الأخير حياة. لاعب 1 سيفوز."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4643,22 +4650,123 @@
         "text": "The lowest card each round loses a life."
       },
       {
-        "text": "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.",
+        "move": {
+          "action": "swap"
+        },
+        "text": "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3."
+      },
+      {
+        "move": {
+          "action": "swap"
+        },
+        "text": "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card."
+      },
+      {
+        "move": {
+          "action": "keep"
+        },
+        "text": "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter."
+      },
+      {
         "move": {
           "action": "swap"
         }
       },
       {
-        "text": "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.",
         "move": {
           "action": "swap"
         }
       },
       {
-        "text": "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.",
         "move": {
           "action": "keep"
         }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "move": {
+          "action": "swap"
+        },
+        "text": "Swap the final card. Comparing the hands will cost the last rival a life. Player 1 will win."
       }
     ]
   }

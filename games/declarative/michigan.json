@@ -2820,7 +2820,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "كن أول من يفرغ يدك من خلال لعب الرتبة التالية من البدلة النشطة كلما كنت تحملها.",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "قيادة الآس من الأندية لبدء تسلسل النادي في أدنى مرتبة لها.",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "نفس اللاعب لديه أيضا اثنين من الأندية. حامل البطاقة التالية يتصرف ، حتى عندما يعني ذلك التحرك مرتين.",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "الخصم يمد ثلاثة من النوادي. اللعب يتبع تسلسل من خلال اليدين."
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "الخصم يمد ثلاثة من النوادي. اللعب يتبع تسلسل من خلال اليدين.",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "العب K من القلوب. أول لاعب يلعب كل أوراقه يفوز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -2866,7 +2867,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Seien Sie der Erste, um Ihre Hand zu leeren, indem Sie den nächsten Rang des aktiven Anzugs spielen, wenn Sie es halten.",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "Führen Sie das Ass der Vereine, um eine Clubsequenz auf dem niedrigsten Rang zu starten.",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "Der gleiche Spieler hat auch die Kreuze. Der Inhaber der nächsten Karte wirkt, auch wenn es bedeutet, zweimal zu bewegen.",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "Der Gegner liefert die drei Clubs. Spielen folgt der Sequenz durch die Hände."
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "Der Gegner liefert die drei Clubs. Spielen folgt der Sequenz durch die Hände.",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "K (Herz) spielen. Wer zuerst alle seine Karten spielt, gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -2912,7 +2914,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Sé el primero en vaciar tu mano jugando el siguiente rango del traje activo cuando lo sostengas.",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "Liderar el as de clubes para iniciar una secuencia de clubes en su rango más bajo.",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "El mismo jugador también tiene el dos de tréboles. El titular de la siguiente carta actúa, incluso cuando significa moverse dos veces.",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "El oponente suministra el tres de tréboles. Jugar sigue la secuencia a través de las manos."
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "El oponente suministra el tres de tréboles. Jugar sigue la secuencia a través de las manos.",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "Jugar K de corazones. Gana el primer jugador que juegue todas sus cartas. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -2958,7 +2961,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Soyez d'abord videz votre main en jouant le rang suivant de la combinaison active chaque fois que vous la tenez.",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "Dirigez l'as des clubs pour commencer une séquence de club à son rang le plus bas.",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "Le même joueur a également les deux de clubs. Le détenteur de la carte suivante agit, même quand il signifie se déplacer deux fois.",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "L'adversaire fournit les trois clubs. Play suit la séquence par les mains."
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "L'adversaire fournit les trois clubs. Play suit la séquence par les mains.",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "Jouer K de cœur. Le premier joueur à jouer toutes ses cartes gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -3004,7 +3008,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "पहले अपने हाथ खाली करने के लिए सक्रिय सूट की अगली कक्षा खेलने के द्वारा समय इसे पकड़े रहें.",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "एक क्लब अनुक्रम में एक क्लब का इक्का ले जाएँ",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "इसी खिलाड़ी के पास दो क्लब हैं. अगले कार्ड कार्य का प्रधान, जब तक उसका अर्थ दो बार बढ़ जाता है.",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "विरोधी तीन चिड़ी की वस्तुएं देता है, और हाथ से अनुक्रम तक खेले."
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "विरोधी तीन चिड़ी की वस्तुएं देता है, और हाथ से अनुक्रम तक खेले.",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "पान का K खेलें. जो खिलाड़ी सबसे पहले अपने सारे पत्ते खेलता है वह जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -3050,7 +3055,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Seja primeiro a esvaziar a mão jogando o próximo ranking do fato ativo sempre que o segurar.",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "Liderar o ás de clubes para iniciar uma sequência de clubes em seu nível mais baixo.",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "O mesmo jogador também tem o dois de paus. O titular da próxima carta atua, mesmo quando significa mover-se duas vezes.",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "O oponente fornece o três de paus. Jogar segue a sequência através das mãos."
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "O oponente fornece o três de paus. Jogar segue a sequência através das mãos.",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "Jogar K de copas. O primeiro jogador a jogar todas as suas cartas vence. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -3096,7 +3102,8 @@
         "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "首先,通过在您持有时 玩下一排活动西装来清空你的手。",
         "Lead the ace of clubs to start a club sequence at its lowest rank.": "领导俱乐部A 开始俱乐部的顺序 最低级别。",
         "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "同一玩家也拥有两个梅花。 下一个牌名牌的持有人, 即使这意味着移动两次 。",
-        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "对手提供梅花 3 。 播放会按顺序通过手。"
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "对手提供梅花 3 。 播放会按顺序通过手。",
+        "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win.": "打出 红桃K. 第一个打完所有牌的玩家获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -3289,22 +3296,258 @@
         "text": "Be first to empty your hand by playing the next rank of the active suit whenever you hold it."
       },
       {
-        "text": "Lead the ace of clubs to start a club sequence at its lowest rank.",
         "move": {
           "card": "AC"
-        }
+        },
+        "text": "Lead the ace of clubs to start a club sequence at its lowest rank."
       },
       {
-        "text": "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.",
         "move": {
           "card": "2C"
+        },
+        "text": "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice."
+      },
+      {
+        "move": {
+          "card": "3C"
+        },
+        "text": "The opponent supplies the three of clubs. Play follows the sequence through the hands."
+      },
+      {
+        "move": {
+          "card": "4C"
         }
       },
       {
-        "text": "The opponent supplies the three of clubs. Play follows the sequence through the hands.",
         "move": {
-          "card": "3C"
+          "card": "5C"
         }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "3D"
+        }
+      },
+      {
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "move": {
+          "card": "5D"
+        }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        },
+        "text": "Play K of hearts. The first player to play all their cards wins. This move will give P1 the win."
       }
     ]
   }

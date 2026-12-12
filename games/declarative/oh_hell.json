@@ -2467,7 +2467,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "قم بمحاولة ثلاث من الحيل السبع. عد الفائزين المحتملين في اليد بدلاً من مجرد الأمل في أخذ كل شيء.",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "اللاعب التالي يتوقع أيضا ثلاثة. هذه أهداف شخصية ، لذلك لا تلغي العروض المتطابقة بعضها البعض.",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "آخر لاعب يقدم عرضين. يريد الجدول الآن ثماني حيل في يد من سبعة تريك ، لذلك يجب أن تفوت محاولة واحدة على الأقل.",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "قيادة الآس من القلوب في محاولة لبنك خدعة مبكرة نحو ثلاثة. تتبع كم أكثر اليد لا تزال بحاجة."
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "العب 9♥. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2518,7 +2518,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Drei der sieben Tricks geben. Zählen Sie wahrscheinlich Gewinner in der Hand, anstatt einfach nur zu hoffen, alles zu nehmen.",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "Der nächste Spieler sagt auch drei voraus. Dies sind persönliche Ziele, so dass identische Gebote nicht gegenseitig absagen.",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "Der letzte Spieler bietet zwei. Der Tisch will jetzt acht Stiche in einem siebenteiligen Blatt, also muss mindestens ein Gebot fehlen.",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Führen Sie das Herz-Ass zu versuchen, einen frühen Trick in Richtung drei Bank. Halten Sie den Überblick, wie viele mehr die Hand noch braucht."
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "9♥ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2569,7 +2569,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Contar tres de los siete trucos. Contar los ganadores probables en la mano en lugar de simplemente esperar tomar todo.",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "El siguiente jugador también predice tres. Estos son objetivos personales, por lo que las ofertas idénticas no se cancelan entre sí.",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "El último jugador puja dos. La mesa ahora quiere ocho trucos en una mano de siete trucos, por lo que al menos una oferta debe fallar.",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Llevar el as de corazones para tratar de poner un truco temprano hacia tres. Realizar un seguimiento de cuántos más la mano todavía necesita."
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "Jugar 9♥. Esta carta cerrará la última baza y decidirá la puntuación. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2620,7 +2620,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Faites trois des sept tours. Comptez les gagnants probables dans la main plutôt que simplement en espérant tout prendre.",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "Le joueur suivant en prévoit également trois. Ce sont des cibles personnelles, donc les offres identiques ne s'annulent pas.",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "Le dernier joueur offre deux. La table veut maintenant huit tours dans une main de sept points, donc au moins une offre doit manquer.",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Conduisez l'as de cœur à essayer de faire une première assymétrie vers trois. Gardez une trace de combien de plus la main a encore besoin."
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "Jouer 9♥. Cette carte terminera le dernier pli et fixera les scores. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2671,7 +2671,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "सातों चाल में से तीन को.",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "अगला खिलाड़ी तीन का भी अनुमान लगाता है ।",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "अंतिम खिलाड़ी दो. तालिका अब आठ चाल चाहता है सात रंगात्मक हाथ में, तो कम से कम एक आदेश याद रखना चाहिए.",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "एक छोटी सी चाल को तीन की ओर एक प्रारंभ चाल करने की कोशिश करने के लिए हृदय के इक्का को ले जाएँ."
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "9♥ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2722,7 +2722,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Conte os vencedores prováveis na mão, em vez de simplesmente esperar levar tudo.",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "O próximo jogador também previu três. Estes são alvos pessoais, por isso as ofertas idênticas não cancelam um ao outro.",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "O último jogador oferece dois. A mesa agora quer oito truques em uma mão de sete truques, por isso pelo menos uma oferta deve falhar.",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Liderar o ás de corações para tentar banco um truque cedo para três. Mantenha o controle de quantos mais a mão ainda precisa."
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "Jogar 9♥. Esta carta encerrará a última vaza e definirá o placar. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2773,7 +2773,7 @@
         "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "赌上七招中的三招 算上手上的赢家 而不是光想夺回一切",
         "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "下一个玩家还预测了三个。这是个人目标, 所以相同的标书不会互相取消 。",
         "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "最后一个出价是2。现在的桌子要用7把手玩八把戏,所以至少要错过一个。",
-        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "领导红心 A 尝试将早期的把戏向三键输入。 跟踪仍然需要多少手。"
+        "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw.": "打出 9♥. 打出这张牌便结束最后一墩，结算分数。 对局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2933,28 +2933,128 @@
         "text": "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer."
       },
       {
-        "text": "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.",
         "move": {
           "bid": 3
-        }
+        },
+        "text": "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything."
       },
       {
-        "text": "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.",
         "move": {
           "bid": 3
-        }
+        },
+        "text": "The next player also predicts three. These are personal targets, so identical bids do not cancel each other."
       },
       {
-        "text": "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.",
         "move": {
           "bid": 2
-        }
+        },
+        "text": "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss."
       },
       {
-        "text": "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.",
         "move": {
           "card": 38
         }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        },
+        "text": "Play 9♥. This card will complete the final trick and settle the scores. The game will end in a draw."
       }
     ]
   }

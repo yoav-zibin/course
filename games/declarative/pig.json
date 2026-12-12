@@ -773,7 +773,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "Los dos primeros comienzan el total de turnos en dos. El banco del jugador todavía está vacío.",
         "Roll another two. Four points are now at risk if the next die shows one.": "Cuatro puntos están en riesgo si el siguiente dado muestra uno.",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "El siguiente jugador comienza desde cero para su propio turno.",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "El siguiente rollo añade dos al total de turnos del nuevo jugador. No puede tocar los cuatro puntos ya bancarios."
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "Plantarse. Guardar los puntos los asegurará para el resultado final. Esta jugada dará la victoria a P1. Marcador final: 36 – 10."
       },
       "client_strings": {
         "title": "Pig (30 puntos)",
@@ -799,7 +799,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "Les deux premiers commencent le tour à deux. La banque du joueur est toujours vide.",
         "Roll another two. Four points are now at risk if the next die shows one.": "Quatre points sont maintenant en danger si la prochaine mort en montre un.",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "Tenez-vous prêt à déplacer les quatre points dans la banque. Le joueur suivant commence à zéro pour son propre tour.",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "Le prochain rouleau ajoute deux points au total du tour du nouveau joueur. Il ne peut pas toucher les quatre points déjà encaissés."
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "Garder. Encaisser ces points les ajoutera définitivement au score final. Ce coup donnera la victoire à P1. Score final : 36 – 10."
       },
       "client_strings": {
         "title": "Pig (30 points)",
@@ -825,7 +825,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "Die ersten beiden beginnen mit dem Spielzug auf zwei. Die Spielerbank ist noch leer.",
         "Roll another two. Four points are now at risk if the next die shows one.": "Vier Punkte sind jetzt gefährdet, wenn der nächste Würfel einen zeigt.",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "Halten Sie an, um alle vier Punkte in die Bank zu bewegen. Der nächste Spieler beginnt von Null für ihren eigenen Zug.",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "Die nächste Rolle fügt zwei der neuen Spieler an der Reihe insgesamt. Es kann nicht berühren die vier Punkte bereits Bank."
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "Sichern. Durch Sichern gehen diese Punkte in die Endwertung ein. Mit diesem Zug gewinnt P1. Endstand: 36 – 10."
       },
       "client_strings": {
         "title": "Pig (30 Punkte)",
@@ -851,7 +851,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "Os dois primeiros começam a viragem total em dois. O banco do jogador ainda está vazio.",
         "Roll another two. Four points are now at risk if the next die shows one.": "Mais dois, quatro pontos estão em risco se o próximo morrer mostrar um.",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "Manter para mover os quatro pontos para o banco. O próximo jogador começa a partir de zero para a sua própria vez.",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "O próximo rolo adiciona dois para o turno total do novo jogador. Não pode tocar os quatro pontos já balançados."
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "Guardar. Guardar esses pontos os incluirá no placar final. Esta jogada dará a vitória a P1. Placar final: 36 – 10."
       },
       "client_strings": {
         "title": "Pig (30 pontos)",
@@ -877,7 +877,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "头两个是转转数的第二个。 玩家的银行仍然空着 。",
         "Roll another two. Four points are now at risk if the next die shows one.": "再来两下 如果下次死亡显示是4点 现在有危险",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "将所有四个点都移动到银行。 下一个玩家从零开始, 由自己来转 。",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "下一卷在新玩家转转总和中增加两个。 它无法触动已经存入的四点 。"
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "保留. 选择收下，将把这些分数计入最终成绩。 这一步将让 P1 获胜。 最终比分为 36 – 10。"
       },
       "client_strings": {
         "title": "掷骰子（30分）",
@@ -903,7 +903,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "पहले दो में से पहले के कुल पलट शुरू होता है. खिलाड़ी के बैंक अभी भी खाली है.",
         "Roll another two. Four points are now at risk if the next die shows one.": "दूसरे दो को रोल. चार बिन्दु अभी ख़तरे में हैं यदि अगले मर जाते हैं.",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "बैंक में सभी चार बिन्दुओं को खिसकाने के लिए होल्ड करें. अगला खिलाड़ी शून्य से अपनी बारी के लिए शून्य से शुरू होता है.",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "अगला रोल नए खिलाड़ी की बारी कुल में दो बार जोड़ता है. यह चार बिन्दुओं को पहले से ही बैंक किया जा सकता है."
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "बचाएँ. अंक जमा करने से वे अंतिम स्कोर में जुड़ जाएँगे। इस चाल से P1 जीतेंगे। अंतिम स्कोर 36 – 10 होगा।"
       },
       "client_strings": {
         "title": "पिग (30 अंक)",
@@ -929,7 +929,7 @@
         "The first two starts the turn total at two. The player's bank is still empty.": "يبدأ أول اثنين من مجموع بدوره في اثنين. بنك اللاعب لا يزال فارغا.",
         "Roll another two. Four points are now at risk if the next die shows one.": "أربع نقاط الآن في خطر إذا أظهر الموت التالي واحدة",
         "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "عقد لنقل جميع النقاط الأربع في البنك. يبدأ اللاعب التالي من الصفر لدوره الخاص.",
-        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "يضيف اللفة التالية نقطتين إلى إجمالي دوران اللاعب الجديد. لا يمكن أن تلمس النقاط الأربع التي تم إيداعها بالفعل."
+        "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10.": "احتفظ. بتثبيت هذه النقاط ستُحتسب في النتيجة النهائية. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 36 – 10."
       },
       "client_strings": {
         "title": "بيغ (٣٠ نقطة)",
@@ -951,28 +951,168 @@
         "text": "Roll to build a turn total. Hold to move those points into your score before a one wipes them out."
       },
       {
-        "text": "The first two starts the turn total at two. The player's bank is still empty.",
+        "move": {
+          "action": "roll"
+        },
+        "text": "The first two starts the turn total at two. The player's bank is still empty."
+      },
+      {
+        "move": {
+          "action": "roll"
+        },
+        "text": "Roll another two. Four points are now at risk if the next die shows one."
+      },
+      {
+        "move": {
+          "action": "hold"
+        },
+        "text": "Hold to move all four points into the bank. The next player starts from zero for their own turn."
+      },
+      {
         "move": {
           "action": "roll"
         }
       },
       {
-        "text": "Roll another two. Four points are now at risk if the next die shows one.",
-        "move": {
-          "action": "roll"
-        }
-      },
-      {
-        "text": "Hold to move all four points into the bank. The next player starts from zero for their own turn.",
         "move": {
           "action": "hold"
         }
       },
       {
-        "text": "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.",
         "move": {
           "action": "roll"
         }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "move": {
+          "action": "hold"
+        },
+        "text": "Hold. Banking will lock these points into the final score. This move will give P1 the win. Final score: 36 – 10."
       }
     ]
   }

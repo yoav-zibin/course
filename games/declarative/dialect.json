@@ -2664,7 +2664,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "اللاعب 1 · ★3. اختر بطاقة كلمة كاقتراح للغة المشتركة. تعتمد قيمتها على تصويت المجموعة.",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "اللاعب 2 · ●4. أرسل كلمة أخرى ممكنة. سوف تتنافس المقترحات عندما يصوت الجميع.",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "اللاعب 3 · ◆3. تمنح البطاقة الأكثر أصواتًا صاحبها نقطة (ويسجل كل أصحاب البطاقات المتعادلة).",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "اللاعب 1 · A: ●4. تمنح البطاقة الأكثر أصواتًا صاحبها نقطة (ويسجل كل أصحاب البطاقات المتعادلة)."
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "التصويت النهائي. المجموعان الرئيسيان سينهيان المستوى على صوتين لكل منهما. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "hand_title": "بطاقات كلماتك",
@@ -2707,7 +2707,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Spieler 1 · ★3. Wählen Sie eine Wortkarte als Vorschlag für die gemeinsame Sprache. Ihr Wert hängt von der Abstimmung der Gruppe ab.",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Spieler 2 · ●4. Die Vorschläge werden konkurrieren, wenn alle abstimmen.",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Spieler 3 · ◆3. Die Karte mit den meisten Stimmen bringt ihrem Besitzer 1 Punkt (alle Gleichplatzierten punkten).",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Spieler 1 · A: ●4. Die Karte mit den meisten Stimmen bringt ihrem Besitzer 1 Punkt (alle Gleichplatzierten punkten)."
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "Die beiden führenden Gesamtsummen werden jeweils auf zwei Stimmen zu Ende gehen. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "hand_title": "Deine Wortkarten",
@@ -2750,7 +2750,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Jugador 1 · ★3. Elija una tarjeta de palabra como propuesta para el idioma compartido. Su valor depende del voto del grupo.",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Jugador 2 · ●4. Presenta otra palabra posible: las propuestas competirán cuando todos voten.",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jugador 3 · ◆3. La carta con más votos da 1 punto a su dueño (puntúan todos los empatados).",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jugador 1 · A: ●4. La carta con más votos da 1 punto a su dueño (puntúan todos los empatados)."
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "Los dos totales principales terminarán a nivel de dos votos cada uno. El juego terminará en empate."
       },
       "client_strings": {
         "hand_title": "Tus cartas de palabra",
@@ -2793,7 +2793,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Joueur 1 · ★3. Choisissez une carte de mots comme proposition pour la langue partagée. Sa valeur dépend du vote du groupe.",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Joueur 2 · ●4. Soumettre un autre mot possible. Les propositions seront en compétition lorsque tout le monde votera.",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Joueur 3 · ◆3. La carte la plus votée rapporte 1 point à son propriétaire (tous les ex æquo marquent).",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Joueur 1 · A: ●4. La carte la plus votée rapporte 1 point à son propriétaire (tous les ex æquo marquent)."
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "Les deux premiers totaliseront chacun deux votes. Le match se terminera par un tirage au sort."
       },
       "client_strings": {
         "hand_title": "Vos cartes mot",
@@ -2836,7 +2836,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "खिलाड़ी 1 · ★3. साझा भाषा के लिए एक शब्द कार्ड चुनें ।",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "खिलाड़ी 2 · ●4. एक और संभव शब्द प्रस्तुत करें ।",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "खिलाड़ी 3 · ◆3. सबसे ज़्यादा वोट वाला पत्ता अपने मालिक को 1 अंक देता है (बराबर वाले सभी मालिक अंक पाते हैं)।",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "खिलाड़ी 1 · A: ●4. सबसे ज़्यादा वोट वाला पत्ता अपने मालिक को 1 अंक देता है (बराबर वाले सभी मालिक अंक पाते हैं)।"
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "अंतिम वोट दें. दो लेसयों का स्तर दो वोट्स में खत्म हो जाएगा हर एक मत के लिये खेल खत्म हो जाएगा."
       },
       "client_strings": {
         "hand_title": "आपके शब्द-पत्ते",
@@ -2879,7 +2879,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Jogador 1 · ★3. Escolha um cartão de palavra como uma proposta para a língua compartilhada. Seu valor depende do voto do grupo.",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Jogador 2 · ●4. Apresentar mais uma palavra possível. As propostas vão competir quando todos votarem.",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jogador 3 · ◆3. A carta mais votada dá 1 ponto ao dono (todos os empatados pontuam).",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jogador 1 · A: ●4. A carta mais votada dá 1 ponto ao dono (todos os empatados pontuam)."
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "Os dois totais principais vão terminar o nível em dois votos cada. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "hand_title": "As suas cartas de palavra",
@@ -2922,7 +2922,7 @@
         "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "玩家 1 · ★3. 选择一个字卡作为共享语言的推荐。 其价值取决于该组的投票。",
         "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "玩家 2 · ●4. 提议在每个人投票时都会竞争。",
         "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "玩家 3 · ◆3. 得票最多的牌为其主人得1分（并列的主人都得分）。",
-        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "玩家 1 · A: ●4. 得票最多的牌为其主人得1分（并列的主人都得分）。"
+        "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw.": "投最后一票。 两大总和将分别以两票完成水平。 游戏将以平局结束 。"
       },
       "client_strings": {
         "hand_title": "你的词语牌",
@@ -2959,28 +2959,98 @@
         "text": "After 3 rounds the highest score wins; ties share the win."
       },
       {
-        "text": "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.",
         "move": {
           "play": 0
-        }
+        },
+        "text": "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote."
       },
       {
-        "text": "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.",
         "move": {
           "play": 0
-        }
+        },
+        "text": "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes."
       },
       {
-        "text": "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).",
         "move": {
           "play": 0
-        }
+        },
+        "text": "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores)."
       },
       {
-        "text": "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).",
         "move": {
           "vote": 1
         }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "vote": 1
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 1
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "vote": 2
+        }
+      },
+      {
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "move": {
+          "vote": 1
+        },
+        "text": "Cast the final vote. The two leading totals will finish level on two votes each. The game will end in a draw."
       }
     ]
   }

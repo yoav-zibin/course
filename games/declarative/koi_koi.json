@@ -2470,7 +2470,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "طابق الأشهر لالتقاط الأوراق، وكوّن ياكو، ثم قرر: توقف أو كوي-كوي.",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "اللاعب 1 · العب أغسطس، عادية وطابق 1 بطاقات من الطاولة. العب بطاقة أغسطس لتتناسب مع شهرها على الطاولة. مطابقة الشهر هي الطريقة التي تدخل بها البطاقة مجموعتك التي تم التقاطها. لعب P1 بطاقة أغسطس وجمع 2.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "اللاعب 2 · العب فبراير، حيوان وطابق 1 بطاقات من الطاولة. بطاقة فبراير لديها أيضا مباراة. قارن أنواع البطاقات التي تم جمعها ، لأن مجموعات التسجيل تعتمد عليها. لعب P2 بطاقة فبراير وجمع 4.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "اللاعب 1 · العب يناير، شريط وطابق 1 بطاقات من الطاولة. تكوّن الأوراق الملتقطة مجموعات ياكو: ثلاث أوراق لامعة 5 (أربع 7 أو 8، خمس 10)، والخنزير والغزال والفراشات معاً 5، وثلاثة أشرطة شعر أو ثلاثة زرقاء 5، وأي خمسة أشرطة أو خمسة حيوانات 5، وعشر أوراق عادية 1، وكأس الساكي مع ستارة الكرز أو القمر 5 لكلٍّ؛ والأوراق الزائدة تضيف 1 لكل منها."
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "اللاعب 1 · العب يناير، شريط وطابق 1 بطاقات من الطاولة. تكوّن الأوراق الملتقطة مجموعات ياكو: ثلاث أوراق لامعة 5 (أربع 7 أو 8، خمس 10)، والخنزير والغزال والفراشات معاً 5، وثلاثة أشرطة شعر أو ثلاثة زرقاء 5، وأي خمسة أشرطة أو خمسة حيوانات 5، وعشر أوراق عادية 1، وكأس الساكي مع ستارة الكرز أو القمر 5 لكلٍّ؛ والأوراق الزائدة تضيف 1 لكل منها.",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "توقف بدلاً من الضغط على. سوف المصرفية المجموعات المكتملة تأمين خمس نقاط ضد لا شيء. لاعب 1 سيفوز."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -2515,7 +2516,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Lege gleiche Monate an, bilde ein Yaku und entscheide: Stopp oder Koi-koi.",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "Spieler 1 · Aug, Einfache Karte spielen und 1 Tischkarten zuordnen. Spielen Sie die August-Karte, um ihren Monat auf dem Tisch. Passend zu einem Monat ist, wie eine Karte Ihre gefangene Sammlung eintritt. P1 spielte Aug · nahm 2.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "Spieler 2 · Feb, Tierkarte spielen und 1 Tischkarten zuordnen. Die Februar-Karte hat auch ein Spiel. Vergleichen Sie die Arten von Karten gesammelt, weil die Scoring-Kombinationen von ihnen abhängen. P2 spielte Feb · nahm 4.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Spieler 1 · Jan, Bandkarte spielen und 1 Tischkarten zuordnen. Genommene Karten bilden Yaku: drei helle Karten 5 (vier 7 oder 8, fünf 10), Eber, Hirsch und Schmetterlinge zusammen 5, drei Gedicht- oder drei blaue Bänder 5, fünf Bänder oder fünf Tiere 5, zehn einfache Karten 1, und die Sake-Schale mit dem Kirschvorhang oder dem Mond je 5; Zusatzkarten zählen je 1."
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Spieler 1 · Jan, Bandkarte spielen und 1 Tischkarten zuordnen. Genommene Karten bilden Yaku: drei helle Karten 5 (vier 7 oder 8, fünf 10), Eber, Hirsch und Schmetterlinge zusammen 5, drei Gedicht- oder drei blaue Bänder 5, fünf Bänder oder fünf Tiere 5, zehn einfache Karten 1, und die Sake-Schale mit dem Kirschvorhang oder dem Mond je 5; Zusatzkarten zählen je 1.",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "Stoppen Sie, anstatt zu drücken. Bankieren die abgeschlossenen Sätze wird fünf Punkte gegen keine sichern. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -2560,7 +2562,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Empareja meses para capturar cartas, forma un yaku y decide: parar o koi-koi.",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "Jugador 1 · Juega ago, Simple y empareja 1 cartas de la mesa. Juega la carta de agosto para que coincida con su mes en la mesa. Coincidir con un mes es cómo una carta entra en su colección capturada. P1 jugó ago · capturó 2.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "Jugador 2 · Juega feb, Animal y empareja 1 cartas de la mesa. La tarjeta de febrero también tiene una coincidencia. Compare los tipos de cartas recogidas, porque las combinaciones de puntuación dependen de ellos. P2 jugó feb · capturó 4.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Jugador 1 · Juega ene, Cinta y empareja 1 cartas de la mesa. Las cartas capturadas forman yaku: tres cartas brillantes 5 (cuatro 7 u 8, cinco 10), el jabalí, el ciervo y las mariposas juntos 5, tres cintas de poesía o tres azules 5, cinco cintas o cinco animales 5, diez cartas simples 1, y la copa de sake con la cortina de cerezo o la luna 5 cada uno; las cartas extra suman 1 cada una."
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Jugador 1 · Juega ene, Cinta y empareja 1 cartas de la mesa. Las cartas capturadas forman yaku: tres cartas brillantes 5 (cuatro 7 u 8, cinco 10), el jabalí, el ciervo y las mariposas juntos 5, tres cintas de poesía o tres azules 5, cinco cintas o cinco animales 5, diez cartas simples 1, y la copa de sake con la cortina de cerezo o la luna 5 cada uno; las cartas extra suman 1 cada una.",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "Parar en lugar de presionar. Banca los conjuntos completados se asegurará cinco puntos contra ninguno. Jugador 1 ganará."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -2605,7 +2608,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Appariez les mois pour capturer, formez un yaku, puis choisissez : stop ou koi-koi.",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "Joueur 1 · Jouer août, Simple et associer 1 cartes de la table. Jouer la carte d'août pour correspondre à son mois sur la table. Le match d'un mois est comment une carte entre dans votre collection capturée. P1 a joué août · 2 prises.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "Joueur 2 · Jouer févr., Animal et associer 1 cartes de la table. La carte de février a également un match. Comparez les types de cartes recueillies, parce que les combinaisons de notation dépendent d'eux. P2 a joué févr. · 4 prises.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Joueur 1 · Jouer janv., Ruban et associer 1 cartes de la table. Les cartes capturées forment des yaku : trois cartes lumineuses 5 (quatre 7 ou 8, cinq 10), le sanglier, le cerf et les papillons ensemble 5, trois rubans poésie ou trois bleus 5, cinq rubans ou cinq animaux 5, dix cartes simples 1, et la coupe de saké avec le rideau de cerisier ou la lune 5 chacun ; les cartes en plus ajoutent 1."
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Joueur 1 · Jouer janv., Ruban et associer 1 cartes de la table. Les cartes capturées forment des yaku : trois cartes lumineuses 5 (quatre 7 ou 8, cinq 10), le sanglier, le cerf et les papillons ensemble 5, trois rubans poésie ou trois bleus 5, cinq rubans ou cinq animaux 5, dix cartes simples 1, et la coupe de saké avec le rideau de cerisier ou la lune 5 chacun ; les cartes en plus ajoutent 1.",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "Arrêtez au lieu de mettre en place. La banque les ensembles complétés va sécuriser cinq points contre aucun. Le joueur 1 va gagner."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -2650,7 +2654,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "महीने मिलाकर पत्ते जीतें, याकु बनाएँ, फिर तय करें: रुकें या कोई-कोई।",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "खिलाड़ी 1 · अग, सादा खेलें और मेज़ के 1 पत्ते मिलाएँ. अगस्त में अपने महीने के जोड़ के लिये अगस्त कार्ड खेले. एक महीने में एक कार्ड आपके कैप्चर संग्रह में कैसे प्रवेश करता है. P1 ने अग खेला · 2 पत्ते लिए.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "खिलाड़ी 2 · फ़र, जानवर खेलें और मेज़ के 1 पत्ते मिलाएँ. जैसे - जैसे आप एक - दूसरे को देखते हैं, आप अपने साथी को अपने साथ जोड़ सकते हैं । P2 ने फ़र खेला · 4 पत्ते लिए.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "खिलाड़ी 1 · जन, फ़ीता खेलें और मेज़ के 1 पत्ते मिलाएँ. जीते पत्ते याकु बनाते हैं: तीन चमकीले पत्ते 5 (चार 7 या 8, पाँच 10), सूअर, हिरण और तितलियाँ एक साथ 5, तीन कविता या तीन नीले फीते 5, कोई भी पाँच फीते या पाँच जानवर 5, दस सादे पत्ते 1, और साके प्याला चेरी पर्दे या चाँद के साथ 5-5; अतिरिक्त पत्ते 1-1 जोड़ते हैं।"
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "खिलाड़ी 1 · जन, फ़ीता खेलें और मेज़ के 1 पत्ते मिलाएँ. जीते पत्ते याकु बनाते हैं: तीन चमकीले पत्ते 5 (चार 7 या 8, पाँच 10), सूअर, हिरण और तितलियाँ एक साथ 5, तीन कविता या तीन नीले फीते 5, कोई भी पाँच फीते या पाँच जानवर 5, दस सादे पत्ते 1, और साके प्याला चेरी पर्दे या चाँद के साथ 5-5; अतिरिक्त पत्ते 1-1 जोड़ते हैं।",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "चालू करने के बजाय बन्द. पूर्ण सेट को हटाने से पांच बिन्दु सुरक्षित होंगे किसी के विरुद्ध. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -2695,7 +2700,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Combine meses para capturar cartas, forme um yaku e decida: parar ou koi-koi.",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "Jogador 1 · Jogar ago, Simples e emparelhar 1 cartas da mesa. Jogue a carta de agosto para combinar com o seu mês na mesa. Combinar um mês é como uma carta entra na sua coleção capturada. P1 jogou ago · capturou 2.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "Jogador 2 · Jogar fev, Animal e emparelhar 1 cartas da mesa. O cartão de fevereiro também tem uma correspondência. Compare os tipos de cartões coletados, porque combinações de pontuação dependem deles. P2 jogou fev · capturou 4.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Jogador 1 · Jogar jan, Fita e emparelhar 1 cartas da mesa. As cartas capturadas formam yaku: três cartas brilhantes 5 (quatro 7 ou 8, cinco 10), o javali, o veado e as borboletas juntos 5, três fitas de poesia ou três azuis 5, cinco fitas ou cinco animais 5, dez cartas simples 1, e a taça de saquê com a cortina de cerejeira ou a lua 5 cada; cartas extras valem 1 cada."
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "Jogador 1 · Jogar jan, Fita e emparelhar 1 cartas da mesa. As cartas capturadas formam yaku: três cartas brilhantes 5 (quatro 7 ou 8, cinco 10), o javali, o veado e as borboletas juntos 5, três fitas de poesia ou três azuis 5, cinco fitas ou cinco animais 5, dez cartas simples 1, e a taça de saquê com a cortina de cerejeira ou a lua 5 cada; cartas extras valem 1 cada.",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "Parar em vez de pressionar. Banco os conjuntos completados irá garantir cinco pontos contra nenhum. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -2740,7 +2746,8 @@
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "配对同月牌来捕获，组成役牌后决定：停牌还是 koi-koi。",
         "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.": "玩家 1 · 打出8月，皮牌，配对桌上的 1 张牌. 播放 August 牌以匹配桌上月份的牌。 匹配一个月的牌就是一张卡如何进入你抓获的收藏。 P1打出8月，收取 2 张牌.",
         "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.": "玩家 2 · 打出2月，种牌，配对桌上的 1 张牌. 2月卡也有一个匹配。 比较所收集的卡, 因为评分组合取决于它们 。 P2打出2月，收取 4 张牌.",
-        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "玩家 1 · 打出1月，短册，配对桌上的 1 张牌. 捕获的牌组成役牌：三张光牌 5 分（四张 7 或 8 分，五张 10 分），猪、鹿、蝶齐全 5 分，三张短册诗句或三张青短 5 分，任意五张短册或五张种牌 5 分，十张素牌 1 分，酒杯配樱帘或月亮各 5 分；超出组合的牌每张加 1 分。"
+        "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.": "玩家 1 · 打出1月，短册，配对桌上的 1 张牌. 捕获的牌组成役牌：三张光牌 5 分（四张 7 或 8 分，五张 10 分），猪、鹿、蝶齐全 5 分，三张短册诗句或三张青短 5 分，任意五张短册或五张种牌 5 分，十张素牌 1 分，酒杯配樱帘或月亮各 5 分；超出组合的牌每张加 1 分。",
+        "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win.": "银行业完成后, 5点的赌注将无一胜负。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -2892,22 +2899,88 @@
         "text": "Match months to capture cards, build a yaku, then decide: stop or koi-koi."
       },
       {
-        "text": "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2.",
         "move": {
           "card": 31
-        }
+        },
+        "text": "Player 1 · Play Aug, Plain and match 1 table cards. Play the August card to match its month on the table. Matching a month is how a card enters your captured collection. P1 played Aug · captured 2."
       },
       {
-        "text": "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4.",
         "move": {
           "card": 4
+        },
+        "text": "Player 2 · Play Feb, Animal and match 1 table cards. The February card also has a match. Compare the kinds of cards collected, because scoring combinations depend on them. P2 played Feb · captured 4."
+      },
+      {
+        "move": {
+          "card": 1
+        },
+        "text": "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each."
+      },
+      {
+        "move": {
+          "card": 47
         }
       },
       {
-        "text": "Player 1 · Play Jan, Ribbon and match 1 table cards. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each.",
         "move": {
-          "card": 1
+          "card": 43
         }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "stop": true
+        },
+        "text": "Stop instead of pressing on. Banking the completed sets will secure five points against none. Player 1 will win."
       }
     ]
   }

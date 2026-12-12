@@ -917,7 +917,10 @@
         "Disable both opposing hands to win.": "Ganas al anular ambas manos rivales.",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "Jugador 1 · Seleccionar mano Izquierda · 1 → Atacar Derecha: de 1 a 2. Pulsa la mano opuesta para añadir un dedo a su total. El objetivo es empujar las manos enemigas a cinco o más.",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "Jugador 2 · Seleccionar mano Izquierda · 1 → Atacar Derecha: de 1 a 2. El oponente puede ahora usar una mano más fuerte para atacar de nuevo. Un ataque puede por lo tanto ayudar al rival antes de que deshabilite una mano.",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Jugador 1 · Seleccionar mano Izquierda · 1 → Atacar Derecha: de 2 a 3. Puedes repartir los dedos entre dos manos activas sin cambiar el total."
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Jugador 1 · Seleccionar mano Izquierda · 1 → Atacar Derecha: de 2 a 3. Puedes repartir los dedos entre dos manos activas sin cambiar el total.",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "Ataca la mano derecha con tres dedos y con su cuenta hasta cinco le sacará la mano.",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "Toca con la mano restante de un dedo. La mano derecha del oponente se elevará de tres a cuatro, un dedo corto de salir.",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "Toque la mano contraria. Saldrá, dejando al oponente sin mano viva para otro ataque. Jugador 2 ganará."
       },
       "client_strings": {
         "title": "Palillos",
@@ -955,7 +958,10 @@
         "Disable both opposing hands to win.": "Éliminez les deux mains adverses pour gagner.",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "Joueur 1 · Sélectionner la main Gauche · 1 → Attaquer Droite : de 1 à 2. Appuyez sur la main adverse pour ajouter un doigt à son total. L'objectif est de pousser les mains ennemies à cinq ou plus.",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "Joueur 2 · Sélectionner la main Gauche · 1 → Attaquer Droite : de 1 à 2. L'adversaire peut maintenant utiliser une main plus forte pour attaquer en arrière. Une attaque peut donc aider le rival avant qu'il ne désactive une main.",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Joueur 1 · Sélectionner la main Gauche · 1 → Attaquer Droite : de 2 à 3. Vous pouvez répartir les doigts entre deux mains actives sans changer leur total."
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Joueur 1 · Sélectionner la main Gauche · 1 → Attaquer Droite : de 2 à 3. Vous pouvez répartir les doigts entre deux mains actives sans changer leur total.",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "Attaquez la main droite adverse avec trois doigts. Porter son compte à cinq va frapper cette main.",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "Tapez avec la main d'un doigt restant. La main droite de l'adversaire passera de trois à quatre, un doigt à peine sorti.",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "Appuyez sur la main adverse. Il sortira, laissant l'adversaire sans main en direct pour une autre attaque. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Baguettes",
@@ -993,7 +999,10 @@
         "Disable both opposing hands to win.": "Schalte beide gegnerischen Hände aus.",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "Spieler 1 · Links auswählen · 1 → Rechts angreifen: von 1 auf 2. Tippen Sie auf die gegnerische Hand, um einen Finger zu seiner Gesamtsumme hinzuzufügen. Ziel ist es, feindliche Hände auf fünf oder mehr zu drücken.",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "Spieler 2 · Links auswählen · 1 → Rechts angreifen: von 1 auf 2. Der Gegner kann nun eine stärkere Hand verwenden, um zurück anzugreifen. Ein Angriff kann daher dem Rivalen helfen, bevor er eine Hand deaktiviert.",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Spieler 1 · Links auswählen · 1 → Rechts angreifen: von 2 auf 3. Du kannst Finger zwischen zwei aktiven Händen umverteilen, ohne die Summe zu ändern."
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Spieler 1 · Links auswählen · 1 → Rechts angreifen: von 2 auf 3. Du kannst Finger zwischen zwei aktiven Händen umverteilen, ohne die Summe zu ändern.",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "Greifen Sie die gegnerische rechte Hand mit drei Fingern an. Mit der Zählung auf fünf wird diese Hand ausschlagen.",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "Tippen Sie mit der restlichen Einfingerhand. Die rechte Hand des Gegners wird von drei auf vier steigen, ein Finger kurz vor dem Herausgehen.",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "Tippen Sie auf die gegnerische Hand. Sie geht aus, so dass der Gegner ohne Live-Hand für einen weiteren Angriff. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Essstäbchen",
@@ -1031,7 +1040,10 @@
         "Disable both opposing hands to win.": "Elimine as duas mãos adversárias para vencer.",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "Jogador 1 · Escolher mão Esquerda · 1 → Atacar Direita: de 1 para 2. Toque na mão oposta para adicionar um dedo ao seu total. O objetivo é empurrar as mãos do inimigo para cinco ou mais.",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "Jogador 2 · Escolher mão Esquerda · 1 → Atacar Direita: de 1 para 2. O oponente pode agora usar uma mão mais forte para atacar de volta. Um ataque pode, portanto, ajudar o rival antes que ele desativa uma mão.",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Jogador 1 · Escolher mão Esquerda · 1 → Atacar Direita: de 2 para 3. Você pode redistribuir os dedos entre duas mãos ativas sem alterar o total."
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "Jogador 1 · Escolher mão Esquerda · 1 → Atacar Direita: de 2 para 3. Você pode redistribuir os dedos entre duas mãos ativas sem alterar o total.",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "Ataque a mão direita oposta com três dedos, e a contagem será cinco.",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "Toque com a mão de um dedo restante. O adversário mão direita vai subir de três para quatro, um dedo a menos de sair.",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "Toque na mão oposta. Vai sair, deixando o adversário sem mão ao vivo para outro ataque. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Palitinhos",
@@ -1069,7 +1081,10 @@
         "Disable both opposing hands to win.": "使对手双手都出局即可获胜。",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "玩家 1 · 选择左手 · 1 → 攻击右手：1 变为 2. 将对手绑在对手上,将手指加到总指上。目的是将敌人的手推到五或以上。",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "玩家 2 · 选择左手 · 1 → 攻击右手：1 变为 2. 对手现在可以用更强大的手反击。 因此,攻击可以帮助对手,以免它使一只手失去功能。",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "玩家 1 · 选择左手 · 1 → 攻击右手：2 变为 3. 两只仍在场的手可以重新分配手指，但总数不变。"
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "玩家 1 · 选择左手 · 1 → 攻击右手：2 变为 3. 两只仍在场的手可以重新分配手指，但总数不变。",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "用三根手指对着对立的右手攻击 数到五 就会把手打出来",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "左手的右手将从三指上升到四指,一个手指差一点就出局了。",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "击倒对手。 它会消失, 对手将失去手 来再次攻击。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "title": "手指游戏",
@@ -1107,7 +1122,10 @@
         "Disable both opposing hands to win.": "विरोधी के दोनों हाथ बाहर करके जीतें।",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "खिलाड़ी 1 · बायाँ हाथ चुनें · 1 → दायाँ हाथ पर वार करें: 1 से 2. विरोधी हाथ को एक उंगली को उसकी कुलमें जोड़ने के लिए तँधिए. उद्देश्य दुश्मनों के हाथ पांच या उससे अधिक करने के लिए है.",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "खिलाड़ी 2 · बायाँ हाथ चुनें · 1 → दायाँ हाथ पर वार करें: 1 से 2. विरोधी अब पीछे से हमला करने के लिए एक मजबूत हाथ का इस्तेमाल कर सकते हैं ।",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "खिलाड़ी 1 · बायाँ हाथ चुनें · 1 → दायाँ हाथ पर वार करें: 2 से 3. दो सक्रिय हाथों के बीच वही कुल उँगलियाँ बाँट सकते हैं।"
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "खिलाड़ी 1 · बायाँ हाथ चुनें · 1 → दायाँ हाथ पर वार करें: 2 से 3. दो सक्रिय हाथों के बीच वही कुल उँगलियाँ बाँट सकते हैं।",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "विरोधी दाएँ हाथ से हमला करना और उसकी गिनती पाँच तक ले जाना वह हाथ से बाहर दस्तक देगा.",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "बचे हुए हाथ से तंूही हो। विरोधी के दाहिने हाथ से तीन से चार तक, एक उंगली से बाहर निकलने के लिये उठ जाएगा।",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "विरोधी हाथ बढ़ाकर विरोधी को दूसरे हमले के लिए कोई हाथ न देने के लिए छोड़ दें. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "चॉपस्टिक्स",
@@ -1145,7 +1163,10 @@
         "Disable both opposing hands to win.": "تفوز باستبعاد يدي الخصم.",
         "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.": "اللاعب 1 · اختر اليد اليسرى · 1 → هاجم اليد اليمنى: من 1 إلى 2. اضغط على اليد المعارضة لإضافة إصبع واحد إلى مجموع. والهدف هو دفع أيدي العدو إلى خمسة أو أكثر.",
         "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.": "اللاعب 2 · اختر اليد اليسرى · 1 → هاجم اليد اليمنى: من 1 إلى 2. يمكن الآن استخدام الخصم يد أقوى للهجوم. وبالتالي يمكن للهجوم أن يساعد المنافس قبل أن يعطل اليد.",
-        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "اللاعب 1 · اختر اليد اليسرى · 1 → هاجم اليد اليمنى: من 2 إلى 3. يمكنك توزيع الأصابع بين يدين نشطتين مع إبقاء المجموع ثابتًا."
+        "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.": "اللاعب 1 · اختر اليد اليسرى · 1 → هاجم اليد اليمنى: من 2 إلى 3. يمكنك توزيع الأصابع بين يدين نشطتين مع إبقاء المجموع ثابتًا.",
+        "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out.": "هاجم اليد اليمنى المعارضة بثلاثة أصابع. رفع العد إلى خمسة سوف يدق تلك اليد.",
+        "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out.": "اضغط على اليد المتبقية بإصبع واحد. سترتفع اليد اليمنى للخصم من ثلاثة إلى أربعة ، أي بإصبع واحد قصير من الخروج.",
+        "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win.": "اضغط على اليد المعارضة. سوف يخرج ، تاركا الخصم بدون يد حية لهجوم آخر. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "عيدان الطعام",
@@ -1198,28 +1219,52 @@
         "text": "Disable both opposing hands to win."
       },
       {
-        "text": "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more.",
         "move": {
           "kind": "attack",
           "from": 0,
           "to": 1
-        }
+        },
+        "text": "Player 1 · Select Left hand · 1 → Attack Right: 1 to 2. Tap the opposing hand to add one finger to its total. The aim is to push enemy hands to five or more."
       },
       {
-        "text": "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand.",
         "move": {
           "kind": "attack",
           "from": 0,
           "to": 1
-        }
+        },
+        "text": "Player 2 · Select Left hand · 1 → Attack Right: 1 to 2. The opponent can now use a stronger hand to attack back. An attack can therefore help the rival before it disables a hand."
       },
       {
-        "text": "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total.",
         "move": {
           "kind": "attack",
           "from": 0,
           "to": 1
-        }
+        },
+        "text": "Player 1 · Select Left hand · 1 → Attack Right: 2 to 3. You may split two live hands without changing their total."
+      },
+      {
+        "move": {
+          "kind": "attack",
+          "from": 1,
+          "to": 1
+        },
+        "text": "Attack the opposing right hand with three fingers. Bringing its count to five will knock that hand out."
+      },
+      {
+        "move": {
+          "kind": "attack",
+          "from": 0,
+          "to": 1
+        },
+        "text": "Tap with the remaining one-finger hand. The opponent’s right hand will rise from three to four, one finger short of going out."
+      },
+      {
+        "move": {
+          "kind": "attack",
+          "from": 1,
+          "to": 0
+        },
+        "text": "Tap the opposing hand. It will go out, leaving the opponent with no live hand for another attack. Player 2 will win."
       }
     ]
   }

@@ -2489,7 +2489,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "جانب الملك يحتاج إلى طريق هروب المهاجمون يفوزون من خلال محاصرة الملك.",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "اللاعب 1 · حدد القطعة على c6 → انتقل إلى c5\nحرك قطعة على طول خط مفتوح. مربعها الجديد مهم لأن التقاطات تحتاج إلى دعم من الجانب الآخر.",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "اللاعب 2 · حدد القطعة على d3 → انتقل إلى d2\nالرد يغير التوازن بالقرب من الملك. ابحث عن كل من ممر الهروب المفتوح ومكان لإغلاقه.",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "اللاعب 1 · حدد القطعة على c2 → انتقل إلى c3\nتغيير آخر في الشريحة يمكن أن يكون محاصرا بين اثنين من الأعداء. تحقق من الخط بأكمله قبل التقدم."
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "اللاعب 1 · حدد القطعة على c2 → انتقل إلى c3\nتغيير آخر في الشريحة يمكن أن يكون محاصرا بين اثنين من الأعداء. تحقق من الخط بأكمله قبل التقدم.",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "اللاعب 2 · حدد القطعة على a4 → انتقل إلى a7\nسيفلت الملك من المهاجمين. سيفوز اللاعب 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2528,7 +2529,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "Die Seite des Königs braucht einen Fluchtweg. Die Angreifer gewinnen, indem sie den König umgeben.",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "Spieler 1 · Figur auf c6 auswählen → Nach c5 ziehen\nSchieben Sie ein Stück entlang einer offenen Linie. Sein neues Quadrat zählt, weil die Einfälle Unterstützung von der gegenüberliegenden Seite benötigen.",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "Spieler 2 · Figur auf d3 auswählen → Nach d2 ziehen\nDie Antwort verschiebt das Gleichgewicht in der Nähe des Königs. Suchen Sie nach einer offenen Fluchtspur und einem Ort, um es zu schließen.",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Spieler 1 · Figur auf c2 auswählen → Nach c3 ziehen\nEin weiterer Dia ändert, welche Stücke zwischen zwei Feinden gefangen werden können. Überprüfen Sie die gesamte Linie, bevor Sie vorankommen."
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Spieler 1 · Figur auf c2 auswählen → Nach c3 ziehen\nEin weiterer Dia ändert, welche Stücke zwischen zwei Feinden gefangen werden können. Überprüfen Sie die gesamte Linie, bevor Sie vorankommen.",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "Spieler 2 · Figur auf a4 auswählen → Nach a7 ziehen\nDer König wird den Angreifern entkommen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2567,7 +2569,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "El lado del rey necesita una ruta de escape. Los atacantes ganan rodeando al rey.",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "Jugador 1 · Seleccionar pieza en c6 → Mover a c5\nDeslice una pieza a lo largo de una línea abierta. Su nuevo cuadrado importa porque las capturas necesitan apoyo desde el lado opuesto.",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "Jugador 2 · Seleccionar pieza en d3 → Mover a d2\nLa respuesta cambia el equilibrio cerca del rey. Busque tanto un carril de escape abierto y un lugar para cerrarlo.",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Jugador 1 · Seleccionar pieza en c2 → Mover a c3\nOtra diapositiva cambia las piezas que pueden quedar atrapadas entre dos enemigos. Compruebe toda la línea antes de avanzar."
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Jugador 1 · Seleccionar pieza en c2 → Mover a c3\nOtra diapositiva cambia las piezas que pueden quedar atrapadas entre dos enemigos. Compruebe toda la línea antes de avanzar.",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "Jugador 2 · Seleccionar pieza en a4 → Mover a a7\nEl rey escapará de los atacantes. Ganará el jugador 2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2606,7 +2609,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "Le côté du roi a besoin d'une voie d'évasion. Les agresseurs gagnent en entourant le roi.",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "Joueur 1 · Choisir la pièce en c6 → Déplacer en c5\nFaites glisser un morceau le long d'une ligne ouverte. Son nouveau carré compte parce que les captures ont besoin de soutien du côté opposé.",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "Joueur 2 · Choisir la pièce en d3 → Déplacer en d2\nLa réponse déplace l'équilibre près du roi. Cherchez à la fois une voie d'évasion ouverte et un endroit pour le fermer.",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Joueur 1 · Choisir la pièce en c2 → Déplacer en c3\nUne autre diapositive change les morceaux qui peuvent être piégés entre deux ennemis. Vérifiez toute la ligne avant de progresser."
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Joueur 1 · Choisir la pièce en c2 → Déplacer en c3\nUne autre diapositive change les morceaux qui peuvent être piégés entre deux ennemis. Vérifiez toute la ligne avant de progresser.",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "Joueur 2 · Choisir la pièce en a4 → Déplacer en a7\nLe roi échappera aux attaquants. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2645,7 +2649,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "राजा के पक्ष को एक भागने का रास्ता चाहिए। हमलावरों ने राजा को घेरकर जीत हासिल की।",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "खिलाड़ी 1 · c6 की गोटी चुनें → c5 पर चलें\nएक खुली लाइन के साथ एक टुकड़ा स्लाइडिंग करें। इसका नया वर्ग महत्वपूर्ण है क्योंकि कब्जे को विपरीत पक्ष से समर्थन की आवश्यकता होती है।",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "खिलाड़ी 2 · d3 की गोटी चुनें → d2 पर चलें\nजवाब राजा के करीब संतुलन को बदल देता है। एक खुली भागने की लाइन और इसे बंद करने के लिए एक जगह दोनों की तलाश करें।",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "खिलाड़ी 1 · c2 की गोटी चुनें → c3 पर चलें\nएक और स्लाइड परिवर्तन जो टुकड़े दो दुश्मनों के बीच पकड़ा जा सकता है। आगे बढ़ने से पहले पूरे लाइन की जांच करें।"
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "खिलाड़ी 1 · c2 की गोटी चुनें → c3 पर चलें\nएक और स्लाइड परिवर्तन जो टुकड़े दो दुश्मनों के बीच पकड़ा जा सकता है। आगे बढ़ने से पहले पूरे लाइन की जांच करें।",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "खिलाड़ी 2 · a4 की गोटी चुनें → a7 पर चलें\nराजा हमलावरों से बच निकलेगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2684,7 +2689,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "O lado do rei precisa de uma rota de fuga. Os atacantes ganham cercando o rei.",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "Jogador 1 · Selecionar peça em c6 → Mover para c5\nDeslize uma peça ao longo de uma linha aberta. Sua nova quadrado importa porque capturas precisam de apoio do lado oposto.",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "Jogador 2 · Selecionar peça em d3 → Mover para d2\nA resposta muda o equilíbrio perto do rei. Procure tanto uma pista de fuga aberta e um lugar para fechá-lo.",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Jogador 1 · Selecionar peça em c2 → Mover para c3\nOutra slide muda quais peças podem ser presas entre dois inimigos. Verifique a linha inteira antes de avançar."
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "Jogador 1 · Selecionar peça em c2 → Mover para c3\nOutra slide muda quais peças podem ser presas entre dois inimigos. Verifique a linha inteira antes de avançar.",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "Jogador 2 · Selecionar peça em a4 → Mover para a7\nO rei escapará dos atacantes. O jogador 2 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2723,7 +2729,8 @@
         "The king's side needs an escape route. The attackers win by surrounding the king.": "国王那边需要一条逃跑路线袭击者绕着国王赢了",
         "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.": "玩家 1 · 选择 c6 上的棋子 → 移到 c5\n沿着开条线滑动一块。 它的新方块很重要, 因为抓取需要来自对面的支持 。",
         "Player 2 · Select piece on d3 → Move to d2\nThe reply shifts the balance near the king. Look for both an open escape lane and a place to close it.": "玩家 2 · 选择 d3 上的棋子 → 移到 d2\n回答将平衡情况转移到国王身边。 寻找一条开放的逃生通道和关闭它的地方。",
-        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "玩家 1 · 选择 c2 上的棋子 → 移到 c3\n另一张幻灯片会更改, 碎片可以在两个敌人之间被困。 在前进前检查整条线 。"
+        "Player 1 · Select piece on c2 → Move to c3\nAnother slide changes which pieces can be trapped between two enemies. Check the whole line before advancing.": "玩家 1 · 选择 c2 上的棋子 → 移到 c3\n另一张幻灯片会更改, 碎片可以在两个敌人之间被困。 在前进前检查整条线 。",
+        "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win.": "玩家 2 · 选择 a4 上的棋子 → 移到 a7\n国王将突破进攻方的包围。 玩家2将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2756,8 +2763,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "The king's side needs an escape route. The attackers win by surrounding the king.",
-        "move": null
+        "text": "The king's side needs an escape route. The attackers win by surrounding the king."
       },
       {
         "text": "Player 1 · Select piece on c6 → Move to c5\nSlide a piece along an open line. Its new square matters because captures need support from the opposite side.",
@@ -2779,6 +2785,25 @@
           "from": 37,
           "to": 30
         }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 0
+        },
+        "text": "Player 2 · Select piece on a4 → Move to a7\nThe king will escape the attackers. Player 2 will win."
       }
     ]
   }

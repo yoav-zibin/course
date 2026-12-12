@@ -110,7 +110,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "Pase los seis iconos diferentes a través de la historia compartida antes de que los hilos del equipo se agoten.",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Escribe una línea sobre una chispa y pasa la luna al siguiente narrador de historias. Cada turno utiliza el icono entrante y elige uno nuevo.",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Continuar con la luz de la luna y pasar el fuego. La conexión hace una historia continua a pesar del cambio de autor.",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Utilice la llama de nuevo, pero la mano fuera de una ola esta vez. Elegir una nueva entrega ayuda al equipo a cubrir los seis iconos."
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Utilice la llama de nuevo, pero la mano fuera de una ola esta vez. Elegir una nueva entrega ayuda al equipo a cubrir los seis iconos.",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "Perderlos todos termina la historia. Así terminará la misión con una derrota para el equipo."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -142,7 +143,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "Passez les six icônes différentes à travers l'histoire partagée avant que les fils de l'équipe ne s'épuisent.",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Écrivez une ligne sur une étincelle et passez la lune au conteur suivant. Chaque tour utilise l'icône entrante et choisit une nouvelle.",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Continuez avec le clair de lune et passez le feu. La connexion fait une histoire continue malgré le changement d'auteur.",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Utilisez encore la flamme mais laissez-la tomber cette fois. Choisir une nouvelle poignée aide l'équipe à couvrir les six icônes."
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Utilisez encore la flamme mais laissez-la tomber cette fois. Choisir une nouvelle poignée aide l'équipe à couvrir les six icônes.",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "Perdre tous les fils fait perdre l’histoire. La mission se terminera par une défaite de l’équipe."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -174,7 +176,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "Übergeben Sie alle sechs verschiedenen Symbole durch die gemeinsame Geschichte, bevor die Threads des Teams laufen.",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Schreibe eine Zeile über einen Funken und übergib den Mond an den nächsten Erzähler. Jeder Zug verwendet das eingehende Symbol und wählt ein neues.",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Weiter mit Mondlicht und Pass Feuer. Die Verbindung macht eine kontinuierliche Geschichte trotz der Änderung des Autors.",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Benutze die Flamme wieder, aber gib sie diesmal einer Welle ab. Die Auswahl einer frischen Übergabe hilft dem Team, alle sechs Icons zu bedecken."
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Benutze die Flamme wieder, aber gib sie diesmal einer Welle ab. Die Auswahl einer frischen Übergabe hilft dem Team, alle sechs Icons zu bedecken.",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "Ohne Fäden verliert das Team. Damit endet die Mission mit einer Niederlage für das Team."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -206,7 +209,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "Passe os seis ícones diferentes através da história compartilhada antes que os fios da equipe se esgotem.",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Escreva uma linha sobre uma faísca e passe a lua para o próximo conta- histórias. Cada turno usa o ícone entrante e escolhe um novo.",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Continuar com a luz da lua e passar fogo. A conexão faz uma história contínua apesar da mudança de autor.",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Use a chama novamente, mas desligue para uma onda desta vez. Escolher uma nova entrega ajuda a equipe a cobrir todos os seis ícones."
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Use a chama novamente, mas desligue para uma onda desta vez. Escolher uma nova entrega ajuda a equipe a cobrir todos os seis ícones.",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "Perder todos os fios acaba com a história. Com isso a missão terminará em derrota para a equipe."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -238,7 +242,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "团队的线索没完没了之前 将六个不同的图标 传遍共享故事",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "写一条关于火花的线, 并将月亮传递给下一个故事作者。 每个转弯都使用即将到来的图标, 并选择一个新的图标 。",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "继续月光和过火,尽管作者改变,但连结仍持续不断。",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "选择新手可以帮助团队覆盖所有六个图标"
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "选择新手可以帮助团队覆盖所有六个图标",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "线耗完即失败。 这样任务将以团队失败告终。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -270,7 +275,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "टीम की फलक बाहर चलाने से पहले साझा कहानी के माध्यम से सभी छह अलग प्रतीक पास.",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "एक चिंगारी के बारे में एक रेखा बनाइए और अगले कहानी से सिखाती है. हर बार आने वाले प्रतीक का इस्तेमाल करके एक नया चुन लीजिए.",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "वह कनेक्शन लेखक के परिवर्तन के बावजूद एक निरंतर कहानी बनाता है ।",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "फिर से लौ का इस्तेमाल इस बार लहर से करते हुए कीजिए ।"
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "फिर से लौ का इस्तेमाल इस बार लहर से करते हुए कीजिए ।",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "सारे धागे कटने पर हार होती है। इससे अभियान टीम की हार के साथ खत्म होगा।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -302,7 +308,8 @@
         "Pass all six different icons through the shared story before the team's threads run out.": "مرر جميع الرموز الستة المختلفة من خلال القصة المشتركة قبل نفاد خيوط الفريق.",
         "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "اكتب سطرًا عن شرارة ومرر القمر إلى راوي القصص التالي. يستخدم كل منعطف الرمز الوارد ويختار واحدًا جديدًا.",
         "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "استمر في ضوء القمر وتمرير النار. الاتصال يجعل قصة مستمرة على الرغم من تغيير المؤلف.",
-        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "استخدم اللهب مرة أخرى ولكن قم بتسليمه إلى موجة هذه المرة. اختيار تسليم جديد يساعد الفريق على تغطية جميع الرموز الستة."
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "استخدم اللهب مرة أخرى ولكن قم بتسليمه إلى موجة هذه المرة. اختيار تسليم جديد يساعد الفريق على تغطية جميع الرموز الستة.",
+        "Losing every thread loses the story. This will end the mission in defeat for the team.": "نفاد الخيوط يعني خسارة القصة. ستنتهي المهمة بهزيمة الفريق."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1698,25 +1705,50 @@
         "text": "Pass all six different icons through the shared story before the team's threads run out."
       },
       {
-        "text": "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.",
         "move": {
           "index": 0,
           "entry": "A spark lit a lantern beside the path."
-        }
+        },
+        "text": "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one."
       },
       {
-        "text": "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.",
         "move": {
           "index": 1,
           "entry": "Moonlight revealed a path through the mist."
-        }
+        },
+        "text": "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author."
       },
       {
-        "text": "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.",
         "move": {
           "index": 2,
           "entry": "A spark lit a lantern beside the path."
+        },
+        "text": "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons."
+      },
+      {
+        "move": {
+          "index": 1,
+          "entry": "A wave carried a message to shore."
         }
+      },
+      {
+        "move": {
+          "index": 3,
+          "entry": "A spark lit a lantern beside the path."
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "A vine curled around the garden gate."
+        }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "Moonlight revealed a path through the mist."
+        },
+        "text": "Losing every thread loses the story. This will end the mission in defeat for the team."
       }
     ]
   }

@@ -1187,7 +1187,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "تعيين السر الأول. هذا هو الهدف الذي سيتعين على اللاعب الآخر اكتشافه في النهاية.",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "الخصم يحدد سرا أيضا. لا يرى أي لاعب اختيار الآخر أثناء اللعب العادي.",
         "Make a first guess to collect clues about matching symbols and positions.": "قم بالتخمين الأول لجمع أدلة حول مطابقة الرموز والمواقف.",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "يختبر الخصم تخمينًا ضد السر الآخر. يجب على كل لاعب تتبع القرائن لهدفه الخاص."
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. سيستنفد هذا التخمين المحاولة الأخيرة قبل حل الرمز. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "round_left": "تخميناتك المتبقية: {n}",
@@ -1236,7 +1236,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "Setze das erste Geheimnis. Dies ist das Ziel, das der andere Spieler schließlich entdecken muss.",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "Der Gegner setzt auch ein Geheimnis. Keiner der beiden Spieler sieht die Wahl des anderen beim normalen Spiel.",
         "Make a first guess to collect clues about matching symbols and positions.": "Machen Sie eine erste Vermutung, um Hinweise auf passende Symbole und Positionen zu sammeln.",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "Der Gegner testet eine Vermutung gegen das andere Geheimnis. Jeder Spieler muss die Spur der Hinweise für sein eigenes Ziel zu halten."
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. Mit diesem Versuch endet das Raten, ohne dass der Code gelöst ist. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "round_left": "Verbleibende Tipps für dich: {n}",
@@ -1285,7 +1285,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "Establece el primer secreto. Este es el objetivo que el otro jugador tendrá que descubrir.",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "El oponente también establece un secreto. Ninguno de los jugadores ve la elección del otro durante el juego ordinario.",
         "Make a first guess to collect clues about matching symbols and positions.": "Haga una primera conjetura para recoger pistas sobre símbolos y posiciones coincidentes.",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "El oponente prueba una suposición contra el otro secreto. Cada jugador debe mantener un registro de pistas para su propio objetivo."
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. Este intento agotará las oportunidades sin resolver el código. La partida terminará en empate."
       },
       "client_strings": {
         "round_left": "Intentos que te quedan: {n}",
@@ -1334,7 +1334,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "Définissez le premier secret. C'est la cible que l'autre joueur devra finalement découvrir.",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "L'adversaire met un secret aussi. Aucun joueur ne voit le choix de l'autre pendant le jeu ordinaire.",
         "Make a first guess to collect clues about matching symbols and positions.": "Faites une première supposition pour recueillir des indices sur la correspondance des symboles et des positions.",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "L'adversaire teste une conjecture contre l'autre secret. Chaque joueur doit garder une trace des indices pour sa propre cible."
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. Ce sera le dernier essai autorisé, et le code restera non résolu. La partie se terminera par un match nul."
       },
       "client_strings": {
         "round_left": "Propositions restantes pour vous : {n}",
@@ -1383,7 +1383,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "प्रथम गुप्त सेट करें. यह अन्य खिलाड़ी का लक्ष्य है कि अंत में पता लगाएँ.",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "विरोधी भी गुप्त सेट करता है. न ही खिलाड़ी साधारण खेल के दौरान अन्य का चुनाव देखता है.",
         "Make a first guess to collect clues about matching symbols and positions.": "मेल खाते चिह्नों तथा पदों के बारे में संकेत इकट्ठा करने के लिए एक पहले एक अंदाजा बनाएँ.",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "विरोधी अन्य गुप्त के खिलाफ एक अनुमान परीक्षण करता है. प्रत्येक खिलाड़ी को अपने ही लक्ष्य के लिए संकेत ट्रैक रखना चाहिए."
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. इस अनुमान के साथ आखिरी कोशिश भी खत्म होगी और कोड अनसुलझा रहेगा। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "round_left": "आपके शेष अनुमान: {n}",
@@ -1432,7 +1432,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "Defina o primeiro segredo. Este é o alvo que o outro jogador terá de descobrir.",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "O oponente estabelece um segredo também. Nenhum jogador vê a escolha do outro durante o jogo normal.",
         "Make a first guess to collect clues about matching symbols and positions.": "Faça um primeiro palpite para coletar pistas sobre símbolos e posições correspondentes.",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "O adversário testa um palpite contra o outro segredo. Cada jogador deve manter o rastro de pistas para o seu próprio alvo."
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. Este palpite esgotará as tentativas sem decifrar o código. A partida terminará empatada."
       },
       "client_strings": {
         "round_left": "Palpites restantes para você: {n}",
@@ -1481,7 +1481,7 @@
         "Set the first secret. This is the target the other player will eventually have to discover.": "设置第一个秘密。 这是目标 , 最终其他玩家将不得不发现 。",
         "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "对手也设置了一个秘密。 普通游戏中, 对手无法看到对方的选择 。",
         "Make a first guess to collect clues about matching symbols and positions.": "初步猜测收集符号和位置匹配的线索。",
-        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "对手要对另一个秘密进行猜测。 每个玩家必须跟踪自己目标的线索 。"
+        "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw.": "3176. 这次猜测将用尽最后一次机会，密码仍未解开。 对局将以平局结束。"
       },
       "client_strings": {
         "round_left": "你还剩 {n} 次猜测",
@@ -1526,28 +1526,118 @@
         "text": "Choose your own secret, then use feedback to crack the other player's code before they crack yours."
       },
       {
-        "text": "Set the first secret. This is the target the other player will eventually have to discover.",
         "move": {
           "secret": "2034"
-        }
+        },
+        "text": "Set the first secret. This is the target the other player will eventually have to discover."
       },
       {
-        "text": "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.",
         "move": {
           "secret": "2034"
-        }
+        },
+        "text": "The opponent sets a secret too. Neither player sees the other's choice during ordinary play."
       },
       {
-        "text": "Make a first guess to collect clues about matching symbols and positions.",
+        "move": {
+          "guess": "2697"
+        },
+        "text": "Make a first guess to collect clues about matching symbols and positions."
+      },
+      {
         "move": {
           "guess": "2697"
         }
       },
       {
-        "text": "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.",
         "move": {
-          "guess": "2697"
+          "guess": "4612"
         }
+      },
+      {
+        "move": {
+          "guess": "0439"
+        }
+      },
+      {
+        "move": {
+          "guess": "2180"
+        }
+      },
+      {
+        "move": {
+          "guess": "6874"
+        }
+      },
+      {
+        "move": {
+          "guess": "1753"
+        }
+      },
+      {
+        "move": {
+          "guess": "1683"
+        }
+      },
+      {
+        "move": {
+          "guess": "0643"
+        }
+      },
+      {
+        "move": {
+          "guess": "3628"
+        }
+      },
+      {
+        "move": {
+          "guess": "5790"
+        }
+      },
+      {
+        "move": {
+          "guess": "4963"
+        }
+      },
+      {
+        "move": {
+          "guess": "6901"
+        }
+      },
+      {
+        "move": {
+          "guess": "2357"
+        }
+      },
+      {
+        "move": {
+          "guess": "6702"
+        }
+      },
+      {
+        "move": {
+          "guess": "8267"
+        }
+      },
+      {
+        "move": {
+          "guess": "8750"
+        }
+      },
+      {
+        "move": {
+          "guess": "6870"
+        }
+      },
+      {
+        "move": {
+          "guess": "2367"
+        }
+      },
+      {
+        "move": {
+          "guess": "3176"
+        },
+        "text": "3176. This guess will use up the final attempt before the code is solved. The game will end in a draw."
       }
     ]
   }

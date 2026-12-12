@@ -1,8 +1,9 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {View} from 'react-native';
+import {ScrollView, View, useWindowDimensions} from 'react-native';
 import {usesPublicRulesState} from '../core/public-game-state';
 import type {Game} from '../core/types';
 import {reportClientIssue} from '../core/reporting';
+import {WalkthroughRemote, type WalkthroughPaint} from './WalkthroughRemote';
 import {executeGame} from '../game/runtime';
 import {GameRenderer} from '../game/GameRenderer';
 import {
@@ -37,12 +38,16 @@ function walkthroughCall(game: Game, players: ReturnType<typeof walkthroughPlaye
   };
 }
 
-export function Walkthrough({game, data, onExit}: {game: Game; data: WalkthroughData; onExit: () => void}) {
+export function Walkthrough({game, data, viewportHeight, onExit}: {
+  game: Game; data: WalkthroughData; viewportHeight: number; onExit: () => void;
+}) {
+  const {width,height} = useWindowDimensions();
+  const dockNavigation = width < height && viewportHeight > 0;
   const {p} = useApp();
   const t = (key: string, fallback: string, params: Record<string, unknown> = {}) => text(p, key, fallback, params);
   const sessionRef = useRef<{machine: WalkthroughMachine; players: ReturnType<typeof walkthroughPlayers>} | null>(null);
   if (!sessionRef.current) {
-    const players = walkthroughPlayers(Math.min(...game.allowed_player_counts));
+    const players = walkthroughPlayers(game.walkthrough?.player_count ?? Math.min(...game.allowed_player_counts));
     sessionRef.current = {
       players,
       machine: new WalkthroughMachine(
@@ -54,6 +59,10 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
   const [current, setCurrent] = useState<WalkthroughCurrent | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
+  const paint = useRef<WalkthroughPaint>({move: null, animating: false, notify: null});
+  const autoplay = useRef(true);
+  const navigation = useRef(0);
+  const pending = useRef(Promise.resolve());
   useEffect(() => {
     let alive = true;
     session.machine.start()
@@ -61,56 +70,85 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
       .catch((reason) => {
         if (alive) { setError(reason instanceof Error ? reason.message : String(reason)); setBusy(false); }
       });
-    return () => { alive = false; };
+    return () => { alive = false; navigation.current++; };
   }, [session]);
   const machine = session.machine;
   const players = session.players;
-  const stepTo = async (go: () => Promise<WalkthroughCurrent>) => {
+  const seek = async (index: number) => {
+    const ticket = ++navigation.current;
     setBusy(true);
     setError('');
-    try { setCurrent(await go()); }
-    catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
-    finally { setBusy(false); }
+    const run = pending.current.then(async () => {
+      if (ticket !== navigation.current) return;
+      const frame = await machine.seek(index);
+      if (ticket === navigation.current) setCurrent(frame);
+    });
+    pending.current = run.catch(() => {});
+    try { await run; }
+    catch (reason) {
+      if (ticket === navigation.current) setError(reason instanceof Error ? reason.message : String(reason));
+      throw reason;
+    } finally { if (ticket === navigation.current) setBusy(false); }
   };
+  const stepBy = (direction: number) => {
+    autoplay.current = direction > 0;
+    if (current) void seek(current.index + direction).catch(() => {});
+  };
+  const range = current && machine.silentRange(current.index);
+  const finished = current?.isLast && current.status === 'over';
   const message = current
     ? walkthroughMessage(players, current,
         gameTexts(game)?.strings || game.declarative_ui?.strings || {}, getLocale(), getDirection())
     : null;
-  return <View testID="walkthrough" style={{gap: 16, minWidth: 0}}>
-    <Row>
-      <Title small>{t('ui.portal.walkthrough', 'Walkthrough')}</Title>
-      <View style={{flex: 1}}/>
-      <Button compact secondary testID="walkthrough-exit" onPress={onExit}>{t('ui.walkthrough.exit', 'Exit walkthrough')}</Button>
-    </Row>
-    {error ? <Notice error>{error}</Notice> : null}
-    {message
-      ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
-          <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
-            contextKey={`walkthrough:${game.id}:${game.version}`}
-            onMove={() => { /* a walkthrough is watched, not played */ }}
-            onError={(failure) => { setError(failure.message); reportClientIssue('game_error', failure); }}/>
-        </View>
-      : <Copy muted>{t('ui.state.loading', 'Loading…')}</Copy>}
-    <Card>
-      <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">
-        {current ? current.text : t('ui.state.loading', 'Loading…')}
-      </Copy>
-      <Row>
-        <Button compact secondary testID="walkthrough-back"
-          disabled={busy || !current || current.isFirst}
-          onPress={() => stepTo(() => machine.back())}>
+  const board = message
+    ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
+        <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
+          contextKey={`walkthrough:${game.id}:${game.version}`}
+          onScene={(_scene, applied) => {paint.current.move = applied.move_count ?? null; paint.current.notify?.();}}
+          onAnimationStateChange={(busy) => {paint.current.animating = busy; paint.current.notify?.();}}
+          onMove={() => { /* a walkthrough is watched, not played */ }}
+          onError={(failure) => { setError(failure.message); reportClientIssue('game_error', failure); }}/>
+      </View>
+    : <Copy muted>{t('ui.state.loading', 'Loading…')}</Copy>;
+  const caption = !range && <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">
+    {finished ? t('ui.match.finished', 'Match finished') : current ? current.text : t('ui.state.loading', 'Loading…')}
+  </Copy>;
+  const navigationControls = range && current
+    ? <WalkthroughRemote key={range.start} {...range} index={current.index}
+        moveCount={current.moveCount} autoplay={autoplay.current} paint={paint.current} seek={seek}
+        onError={reason => setError(reason.message)}/>
+    : <Row>
+        <Button compact secondary testID="walkthrough-back" disabled={busy || !current || current.isFirst}
+          onPress={() => stepBy(-1)}>
           {t('ui.walkthrough.back', '← Back')}
         </Button>
         <Copy small muted testID="walkthrough-position">
           {current ? t('ui.walkthrough.step', 'Step {n} of {total}', {n: current.index + 1, total: current.total}) : ''}
         </Copy>
         <View style={{flex: 1}}/>
-        <Button compact testID="walkthrough-next"
-          disabled={busy || !current || current.isLast}
-          onPress={() => stepTo(() => machine.next())}>
+        <Button compact testID="walkthrough-next" disabled={busy || !current || current.isLast}
+          onPress={() => stepBy(1)}>
           {t('ui.walkthrough.next', 'Next →')}
         </Button>
-      </Row>
+      </Row>;
+
+  return <View testID="walkthrough" style={[{gap: 16, minWidth: 0}, dockNavigation && {height:viewportHeight}]}>
+    <Row>
+      <Title small>{t('ui.portal.walkthrough', 'Walkthrough')}</Title>
+      <View style={{flex: 1}}/>
+      <Button compact secondary testID="walkthrough-exit" onPress={onExit}>{t('ui.walkthrough.exit', 'Exit walkthrough')}</Button>
+    </Row>
+    {error ? <Notice error>{error}</Notice> : null}
+    {dockNavigation
+      ? <ScrollView testID="walkthrough-body-scroll" nestedScrollEnabled
+          style={{flex: 1,minHeight: 0}} contentContainerStyle={{gap: 16}}>
+          {board}
+          {caption}
+        </ScrollView>
+      : board}
+    <Card testID="walkthrough-navigation">
+      {!dockNavigation && caption}
+      {navigationControls}
     </Card>
   </View>;
 }

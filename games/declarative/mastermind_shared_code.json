@@ -2809,8 +2809,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "اللاعب 1\nالنمط الأول يكسب ربط أسود واحد وليس أبيض. بالضبط واحدة من هذه المواضع الأربعة مباريات.",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "اللاعب 1\nالنمط الثاني يكسب واحد أسود وأبيض واحد. لونين موجودة، ولكن يتم وضع واحد فقط بشكل صحيح.",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "اللاعب 1\nالتخمين الثالث يكسب أيضا واحد أسود وواحد أبيض. استخدم جميع الصفوف الثلاثة لاستبعاد الترتيبات غير المتناسقة.",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "اللاعب 1\nالتخمين الرابع يكسب ثلاثة أوتاد سوداء. ثلاثة ألوان بالفعل في مواقعها بالضبط.",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "اللاعب 1\nتغيير الوتد الأخير فقط. أربعة أوتاد سوداء تؤكد الرمز وتنتهي اللعبة."
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "اللاعب 1\nسيكشف هذا التخمين الإجابة المخفية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2845,8 +2844,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Spieler 1\nDas erste Muster verdient einen schwarzen Stift und kein Weiß. Genau eine dieser vier Platzierungen entspricht.",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Spieler 1\nDas zweite Muster verdient ein Schwarz und ein Weiß. Zwei Farben sind vorhanden, aber nur eine ist korrekt platziert.",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Spieler 1\nDie dritte Vermutung verdient auch eine schwarze und eine weiße. Verwenden Sie alle drei Zeilen, um inkonsequente Arrangements auszuschließen.",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Spieler 1\nDie vierte Vermutung verdient drei schwarze Stifte. Drei Farben sind bereits in ihrer genauen Position.",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Spieler 1\nÄndern Sie nur den letzten Peg. Vier schwarze Pegs bestätigen den Code und beenden das Spiel."
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "Spieler 1\nMit diesem Tipp wird die verborgene Lösung gefunden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2881,8 +2879,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Jugador 1\nEl primer patrón gana una estaca negra y no blanca. Exactamente una de estas cuatro colocaciones coincide.",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Jugador 1\nEl segundo patrón gana un negro y un blanco. Dos colores están presentes, pero sólo uno se coloca correctamente.",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Jugador 1\nLa tercera suposición también gana un negro y un blanco. Utilice las tres filas para descartar arreglos inconsistentes.",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Jugador 1\nLa cuarta suposición gana tres clavijas negras. Tres colores ya están en sus posiciones exactas.",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Jugador 1\nCambia sólo la última clavija. Cuatro clavijas negras confirman el código y terminan el juego."
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "Jugador 1\nEsta propuesta identificará la respuesta oculta. Ganará el jugador 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2917,8 +2914,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Joueur 1\nLe premier motif gagne un peg noir et pas de blanc. Exactement un de ces quatre placements correspond.",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Joueur 1\nLe second motif gagne un noir et un blanc. Deux couleurs sont présentes, mais une seule est correctement placée.",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Joueur 1\nLa troisième supposition rapporte également un noir et un blanc. Utilisez les trois lignes pour exclure les arrangements incohérents.",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Joueur 1\nLa quatrième supposition gagne trois pattes noires. Trois couleurs sont déjà dans leurs positions exactes.",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Joueur 1\nChanger seulement le dernier peg. Quatre pegs noirs confirment le code et terminent le jeu."
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "Joueur 1\nCette proposition révélera la bonne réponse. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2953,8 +2949,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "खिलाड़ी 1\nपहला पैटर्न एक काला पिक और कोई सफेद नहीं कमाता है। इन चार स्थानों में से एक ही मैच है।",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "खिलाड़ी 1\nदूसरा पैटर्न एक काला और एक सफेद कमाता है। दो रंग मौजूद हैं, लेकिन केवल एक को सही ढंग से रखा जाता है।",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "खिलाड़ी 1\nतीसरा अनुमान भी एक काला और एक सफेद कमाता है। असंगत व्यवस्थाओं को बाहर निकालने के लिए सभी तीन पंक्तियों का उपयोग करें।",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "खिलाड़ी 1\nचौथा अनुमान तीन काले पिक जीतता है। तीन रंग पहले से ही अपनी सटीक स्थिति में हैं।",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "खिलाड़ी 1\nकेवल अंतिम पिक को बदल दें। चार ब्लैक पेग कोड की पुष्टि करते हैं और खेल को समाप्त करते हैं।"
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "खिलाड़ी 1\nइस अनुमान से छिपा हुआ जवाब मिल जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2989,8 +2984,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Jogador 1\nO primeiro padrão ganha um preto e nenhum branco. Exatamente um destes quatro posicionamentos coincide.",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Jogador 1\nO segundo padrão ganha um preto e um branco. Duas cores estão presentes, mas apenas uma é colocada corretamente.",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Jogador 1\nO terceiro palpite também ganha um preto e um branco. Use as três linhas para descartar arranjos inconsistentes.",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Jogador 1\nO quarto palpite ganha três pinos pretos. Três cores já estão em suas posições exatas.",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Jogador 1\nMude apenas o último pino. Quatro pinos pretos confirmam o código e terminam o jogo."
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "Jogador 1\nEste palpite identificará a resposta oculta. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3025,8 +3019,7 @@
         "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "玩家 1\n第一个模式只赚一个黑钉子,没有白。 正好是这四个位置中的一个匹配。",
         "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "玩家 1\n第二个图案的颜色为黑色和白色。 两种颜色存在, 但只有一个位置正确 。",
         "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "玩家 1\n第三猜想也赚了一黑一白。 使用所有三排来排除不一致的安排。",
-        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "玩家 1\n第四个猜想挣了三个黑钉子三种颜色已经处于他们的确切位置。",
-        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "玩家 1\n只更改最后一个标签。 四个黑色标签确认代码, 结束游戏 。"
+        "Player 1\nThis guess will identify the hidden answer. Player 1 will win.": "玩家 1\n这次猜测将找出隐藏的答案。 玩家1将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3228,8 +3221,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.",
-        "move": null
+        "text": "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions."
       },
       {
         "text": "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.",
@@ -3265,7 +3257,6 @@
         }
       },
       {
-        "text": "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.",
         "move": {
           "guess": [
             1,
@@ -3276,7 +3267,6 @@
         }
       },
       {
-        "text": "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.",
         "move": {
           "guess": [
             1,
@@ -3284,7 +3274,8 @@
             1,
             0
           ]
-        }
+        },
+        "text": "Player 1\nThis guess will identify the hidden answer. Player 1 will win."
       }
     ]
   }

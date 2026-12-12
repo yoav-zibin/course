@@ -6585,7 +6585,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "ارسم أكبر عدد ممكن من الخطوط ذات الخمس نقاط. كل خطوة تضيف نقطة جديدة إلى أربعة على خط مستقيم بالفعل.",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "اللاعب 1 · طرف الخط عند J8 → ارسم حتى N8\nأكمل الخط الأفقي من J8 إلى N8. أربع نقاط موجودة تجعل النقطة الخامسة إضافة قانونية.",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "اللاعب 2 · طرف الخط عند J17 → ارسم حتى N17\nجعل خمسة أفقية أخرى أبعد أسفل المجلس. يمكن أن تستخدم الحركة جزءًا مختلفًا من النمط.",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "اللاعب 1 · طرف الخط عند H14 → ارسم حتى H10\nالتبديل إلى خط عمودي. يمكن لكل نقطة جديدة إنشاء خط محتمل آخر في اتجاه مختلف."
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "اللاعب 1 · طرف الخط عند H14 → ارسم حتى H10\nالتبديل إلى خط عمودي. يمكن لكل نقطة جديدة إنشاء خط محتمل آخر في اتجاه مختلف.",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "اللاعب 1 · طرف الخط عند O10 → ارسم حتى K14\nستتحدد النتيجة بحسب عدد خطوط النقاط الخماسية التي رسمها كل لاعب. ستكون النقاط النهائية 11 / 10 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "clear_line": "امسح التحديد",
@@ -6627,7 +6628,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "Zeichne so viele Linien wie möglich mit fünf Punkten. Jeder Zug fügt einen neuen Punkt zu vier bereits auf einer geraden Linie hinzu.",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "Spieler 1 · Linienende bei J8 → Bis N8 ziehen\nFüllen Sie die horizontale Linie von J8 bis N8. Vier bestehende Punkte machen den fünften Punkt zu einer rechtlichen Ergänzung.",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "Spieler 2 · Linienende bei J17 → Bis N17 ziehen\nMachen Sie weitere horizontale fünf weiter unten das Brett. Ein Zug kann einen anderen Teil des Musters verwenden.",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Spieler 1 · Linienende bei H14 → Bis H10 ziehen\nWechseln Sie zu einer vertikalen Linie. Jeder neue Punkt kann eine weitere potenzielle Linie in eine andere Richtung erstellen."
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Spieler 1 · Linienende bei H14 → Bis H10 ziehen\nWechseln Sie zu einer vertikalen Linie. Jeder neue Punkt kann eine weitere potenzielle Linie in eine andere Richtung erstellen.",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "Spieler 1 · Linienende bei O10 → Bis K14 ziehen\nFür das Ergebnis zählt die Anzahl der gezogenen Fünferlinien. Die Endstände werden in Sitzreihenfolge 11 / 10 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "clear_line": "Auswahl aufheben",
@@ -6669,7 +6671,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "Dibuja tantas líneas de cinco puntos como sea posible. Cada movimiento añade un punto nuevo a cuatro ya en una línea recta.",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "Jugador 1 · Extremo de línea en J8 → Dibujar hasta N8\nCompleta la línea horizontal de J8 a N8. Cuatro puntos existentes hacen que el quinto punto sea una adición legal.",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "Jugador 2 · Extremo de línea en J17 → Dibujar hasta N17\nHacer otro horizontal cinco más abajo de la tabla. Un movimiento puede utilizar una parte diferente del patrón.",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Jugador 1 · Extremo de línea en H14 → Dibujar hasta H10\nCambiar a una línea vertical. Cada nuevo punto puede crear otra línea potencial en una dirección diferente."
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Jugador 1 · Extremo de línea en H14 → Dibujar hasta H10\nCambiar a una línea vertical. Cada nuevo punto puede crear otra línea potencial en una dirección diferente.",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "Jugador 1 · Extremo de línea en O10 → Dibujar hasta K14\nEl resultado dependerá de el número de líneas de cinco puntos de cada jugador. Las puntuaciones finales serán 11 / 10, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "clear_line": "Borrar selección",
@@ -6711,7 +6714,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "Dessinez autant de lignes à cinq points que possible. Chaque mouvement ajoute un nouveau point à quatre déjà sur une ligne droite.",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "Joueur 1 · Extrémité en J8 → Tracer jusqu’en N8\nTerminez la ligne horizontale de J8 à N8. Quatre points existants font le cinquième point un ajout légal.",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "Joueur 2 · Extrémité en J17 → Tracer jusqu’en N17\nFaites un autre cinq horizontal plus loin dans le panneau. Un mouvement peut utiliser une partie différente du motif.",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Joueur 1 · Extrémité en H14 → Tracer jusqu’en H10\nPassez à une ligne verticale. Chaque nouveau point peut créer une autre ligne potentielle dans une direction différente."
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Joueur 1 · Extrémité en H14 → Tracer jusqu’en H10\nPassez à une ligne verticale. Chaque nouveau point peut créer une autre ligne potentielle dans une direction différente.",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "Joueur 1 · Extrémité en O10 → Tracer jusqu’en K14\nLe résultat dépendra de la quantité de lignes de cinq points tracées par chaque joueur. Les scores finaux seront de 11 / 10, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "clear_line": "Effacer la sélection",
@@ -6753,7 +6757,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "जितना संभव हो उतना पांच-डॉट लाइनों को ड्राइव करें। प्रत्येक कदम पहले से ही एक सीधी रेखा पर चार में एक नया बिंदु जोड़ता है।",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "खिलाड़ी 1 · रेखा का सिरा J8 पर → N8 तक रेखा खींचें\nJ8 से N8 तक के क्षैतिज लाइन को पूरा करें। चार मौजूदा बिंदु पांचवें बिंदु को कानूनी अतिरिक्त बनाते हैं।",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "खिलाड़ी 2 · रेखा का सिरा J17 पर → N17 तक रेखा खींचें\nएक और क्षैतिज पांच को बोर्ड के नीचे रखें। एक कदम पैटर्न का एक अलग हिस्सा उपयोग कर सकता है।",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "खिलाड़ी 1 · रेखा का सिरा H14 पर → H10 तक रेखा खींचें\nएक ऊर्ध्वाधर लाइन में स्विच करें। प्रत्येक नया बिंदु एक अलग दिशा में एक और संभावित लाइन बना सकता है।"
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "खिलाड़ी 1 · रेखा का सिरा H14 पर → H10 तक रेखा खींचें\nएक ऊर्ध्वाधर लाइन में स्विच करें। प्रत्येक नया बिंदु एक अलग दिशा में एक और संभावित लाइन बना सकता है।",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "खिलाड़ी 1 · रेखा का सिरा O10 पर → K14 तक रेखा खींचें\nनतीजा हर खिलाड़ी की पाँच बिंदुओं वाली पंक्तियों की संख्या से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 11 / 10 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "clear_line": "चयन हटाएँ",
@@ -6795,7 +6800,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "Desenhe o máximo de linhas de cinco pontos possível. Cada movimento adiciona um novo ponto para quatro já em linha reta.",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "Jogador 1 · Extremidade em J8 → Traçar até N8\nComplete a linha horizontal de J8 para N8. Quatro pontos existentes fazem do quinto ponto uma adição legal.",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "Jogador 2 · Extremidade em J17 → Traçar até N17\nFaça mais cinco horizontal mais abaixo do tabuleiro. Um movimento pode usar uma parte diferente do padrão.",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Jogador 1 · Extremidade em H14 → Traçar até H10\nMude para uma linha vertical. Cada ponto novo pode criar outra linha potencial em uma direção diferente."
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "Jogador 1 · Extremidade em H14 → Traçar até H10\nMude para uma linha vertical. Cada ponto novo pode criar outra linha potencial em uma direção diferente.",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "Jogador 1 · Extremidade em O10 → Traçar até K14\nO resultado dependerá de a quantidade de linhas de cinco pontos traçadas por cada jogador. Os placares finais serão 11 / 10, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "clear_line": "Limpar seleção",
@@ -6837,7 +6843,8 @@
         "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.": "尽量多绘制五点线。 每个移动都给直线上增加了一至四点。",
         "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.": "玩家 1 · 端点 J8 → 画线至 N8\n完成J8至N8的横向线条。 现有的四个点使第五点成为法律上的一个补充点。",
         "Player 2 · End a line at J17 → Draw to N17\nMake another horizontal five farther down the board. A move can use a different part of the pattern.": "玩家 2 · 端点 J17 → 画线至 N17\n使下方的另外一条水平向下更远的5。 移动可以使用图案的不同部分 。",
-        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "玩家 1 · 端点 H14 → 画线至 H10\n切换到垂直线。 每个新点可以创建另一个方向不同的潜在线条 。"
+        "Player 1 · End a line at H14 → Draw to H10\nSwitch to a vertical line. Each new dot can create another potential line in a different direction.": "玩家 1 · 端点 H14 → 画线至 H10\n切换到垂直线。 每个新点可以创建另一个方向不同的潜在线条 。",
+        "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win.": "玩家 1 · 端点 O10 → 画线至 K14\n胜负将取决于各人画出的五点连线数量。 按座位顺序，最终得分将为11 / 10。 玩家1将获胜。"
       },
       "client_strings": {
         "clear_line": "清除选择",
@@ -6970,8 +6977,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line.",
-        "move": null
+        "text": "Draw as many five-dot lines as possible. Each move adds one new dot to four already on a straight line."
       },
       {
         "text": "Player 1 · End a line at J8 → Draw to N8\nComplete the horizontal line from J8 to N8. Four existing dots make the fifth dot a legal addition.",
@@ -6990,6 +6996,97 @@
         "move": {
           "segment": 703
         }
+      },
+      {
+        "move": {
+          "segment": 712
+        }
+      },
+      {
+        "move": {
+          "segment": 1507
+        }
+      },
+      {
+        "move": {
+          "segment": 272
+        }
+      },
+      {
+        "move": {
+          "segment": 267
+        }
+      },
+      {
+        "move": {
+          "segment": 1112
+        }
+      },
+      {
+        "move": {
+          "segment": 1207
+        }
+      },
+      {
+        "move": {
+          "segment": 206
+        }
+      },
+      {
+        "move": {
+          "segment": 212
+        }
+      },
+      {
+        "move": {
+          "segment": 1166
+        }
+      },
+      {
+        "move": {
+          "segment": 805
+        }
+      },
+      {
+        "move": {
+          "segment": 1612
+        }
+      },
+      {
+        "move": {
+          "segment": 637
+        }
+      },
+      {
+        "move": {
+          "segment": 1489
+        }
+      },
+      {
+        "move": {
+          "segment": 802
+        }
+      },
+      {
+        "move": {
+          "segment": 1630
+        }
+      },
+      {
+        "move": {
+          "segment": 658
+        }
+      },
+      {
+        "move": {
+          "segment": 1169
+        }
+      },
+      {
+        "move": {
+          "segment": 1550
+        },
+        "text": "Player 1 · End a line at O10 → Draw to K14\nThe result will depend on the number of five-dot lines each player has drawn. The final scores will be 11 / 10 in seat order. Player 1 will win."
       }
     ]
   }

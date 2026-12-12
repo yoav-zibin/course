@@ -9,17 +9,6 @@ on:
         description: Browser input seed
         type: string
         default: '271828'
-  push:
-    branches: [main]
-    paths:
-      - 'audit/game-repair.py'
-      - '.github/workflows/game-repairs.yml'
-      - 'games/repairs/chaos-audit.json'
-      - 'games/repairs/azul-v1.patch'
-      - 'games/repairs/boggle-v2.patch'
-      - 'games/repairs/catan-v5.patch'
-      - 'games/repairs/kings-in-the-corner-v2.patch'
-      - 'games/repairs/splendor-v2.patch'
 
 concurrency:
   group: workflow-game-repairs:${{ github.ref }}

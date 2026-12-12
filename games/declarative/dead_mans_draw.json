@@ -2651,7 +2651,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "El juego pirata de tentar a la suerte para dos jugadores: revela cartas de botín una a una y guárdalas antes de pasarte — cada palo tiene un poder, del Cañón y la Espada al temido Kraken, y solo tu mejor carta de cada palo puntúa.",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "Jugador 1 · Revelar una carta. Da la vuelta a la primera carta para comenzar una colección. Su traje te dice lo que se rompería este turno si se revela de nuevo.",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "Jugador 1 · Revelar una carta. El dibujo de nuevo puede agregar un nuevo traje y ganar más, pero un traje duplicado perdería las cartas no bancarias.",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Jugador 1 · Revelar una carta. Si alguna vez añades una carta cuyo palo ya está allí, te pasas y pierdes toda la zona de juego — pero en su lugar puedes guardar las cartas en tu banca en cualquier momento. Puntuación 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Jugador 1 · Revelar una carta. Si alguna vez añades una carta cuyo palo ya está allí, te pasas y pierdes toda la zona de juego — pero en su lugar puedes guardar las cartas en tu banca en cualquier momento. Puntuación 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "Las tarjetas de seguridad traerán al jugador 1 a 50 puntos contra 30. El jugador 1 ganará."
       },
       "client_strings": {
         "title": "Dead Man's Draw",
@@ -2726,7 +2727,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "Le jeu de cartes pirate de prise de risque pour deux joueurs : retournez les cartes de butin une à une et mettez-les en banque avant de dépasser — chaque famille a un pouvoir, du Canon et de l'Épée au redouté Kraken, et seule votre meilleure carte de chaque famille rapporte des points.",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "Joueur 1 · Retourner une carte. Retournez la première carte pour commencer une collection. Sa combinaison vous indique ce qui pourrait casser ce tour si révélé à nouveau.",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "Joueur 1 · Retourner une carte. Le dessin peut à nouveau ajouter un nouveau costume et gagner plus, mais un duplicata perdrait les cartes non bancaires.",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Joueur 1 · Retourner une carte. Si vous ajoutez une carte dont la famille est déjà présente, vous dépassez et perdez toute la zone de jeu — mais vous pouvez à tout moment la mettre en banque à la place. Score 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Joueur 1 · Retourner une carte. Si vous ajoutez une carte dont la famille est déjà présente, vous dépassez et perdez toute la zone de jeu — mais vous pouvez à tout moment la mettre en banque à la place. Score 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "Faites le tour en cours. Les cartes de sécurité apporteront le joueur 1 à 50 points contre 30. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Dead Man's Draw",
@@ -2801,7 +2803,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "Das Piraten-Kartenspiel ums Risiko für zwei Spieler: Decke Beutekarten eine nach der anderen auf und lagere sie ein, bevor du platzt — jede Farbe hat eine Macht, von der Kanone und dem Schwert bis zum gefürchteten Kraken, und nur deine beste Karte jeder Farbe zählt.",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "Spieler 1 · Karte aufdecken. Drehen Sie die erste Karte, um eine Sammlung zu beginnen. Seine Farbe sagt Ihnen, was würde diesen Spielzug brechen, wenn wieder offenbart.",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "Spieler 1 · Karte aufdecken. Wieder zeichnen kann eine neue Farbe hinzufügen und mehr verdienen, aber eine doppelte Farbe würde die unbanked Karten verlieren.",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Spieler 1 · Karte aufdecken. Fügst du je eine Karte hinzu, deren Farbe schon dort liegt, platzt du und verlierst die ganze Spielfläche — stattdessen darfst du sie jederzeit in deine Bank einlagern. Punktestand 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Spieler 1 · Karte aufdecken. Fügst du je eine Karte hinzu, deren Farbe schon dort liegt, platzt du und verlierst die ganze Spielfläche — stattdessen darfst du sie jederzeit in deine Bank einlagern. Punktestand 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "Bankiere den aktuellen Gewinn. Die sicheren Karten bringen Spieler 1 bis 50 Punkte gegen 30. Spieler 1 gewinnt."
       },
       "client_strings": {
         "title": "Dead Man's Draw",
@@ -2876,7 +2879,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "O jogo pirata de cartas de arriscar para dois jogadores: vire cartas de saque uma a uma e guarde-as antes de estourar — cada naipe tem um poder, do Canhão e da Espada ao temido Kraken, e só a sua melhor carta de cada naipe pontua.",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "Jogador 1 · Virar uma carta. Vire o primeiro cartão para começar uma coleção. Seu fato diz-lhe o que iria quebrar esta volta se revelado novamente.",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "Jogador 1 · Virar uma carta. Desenho novamente pode adicionar um novo terno e ganhar mais, mas um terno duplicado perderia os cartões não diários.",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Jogador 1 · Virar uma carta. Se você adicionar uma carta cujo naipe já esteja lá, você estoura e perde toda a área de jogo — mas, em vez disso, pode guardar as cartas na sua banca a qualquer momento. Pontuação 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "Jogador 1 · Virar uma carta. Se você adicionar uma carta cujo naipe já esteja lá, você estoura e perde toda a área de jogo — mas, em vez disso, pode guardar as cartas na sua banca a qualquer momento. Pontuação 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "Banco o carregamento atual. As cartas seguras vão trazer o jogador 1 a 50 pontos contra 30. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Dead Man's Draw",
@@ -2951,7 +2955,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "双人海盗推运气纸牌游戏：一张一张翻开战利品牌，在爆牌前把它们存入银行——每种花色都有一种能力，从大炮、利剑到可怕的海妖，而每种花色只有你存入的最大牌计分。",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "玩家 1 · 翻一张牌. 翻开第一张卡片开始收藏。 它的西装告诉你如果再次曝光, 将会打破这个转折。",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "玩家 1 · 翻一张牌. 画画可以再次增加一套新西服,赚取更多收入,但重复的西服会失去没有银行卡。",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "玩家 1 · 翻一张牌. 如果加入的牌的花色已在出牌区中出现，你就会爆牌并失去整个出牌区——但你随时可以将出牌区存入你的银行来避免这一点。 得分 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "玩家 1 · 翻一张牌. 如果加入的牌的花色已在出牌区中出现，你就会爆牌并失去整个出牌区——但你随时可以将出牌区存入你的银行来避免这一点。 得分 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "安全卡会把玩家1到50分 赢到30分"
       },
       "client_strings": {
         "title": "亡者之抽",
@@ -3026,7 +3031,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "दो खिलाड़ियों के लिए समुद्री डाकुओं का जोखिम भरा पत्ता खेल: लूट के पत्ते एक-एक करके पलटें और बस्ट होने से पहले उन्हें बैंक में डालें — हर सूट की एक शक्ति है, तोप और तलवार से लेकर भयानक क्रैकन तक, और हर सूट का सिर्फ़ आपका सबसे बड़ा पत्ता अंक देता है।",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "खिलाड़ी 1 · पत्ता पलटें. संग्रह शुरू करने के लिए प्रथम कार्ड को पलटिए. इसके सूट आपको बताता है कि क्या बस से यह बारी होगी यदि फिर से प्रकट हो.",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "खिलाड़ी 1 · पत्ता पलटें. चित्र फिर से नया सूट जोड़ सकते हैं और अधिक कमा सकते हैं, लेकिन एक नक़ल सूट अफंफ्ड कार्ड खो देगा.",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "खिलाड़ी 1 · पत्ता पलटें. यदि आप कभी ऐसा पत्ता जोड़ दें जिसका सूट पहले से वहाँ है, तो आप बस्ट हो जाते हैं और पूरा खेल क्षेत्र खो देते हैं — लेकिन आप इसे किसी भी समय अपने बैंक में डाल सकते हैं। स्कोर 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "खिलाड़ी 1 · पत्ता पलटें. यदि आप कभी ऐसा पत्ता जोड़ दें जिसका सूट पहले से वहाँ है, तो आप बस्ट हो जाते हैं और पूरा खेल क्षेत्र खो देते हैं — लेकिन आप इसे किसी भी समय अपने बैंक में डाल सकते हैं। स्कोर 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "मौज़ूदा खींचने के लिये मौजूदा ताश के पत्तों को लाने से पहले 1 से 30 खिलाड़ी जीते."
       },
       "client_strings": {
         "title": "डेड मैन्स ड्रॉ",
@@ -3101,7 +3107,8 @@
         "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores.": "لعبة بطاقات القراصنة لاختبار الحظ للاعبين: اقلب بطاقات الغنائم واحدة تلو الأخرى وأودعها في البنك قبل أن تتجاوز الحد — لكل لون قوة، من المدفع والسيف إلى الكراكن المخيف، ولا تُحتسب إلا أفضل بطاقة لديك من كل لون.",
         "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.": "اللاعب 1 · اقلب بطاقة. تسليم أول بطاقة لبدء جمع. دعوى لها يخبرك ما الذي يمكن أن تمثال نصفي هذا بدوره إذا كشفت مرة أخرى.",
         "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.": "اللاعب 1 · اقلب بطاقة. يمكن أن يضيف الرسم مرة أخرى بدلة جديدة ويكسب المزيد ، ولكن البدلة المكررة ستفقد البطاقات غير المصرفية.",
-        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "اللاعب 1 · اقلب بطاقة. إذا أضفت يومًا بطاقة لونها موجود هناك أصلًا، تتجاوز الحد وتخسر منطقة اللعب كلها — لكن يمكنك بدلاً من ذلك إيداعها في بنكك في أي وقت. النتيجة 6 · 0."
+        "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.": "اللاعب 1 · اقلب بطاقة. إذا أضفت يومًا بطاقة لونها موجود هناك أصلًا، تتجاوز الحد وتخسر منطقة اللعب كلها — لكن يمكنك بدلاً من ذلك إيداعها في بنكك في أي وقت. النتيجة 6 · 0.",
+        "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win.": "البنك الحالي المدى. بطاقات آمنة سوف تجلب لاعب 1 إلى 50 نقطة ضد 30. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "سحب الرجل الميت",
@@ -3565,22 +3572,419 @@
         "text": "The push-your-luck pirate card game for two players: flip loot cards one at a time and bank them before you bust — every suit has a power, from the Cannon and the Sword to the dreaded Kraken, and only your best card of each suit scores."
       },
       {
-        "text": "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again.",
+        "move": {
+          "action": "flip"
+        },
+        "text": "Player 1 · Flip a card. Turn over the first card to begin a collection. Its suit tells you what would bust this turn if revealed again."
+      },
+      {
+        "move": {
+          "action": "flip"
+        },
+        "text": "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards."
+      },
+      {
+        "move": {
+          "action": "flip"
+        },
+        "text": "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0."
+      },
+      {
         "move": {
           "action": "flip"
         }
       },
       {
-        "text": "Player 1 · Flip a card. Drawing again can add a new suit and earn more, but a duplicate suit would lose the unbanked cards.",
+        "move": {
+          "action": "choose",
+          "card": "CH6"
+        }
+      },
+      {
         "move": {
           "action": "flip"
         }
       },
       {
-        "text": "Player 1 · Flip a card. If you ever add a card whose suit is already there, you bust and lose the whole play area — but you may bank it into your bank at any time instead. Score 6 · 0.",
         "move": {
           "action": "flip"
         }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "KE7"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "ME8"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "AN6"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "ME8"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "SW6"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "ME5"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "AN5"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "CA7"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "HO3"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "OR2"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "HO7"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "MA4"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "SW5"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "KR7"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "choose",
+          "card": "HO5"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "move": {
+          "action": "bank"
+        },
+        "text": "Bank the current haul. The safe cards will bring Player 1 to 50 points against 30. Player 1 will win."
       }
     ]
   }

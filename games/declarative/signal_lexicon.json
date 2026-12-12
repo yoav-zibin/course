@@ -124,7 +124,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Jugador 1 · “Cinderling”. Inventar Cenicienta para el símbolo secreto del fuego. El sonido de la Cenicienta sugiere fuego sin simplemente nombrarlo.",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Jugador 2 · Fuego. Elige fuego porque encaja con la pista. El escritor y el adivinador exitoso ganan un punto. Puntuación 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Jugador 2 · “Spriglet”. Ahora el adivinador se convierte en el escritor y ofrece Spriglet. Piense en la imagen que esta nueva palabra sugiere.",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Jugador 3 · Ramita. Elija el símbolo de la rama y agregue la asociación exitosa al diccionario compartido. Puntuación 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "Elige la señal final. Las rondas completas dejarán al jugador 3 por delante en 12 puntos. El jugador 3 ganará."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -165,7 +165,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Joueur 1 · “Cinderling”. Inventer Cendrillon pour le symbole secret du feu. Le son de Cinder suggère feu sans simplement le nommer.",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Joueur 2 · Feu. Choisissez le feu parce qu'il correspond à l'indice. L'auteur et le conjecturateur réussi gagnent chacun un point. Score 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Joueur 2 · “Spriglet”. Maintenant, le devin devient l'écrivain et offre Spriglet. Pensez à l'image que ce nouveau mot suggère.",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Joueur 3 · Brin. Choisissez le symbole de la sprig et ajoutez l'association réussie au dictionnaire partagé. Score 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "Choisissez le signal final. Les tours terminés laisseront le joueur 3 en avant sur 12 points. Le joueur 3 gagnera."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -206,7 +206,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Spieler 1 · “Cinderling”. Erfinden Sie Aschenputtel für das geheime Feuersymbol. Der Klang der Aschenputtel schlägt Feuer vor, ohne es einfach zu nennen.",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Spieler 2 · Feuer. Wählen Sie Feuer, weil es passt der Hinweis. Der Schriftsteller und der erfolgreiche Ratgeber jeder verdienen einen Punkt. Punktestand 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Spieler 2 · “Spriglet”. Jetzt wird der Ratgeber der Schriftsteller und bietet Spriglet. Denken Sie an das Bild dieses neuen Wort schlägt.",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Spieler 3 · Zweig. Wählen Sie das Sprig-Symbol und fügen Sie die erfolgreiche Assoziation in das freigegebene Wörterbuch hinzu. Punktestand 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "Wählen Sie das letzte Signal. Die abgeschlossenen Runden verlassen Spieler 3 auf 12 Punkte. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -247,7 +247,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Jogador 1 · “Cinderling”. Inventar Cinderling para o símbolo de fogo secreto. O som da cinza sugere fogo sem simplesmente nomeá-lo.",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Jogador 2 · Fogo. Escolha fogo porque se encaixa na pista. O escritor e o adivinhador bem sucedido ganham cada um um ponto. Pontuação 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Jogador 2 · “Spriglet”. Agora o adivinhador torna-se o escritor e oferece Spriglet. Pense na imagem que essa nova palavra sugere.",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Jogador 3 · Raminho. Escolha o símbolo sprig e adicione a associação bem sucedida ao dicionário compartilhado. Pontuação 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "Escolha o sinal final. As rodadas completadas deixarão o jogador 3 à frente em 12 pontos. O jogador 3 vai ganhar."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -288,7 +288,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "玩家 1 · “Cinderling”. 火炉的声音表明火光 而不简单地点名",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "玩家 2 · 火焰. 选择火是因为它符合线索。作家和成功的猜测者每人挣一分。 得分 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "玩家 2 · “Spriglet”. 现在,猜测者变成了作家,提供Spriglet。 想想这个新词所暗示的图像。",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "玩家 3 · 嫩枝. 选择 Sprig 符号, 并将成功关联添加到共享字典 。 得分 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "选择最后的信号。 已完成的回合将留下玩家 3 12 点领先。 玩家 3 将获胜 。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -329,7 +329,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "खिलाड़ी 1 · “Cinderling”. इस गुप्त आग का प्रतीक पाने के लिए नर - मादा का कहना है कि आग का नाम लेने के बिना उसे आग में जला देना ।",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "खिलाड़ी 2 · आग. इसलिए, आइए हम एक - एक करके आग में डालकर देखें कि हमें क्या करना चाहिए । स्कोर 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "खिलाड़ी 2 · “Spriglet”. अब अनुमानित लेखक बन जाता है और स्पिटिटिट देता है ।",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "खिलाड़ी 3 · टहनी. स्पिटिटिट प्रतीक चुनें तथा साझा शब्दकोश में सफल संगति जोड़ें. स्कोर 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "अंतिम संकेत चुनें. पूर्ण राउंड 12 बिन्दुओं पर खिलाड़ी 3 आगे से आगे जायेगा. खिलाड़ी 3 जीता."
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -370,7 +370,7 @@
         "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "اللاعب 1 · “Cinderling”. اختراع سندرلينغ لرمز النار السري. صوت الرماد يوحي النار دون مجرد تسميته.",
         "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "اللاعب 2 · نار. اختر النار لأنها تناسب الدليل. الكاتب والمخمن الناجح كل كسب نقطة واحدة. النتيجة 1 · 1 · 0.",
         "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "اللاعب 2 · “Spriglet”. الآن يصبح التخمين الكاتب ويقدم Spriglet. فكر في الصورة التي تقترحها هذه الكلمة الجديدة.",
-        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "اللاعب 3 · غصن. اختر رمز sprig وأضف الارتباط الناجح إلى القاموس المشترك. النتيجة 1 · 2 · 1."
+        "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win.": "اختر الإشارة النهائية. ستترك الجولات المكتملة اللاعب 3 متقدمًا على 12 نقطة. اللاعب 3 سيفوز."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1588,30 +1588,206 @@
         "text": "Highest score after 18 words wins."
       },
       {
-        "text": "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.",
         "move": {
           "index": 0,
           "entry": "Cinderling"
+        },
+        "text": "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it."
+      },
+      {
+        "move": {
+          "index": 1
+        },
+        "text": "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0."
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "Spriglet"
+        },
+        "text": "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests."
+      },
+      {
+        "move": {
+          "index": 3
         }
       },
       {
-        "text": "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.",
+        "move": {
+          "index": 0,
+          "entry": "✧"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♨"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♣"
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♨"
+        }
+      },
+      {
+        "move": {
+          "index": 4
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♣"
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♨"
+        }
+      },
+      {
         "move": {
           "index": 1
         }
       },
       {
-        "text": "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.",
         "move": {
           "index": 0,
-          "entry": "Spriglet"
+          "entry": "♣"
         }
       },
       {
-        "text": "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.",
         "move": {
           "index": 3
         }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♨"
+        }
+      },
+      {
+        "move": {
+          "index": 4
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♣"
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♨"
+        }
+      },
+      {
+        "move": {
+          "index": 4
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "♣"
+        }
+      },
+      {
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✧"
+        }
+      },
+      {
+        "move": {
+          "index": 5
+        },
+        "text": "Choose the final signal. The completed rounds will leave Player 3 ahead on 12 points. Player 3 will win."
       }
     ]
   }

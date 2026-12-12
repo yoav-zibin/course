@@ -3878,7 +3878,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "كش ملك الملك المعارض على لوحة سداسية. يسافر الغراب والأساقفة على طول مجموعات مختلفة من الخطوط ، لذلك يمكن أن يفوت الحدس على اللوحة المربعة هجومًا طويل المدى.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "اللاعب 1 · حدد القطعة على b2 → أسر في f10. انظر على طول اللوحة السداسية لخط واضح إلى عدو بعيد. يأخذ الالتقاط قطعة ولكن يعرض المهاجم للرد.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "اللاعب 2 · حدد القطعة على g10 → أسر في f10. استعادة على نفس مسدس. أصبح التقاط الأول تبادل ، لذلك قارن ما فقده كل جانب.",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "يمكن للأسقف الأبيض على c2 التقاط البيدق على g9 على طول قطري واضح. أخذه يكسب المواد ، لكن الأسقف الآن في عمق أراضي العدو ويمكن استعادته."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "يمكن للأسقف الأبيض على c2 التقاط البيدق على g9 على طول قطري واضح. أخذه يكسب المواد ، لكن الأسقف الآن في عمق أراضي العدو ويمكن استعادته.",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "انتقل إلى عرافة المتاحة. سيبقى فقط الملكان ، مما يعطي أي لاعب ما يكفي من المواد للتحقق من مات. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3918,7 +3919,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Schachmat der gegnerische König auf einem sechseckigen Brett. Rooks und Bischöfe reisen entlang verschiedener Liniensätze, so dass eine quadratische Intuition einen Langstreckenangriff verpassen kann.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Spieler 1 · Figur auf b2 auswählen → Auf f10 schlagen. Schauen Sie entlang der sechseckigen Tafel nach einer klaren Linie zu einem entfernten Feind. Die Einnahme nimmt ein Stück, aber setzt den Angreifer auf eine Antwort.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Spieler 2 · Figur auf g10 auswählen → Auf f10 schlagen. Die erste Aufnahme ist ein Austausch geworden, also vergleichen Sie, was jede Seite verloren hat.",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "Der weiße Bischof auf c2 kann die Bauer auf g9 entlang einer klaren Diagonale erfassen. Nehmen sie gewinnt Material, aber der Bischof ist jetzt tief in feindlichem Gebiet und kann wiedererlangt werden."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "Der weiße Bischof auf c2 kann die Bauer auf g9 entlang einer klaren Diagonale erfassen. Nehmen sie gewinnt Material, aber der Bischof ist jetzt tief in feindlichem Gebiet und kann wiedererlangt werden.",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "Bewegen Sie sich auf den verfügbaren Hex. Nur die beiden Könige bleiben, so dass keiner Spieler genug Material, um Schachmatt. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3958,7 +3960,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Jaque mate al rey contrario en una tabla hexagonal. Rooks y obispos viajan a lo largo de diferentes conjuntos de líneas, por lo que una intuición de tabla cuadrada puede perder un ataque de largo alcance.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Jugador 1 · Seleccionar pieza en b2 → Capturar en f10. Mira a lo largo de la tabla hexagonal para una línea clara a un enemigo distante. La captura toma una pieza, pero expone al atacante a una respuesta.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Jugador 2 · Seleccionar pieza en g10 → Capturar en f10. La primera captura se ha convertido en un intercambio, así que compare lo que perdió cada lado.",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "El obispo blanco en c2 puede capturar el peón en g9 a lo largo de una diagonal clara. Tomarlo gana material, pero el obispo ahora está en lo profundo del territorio enemigo y puede ser recapturado."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "El obispo blanco en c2 puede capturar el peón en g9 a lo largo de una diagonal clara. Tomarlo gana material, pero el obispo ahora está en lo profundo del territorio enemigo y puede ser recapturado.",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "Pasa al hex disponible. Sólo quedarán los dos reyes, dando a ninguno de los jugadores suficiente material para jaque mate. El juego terminará en un empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3998,7 +4001,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Vérifiez le roi adverse sur un tableau hexagonal. Les Rooks et les évêques voyagent sur différents ensembles de lignes, de sorte qu'une intuition de tableau carré peut manquer une attaque à longue portée.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Joueur 1 · Choisir la pièce en b2 → Prendre en f10. Regardez le long de la planche hexagonale pour une ligne claire à un ennemi lointain. La capture prend une pièce mais expose l'agresseur à une réponse.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Joueur 2 · Choisir la pièce en g10 → Prendre en f10. Recapture sur le même hexagone. La première capture est devenue un échange, alors comparez ce que chaque côté a perdu.",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "L'évêque blanc sur c2 peut capturer le pion sur g9 le long d'une diagonale claire. Prendre elle gagne du matériel, mais l'évêque est maintenant profond dans le territoire ennemi et peut être repris."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "L'évêque blanc sur c2 peut capturer le pion sur g9 le long d'une diagonale claire. Prendre elle gagne du matériel, mais l'évêque est maintenant profond dans le territoire ennemi et peut être repris.",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "Déplacez-vous sur l'hexagone disponible. Seuls les deux rois resteront, ne donnant pas de joueurs assez de matériel pour vérifier. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4038,7 +4042,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "एक troclal बोर्ड पर विरोधी राजा की जाँच करें. हाथी और बिशप अलग रेखाओं के सेट के साथ यात्रा, तो एक वर्गबोर्ड के हमले की कमी हो सकती है.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "खिलाड़ी 1 · b2 की गोटी चुनें → f10 पर मोहरा मारें. एक दूर शत्रु के लिए एक स्पष्ट रेखा के लिए trolalal बोर्ड पर देखिए.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "खिलाड़ी 2 · g10 की गोटी चुनें → f10 पर मोहरा मारें. पहले टाइटैनिक एक नया आकार बन गया है, सो तुलना कीजिए कि हर तरफ क्या खराब हुआ ।",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "यह एक ऐसी चीज़ है जो किसी को भी नहीं मिलती, लेकिन वह है कि वह अपने साथी को अपने साथ ले जाए ।"
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "यह एक ऐसी चीज़ है जो किसी को भी नहीं मिलती, लेकिन वह है कि वह अपने साथी को अपने साथ ले जाए ।",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "उपलब्ध हेक्स. सिर्फ दो राजाओं ही रहेगा, खिलाड़ी को पाँसे की जाँच करने के लिए पर्याप्त सामग्री नहीं देगा. खेल ड्रा में खत्म हो जाएगा."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4078,7 +4083,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Chequemate o rei oposto em uma placa hexagonal. Torres e bispos viajam ao longo de diferentes conjuntos de linhas, para que uma intuição de placa quadrada possa perder um ataque de longo alcance.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Jogador 1 · Selecionar peça em b2 → Capturar em f10. Olhe ao longo da placa hexagonal para uma linha clara para um inimigo distante. A captura leva uma peça, mas expõe o atacante a uma resposta.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Jogador 2 · Selecionar peça em g10 → Capturar em f10. Recaptura no mesmo hexagone. A primeira captura tornou-se uma troca, então compare o que cada lado perdeu.",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "O bispo branco em c2 pode capturar o peão em g9 ao longo de uma diagonal clara. Tomando-o ganha material, mas o bispo está agora profundamente em território inimigo e pode ser recapturado."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "O bispo branco em c2 pode capturar o peão em g9 ao longo de uma diagonal clara. Tomando-o ganha material, mas o bispo está agora profundamente em território inimigo e pode ser recapturado.",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "Mova para o hexadeix disponível. Apenas os dois reis permanecerão, dando nenhum jogador material suficiente para checkmate. O jogo vai terminar em um empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4118,7 +4124,8 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "将对方国王在六角板上进行检查。 路克斯和主教沿着不同路线行走, 使方格直觉可以忽略远程攻击。",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "玩家 1 · 选择 b2 上的棋子 → 在f10吃子. 向远方敌人的直线看六角形板。 抓捕过程取了一块, 但让攻击者暴露了答案。",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "玩家 2 · 选择 g10 上的棋子 → 在f10吃子. 在同一六边形上重新捕捉。第一个捕捉已经变成了交换, 比较每一方的损失。",
-        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "白主教在C2上可以沿着明确的对角法捕捉G9上的棋子。 把它带走可以增加物质,但主教现在深入敌国领土,并可能被重新抓获。"
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "白主教在C2上可以沿着明确的对角法捕捉G9上的棋子。 把它带走可以增加物质,但主教现在深入敌国领土,并可能被重新抓获。",
+        "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw.": "移动到可用的十六进制中。 只有两个 K 将留驻, 给两个玩家都没有足够的材料来检查。 游戏将以抽取结束 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4155,28 +4162,1191 @@
         "text": "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack."
       },
       {
-        "text": "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.",
         "move": {
           "from": 100,
           "to": 16,
           "promo": ""
+        },
+        "text": "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply."
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 16,
+          "promo": ""
+        },
+        "text": "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost."
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 17,
+          "promo": ""
+        },
+        "text": "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured."
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 17,
+          "promo": ""
         }
       },
       {
-        "text": "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.",
+        "move": {
+          "from": 112,
+          "to": 88,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 103,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 89,
+          "to": 67,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 91,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 99,
+          "to": 91,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 70,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 113,
+          "to": 92,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 67,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 67,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 110,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
         "move": {
           "from": 6,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 102,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 93,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 102,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 68,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 70,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 103,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 114,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 115,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 114,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 111,
+          "to": 79,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 35,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 79,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 79,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 83,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 83,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 94,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 105,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 105,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 74,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 104,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 85,
+          "promo": "Q"
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 92,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
           "to": 16,
           "promo": ""
         }
       },
       {
-        "text": "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.",
         "move": {
-          "from": 101,
+          "from": 92,
+          "to": 71,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 77,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
           "to": 17,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 73,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 93,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 102,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 65,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 73,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 102,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 94,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 83,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 83,
+          "to": 95,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 85,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 94,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 81,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 95,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 85,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 75,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 73,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 72,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 71,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 70,
+          "promo": ""
+        },
+        "text": "Move onto the available hex. Only the two kings will remain, giving neither player enough material to checkmate. The game will end in a draw."
       }
     ]
   }

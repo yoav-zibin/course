@@ -1053,7 +1053,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "ضع أربع قطع ثم حرّكها على الخطوط. أول من يصفّ ثلاثًا في صف يفوز.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "العب في الموضع 2. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "العب في الموضع 1. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "العب في الموضع 9. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة."
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "العب في الموضع 9. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة.",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "حدد الموضع 3 → حرّك إلى النقطة 2. ستكتمل بهذه الحركة سلسلة الفوز. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1094,7 +1095,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Setze vier Steine und verschiebe sie dann entlang der Linien. Wer zuerst drei in einer Reihe hat, gewinnt.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf Feld 2 spielen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf Feld 1 spielen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf Feld 9 spielen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen."
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf Feld 9 spielen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen.",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "Feld 3 auswählen → Zu Punkt 2 ziehen. Damit ist die Gewinnreihe vollständig. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1135,7 +1137,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloca cuatro piezas y luego deslízalas por las líneas. Gana el primero que alinee tres en fila.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Juega en la posición 2. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Juega en la posición 1. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Juega en la posición 9. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto."
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Juega en la posición 9. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto.",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "Selecciona la posición 3 → Desliza al punto 2. Así se completará la línea ganadora. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1176,7 +1179,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Placez quatre pièces, puis faites-les glisser le long des lignes. Le premier qui en aligne trois gagne.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jouer en position 2. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jouer en position 1. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jouer en position 9. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point."
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jouer en position 9. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point.",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "Choisir la position 3 → Glisser au point 2. Ce coup complétera la ligne gagnante. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1217,7 +1221,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "चार मोहरे रखें, फिर उन्हें रेखाओं पर सरकाएँ। जो पहले तीन को एक पंक्ति में लाए, वही जीता।",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "स्थान 2 पर खेलें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "स्थान 1 पर खेलें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "स्थान 9 पर खेलें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें."
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "स्थान 9 पर खेलें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें.",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "स्थान 3 चुनें → बिंदु 2 पर चलें. इससे जीत की कतार पूरी होगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1258,7 +1263,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloque quatro peças e depois deslize-as pelas linhas. Vence o primeiro que alinhar três numa fila.",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jogar na posição 2. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jogar na posição 1. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jogar na posição 9. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto."
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jogar na posição 9. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto.",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "Selecionar a posição 3 → Deslizar para o ponto 2. Isso completará a linha vencedora. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1299,7 +1305,8 @@
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "放四枚棋子,然后沿线滑动。先把三子连成一线者胜。",
         "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "在位置 2 落子. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
         "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "在位置 1 落子. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
-        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "在位置 9 落子. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。"
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "在位置 9 落子. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。",
+        "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win.": "选择位置 3 → 移到点 2. 这一步将连成获胜的一线。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1338,22 +1345,72 @@
         "text": "Place four pieces, then slide along the lines. First to align three in a row wins."
       },
       {
-        "text": "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.",
         "move": {
           "place": 1
-        }
+        },
+        "text": "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line."
       },
       {
-        "text": "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.",
         "move": {
           "place": 0
+        },
+        "text": "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line."
+      },
+      {
+        "move": {
+          "place": 8
+        },
+        "text": "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point."
+      },
+      {
+        "move": {
+          "place": 4
         }
       },
       {
-        "text": "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.",
         "move": {
-          "place": 8
+          "place": 5
         }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 1
+        },
+        "text": "Select position 3 → Slide to point 2. This will complete the winning line. This move will give P2 the win."
       }
     ]
   }

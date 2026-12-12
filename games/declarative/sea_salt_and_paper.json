@@ -3971,7 +3971,8 @@
         "First to 40 points wins.": "Gana quien llegue primero a 40 puntos.",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "Jugador 1 · Robar dos cartas. Dibuja dos cartas para que puedas elegir una para guardar. La otra se hará visible en un montón de descartes.",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "Jugador 1 · Barco · amarillo → Barco · gris claro. Mantenga el barco y desechar la otra carta. Un segundo barco más tarde puede formar un par con una acción adicional.",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Jugador 1 · Terminar turno. Sea Salt & Paper se juega en rondas con un mazo de 58 cartas de papiroflexia."
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Jugador 1 · Terminar turno. Sea Salt & Paper se juega en rondas con un mazo de 58 cartas de papiroflexia.",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "Detenga la mano para activar la puntuación. El jugador 2 terminará por encima del objetivo con 42 puntos. El jugador 2 ganará."
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -4104,7 +4105,8 @@
         "First to 40 points wins.": "Le premier à 40 points gagne.",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "Joueur 1 · Piocher deux cartes. Dessinez deux cartes pour que vous puissiez choisir une à conserver. L'autre deviendra visible sur une pile de déchets.",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "Joueur 1 · Bateau · jaune → Bateau · gris clair. Gardez le bateau et jetez l'autre carte. Un deuxième bateau peut former une paire avec une action supplémentaire.",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Joueur 1 · Terminer le tour. Sea Salt & Paper se joue en manches avec un jeu de 58 cartes en origami."
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Joueur 1 · Terminer le tour. Sea Salt & Paper se joue en manches avec un jeu de 58 cartes en origami.",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "Arrêtez la main pour déclencher la notation. Le joueur 2 finira au-dessus de la cible avec 42 points. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -4237,7 +4239,8 @@
         "First to 40 points wins.": "Wer zuerst 40 Punkte erreicht, gewinnt.",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "Spieler 1 · Zwei Karten ziehen. Ziehen Sie zwei Karten, damit Sie eine wählen können, die Sie behalten können. Die andere wird auf einem Ablagestapel sichtbar.",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "Spieler 1 · Boot · gelb → Boot · hellgrau. Halten Sie das Boot und werfen Sie die andere Karte. Ein zweites Boot später kann ein Paar mit einer zusätzlichen Aktion bilden.",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Spieler 1 · Zug beenden. Sea Salt & Paper wird in Runden mit einem Stapel aus 58 Origami-Karten gespielt."
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Spieler 1 · Zug beenden. Sea Salt & Paper wird in Runden mit einem Stapel aus 58 Origami-Karten gespielt.",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "Stoppen Sie die Hand, um die Punkte zu lösen. Spieler 2 wird mit 42 Punkten über dem Ziel zu beenden. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -4370,7 +4373,8 @@
         "First to 40 points wins.": "Quem chegar primeiro a 40 pontos vence.",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "Jogador 1 · Comprar duas cartas. Desenhe duas cartas para que possa escolher uma para manter. O outro será visível numa pilha de descarte.",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "Jogador 1 · Barco · amarelo → Barco · cinza-claro. Mantenha o barco e descarte o outro cartão. Um segundo barco mais tarde pode formar um par com uma ação extra.",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Jogador 1 · Encerrar turno. Sea Salt & Paper é jogado em rodadas com um baralho de 58 cartas de origami."
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "Jogador 1 · Encerrar turno. Sea Salt & Paper é jogado em rodadas com um baralho de 58 cartas de origami.",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "Pare a mão para acertar a pontuação. O jogador 2 vai terminar acima do alvo com 42 pontos. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -4503,7 +4507,8 @@
         "First to 40 points wins.": "先到 40 分者获胜。",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "玩家 1 · 抽两张牌. 绘制两张牌, 以便您选择一个可以保留。 另一张将在丢弃堆中可见 。",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "玩家 1 · 船 · 黄色 → 船 · 浅灰色. 第二艘船以后可以组成一对 并增加一个动作",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "玩家 1 · 结束回合. Sea Salt & Paper 使用一副 58 张折纸牌分轮进行。"
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "玩家 1 · 结束回合. Sea Salt & Paper 使用一副 58 张折纸牌分轮进行。",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "停止手来触发评分。 玩家 2 将完成超过目标42分。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -4636,7 +4641,8 @@
         "First to 40 points wins.": "पहले 40 अंक तक पहुँचने वाला जीतता है।",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "खिलाड़ी 1 · दो कार्ड निकालें. दो कार्ड निकाल दो ताकि आप एक को बनाए रखने के लिए चुन सकें. अन्य ढेर पर दिखाई देगा.",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "खिलाड़ी 1 · नाव · पीला → नाव · हल्का धूसर. नाव को रखिए और दूसरा कार्ड फेंक दीजिए ।",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "खिलाड़ी 1 · बारी समाप्त करें. Sea Salt & Paper 58 ओरिगामी कार्डों के डेक के साथ राउंडों में खेला जाता है।"
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "खिलाड़ी 1 · बारी समाप्त करें. Sea Salt & Paper 58 ओरिगामी कार्डों के डेक के साथ राउंडों में खेला जाता है।",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "ऍरोटिंग करने के लिए हाथ बंद करो. खिलाड़ी 2 लक्ष्य के ऊपर 42 अंकस खत्म होगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -4769,7 +4775,8 @@
         "First to 40 points wins.": "أول من يصل إلى 40 نقطة يفوز.",
         "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.": "اللاعب 1 · اسحب بطاقتين. ارسم بطاقتين حتى تتمكن من اختيار واحدة للحفاظ عليها. سوف تصبح الأخرى مرئية على كومة التخلص منها.",
         "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.": "اللاعب 1 · قارب · أصفر → قارب · رمادي فاتح. احتفظ بالقارب وتخلص من البطاقة الأخرى. يمكن للقارب الثاني لاحقًا أن يشكل زوجًا مع إجراء إضافي.",
-        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "اللاعب 1 · إنهاء الدور. تُلعب Sea Salt & Paper على جولات بمجموعة من 58 بطاقة أوريغامي."
+        "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.": "اللاعب 1 · إنهاء الدور. تُلعب Sea Salt & Paper على جولات بمجموعة من 58 بطاقة أوريغامي.",
+        "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win.": "إيقاف اليد لتحريك التسجيل. لاعب 2 سوف ينتهي فوق الهدف مع 42 نقطة. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "Sea Salt & Paper",
@@ -5179,13 +5186,31 @@
         "text": "First to 40 points wins."
       },
       {
-        "text": "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile.",
+        "move": {
+          "action": "draw"
+        },
+        "text": "Player 1 · Draw two cards. Draw two cards so you can choose one to keep. The other will become visible on a discard pile."
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        },
+        "text": "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action."
+      },
+      {
+        "move": {
+          "action": "end"
+        },
+        "text": "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck."
+      },
+      {
         "move": {
           "action": "draw"
         }
       },
       {
-        "text": "Player 1 · Boat · yellow → Boat · light grey. Keep the boat and discard the other card. A second boat later can form a pair with an extra action.",
         "move": {
           "action": "keep",
           "index": 0,
@@ -5193,10 +5218,1510 @@
         }
       },
       {
-        "text": "Player 1 · End turn. Sea Salt & Paper is played in rounds with a 58-card origami deck.",
         "move": {
           "action": "end"
         }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "BO4",
+            "BO3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "SA3",
+            "SW3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "steal",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "FI6",
+            "FI1"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "stop"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "BO4",
+            "BO3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "SA3",
+            "SW3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "steal",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "FI6",
+            "FI1"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "lastchance"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "BO4",
+            "BO3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "SA3",
+            "SW3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "steal",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "FI6",
+            "FI1"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "stop"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "BO4",
+            "BO3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "SA3",
+            "SW3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "steal",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "FI6",
+            "FI1"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "lastchance"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "BO4",
+            "BO3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "SA3",
+            "SW3"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "steal",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "pair",
+          "cards": [
+            "FI6",
+            "FI1"
+          ]
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "end"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "keep",
+          "index": 0,
+          "pile": 0
+        }
+      },
+      {
+        "move": {
+          "action": "stop"
+        },
+        "text": "Stop the hand to trigger scoring. Player 2 will finish above the target with 42 points. Player 2 will win."
       }
     ]
   }

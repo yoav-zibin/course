@@ -236,7 +236,7 @@ export function Store() {
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={`${copyText('View details')}: ${item.name}`} onPress={()=>setDetail(item)} style={[s.sample,{height:small?92:124}]}>
         {item.kind === 'background'?<Image source={{uri:absolute(item.picture,p.baseUrl)}} accessibilityLabel={item.name} resizeMode="cover" style={{width:'100%',height:small?80:108,borderRadius:10}}/>:item.kind === 'avatar' ? <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={[s.picture,{width:sampleSize,height:sampleSize,borderRadius:sampleSize/2}]}/>
-          : item.kind === 'frame' ? <CosmeticFrame id={item.id} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={item.name} style={s.avatarImage}/></CosmeticFrame>
+          : item.kind === 'frame' ? <CosmeticFrame shopPreview id={item.id} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={item.name} style={s.avatarImage}/></CosmeticFrame>
           : <CosmeticName effect={item.kind === 'name_effect' ? item.id : undefined} color={item.kind === 'name_color' ? item.color : nameColor} style={s.nameSample}>{copyText('Player')}</CosmeticName>}
       </Pressable>
       {(NEW_ITEMS.has(item.id)||item.kind==='background')&&<Text style={s.newBadge}>{copyText('New')}</Text>}
@@ -353,7 +353,7 @@ export function Store() {
           </View>
           <ProfileBackdrop picture={background} style={s.previewStage}>
             {!background&&<View testID="store-preview-halo" pointerEvents="none" style={s.previewHalo}/>}
-            <CosmeticFrame id={frame} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
+            <CosmeticFrame shopPreview id={frame} size={sampleSize}><Image source={{uri: picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
           </ProfileBackdrop>
           <CosmeticName effect={nameEffect} color={nameColor} style={s.name} testID="store-preview-name">{name}</CosmeticName>
           {lookDetails.length>0&&<View style={s.lookTags}>{lookDetails.map(item=><View key={item.id} style={s.lookTag}><Copy small numberOfLines={1} style={s.lookTagText}>{item.name}</Copy></View>)}</View>}
@@ -369,7 +369,7 @@ export function Store() {
         </> : <>
         <Card testID="store-preview" style={s.mobileSummary}>
           <ProfileBackdrop picture={background} shade style={{flexDirection:'row',alignItems:'center',gap:16,padding:12}}>
-            <CosmeticFrame id={frame} size={80}><Image source={{uri:picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
+            <CosmeticFrame shopPreview id={frame} size={80}><Image source={{uri:picture}} accessibilityLabel={name} style={s.avatarImage}/></CosmeticFrame>
             <View style={{flex:1,minWidth:0,gap:7}}>
               <Copy small muted>{t('ui.store.your_look', {}, 'Your look')}</Copy>
               <CosmeticName effect={nameEffect} color={nameColor} style={{fontSize:17}} testID="store-preview-name">{name}</CosmeticName>

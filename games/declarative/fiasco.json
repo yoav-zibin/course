@@ -2147,7 +2147,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "جمع النرد قصة مطابقة الألوان. القيم المطبوعة وتعيين المكافآت على حد سواء العد نحو النتيجة النهائية الخاصة بك.",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "خذ يموت يستحق ثلاثة. هذا يعطي النتيجة الفورية ويبدأ مجموعة في لونه.",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "المنافس يأخذ يموت آخر يستحق ثلاثة. يموت اتخذت الآن لم يعد متاحا لأي لاعب.",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "خذ يموت الثاني لمجموعتك. قارن قيمتها الاسمية مع المكافأة التي يمكن أن تكسبها من خلال مطابقة الألوان."
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "خذ يموت الثاني لمجموعتك. قارن قيمتها الاسمية مع المكافأة التي يمكن أن تكسبها من خلال مطابقة الألوان.",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. نتيجتك هي مجموع عناصرك مضافًا إليه 3 نقاط مكافأة عن كل لون تملكه كاملًا (2 عناصر). ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "dice_title": "نرد القصة: خذ واحدًا (الرقم = النقاط)",
@@ -2185,7 +2186,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Sammeln Sie Story Würfel von passenden Farben. Die gedruckten Werte und die gesetzten Boni zählen beide auf Ihre letzte Punktzahl.",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Nehmen Sie einen sterben im Wert von drei. Dies gibt eine sofortige Partitur und startet eine Sammlung in seiner Farbe.",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "Der Rivale nimmt einen weiteren sterben im Wert von drei. Ein sterben jetzt genommen ist nicht mehr verfügbar für beide Spieler.",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Nehmen Sie eine zweite sterben für Ihre Sammlung. Vergleichen Sie seinen Nennwert mit dem Bonus, den Sie durch passende Farben verdienen konnten."
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Nehmen Sie eine zweite sterben für Ihre Sammlung. Vergleichen Sie seinen Nennwert mit dem Bonus, den Sie durch passende Farben verdienen konnten.",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. Deine Punktzahl ist die Summe deiner Gegenstände plus 3 Bonuspunkte für jede Farbe, die du vollständig besitzt (2 Gegenstände). Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "dice_title": "Geschichtenwürfel: nimm einen (Zahl = Punkte)",
@@ -2223,7 +2225,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Recoge los dados de la historia de colores que coinciden. Los valores impresos y los bonos establecidos ambos cuentan hacia su puntuación final.",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Tome un dado de tres. Esto da una puntuación inmediata y comienza una colección en su color.",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "El rival toma otro dado que vale tres. Un dado tomado ahora ya no está disponible para cualquiera de los jugadores.",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Tome un segundo morir para su colección. Compare su valor facial con el bono que podría ganar al igualar los colores."
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Tome un segundo morir para su colección. Compare su valor facial con el bono que podría ganar al igualar los colores.",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. Tu puntuación es la suma de tus objetos más 3 puntos de bonificación por cada color que tengas completo (2 objetos). Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "dice_title": "Dados de historia: toma uno (número = puntos)",
@@ -2261,7 +2264,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Recueillir des dés d'histoire de couleurs correspondantes. Les valeurs imprimées et les bonus de set comptent tous les deux vers votre score final.",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Prenez une matrice de valeur trois. Cela donne une partition immédiate et commence une collection dans sa couleur.",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "Le rival prend un autre mort vaut trois. Un mort pris maintenant n'est plus disponible pour aucun joueur.",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Prenez une seconde mort pour votre collection. Comparez sa valeur faciale avec le bonus que vous pourriez gagner en assortissant les couleurs."
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Prenez une seconde mort pour votre collection. Comparez sa valeur faciale avec le bonus que vous pourriez gagner en assortissant les couleurs.",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. Votre score est le total de vos objets plus 3 points de bonus pour chaque couleur que vous possédez en entier (2 objets). Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "dice_title": "Dés d'histoire : prenez-en un (nombre = points)",
@@ -2299,7 +2303,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "समान रंगों की कहानी ले जाएँ. मुद्रित मान हैं और अपने अंतिम अंक की तुलना में दोनों को गिनते हैं.",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "तीन के लायक तीन को लो. यह एक तत्काल अंक देता है और अपने रंग में संग्रह शुरू करता है.",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "विरोधी एक और मर जाता है तीन के लायक है. अब एक मर चुका है या तो खिलाड़ी के लिए अब उपलब्ध नहीं है.",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "अपने संग्रह के लिए दूसरी मृत्यु ले लो. इसका सामना Bonus के साथ करें आप मिल सकते हैं रंग से मिलता है."
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "अपने संग्रह के लिए दूसरी मृत्यु ले लो. इसका सामना Bonus के साथ करें आप मिल सकते हैं रंग से मिलता है.",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (2 वस्तुएँ) पर 3 बोनस अंक मिलते हैं। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "dice_title": "कहानी के पासे: एक लें (संख्या = अंक)",
@@ -2337,7 +2342,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Colete dados de história de cores correspondentes. Os valores impressos e os bônus definidos contam para a sua pontuação final.",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Tomar um die vale três. Isto dá uma pontuação imediata e começa uma coleção na sua cor.",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "O rival toma outro morto que vale três. Um morto agora não está mais disponível para nenhum dos jogadores.",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Tome um segundo die para a sua coleção. Compare seu valor facial com o bônus que você pode ganhar combinando cores."
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Tome um segundo die para a sua coleção. Compare seu valor facial com o bônus que você pode ganhar combinando cores.",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. A sua pontuação é o total dos seus objetos mais 3 pontos de bónus por cada cor que tenha completa (2 objetos). Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "dice_title": "Dados de história: tome um (número = pontos)",
@@ -2375,7 +2381,8 @@
         "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "收集匹配颜色的故事骰子。 打印值和设定奖金都算在最后分数上 。",
         "Take a die worth three. This gives an immediate score and starts a collection in its color.": "以三分的命来计算,这能立即得分, 并开始以颜色来收集。",
         "The rival takes another die worth three. A die taken now is no longer available to either player.": "对手再要一个三命 死后两个球员都不能再有",
-        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "将您的收藏再死一次。 比较它的面值和您通过匹配颜色而获得的奖金。"
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "将您的收藏再死一次。 比较它的面值和您通过匹配颜色而获得的奖金。",
+        "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win.": "1. 你的得分是你拿到的物品总分，再加上每集齐一种颜色（2件）的3分奖励。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "dice_title": "故事骰：拿一个（数字=分数）",
@@ -2408,22 +2415,58 @@
         "text": "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score."
       },
       {
-        "text": "Take a die worth three. This gives an immediate score and starts a collection in its color.",
         "move": {
           "take": 1
-        }
+        },
+        "text": "Take a die worth three. This gives an immediate score and starts a collection in its color."
       },
       {
-        "text": "The rival takes another die worth three. A die taken now is no longer available to either player.",
         "move": {
           "take": 3
+        },
+        "text": "The rival takes another die worth three. A die taken now is no longer available to either player."
+      },
+      {
+        "move": {
+          "take": 7
+        },
+        "text": "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors."
+      },
+      {
+        "move": {
+          "take": 4
         }
       },
       {
-        "text": "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.",
         "move": {
-          "take": 7
+          "take": 5
         }
+      },
+      {
+        "move": {
+          "take": 0
+        }
+      },
+      {
+        "move": {
+          "take": 6
+        }
+      },
+      {
+        "move": {
+          "take": 8
+        }
+      },
+      {
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "move": {
+          "take": 9
+        },
+        "text": "1. Your score is the total of your items plus 3 bonus points for each colour you hold completely (2 items). This move will give P1 the win."
       }
     ]
   }

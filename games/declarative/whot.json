@@ -1343,7 +1343,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "كن أول من يفرغ يدك عن طريق مطابقة الشكل أو الرقم في الأعلى.",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "اللاعب 1 · العب 10□\nالعب عشرة مربعات لمواصلة كومة.",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "اللاعب 2 · العب 13□\nثلاثة عشر من المربعات مباريات حسب الشكل على الرغم من أن عدده يختلف.",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "اللاعب 1 · اختر 20✦ لتحديد شكل → اختر △\nاستخدم بطاقة Whot لتسمية المثلثات. يؤدي استدعاء شكل إلى تغيير ما يمكن للاعب التالي لعبه."
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "اللاعب 1 · اختر 20✦ لتحديد شكل → اختر △\nاستخدم بطاقة Whot لتسمية المثلثات. يؤدي استدعاء شكل إلى تغيير ما يمكن للاعب التالي لعبه.",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "اللاعب 2 · العب 5△\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 2."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1400,7 +1401,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "Seien Sie der erste, um Ihre Hand zu leeren, indem Sie die Form oder Zahl auf der Oberseite.",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "Spieler 1 · 10□ spielen\nSpielen Sie die zehn Quadrate, um den Stapel fortzusetzen.",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "Spieler 2 · 13□ spielen\nDie dreizehn Quadrate entsprechen nach Form, obwohl ihre Zahl sich unterscheidet.",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Spieler 1 · Wähle 20✦, um eine Form anzusagen → △ wählen\nBenutze eine Whot-Karte, um Dreiecke zu benennen. Das Aufrufen einer Form ändert, was der nächste Spieler spielen kann."
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Spieler 1 · Wähle 20✦, um eine Form anzusagen → △ wählen\nBenutze eine Whot-Karte, um Dreiecke zu benennen. Das Aufrufen einer Form ändert, was der nächste Spieler spielen kann.",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "Spieler 2 · 5△ spielen\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1457,7 +1459,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "Sé el primero en vaciar la mano haciendo coincidir la forma o el número en la parte superior.",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "Jugador 1 · Jugar 10□\nJuega el diez de cuadrados para continuar con el montón.",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "Jugador 2 · Jugar 13□\nEl trece de cuadrados coincide por forma, aunque su número difiere.",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Jugador 1 · Selecciona 20✦ para pedir una figura → Elegir △\nUtilice una carta Whot para nombrar triángulos. Llamar a una forma cambia lo que el siguiente jugador puede jugar."
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Jugador 1 · Selecciona 20✦ para pedir una figura → Elegir △\nUtilice una carta Whot para nombrar triángulos. Llamar a una forma cambia lo que el siguiente jugador puede jugar.",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "Jugador 2 · Jugar 5△\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 2."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1514,7 +1517,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "Soyez d'abord videz votre main en fonction de la forme ou du numéro sur le dessus.",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "Joueur 1 · Jouer 10□\nJouez le dix de carrés pour continuer la pile.",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "Joueur 2 · Jouer 13□\nLes treize carrés correspondent par leur forme même si leur nombre diffère.",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Joueur 1 · Sélectionnez 20✦ pour annoncer une forme → Choisir △\nUtilisez une carte Wot pour nommer des triangles. Appeler une forme change ce que le prochain joueur peut jouer."
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Joueur 1 · Sélectionnez 20✦ pour annoncer une forme → Choisir △\nUtilisez une carte Wot pour nommer des triangles. Appeler une forme change ce que le prochain joueur peut jouer.",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "Joueur 2 · Jouer 5△\nCe coup videra la main du gagnant. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1571,7 +1575,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "सबसे पहले अपने हाथ को खाली करने के लिए शीर्ष पर आकार या संख्या के अनुरूप हो जाओ।",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "खिलाड़ी 1 · 10□ खेलें\nदस वर्गों को खेलने के लिए पील जारी रखें।",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "खिलाड़ी 2 · 13□ खेलें\n13 वर्गों में से एक आकार के अनुसार मैच करता है, हालांकि इसकी संख्या अलग है।",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "खिलाड़ी 1 · आकार चुनने के लिए 20✦ दबाएँ → △ चुनें\nत्रिकोणों को नामित करने के लिए एक Whot कार्ड का उपयोग करें। एक आकार को कॉल करना बदलता है कि अगले खिलाड़ी क्या खेल सकता है।"
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "खिलाड़ी 1 · आकार चुनने के लिए 20✦ दबाएँ → △ चुनें\nत्रिकोणों को नामित करने के लिए एक Whot कार्ड का उपयोग करें। एक आकार को कॉल करना बदलता है कि अगले खिलाड़ी क्या खेल सकता है।",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "खिलाड़ी 2 · 5△ खेलें\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1628,7 +1633,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "Seja primeiro a esvaziar a mão combinando com a forma ou número no topo.",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "Jogador 1 · Jogar 10□\nJogue o dez de quadrados para continuar a pilha.",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "Jogador 2 · Jogar 13□\nO treze de quadrados combina por forma, mesmo que seu número difere.",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Jogador 1 · Selecione 20✦ para pedir uma forma → Escolher △\nUse uma carta Whot para nomear triângulos. Chamar uma forma muda o que o próximo jogador pode jogar."
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "Jogador 1 · Selecione 20✦ para pedir uma forma → Escolher △\nUse uma carta Whot para nomear triângulos. Chamar uma forma muda o que o próximo jogador pode jogar.",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "Jogador 2 · Jogar 5△\nEsta jogada esvaziará a mão do vencedor. O jogador 2 vencerá."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1685,7 +1691,8 @@
         "Be first to empty your hand by matching the shape or number on top.": "先通过匹配顶部的形状或数字来清空你的手 。",
         "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.": "玩家 1 · 打出 10□\n播放十平方块继续堆放",
         "Player 2 · Play 13□\nThe thirteen of squares matches by shape even though its number differs.": "玩家 2 · 打出 13□\n十三个方形的十三个方形相匹配,尽管其数量不同。",
-        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "玩家 1 · 选择 20✦ 后指定图形 → 选择 △\n使用 What 牌来命名三角形。 调用形状会改变下一个玩家可以玩什么。"
+        "Player 1 · Select 20✦ to call a shape → Choose △\nUse a Whot card to name triangles. Calling a shape changes what the next player can play.": "玩家 1 · 选择 20✦ 后指定图形 → 选择 △\n使用 What 牌来命名三角形。 调用形状会改变下一个玩家可以玩什么。",
+        "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win.": "玩家 2 · 打出 5△\n这一步将让胜者出完手牌。 玩家2将获胜。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1843,8 +1850,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Be first to empty your hand by matching the shape or number on top.",
-        "move": null
+        "text": "Be first to empty your hand by matching the shape or number on top."
       },
       {
         "text": "Player 1 · Play 10□\nPlay the ten of squares to continue the pile.",
@@ -1864,6 +1870,432 @@
           "card": 103,
           "shape": 1
         }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 102,
+          "shape": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 101,
+          "shape": 2
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 104,
+          "shape": 4
+        }
+      },
+      {
+        "move": {
+          "card": 87
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 82
+        }
+      },
+      {
+        "move": {
+          "card": 62
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 74
+        }
+      },
+      {
+        "move": {
+          "card": 65
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 63
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 100,
+          "shape": 0
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 85
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 84
+        }
+      },
+      {
+        "move": {
+          "card": 88
+        }
+      },
+      {
+        "move": {
+          "card": 83
+        }
+      },
+      {
+        "move": {
+          "card": 81
+        }
+      },
+      {
+        "move": {
+          "card": 61
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 67
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 71
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 54
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 53
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 101,
+          "shape": 3
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "card": 61
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        },
+        "text": "Player 2 · Play 5△\nThis play will empty the winning hand. Player 2 will win."
       }
     ]
   }

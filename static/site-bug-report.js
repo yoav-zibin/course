@@ -301,12 +301,18 @@
     for (const child of children.flat()) if (child != null) node.append(child instanceof Node ? child : String(child));
     return node;
   }
-  function place() {
+  function place(promote = false) {
     if (!overlay || claimed) return;
     const modals = Array.from(document.querySelectorAll("dialog[open]")).filter(node => {try {return node.matches(":modal");} catch {return true;}});
-    const parent = modals[modals.length - 1] || document.fullscreenElement || document.body;
+    const active = document.activeElement?.closest("dialog");
+    const parent = (modals.includes(active) ? active : modals[modals.length - 1]) || document.fullscreenElement || document.body;
     if (overlay.parentElement !== parent) parent.appendChild(overlay);
-    try {if (typeof overlay.showPopover === "function" && !overlay.matches(":popover-open")) overlay.showPopover();} catch { /* Transient DOM update. */ }
+    try {
+      if (typeof overlay.showPopover === "function") {
+        if (promote && overlay.matches(":popover-open")) overlay.hidePopover();
+        if (!overlay.matches(":popover-open")) overlay.showPopover();
+      }
+    } catch { /* Transient DOM update. */ }
     const screen = window.visualViewport, width = screen?.width || innerWidth, height = screen?.height || innerHeight;
     control.style.left = `${(screen?.offsetLeft || 0) + 5 + position.x * Math.max(0, width - 46)}px`;
     control.style.top = `${(screen?.offsetTop || 0) + 2 + position.y * Math.max(0, height - 36)}px`;
@@ -351,10 +357,10 @@
     control.addEventListener("pointercancel", () => {drag = null; suppressClick = true;});
     control.addEventListener("click", event => {if (suppressClick && event.detail !== 0) {suppressClick = false; return;} void openReport();});
     place();
-    const observer = new MutationObserver(place); observer.observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["open"]});
-    document.addEventListener("toggle", event => {if (event.target !== overlay) place();}, true);
-    document.addEventListener("fullscreenchange", place); window.addEventListener("resize", place);
-    window.visualViewport?.addEventListener("resize", place); window.visualViewport?.addEventListener("scroll", place);
+    const observer = new MutationObserver(() => place()); observer.observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["open"]});
+    document.addEventListener("toggle", event => {if (event.target !== overlay) place(true);}, true);
+    document.addEventListener("fullscreenchange", () => place(true)); window.addEventListener("resize", () => place());
+    window.visualViewport?.addEventListener("resize", () => place()); window.visualViewport?.addEventListener("scroll", () => place());
   }
   function loadCapture() {
     if (capture) return Promise.resolve(capture);
@@ -373,7 +379,8 @@
     place(); control?.focus();
   }
   async function openReport() {
-    if (claimed || !topLevel || captureBusy || dialog?.open) return;
+    if (claimed || !topLevel || captureBusy) return;
+    if (dialog?.open) {dialog.querySelector("textarea")?.focus(); return;}
     syncScope(); const capturedScope = scope; captureBusy = true; control?.setAttribute("aria-busy", "true");
     let screenshot = null, captureFailed = false, timer;
     try {screenshot = await Promise.race([loadCapture().then(fn => fn()), new Promise((_, reject) => {timer = setTimeout(() => reject(new Error(t("ui.site_bug.capture_unavailable", "Screenshot unavailable. You can still send the report."))), 8000);})]);}

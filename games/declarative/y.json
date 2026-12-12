@@ -892,7 +892,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "انضم إلى جميع الجوانب الثلاثة لللوحة الثلاثية بسلسلة واحدة. لمس حافتين ليس سوى جزء من المهمة.",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "المطالبة عرافة الأولى كنقطة انطلاق. سلسلة يمكن أن تتفرع، لذلك لا تحتاج تشغيل مباشرة عبر المجلس.",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "يأخذ الخصم عرافة مجاورة. فإنه يمنع اتجاه واحد ولكن لا التقاط الحجر لعبت بالفعل.",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "مد السلسلة الأولى إلى عرافة مجاورة أخرى. عندما ينمو نحو الجانبين ، اترك فرعًا محتملًا نحو الثالث."
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "مد السلسلة الأولى إلى عرافة مجاورة أخرى. عندما ينمو نحو الجانبين ، اترك فرعًا محتملًا نحو الثالث.",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "الخلية 13. وأول لاعب تشكل أحجاره مجموعة واحدة متصلة تلامس جوانب المثلث الثلاثة يفوز — يمكن للسلسلة أن تتجول في أي مكان، والزوايا تُحسب لجانبيها معاً. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "cell_label": "الخلية {n}",
@@ -925,7 +926,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Verbinden Sie alle drei Seiten des Dreiecks mit einer einzigen Kette. Berühren Sie zwei Kanten ist nur ein Teil der Aufgabe.",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Die erste Hex als Ausgangspunkt. Eine Kette kann verzweigen, so dass sie nicht gerade über die gesamte Linie laufen muss.",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "Der Gegner nimmt einen benachbarten Hex. Er blockiert eine Richtung, fängt aber den bereits gespielten Stein nicht ein.",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Die erste Kette in eine andere angrenzende Hex. Während sie zu zwei Seiten wächst, lassen Sie einen möglichen Zweig in Richtung der dritten."
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Die erste Kette in eine andere angrenzende Hex. Während sie zu zwei Seiten wächst, lassen Sie einen möglichen Zweig in Richtung der dritten.",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "Feld 13. Der erste Spieler, dessen Steine eine einzige verbundene Gruppe bilden, die alle drei Seiten des Dreiecks berührt, gewinnt — die Kette darf überall wandern, und Ecken zählen für beide ihrer Seiten. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "cell_label": "Feld {n}",
@@ -958,7 +960,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Unir los tres lados de la tabla triangular con una sola cadena. Tocar dos bordes es sólo parte de la tarea.",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Reclama el primer hexadecimal como punto de partida. Una cadena puede ramificarse, por lo que no necesita correr directamente a través del tablero.",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "El oponente toma un hex vecino. Bloquea una dirección pero no captura la piedra ya jugada.",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Extienda la primera cadena en otro hexágono adyacente. A medida que crece hacia dos lados, deje una posible rama hacia el tercero."
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Extienda la primera cadena en otro hexágono adyacente. A medida que crece hacia dos lados, deje una posible rama hacia el tercero.",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "Celda 13. El primer jugador cuyas piedras formen un solo grupo conectado que toque los tres lados del triángulo gana — la cadena puede vagar por donde quiera, y las esquinas cuentan para sus dos lados. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "cell_label": "Celda {n}",
@@ -991,7 +994,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Joindre les trois côtés de la planche triangulaire avec une seule chaîne. Toucher deux bords n'est qu'une partie de la tâche.",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Une chaîne peut se brancher, donc elle n'a pas besoin de courir tout droit sur le tableau.",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "L'adversaire prend un hexagone voisin. Il bloque une direction mais ne capture pas la pierre déjà jouée.",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Étendre la première chaîne dans un autre hexagone adjacent. Comme elle pousse vers deux côtés, laisser une branche possible vers le troisième."
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Étendre la première chaîne dans un autre hexagone adjacent. Comme elle pousse vers deux côtés, laisser une branche possible vers le troisième.",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "Case 13. Le premier joueur dont les pierres forment un seul groupe connecté touchant les trois côtés du triangle gagne — la chaîne peut errer n'importe où, et les coins comptent pour leurs deux côtés. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "cell_label": "Case {n}",
@@ -1024,7 +1028,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "दो किनारों को छूना कार्य का केवल एक हिस्सा है ।",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "शुरू के मुद्दे के रूप में पहले हेक्सर की जाँच कीजिए ।",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "विरोधी पड़ोसी को हेक्सिंग करता है ।",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "पहले ज़ंजीर को एक और साथ केस्क में रखो ।"
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "पहले ज़ंजीर को एक और साथ केस्क में रखो ।",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "खाना 13. जिसका पत्थर-समूह सबसे पहले एक जुड़ा हुआ समूह बनाकर त्रिभुज की तीनों भुजाओं को छुए, वह जीतता है — शृंखला कहीं भी घूम सकती है, और कोने अपनी दोनों भुजाओं के लिए गिने जाते हैं। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "cell_label": "खाना {n}",
@@ -1057,7 +1062,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Junte-se aos três lados da placa triangular com uma única cadeia. Tocar duas arestas é apenas parte da tarefa.",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Reclamar o primeiro hexadecime como um ponto de partida. Uma cadeia pode ramificar, então não precisa correr diretamente através do tabuleiro.",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "O adversário toma um hexadeno vizinho. Bloqueia uma direção, mas não captura a pedra já jogada.",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Estenda a primeira corrente em outro hexadeno adjacente. À medida que cresce em direção a dois lados, deixe um possível ramo em direção ao terceiro."
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Estenda a primeira corrente em outro hexadeno adjacente. À medida que cresce em direção a dois lados, deixe um possível ramo em direção ao terceiro.",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "Casa 13. O primeiro jogador cujas pedras formem um único grupo ligado tocando os três lados do triângulo vence — a cadeia pode vaguear por onde quiser, e os cantos contam para os seus dois lados. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "cell_label": "Casa {n}",
@@ -1090,7 +1096,8 @@
         "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "将三角板的所有三边都连成一个链条。 触摸两边只是任务的一部分。",
         "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "将第一个十六进制作为起点。 链条可以分解, 所以它不需要直通所有。",
         "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "对手取近邻的十六进制。 它阻断了一个方向, 但无法捕捉已经播放的石头 。",
-        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "将第一个链条伸展到另一个邻近的螺旋。当它朝两边增长的时候,在第三个线条上留一个可能的分支。"
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "将第一个链条伸展到另一个邻近的螺旋。当它朝两边增长的时候,在第三个线条上留一个可能的分支。",
+        "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win.": "第 13 格. 谁的棋子先形成一个连通群并同时接触三角形的三条边，谁就获胜——链条可以任意蜿蜒，角格同时算作其两条边。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "cell_label": "第 {n} 格",
@@ -1205,22 +1212,108 @@
         "text": "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task."
       },
       {
-        "text": "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.",
         "move": {
           "cell": 10
-        }
+        },
+        "text": "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board."
       },
       {
-        "text": "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.",
         "move": {
           "cell": 11
+        },
+        "text": "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played."
+      },
+      {
+        "move": {
+          "cell": 9
+        },
+        "text": "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third."
+      },
+      {
+        "move": {
+          "cell": 6
         }
       },
       {
-        "text": "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.",
         "move": {
-          "cell": 9
+          "cell": 8
         }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 20
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        },
+        "text": "Cell 13. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. This move will give P2 the win."
       }
     ]
   }

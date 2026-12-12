@@ -4522,7 +4522,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "Jugador 2 · Jugar J♥ → Barrer el suelo. El jack barre todo el piso, eso asegura las cartas inmediatamente, aunque un jack barrer común no gana ningún bono basra.",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "Jugador 1 · Jugar 2♠ → Jugar al suelo. El piso está vacío, por lo que los dos no pueden capturar nada. Se queda en la mesa y se pone a disposición del siguiente jugador.",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "Jugador 2 · Jugar 5♦ → Jugar al suelo. Captura cartas del suelo emparejando el rango, o con una carta numérica cuyo valor iguale la suma de un grupo de cartas numéricas del suelo.",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "Jugador 1 · Jugar 5♣ → Seleccionar una captura → Capturar. Una carta que puede capturar debe capturar, y debe llevarse todo lo que pueda llevarse."
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "Juega el as de corazones para tomar el as de picas. La puntuación de las capturas pondrá al jugador 1 por delante de 86 a 17. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Basra",
@@ -4611,7 +4611,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "Joueur 2 · Jouer J♥ → Balayer le sol. Le jack balaye tout le sol. Cela assure les cartes immédiatement, bien qu'un jack balay ordinaire ne gagne aucun bonus basra.",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "Joueur 1 · Jouer 2♠ → Jouer au sol. Le plancher est vide, de sorte que les deux ne peuvent rien capturer. Il reste sur la table et devient disponible pour le prochain joueur.",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "Joueur 2 · Jouer 5♦ → Jouer au sol. Capturez les cartes du sol par rang égal, ou avec une carte numérale dont la valeur égale la somme d'un groupe de cartes numérales du sol.",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "Joueur 1 · Jouer 5♣ → Sélectionner une prise → Capturer. Une carte qui peut capturer doit capturer, et doit prendre tout ce qu'elle peut prendre."
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "Jouer l'as de cœur pour prendre l'as de piques. En s'appuyant sur les captures, le joueur 1 sera devant 86 à 17. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Basra",
@@ -4700,7 +4700,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "Spieler 2 · J♥ spielen → Boden fegen. Der Jack fegt den ganzen Boden. Das sichert die Karten sofort, obwohl ein gewöhnlicher Jack fegt keinen Basra-Bonus verdient.",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "Spieler 1 · 2♠ spielen → Auf den Boden spielen. Der Boden ist leer, so dass die beiden nichts erfassen können. Er bleibt auf dem Tisch und wird dem nächsten Spieler zugänglich.",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "Spieler 2 · 5♦ spielen → Auf den Boden spielen. Fange Bodenkarten durch gleichen Rang oder mit einer Zahlenkarte, deren Wert der Summe einer Gruppe von Zahlenkarten des Bodens entspricht.",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "Spieler 1 · 5♣ spielen → Einen Fang auswählen → Fangen. Eine Karte, die fangen kann, muss fangen und alles nehmen, was sie nehmen kann."
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "Spielen Sie das Herz-Ass, um das Pik-Ass zu nehmen. Die Wertung der Captures wird Spieler 1 vor der 86 zu 17. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Basra",
@@ -4789,7 +4789,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "Jogador 2 · Jogar J♥ → Varrer o chão. O valete varre todo o piso. Isso protege as cartas imediatamente, embora um valete comum não ganhe bónus basra.",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "Jogador 1 · Jogar 2♠ → Jogar no chão. O chão está vazio, por isso os dois não podem capturar nada. Fica na mesa e fica disponível para o próximo jogador.",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "Jogador 2 · Jogar 5♦ → Jogar no chão. Capture cartas do chão combinando o posto, ou com uma carta numérica cujo valor seja igual à soma de um grupo de cartas numéricas do chão.",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "Jogador 1 · Jogar 5♣ → Selecionar uma captura → Capturar. Uma carta que pode capturar deve capturar, e deve levar tudo o que pode levar."
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "Jogue o ás de corações para tomar o ás de espadas. Marcar as capturas vai colocar o jogador 1 à frente por 86 a 17. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Basra",
@@ -4878,7 +4878,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "玩家 2 · 打出 J♥ → 横扫地面. 整层楼都是杰克,这能立即保证卡片的安全",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "玩家 1 · 打出 2♠ → 打到地面. 地板是空的, 所以两个无法捕捉任何东西。 它留在桌上, 并且可以提供给下一个玩家 。",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "玩家 2 · 打出 5♦ → 打到地面. 用相同点数捕捉地面牌，或用一张数字牌捕捉一组数值之和等于它的地面数字牌。",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "玩家 1 · 打出 5♣ → 选择一种吃牌 → 捕捉. 能捕捉的牌必须捕捉，且必须拿走它能拿走的一切。"
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "播放红桃 A 以取黑桃 A 。 抓取的分级将使玩家 1 领先86到17, 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "巴斯拉",
@@ -4967,7 +4967,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "खिलाड़ी 2 · J♥ खेलें → फ़र्श साफ़ करें. यह पूरी ज़मीन को ढक देता है ।",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "खिलाड़ी 1 · 2♠ खेलें → फ़र्श पर खेलें. यह मेज़ पर रहता है और अगले खिलाड़ी के लिए उपलब्ध होता है ।",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "खिलाड़ी 2 · 5♦ खेलें → फ़र्श पर खेलें. रैंक मिलाकर फ़र्श के पत्ते पकड़ें, या ऐसे अंक वाले पत्ते से जिसका मूल्य फ़र्श के अंक वाले पत्तों के समूह के योग के बराबर हो।",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "खिलाड़ी 1 · 5♣ खेलें → एक पकड़ चुनें → पकड़ें. जो पत्ता पकड़ सकता है उसे पकड़ना ही होगा, और वह सब लेना होगा जो वह ले सकता है।"
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "हुकुम का इक्का लेने के लिए लाल पान का इक्का को खेलें. कैप्चर करने पर खिलाड़ी को 1 से 17 तक के खिलाड़ी पर ले जाया जाएगा."
       },
       "client_strings": {
         "title": "बसरा",
@@ -5056,7 +5056,7 @@
         "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.": "اللاعب 2 · العب J♥ → اكنس الأرضية. جاك يكتسح الطابق بأكمله. هذا يؤمن البطاقات على الفور ، على الرغم من أن عملية الاجتياح العادية لا تكسب مكافأة الباسرا.",
         "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.": "اللاعب 1 · العب 2♠ → العب إلى الأرضية. الأرضية فارغة ، لذلك لا يمكن للاثنين التقاط أي شيء. يبقى على الطاولة ويصبح متاحًا للاعب التالي.",
         "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.": "اللاعب 2 · العب 5♦ → العب إلى الأرضية. التقط أوراق الأرضية بمطابقة الرتبة، أو بورقة رقمية تساوي قيمتها مجموع مجموعة من أوراق الأرضية الرقمية.",
-        "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.": "اللاعب 1 · العب 5♣ → اختر مجموعة للأخذ → التقط. الورقة التي تستطيع الالتقاط يجب أن تلتقط، ويجب أن تأخذ كل ما تستطيع أخذه."
+        "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win.": "لعب الآس من القلوب لاتخاذ الآس البستوني. سوف يسجل تسجيلات وضع لاعب 1 إلى الأمام من قبل 86 إلى 17. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "البصرة",
@@ -5277,31 +5277,297 @@
         "text": "The classic Middle Eastern fishing game for two: capture floor cards by rank or by sums, sweep the floor with a jack, and clear it for a 10-point basra."
       },
       {
-        "text": "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus.",
         "move": {
           "card": "JH"
-        }
+        },
+        "text": "Player 2 · Play J♥ → Sweep the floor. The jack sweeps the entire floor. That secures the cards immediately, though an ordinary jack sweep earns no basra bonus."
       },
       {
-        "text": "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player.",
         "move": {
           "card": "2S"
-        }
+        },
+        "text": "Player 1 · Play 2♠ → Play to the floor. The floor is empty, so the two cannot capture anything. It stays on the table and becomes available to the next player."
       },
       {
-        "text": "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards.",
         "move": {
           "card": "5D"
-        }
+        },
+        "text": "Player 2 · Play 5♦ → Play to the floor. Capture floor cards by matching rank, or with a numeral card whose value equals the sum of a group of numeral floor cards."
       },
       {
-        "text": "Player 1 · Play 5♣ → Select a capture → Capture. A card that can capture must capture, and must take everything it can take.",
         "move": {
           "card": "5C",
           "take": [
             "5D"
           ]
         }
+      },
+      {
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "KD",
+          "take": [
+            "KC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "6H",
+          "take": [
+            "6D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "QD",
+          "take": [
+            "QC"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "move": {
+          "card": "6S",
+          "take": [
+            "2S",
+            "4S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "9S",
+          "take": [
+            "9D"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AC",
+          "take": [
+            "AD"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "4H"
+        }
+      },
+      {
+        "move": {
+          "card": "2H"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "9C",
+          "take": [
+            "2H",
+            "7C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "move": {
+          "card": "7H",
+          "take": [
+            "4H",
+            "3S"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "10S",
+          "take": [
+            "8C",
+            "2C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "JD"
+        }
+      },
+      {
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "3H"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "3D",
+          "take": [
+            "3H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "8S",
+          "take": [
+            "8H"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "4D",
+          "take": [
+            "4C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "QS",
+          "take": [
+            "QH"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH",
+          "take": [
+            "AS"
+          ]
+        },
+        "text": "Play the ace of hearts to take the ace of spades. Scoring the captures will put Player 1 ahead by 86 to 17. Player 1 will win."
       }
     ]
   }

@@ -18,7 +18,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "يفوز أول من يصل خمسة أحجار أو أكثر من لونه في خط متصل أفقياً أو عمودياً أو قطرياً.",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "اللاعب 1 · ضع حجراً عند H8. يمكن أن ينمو الحجر المركزي إلى خط أفقي أو رأسي أو قطري. خمسة أحجار متصلة على أي خط واحد ستفوز.",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "اللاعب 2 · ضع حجراً عند G8. اللعب بجانب الحجر المركزي يغلق امتداد واحد ممكن في حين بدء خط للون آخر.",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "اللاعب 1 · ضع حجراً عند H7. أول خط من خمسة أو أكثر يفوز."
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "اللاعب 1 · ضع حجراً عند H7. أول خط من خمسة أو أكثر يفوز.",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "ضع الحجر في الفجوة. وسوف يربط خمسة أحجار ودية في خط مستقيم واحد. لاعب 1 سيفوز."
       },
       "client_strings": {
         "server_bad_move": "حركة غير قانونية",
@@ -54,7 +55,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "Wer zuerst fünf oder mehr eigene Steine ohne Lücke waagerecht, senkrecht oder diagonal verbindet, gewinnt.",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "Spieler 1 · Stein auf H8 setzen. Der Mittelstein kann horizontal, vertikal oder diagonal zu einer Linie wachsen. Fünf miteinander verbundene Steine auf einer Linie werden gewinnen.",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "Spieler 2 · Stein auf G8 setzen. Das Spielen neben dem Mittelstein schließt eine mögliche Erweiterung beim Starten einer Linie für die andere Farbe.",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Spieler 1 · Stein auf H7 setzen. Die erste Reihe aus mindestens fünf gewinnt."
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Spieler 1 · Stein auf H7 setzen. Die erste Reihe aus mindestens fünf gewinnt.",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "Platzieren Sie den Stein in der Lücke. Es verbindet fünf freundliche Steine in einer geraden Linie. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_bad_move": "Ungültiger Zug",
@@ -90,7 +92,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "Gana quien primero conecta cinco o más fichas de su color en una línea continua horizontal, vertical o diagonal.",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "Jugador 1 · Colocar una ficha en H8. La piedra central puede crecer en una línea horizontal, vertical o diagonal. Cinco piedras conectadas en cualquier línea ganarán.",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "Jugador 2 · Colocar una ficha en G8. Jugar junto a la piedra central cierra una posible extensión mientras se inicia una línea para el otro color.",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Jugador 1 · Colocar una ficha en H7. La primera línea de cinco o más gana."
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Jugador 1 · Colocar una ficha en H7. La primera línea de cinco o más gana.",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "Coloca la piedra en el hueco. Conectará cinco piedras amistosas en una línea recta. El jugador 1 ganará."
       },
       "client_strings": {
         "server_bad_move": "Jugada ilegal",
@@ -126,7 +129,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "Le premier à aligner au moins cinq pierres de sa couleur sans interruption à l’horizontale, à la verticale ou en diagonale gagne.",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "Joueur 1 · Poser une pierre en H8. La pierre centrale peut se développer en une ligne horizontale, verticale ou diagonale. Cinq pierres connectées sur une ligne gagneront.",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "Joueur 2 · Poser une pierre en G8. Jouer à côté de la pierre centrale ferme une extension possible tout en commençant une ligne pour l'autre couleur.",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Joueur 1 · Poser une pierre en H7. Une ligne de cinq ou plus gagne."
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Joueur 1 · Poser une pierre en H7. Une ligne de cinq ou plus gagne.",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "Placez la pierre dans l'écart. Il reliera cinq pierres amicales en une ligne droite. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_bad_move": "Coup interdit",
@@ -162,7 +166,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "जो अपने रंग की पाँच या अधिक गोटियाँ पहले बिना किसी अंतर के आड़ी, खड़ी या तिरछी पंक्ति में जोड़ता है, वह जीतता है।",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "खिलाड़ी 1 · H8 पर गोटी रखें. केंद्र में पत्थर की लंबाई, खड़े या धीमी होती है ।",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "खिलाड़ी 2 · G8 पर गोटी रखें. केंद्र पत्थर के किनारे खेल रहे एक संभव विस्तार को बन्द करते हुए अन्य रंग के लिए एक पंक्ति प्रारंभ करते हुए.",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "खिलाड़ी 1 · H7 पर गोटी रखें. पहले पाँच या अधिक की पंक्ति जीतती है।"
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "खिलाड़ी 1 · H7 पर गोटी रखें. पहले पाँच या अधिक की पंक्ति जीतती है।",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "पत्थर को बीच में जगह दो. यह एक सीधे लाइन में पाँच दोस्ताना पत्थरों से जोड़ देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_bad_move": "अवैध चाल",
@@ -198,7 +203,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "Vence quem primeiro alinhar cinco ou mais pedras da sua cor, sem interrupção, na horizontal, vertical ou diagonal.",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "Jogador 1 · Colocar uma pedra em H8. A pedra central pode crescer em uma linha horizontal, vertical ou diagonal. Cinco pedras conectadas em qualquer linha vai ganhar.",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "Jogador 2 · Colocar uma pedra em G8. Jogando ao lado da pedra central fecha uma possível extensão enquanto inicia uma linha para a outra cor.",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Jogador 1 · Colocar uma pedra em H7. A primeira linha de cinco ou mais vence."
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "Jogador 1 · Colocar uma pedra em H7. A primeira linha de cinco ou mais vence.",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "Coloque a pedra na lacuna. Ele vai conectar cinco pedras amigáveis em uma linha reta. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_bad_move": "Jogada ilegal",
@@ -234,7 +240,8 @@
         "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins.": "先在横线、竖线或斜线上将至少五颗同色棋子连续连成一线的一方获胜。",
         "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.": "玩家 1 · 在H8落子. 中心石可以水平、 垂直或对角长成一条线。 任何一条线上五个连接的石块都会赢。",
         "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.": "玩家 2 · 在G8落子. 与中间石一起玩, 关闭一个可能的扩展, 并开始为另一颜色开一条线 。",
-        "Player 1 · Place a stone at H7. The first line of five or more wins.": "玩家 1 · 在H7落子. 先连成五子或更多者获胜。"
+        "Player 1 · Place a stone at H7. The first line of five or more wins.": "玩家 1 · 在H7落子. 先连成五子或更多者获胜。",
+        "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win.": "将石头放在悬崖上, 它将将五个友好的石头连接到一条直线上。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "server_bad_move": "非法着法",
@@ -4912,22 +4919,63 @@
         "text": "The first to connect five or more stones of their color in an unbroken horizontal, vertical or diagonal line wins."
       },
       {
-        "text": "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win.",
         "move": {
           "cell": 112
-        }
+        },
+        "text": "Player 1 · Place a stone at H8. The center stone can grow into a line horizontally, vertically or diagonally. Five connected stones on any one line will win."
       },
       {
-        "text": "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color.",
         "move": {
           "cell": 111
+        },
+        "text": "Player 2 · Place a stone at G8. Playing alongside the center stone closes one possible extension while starting a line for the other color."
+      },
+      {
+        "move": {
+          "cell": 97
+        },
+        "text": "Player 1 · Place a stone at H7. The first line of five or more wins."
+      },
+      {
+        "move": {
+          "cell": 127
         }
       },
       {
-        "text": "Player 1 · Place a stone at H7. The first line of five or more wins.",
         "move": {
-          "cell": 97
+          "cell": 95
         }
+      },
+      {
+        "move": {
+          "cell": 54
+        }
+      },
+      {
+        "move": {
+          "cell": 96
+        }
+      },
+      {
+        "move": {
+          "cell": 224
+        }
+      },
+      {
+        "move": {
+          "cell": 98
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 94
+        },
+        "text": "Place the stone in the gap. It will connect five friendly stones in one straight line. Player 1 will win."
       }
     ]
   }

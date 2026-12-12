@@ -887,8 +887,10 @@ class QueryStore:
             vote, totals = (fetched.get(("doc", ref.path)) for ref in refs)
         return (self._game_vote_of(vote) if vote else None), self._game_vote_totals_of(game_id, totals)
 
-    def put_game_vote(self, vote, totals):
+    def put_game_vote(self, vote, totals, *, replaces_user_id=None):
         with self.atomic():
+            if replaces_user_id:
+                self.raw_put(self._game_vote_ref(vote.game_id, replaces_user_id), None)
             self.raw_put(self._game_vote_ref(vote.game_id, vote.user_id), {
                 "game_id": vote.game_id, "user_id": vote.user_id, "vote": vote.vote,
                 "match_id": vote.match_id, "comment": vote.comment, "comment_at": vote.comment_at,
@@ -921,10 +923,15 @@ class QueryStore:
             after = docs[-1].id
 
     def list_game_votes(self, game_id):
-        """One game's votes (admin only), in bounded pages."""
+        return self._game_votes_by("game_id", game_id)
+
+    def list_user_game_votes(self, user_id):
+        return self._game_votes_by("user_id", user_id)
+
+    def _game_votes_by(self, field, value):
         votes, after = [], None
         while True:
-            docs = self._query("game_votes", [("game_id", "==", game_id)], limit=LEGACY_LIMIT, after=after)
+            docs = self._query("game_votes", [(field, "==", value)], limit=LEGACY_LIMIT, after=after)
             votes.extend(self._game_vote_of(data) for doc in docs if (data := doc.to_dict()))
             if len(docs) < LEGACY_LIMIT:
                 return votes

@@ -1025,7 +1025,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "ابحث عن الحرف المفقود النهائي أو استمر حتى يقوم اللاعب الآخر بإجراء ستة تخمينات خاطئة.",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "جرب E ، حرف العلة المشترك. هذه المرة لا يظهر E ، وملكة جمال التهم ضد اللاعب الذي حاول ذلك.",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "يحاول الخصم T لاختبار حرف ساكن متكرر. كما أنه يخطئ ، لذلك فإن كلا اللاعبين الآن لديهما ملكة جمال خاصة بهم.",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "A. A يظهر في الكلمة المخفية، وإعطاء كلا اللاعبين موقف أنها يمكن أن بناء التخمينات القادمة حولها."
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "A. A يظهر في الكلمة المخفية، وإعطاء كلا اللاعبين موقف أنها يمكن أن بناء التخمينات القادمة حولها.",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "خمّن الحرف N. بكشف هذا الحرف ستكتمل الكلمة المخفية. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "guess_letter": "خمّن الحرف {letter}",
@@ -1058,7 +1059,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Finde den letzten fehlenden Brief oder mach weiter, bis der andere Spieler sechs falsche Vermutungen macht.",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Versuchen Sie es mit E, einem gemeinsamen Vokal. Diesmal erscheint kein E, und die Miss zählt gegen den Spieler, der es versucht hat.",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "Der Gegner versucht T, einen häufigen Konsonanten zu testen. Es verpasst auch, so dass die beiden Spieler nun jeder eine eigene Misses haben.",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Versuchen Sie A. Ein A erscheint im versteckten Wort, geben beiden Spielern eine Position, die sie ihre nächsten Vermutungen um bauen können."
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Versuchen Sie A. Ein A erscheint im versteckten Wort, geben beiden Spielern eine Position, die sie ihre nächsten Vermutungen um bauen können.",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "Buchstabe N raten. Mit diesem Buchstaben wird das versteckte Wort vollständig. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "guess_letter": "Buchstabe {letter} raten",
@@ -1091,7 +1093,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Encuentra la última letra que falta o sigue hasta que el otro jugador haga seis conjeturas equivocadas.",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Prueba E, una vocal común. Esta vez no aparece E, y la falta cuenta contra el jugador que lo intentó.",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "El oponente intenta probar una consonante frecuente. También falla, por lo que los dos jugadores ahora tienen una falta de los suyos.",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Prueba A. Una A aparece en la palabra oculta, dando a ambos jugadores una posición que pueden construir sus próximas suposiciones alrededor."
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Prueba A. Una A aparece en la palabra oculta, dando a ambos jugadores una posición que pueden construir sus próximas suposiciones alrededor.",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "Adivinar la letra N. Revelar esta letra completará la palabra oculta. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "guess_letter": "Adivinar la letra {letter}",
@@ -1124,7 +1127,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Trouvez la dernière lettre manquante ou continuez jusqu'à ce que l'autre joueur fasse six fausses devinettes.",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Essayez E, une voyelle commune. Cette fois, pas d'E apparaît, et la miss compte contre le joueur qui l'a essayé.",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "L'adversaire essaie de tester un consonne fréquent. Il manque aussi, donc les deux joueurs ont chacun une perte de leur propre.",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Essayez A. Un A apparaît dans le mot caché, donnant aux deux joueurs une position qu'ils peuvent construire leurs prochaines hypothèses autour."
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Essayez A. Un A apparaît dans le mot caché, donnant aux deux joueurs une position qu'ils peuvent construire leurs prochaines hypothèses autour.",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "Deviner la lettre N. Révéler cette lettre complétera le mot caché. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "guess_letter": "Deviner la lettre {letter}",
@@ -1157,7 +1161,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "आखिरी लापता अक्षर ढूंढें या चलते रहें जब तक कि अन्य खिलाड़ी छः गलत अनुमान नहीं लगा देता.",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "ई. ए.",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "विरोधी बार - बार एक ऐसी चीज़ की जाँच करने की कोशिश करता है जिससे वह हमेशा के लिए बच सकता है ।",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "एक गुप्त शब्द में प्रकट होता है, जो दोनों खिलाड़ियों को एक स्थान देता है जो उनके अगली अनुमानों को बनाता है ।"
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "एक गुप्त शब्द में प्रकट होता है, जो दोनों खिलाड़ियों को एक स्थान देता है जो उनके अगली अनुमानों को बनाता है ।",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "अक्षर N का अनुमान लगाएँ. यह अक्षर उजागर होने पर छिपा शब्द पूरा हो जाएगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "guess_letter": "अक्षर {letter} का अनुमान लगाएँ",
@@ -1190,7 +1195,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Encontre a última carta faltante ou continue até que o outro jogador faça seis adivinhações erradas.",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Tente E, uma vogal comum. Desta vez não aparece E, e a falta conta contra o jogador que tentou.",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "O adversário tenta T para testar uma consonante frequente. Também falha, então os dois jogadores agora têm uma falta de cada um deles.",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Tente A. Um A aparece na palavra escondida, dando a ambos os jogadores uma posição que eles podem construir seus próximos palpites ao redor."
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Tente A. Um A aparece na palavra escondida, dando a ambos os jogadores uma posição que eles podem construir seus próximos palpites ao redor.",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "Adivinhar a letra N. Revelar esta letra completará a palavra escondida. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "guess_letter": "Adivinhar a letra {letter}",
@@ -1223,7 +1229,8 @@
         "Find the final missing letter or keep going until the other player makes six wrong guesses.": "找到最后一封丢失的信件,或者继续走 直到其他玩家做出六个错误的猜测。",
         "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "试试E,一个共同的元音。这次没有E出现, 和错数数 与尝试过它的人。",
         "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "对手试图测试T 来测试一个常见的音调。它也错过了, 所以现在两个球员都有一个自己的音调。",
-        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "A. 隐藏词中的A出现, 给两个玩家一个位置, 他们可以建立下一个猜想。"
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "A. 隐藏词中的A出现, 给两个玩家一个位置, 他们可以建立下一个猜想。",
+        "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win.": "猜字母 N. 揭开这个字母就能补全隐藏单词。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "guess_letter": "猜字母 {letter}",
@@ -1378,22 +1385,68 @@
         "text": "Find the final missing letter or keep going until the other player makes six wrong guesses."
       },
       {
-        "text": "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.",
         "move": {
           "guessLetter": "e"
-        }
+        },
+        "text": "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it."
       },
       {
-        "text": "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.",
         "move": {
           "guessLetter": "t"
+        },
+        "text": "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own."
+      },
+      {
+        "move": {
+          "guessLetter": "a"
+        },
+        "text": "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around."
+      },
+      {
+        "move": {
+          "guessLetter": "k"
         }
       },
       {
-        "text": "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.",
         "move": {
-          "guessLetter": "a"
+          "guessLetter": "m"
         }
+      },
+      {
+        "move": {
+          "guessLetter": "c"
+        }
+      },
+      {
+        "move": {
+          "guessLetter": "i"
+        }
+      },
+      {
+        "move": {
+          "guessLetter": "s"
+        }
+      },
+      {
+        "move": {
+          "guessLetter": "g"
+        }
+      },
+      {
+        "move": {
+          "guessLetter": "f"
+        }
+      },
+      {
+        "move": {
+          "guessLetter": "d"
+        }
+      },
+      {
+        "move": {
+          "guessLetter": "n"
+        },
+        "text": "Guess letter N. Revealing this letter will complete the hidden word. This move will give P1 the win."
       }
     ]
   }

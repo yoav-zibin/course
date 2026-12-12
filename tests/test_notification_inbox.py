@@ -348,3 +348,21 @@ def test_native_push_can_be_disabled_on_server():
     user = api.new_user("alice")
     assert _native(api, user).status_code == 503
     assert api.ok("GET", "/push/config")["native_enabled"] is False
+
+
+def test_inbox_groups_chat_by_conversation_and_preserves_newer_messages_and_calls():
+    from game_platform.models import UserNotification
+    api = Api()
+    user_id = api.new_user("recipient")
+    def item(name, room, kind="text"):
+        return UserNotification(id=name, event=kind, title=name, body=name,
+                                url=f"/portal#chat={room * 64}", created_at=api.platform._clock())
+    entries = [item("first", "a"), item("other", "b"), item("photo", "a", "photo"),
+               item("ring", "a", "video"), item("last", "a")]
+    user = api.platform._store.get_user(user_id)
+    api.platform._store.put_user(replace(user, notifications=tuple(reversed(entries))))
+    feed = _feed(api, user_id, limit=1)
+    assert feed["unread_count"] == 3 and feed["items"][0]["id"] == "last"
+    seen = api.ok("POST", "/users/me/notifications/photo/read", as_user=user_id)
+    assert set(seen["dismissed_notification_ids"]) == {"first", "photo"}
+    assert [row["id"] for row in _feed(api, user_id)["items"]] == ["last", "ring", "other"]

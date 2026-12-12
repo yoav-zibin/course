@@ -2908,7 +2908,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Jugador 1 · 5 cabras en b3 → Mover a c3. Los demás se quedan atrás, así que uno comienza a extender una barrera sin abandonar el punto original.",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Jugador 2 · Tigre en c2 → Mover a b2. El tigre se pone de lado para mantener una ruta abierta. Un tigre necesita una cabra junto a ella y un punto de aterrizaje vacío más allá para hacer una captura.",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Jugador 1 · Cabra en c3 → Mover a b4. Las cabras ganan rodeando a ambos tigres para que no puedan moverse.",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Jugador 2 · Tigre en c4 → Capturar saltando a a4. Un tigre avanza a un punto vecino vacío, o captura saltando sobre una cabra o una pila vecina hasta el punto vacío justo detrás, llevándose solo la cabra superior."
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "Salta la cabra para tomar la captura 20 y asegurar la victoria de los tigres. Jugador 2 ganará."
       },
       "client_strings": {
         "goat_on_point": "Cabra en {point}",
@@ -2963,7 +2963,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Joueur 1 · 5 chèvres sur b3 → Aller à c3. Déplacez seulement la chèvre supérieure de la pile. Les autres restent derrière, donc un mouvement commence à étendre une barrière sans abandonner le point d'origine.",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Joueur 2 · Tigre sur c2 → Aller à b2. Le tigre marche de côté pour garder un itinéraire ouvert. Un tigre a besoin d'une chèvre à côté et d'un point d'atterrissage vide au-delà pour faire une capture.",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Joueur 1 · Chèvre sur c3 → Aller à b4. Les chèvres gagnent en entourant les deux tigres pour qu'ils ne puissent plus bouger.",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Joueur 2 · Tigre sur c4 → Capturer en sautant vers a4. Un tigre avance vers un point voisin vide, ou capture en sautant par-dessus une chèvre ou une pile voisine jusqu'au point vide juste derrière, en ne prenant que la chèvre du dessus."
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "Sauter la chèvre pour prendre la vingtième capture et sécuriser la victoire des tigres. Le joueur 2 gagnera."
       },
       "client_strings": {
         "goat_on_point": "Chèvre sur {point}",
@@ -3018,7 +3018,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Spieler 1 · 5 Ziegen auf b3 → Nach c3 ziehen. Bewegen Sie nur die obere Ziege vom Stapel. Die anderen bleiben zurück, so dass eine Bewegung beginnt, eine Barriere zu verbreiten, ohne den ursprünglichen Punkt aufzugeben.",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Spieler 2 · Tiger auf c2 → Nach b2 ziehen. Der Tiger tritt seitlich, um eine Route offen zu halten. Ein Tiger braucht eine Ziege daneben und einen leeren Landepunkt darüber hinaus, um eine Fangaktion zu machen.",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Spieler 1 · Ziege auf c3 → Nach b4 ziehen. Die Ziegen gewinnen, indem sie beide Tiger so umzingeln, dass sie sich nicht bewegen können.",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Spieler 2 · Tiger auf c4 → Mit Sprung nach a4 fangen. Ein Tiger schreitet auf einen leeren Nachbarpunkt oder fängt, indem er über eine benachbarte Ziege oder einen benachbarten Stapel auf den leeren Punkt direkt dahinter springt und nur die oberste Ziege nimmt."
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "Springen Sie die Ziege, um die zwanzigste Einnahme zu nehmen und sichern Sie die Tigers. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "goat_on_point": "Ziege auf {point}",
@@ -3073,7 +3073,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Jogador 1 · 5 cabras em b3 → Mover para c3. Mova apenas a cabra superior fora da pilha. Os outros ficam para trás, então um movimento começa a espalhar uma barreira sem abandonar o ponto original.",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Jogador 2 · Tigre em c2 → Mover para b2. O tigre passa de lado para manter uma rota aberta. Um tigre precisa de uma cabra ao lado dele e um ponto de aterragem vazio além para fazer uma captura.",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Jogador 1 · Cabra em c3 → Mover para b4. As cabras vencem cercando os dois tigres para que não possam se mover.",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Jogador 2 · Tigre em c4 → Capturar saltando para a4. Um tigre avança para um ponto vizinho vazio, ou captura saltando sobre uma cabra ou pilha vizinha até o ponto vazio logo além, levando apenas a cabra do topo."
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "Salte a cabra para pegar a 20a captura e garantir a vitória dos tigres. Jogador 2 vai ganhar."
       },
       "client_strings": {
         "goat_on_point": "Cabra em {point}",
@@ -3128,7 +3128,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "玩家 1 · b3 上的 5 只山羊 → 移动到 c3. 仅把山羊顶部移到堆积处,其他人留在后面,所以,一个动作开始扩张屏障,而不放弃原来的点。",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "玩家 2 · c2 上的老虎 → 移动到 b2. 老虎走过侧路,让路线畅通。老虎需要旁边的山羊和空降落点才能捕捉。",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "玩家 1 · c3 上的山羊 → 移动到 b4. 山羊通过围困两只老虎、使它们无法移动而获胜。",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "玩家 2 · c4 上的老虎 → 跳到 a4 捕获山羊. 老虎可以走到相邻的空点，或者跳过相邻的山羊或羊堆、落到正后方的空点进行捕获，只取最上面的一只山羊。"
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "跳山羊跳到20号捕捉中 并取得老虎的胜利。 玩家二号会赢。"
       },
       "client_strings": {
         "goat_on_point": "{point} 上的山羊",
@@ -3183,7 +3183,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "खिलाड़ी 1 · b3 पर 5 बकरियाँ → c3 पर जाएँ. एक और तरीका है, एक - दूसरे को छोड़कर एक दीवार बनाना ।",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "खिलाड़ी 2 · c2 पर बाघ → b2 पर जाएँ. शेर को रास्ते से बाहर निकलने के लिए रास्ते से बाहर निकलने की ज़रूरत होती है ।",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "खिलाड़ी 1 · c3 पर बकरी → b4 पर जाएँ. बकरियाँ दोनों बाघों को घेरकर जीतती हैं ताकि वे हिल न सकें।",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "खिलाड़ी 2 · c4 पर बाघ → a4 तक कूदकर पकड़ें. बाघ पास के खाली बिंदु पर चलता है, या पास की बकरी या ढेर के ऊपर से छलांग लगाकर ठीक पीछे के खाली बिंदु पर उतरकर पकड़ता है, केवल सबसे ऊपर वाली बकरी को लेकर।"
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "इसके बाद, वह शेर को पकड़कर अपनी जीत पूरी करने के लिए आगे बढ़ता है ।"
       },
       "client_strings": {
         "goat_on_point": "{point} पर बकरी",
@@ -3238,7 +3238,7 @@
         "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "اللاعب 1 · 5 ماعز على b3 → الانتقال إلى c3. تحرك فقط الماعز العلوي من كومة. يبقى الآخرون وراءهم ، لذلك تبدأ خطوة واحدة في نشر حاجز دون التخلي عن النقطة الأصلية.",
         "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "اللاعب 2 · نمر على c2 → الانتقال إلى b2. النمر يخطو جانبياً لإبقاء الطريق مفتوحاً. يحتاج النمر إلى عنزة بجواره ونقطة هبوط فارغة وراءه لالتقاطه.",
         "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "اللاعب 1 · ماعز على c3 → الانتقال إلى b4. يفوز الماعز بمحاصرة النمرين معًا بحيث لا يستطيعان التحرك.",
-        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "اللاعب 2 · نمر على c4 → الأسر بالقفز إلى a4. يخطو النمر إلى نقطة مجاورة فارغة، أو يأسر بالقفز فوق ماعز مجاور أو كومة مجاورة إلى النقطة الفارغة خلفها مباشرة، آخذًا الماعز العلوي فقط."
+        "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win.": "القفز الماعز لاتخاذ التقاط العشرين وتأمين انتصار النمور. لاعب 2 سيفوز."
       },
       "client_strings": {
         "goat_on_point": "ماعز على {point}",
@@ -3414,32 +3414,716 @@
         "text": "The goats win by trapping both tigers; the tigers win by capturing the herd."
       },
       {
-        "text": "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.",
+        "move": {
+          "from": 11,
+          "to": 12
+        },
+        "text": "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point."
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 16
+        },
+        "text": "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture."
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 6
+        },
+        "text": "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move."
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 6
+        }
+      },
+      {
         "move": {
           "from": 11,
           "to": 12
         }
       },
       {
-        "text": "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.",
         "move": {
-          "from": 17,
+          "from": 6,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 22,
           "to": 16
         }
       },
       {
-        "text": "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.",
         "move": {
-          "from": 12,
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 18,
           "to": 6
         }
       },
       {
-        "text": "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.",
         "move": {
-          "from": 7,
+          "from": 0,
           "to": 5
         }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 2
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 0
+        },
+        "text": "Jump the goat to take the twentieth capture and secure the tigers’ victory. Player 2 will win."
       }
     ]
   }

@@ -632,7 +632,7 @@ function build(entry) {
   for (const locale of LOCALES) {
     const original = source.translations[locale].tutorial_strings;
     for (const {text} of source.walkthrough.steps)
-      translations[locale].tutorial_strings[text] = original[text];
+      if (text) translations[locale].tutorial_strings[text] = original[text];
   }
   const payload={
     walkthrough:source.walkthrough,

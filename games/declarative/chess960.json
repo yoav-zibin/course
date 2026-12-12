@@ -4276,7 +4276,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "كش ملك الملك الخصم. تغيير رتبة البداية الخلفية المتغيرة التي تحتاج القطع إلى طريق للعب.",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "تقدم مربع c-pawn واحد. هذا يمسح c2 لقطعة وراء ذلك.",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "الأسود السلف مربع واحد البيدق ويحرر a7. قراءة رتبة الظهر الفعلية قبل التخطيط لفتحات المعتادة.",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "نقل قطعة على a1 إلى c2. جعل خطوة البيدق افتتاح هذه الساحة المتاحة."
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "نقل قطعة على a1 إلى c2. جعل خطوة البيدق افتتاح هذه الساحة المتاحة.",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "حدد القطعة على b3 → انتقل إلى c2. لن يبقى أي دفاع قانوني أمام الهجوم على الملك. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4316,7 +4317,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "Schachmat der gegnerische König. Der gemischte Start zurück Rang ändert, welche Stücke brauchen eine Route ins Spiel.",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Das c-pawn ein Quadrat voranbringen. Das klärt c2 für ein Stück dahinter.",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Schwarz geht das a-pawn ein Quadrat voran und befreit a7. Lesen Sie den eigentlichen Back-Rank vor der Planung der üblichen Öffnungen.",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Bewegen Sie das Stück auf a1 zu c2. Durch den öffnenden Schachzug wurde dieses Quadrat verfügbar."
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Bewegen Sie das Stück auf a1 zu c2. Durch den öffnenden Schachzug wurde dieses Quadrat verfügbar.",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Figur auf b3 auswählen → Nach c2 ziehen. Gegen den Angriff auf den König gibt es keine legale Verteidigung. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4356,7 +4358,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "Jaque mate el rey contrario. El barajado empezando atrás rango cambia qué piezas necesitan una ruta en juego.",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Avance el bostezo c un cuadrado. Esto limpia c2 para una pieza detrás de él.",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Black avanza el a-pawn un cuadrado y libera a7. Lea el rango real de atrás antes de planificar las aperturas habituales.",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Mueva la pieza a 1 a c2. El movimiento de peón de apertura hizo disponible este cuadrado."
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Mueva la pieza a 1 a c2. El movimiento de peón de apertura hizo disponible este cuadrado.",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Seleccionar pieza en b3 → Mover a c2. El ataque al rey no dejará ninguna defensa legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4396,7 +4399,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "Vérifiez le roi adverse. Le rang de départ serré change les morceaux qui ont besoin d'un itinéraire en jeu.",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Avancez le c-pawn un carré. Cela efface c2 pour une pièce derrière.",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Black avance le a-pawn un carré et libère a7. Lisez le rang antérieur réel avant de planifier les ouvertures habituelles.",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Déplacez la pièce sur a1 à c2. Le pion d'ouverture a rendu ce carré disponible."
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Déplacez la pièce sur a1 à c2. Le pion d'ouverture a rendu ce carré disponible.",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Choisir la pièce en b3 → Déplacer en c2. L’attaque contre le roi ne laissera aucune parade légale. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4436,7 +4440,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "विरोधी राजा की जाँच करें। वापस रैंक शुरू हो गया परिवर्तन जो खेलने के लिए एक रास्ते की जरूरत है।",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "C-paple एक वर्ग को उन्नत करता है. यह स्पष्ट है एक टुकड़ा के लिए एक टुकड़ा के लिए.",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "ब्लैक प्रेस एक वर्ग और 707 मुक्त. हमेशा खोलने की योजना बनाने से पहले वास्तव में वापस स्थान पढ़ें.",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "टुकड़ा को सी2 में ले जाएँ."
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "टुकड़ा को सी2 में ले जाएँ.",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "b3 की गोटी चुनें → c2 पर चलें. राजा पर हमले से बचने की कोई वैध चाल नहीं रहेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4476,7 +4481,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "O rei oposto, que está a começar a mudar de posição, precisa de uma rota para o jogo.",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Avance o c-pawn um quadrado. Isto elimina c2 por uma peça atrás dele.",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Preto avança o a-pawn um quadrado e liberta a7. Leia o verdadeiro back rank antes de planejar as aberturas habituais.",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Mova a peça em a1 para c2. O movimento de peão de abertura tornou este quadrado disponível."
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Mova a peça em a1 para c2. O movimento de peão de abertura tornou este quadrado disponível.",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Selecionar peça em b3 → Mover para c2. O ataque ao rei não deixará nenhuma defesa legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4516,7 +4522,8 @@
         "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "将对方国王将军将军将军, 换了后排的顺序, 需要使用一条路线来操作 。",
         "Advance the c-pawn one square. This clears c2 for a piece behind it.": "推进C -bawn的1方形,这可以清除C2的后面一块",
         "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "黑头黑尾先行开关,然后放A7。 在计划通常的开口前先读一下实际的后排。",
-        "Move the piece on a1 to c2. The opening pawn move made this square available.": "将 a1 上的片段移动到 C2 。 开端当当器移动使此方块可用 。"
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "将 a1 上的片段移动到 C2 。 开端当当器移动使此方块可用 。",
+        "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "选择 b3 上的棋子 → 移到 c2. 王将受到攻击，守方没有任何合法应对。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4553,28 +4560,652 @@
         "text": "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play."
       },
       {
-        "text": "Advance the c-pawn one square. This clears c2 for a piece behind it.",
         "move": {
           "from": 10,
+          "to": 18,
+          "promo": ""
+        },
+        "text": "Advance the c-pawn one square. This clears c2 for a piece behind it."
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        },
+        "text": "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings."
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 10,
+          "promo": ""
+        },
+        "text": "Move the piece on a1 to c2. The opening pawn move made this square available."
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
           "to": 18,
           "promo": ""
         }
       },
       {
-        "text": "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.",
         "move": {
-          "from": 48,
-          "to": 40,
+          "from": 28,
+          "to": 36,
           "promo": ""
         }
       },
       {
-        "text": "Move the piece on a1 to c2. The opening pawn move made this square available.",
         "move": {
-          "from": 0,
+          "from": 48,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
           "to": 10,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 10,
+          "promo": ""
+        },
+        "text": "Select piece on b3 → Move to c2. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win."
       }
     ]
   }

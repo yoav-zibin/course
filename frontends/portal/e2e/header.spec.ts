@@ -149,6 +149,16 @@ test('header icons open inbox, account and the bug form from the match menu with
   await page.addInitScript(account=>{if(window!==window.top)return;localStorage.setItem('game-platform.accounts.v1',JSON.stringify([account]));localStorage.setItem('game-platform.current-account.v1',account.id);},user);
   await page.route(`**/users/${user.id}`,async route=>{const response=await route.fetch();await route.fulfill({response,json:{...await response.json(),token_balance:hugeBalance,picture_url:avatar}});});
   await page.route('**/users/me/notifications?*',route=>route.fulfill({json:notificationPage(1)}));
+  await page.route('**/me/avatar',route=>route.request().method()==='POST'
+    ? route.fulfill({json:{...user,picture_url:route.request().postDataJSON().picture_url}})
+    : route.fulfill({json:{
+    picture_url:avatar,
+    catalog:[
+      {picture_url:avatar,owned:true,selected:true},
+      {picture_url:avatar+'#locked',owned:false,selected:false},
+      ...Array.from({length:98},(_,index)=>({picture_url:avatar+'#owned-'+index,owned:true,selected:false})),
+    ],
+  }}));
   await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
   await expect(page.getByTestId('history-play')).toBeEnabled();
@@ -166,14 +176,17 @@ test('header icons open inbox, account and the bug form from the match menu with
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   await expect(page.getByText(new RegExp(`${hugeBalance} tokens`))).toBeVisible();
   const avatars = page.getByTestId('avatar-picker');
-  await expect(avatars.getByRole('button', {name: 'Next page', exact: true})).toBeEnabled();
   const choices = avatars.locator('[data-testid^="avatar-choice-"]');
-  await expect(choices).toHaveCount(48);
-  const firstChoice = await choices.first().getAttribute('data-testid');
-  await avatars.getByRole('button', {name: 'Next page', exact: true}).click();
-  await expect(choices).toHaveCount(48);
-  await expect(choices.first()).not.toHaveAttribute('data-testid', firstChoice!);
-  await avatars.getByRole('button', {name: 'Previous page', exact: true}).click();
+  await expect(avatars.getByRole('button',{name:'Current picture',exact:true})).toBeVisible();
+  await expect(avatars.getByTestId('avatar-choice-'+avatar+'#locked')).toHaveCount(0);
+  await expect(choices).toHaveCount(9);
+  await expect(avatars.getByRole('button', {name: /^(Next|Previous) page$/})).toHaveCount(0);
+  const choiceIds = () => choices.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-testid')));
+  const initialChoices = await choiceIds();
+  expect(new Set(initialChoices).size).toBe(9);
+  await choices.nth(1).click();
+  await expect(choices.nth(1)).toHaveAccessibleName('Current picture');
+  expect(await choiceIds()).toEqual(initialChoices);
   await page.getByRole('button',{name:'Report a bug or request a feature',exact:true}).click();
   // The expanded account view can take longer to capture than the default assertion timeout.
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible({timeout:12000});

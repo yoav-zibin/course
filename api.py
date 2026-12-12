@@ -213,6 +213,19 @@ def _get_caller_id_or_none(
 OptionalCallerId = Annotated[str | None, Depends(_get_caller_id_or_none)]
 
 
+def _login_caller(
+    platform: Platform, request: Request,
+    x_user_id: Annotated[str | None, Header()] = None,
+    x_user_password: Annotated[str | None, Header()] = None,
+) -> str | None:
+    if x_user_id is None and x_user_password is None:
+        return None
+    return _get_authenticated_user(platform, request, x_user_id, x_user_password).id
+
+
+LoginCaller = Annotated[str | None, Depends(_login_caller)]
+
+
 def _get_caller_id_or_anonymous(
     platform: Platform,
     request: Request,
@@ -916,8 +929,8 @@ def merge_users(
     logins move over, then it is marked as replaced by the surviving user (never
     deleted, so its old credentials keep working as an alias of the survivor).
     The stronger login method always survives (google > phone > email > guest);
-    on ties the requested direction is kept. Authenticate as the merged-away user,
-    and pass the surviving user's password as [body.into_password]: the caller
+    on ties the requested direction is kept. Authenticate as the URL's user,
+    and pass the requested target's password as [body.into_password]: the caller
     must control both accounts."""
     user = platform.merge_users(
         caller_id=caller_id,
@@ -1015,7 +1028,7 @@ def _login_or_link(
 def auth_google(
     platform: Platform,
     request: Request,
-    caller_id: OptionalCallerId,
+    caller_id: LoginCaller,
     body: GoogleLogin,
     x_campaign_code: Annotated[str | None, Header()] = None,
     x_visitor_id: Annotated[str | None, Header()] = None,
@@ -1126,7 +1139,7 @@ def phone_start(
 @auth_router.post("/phone/verify")
 def phone_verify(
     platform: Platform, request: Request,
-    caller_id: OptionalCallerId, body: VerifyCode,
+    caller_id: LoginCaller, body: VerifyCode,
     x_campaign_code: Annotated[str | None, Header()] = None,
     x_visitor_id: Annotated[str | None, Header()] = None,
 ) -> AuthResponse:
@@ -1199,7 +1212,7 @@ def email_start(
 @auth_router.post("/email/verify")
 def email_verify(
     platform: Platform,
-    caller_id: OptionalCallerId,
+    caller_id: LoginCaller,
     body: VerifyCode,
     x_campaign_code: Annotated[str | None, Header()] = None,
     x_visitor_id: Annotated[str | None, Header()] = None,
@@ -1265,22 +1278,56 @@ def _oauth_config(request: Request, provider: str):
     return provider_def, config
 
 
-@auth_router.get("/oauth/{provider}/start")
-def oauth_start(request: Request, provider: str) -> RedirectResponse:
+def _oauth_start_url(request: Request, provider: str, link_user_id: str | None = None, native: bool = False) -> str:
     provider_def, config = _oauth_config(request, provider)
     redirect_uri = config.redirect_uri or f"{_public_base(request)}/auth/oauth/{provider}/callback"
     verifier = challenge = None
     if provider_def.pkce_required:
         verifier, challenge = oauth_providers.generate_pkce()
-    state = request.app.state.oauth_state_store.issue(provider, redirect_uri, verifier)
-    url = oauth_providers.build_authorize_url(
+    # Both production portal hosts serve the app, with independent browser
+    # credentials. Providers may use a callback registered on only one host.
+    production_origins = {"https://buildplay.fun", "https://www.buildplay.fun"}
+    origin = request.headers.get("origin", "")
+    callback = urlsplit(redirect_uri)
+    portal_origin = origin if (link_user_id and not native and origin in production_origins
+                               and f"{callback.scheme}://{callback.netloc}" in production_origins) else ""
+    state = request.app.state.oauth_state_store.issue(
+        provider, redirect_uri, verifier, link_user_id=link_user_id, native=native, portal_origin=portal_origin
+    )
+    return oauth_providers.build_authorize_url(
         provider_def,
         client_id=config.client_id,
         redirect_uri=redirect_uri,
         state=state,
         code_challenge=challenge,
     )
-    return RedirectResponse(url, status_code=302, headers={"Cache-Control": "no-store"})
+
+
+@auth_router.get("/oauth/{provider}/start")
+def oauth_start(request: Request, provider: str) -> RedirectResponse:
+    return RedirectResponse(_oauth_start_url(request, provider), status_code=302, headers={"Cache-Control": "no-store"})
+
+
+@auth_router.post("/oauth/{provider}/link")
+def oauth_link_start(request: Request, provider: str, caller_id: CallerId, native: bool = False) -> JSONResponse:
+    url = _oauth_start_url(request, provider, caller_id, native)
+    return JSONResponse({"url": url}, headers={"Cache-Control": "no-store"})
+
+
+class OAuthLinkProof(BaseModel):
+    ticket: str
+
+
+@auth_router.post("/oauth/{provider}/link/complete")
+def oauth_link_complete(platform: Platform, request: Request, provider: str, caller_id: CallerId, body: OAuthLinkProof) -> JSONResponse:
+    try:
+        pending = request.app.state.oauth_state_store.consume(body.ticket, provider, link_user_id=caller_id)
+    except ProviderError as error:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
+    profile = pending.profile
+    assert profile is not None
+    auth = _oauth_profile_login(platform, provider, profile, caller_id)
+    return JSONResponse(auth.model_dump(mode="json"), headers={"Cache-Control": "no-store"})
 
 
 @auth_router.get("/oauth/{provider}/callback")
@@ -1318,21 +1365,34 @@ def oauth_callback(
         )
     except ProviderError as error:
         raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
-    auth = _login_or_link(
+    if pending.link_user_id is not None:
+        ticket = request.app.state.oauth_state_store.verified_link(pending, profile)
+        result = {"state": state, "provider": provider, "ticket": ticket}
+        headers = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
+        if pending.native:
+            return RedirectResponse("buildplay://oauth-link?" + urlencode(result), status_code=302, headers=headers)
+        # Completion still requires the account that started linking. Carry only
+        # its short-lived, single-use proof back to the portal (outside the query).
+        fragment = urlencode({"link-oauth": provider, "ticket": ticket})
+        return RedirectResponse(f"{pending.portal_origin}/portal#{fragment}", status_code=303, headers=headers)
+    return _auth_result(_oauth_profile_login(platform, provider, profile, None), request)
+
+
+def _oauth_profile_login(platform: Platform, provider: str, profile: oauth_providers.ProviderProfile, caller_id: str | None) -> AuthResponse:
+    return _login_or_link(
         platform,
         kind=provider,  # type: ignore[arg-type]
         identifier=profile.identifier,
         display_name=profile.display_name or profile.identifier,
         email=profile.email,
         picture_url=profile.picture_url,
-        as_user_id=None,
+        as_user_id=caller_id,
     )
-    return _auth_result(auth, request)
 
 
 @auth_router.post("/email/magic/start")
 def magic_link_start(
-    platform: Platform, request: Request, body: MagicLinkStart
+    request: Request, body: MagicLinkStart, caller_id: LoginCaller
 ) -> MagicLinkStarted:
     """Emails a signed, single-use sign-in link (15 minute TTL) to [body.email]."""
     if _auth_config_of(request).email.provider == "log":
@@ -1344,17 +1404,22 @@ def magic_link_start(
         raise HTTPException(HTTPStatus.BAD_REQUEST, "email doesn't look like an email address")
     store: MagicLinkStore = request.app.state.magic_link_store
     try:
-        token = store.issue(normalized, client=_client_address(request))
+        token = store.issue(normalized, client=_client_address(request), link_user_id=caller_id)
     except MagicLinkRateLimitError as error:
         raise HTTPException(HTTPStatus.TOO_MANY_REQUESTS, str(error)) from error
-    link = f"{_public_base(request)}/auth/email/magic/consume?token={token}"
+    if caller_id is None:
+        link = f"{_public_base(request)}/auth/email/magic/consume?token={token}"
+        instruction = "Use this link to sign in to BuildPlay."
+    else:
+        link = f"{_public_base(request)}/portal#link-email={token}"
+        instruction = "Open this link in the BuildPlay account where you requested it to add this email as a login."
     sender = request.app.state.email_sender
     try:
         if hasattr(sender, "send_message"):
             sender.send_message(
                 normalized,
                 "Your BuildPlay sign-in link",
-                "Use this link to sign in to BuildPlay. It works once and "
+                f"{instruction} It works once and "
                 f"expires in 15 minutes.\n\n{link}\n\n"
                 "If you didn't ask for this, just ignore this email.",
             )
@@ -1372,6 +1437,7 @@ def _consume_magic_link(
     request: Request,
     *,
     token: str,
+    require_bound: bool = False,
     display_name: str | None = None,
     as_user_id: str | None = None,
     invite_user_code: str | None = None,
@@ -1380,7 +1446,7 @@ def _consume_magic_link(
 ) -> AuthResponse:
     store: MagicLinkStore = request.app.state.magic_link_store
     try:
-        email = store.consume(token)
+        email = store.consume(token, caller_id=as_user_id, require_bound=require_bound)
     except MagicLinkError as error:
         raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
     return _login_or_link(
@@ -1413,13 +1479,15 @@ def magic_link_consume_get(
 def magic_link_consume_post(
     platform: Platform,
     request: Request,
-    caller_id: OptionalCallerId,
+    caller_id: LoginCaller,
     body: MagicLinkConsume,
+    link: bool = False,
 ) -> AuthResponse:
     return _consume_magic_link(
         platform,
         request,
         token=body.token,
+        require_bound=link,
         display_name=body.display_name,
         as_user_id=caller_id,
         invite_user_code=body.invite_user_code,

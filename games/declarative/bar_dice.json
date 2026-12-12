@@ -540,7 +540,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "بناء أكبر مجموعة من النرد مطابقة. تحتاج إلى الآس البرية واحد على الأقل ليدك لحساب.",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "لفة كل خمسة. وهما البرية، حتى يتمكنوا من الانضمام بالفعل اثنين.",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "احتفظ بالنرد المفيد الأربعة وأعد تدوير الثلاثة. الجديدان يجعلان النرد الخمسة كلها اثنين.",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "البنك خمسة اثنان، الحفاظ على اليد الكاملة أفضل من المخاطرة بتغيير آخر"
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "البنك خمسة اثنان، الحفاظ على اليد الكاملة أفضل من المخاطرة بتغيير آخر",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "ثبّت 42. بتثبيت هذه النقاط ستُحتسب في النتيجة النهائية. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 52 – 42.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "ارم. ارمِ النرد لمحاولة تجاوز مجموع اللاعب الأول المثبّت."
       },
       "client_strings": {
         "roll": "ارم",
@@ -576,7 +578,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "Baue den größten Satz passender Würfel. Du brauchst mindestens ein wildes Ass, damit deine Hand zählt.",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "Die beiden sind wild, also können sie sich schon den beiden anschließen.",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "Die neuen zwei lassen alle fünf Würfel als Zwei zählen.",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "Fünf Zweier-Banken, die volle Hand zu behalten ist besser, als eine Veränderung zu riskieren."
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "Fünf Zweier-Banken, die volle Hand zu behalten ist besser, als eine Veränderung zu riskieren.",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "42 sichern. Durch Sichern gehen diese Punkte in die Endwertung ein. Mit diesem Zug gewinnt P1. Endstand: 52 – 42.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Würfeln. Würfle, um den bereits gesicherten Wert des ersten Spielers zu schlagen."
       },
       "client_strings": {
         "roll": "Würfeln",
@@ -612,7 +616,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "Construye el juego más grande de dados que coincidan. Necesitas al menos un as salvaje para que tu mano cuente.",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "Los dos son salvajes, así que ya pueden unirse a los dos.",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "Mantenga los cuatro dados útiles y reroll el tres. Los dos nuevos hace que los cinco dados cuentan como dos.",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "El mantener esa mano completa es mejor que arriesgarse a otro cambio."
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "El mantener esa mano completa es mejor que arriesgarse a otro cambio.",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "Anotar 42. Guardar los puntos los asegurará para el resultado final. Esta jugada dará la victoria a P1. Marcador final: 52 – 42.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Tirar. Tira para intentar superar el total ya guardado por el primer jugador."
       },
       "client_strings": {
         "roll": "Tirar",
@@ -648,7 +654,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "Construisez le plus grand ensemble de dés correspondants. Vous avez besoin d'au moins un as sauvage pour votre main pour compter.",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "Les deux sont sauvages, donc ils peuvent déjà les rejoindre.",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "Gardez les quatre dés utiles et reroulez les trois. Les deux nouveaux font compter les cinq dés comme deux.",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "Garder cette main complète est préférable que de risquer un autre changement."
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "Garder cette main complète est préférable que de risquer un autre changement.",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "Valider 42. Encaisser ces points les ajoutera définitivement au score final. Ce coup donnera la victoire à P1. Score final : 52 – 42.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Lancer. Lancez pour essayer de dépasser le total déjà assuré par le premier joueur."
       },
       "client_strings": {
         "roll": "Lancer",
@@ -684,7 +692,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "पाँसे का सबसे बड़ा सेट ठहराऐ. आपके हाथ में गिनती के लिये कम से कम एक जंगली इक्का की आवश्यकता है.",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "5 को फेंकें. दो लोग जंगली हैं, इसलिए वे पहले से ही दो दो में शामिल हो सकते हैं.",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "चार उपयोगी पॉंसा को बनाए रख और तीन को फिरसे स्क्रॉल करे. नया दो पाँसे को दो से ज्यादा अंक देता है.",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "बैंक में पाँच डॉलर खर्च करने के बजाय, बैंक में पैसे खर्च करने की ज़रूरत है ।"
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "बैंक में पाँच डॉलर खर्च करने के बजाय, बैंक में पैसे खर्च करने की ज़रूरत है ।",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "42 अंक दर्ज करें. अंक जमा करने से वे अंतिम स्कोर में जुड़ जाएँगे। इस चाल से P1 जीतेंगे। अंतिम स्कोर 52 – 42 होगा।",
+        "Roll. Roll to try to beat the total already banked by the first player.": "फेंकें. पहले खिलाड़ी के जमा किए अंकों को पीछे छोड़ने के लिए पासा फेंकें।"
       },
       "client_strings": {
         "roll": "फेंकें",
@@ -720,7 +730,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "Construa o maior conjunto de dados correspondentes. Você precisa de pelo menos um ás selvagem para sua mão para contar.",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "Os dois são selvagens, para que já possam juntar-se aos dois.",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "Mantenha os quatro dados úteis e rebole os três. Os dois novos fazem os cinco dados contar como dois.",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "Banco cinco dois. Manter essa mão completa é melhor do que arriscar outra mudança."
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "Banco cinco dois. Manter essa mão completa é melhor do que arriscar outra mudança.",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "Guardar 42. Guardar esses pontos os incluirá no placar final. Esta jogada dará a vitória a P1. Placar final: 52 – 42.",
+        "Roll. Roll to try to beat the total already banked by the first player.": "Lançar. Role para tentar superar o total já guardado pelo primeiro jogador."
       },
       "client_strings": {
         "roll": "Lançar",
@@ -756,7 +768,9 @@
         "Build the biggest set of matching dice. You need at least one wild ace for your hand to count.": "构建最匹配的骰子组。 您需要至少一个野生 A 来计算您的手数 。",
         "Roll all five. The two ones are wild, so they can already join the two twos.": "全部五号滚动,两个都是野性的,所以他们可以加入两个",
         "Keep the four useful dice and reroll the three. The new two makes all five dice count as twos.": "保留四个有用的骰子,重滚三张,新的两张将所有五个骰子都算成两张",
-        "Bank five twos. Keeping that complete hand is better than risking another change.": "保持全手比冒险换换换好"
+        "Bank five twos. Keeping that complete hand is better than risking another change.": "保持全手比冒险换换换好",
+        "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.": "保存 42 分. 选择收下，将把这些分数计入最终成绩。 这一步将让 P1 获胜。 最终比分为 52 – 42。",
+        "Roll. Roll to try to beat the total already banked by the first player.": "掷骰. 掷骰尝试超过首位玩家已经锁定的总分。"
       },
       "client_strings": {
         "roll": "掷骰",
@@ -910,6 +924,18 @@
       },
       {
         "text": "Bank five twos. Keeping that complete hand is better than risking another change.",
+        "move": {
+          "bank": true
+        }
+      },
+      {
+        "move": {
+          "keep": 0
+        },
+        "text": "Roll. Roll to try to beat the total already banked by the first player."
+      },
+      {
+        "text": "Bank 42. Banking will lock these points into the final score. This move will give P1 the win. Final score: 52 – 42.",
         "move": {
           "bank": true
         }

@@ -2120,7 +2120,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Llegar al final después de comer las tres ensaladas, llevando no más que las zanahorias permitidas. La distancia tiene un costo.",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop once espacios para una plaza de ensaladas para sesenta y seis zanahorias. El gran gasto de apertura lleva a la liebre a una parada necesaria.",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "La siguiente liebre gasta cincuenta y cinco para alcanzar el cuadrado diez. Compare el costo de cada espacio adicional antes de elegir un largo lúpulo.",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "La tercera liebre alcanza el cuadrado nueve por cuarenta y cinco. Tomar un lúpulo más corto deja más zanahorias para las vueltas posteriores."
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "La tercera liebre alcanza el cuadrado nueve por cuarenta y cinco. Tomar un lúpulo más corto deja más zanahorias para las vueltas posteriores.",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "Casilla 64, Meta, paga 15 zanahorias. Esta jugada llevará a la meta la última ficha necesaria. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Carrera de Zanahorias",
@@ -2194,7 +2195,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Atteindre la finale après avoir mangé les trois salades, ne portant pas plus que les carottes autorisées. Distance a un coût.",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop onze espaces à une place de salade pour soixante-six carottes. La grande dépense d'ouverture amène le lièvre à un arrêt nécessaire.",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "Le lièvre suivant dépense cinquante-cinq pour atteindre la case 10. Comparez le coût de chaque espace supplémentaire avant de choisir un long houblon.",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "Le troisième lièvre atteint la case 9, pour quarante-cinq. Prendre un houblon plus court laisse plus de carottes pour les tours ultérieurs."
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "Le troisième lièvre atteint la case 9, pour quarante-cinq. Prendre un houblon plus court laisse plus de carottes pour les tours ultérieurs.",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "Case 64, Arrivée, payez 15 carottes. Ce déplacement fera entrer la dernière pièce nécessaire à l’arrivée. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Course aux Carottes",
@@ -2268,7 +2270,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Erreichen Sie das Ziel nach dem Essen alle drei Salate, tragen nicht mehr als die erlaubten Karotten. Entfernung hat einen Preis.",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop elf Plätze auf einen Salatplatz für sechsundsechzig Karotten. Die große Öffnungskosten bringt den Hasen zu einem erforderlichen Stop.",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "Der nächste Hase verbringt fünfundfünfzig, um das Quadrat zehn zu erreichen. Vergleichen Sie die Kosten für jeden zusätzlichen Raum, bevor Sie einen langen Hopfen wählen.",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "Der dritte Hase erreicht Quadrat neun für fünfundvierzig. Unter einem kürzeren Hopfen Blätter mehr Karotten für spätere Runden."
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "Der dritte Hase erreicht Quadrat neun für fünfundvierzig. Unter einem kürzeren Hopfen Blätter mehr Karotten für spätere Runden.",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "Feld 64, Ziel, zahle 15 Karotten. Mit diesem Zug erreicht der letzte benötigte Stein das Ziel. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Karottenhatz",
@@ -2342,7 +2345,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Alcance o final depois de comer as três saladas, carregando não mais do que as cenouras permitidas. Distância tem um custo.",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop onze espaços para um quadrado de salada para sessenta e seis cenouras. A grande despesa de abertura leva a lebre a uma parada necessária.",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "A próxima lebre gasta cinqüenta e cinco para alcançar o quadrado dez. Compare o custo de cada espaço extra antes de escolher um longo salto.",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "A terceira lebre alcança o quadrado nove para quarenta e cinco. Tomando um lúpulo mais curto folhas de cenouras para as voltas posteriores."
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "A terceira lebre alcança o quadrado nove para quarenta e cinco. Tomando um lúpulo mais curto folhas de cenouras para as voltas posteriores.",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "Casa 64, Chegada, pague 15 cenouras. Esta jogada levará a última peça necessária até a chegada. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Corrida das Cenouras",
@@ -2416,7 +2420,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "吃了所有三个沙拉后就到了终点, 带的只够允许的胡萝卜。距离有成本。",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "11个空位乘666个胡萝卜沙拉广场 开销大到需要停的兔子",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "下一只兔子花55块才能到达10平方。在选择长途旅行前,比较每个额外空间的成本。",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "第三只兔子45岁时到达9号角。用短的树叶叶来做后转。"
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "第三只兔子45岁时到达9号角。用短的树叶叶来做后转。",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "第 64 格，终点，支付 15 根胡萝卜. 这步会让获胜所需的最后一枚棋子到达终点。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "胡萝卜冲刺",
@@ -2490,7 +2495,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "तीन किस्म के खाने के बाद, गाड़ी की अनुमति से गाड़ी चलाते वक्‍त, पूरा दिन खत्म होने तक पहुँच जाना एक भारी कीमत है ।",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "11 जगह पर एक चौथाई वर्ग के लिए एक चौथाई के लिए 11 आयामी , छह मिरोट. बड़ी कीमत के लिए एक जरूरी बंद करने के लिए सरदार को.",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "अगला सरदार वर्ग दस तक पहुँचने के लिए पचास बार खर्च करता है. एक लंबे टर्टव चुनने से पहले प्रत्येक अतिरिक्त जगह की कीमत की तुलना करें.",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "तीसरी ओर काफ 40 के लिए वर्ग 9 तक पहुँचता है. बाद में बारी के लिए थोड़ा बिस्कुट और अधिक sods लेने के लिए एक छोटे से छोटे छोटे छोटे छोटे छोटे छोटे ssss."
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "तीसरी ओर काफ 40 के लिए वर्ग 9 तक पहुँचता है. बाद में बारी के लिए थोड़ा बिस्कुट और अधिक sods लेने के लिए एक छोटे से छोटे छोटे छोटे छोटे छोटे छोटे ssss.",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "खाना 64, फ़िनिश, 15 गाजर दें. इस चाल से जीत के लिए ज़रूरी आखिरी गोटी मंज़िल तक पहुँचेगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "गाजर दौड़",
@@ -2564,7 +2570,8 @@
         "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "الوصول إلى النهاية بعد تناول جميع السلطات الثلاث ، لا تحمل أكثر من الجزر المسموح به. المسافة لها تكلفة.",
         "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "هوب أحد عشر مساحات إلى ساحة سلطة لستة وستين الجزر. نفقات الافتتاح الكبيرة يحصل الأرنب إلى المحطة المطلوبة.",
         "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "تنفق الأرنبة التالية 55 للوصول إلى المربع العاشر. قارن تكلفة كل مساحة إضافية قبل اختيار قفزة طويلة.",
-        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "الأرنب الثالث يصل إلى المربع التاسع لمدة خمسة وأربعين. أخذ قفزة أقصر يترك المزيد من الجزر لدورات لاحقة."
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "الأرنب الثالث يصل إلى المربع التاسع لمدة خمسة وأربعين. أخذ قفزة أقصر يترك المزيد من الجزر لدورات لاحقة.",
+        "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win.": "الخانة 64، النهاية، ادفع 15 جزرة. ستوصل هذه الحركة آخر قطعة مطلوبة إلى خط النهاية. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "سباق الجزر",
@@ -2902,22 +2909,323 @@
         "text": "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost."
       },
       {
-        "text": "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.",
         "move": {
           "to": 11
-        }
+        },
+        "text": "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop."
       },
       {
-        "text": "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.",
         "move": {
           "to": 10
+        },
+        "text": "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop."
+      },
+      {
+        "move": {
+          "to": 9
+        },
+        "text": "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns."
+      },
+      {
+        "move": {
+          "to": 13
         }
       },
       {
-        "text": "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.",
         "move": {
-          "to": 9
+          "to": 15
         }
+      },
+      {
+        "move": {
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "stay": "take"
+        }
+      },
+      {
+        "move": {
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "stay": "take"
+        }
+      },
+      {
+        "move": {
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "to": 23
+        }
+      },
+      {
+        "move": {
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "stay": "take"
+        }
+      },
+      {
+        "move": {
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "to": 55
+        }
+      },
+      {
+        "move": {
+          "stay": "take"
+        }
+      },
+      {
+        "move": {
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "to": 59
+        }
+      },
+      {
+        "move": {
+          "to": 57
+        }
+      },
+      {
+        "move": {
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "stay": "take"
+        }
+      },
+      {
+        "move": {
+          "to": 55
+        }
+      },
+      {
+        "move": {
+          "to": 64
+        },
+        "text": "Square 64, Finish, pay 15 carrots. This move will take the last piece needed across the finish. This move will give P1 the win."
       }
     ]
   }

@@ -1009,7 +1009,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "رمية الأولى هو خنزير خارج. يمر بدوره دون أي نقاط إلى البنك.",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "اللاعب التالي يبدأ بمجموع جديد. فقط النقاط من هذا المنعطف تتعرض لخنزير خارج.",
         "Try another toss to improve the total before deciding whether to stop.": "حاول رمية أخرى لتحسين المجموع قبل أن تقرر ما إذا كنت ستتوقف.",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "البنك بدوره الكلي. تبقى هذه النقاط على لوحة النتائج حتى لو انتهى بدوره في وقت لاحق في خنزير خارج."
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "ادّخر 5 لتفوز. بتثبيت هذه النقاط ستُحتسب في النتيجة النهائية. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 103 – 43."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1056,7 +1056,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "Der erste Wurf ist ein Schwein aus. Die Kurve geht ohne Punkte an die Bank.",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "Der nächste Spieler rollt, um eine neue Summe zu starten. Nur Punkte aus dieser Runde sind einem Schwein aus dem Spiel ausgesetzt.",
         "Try another toss to improve the total before deciding whether to stop.": "Versuchen Sie einen anderen Wurf, um die Gesamtsumme zu verbessern, bevor Sie entscheiden, ob Sie aufhören.",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Die Punkte bleiben auf der Anzeigetafel, auch wenn eine spätere Runde in einem Schwein endet."
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "5 sichern und gewinnen. Durch Sichern gehen diese Punkte in die Endwertung ein. Mit diesem Zug gewinnt P1. Endstand: 103 – 43."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1103,7 +1103,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "El primer lanzamiento es un cerdo, el giro pasa sin ningún punto a un banco.",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "El siguiente jugador rueda para empezar un nuevo total. Sólo los puntos de este turno se exponen a un cerdo fuera.",
         "Try another toss to improve the total before deciding whether to stop.": "Pruebe otro lanzamiento para mejorar el total antes de decidir si debe parar.",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Esos puntos permanecen en el marcador aunque un giro posterior termine en un cerdo."
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "Guardar 5 y ganar. Guardar los puntos los asegurará para el resultado final. Esta jugada dará la victoria a P1. Marcador final: 103 – 43."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1150,7 +1150,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "Le premier lancer est un porc dehors. Le tour passe sans aucun point à la banque.",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "Le prochain joueur se lance pour commencer un nouveau total. Seuls les points de ce tour sont exposés à un porc dehors.",
         "Try another toss to improve the total before deciding whether to stop.": "Essayez un autre lancer pour améliorer le total avant de décider s'il faut arrêter.",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Faites le total du tour. Ces points restent sur le tableau d'affichage même si un tour ultérieur se termine par un porc."
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "Garder 5 et gagner. Encaisser ces points les ajoutera définitivement au score final. Ce coup donnera la victoire à P1. Score final : 103 – 43."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1197,7 +1197,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "पहला तो सूअर बाहर जाता है ।",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "अगला खिलाड़ी एक नए कुल को प्रारंभ करने के लिए चला जाता है. केवल इस मोड़ से संबंधित मुद्दे ही सूअर के सामने छिपे हुए हैं.",
         "Try another toss to improve the total before deciding whether to stop.": "एक और तरीका है, पहले तय कीजिए कि क्या वह ठीक हो जाएगा ।",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "फिर से शुरू कीजिए ।"
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "जीतने के लिए 5 अंक जमा करें. अंक जमा करने से वे अंतिम स्कोर में जुड़ जाएँगे। इस चाल से P1 जीतेंगे। अंतिम स्कोर 103 – 43 होगा।"
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1244,7 +1244,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "O primeiro é um porco, o giro passa sem pontos para o banco.",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "O próximo jogador rola para começar um total novo. Apenas pontos deste turno são expostos a um porco fora.",
         "Try another toss to improve the total before deciding whether to stop.": "Tente outro lançamento para melhorar o total antes de decidir se parar.",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Os pontos permanecem no painel de avaliação, mesmo que uma virada posterior acabe num porco."
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "Guardar 5 e ganhar. Guardar esses pontos os incluirá no placar final. Esta jogada dará a vitória a P1. Placar final: 103 – 43."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1291,7 +1291,7 @@
         "The first toss is a pig out. The turn passes without any points to bank.": "头一击是猪出局 转弯时没有银行分数",
         "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "下一个玩家滚动以开始新总计。 只有点点从此转向, 才会暴露在猪身上 。",
         "Try another toss to improve the total before deciding whether to stop.": "尝试其他投币来改进总计, 然后再决定是否停止 。",
-        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "转折总额。那些点留在记分牌上,即使稍后转折结束,猪也完蛋。"
+        "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43.": "存 5 分获胜. 选择收下，将把这些分数计入最终成绩。 这一步将让 P1 获胜。 最终比分为 103 – 43。"
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1333,28 +1333,328 @@
         "text": "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out."
       },
       {
-        "text": "The first toss is a pig out. The turn passes without any points to bank.",
         "move": {
           "a": "roll"
-        }
+        },
+        "text": "The first toss is a pig out. The turn passes without any points to bank."
       },
       {
-        "text": "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.",
         "move": {
           "a": "roll"
-        }
+        },
+        "text": "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out."
       },
       {
-        "text": "Try another toss to improve the total before deciding whether to stop.",
         "move": {
           "a": "roll"
-        }
+        },
+        "text": "Try another toss to improve the total before deciding whether to stop."
       },
       {
-        "text": "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.",
         "move": {
           "a": "bank"
         }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "move": {
+          "a": "bank"
+        },
+        "text": "Bank 5 to win. Banking will lock these points into the final score. This move will give P1 the win. Final score: 103 – 43."
       }
     ]
   }

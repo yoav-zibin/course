@@ -7,3 +7,7 @@ export function subscribeAuthHandoff(_baseUrl: string, _onAuth: (auth: any) => v
 export async function takeStoredAuthResponse(): Promise<any | null> {
   return null;
 }
+
+export function takeOAuthLinkResult(): {provider:string;ticket:string} | null {
+  return null;
+}

@@ -1863,7 +1863,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "يتحرك المارشال كالرخ أو الحصان. ويتحرك الكاردينال كالفيل أو الحصان. تقفز نقلة الحصان فوق القطع؛ وتتوقف النقلات الممتدة عند أول قطعة. تتبع بقية القطع الشطرنج المعتاد. يبدأ الأبيض. يجب ألا تترك أي نقلة ملكك تحت الكش.",
         "Develop, castle, promote and checkmate.": "طور قطعك وبيّت ورقّ ومات الملك.",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "اللاعب 1 · اختر بيدق (الأبيض) على e2 → انتقل إلى e4. حرك بيدق مربعين للمطالبة بمساحة مركزية وفتح طرق للقطع وراءها.",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "اللاعب 2 · اختر بيدق (الأسود) على e7 → انتقل إلى e5. الإجابة في المركز. البيدق هناك يؤثر حيث يمكن للخصم تطوير بأمان المقبل."
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "اللاعب 2 · اختر بيدق (الأسود) على e7 → انتقل إلى e5. الإجابة في المركز. البيدق هناك يؤثر حيث يمكن للخصم تطوير بأمان المقبل.",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "تقدم البيدق الأبيض من g2 إلى g4. سوف هجماتها القطرية الجديدة تنافس الفضاء أبعد من ذلك على متن واسع.",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "نقل قطعة مهاجمة في الاختيار. الملك المنافس لن يكون لها هروب قانوني على لوحة من عشرة ملف. لاعب 1 سيفوز."
       },
       "client_strings": {
         "accept": "قبول التعادل",
@@ -1965,7 +1967,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "Der Marschall zieht wie Turm oder Springer. Der Kardinal zieht wie Läufer oder Springer. Springersprünge überspringen Figuren; Linienzüge enden an der ersten Figur. Die übrigen Figuren ziehen wie im Schach. Weiß beginnt. Kein Zug darf den eigenen König im Schach lassen.",
         "Develop, castle, promote and checkmate.": "Entwickle Figuren, rochiere, wandle um und setze matt.",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Spieler 1 · Bauer (Weiß) auf e2 auswählen → Nach e4 ziehen. Bewegen Sie die Pfand zwei Quadrate, um zentralen Raum und offene Routen für die Stücke dahinter zu beanspruchen.",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Spieler 2 · Bauer (Schwarz) auf e7 auswählen → Nach e5 ziehen. Antwort in der Mitte. Ein Bauer dort beeinflusst, wo der Gegner sicher als nächstes entwickeln kann."
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Spieler 2 · Bauer (Schwarz) auf e7 auswählen → Nach e5 ziehen. Antwort in der Mitte. Ein Bauer dort beeinflusst, wo der Gegner sicher als nächstes entwickeln kann.",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "Vorrücken der weißen Bauer von g2 zu g4. Seine neuen diagonalen Angriffe wird Raum weiter oben die breite Platine konkurrieren.",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "Bewegen Sie das Angriffsstück in Schach. Der gegnerische König hat keine legale Flucht auf dem zehn-File-Board. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "accept": "Remis annehmen",
@@ -2067,7 +2071,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "El mariscal mueve como torre o caballo. El cardenal mueve como alfil o caballo. El salto de caballo pasa sobre piezas; los movimientos deslizantes se detienen ante la primera pieza. Las demás piezas se mueven como en ajedrez. Empiezan las blancas. Ninguna jugada puede dejar al propio rey en jaque.",
         "Develop, castle, promote and checkmate.": "Desarrolla, enroca, promociona y da mate.",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Jugador 1 · Seleccionar Peón (Blancas) en e2 → Mover a e4. Mueva el peón dos plazas para reclamar espacio central y abrir rutas para las piezas detrás de él.",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Jugador 2 · Seleccionar Peón (Negras) en e7 → Mover a e5. Un peón influye en el lugar donde el oponente puede desarrollarse con seguridad."
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Jugador 2 · Seleccionar Peón (Negras) en e7 → Mover a e5. Un peón influye en el lugar donde el oponente puede desarrollarse con seguridad.",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "Avance el peón blanco de g2 a g4. Sus nuevos ataques diagonales disputarán espacio más allá de la tabla ancha.",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "Mueve la pieza atacante a la jaque. El rey contrario no tendrá escape legal en el tablero de diez archivos. Jugador 1 ganará."
       },
       "client_strings": {
         "accept": "Aceptar tablas",
@@ -2169,7 +2175,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "Le maréchal se déplace comme une tour ou un cavalier. Le cardinal se déplace comme un fou ou un cavalier. Les sauts de cavalier franchissent les pièces ; les déplacements glissants s’arrêtent à la première pièce. Les autres pièces suivent les règles habituelles. Les Blancs commencent. Chaque coup doit laisser votre roi en sécurité.",
         "Develop, castle, promote and checkmate.": "Développez, roquez, promouvez et matez.",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Joueur 1 · Choisir Pion (Blancs) en e2 → Déplacer en e4. Déplacez le pion deux carrés pour réclamer un espace central et ouvrir les routes pour les pièces derrière.",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Joueur 2 · Choisir Pion (Noirs) en e7 → Déplacer en e5. Réponse au centre. Un pion là influence où l'adversaire peut se développer en toute sécurité."
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Joueur 2 · Choisir Pion (Noirs) en e7 → Déplacer en e5. Réponse au centre. Un pion là influence où l'adversaire peut se développer en toute sécurité.",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "Avancez le pion blanc de g2 à g4. Ses nouvelles attaques diagonales défieront l'espace plus loin vers le haut du large plateau.",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "Déplacez la pièce attaquante en contrôle. Le roi adverse n'aura aucune évasion légale sur le tableau de dix fichiers. Le joueur 1 gagnera."
       },
       "client_strings": {
         "accept": "Accepter la nulle",
@@ -2271,7 +2279,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "मार्शल हाथी या घोड़े की तरह चलता है। कार्डिनल ऊँट या घोड़े की तरह चलता है। घोड़े की छलाँग बीच के मोहरों को पार करती है; सीधी चाल पहले मोहरे पर रुकती है। बाकी मोहरे सामान्य शतरंज की तरह चलते हैं। सफेद पहले चलता है। कोई चाल अपने राजा को शह में नहीं छोड़ सकती।",
         "Develop, castle, promote and checkmate.": "मोहरे निकालें, कैसलिंग करें, पदोन्नति और मात दें।",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "खिलाड़ी 1 · e2 पर सफेद प्यादा चुनें → e4 पर चलें. दोनों वर्गों को पार कीजिए ताकि वे मुख्य जगह का दावा करें और उसके पीछे के टुकड़ों के लिए खुले रास्ते खोल सकें ।",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "खिलाड़ी 2 · e7 पर काला प्यादा चुनें → e5 पर चलें. एक पैदल जिस जगह पर विरोधी सुरक्षित रूप से विकसित हो सकता है वहाँ प्रभाव होता है ।"
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "खिलाड़ी 2 · e7 पर काला प्यादा चुनें → e5 पर चलें. एक पैदल जिस जगह पर विरोधी सुरक्षित रूप से विकसित हो सकता है वहाँ प्रभाव होता है ।",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "g2 से g4 तक सफेद पैदल को उन्नत करता है. इसके नए हमलाों को विस्तृत बोर्ड से आगे तक की दूरी पर ले जाएगा.",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "हमला करने के लिये हमला टुकड़े को चेक करे. विरोधी राजा दस फ़ाइल बोर्ड पर कोई कानूनी भागने की अनुमति नहीं देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "accept": "ड्रॉ स्वीकारें",
@@ -2373,7 +2383,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "O marechal move como torre ou cavalo. O cardeal move como bispo ou cavalo. Os saltos de cavalo passam sobre peças; os movimentos em linha param na primeira peça. As demais peças seguem o xadrez. As brancas começam. Nenhum lance pode deixar o próprio rei em xeque.",
         "Develop, castle, promote and checkmate.": "Desenvolva, faça roque, promova e dê mate.",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Jogador 1 · Selecionar Peão (Brancas) em e2 → Mover para e4. Mova o peão dois quadrados para reivindicar espaço central e abrir rotas para as peças atrás dele.",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Jogador 2 · Selecionar Peão (Pretas) em e7 → Mover para e5. Responda no centro. Um peão ali influencia onde o oponente pode desenvolver-se com segurança a seguir."
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Jogador 2 · Selecionar Peão (Pretas) em e7 → Mover para e5. Responda no centro. Um peão ali influencia onde o oponente pode desenvolver-se com segurança a seguir.",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "Avance o peão branco de g2 para g4. Seus novos ataques diagonais vão contestar espaço mais acima da placa larga.",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "Mova a peça de ataque para cheque. O rei oposto não terá nenhuma fuga legal no quadro de dez arquivos. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "accept": "Aceitar empate",
@@ -2475,7 +2487,9 @@
         "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "元帅可按车或马的方式移动。红衣主教可按象或马的方式移动。马步可以越子；直线走法遇到第一枚棋子即止。其他棋子按普通国际象棋规则走棋。白方先行。任何走法都不能让己王处于被将军状态。",
         "Develop, castle, promote and checkmate.": "出子、易位、升变，将死对手。",
         "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "玩家 1 · 选择e2 上的白方兵 → 移到 e4. 将当子两方移动到中央空间 并打开后方碎片的通道",
-        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "玩家 2 · 选择e7 上的黑方兵 → 移到 e5. 中点回答。 棋子在那里影响对手的安全发展"
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "玩家 2 · 选择e7 上的黑方兵 → 移到 e5. 中点回答。 棋子在那里影响对手的安全发展",
+        "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board.": "将白卒从g2推进到g4。 它的新的对角攻击 将会在宽板上更远的地方 争夺空间。",
+        "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win.": "对方国王在十页板上 无法合法逃脱"
       },
       "client_strings": {
         "accept": "接受和棋",
@@ -2573,22 +2587,640 @@
         "text": "Develop, castle, promote and checkmate."
       },
       {
-        "text": "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.",
         "move": {
           "from": 14,
           "to": 34,
           "promote": "",
           "offer": false
-        }
+        },
+        "text": "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it."
       },
       {
-        "text": "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.",
         "move": {
           "from": 64,
           "to": 44,
           "promote": "",
           "offer": false
+        },
+        "text": "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next."
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 36,
+          "promote": "",
+          "offer": false
+        },
+        "text": "Advance the white pawn from g2 to g4. Its new diagonal attacks will contest space farther up the wide board."
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 46,
+          "promote": "",
+          "offer": false
         }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 32,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 42,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 38,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 30,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 40,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 24,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 54,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 25,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 76,
+          "to": 55,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 16,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 66,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 22,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 52,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 27,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 78,
+          "to": 57,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 77,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 7,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 53,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 39,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 72,
+          "to": 63,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 23,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 51,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 13,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 69,
+          "to": 59,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 27,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 35,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 57,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 57,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 21,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 54,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 45,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 74,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 57,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 54,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 65,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 68,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 73,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 73,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 65,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 24,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 64,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 14,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 54,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 4,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 74,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 5,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 55,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 4,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 74,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 14,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 55,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 26,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 74,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 47,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 58,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 39,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 14,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 39,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 17,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 25,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 55,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 57,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 38,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 66,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 48,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 77,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 59,
+          "promote": "",
+          "offer": false
+        },
+        "text": "Move the attacking piece into check. The opposing king will have no legal escape on the ten-file board. Player 1 will win."
       }
     ]
   }

@@ -2779,7 +2779,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "القبض على زعيم العدو أو ترك العدو دون تحرك قانوني. فخ الجنود بين قطعتين ودية.",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "اللاعب 1 · اختر جندي داكن على c2 → انتقل إلى c3\nتقدم جندي الظلام على طول ملفها. مربعها يمكن أن تصبح جانبا واحدا من شطيرة في المستقبل.",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "اللاعب 2 · اختر جندي فاتح على c7 → انتقل إلى c6\nتقدم لايت الجندي في الرد. راقب الثغرات في الخطوط التي تحمي كلا الزعيمين.",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "اللاعب 1 · اختر جندي داكن على a2 → انتقل إلى a3\nتقدم جندي مظلم آخر على طول الحافة. القطع الودية على الجانبين المتقابلين للعدو يمكن إزالتها معا."
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "اللاعب 1 · اختر جندي داكن على a2 → انتقل إلى a3\nتقدم جندي مظلم آخر على طول الحافة. القطع الودية على الجانبين المتقابلين للعدو يمكن إزالتها معا.",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "اللاعب 1 · اختر جندي داكن على c3 → انتقل إلى c4\nستحاصر هذه النقلة قائد الخصم. سيفوز اللاعب 1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2821,7 +2822,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Erobern Sie den feindlichen Führer oder lassen Sie den Feind ohne legalen Zug. Fallen Soldaten zwischen zwei freundlichen Stücke.",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Spieler 1 · Dunkler Soldat auf c2 wählen → Nach c3 ziehen\nVorrücken Sie einen dunklen Soldaten entlang seiner Akte. Sein Quadrat kann eine Seite eines zukünftigen Sandwiches werden.",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Spieler 2 · Heller Soldat auf c7 wählen → Nach c6 ziehen\nLicht rückt einen Soldaten in die Antwort. Achten Sie auf Lücken in den Linien, die beide Führer schützen.",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Spieler 1 · Dunkler Soldat auf a2 wählen → Nach a3 ziehen\nWeiterführen ein weiterer dunkler Soldat entlang der Kante. Freundliche Stücke auf den gegenüberliegenden Seiten eines Feindes können es zusammen entfernen."
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Spieler 1 · Dunkler Soldat auf a2 wählen → Nach a3 ziehen\nWeiterführen ein weiterer dunkler Soldat entlang der Kante. Freundliche Stücke auf den gegenüberliegenden Seiten eines Feindes können es zusammen entfernen.",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "Spieler 1 · Dunkler Soldat auf c3 wählen → Nach c4 ziehen\nMit diesem Zug wird der gegnerische Anführer eingeschlossen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2863,7 +2865,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Capturar al líder enemigo o dejar al enemigo sin un movimiento legal. Trampa soldados entre dos piezas amistosas.",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Jugador 1 · Elige Soldado negro en c2 → Mover a c3\nAvanzar un soldado oscuro a lo largo de su archivo. Su cuadrado puede convertirse en un lado de un futuro sándwich.",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Jugador 2 · Elige Soldado claro en c7 → Mover a c6\nLa luz adelanta a un soldado en respuesta. Observe si hay lagunas en las líneas que protegen a ambos líderes.",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Jugador 1 · Elige Soldado negro en a2 → Mover a a3\nAvance otro soldado oscuro a lo largo del borde. Piezas amistosas en los lados opuestos de un enemigo pueden quitarlo juntos."
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Jugador 1 · Elige Soldado negro en a2 → Mover a a3\nAvance otro soldado oscuro a lo largo del borde. Piezas amistosas en los lados opuestos de un enemigo pueden quitarlo juntos.",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "Jugador 1 · Elige Soldado negro en c3 → Mover a c4\nEsta jugada atrapará al líder rival. Ganará el jugador 1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2905,7 +2908,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Capturer le chef ennemi ou laisser l'ennemi sans mouvement légal. Traquer les soldats entre deux pièces amicales.",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Joueur 1 · Choisir Soldat foncé en c2 → Déplacer en c3\nAvancez un soldat noir le long de son dossier. Sa place peut devenir un côté d'un futur sandwich.",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Joueur 2 · Choisir Soldat clair en c7 → Déplacer en c6\nLa lumière avance un soldat en réponse. Surveillez les lacunes dans les lignes qui protègent les deux dirigeants.",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Joueur 1 · Choisir Soldat foncé en a2 → Déplacer en a3\nAdoptez un autre soldat noir le long du bord. Des pièces amicales sur les côtés opposés d'un ennemi peuvent l'enlever ensemble."
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Joueur 1 · Choisir Soldat foncé en a2 → Déplacer en a3\nAdoptez un autre soldat noir le long du bord. Des pièces amicales sur les côtés opposés d'un ennemi peuvent l'enlever ensemble.",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "Joueur 1 · Choisir Soldat foncé en c3 → Déplacer en c4\nCe coup piégera le chef adverse. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2947,7 +2951,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "दुश्मन के नेता को पकड़ो या बिना किसी कानूनी कदम के दुश्मन छोड़ दो। दो मित्रों के बीच में सैनिक फेंक दें।",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "खिलाड़ी 1 · c2 पर गहरा सैनिक चुनें → c3 पर चलें\nएक अंधेरे सैनिक को अपने फाइल के साथ आगे बढ़ाएं। इसका वर्ग भविष्य के सैंडविच का एक पक्ष बन सकता है।",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "खिलाड़ी 2 · c7 पर हल्का सैनिक चुनें → c6 पर चलें\nप्रकाश जवाब में एक सैनिक को आगे बढ़ाता है। दोनों नेताओं की रक्षा करने वाली लाइनों में अंतराल पर नजर रखें।",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "खिलाड़ी 1 · a2 पर गहरा सैनिक चुनें → a3 पर चलें\nएक और अंधेरे सैनिक को किनारे के साथ आगे बढ़ाएं। दुश्मन के विपरीत पक्षों पर दोस्ताना टुकड़े इसे एक साथ हटा सकते हैं।"
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "खिलाड़ी 1 · a2 पर गहरा सैनिक चुनें → a3 पर चलें\nएक और अंधेरे सैनिक को किनारे के साथ आगे बढ़ाएं। दुश्मन के विपरीत पक्षों पर दोस्ताना टुकड़े इसे एक साथ हटा सकते हैं।",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "खिलाड़ी 1 · c3 पर गहरा सैनिक चुनें → c4 पर चलें\nइस चाल से विरोधी का सरदार फँस जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2989,7 +2994,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Capturar o líder inimigo ou deixar o inimigo sem um movimento legal. Soldados entre duas peças amigáveis.",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Jogador 1 · Selecione Soldado escuro em c2 → Mover para c3\nAvance um soldado escuro ao longo do seu arquivo. O seu quadrado pode tornar-se um lado de uma sanduíche futura.",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Jogador 2 · Selecione Soldado claro em c7 → Mover para c6\nA luz avança um soldado em resposta. Cuidado com as lacunas nas linhas que protegem ambos os líderes.",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Jogador 1 · Selecione Soldado escuro em a2 → Mover para a3\nAvance outro soldado escuro ao longo da borda. Peças amigáveis em lados opostos de um inimigo podem removê-lo juntos."
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Jogador 1 · Selecione Soldado escuro em a2 → Mover para a3\nAvance outro soldado escuro ao longo da borda. Peças amigáveis em lados opostos de um inimigo podem removê-lo juntos.",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "Jogador 1 · Selecione Soldado escuro em c3 → Mover para c4\nEsta jogada prenderá o líder adversário. O jogador 1 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3031,7 +3037,8 @@
         "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "抓住敌人头目 或离开敌人 没有合法的行动。士兵在两个友好的碎片之间",
         "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "玩家 1 · 选择c2上的深色士兵 → 移到 c3\n沿着一个黑暗士兵的档案 推进一个黑暗士兵它的方形可以成为未来三明治的一面",
         "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "玩家 2 · 选择c7上的浅色士兵 → 移到 c6\n灯光让士兵回应注意保护双方领导人的路线上的差距。",
-        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "玩家 1 · 选择a2上的深色士兵 → 移到 a3\n沿着边缘再推进一个黑暗士兵敌人对面的友好碎片 可以一起消除它"
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "玩家 1 · 选择a2上的深色士兵 → 移到 a3\n沿着边缘再推进一个黑暗士兵敌人对面的友好碎片 可以一起消除它",
+        "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win.": "玩家 1 · 选择c3上的深色士兵 → 移到 c4\n这一步将困住对方的首领。 玩家1将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3186,8 +3193,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.",
-        "move": null
+        "text": "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces."
       },
       {
         "text": "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.",
@@ -3209,6 +3215,199 @@
           "from": 48,
           "to": 40
         }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 55
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 42
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 34
+        },
+        "text": "Player 1 · Select Dark soldier on c3 → Move to c4\nThis move will trap the enemy leader. Player 1 will win."
       }
     ]
   }

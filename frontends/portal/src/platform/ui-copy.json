@@ -4796,6 +4796,15 @@
     "hi": "आज आपकी स्ट्रीक में गिना गया।",
     "ar": "اليوم محسوب ضمن سلسلتك."
   },
+  "Make a move today to keep your streak.": {
+    "es": "Haz una jugada hoy para mantener tu racha.",
+    "fr": "Jouez un coup aujourd’hui pour garder votre série.",
+    "de": "Mach heute einen Spielzug, um deine Serie zu halten.",
+    "pt": "Faça uma jogada hoje para manter sua sequência.",
+    "zh": "今天走一步即可保持连续记录。",
+    "hi": "अपनी स्ट्रीक बनाए रखने के लिए आज एक चाल चलें।",
+    "ar": "العب نقلة اليوم للحفاظ على سلسلتك."
+  },
   "Finish one mission today to keep your streak.": {
     "es": "Completa una misión hoy para mantener tu racha.",
     "fr": "Terminez une mission aujourd’hui pour garder votre série.",
@@ -5336,15 +5345,6 @@
     "hi": "अभी कोई खिलाड़ी नहीं है। यहाँ दिखने के लिए एक मैच खेलें।",
     "ar": "لا يوجد لاعبون بعد. العب مباراة لتظهر هنا."
   },
-  "Or continue with": {
-    "es": "O continúa con",
-    "fr": "Ou continuer avec",
-    "de": "Oder weiter mit",
-    "pt": "Ou continue com",
-    "zh": "或使用以下方式继续",
-    "hi": "या इसके साथ जारी रखें",
-    "ar": "أو تابع باستخدام"
-  },
   "Owned": {
     "es": "Tuyo",
     "fr": "Possédé",
@@ -5713,5 +5713,203 @@
     "zh": "玩家",
     "hi": "खिलाड़ी",
     "ar": "لاعب"
+  },
+  "Select all": {
+    "es": "Seleccionar todo",
+    "fr": "Tout sélectionner",
+    "de": "Alle auswählen",
+    "pt": "Selecionar tudo",
+    "zh": "全选",
+    "hi": "सभी चुनें",
+    "ar": "تحديد الكل"
+  },
+  "{v0} against computers": {
+    "es": "{v0} contra la computadora",
+    "fr": "{v0} contre l’ordinateur",
+    "de": "{v0} gegen den Computer",
+    "pt": "{v0} contra o computador",
+    "zh": "{v0} 场人机对局",
+    "hi": "कंप्यूटर के विरुद्ध {v0}",
+    "ar": "{v0} ضد الكمبيوتر"
+  },
+  "{v0} multiplayer": {
+    "es": "{v0} multijugador",
+    "fr": "{v0} en multijoueur",
+    "de": "{v0} im Mehrspielermodus",
+    "pt": "{v0} multijogador",
+    "zh": "{v0} 场多人对局",
+    "hi": "{v0} मल्टीप्लेयर",
+    "ar": "{v0} متعددة اللاعبين"
+  },
+  "{v0} pass and play": {
+    "es": "{v0} por turnos en este dispositivo",
+    "fr": "{v0} à tour de rôle sur cet appareil",
+    "de": "{v0} abwechselnd auf diesem Gerät",
+    "pt": "{v0} por turnos neste aparelho",
+    "zh": "{v0} 场同屏轮流对局",
+    "hi": "एक डिवाइस पर बारी-बारी से {v0}",
+    "ar": "{v0} بالتناوب على هذا الجهاز"
+  },
+  "Clear": {
+    "es": "Quitar la selección",
+    "fr": "Effacer la sélection",
+    "de": "Auswahl aufheben",
+    "pt": "Limpar seleção",
+    "zh": "清除选择",
+    "hi": "चयन हटाएँ",
+    "ar": "إلغاء التحديد"
+  },
+  "Delete selected ({v0})": {
+    "es": "Eliminar las seleccionadas ({v0})",
+    "fr": "Supprimer la sélection ({v0})",
+    "de": "Auswahl löschen ({v0})",
+    "pt": "Excluir selecionadas ({v0})",
+    "zh": "删除所选对局（{v0}）",
+    "hi": "चुने हुए मैच हटाएँ ({v0})",
+    "ar": "حذف المحدد ({v0})"
+  },
+  "Deleting… {v0} of {v1}": {
+    "es": "Eliminando… {v0} de {v1}",
+    "fr": "Suppression… {v0} sur {v1}",
+    "de": "Löschen… {v0} von {v1}",
+    "pt": "Excluindo… {v0} de {v1}",
+    "zh": "正在删除… {v0}/{v1}",
+    "hi": "हटाए जा रहे हैं… {v1} में से {v0}",
+    "ar": "جارٍ الحذف… {v0} من {v1}"
+  },
+  "Deleted {v0} matches. {v1} could not be deleted and are still in your list.": {
+    "es": "Se eliminaron {v0} partidas. No se pudieron eliminar {v1} y siguen en tu lista.",
+    "fr": "{v0} parties supprimées. {v1} n’ont pas pu être supprimées et restent dans votre liste.",
+    "de": "{v0} Partien gelöscht. {v1} konnten nicht gelöscht werden und stehen noch in deiner Liste.",
+    "pt": "{v0} partidas excluídas. Não foi possível excluir {v1}, que continuam na sua lista.",
+    "zh": "已删除 {v0} 场对局。另有 {v1} 场未能删除，仍在列表中。",
+    "hi": "{v0} मैच हटा दिए गए। {v1} मैच हटाए नहीं जा सके और अब भी आपकी सूची में हैं।",
+    "ar": "حُذفت {v0} من المباريات. تعذّر حذف {v1} وما زالت في قائمتك."
+  },
+  "Deleted {v0} matches.": {
+    "es": "Se eliminaron {v0} partidas.",
+    "fr": "{v0} parties supprimées.",
+    "de": "{v0} Partien gelöscht.",
+    "pt": "{v0} partidas excluídas.",
+    "zh": "已删除 {v0} 场对局。",
+    "hi": "{v0} मैच हटा दिए गए।",
+    "ar": "حُذفت {v0} من المباريات."
+  },
+  "No multiplayer matches yet.": {
+    "es": "Aún no hay partidas multijugador.",
+    "fr": "Aucune partie multijoueur pour le moment.",
+    "de": "Noch keine Mehrspielerpartien.",
+    "pt": "Ainda não há partidas multijogador.",
+    "zh": "暂无多人对局。",
+    "hi": "अभी कोई मल्टीप्लेयर मैच नहीं है।",
+    "ar": "لا توجد مباريات متعددة اللاعبين بعد."
+  },
+  "Delete matches?": {
+    "es": "¿Eliminar partidas?",
+    "fr": "Supprimer les parties ?",
+    "de": "Partien löschen?",
+    "pt": "Excluir partidas?",
+    "zh": "删除对局？",
+    "hi": "मैच हटाएँ?",
+    "ar": "هل تريد حذف المباريات؟"
+  },
+  "Delete {v0} matches? This cannot be undone.": {
+    "es": "¿Eliminar {v0} partidas? Esta acción no se puede deshacer.",
+    "fr": "Supprimer {v0} parties ? Cette action est irréversible.",
+    "de": "{v0} Partien löschen? Das lässt sich nicht rückgängig machen.",
+    "pt": "Excluir {v0} partidas? Esta ação não pode ser desfeita.",
+    "zh": "删除 {v0} 场对局？此操作无法撤销。",
+    "hi": "{v0} मैच हटाएँ? इसे वापस नहीं लिया जा सकता।",
+    "ar": "هل تريد حذف {v0} من المباريات؟ لا يمكن التراجع عن ذلك."
+  },
+  "Only the matches loaded on this screen are included.": {
+    "es": "Solo se incluyen las partidas cargadas en esta pantalla.",
+    "fr": "Seules les parties chargées sur cet écran sont incluses.",
+    "de": "Es werden nur die auf diesem Bildschirm geladenen Partien berücksichtigt.",
+    "pt": "Somente as partidas carregadas nesta tela estão incluídas.",
+    "zh": "仅包含此屏幕已加载的对局。",
+    "hi": "केवल इस स्क्रीन पर लोड हुए मैच शामिल हैं।",
+    "ar": "يشمل هذا فقط المباريات المحمّلة على هذه الشاشة."
+  },
+  "Single-player matches are deleted from your account and this device.": {
+    "es": "Las partidas individuales se eliminan de tu cuenta y de este dispositivo.",
+    "fr": "Les parties solo sont supprimées de votre compte et de cet appareil.",
+    "de": "Einzelspielerpartien werden aus deinem Konto und von diesem Gerät gelöscht.",
+    "pt": "As partidas individuais são excluídas da sua conta e deste aparelho.",
+    "zh": "单人对局将从你的账户和此设备中删除。",
+    "hi": "एकल खिलाड़ी वाले मैच आपके खाते और इस डिवाइस से हटा दिए जाते हैं।",
+    "ar": "تُحذف مباريات اللاعب الواحد من حسابك ومن هذا الجهاز."
+  },
+  "Finished multiplayer matches are removed from your list. Other players can still see them.": {
+    "es": "Las partidas multijugador terminadas se quitan de tu lista. Los demás jugadores aún pueden verlas.",
+    "fr": "Les parties multijoueur terminées sont retirées de votre liste. Les autres joueurs peuvent toujours les voir.",
+    "de": "Beendete Mehrspielerpartien werden aus deiner Liste entfernt. Andere Spieler können sie weiterhin sehen.",
+    "pt": "As partidas multijogador concluídas são removidas da sua lista. Os outros jogadores ainda podem vê-las.",
+    "zh": "已结束的多人对局会从你的列表中移除。其他玩家仍可查看。",
+    "hi": "समाप्त मल्टीप्लेयर मैच आपकी सूची से हट जाते हैं। अन्य खिलाड़ी उन्हें अब भी देख सकते हैं।",
+    "ar": "تُزال المباريات الجماعية المنتهية من قائمتك. يظل بإمكان اللاعبين الآخرين رؤيتها."
+  },
+  "Waiting lobbies you own close for everyone and refund any tokens. Lobbies you joined are simply left.": {
+    "es": "Las salas en espera que creaste se cierran para todos y se devuelven las fichas. En las salas a las que te uniste, solo sales tú.",
+    "fr": "Les salons en attente que vous avez créés ferment pour tout le monde et les jetons sont remboursés. Vous quittez simplement les salons que vous avez rejoints.",
+    "de": "Von dir erstellte Warteräume werden für alle geschlossen und eingesetzte Token erstattet. Beigetretene Räume verlässt du einfach.",
+    "pt": "As salas de espera que você criou são fechadas para todos, e as fichas são devolvidas. Das salas em que você entrou, só você sai.",
+    "zh": "你创建的等候室会对所有人关闭，已投入的代币会退还。你加入的等候室仅会退出。",
+    "hi": "आपके बनाए प्रतीक्षा कक्ष सभी के लिए बंद हो जाएँगे और लगाए गए टोकन वापस मिलेंगे। जिन कक्षों में आप शामिल हुए थे, उनसे केवल आप बाहर निकलेंगे।",
+    "ar": "تُغلق غرف الانتظار التي أنشأتها أمام الجميع وتُردّ الرموز المدفوعة. أما الغرف التي انضممت إليها فتغادرها فقط."
+  },
+  "Leaving an ongoing multiplayer match gives up your seat. The server calculates any token settlement.": {
+    "es": "Si abandonas una partida multijugador en curso, pierdes tu asiento. El servidor calcula la liquidación de fichas.",
+    "fr": "Quitter une partie multijoueur en cours libère votre place. Le serveur calcule le solde des jetons.",
+    "de": "Wenn du eine laufende Mehrspielerpartie verlässt, gibst du deinen Platz auf. Der Server berechnet die Token-Abrechnung.",
+    "pt": "Ao sair de uma partida multijogador em andamento, você abre mão do seu lugar. O servidor calcula o acerto de fichas.",
+    "zh": "退出进行中的多人对局即放弃你的席位。代币结算由服务器计算。",
+    "hi": "चल रहा मल्टीप्लेयर मैच छोड़ने पर आपकी सीट छूट जाती है। टोकन का हिसाब सर्वर करता है।",
+    "ar": "عند مغادرة مباراة جماعية جارية تتنازل عن مقعدك. يحسب الخادم تسوية الرموز."
+  },
+  "Delete {v0} matches": {
+    "es": "Eliminar {v0} partidas",
+    "fr": "Supprimer {v0} parties",
+    "de": "{v0} Partien löschen",
+    "pt": "Excluir {v0} partidas",
+    "zh": "删除 {v0} 场对局",
+    "hi": "{v0} मैच हटाएँ",
+    "ar": "حذف {v0} من المباريات"
+  },
+  "Resign this match?": {
+    "es": "¿Rendirse en esta partida?",
+    "fr": "Abandonner cette partie ?",
+    "de": "Diese Partie aufgeben?",
+    "pt": "Desistir desta partida?",
+    "zh": "认输并结束本场对局？",
+    "hi": "इस मैच में हार मानें?",
+    "ar": "هل تستسلم في هذه المباراة؟"
+  },
+  "This ends the match and records a loss.": {
+    "es": "La partida terminará y se registrará una derrota.",
+    "fr": "La partie prendra fin et une défaite sera enregistrée.",
+    "de": "Die Partie endet und wird als Niederlage gewertet.",
+    "pt": "A partida terminará e uma derrota será registrada.",
+    "zh": "此操作会结束对局，并记为一次失败。",
+    "hi": "इससे मैच समाप्त हो जाएगा और आपकी हार दर्ज होगी।",
+    "ar": "سينهي هذا المباراة وتُسجّل عليك خسارة."
+  },
+  "Resign": {
+    "es": "Rendirse",
+    "fr": "Abandonner",
+    "de": "Aufgeben",
+    "pt": "Desistir",
+    "zh": "认输",
+    "hi": "हार मानें",
+    "ar": "استسلام"
+  },
+  "{game} was removed from the catalog. Choose another game.": {
+    "es": "Se ha retirado {game} del catálogo. Elige otro juego.",
+    "fr": "{game} a été retiré du catalogue. Choisissez un autre jeu.",
+    "de": "{game} wurde aus dem Katalog entfernt. Wähle ein anderes Spiel.",
+    "pt": "{game} foi removido do catálogo. Escolha outro jogo.",
+    "zh": "{game} 已从目录中移除。请选择其他游戏。",
+    "hi": "{game} को सूची से हटा दिया गया है। कोई दूसरा खेल चुनें।",
+    "ar": "أُزيلت لعبة {game} من الكتالوج. اختر لعبة أخرى."
   }
 }

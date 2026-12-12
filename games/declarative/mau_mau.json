@@ -3272,7 +3272,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "Agrupe todas sus cartas primero. Coincida con el rango o el palo actual y utilice las tarjetas de acción para cambiar el orden de turno.",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "Juega el as de picas. La nueva carta superior le da al oponente una opción de as o palas iguales.",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "El tres de picas sigue por palo. Cambiar el rango abre un partido diferente para el siguiente jugador.",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Juega el ocho de picas. Coincide por palo y hace que el siguiente jugador pierda un turno."
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Juega el ocho de picas. Coincide por palo y hace que el siguiente jugador pierda un turno.",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "Jugar 7♦. La mano se quedará sin cartas y terminará el reparto. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3398,7 +3399,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "Faites correspondre le rang ou le costume actuel et utilisez des cartes d'action pour changer l'ordre de virage.",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "Jouez l'as des piques. La nouvelle carte supérieure donne à l'adversaire le choix de l'as ou de la pique correspondante.",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "Les trois piques suivent par costume. Changer le rang ouvre un match différent pour le prochain joueur.",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Jouer le huit de piques. Il correspond par costume et fait manquer le prochain joueur un tour."
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Jouer le huit de piques. Il correspond par costume et fait manquer le prochain joueur un tour.",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "Jouer 7♦. Ce coup videra la main et terminera la donne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -3524,7 +3526,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "Verstecken Sie alle Ihre Karten zuerst. Passen Sie den aktuellen Rang oder Farbe und verwenden Sie Aktionskarten, um die Reihenfolge der Runde zu ändern.",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "Spielen Sie das Pik-Ass. Die neue oberste Karte gibt dem Gegner die Wahl des passenden Asses oder Pik.",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "Die Pik-Drei folgen nach Anzug. Ändern des Ranges öffnet sich ein anderes Spiel für den nächsten Spieler.",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Spielen Sie die Pik-Acht. Es passt nach Anzug und macht den nächsten Spieler eine Runde verpassen."
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Spielen Sie die Pik-Acht. Es passt nach Anzug und macht den nächsten Spieler eine Runde verpassen.",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "7♦ spielen. Danach ist die Hand leer und die Runde beendet. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -3650,7 +3653,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "Faça a lista de cartões em primeiro lugar. Coincida com o ranking ou namoro atual e use cartões de ação para alterar a ordem de turno.",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "Jogue o ás de espadas. A nova carta superior dá ao oponente uma escolha de as ou espada correspondentes.",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "O três de espadas segue por terno. Mudar o ranking abre uma partida diferente para o próximo jogador.",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Jogue o oito de espadas. Ele combina por terno e faz o próximo jogador perder uma volta."
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "Jogue o oito de espadas. Ele combina por terno e faz o próximo jogador perder uma volta.",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "Jogar 7♦. Com isso a mão ficará vazia e a rodada terminará. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -3776,7 +3780,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "先把牌放入所有牌中。 匹配当前军衔或西装, 并使用动作卡来更改转折顺序 。",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "播放黑桃 A。新牌顶端允许对手选择匹配 Ace 或 Spade 。",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "黑桃 3 依西装 。 更改级别为下一个玩家打开不同的匹配 。",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "播放黑桃 8。 它与西装匹配, 使下一个玩家误差一个回合 。"
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "播放黑桃 8。 它与西装匹配, 使下一个玩家误差一个回合 。",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "打出 7♦. 打完手里的牌，这一局便结束。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -3902,7 +3907,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "मौजूदा पंक्ति या सूट का उपयोग कर क्रिया कार्ड को बदलने के लिए.",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "हुकुम का इक्का खेलें. नया शीर्ष कार्ड मेल खाने वाले इक्का या स्प्लाइन का चुनाव करता है.",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए ए के जरिए के सभी एक भिन्न के लिए एक भिन्न मेल मेल का नाम है.",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "हुकुम का अट्ठा खेलें. यह सूट के साथ मिलान करता है और अगला खिलाड़ी इसकी बारी की कमी करता है."
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "हुकुम का अट्ठा खेलें. यह सूट के साथ मिलान करता है और अगला खिलाड़ी इसकी बारी की कमी करता है.",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "7♦ खेलें. इससे हाथ के सभी पत्ते खत्म होंगे और दौर पूरा होगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -4028,7 +4034,8 @@
         "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order.": "تخلص من جميع بطاقاتك أولاً. تطابق الرتبة أو البدلة الحالية واستخدم بطاقات العمل لتغيير ترتيب الدوران.",
         "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.": "لعب الآس البستوني. بطاقة أعلى جديدة يعطي الخصم خيار مطابقة الآس أو البستوني.",
         "The three of spades follows by suit. Changing the rank opens a different match for the next player.": "ثلاثة البستوني يتبعها دعوى. تغيير الترتيب يفتح مباراة مختلفة للاعب التالي.",
-        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "لعب ثمانية البستوني. مباريات حسب الدعوى ويجعل اللاعب القادم يغيب بدوره."
+        "Play the eight of spades. It matches by suit and makes the next player miss a turn.": "لعب ثمانية البستوني. مباريات حسب الدعوى ويجعل اللاعب القادم يغيب بدوره.",
+        "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win.": "العب 7♦. ستنفد بذلك أوراق اليد وتنتهي الجولة. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -4333,25 +4340,151 @@
         "text": "Shed all your cards first. Match the current rank or suit and use action cards to change the turn order."
       },
       {
-        "text": "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade.",
         "move": {
           "type": "play",
           "card": "AS"
-        }
+        },
+        "text": "Play the ace of spades. The new top card gives the opponent a choice of matching ace or spade."
       },
       {
-        "text": "The three of spades follows by suit. Changing the rank opens a different match for the next player.",
         "move": {
           "type": "play",
           "card": "3S"
-        }
+        },
+        "text": "The three of spades follows by suit. Changing the rank opens a different match for the next player."
       },
       {
-        "text": "Play the eight of spades. It matches by suit and makes the next player miss a turn.",
         "move": {
           "type": "play",
           "card": "8S"
+        },
+        "text": "Play the eight of spades. It matches by suit and makes the next player miss a turn."
+      },
+      {
+        "move": {
+          "type": "draw"
         }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "JD",
+          "suit": "H"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "6H"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "6D"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "6C"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "pass"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "10D"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "2D"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "type": "draw"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "9D"
+        }
+      },
+      {
+        "move": {
+          "type": "play",
+          "card": "7D"
+        },
+        "text": "Play 7♦. This will empty the hand and end the deal. This move will give P1 the win."
       }
     ]
   }

@@ -2734,7 +2734,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "كش ملك الملك الخصم. يبدأ الأبيض بحركة واحدة ، ثم يحصل كل جانب على حركتين ما لم ينهي الشيك دوره.",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "اللاعب 1 · اختر بيدق على a2 → انتقل إلى a3\nيفتح الأبيض مع a3. ينتهي هذا المنعطف الأول فقط بعد حركة عادية واحدة.",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "اللاعب 2 · اختر بيدق على a7 → انتقل إلى a6\nإجابات سوداء مع a6. يبقى مؤشر الدوران مع أسود لأن الخطوة الأولى لم تعط الاختيار.",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "اللاعب 2 · اختر بيدق على f7 → انتقل إلى f5\nالأسود يلعب أيضا f5 قبل الأبيض يمكن الرد. عد كلا التحركات عند البحث عن التهديدات في هذا البديل."
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "اللاعب 2 · اختر بيدق على f7 → انتقل إلى f5\nالأسود يلعب أيضا f5 قبل الأبيض يمكن الرد. عد كلا التحركات عند البحث عن التهديدات في هذا البديل.",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "اللاعب 2 · اختر ملك على c7 → انتقل إلى d8\nلن تتوفر للاعب التالي نقلة قانونية، لكن ملكه لن يكون في كش. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2781,7 +2782,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "Schachmat der gegnerische König. Weiß beginnt mit einem Zug, dann jede Seite bekommt zwei Züge, es sei denn, Check endet seine Wendung.",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "Spieler 1 · Bauer auf a2 auswählen → Nach a3 ziehen\nWeiß öffnet sich mit a3. Nur diese erste Runde endet nach einem einzigen normalen Zug.",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "Spieler 2 · Bauer auf a7 auswählen → Nach a6 ziehen\nSchwarz antwortet mit a6. Der Wendeanzeiger bleibt mit Schwarz, weil der erste Zug keine Überprüfung gab.",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Spieler 2 · Bauer auf f7 auswählen → Nach f5 ziehen\nSchwarz spielt auch f5 bevor Weiß antworten kann. Zählen Sie beide Bewegungen, wenn Sie nach Bedrohungen in dieser Variante suchen."
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Spieler 2 · Bauer auf f7 auswählen → Nach f5 ziehen\nSchwarz spielt auch f5 bevor Weiß antworten kann. Zählen Sie beide Bewegungen, wenn Sie nach Bedrohungen in dieser Variante suchen.",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "Spieler 2 · König auf c7 auswählen → Nach d8 ziehen\nWer am Zug ist, wird keinen legalen Zug haben, ohne im Schach zu stehen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2828,7 +2830,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "Jaque mate el rey contrario. Blanco comienza con un movimiento, luego cada lado consigue dos movimientos a menos que el cheque termina su turno.",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "Jugador 1 · Seleccionar Peón en a2 → Mover a a3\nEl blanco se abre con a3. Sólo este primer giro termina después de un solo movimiento ordinario.",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "Jugador 2 · Seleccionar Peón en a7 → Mover a a6\nRespuestas negras con a6. El indicador de giro se mantiene con Black porque el primer movimiento no dio cheque.",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Jugador 2 · Seleccionar Peón en f7 → Mover a f5\nBlack también juega f5 antes de que White pueda responder. Cuenta ambos movimientos cuando busque amenazas en esta variante."
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Jugador 2 · Seleccionar Peón en f7 → Mover a f5\nBlack también juega f5 antes de que White pueda responder. Cuenta ambos movimientos cuando busque amenazas en esta variante.",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "Jugador 2 · Seleccionar Rey en c7 → Mover a d8\nAl jugador que le toque no le quedará ninguna jugada legal, pero su rey estará a salvo. La partida terminará en empate."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2875,7 +2878,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "Vérifiez le roi adverse. Blanc commence par un seul mouvement, puis chaque côté obtient deux mouvements à moins que le chèque termine son tour.",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "Joueur 1 · Sélectionner Pion en a2 → Déplacer en a3\nLe blanc s'ouvre avec a3. Ce premier virage se termine seulement après un seul mouvement ordinaire.",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "Joueur 2 · Sélectionner Pion en a7 → Déplacer en a6\nBlack répond avec a6. L'indicateur de virage reste avec Black parce que le premier mouvement n'a pas donné de vérification.",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Joueur 2 · Sélectionner Pion en f7 → Déplacer en f5\nBlack joue aussi f5 avant que White ne puisse répondre. Comptez les deux mouvements lorsque vous cherchez des menaces dans cette variante."
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Joueur 2 · Sélectionner Pion en f7 → Déplacer en f5\nBlack joue aussi f5 avant que White ne puisse répondre. Comptez les deux mouvements lorsque vous cherchez des menaces dans cette variante.",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "Joueur 2 · Sélectionner Roi en c7 → Déplacer en d8\nLe joueur au trait n’aura aucun coup légal, mais son roi ne sera pas en échec. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2922,7 +2926,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "विपरीत राजा की जांच करें। सफेद एक आंदोलन से शुरू होता है, फिर प्रत्येक पक्ष को दो आंदोलन मिलते हैं जब तक कि चेक अपने मोड़ को समाप्त नहीं करता है।",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "खिलाड़ी 1 · a2 पर प्यादा चुनें → a3 पर चलें\nA3 के साथ सफेद खुलता है। केवल यह पहला मोड़ एक साधारण आंदोलन के बाद समाप्त होता है।",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "खिलाड़ी 2 · a7 पर प्यादा चुनें → a6 पर चलें\nA6 के साथ काले जवाब। मोड़ संकेतक ब्लैक के साथ रहता है क्योंकि पहला कदम चेक नहीं देता था।",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "खिलाड़ी 2 · f7 पर प्यादा चुनें → f5 पर चलें\nब्लैक भी F5 खेलता है, इससे पहले कि व्हाइट जवाब दे सके। गिनती दोनों चलते हैं जब इस विकल्प में खतरों की तलाश करते हैं।"
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "खिलाड़ी 2 · f7 पर प्यादा चुनें → f5 पर चलें\nब्लैक भी F5 खेलता है, इससे पहले कि व्हाइट जवाब दे सके। गिनती दोनों चलते हैं जब इस विकल्प में खतरों की तलाश करते हैं।",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "खिलाड़ी 2 · c7 पर राजा चुनें → d8 पर चलें\nअगले खिलाड़ी की कोई वैध चाल नहीं बचेगी, लेकिन उसके राजा पर शह नहीं होगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2969,7 +2974,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "Checkmate o rei oposto. Branco começa com um movimento, em seguida, cada lado recebe dois movimentos a menos que cheque termina a sua vez.",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "Jogador 1 · Selecionar Peão em a2 → Mover para a3\nBranco abre com a3. Só esta primeira volta termina após um único movimento comum.",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "Jogador 2 · Selecionar Peão em a7 → Mover para a6\nPreto responde com a6. O indicador de viragem permanece com Preto porque o primeiro movimento não deu cheque.",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Jogador 2 · Selecionar Peão em f7 → Mover para f5\nPreto também joga f5 antes de White pode responder. Contar ambos os movimentos quando procura por ameaças nesta variante."
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "Jogador 2 · Selecionar Peão em f7 → Mover para f5\nPreto também joga f5 antes de White pode responder. Contar ambos os movimentos quando procura por ameaças nesta variante.",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "Jogador 2 · Selecionar Rei em c7 → Mover para d8\nQuem tiver a vez ficará sem jogada legal, mas seu rei não estará em xeque. A partida terminará empatada."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3016,7 +3022,8 @@
         "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.": "将对方国王对准。 白方先一动, 然后每方两动, 除非检查结束其回合。",
         "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.": "玩家 1 · 选择a2的兵 → 移到 a3\n白以 a3. 开始。 只有第一次转弯在一次普通动作后结束 。",
         "Player 2 · Select Pawn on a7 → Move to a6\nBlack answers with a6. The turn indicator stays with Black because the first move did not give check.": "玩家 2 · 选择a7的兵 → 移到 a6\n黑色回答 a6. 转弯指示数与 Black 保持, 因为第一个动作没有检查 。",
-        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "玩家 2 · 选择f7的兵 → 移到 f5\n黑色在 White 回复前也播放 F5 。 寻找此变式中的威胁时, 计算两步 。"
+        "Player 2 · Select Pawn on f7 → Move to f5\nBlack also plays f5 before White can reply. Count both moves when looking for threats in this variant.": "玩家 2 · 选择f7的兵 → 移到 f5\n黑色在 White 回复前也播放 F5 。 寻找此变式中的威胁时, 计算两步 。",
+        "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw.": "玩家 2 · 选择c7的王 → 移到 d8\n轮到行棋的一方将没有合法走法，但其王并未被将军。 这局将以平局结束。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3057,8 +3064,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn.",
-        "move": null
+        "text": "Checkmate the opposing king. White starts with one move, then each side gets two moves unless check ends its turn."
       },
       {
         "text": "Player 1 · Select Pawn on a2 → Move to a3\nWhite opens with a3. Only this first turn ends after a single ordinary move.",
@@ -3083,6 +3089,616 @@
           "to": 37,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 56,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 59,
+          "promo": ""
+        },
+        "text": "Player 2 · Select King on c7 → Move to d8\nThe player to move will have no legal move, but their king will be safe. The game will end in a draw."
       }
     ]
   }

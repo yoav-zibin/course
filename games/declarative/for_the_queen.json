@@ -2214,7 +2214,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "توقع إجابة سرية للاعب آخر لكسب نقطة. يكسب اللاعب الذي يجيب نقطة لكل توقع خاطئ.",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "اللاعب 1 · كلب\nاختر كلبًا كإجابة سرية. يرى اللاعب التالي السؤال وخياراته ولكن ليس هذا الخيار.",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "اللاعب 2 · كلب\nتخمين كلب. يطابق الإجابة السرية ، لذلك يحصل التخمين على نقطة.",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "اللاعب 2 · في مدينة كبيرة\nتبديل الأدوار. يختار لاعب الرد الجديد مدينة كبيرة ، ويضع تنبؤًا جديدًا."
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "اللاعب 2 · في مدينة كبيرة\nتبديل الأدوار. يختار لاعب الرد الجديد مدينة كبيرة ، ويضع تنبؤًا جديدًا.",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "اللاعب 1 · في الصباح الباكر\nسيحسم الكشف الأخير نتيجة الجولة. ستكون النقاط النهائية 1 / 3 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2285,7 +2286,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Vorhersage der geheimen Antwort eines anderen Spielers, um einen Punkt zu verdienen. Der Spieler, der antwortet, verdient einen Punkt für jede falsche Vorhersage.",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Spieler 1 · Einen Hund\nWählen Sie einen Hund als geheime Antwort. Der nächste Spieler sieht die Frage und seine Optionen, aber nicht diese Wahl.",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Spieler 2 · Einen Hund\nSchätze einen Hund. Es stimmt mit der geheimen Antwort überein, also bekommt der Ratgeber einen Punkt.",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Spieler 2 · In einer Großstadt\nDie Rollen wechseln. Der neue Antwortspieler wählt eine große Stadt und stellt eine neue Vorhersage auf."
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Spieler 2 · In einer Großstadt\nDie Rollen wechseln. Der neue Antwortspieler wählt eine große Stadt und stellt eine neue Vorhersage auf.",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "Spieler 1 · Früh am Morgen\nDas letzte Aufdecken wird die Runde entscheiden. Die Endstände werden in Sitzreihenfolge 1 / 3 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2356,7 +2358,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Predecir la respuesta secreta de otro jugador para ganar un punto. El jugador que responde gana un punto para cada predicción equivocada.",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Jugador 1 · Un perro\nElige un perro como respuesta secreta. El siguiente jugador ve la pregunta y sus opciones, pero no esta opción.",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Jugador 2 · Un perro\nAdivina un perro. Coincide con la respuesta secreta, por lo que el adivinante consigue un punto.",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Jugador 2 · En una gran ciudad\nLos papeles cambian. El nuevo contestador elige una gran ciudad, estableciendo una nueva predicción."
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Jugador 2 · En una gran ciudad\nLos papeles cambian. El nuevo contestador elige una gran ciudad, estableciendo una nueva predicción.",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "Jugador 1 · Por la mañana temprano\nLa última revelación decidirá la ronda. Las puntuaciones finales serán 1 / 3, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2427,7 +2430,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Prévoyez la réponse secrète d'un autre joueur pour gagner un point. Le joueur répondant gagne un point pour chaque fausse prédiction.",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Joueur 1 · Un chien\nChoisissez un chien comme la réponse secrète. Le prochain joueur voit la question et ses options mais pas ce choix.",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Joueur 2 · Un chien\nDevine un chien. Ça correspond à la réponse secrète, donc le devin a un point.",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Joueur 2 · Dans une grande ville\nLes rôles changent. Le nouveau répondeur choisit une grande ville, mettant en place une nouvelle prédiction."
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Joueur 2 · Dans une grande ville\nLes rôles changent. Le nouveau répondeur choisit une grande ville, mettant en place une nouvelle prédiction.",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "Joueur 1 · Tôt le matin\nLa dernière révélation décidera de la manche. Les scores finaux seront de 1 / 3, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2498,7 +2502,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "एक अंक प्राप्त करने के लिए दूसरे खिलाड़ी के गुप्त जवाब का अनुमान लगाएं। जवाब देने वाला खिलाड़ी हर गलत भविष्यवाणी के लिए एक अंक कमाता है।",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "खिलाड़ी 1 · कुत्ता\nकुत्ते को गुप्त जवाब के रूप में चुनें। अगले खिलाड़ी सवाल और इसके विकल्पों को देखता है लेकिन यह विकल्प नहीं है।",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "खिलाड़ी 2 · कुत्ता\nएक कुत्ते की कल्पना करें। यह गुप्त जवाब से मेल खाता है, इसलिए मेहमान एक बिंदु प्राप्त करता है।",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "खिलाड़ी 2 · किसी बड़े शहर में\nभूमिकाएं बदलती हैं। नया जवाब देने वाला खिलाड़ी एक बड़ा शहर चुनता है, एक नई भविष्यवाणी स्थापित करता है।"
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "खिलाड़ी 2 · किसी बड़े शहर में\nभूमिकाएं बदलती हैं। नया जवाब देने वाला खिलाड़ी एक बड़ा शहर चुनता है, एक नई भविष्यवाणी स्थापित करता है।",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "खिलाड़ी 1 · सुबह-सुबह\nआखिरी खुलासे से इस दौर का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 1 / 3 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2569,7 +2574,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Prevê a resposta secreta de outro jogador para ganhar um ponto. O jogador que responde ganha um ponto para cada previsão errada.",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Jogador 1 · Um cão\nEscolha um cão como a resposta secreta. O próximo jogador vê a pergunta e suas opções, mas não esta escolha.",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Jogador 2 · Um cão\nAdivinha um cão. Corresponde à resposta secreta, então o adivinho tem razão.",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Jogador 2 · Numa grande cidade\nOs papéis mudam. O novo jogador respondente escolhe uma cidade grande, configurando uma nova previsão."
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Jogador 2 · Numa grande cidade\nOs papéis mudam. O novo jogador respondente escolhe uma cidade grande, configurando uma nova previsão.",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "Jogador 1 · De manhã cedo\nA última revelação decidirá a rodada. Os placares finais serão 1 / 3, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2640,7 +2646,8 @@
         "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "预测另一个玩家的秘密答案以获得一个点。 回答的玩家为每个错误的预测赢得一个点 。",
         "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "玩家 1 · 狗\n选择狗作为秘密答案。 下一个玩家会看到问题及其选项, 但不会看到此选项 。",
         "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "玩家 2 · 狗\n猜猜看一只狗。与秘密答案吻合 所以猜算者有分数",
-        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "玩家 2 · 在大城市\n角色转换。 新的应答播放器选择一个大城市, 设置新的预测 。"
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "玩家 2 · 在大城市\n角色转换。 新的应答播放器选择一个大城市, 设置新的预测 。",
+        "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win.": "玩家 1 · 清晨\n最后一次揭晓将决定这一轮的结果。 按座位顺序，最终得分将为1 / 3。 玩家2将获胜。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2705,8 +2712,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.",
-        "move": null
+        "text": "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction."
       },
       {
         "text": "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.",
@@ -2725,6 +2731,32 @@
         "move": {
           "pick": 0
         }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        },
+        "text": "Player 1 · Early morning\nThe final reveal will settle the round. The final scores will be 1 / 3 in seat order. Player 2 will win."
       }
     ]
   }

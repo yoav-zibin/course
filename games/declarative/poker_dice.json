@@ -1418,7 +1418,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "الترتيب: خمسة متماثلة، أربعة، منزل كامل، تسلسل، ثلاثة، زوجان، زوج، أعلى ورقة.",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "اللاعب 1 · ارمِ النردات الخمسة. لفة كل خمسة الزهر وتفتيش المجموعات. العديد من الوجوه المطابقة تستحق الحفاظ عليها عند اختيار لفة. زوج واحد.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "اللاعب 1 · أعد رمي النرد المحدد. إعادة لفة النرد المحدد فقط. حفظ الوجوه المطابقة يعطي اللاعب فرصة لتحسين الجمع دون البدء من جديد. أربعة متطابقة.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "اللاعب 1 · ثبّت اليد. الأول يحدد حد رميات الثاني. النتيجة 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "اللاعب 1 · ثبّت اليد. الأول يحدد حد رميات الثاني. النتيجة 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "لفة كل النرد الخمسة للاعب 2. ابحث عن مزيج يستحق الاحتفاظ به قبل اختيار إعادة التدوير.",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "إعادة لفة فقط عشرة وجاك. الحفاظ على النرد الثلاثة الأولى يحمي الجمع بينهما أثناء محاولة تحسين الأخيرين.",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "البنك النرد لأنها تقف لتحريك المقارنة. سوف تركيبة لاعب 1 تفوق لاعب 2 ل. لاعب 1 سيفوز."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -1464,7 +1467,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Rang: Fünfling, Vierling, Full House, Straße, Drilling, zwei Paare, Paar, höchste Karte.",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Spieler 1 · Fünf Würfel werfen. Rollen Sie alle fünf Würfel und überprüfen Sie die Gruppen. Mehrere passende Gesichter sind es wert, erhalten, wenn Sie eine Reroll. Ein Paar.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Spieler 1 · Gewählte Würfel neu werfen. Reroll nur ausgewählte Würfel. Passende Gesichter zu halten gibt dem Spieler die Chance, die Kombination zu verbessern, ohne von vorne zu beginnen. Vierling.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Spieler 1 · Hand festlegen. Der erste bestimmt die Wurfgrenze des zweiten. Punktestand 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Spieler 1 · Hand festlegen. Der erste bestimmt die Wurfgrenze des zweiten. Punktestand 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "Rollen Sie alle fünf Würfel für Spieler 2. Suchen Sie nach einer Kombination wert halten, bevor Sie eine Reroll.",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "Reroll nur die zehn und Jack. Halten Sie die ersten drei Würfel schützt ihre Kombination, während Sie versuchen, die letzten beiden zu verbessern.",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "Bankieren Sie die Würfel, wie sie stehen, um Vergleich auszulösen. Spieler 1 . Kombination wird Spieler 2 ."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -1510,7 +1516,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Orden: cinco iguales, cuatro, full, escalera, trío, dos pares, par, alta.",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Jugador 1 · Lanzar cinco dados. Tirar los cinco dados e inspeccionar los grupos. Varias caras coincidentes son dignos de preservar al elegir un reroll. Una pareja.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Jugador 1 · Volver a tirar los dados elegidos. Reroll sólo dados seleccionados. Mantener las caras iguales da al jugador la oportunidad de mejorar la combinación sin empezar de nuevo. Póquer.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Jugador 1 · Cerrar mano. El primero fija el límite del segundo. Puntuación 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Jugador 1 · Cerrar mano. El primero fija el límite del segundo. Puntuación 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "Tira los cinco dados para el jugador 2. Busca una combinación que valga la pena mantener antes de elegir un reroll.",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "Rerollar sólo el diez y jack. Mantener los tres primeros dados protege su combinación mientras que tratando de mejorar los dos últimos.",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "Banco de los dados como están para desencadenar la comparación. La combinación del jugador 1 será superior a Jugador 2. Jugador 1 ganará."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -1556,7 +1565,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Ordre : cinq identiques, carré, full, suite, brelan, deux paires, paire, hauteur.",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Joueur 1 · Lancer les cinq dés. Roulez les cinq dés et inspectez les groupes. Plusieurs visages correspondants méritent d'être conservés lors du choix d'un reroll. Une paire.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Joueur 1 · Relancer les dés choisis. Reroller seulement les dés sélectionnés. Garder des visages assortis donne au joueur une chance d'améliorer la combinaison sans recommencer. Carré.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Joueur 1 · Valider la main. Le premier fixe la limite du second. Score 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Joueur 1 · Valider la main. Le premier fixe la limite du second. Score 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "Roulez les cinq dés pour le joueur 2. Cherchez une combinaison à conserver avant de choisir un reroll.",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "Rerollez seulement les dix et jack. Garder les trois premiers dés protège leur combinaison tout en essayant d'améliorer les deux derniers.",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "En position de dé, la combinaison des joueurs 1 , est supérieure à celle des joueurs 2 , et le joueur 1 gagne."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -1602,7 +1614,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "क्रम: पाँच समान, चार, फुल हाउस, सीधा, तीन, दो जोड़े, जोड़ा, ऊँचा।",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "खिलाड़ी 1 · पाँच पासे फेंकें. दोबारा देखने के दौरान अनेक मेल खाने के चेहरे सुरक्षित रहते हैं. एक जोड़ी.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "खिलाड़ी 1 · चुने हुए पासे फिर फेंकें. सिर्फ चयनित पॉंसा को फिर से चालू करें. जिससे मेल खाने से पहले खिलाड़ी को एक मौका मिलता है बिना प्रारंभ किए संयुक्त संख्या सुधार करने का मौका देता है. चार एक जैसे.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "खिलाड़ी 1 · हाथ पक्का करें. पहले की फेंक-गिनती दूसरे की सीमा है। स्कोर 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "खिलाड़ी 1 · हाथ पक्का करें. पहले की फेंक-गिनती दूसरे की सीमा है। स्कोर 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "खिलाड़ी 2 के लिए सभी पांच पाँसा फेंकें. फिर से शुरू करने से पहले संयोजन के लायक देखो.",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "पहले तीन पाँसे को पाँसे के साथ जोड़ते समय उनकी संयोजन की रक्षा करता है ।",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "खिलाड़ी 1 का संयोजन खिलाड़ी 2 के लिए चुनाव करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -1648,7 +1663,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Ordem: cinco iguais, quatro, full house, sequência, três, dois pares, par, carta alta.",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Jogador 1 · Rolar cinco dados. Role todos os cinco dados e inspecione os grupos. Várias faces combinando vale a pena preservar ao escolher um reroll. Um par.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Jogador 1 · Rolar novamente os dados selecionados. Rerolar apenas dados seleccionados. Manter as faces correspondentes dá ao jogador a oportunidade de melhorar a combinação sem começar novamente. Quadra.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Jogador 1 · Fechar mão. O primeiro define o limite do segundo. Pontuação 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Jogador 1 · Fechar mão. O primeiro define o limite do segundo. Pontuação 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "Role os cinco dados para Player 2. Procure uma combinação que valha a pena manter antes de escolher um reroll.",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "Rerolar apenas os dez e o Jack. Manter os três primeiros dados protege a sua combinação enquanto tenta melhorar os dois últimos.",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "Banco os dados como eles estão para ativar a comparação. Jogador 1 . combinação vai superar o jogador 2 . Jogador 1 vai ganhar."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1694,7 +1712,10 @@
         "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "牌型由高至低：五同、四同、葫芦、顺子、三同、两对、一对、散牌。",
         "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "玩家 1 · 掷五枚骰子. 滚动所有五张骰子并检查组。 选择重滚时, 几个相配的面孔值得保留 。 一对.",
         "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "玩家 1 · 重掷选中的骰子. 只重新滚动选中的骰子。 保持对齐面孔让玩家有机会在不开始重现的情况下改进组合。 四条.",
-        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "玩家 1 · 锁定牌型. 先手使用次数限制后手。 得分 128282 · 0."
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "玩家 1 · 锁定牌型. 先手使用次数限制后手。 得分 128282 · 0.",
+        "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll.": "5骰子都滚动为玩家 2 。 选择重拍之前, 寻找一个值得保存的组合 。",
+        "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two.": "仅将十和三重重滚。 保留前三张骰子保护它们的组合, 并试图改进后两张。",
+        "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win.": "玩家一的组合将胜过玩家二的组合。 玩家一将获胜。 玩家一将胜出。"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1737,24 +1758,44 @@
         "text": "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card."
       },
       {
-        "text": "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.",
         "move": {
           "a": "roll",
           "n": 31
-        }
+        },
+        "text": "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair."
       },
       {
-        "text": "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.",
         "move": {
           "a": "roll",
           "n": 21
-        }
+        },
+        "text": "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind."
       },
       {
-        "text": "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.",
         "move": {
           "a": "bank"
-        }
+        },
+        "text": "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0."
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 31
+        },
+        "text": "Roll all five dice for Player 2. Look for a combination worth keeping before choosing a reroll."
+      },
+      {
+        "move": {
+          "a": "roll",
+          "n": 24
+        },
+        "text": "Reroll only the ten and jack. Keeping the first three dice protects their combination while trying to improve the last two."
+      },
+      {
+        "move": {
+          "a": "bank"
+        },
+        "text": "Bank the dice as they stand to trigger comparison. Player 1’s combination will outrank Player 2’s. Player 1 will win."
       }
     ]
   }

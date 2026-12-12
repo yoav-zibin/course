@@ -2513,7 +2513,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "توقع الهدية التي اختارها المانح سرا. كل تخمين صحيح يكسب نقطة واحدة ، وكل تخمين خاطئ يسجل للجهة المانحة.",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "اللاعب 1 · كلب\nيختار المانح كلبًا في السر. يجب على اللاعبين الآخرين التنبؤ بهذا الاختيار.",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "اللاعب 2 · كلب\nيختار التخمين الأول كلبًا. لا يزال التخمين المتبقي يحصل على خيار مستقل.",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "اللاعب 3 · كلب\nيختار آخر تخمين أيضًا كلبًا. تتطابق كلتا التنبؤات ، لذلك يسجل كلا التخمينين واحدًا ولا يسجل المانح أيًا منهما."
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "اللاعب 3 · كلب\nيختار آخر تخمين أيضًا كلبًا. تتطابق كلتا التنبؤات ، لذلك يسجل كلا التخمينين واحدًا ولا يسجل المانح أيًا منهما.",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "اللاعب 2 · رقائق الحبوب\nسيحسم الكشف الأخير نتيجة الجولة. ستكون النقاط النهائية 3 / 3 / 6 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2586,7 +2587,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Vorhersage, welches Geschenk der Geber heimlich gewählt. Jede richtige Vermutung verdient einen Punkt, und jede falsche Vermutung Punkte für den Geber.",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Spieler 1 · Einen Hund\nDer Geber wählt einen Hund im Geheimen. Die anderen Spieler müssen diese Wahl vorhersagen.",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Spieler 2 · Einen Hund\nDer erste Rater wählt einen Hund. Der verbleibende Rater erhält immer noch eine unabhängige Wahl.",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Spieler 3 · Einen Hund\nDer letzte Rater wählt auch einen Hund. Beide Vorhersagen entsprechen, so dass beide Rater einen Punkte und der Geber keine Punkte."
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Spieler 3 · Einen Hund\nDer letzte Rater wählt auch einen Hund. Beide Vorhersagen entsprechen, so dass beide Rater einen Punkte und der Geber keine Punkte.",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "Spieler 2 · Müsli\nDas letzte Aufdecken wird die Runde entscheiden. Die Endstände werden in Sitzreihenfolge 3 / 3 / 6 betragen. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2659,7 +2661,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Predecir qué regalo el dador eligió secretamente. Cada conjetura correcta gana un punto, y cada conjetura incorrecta anota para el dador.",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Jugador 1 · Un perro\nEl dador elige un perro en secreto. Los otros jugadores deben predecir esa elección.",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Jugador 2 · Un perro\nEl primer adivinador elige un perro. El adivinador restante todavía tiene una opción independiente.",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Jugador 3 · Un perro\nEl último adivinador también elige un perro. Ambas predicciones coinciden, por lo que ambos adivinadores anotar uno y el dador no anota ninguno."
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Jugador 3 · Un perro\nEl último adivinador también elige un perro. Ambas predicciones coinciden, por lo que ambos adivinadores anotar uno y el dador no anota ninguno.",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "Jugador 2 · Cereales\nLa última revelación decidirá la ronda. Las puntuaciones finales serán 3 / 3 / 6, en orden de asiento. Ganará el jugador 3."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2732,7 +2735,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Prévoyez le cadeau que le donneur a choisi secrètement. Chaque estimation correcte gagne un point, et chaque estimation incorrecte scores pour le donneur.",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Joueur 1 · Un chien\nLe donneur choisit un chien en secret. Les autres joueurs doivent prédire ce choix.",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Joueur 2 · Un chien\nLe premier devin choisit un chien. Le reste devine obtient toujours un choix indépendant.",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Joueur 3 · Un chien\nLe dernier devin choisit aussi un chien. Les deux prédictions correspondent, donc les deux devins en marquent un et le donneur ne marque aucun."
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Joueur 3 · Un chien\nLe dernier devin choisit aussi un chien. Les deux prédictions correspondent, donc les deux devins en marquent un et le donneur ne marque aucun.",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "Joueur 2 · Céréales\nLa dernière révélation décidera de la manche. Les scores finaux seront de 3 / 3 / 6, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2805,7 +2809,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "यह भविष्यवाणी जो दानकर्ता गुप्त रूप से चुना है। प्रत्येक सही अनुमान एक अंक कमाता है, और प्रत्येक गलत अनुमान देने वाले के लिए स्कोर करता है।",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "खिलाड़ी 1 · कुत्ता\nकुत्ते को गुप्त रूप से चुना जाता है। अन्य खिलाड़ियों को इस विकल्प की भविष्यवाणी करनी चाहिए।",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "खिलाड़ी 2 · कुत्ता\nपहला मेहमान एक कुत्ते का चयन करता है। शेष मेहमान अभी भी स्वतंत्र विकल्प प्राप्त करते हैं।",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "खिलाड़ी 3 · कुत्ता\nअंतिम मेहमान एक कुत्ते को भी चुनता है। दोनों भविष्यवाणियाँ मिलती हैं, इसलिए दोनों गवाह एक स्कोर करते हैं और दानकर्ता कोई स्कोर नहीं करता है।"
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "खिलाड़ी 3 · कुत्ता\nअंतिम मेहमान एक कुत्ते को भी चुनता है। दोनों भविष्यवाणियाँ मिलती हैं, इसलिए दोनों गवाह एक स्कोर करते हैं और दानकर्ता कोई स्कोर नहीं करता है।",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "खिलाड़ी 2 · अनाज\nआखिरी खुलासे से इस दौर का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 3 / 3 / 6 होंगे। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2878,7 +2883,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Prevê qual presente o doador secretamente escolhido. Cada adivinhação correta ganha um ponto, e cada adivinhação incorreta pontuação para o doador.",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Jogador 1 · Um cão\nO doador escolhe um cão em segredo. Os outros jogadores devem prever essa escolha.",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Jogador 2 · Um cão\nO primeiro adivinhador escolhe um cão. O adivinhador restante ainda tem uma escolha independente.",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Jogador 3 · Um cão\nO último adivinhador também escolhe um cão. Ambas as previsões coincidem, então ambos adivinhadores marcam um e o doador não marca nenhum."
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Jogador 3 · Um cão\nO último adivinhador também escolhe um cão. Ambas as previsões coincidem, então ambos adivinhadores marcam um e o doador não marca nenhum.",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "Jogador 2 · Cereais\nA última revelação decidirá a rodada. Os placares finais serão 3 / 3 / 6, na ordem dos assentos. O jogador 3 vencerá."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2951,7 +2957,8 @@
         "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "给付者暗中选择了哪些预测。 每个正确的猜测都赚到一分, 而每个错误的猜测都给给付者分数。",
         "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "玩家 1 · 狗\n赠与者秘密地选择狗其他球员必须预测这个选择",
         "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "玩家 2 · 狗\n第一个猜家选择了一条狗其余的猜测者仍然有独立选择权。",
-        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "玩家 3 · 狗\n最后一个猜数者也选择了一只狗。两种预测都匹配,所以两个猜数者都得一个分,给数者则得一个分。"
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "玩家 3 · 狗\n最后一个猜数者也选择了一只狗。两种预测都匹配,所以两个猜数者都得一个分,给数者则得一个分。",
+        "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win.": "玩家 2 · 麦片\n最后一次揭晓将决定这一轮的结果。 按座位顺序，最终得分将为3 / 3 / 6。 玩家3将获胜。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -3018,8 +3025,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.",
-        "move": null
+        "text": "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver."
       },
       {
         "text": "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.",
@@ -3038,6 +3044,82 @@
         "move": {
           "pick": 0
         }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "move": {
+          "pick": 1
+        },
+        "text": "Player 2 · Cereal\nThe final reveal will settle the round. The final scores will be 3 / 3 / 6 in seat order. Player 3 will win."
       }
     ]
   }

@@ -1030,7 +1030,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "جنون المركز التجاري: تسابق حول المركز، واشترِ الأشياء الثلاثة في قائمتك، وعُد إلى المدخل أولاً.",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "اللاعب 1 · ارمِ. لفة للتحرك في جميع أنحاء المركز التجاري. توقف يساعد فقط مع التسوق إذا كان المتجر يبيع شيئا لا يزال على قائمتك.",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "اللاعب 2 · ارمِ. المتسوق التالي يأخذ رحلة منفصلة. احتفظ بما يكفي من المال للعناصر التي لا تزال مطلوبة والعودة إلى المدخل.",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "اللاعب 1 · ارمِ. فإذا خلت قائمتك، توجّه إلى البيت: فأول متسوّق يبلغ المدخل أو يجاوزه ولا شيء لديه ليشتريه يفوز فوراً."
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "اللاعب 1 · ارمِ. فإذا خلت قائمتك، توجّه إلى البيت: فأول متسوّق يبلغ المدخل أو يجاوزه ولا شيء لديه ليشتريه يفوز فوراً.",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "خذ المنعطف الأخير قبل الحد. سيكون لدى اللاعب 1 عملية شراء واحدة فقط مقارنة مع اللاعب 2 ، الفوز في التعادل. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "wins": "{name} يفوز!",
@@ -1069,7 +1070,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "Mall Madness: Renne durch das Einkaufszentrum, kaufe die drei Dinge auf deiner Liste und komme als Erster zurück zum Eingang.",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "Spieler 1 · Würfeln. Roll, um das Einkaufszentrum zu bewegen. Ein Stop hilft nur beim Einkaufen, wenn der Laden etwas noch auf Ihrer Liste verkauft.",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "Spieler 2 · Würfeln. Der nächste Käufer nimmt eine separate Reise. Halten Sie genug Geld für die noch benötigten Gegenstände und die Rückkehr zum Eingang.",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Spieler 1 · Würfeln. Ist deine Liste leer, geh nach Hause: Der erste Käufer, der den Eingang mit nichts mehr zu kaufen erreicht oder passiert, gewinnt sofort."
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Spieler 1 · Würfeln. Ist deine Liste leer, geh nach Hause: Der erste Käufer, der den Eingang mit nichts mehr zu kaufen erreicht oder passiert, gewinnt sofort.",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "Nehmen Sie den letzten Zug vor dem Limit. Spieler 1 wird nur noch einen Kauf im Vergleich zu Spieler 2 .s zwei, den Tiebreak gewinnen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "wins": "{name} gewinnt!",
@@ -1108,7 +1110,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "Mall Madness: corre por el centro comercial, compra las tres cosas de tu lista, y vuelve a la entrada el primero.",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "Jugador 1 · Tirar. Rodar para moverse por el centro comercial. Una parada sólo ayuda con las compras si la tienda vende algo todavía en su lista.",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "Jugador 2 · Tirar. El siguiente comprador hace un viaje separado. Conserve suficiente dinero para los artículos que todavía se necesitan y el regreso a la entrada.",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Jugador 1 · Tirar. Cuando tu lista esté vacía, vuelve a casa: el primer comprador que llegue o pase la entrada sin nada más que comprar gana al instante."
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Jugador 1 · Tirar. Cuando tu lista esté vacía, vuelve a casa: el primer comprador que llegue o pase la entrada sin nada más que comprar gana al instante.",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "Tome la última vuelta antes del límite. Jugador 1 tendrá sólo una compra en comparación con el jugador 2 dos, ganando el desempate. Jugador 1 ganará."
       },
       "client_strings": {
         "wins": "¡{name} gana!",
@@ -1147,7 +1150,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "Mall Madness : courez à travers le centre commercial, achetez les trois choses de votre liste, et revenez à l'entrée le premier.",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "Joueur 1 · Lancer. Roulez pour vous déplacer dans le centre commercial. Un arrêt ne sert qu'à faire du shopping si le magasin vend quelque chose encore sur votre liste.",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "Joueur 2 · Lancer. Le prochain shopper prend un voyage séparé. Gardez assez d'argent pour les articles encore nécessaires et le retour à l'entrée.",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Joueur 1 · Lancer. Une fois votre liste vide, rentrez chez vous : le premier client qui atteint ou dépasse l'entrée sans plus rien à acheter gagne aussitôt."
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Joueur 1 · Lancer. Une fois votre liste vide, rentrez chez vous : le premier client qui atteint ou dépasse l'entrée sans plus rien à acheter gagne aussitôt.",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "Prenez le dernier tour avant la limite. Le joueur 1 aura juste un achat à gauche par rapport au joueur 2 , gagnant l'égalité. Le joueur 1 gagnera."
       },
       "client_strings": {
         "wins": "{name} gagne !",
@@ -1186,7 +1190,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "मॉल मैडनेस: मॉल के चारों ओर दौड़ें, अपनी सूची की तीन चीज़ें खरीदें, और सबसे पहले प्रवेश द्वार पर लौटें।",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "खिलाड़ी 1 · पासा फेंकें. बाजार के चारों ओर ले जाने के लिए रोल. एक बंद केवल खरीदारी से मदद यदि दुकान में कुछ अभी भी बेच देता है.",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "खिलाड़ी 2 · पासा फेंकें. फिर उसे एक अलग दुकान पर ले जाया जाता है ।",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "खिलाड़ी 1 · पासा फेंकें. जब आपकी सूची खाली हो जाए, तो घर चलें: बिना कुछ खरीदे प्रवेश द्वार तक पहुँचने या पार करने वाला पहला खरीदार तुरंत जीतता है।"
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "खिलाड़ी 1 · पासा फेंकें. जब आपकी सूची खाली हो जाए, तो घर चलें: बिना कुछ खरीदे प्रवेश द्वार तक पहुँचने या पार करने वाला पहला खरीदार तुरंत जीतता है।",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "खिलाड़ी 1 में खिलाड़ी 2 के दो हिस्से हैं, जो एक खरीदे गए हैं, जो एक - दूसरे से मिल सकता है और वह टूट सकता है ।"
       },
       "client_strings": {
         "wins": "{name} जीता!",
@@ -1225,7 +1230,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "Mall Madness: corra pelo centro comercial, compre as três coisas da sua lista, e volte à entrada primeiro.",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "Jogador 1 · Rolar. Role para se mover pelo shopping. Uma parada só ajuda com compras se a loja vende algo ainda na sua lista.",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "Jogador 2 · Rolar. O próximo comprador faz uma viagem separada. Guarde dinheiro suficiente para os itens ainda necessários e o retorno à entrada.",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Jogador 1 · Rolar. Quando a sua lista estiver vazia, volte para casa: o primeiro comprador que alcançar ou passar a entrada sem nada para comprar vence de imediato."
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "Jogador 1 · Rolar. Quando a sua lista estiver vazia, volte para casa: o primeiro comprador que alcançar ou passar a entrada sem nada para comprar vence de imediato.",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "Faça a última vez antes do limite. O jogador 1 terá apenas uma compra em comparação com o jogador 2 . dois, ganhando o tiebreak. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "wins": "{name} vence!",
@@ -1264,7 +1270,8 @@
         "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.": "疯狂购物中心：绕着商场竞速，买齐清单上的三件东西，率先回到入口。",
         "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.": "玩家 1 · 掷骰. 商店卖出你名单上的东西 只能靠停车来购物",
         "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.": "玩家 2 · 掷骰. 下一班直升机要单独出一趟 留足够的钱去买那些 还需要的东西和回入口",
-        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "玩家 1 · 掷骰. 当你的清单清空后，往家走：率先在无物可买时到达或经过入口的购物者立即获胜。"
+        "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.": "玩家 1 · 掷骰. 当你的清单清空后，往家走：率先在无物可买时到达或经过入口的购物者立即获胜。",
+        "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win.": "限制前最后转弯。 玩家 1 将只剩下一票, 与玩家 2 的 2 票相比, 赢得了断线。 玩家 1 将赢得胜利 。"
       },
       "client_strings": {
         "wins": "{name}获胜！",
@@ -1412,22 +1419,1508 @@
         "text": "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first."
       },
       {
-        "text": "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list.",
+        "move": {
+          "go": true
+        },
+        "text": "Player 1 · Roll. Roll to move around the mall. A stop only helps with shopping if the store sells something still on your list."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance."
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once."
+      },
+      {
         "move": {
           "go": true
         }
       },
       {
-        "text": "Player 2 · Roll. The next shopper takes a separate trip. Keep enough money for the items still needed and the return to the entrance.",
         "move": {
           "go": true
         }
       },
       {
-        "text": "Player 1 · Roll. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once.",
         "move": {
           "go": true
         }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "move": {
+          "go": true
+        },
+        "text": "Take the last turn before the limit. Player 1 will have just one purchase left compared with Player 2’s two, winning the tiebreak. Player 1 will win."
       }
     ]
   }

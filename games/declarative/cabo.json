@@ -4657,7 +4657,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "Termina con un total inferior a tus oponentes. Recuerda los valores de tus cartas boca abajo.",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "Jugador 1 · Robar del mazo\nSacar del montón para buscar una carta inferior.",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "Jugador 1 · P1 · posición 2 · Q♣ → Cambiar la selección\nCambie la carta dibujada en la fila. Recuerde su posición para que pueda proteger las cartas bajas en las vueltas posteriores.",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Jugador 2 · Robar del mazo\nEl oponente dibuja. Vea los intercambios y descartes para obtener pistas sobre los totales ocultos."
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Jugador 2 · Robar del mazo\nEl oponente dibuja. Vea los intercambios y descartes para obtener pistas sobre los totales ocultos.",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "Jugador 1 · P1 · posición 4 · Carta boca abajo → Cambiar la selección\nEl menor total de penalizaciones decidirá la victoria. Las puntuaciones finales serán 130 / 87, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "title": "Cabo",
@@ -4758,7 +4759,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "Terminez avec un total inférieur à celui de vos adversaires. Rappelez-vous les valeurs de vos cartes face-à-face.",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "Joueur 1 · Piocher\nDessinez à partir de la réserve pour chercher une carte inférieure.",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "Joueur 1 · P1 · position 2 · Q♣ → Échanger la sélection\nÉchangez la carte dessinée dans votre rangée. Rappelez-vous sa position pour que vous puissiez protéger les cartes basses lors de tours ultérieurs.",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Joueur 2 · Piocher\nL'adversaire dessine. Regardez les échanges et les rejets pour des indices sur les totaux cachés."
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Joueur 2 · Piocher\nL'adversaire dessine. Regardez les échanges et les rejets pour des indices sur les totaux cachés.",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "Joueur 1 · P1 · position 4 · Carte face cachée → Échanger la sélection\nLe total de pénalités le plus bas déterminera le gagnant. Les scores finaux seront de 130 / 87, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "title": "Cabo",
@@ -4859,7 +4861,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "Beenden Sie mit einer niedrigeren Gesamtsumme als Ihre Gegner. Denken Sie an die Werte Ihrer verdeckten Karten.",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "Spieler 1 · Vom Stapel ziehen\nZiehen Sie aus dem Bestand, um nach einer niedrigeren Karte zu suchen.",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "Spieler 1 · P1 · Platz 2 · Q♣ → Auswahl tauschen\nTauschen Sie die gezogene Karte in Ihre Reihe. Denken Sie daran, ihre Position, so dass Sie niedrige Karten auf späteren Runden schützen können.",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Spieler 2 · Vom Stapel ziehen\nDer Gegner zieht. Beobachten Sie Swaps und Rückwürfe für Hinweise auf die versteckten Summen."
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Spieler 2 · Vom Stapel ziehen\nDer Gegner zieht. Beobachten Sie Swaps und Rückwürfe für Hinweise auf die versteckten Summen.",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "Spieler 1 · P1 · Platz 4 · Verdeckte Karte → Auswahl tauschen\nDie niedrigere Strafpunktzahl wird entscheiden. Die Endstände werden in Sitzreihenfolge 130 / 87 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Cabo",
@@ -4960,7 +4963,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "Termine com um total inferior ao dos seus adversários. Lembre-se dos valores das suas cartas face-do-baixo.",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "Jogador 1 · Comprar do monte\nDesenha do estoque para procurar um cartão inferior.",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "Jogador 1 · P1 · posição 2 · Q♣ → Trocar a seleção\nTroque a carta desenhada na sua linha. Lembre-se da sua posição para poder proteger as cartas baixas nas voltas posteriores.",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Jogador 2 · Comprar do monte\nO oponente desenhar. Assista trocas e descartas por pistas sobre os totais escondidos."
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "Jogador 2 · Comprar do monte\nO oponente desenhar. Assista trocas e descartas por pistas sobre os totais escondidos.",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "Jogador 1 · P1 · posição 4 · Carta virada para baixo → Trocar a seleção\nO menor total de penalidades decidirá a vitória. Os placares finais serão 130 / 87, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "title": "Cabo",
@@ -5061,7 +5065,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "完成时的总数比反对者要低。 记住您脸部卡片的值 。",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "玩家 1 · 从牌堆抽牌\n从库存中提取以查找下方的卡。",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "玩家 1 · P1 · 第 2 张 · Q♣ → 交换所选\n将抽取的牌插入行。 记住它的位置, 这样您就可以在以后的转盘中保护低卡。",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "玩家 2 · 从牌堆抽牌\n对手画画。 观看交换和丢弃以获取隐藏的总数线索 。"
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "玩家 2 · 从牌堆抽牌\n对手画画。 观看交换和丢弃以获取隐藏的总数线索 。",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "玩家 1 · P1 · 第 4 张 · 扣着的牌 → 交换所选\n罚分较低的一方将获胜。 按座位顺序，最终得分将为130 / 87。 玩家2将获胜。"
       },
       "client_strings": {
         "title": "Cabo",
@@ -5162,7 +5167,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "अपने प्रतिद्वंद्वियों की तुलना में कम कुल के साथ समाप्त करें। अपने चेहरे-डाउन कार्ड के मूल्यों को याद रखें।",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "खिलाड़ी 1 · ढेर से खींचो\nएक निचले कार्ड की तलाश करने के लिए स्टॉक से बाहर निकलें।",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "खिलाड़ी 1 · P1 · जगह 2 · Q♣ → चुने हुए बदलो\nअपनी लाइन में कटौती कार्ड को बदल दें। अपनी स्थिति को याद रखें ताकि आप बाद के दौरों में कम कार्ड की रक्षा कर सकें।",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "खिलाड़ी 2 · ढेर से खींचो\nविरोधी ने खींच लिया। छिपे हुए कुलों के बारे में संकेतों के लिए स्विच और डिस्कार्ड देखें।"
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "खिलाड़ी 2 · ढेर से खींचो\nविरोधी ने खींच लिया। छिपे हुए कुलों के बारे में संकेतों के लिए स्विच और डिस्कार्ड देखें।",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "खिलाड़ी 1 · P1 · जगह 4 · उल्टा पत्ता → चुने हुए बदलो\nसबसे कम दंड अंक विजेता तय करेंगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 130 / 87 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "Cabo",
@@ -5263,7 +5269,8 @@
         "Finish with a lower total than your opponents. Remember the values of your face-down cards.": "الانتهاء مع مجموع أقل من خصومك. تذكر قيم بطاقات الوجه لأسفل.",
         "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.": "اللاعب 1 · اسحب من كومة السحب\nاسحب من السهم للبحث عن بطاقة أقل.",
         "Player 1 · P1 · slot 2 · Q♣ → Swap selected\nSwap the drawn card into your row. Remember its position so you can protect low cards on later turns.": "اللاعب 1 · P1 · الموقع 2 · Q♣ → بدّل المحدد\nقم بمبادلة البطاقة المسحوبة في صفك. تذكر موضعها حتى تتمكن من حماية البطاقات المنخفضة في المنعطفات اللاحقة.",
-        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "اللاعب 2 · اسحب من كومة السحب\nالخصم يرسم. مشاهدة المقايضات وتجاهل للأدلة حول المجاميع الخفية."
+        "Player 2 · Draw from the stock\nThe opponent draws. Watch swaps and discards for clues about the hidden totals.": "اللاعب 2 · اسحب من كومة السحب\nالخصم يرسم. مشاهدة المقايضات وتجاهل للأدلة حول المجاميع الخفية.",
+        "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win.": "اللاعب 1 · P1 · الموقع 4 · ورقة مقلوبة → بدّل المحدد\nسيحسم مجموع نقاط الجزاء الأقل الفوز. ستكون النقاط النهائية 130 / 87 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "title": "Cabo",
@@ -5508,8 +5515,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Finish with a lower total than your opponents. Remember the values of your face-down cards.",
-        "move": null
+        "text": "Finish with a lower total than your opponents. Remember the values of your face-down cards."
       },
       {
         "text": "Player 1 · Draw from the stock\nDraw from the stock to look for a lower card.",
@@ -5529,6 +5535,186 @@
         "move": {
           "action": "draw_stock"
         }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "call_cabo"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard_drawn"
+        }
+      },
+      {
+        "move": {
+          "action": "use_swap",
+          "index": 3,
+          "opp_index": 1
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "discard_drawn"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 1
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "action": "call_cabo"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 1
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "call_cabo"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 3
+        }
+      },
+      {
+        "move": {
+          "action": "call_cabo"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 0
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 2
+        }
+      },
+      {
+        "move": {
+          "action": "call_cabo"
+        }
+      },
+      {
+        "move": {
+          "action": "draw_stock"
+        }
+      },
+      {
+        "move": {
+          "action": "swap",
+          "index": 3
+        },
+        "text": "Player 1 · P1 · slot 4 · Face-down card → Swap selected\nThe lower penalty total will decide the winner. The final scores will be 130 / 87 in seat order. Player 2 will win."
       }
     ]
   }

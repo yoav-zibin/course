@@ -27,11 +27,13 @@ export function Record() {
   const [rematching, setRematching] = useState('');
   const [claiming, setClaiming] = useState('');
   const [version, setVersion] = useState(0);
+  const accountId = p.account?.id;
 
   useEffect(() => {
-    let current = true;
     setData(null);
     setError('');
+    if (!accountId) return;
+    let current = true;
     (async () => {
       try {
         const result: RecordData = await p.actions.request('GET', '/me/record');
@@ -43,7 +45,7 @@ export function Record() {
     return () => {
       current = false;
     };
-  }, [p.baseUrl, p.account?.id, version]);
+  }, [p.baseUrl, accountId, version]);
 
   const refresh = () => setVersion(count => count + 1);
   const identity = p.profile?.id || p.account?.canonical_user_id || p.account?.id || 'visitor';

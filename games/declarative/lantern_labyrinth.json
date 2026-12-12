@@ -46,7 +46,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "Encuentra una ruta al centro y trae la linterna de vuelta a tu esquina de inicio.",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "El paso abierto confirma parte de una ruta que puede ser reutilizada en el viaje de regreso.",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "El oponente intenta un pasaje diferente y golpea una pared oculta. El giro termina sin moverse, pero la ruta es ahora conocida por ser bloqueada.",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Extender la ruta del primer jugador un cuadrado más. Recuerde tanto los pasajes abiertos como los enfoques fallidos."
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Extender la ruta del primer jugador un cuadrado más. Recuerde tanto los pasajes abiertos como los enfoques fallidos.",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "Prueba la fila 5, columna 5. Gana quien llegue al centro y regrese primero. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "collect": "Llega a la linterna del centro",
@@ -75,7 +76,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "Trouvez un itinéraire vers le centre et ramenez la lanterne à votre coin de départ.",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "Entrez dans une place voisine. Le passage ouvert confirme une partie d'un itinéraire qui peut être réutilisé lors du voyage de retour.",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "L'adversaire tente un passage différent et frappe un mur caché. Le virage se termine sans bouger, mais on sait maintenant que la route est bloquée.",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Prolongez la route du premier joueur un carré de plus. Rappelez-vous les passages ouverts et les approches ratées."
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Prolongez la route du premier joueur un carré de plus. Rappelez-vous les passages ouverts et les approches ratées.",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "Essayez la ligne 5, colonne 5. Atteignez le centre et revenez en premier. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "collect": "Atteignez la lanterne au centre",
@@ -104,7 +106,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "Finde eine Route ins Zentrum und bring die Laterne zurück zu deiner Startecke.",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "Treten Sie in einen benachbarten Platz. Der offene Durchgang bestätigt einen Teil einer Route, die auf der Rückfahrt wiederverwendet werden kann.",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "Der Gegner versucht einen anderen Gang und trifft eine versteckte Wand. Der Turn endet ohne sich zu bewegen, aber die Route ist nun bekannt, dass blockiert werden.",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Erweitern Sie die Route des ersten Spielers noch ein Quadrat. Denken Sie daran, sowohl die offenen Passagen und die fehlgeschlagenen Ansätze."
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Erweitern Sie die Route des ersten Spielers noch ein Quadrat. Denken Sie daran, sowohl die offenen Passagen und die fehlgeschlagenen Ansätze.",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "Versuche Reihe 5, Spalte 5. Wer zuerst die Mitte erreicht und zurückkehrt, gewinnt. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "collect": "Erreiche die Laterne in der Mitte",
@@ -133,7 +136,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "Encontre uma rota para o centro e traga a lanterna de volta para o canto de partida.",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "Entre em uma quadrada vizinha. A passagem aberta confirma parte de uma rota que pode ser reutilizada na viagem de retorno.",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "O oponente tenta uma passagem diferente e bate numa parede escondida. A virada termina sem mover-se, mas a rota é agora conhecida por ser bloqueada.",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Estenda a rota do primeiro jogador mais um quadrado. Lembre- se tanto das passagens abertas como das aproximações falhadas."
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Estenda a rota do primeiro jogador mais um quadrado. Lembre- se tanto das passagens abertas como das aproximações falhadas.",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "Tente a linha 5, coluna 5. Vence quem chegar ao centro e voltar primeiro. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "collect": "Chegue à lanterna no centro",
@@ -162,7 +166,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "找到通往中心的道路 把灯笼带回你的起跑角",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "开口确认返回途中可以再利用的路线",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "对手尝试不同的通道, 并击中隐藏的墙壁。 转弯结束时没有移动, 但路线现在已知被封锁 。",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "将第一个玩家的路径再扩展一个方形。 记住打开通道和失败的路径 。"
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "将第一个玩家的路径再扩展一个方形。 记住打开通道和失败的路径 。",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "试走第5行第5列. 先到达中心并返回起点的人获胜。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "collect": "前往中央取得灯笼",
@@ -191,7 +196,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "केंद्र के लिए एक मार्ग खोजो और अपने शुरू कोने में वापस ले आओ.",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "खुले भाग में एक रास्ते की पुष्टि करता है जो वापसी यात्रा पर फिर से उपयोग किया जा सकता है ।",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "विरोधी एक अलग रास्ते की कोशिश करता है और एक गुप्त दीवार को मारता है. बारी चलते बिना समाप्त होता है, लेकिन रास्ते अब बंद किया जा रहा है.",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "पहले खिलाड़ी के मार्ग को एक और वर्ग में ले जाएँ. खुले भागों को याद रखें और असफल होने पर दोनों का रास्ता याद रखें."
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "पहले खिलाड़ी के मार्ग को एक और वर्ग में ले जाएँ. खुले भागों को याद रखें और असफल होने पर दोनों का रास्ता याद रखें.",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "पंक्ति 5, स्तंभ 5 आज़माएँ. जो पहले बीच में जाकर अपने कोने में लौटे वह जीतता है। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "collect": "बीच की लालटेन तक पहुँचें",
@@ -220,7 +226,8 @@
         "Find a route to the center and bring the lantern back to your starting corner.": "العثور على طريق إلى المركز وجلب فانوس العودة إلى الزاوية البداية الخاصة بك.",
         "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "خطوة إلى ساحة مجاورة. يؤكد الممر المفتوح جزءًا من الطريق الذي يمكن إعادة استخدامه في رحلة العودة.",
         "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "يحاول الخصم مرورًا مختلفًا ويضرب جدارًا مخفيًا. ينتهي المنعطف دون التحرك ، ولكن من المعروف الآن أن الطريق مسدود.",
-        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "تمديد مسار اللاعب الأول مربع واحد أكثر. تذكر كل من الممرات المفتوحة والنهج الفاشلة."
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "تمديد مسار اللاعب الأول مربع واحد أكثر. تذكر كل من الممرات المفتوحة والنهج الفاشلة.",
+        "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win.": "جرّب الصف 5، العمود 5. يفوز أول من يصل إلى الوسط ويعود. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "collect": "اذهب إلى الفانوس في الوسط",
@@ -2110,22 +2117,268 @@
         "text": "Find a route to the center and bring the lantern back to your starting corner."
       },
       {
-        "text": "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.",
         "move": {
           "cell": 1
+        },
+        "text": "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip."
+      },
+      {
+        "move": {
+          "cell": 19
+        },
+        "text": "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked."
+      },
+      {
+        "move": {
+          "cell": 2
+        },
+        "text": "Extend the first player's route one more square. Remember both the open passages and the failed approaches."
+      },
+      {
+        "move": {
+          "cell": 23
         }
       },
       {
-        "text": "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.",
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
         "move": {
           "cell": 19
         }
       },
       {
-        "text": "Extend the first player's route one more square. Remember both the open passages and the failed approaches.",
         "move": {
           "cell": 2
         }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 22
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 23
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 24
+        },
+        "text": "Try row 5, column 5. First to reach the center and return home wins. This move will give P2 the win."
       }
     ]
   }

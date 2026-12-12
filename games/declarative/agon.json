@@ -4906,7 +4906,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "أحضر ملكتك إلى العرش المركزي واحيطها بستة من حراسك.",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "اللاعب 1 · اختر الحارس في h11 → انتقل إلى h10\nحرك حارسًا من إسفين البداية. خلية مجاورة فارغة تقربها من العرش.",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "اللاعب 2 · اختر الحارس في a4 → انتقل إلى b5\nيتقدم الحارس المنافس من الجانب الآخر. يحتاج كلا اللاعبين إلى مساحة لجلب حراسهم إلى الأمام.",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "اللاعب 1 · اختر الحارس في i11 → انتقل إلى i10\nالحارس الثاني يخرج بجانب الأول. يمكن للحراس القريبين لاحقًا أن يحاصروا عدوًا بينهما."
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "اللاعب 1 · اختر الحارس في i11 → انتقل إلى i10\nالحارس الثاني يخرج بجانب الأول. يمكن للحراس القريبين لاحقًا أن يحاصروا عدوًا بينهما.",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "اللاعب 2 · اختر الحارس في i4 → انتقل إلى h3\nهذه الحركة رقم 150، وهي الأخيرة المسموح بها. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4954,7 +4955,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "Bringt eure Königin auf den zentralen Thron und umgibt sie mit sechs eurer Wachen.",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Spieler 1 · Wache auf h11 wählen → Nach h10 ziehen\nBewegt eine Wache aus dem Anfangskeil. Eine leere Nachbarzelle bringt sie näher an den Thron.",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Spieler 2 · Wache auf a4 wählen → Nach b5 ziehen\nDie gegnerische Wache rückt von der anderen Seite. Beide Spieler brauchen Platz, um ihre Wachen nach vorne zu bringen.",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Spieler 1 · Wache auf i11 wählen → Nach i10 ziehen\nEine zweite Wache tritt neben die erste. Nahestehende Wachen können später einen Feind zwischen ihnen fangen."
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Spieler 1 · Wache auf i11 wählen → Nach i10 ziehen\nEine zweite Wache tritt neben die erste. Nahestehende Wachen können später einen Feind zwischen ihnen fangen.",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "Spieler 2 · Wache auf i4 wählen → Nach h3 ziehen\nDies ist Zug 150, der letzte erlaubte Zug. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5002,7 +5004,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "Lleva a tu reina al trono central y rodeala con seis de tus guardias.",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Jugador 1 · Seleccionar guardia en h11 → Mover a h10\nMueve un guardia fuera de la cuña inicial. Una celda vecina vacía la acerca al trono.",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Jugador 2 · Seleccionar guardia en a4 → Mover a b5\nLa guardia contraria avanza desde el otro lado. Ambos jugadores necesitan espacio para llevar a sus guardias hacia adelante.",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Jugador 1 · Seleccionar guardia en i11 → Mover a i10\nUn segundo guardia sale al lado del primero. Los guardias cercanos pueden luego atrapar a un enemigo entre ellos."
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Jugador 1 · Seleccionar guardia en i11 → Mover a i10\nUn segundo guardia sale al lado del primero. Los guardias cercanos pueden luego atrapar a un enemigo entre ellos.",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "Jugador 2 · Seleccionar guardia en i4 → Mover a h3\nEsta es la jugada 150, la última permitida. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5050,7 +5053,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "Amenez votre reine sur le trône central et entourez-la de six de vos gardes.",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Joueur 1 · Sélectionner le garde en h11 → Déplacer en h10\nDéplacez un garde hors du coin de départ. Une cellule voisine vide le rapproche du trône.",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Joueur 2 · Sélectionner le garde en a4 → Déplacer en b5\nLa garde adverse avance de l'autre côté. Les deux joueurs ont besoin de place pour faire avancer leurs gardes.",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Joueur 1 · Sélectionner le garde en i11 → Déplacer en i10\nUn deuxième garde s'élance à côté du premier. Les gardes proches peuvent ensuite piéger un ennemi entre eux."
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Joueur 1 · Sélectionner le garde en i11 → Déplacer en i10\nUn deuxième garde s'élance à côté du premier. Les gardes proches peuvent ensuite piéger un ennemi entre eux.",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "Joueur 2 · Sélectionner le garde en i4 → Déplacer en h3\nC’est le coup numéro 150, le dernier autorisé. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5098,7 +5102,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "अपनी रानी को केंद्रीय सिंहासन में लाओ और उसे छह गार्डों के साथ घेरो।",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "खिलाड़ी 1 · h11 पर रक्षक चुनें → h10 पर चलें\nएक गार्ड को प्रारंभिक जुआ से बाहर ले जाएं। एक खाली पड़ोसी कोशिका इसे सिंहासन के करीब लाती है।",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "खिलाड़ी 2 · a4 पर रक्षक चुनें → b5 पर चलें\nविपरीत गार्ड दूसरी तरफ से आगे बढ़ता है। दोनों खिलाड़ियों को अपने गार्ड को आगे बढ़ाने के लिए जगह की जरूरत है।",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "खिलाड़ी 1 · i11 पर रक्षक चुनें → i10 पर चलें\nदूसरा गार्ड पहले के बगल में बाहर निकलता है। निकट गार्ड बाद में उनके बीच एक दुश्मन को पकड़ सकते हैं।"
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "खिलाड़ी 1 · i11 पर रक्षक चुनें → i10 पर चलें\nदूसरा गार्ड पहले के बगल में बाहर निकलता है। निकट गार्ड बाद में उनके बीच एक दुश्मन को पकड़ सकते हैं।",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "खिलाड़ी 2 · i4 पर रक्षक चुनें → h3 पर चलें\nयह चाल संख्या 150 है, जो आखिरी अनुमत चाल है। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5146,7 +5151,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "Traga a sua rainha ao trono central e cerque-a com seis dos seus guardas.",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Jogador 1 · Selecionar guarda em h11 → Mover para h10\nMova um guarda para fora da cunha de partida. Uma célula vizinha vazia a aproxima do trono.",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Jogador 2 · Selecionar guarda em a4 → Mover para b5\nO guarda oposto avança do outro lado. Ambos os jogadores precisam de espaço para trazer seus guardas para frente.",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Jogador 1 · Selecionar guarda em i11 → Mover para i10\nUm segundo guarda sai ao lado do primeiro. Os guardas próximos podem mais tarde prender um inimigo entre eles."
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Jogador 1 · Selecionar guarda em i11 → Mover para i10\nUm segundo guarda sai ao lado do primeiro. Os guardas próximos podem mais tarde prender um inimigo entre eles.",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "Jogador 2 · Selecionar guarda em i4 → Mover para h3\nEsta é a jogada 150, a última permitida. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5194,7 +5200,8 @@
         "Bring your queen to the central throne and surround her with six of your guards.": "带女王到中央王位 把她围在6个卫兵身边",
         "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "玩家 1 · 选择 h11 的卫兵 → 移到 h10\n将警卫从起始的下方移动。空的邻里牢房将它拉近王位。",
         "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "玩家 2 · 选择 a4 的卫兵 → 移到 b5\n对方的警卫从另一边进军两个球员都需要空间 让他们的卫兵前进",
-        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "玩家 1 · 选择 i11 的卫兵 → 移到 i10\n另一支卫兵站在第一支的旁边近旁的警卫后来可以困住他们之间的敌人。"
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "玩家 1 · 选择 i11 的卫兵 → 移到 i10\n另一支卫兵站在第一支的旁边近旁的警卫后来可以困住他们之间的敌人。",
+        "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw.": "玩家 2 · 选择 i4 的卫兵 → 移到 h3\n这是第150步，也是允许的最后一步。 这局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5383,8 +5390,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bring your queen to the central throne and surround her with six of your guards.",
-        "move": null
+        "text": "Bring your queen to the central throne and surround her with six of your guards."
       },
       {
         "text": "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.",
@@ -5406,6 +5412,889 @@
           "from": 8,
           "to": 19
         }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 105
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 100,
+          "to": 90
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 68
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 58
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 89
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 80
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 80,
+          "to": 90
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 112,
+          "to": 101
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 94
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 113,
+          "to": 112
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 89,
+          "to": 88
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 115
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 90
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 99,
+          "to": 89
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 77
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 105
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 89,
+          "to": 88
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 39
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 99
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 77,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 64
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 81
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 59
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 112,
+          "to": 101
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 112
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 99,
+          "to": 100
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 71
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 100,
+          "to": 101
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 100
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 51
+        }
+      },
+      {
+        "move": {
+          "from": 110,
+          "to": 99
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 63
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 82
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 92
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 57
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 114
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 102
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 63
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 82
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 82,
+          "to": 81
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 75
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 58
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 114,
+          "to": 104
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 94
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 104,
+          "to": 105
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 92
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 74
+        }
+      },
+      {
+        "move": {
+          "from": 99,
+          "to": 88
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 5
+        }
+      },
+      {
+        "move": {
+          "from": 100,
+          "to": 90
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 81
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 55
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 67,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 94,
+          "to": 105
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 81,
+          "to": 71
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 20
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 75,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 111,
+          "to": 101
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 9
+        }
+      },
+      {
+        "move": {
+          "from": 71,
+          "to": 60
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 52
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 8
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 89
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 105,
+          "to": 104
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 6
+        }
+      },
+      {
+        "move": {
+          "from": 88,
+          "to": 99
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 85
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 102,
+          "to": 92
+        }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 73
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 47
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 7
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 56
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 85,
+          "to": 95
+        },
+        "text": "Player 2 · Select guard on i4 → Move to h3\nThis is move 150, the last move allowed. The game will end in a draw."
       }
     ]
   }

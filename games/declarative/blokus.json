@@ -21358,7 +21358,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "Juegan dos o cuatro personas. Cada color empieza en su esquina. Las siguientes piezas del mismo color deben tocarse por vértices y nunca por lados. Pasa para dejar de jugar. Gana la mejor puntuación.",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "Jugador 1 · Colocación · (18, 18). Cubra la esquina de salida con una pieza grande. Utiliza los cuadrados temprano mientras el tablero está todavía abierto. Puntuación -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "Jugador 2 · Colocación · (1, 19). Otro color debe cubrir su propia esquina. Gire la forma para que deje puntos de contacto diagonales para piezas posteriores. Puntuación -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Jugador 1 · Colocación · (1, 1). Las siguientes piezas del mismo color deben tocarse por vértices y nunca por lados. Puntuación -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Jugador 1 · Colocación · (1, 1). Las siguientes piezas del mismo color deben tocarse por vértices y nunca por lados. Puntuación -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "Pase porque ninguna pieza encaja. Contando los cuadrados que no se juegan le dará al jugador 2 la penalización más pequeña. Jugador 2 ganará."
       },
       "client_strings": {
         "server_unknown_player": "Jugada no válida",
@@ -21395,7 +21396,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "Jouez à deux ou à quatre. Chaque couleur commence dans son coin. Les pièces suivantes de cette couleur doivent se toucher par un coin, jamais par un côté. Passez pour cesser de jouer. Le meilleur score gagne.",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "Joueur 1 · Placement · (18, 18). Couvrez le coin de départ d'une grande pièce. Il utilise des carrés tôt alors que le plateau est encore ouvert. Score -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "Joueur 2 · Placement · (1, 19). Une autre couleur doit couvrir son propre coin. Tournez la forme de sorte qu'il laisse des points de contact diagonaux pour les pièces ultérieures. Score -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Joueur 1 · Placement · (1, 1). Les pièces suivantes de cette couleur doivent se toucher par un coin, jamais par un côté. Score -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Joueur 1 · Placement · (1, 1). Les pièces suivantes de cette couleur doivent se toucher par un coin, jamais par un côté. Score -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "Le compte des carrés laissés sans jeu donnera au joueur 2 la pénalité plus petite. Le joueur 2 gagnera."
       },
       "client_strings": {
         "server_unknown_player": "Coup illégal",
@@ -21432,7 +21434,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "Spielt zu zweit oder zu viert. Jede Farbe beginnt in ihrer Ecke. Weitere Steine derselben Farbe müssen sich an Ecken berühren, nie an Kanten. Passen beendet das eigene Spiel. Die höchste Punktzahl gewinnt.",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "Spieler 1 · Platzierung · (18, 18). Bedecken Sie die Startecke mit einem großen Stück. Sie verwendet früh Quadrate, während das Brett noch offen ist. Punktestand -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "Spieler 2 · Platzierung · (1, 19). Eine andere Farbe muss seine eigene Ecke. Drehen Sie die Form, so dass es diagonale Kontaktpunkte für spätere Stücke. Punktestand -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Spieler 1 · Platzierung · (1, 1). Weitere Steine derselben Farbe müssen sich an Ecken berühren, nie an Kanten. Punktestand -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Spieler 1 · Platzierung · (1, 1). Weitere Steine derselben Farbe müssen sich an Ecken berühren, nie an Kanten. Punktestand -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "Pass, weil kein Stück passt. Zählen der Plätze links ungespielt wird geben Spieler 2 die kleinere Strafe. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "server_unknown_player": "Ungültiger Zug",
@@ -21469,7 +21472,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "Jogue com duas ou quatro pessoas. Cada cor começa em seu canto. Peças seguintes da mesma cor devem tocar-se pelos cantos e nunca pelos lados. Passe para parar de jogar. Vence a maior pontuação.",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "Jogador 1 · Colocação · (18, 18). Cobrir o canto inicial com uma peça grande. Usa quadrados cedo enquanto o quadro ainda está aberto. Pontuação -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "Jogador 2 · Colocação · (1, 19). Outra cor deve cobrir o seu próprio canto. Vire a forma para que deixe pontos de contato diagonais para peças posteriores. Pontuação -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Jogador 1 · Colocação · (1, 1). Peças seguintes da mesma cor devem tocar-se pelos cantos e nunca pelos lados. Pontuação -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "Jogador 1 · Colocação · (1, 1). Peças seguintes da mesma cor devem tocar-se pelos cantos e nunca pelos lados. Pontuação -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "Passar porque nenhuma peça cabe. Contar os quadrados deixados sem jogar dará ao Jogador 2 a penalização menor. O Jogador 2 vai ganhar."
       },
       "client_strings": {
         "server_unknown_player": "Jogada inválida",
@@ -21506,7 +21510,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "两人或四人对战。每种颜色从自己的角开始。随后同色棋子必须角相接，不能边相接。选择跳过即停止下棋。分数最高者获胜。",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "玩家 1 · 放置位置 · (18, 18). 以大块的一块覆盖起始角。 它在棋盘仍然打开时使用方形 。 得分 -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "玩家 2 · 放置位置 · (1, 19). 另一色必须覆盖自己的角。 将形状转过来, 以便留下对角接触点, 以切换后端的片段 。 得分 -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "玩家 1 · 放置位置 · (1, 1). 随后同色棋子必须角相接，不能边相接。 得分 -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "玩家 1 · 放置位置 · (1, 1). 随后同色棋子必须角相接，不能边相接。 得分 -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "过牌是因为没有符合条件的片段。 计算剩下的未玩耍方块将会给玩家 2 以较小的惩罚。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "server_unknown_player": "非法着法",
@@ -21543,7 +21548,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "दो या चार खिलाड़ी खेलते हैं। हर रंग अपने कोने से शुरू होता है। एक रंग की अगली गोटियाँ कोने से छुएँ, किनारे से नहीं। खेलने से हटने के लिए पास करें। सबसे अधिक अंक वाला जीतता है।",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "खिलाड़ी 1 · स्थान · (18, 18). शुरू के कोने को एक बड़े टुकड़े से कवर करे. यह वर्गावणित होता है जब बोर्ड अब भी खुला है. स्कोर -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "खिलाड़ी 2 · स्थान · (1, 19). आकार बदलिए ताकि यह बाद के टुकड़ों के लिए समसंपित संपर्क बिन्दु छोड़ दे । स्कोर -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "खिलाड़ी 1 · स्थान · (1, 1). एक रंग की अगली गोटियाँ कोने से छुएँ, किनारे से नहीं। स्कोर -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "खिलाड़ी 1 · स्थान · (1, 1). एक रंग की अगली गोटियाँ कोने से छुएँ, किनारे से नहीं। स्कोर -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "बिना किसी खण्ड के फिट हो गए है. वर्ग बिना किसी संख्या के अटेव्धन किए खिलाड़ी 2 को छोटा सजा देगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "server_unknown_player": "अमान्य चाल",
@@ -21580,7 +21586,8 @@
         "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners.": "يلعب شخصان أو أربعة. يبدأ كل لون من ركنه. تتلامس قطع اللون نفسه عند الزوايا فقط. اختر التمرير للتوقف عن اللعب. يفوز صاحب أعلى نتيجة.",
         "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.": "اللاعب 1 · الموضع · (18, 18). تغطية زاوية البداية مع قطعة كبيرة. ويستخدم المربعات في وقت مبكر في حين أن المجلس لا يزال مفتوحا. النتيجة -173 · -178.",
         "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.": "اللاعب 2 · الموضع · (1, 19). لون آخر يجب أن يغطي الزاوية الخاصة به. اقلب الشكل بحيث يترك نقاط اتصال قطرية للقطع اللاحقة. النتيجة -173 · -173.",
-        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "اللاعب 1 · الموضع · (1, 1). تتلامس قطع اللون نفسه عند الزوايا فقط. النتيجة -168 · -173."
+        "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.": "اللاعب 1 · الموضع · (1, 1). تتلامس قطع اللون نفسه عند الزوايا فقط. النتيجة -168 · -173.",
+        "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win.": "تمرير لأنه لا قطعة يناسب. عد المربعات اليسار unplayed سيعطي لاعب 2 عقوبة أصغر. لاعب 2 سيفوز."
       },
       "client_strings": {
         "server_unknown_player": "نقلة غير صالحة",
@@ -21613,34 +21620,504 @@
         "text": "Place geometric pieces on a 20×20 board, connecting your own pieces only at corners."
       },
       {
-        "text": "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178.",
         "move": {
           "color": 2,
           "piece": 20,
           "ori": 3,
           "row": 17,
           "col": 17
-        }
+        },
+        "text": "Player 1 · Placement · (18, 18). Cover the starting corner with a large piece. It uses squares early while the board is still open. Score -173 · -178."
       },
       {
-        "text": "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173.",
         "move": {
           "color": 1,
           "piece": 13,
           "ori": 4,
           "row": 0,
           "col": 18
-        }
+        },
+        "text": "Player 2 · Placement · (1, 19). Another color must cover its own corner. Turn the shape so it leaves diagonal contact points for later pieces. Score -173 · -173."
       },
       {
-        "text": "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173.",
         "move": {
           "color": 0,
           "piece": 13,
           "ori": 7,
           "row": 0,
           "col": 0
+        },
+        "text": "Player 1 · Placement · (1, 1). Later pieces of that color must touch it at a corner and may never share an edge with it. Score -168 · -173."
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 17,
+          "ori": 3,
+          "row": 17,
+          "col": 0
         }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 0,
+          "ori": 0,
+          "row": 0,
+          "col": 4
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 16,
+          "ori": 1,
+          "row": 14,
+          "col": 1
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 17,
+          "ori": 2,
+          "row": 14,
+          "col": 14
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 10,
+          "ori": 0,
+          "row": 4,
+          "col": 13
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 10,
+          "ori": 1,
+          "row": 9,
+          "col": 16
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 20,
+          "ori": 2,
+          "row": 5,
+          "col": 10
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 12,
+          "ori": 6,
+          "row": 2,
+          "col": 4
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 18,
+          "ori": 0,
+          "row": 14,
+          "col": 4
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 14,
+          "ori": 1,
+          "row": 5,
+          "col": 4
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 9,
+          "ori": 1,
+          "row": 13,
+          "col": 7
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 18,
+          "ori": 0,
+          "row": 6,
+          "col": 1
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 18,
+          "ori": 0,
+          "row": 5,
+          "col": 7
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 11,
+          "ori": 1,
+          "row": 8,
+          "col": 7
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 9,
+          "ori": 4,
+          "row": 2,
+          "col": 8
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 19,
+          "ori": 3,
+          "row": 9,
+          "col": 9
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 19,
+          "ori": 2,
+          "row": 10,
+          "col": 3
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 4,
+          "ori": 1,
+          "row": 15,
+          "col": 13
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 19,
+          "ori": 5,
+          "row": 7,
+          "col": 12
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 12,
+          "ori": 7,
+          "row": 14,
+          "col": 10
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 12,
+          "ori": 7,
+          "row": 0,
+          "col": 6
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 18,
+          "ori": 0,
+          "row": 7,
+          "col": 17
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 15,
+          "ori": 1,
+          "row": 17,
+          "col": 6
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 13,
+          "ori": 6,
+          "row": 13,
+          "col": 18
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 15,
+          "ori": 3,
+          "row": 0,
+          "col": 11
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 1,
+          "ori": 1,
+          "row": 3,
+          "col": 7
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 17,
+          "ori": 1,
+          "row": 0,
+          "col": 15
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 15,
+          "ori": 0,
+          "row": 9,
+          "col": 1
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 12,
+          "ori": 1,
+          "row": 12,
+          "col": 9
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 0,
+          "ori": 0,
+          "row": 7,
+          "col": 16
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 20,
+          "ori": 0,
+          "row": 9,
+          "col": 5
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 10,
+          "ori": 1,
+          "row": 2,
+          "col": 0
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 11,
+          "ori": 3,
+          "row": 5,
+          "col": 15
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 1,
+          "ori": 0,
+          "row": 19,
+          "col": 11
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 11,
+          "ori": 7,
+          "row": 11,
+          "col": 12
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 19,
+          "ori": 6,
+          "row": 15,
+          "col": 8
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 2,
+          "ori": 1,
+          "row": 16,
+          "col": 10
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 2,
+          "ori": 0,
+          "row": 9,
+          "col": 13
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 1,
+          "ori": 0,
+          "row": 19,
+          "col": 3
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 3,
+          "ori": 2,
+          "row": 11,
+          "col": 7
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 14,
+          "ori": 3,
+          "row": 11,
+          "col": 0
+        }
+      },
+      {
+        "move": {
+          "color": 0,
+          "piece": 6,
+          "ori": 0,
+          "row": 11,
+          "col": 5
+        }
+      },
+      {
+        "move": {
+          "color": 1,
+          "piece": 0,
+          "ori": 0,
+          "row": 7,
+          "col": 19
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 14,
+          "ori": 2,
+          "row": 17,
+          "col": 14
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 0,
+          "ori": 0,
+          "row": 13,
+          "col": 14
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 2,
+          "ori": 1,
+          "row": 4,
+          "col": 19
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 3,
+          "ori": 0,
+          "row": 7,
+          "col": 4
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 3,
+          "ori": 0,
+          "row": 11,
+          "col": 18
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 4,
+          "ori": 1,
+          "row": 3,
+          "col": 3
+        }
+      },
+      {
+        "move": {
+          "color": 2,
+          "piece": 7,
+          "ori": 0,
+          "row": 12,
+          "col": 12
+        }
+      },
+      {
+        "move": {
+          "color": 3,
+          "piece": 6,
+          "ori": 1,
+          "row": 9,
+          "col": 8
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Pass because no piece fits. Counting the squares left unplayed will give Player 2 the smaller penalty. Player 2 will win."
       }
     ]
   }

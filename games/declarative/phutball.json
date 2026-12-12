@@ -16711,7 +16711,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Gana saltando la pelota hacia o sobre la línea de gol del oponente. Cualquiera de los jugadores puede utilizar cualquiera de los hombres negros.",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Colocar un hombre en G11. Colocar a un hombre cerca de la pelota para iniciar un salto potencial. Pertenece a ninguno de los jugadores.",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Colocar un hombre en G9. El oponente añade un hombre en otra dirección, creando otra posible ruta para la pelota compartida.",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Apuntar el tiro → Patear el balón a F12. Salta la pelota sobre el hombre que intervenga. El hombre es removido, así que la misma ruta no puede ser reutilizada."
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Apuntar el tiro → Patear el balón a F12. Salta la pelota sobre el hombre que intervenga. El hombre es removido, así que la misma ruta no puede ser reutilizada.",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "Apuntar el tiro → Línea de gol superior. Termina una jugada con el balón sobre la línea de gol de tu oponente o más allá — la fila lejana, o más allá de ella — para marcar el gol y ganar. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16772,7 +16773,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Gagnez en sautant la balle sur la ligne de but de l'adversaire ou au-dessus.",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Placer un homme sur G11. Placez un homme près de la balle pour lancer un saut potentiel. Il n'appartient à aucun joueur.",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Placer un homme sur G9. L'adversaire ajoute un homme dans une autre direction, créant une autre route possible pour la balle partagée.",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Viser le tir → Tirer le ballon vers F12. Sautez la balle sur l'homme qui intervient. L'homme est enlevé, de sorte que la même route ne peut pas être simplement réutilisée."
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Viser le tir → Tirer le ballon vers F12. Sautez la balle sur l'homme qui intervient. L'homme est enlevé, de sorte que la même route ne peut pas être simplement réutilisée.",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "Viser le tir → Ligne de but du haut. Terminez un coup avec le ballon sur la ligne de but de votre adversaire ou au-delà — la rangée lointaine, ou plus loin — pour marquer le but et gagner. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16833,7 +16835,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Gewinnen Sie, indem Sie den Ball zu oder über die Torlinie des Gegners springen. Jeder Spieler kann einen der schwarzen Männer verwenden.",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Einen Mann auf G11 setzen. Legen Sie einen Mann in der Nähe des Balls, um einen möglichen Sprung zu starten.",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Einen Mann auf G9 setzen. Der Gegner fügt einen Mann in eine andere Richtung hinzu, wodurch er eine weitere mögliche Route für den geteilten Ball schafft.",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Schuss zielen → Den Ball nach F12 schießen. Springt den Ball über den dazwischenstehenden Mann. Der Mann wird entfernt, sodass die gleiche Route nicht einfach wiederverwendet werden kann."
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Schuss zielen → Den Ball nach F12 schießen. Springt den Ball über den dazwischenstehenden Mann. Der Mann wird entfernt, sodass die gleiche Route nicht einfach wiederverwendet werden kann.",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "Schuss zielen → Obere Torlinie. Beende einen Zug mit dem Ball auf oder hinter der Torlinie deines Gegners — der fernen Reihe oder darüber hinaus —, um das Tor zu erzielen und zu gewinnen. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16894,7 +16897,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Ganhar saltando a bola para ou sobre a linha de gol do adversário. Qualquer jogador pode usar qualquer um dos homens pretos.",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Colocar um homem em G11. Coloque um homem perto da bola para começar um salto potencial.",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Colocar um homem em G9. O oponente adiciona um homem em outra direção, criando outra rota possível para a bola compartilhada.",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Mirar o chute → Chutar a bola para F12. Salta a bola sobre o homem que intervém, o homem é removido, por isso a mesma rota não pode ser simplesmente reutilizada."
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Mirar o chute → Chutar a bola para F12. Salta a bola sobre o homem que intervém, o homem é removido, por isso a mesma rota não pode ser simplesmente reutilizada.",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "Mirar o chute → Linha de gol de cima. Termine uma jogada com a bola sobre a linha de gol do oponente ou além dela — a fileira distante, ou mais além — para marcar o gol e vencer. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16955,7 +16959,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "任何玩家都可以使用任何一个黑人",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "在 G11 放置一枚棋子. 让一个人靠近球开始跳跃, 它属于两个玩家 。",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "在 G9 放置一枚棋子. 对手在另一个方向上加了一个男人 创造了另一个共享球的可能路线",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "瞄准踢球 → 把球踢向 F12. 跳过插管人的球 那个人被除掉 所以不能重复使用同一路线"
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "瞄准踢球 → 把球踢向 F12. 跳过插管人的球 那个人被除掉 所以不能重复使用同一路线",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "瞄准踢球 → 顶部球门线. 让足球在一步结束时位于对方球门线上或越过它——最远的一行或其外——即可进球获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "Phutball",
@@ -17016,7 +17021,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "या तो खिलाड़ी काले पुरुषों में से किसी भी प्रकार का उपयोग कर सकते हैं.",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "G11 पर आदमी रखें. गेंद के पास एक आदमी स्थानपर कि वह कूदना शुरू करे. यह न तो खिलाड़ी का है और न ही खिलाड़ी है.",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "G9 पर आदमी रखें. विरोधी एक आदमी को एक और दिशा में और साझा गेंद के लिए एक और संभव मार्ग बनाता है ।",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "किक का निशाना लगाएँ → गेंद को F12 की ओर किक करें. उस आदमी को हटा दिया जाता है, इसलिए उसी रास्ते को फिर से इस्तेमाल नहीं किया जा सकता ।"
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "किक का निशाना लगाएँ → गेंद को F12 की ओर किक करें. उस आदमी को हटा दिया जाता है, इसलिए उसी रास्ते को फिर से इस्तेमाल नहीं किया जा सकता ।",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "किक का निशाना लगाएँ → ऊपरी गोल रेखा. गेंद को प्रतिद्वंद्वी की गोल रेखा पर या उससे आगे — दूर वाली पंक्ति पर, या उससे बाहर — रखकर चाल समाप्त करें, ताकि गोल करके जीत सकें। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "Phutball",
@@ -17077,7 +17083,8 @@
         "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "الفوز عن طريق القفز الكرة إلى أو فوق خط هدف الخصم. يمكن لأي لاعب استخدام أي من الرجال السود.",
         "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "ضع رجلاً على G11. ضع رجلاً بالقرب من الكرة لبدء قفزة محتملة. إنه لا ينتمي إلى أي لاعب.",
         "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "ضع رجلاً على G9. يضيف الخصم رجلاً في اتجاه آخر ، مما يخلق طريقًا آخر محتملًا للكرة المشتركة.",
-        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "التصويب → اركل الكرة إلى F12. القفز الكرة فوق الرجل المتدخل. تتم إزالة الرجل ، لذلك لا يمكن ببساطة إعادة استخدام نفس الطريق."
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "التصويب → اركل الكرة إلى F12. القفز الكرة فوق الرجل المتدخل. تتم إزالة الرجل ، لذلك لا يمكن ببساطة إعادة استخدام نفس الطريق.",
+        "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win.": "التصويب → خط المرمى العلوي. أنهِ حركة والكرة على خط مرمى خصمك أو وراءه — الصف البعيد، أو أبعد منه — لتسجيل الهدف والفوز. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "Phutball",
@@ -17266,22 +17273,158 @@
         "text": "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men."
       },
       {
-        "text": "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.",
         "move": {
           "place": 156
-        }
+        },
+        "text": "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player."
       },
       {
-        "text": "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.",
         "move": {
           "place": 126
+        },
+        "text": "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball."
+      },
+      {
+        "move": {
+          "jump": 3
+        },
+        "text": "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused."
+      },
+      {
+        "move": {
+          "place": 110
         }
       },
       {
-        "text": "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.",
+        "move": {
+          "place": 196
+        }
+      },
+      {
+        "move": {
+          "place": 143
+        }
+      },
+      {
+        "move": {
+          "place": 109
+        }
+      },
+      {
+        "move": {
+          "place": 218
+        }
+      },
+      {
+        "move": {
+          "place": 205
+        }
+      },
+      {
+        "move": {
+          "place": 182
+        }
+      },
+      {
+        "move": {
+          "place": 181
+        }
+      },
+      {
+        "move": {
+          "place": 184
+        }
+      },
+      {
         "move": {
           "jump": 3
         }
+      },
+      {
+        "move": {
+          "stop": true
+        }
+      },
+      {
+        "move": {
+          "place": 276
+        }
+      },
+      {
+        "move": {
+          "jump": 5
+        }
+      },
+      {
+        "move": {
+          "stop": true
+        }
+      },
+      {
+        "move": {
+          "place": 139
+        }
+      },
+      {
+        "move": {
+          "place": 226
+        }
+      },
+      {
+        "move": {
+          "place": 215
+        }
+      },
+      {
+        "move": {
+          "jump": 2
+        }
+      },
+      {
+        "move": {
+          "jump": 2
+        }
+      },
+      {
+        "move": {
+          "place": 169
+        }
+      },
+      {
+        "move": {
+          "place": 273
+        }
+      },
+      {
+        "move": {
+          "place": 185
+        }
+      },
+      {
+        "move": {
+          "place": 195
+        }
+      },
+      {
+        "move": {
+          "place": 214
+        }
+      },
+      {
+        "move": {
+          "place": 261
+        }
+      },
+      {
+        "move": {
+          "place": 257
+        }
+      },
+      {
+        "move": {
+          "jump": 1
+        },
+        "text": "Aim kick → Top goal line. End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. This move will give P1 the win."
       }
     ]
   }

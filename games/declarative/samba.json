@@ -2815,7 +2815,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "جعل مجموعات وطبيعية تناسب أشواط، ثم تمديدها إلى سبع بطاقات للحصول على مكافآت. الانتهاء مع معظم النقاط.",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "اللاعب 1 · اسحب 2. ارسم بطاقتين قبل أن تقرر ما تضعه. يمكن للبطاقات الإضافية إكمال مجموعة أو بدء تشغيل طبيعي مناسب.",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "اللاعب 1 · اعرض مجموعة ممكنة → ادمج 5♠ 2♦ 5♣. ضع الخمسات معًا باستخدام البطاقة البرية المؤهلة. يمكن تمديد البطاقات الموضوعة على الطاولة عند المنعطفات اللاحقة.",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "اللاعب 1 · اختر Q♣ → ارمِ Q♣. يُبعد الرمي ورقة لا تفيد كثيراً في المجموعة المنشودة، وتبقى الأوراق الأخرى قابلة للجمع."
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "اللاعب 1 · اختر Q♣ → ارمِ Q♣. يُبعد الرمي ورقة لا تفيد كثيراً في المجموعة المنشودة، وتبقى الأوراق الأخرى قابلة للجمع.",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "تجاهل البطاقة النهائية من الدور. تسجيل الخلطات والبطاقات المتبقية سيعطي اللاعب 1 270 نقطة. اللاعب 1 سيفوز."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
@@ -2864,7 +2865,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "Machen Sie Sets und natürliche geeignet Runs, dann verlängern sie auf sieben Karten für Boni. Finish mit den meisten Punkten.",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "Spieler 1 · 2 ziehen. Ziehen Sie zwei Karten, bevor Sie entscheiden, was Sie sich hinlegen. Zusätzliche Karten können ein Set abschließen oder einen natürlichen passenden Lauf starten.",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "Spieler 1 · Meldung zeigen → 5♠ 2♦ 5♣ auslegen. Legen Sie die Fünfen zusammen mit der berechtigten Wild Card. Karten auf dem Tisch platziert können auf späteren Runden verlängert werden.",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Spieler 1 · Q♣ auswählen → Q♣ ablegen. Das Abwerfen entfernt eine Karte, die wenig zur geplanten Kombination beiträgt. Die übrigen Karten passen weiterhin zusammen."
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Spieler 1 · Q♣ auswählen → Q♣ ablegen. Das Abwerfen entfernt eine Karte, die wenig zur geplanten Kombination beiträgt. Die übrigen Karten passen weiterhin zusammen.",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "Verwerfen Sie die letzte Karte des Zuges. Die Auswertung der Meldungen und der verbleibenden Karten geben Spieler 1 270 Punkte. Spieler 1 gewinnt."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
@@ -2913,7 +2915,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "Haga conjuntos y carreras naturales adecuadas, luego extiéndalos a siete cartas para bonos. Finalice con la mayoría de los puntos.",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "Jugador 1 · Robar 2. Dibuja dos cartas antes de decidir qué colocar. Las cartas adicionales pueden completar un conjunto o iniciar una carrera natural adecuada.",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "Jugador 1 · Mostrar jugada → Combinar 5♠ 2♦ 5♣. Colocar los cincos juntos usando el comodín elegible. Las cartas colocadas en la mesa se pueden extender en turnos posteriores.",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jugador 1 · Seleccionar Q♣ → Descartar Q♣. Descartar elimina una carta poco útil para la combinación buscada. Las demás aún pueden combinarse."
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jugador 1 · Seleccionar Q♣ → Descartar Q♣. Descartar elimina una carta poco útil para la combinación buscada. Las demás aún pueden combinarse.",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "Desechar la carta final del turno. Sacar las melds y las cartas restantes dará al jugador 1 270 puntos. El jugador 1 ganará."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
@@ -2962,7 +2965,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "Faites des jeux et des pistes naturelles, puis étendez-les à sept cartes pour les bonus. Terminez avec le plus de points.",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "Joueur 1 · Piocher 2. Dessinez deux cartes avant de décider de ce qu'il faut déposer. Des cartes supplémentaires peuvent compléter un jeu ou commencer une course naturelle adaptée.",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "Joueur 1 · Voir une combinaison → Combiner 5♠ 2♦ 5♣. Les cinq sont regroupés en utilisant la carte joker admissible. Les cartes placées sur la table peuvent être prolongées à des tours ultérieurs.",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Joueur 1 · Sélectionner Q♣ → Défausser Q♣. La défausse écarte une carte peu utile à la combinaison visée. Les autres peuvent toujours aller ensemble."
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Joueur 1 · Sélectionner Q♣ → Défausser Q♣. La défausse écarte une carte peu utile à la combinaison visée. Les autres peuvent toujours aller ensemble.",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "Jetez la carte finale du tour. La mise en valeur des melds et des cartes restantes donnera au joueur 1 270 points. Le joueur 1 gagnera."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
@@ -3011,7 +3015,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "स्वाभाविक अनुकूलता बनाए रखिए, फिर उन्हें पारित किए जाने के लिए सात कार्ड दीजिए ।",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "खिलाड़ी 1 · 2 पत्ते लें. पहले दो कार्ड निकाल लीजिए, जो नीचे रखने के लिए है ।",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "खिलाड़ी 1 · एक मेल दिखाएँ → 5♠ 2♦ 5♣ मिलाएँ. मेज़ पर रखे कार्ड को बाद में दिखाया जा सकता है ।",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "खिलाड़ी 1 · Q♣ चुनें → Q♣ छोड़ें. त्यागने से वह पत्ता हटता है जो चुने समूह में कम उपयोगी है। बाकी पत्ते अभी भी साथ काम कर सकते हैं।"
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "खिलाड़ी 1 · Q♣ चुनें → Q♣ छोड़ें. त्यागने से वह पत्ता हटता है जो चुने समूह में कम उपयोगी है। बाकी पत्ते अभी भी साथ काम कर सकते हैं।",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "उलटे खंड के अंतिम कार्ड को फेंक दें. दो-दो और शेष ताश का अंतर रखने पर खिलाड़ी 179 अंक देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
@@ -3060,7 +3065,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "Faça conjuntos e corridas naturais adequadas, em seguida, estender-los a sete cartas para bônus. Termine com a maioria dos pontos.",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "Jogador 1 · Comprar 2. Desenhe duas cartas antes de decidir o que depor. Cartões adicionais podem completar um conjunto ou começar uma corrida adequada natural.",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "Jogador 1 · Mostrar combinação → Combinar 5♠ 2♦ 5♣. Coloque os cincos juntos usando o wild card elegível. Os cartões colocados na mesa podem ser estendidos em turnos posteriores.",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jogador 1 · Selecionar Q♣ → Descartar Q♣. Descartar retira uma carta pouco útil à combinação desejada. As outras ainda podem combinar."
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jogador 1 · Selecionar Q♣ → Descartar Q♣. Descartar retira uma carta pouco útil à combinação desejada. As outras ainda podem combinar.",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "Descartar a carta final da volta. Marcar as combinações e cartas restantes dará ao Jogador 1 270 pontos. O Jogador 1 vai ganhar."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
@@ -3109,7 +3115,8 @@
         "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points.": "制作成套和自然合适的运行, 然后将其推广到七张奖金卡。 完成大多数点 。",
         "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.": "玩家 1 · 摸 2 张. 在决定要放下什么牌之前先画两个牌。 附加卡可以完成一个套件或启动一个自然合适的运行 。",
         "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.": "玩家 1 · 显示可用组合 → 组合 5♠ 2♦ 5♣. 使用符合资格的野卡将五人组装在一起。 表格上的卡片可以稍后再展期 。",
-        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "玩家 1 · 选择 Q♣ → 弃掉 Q♣. 弃去对预期组合帮助不大的牌，让其余各牌保留配合的机会。"
+        "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "玩家 1 · 选择 Q♣ → 弃掉 Q♣. 弃去对预期组合帮助不大的牌，让其余各牌保留配合的机会。",
+        "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win.": "丢弃转弯的最后一张牌。 切除焊接牌和剩余牌将给玩家 270 点。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
@@ -3260,26 +3267,449 @@
         "text": "Make sets and natural suited runs, then extend them to seven cards for bonuses. Finish with the most points."
       },
       {
-        "text": "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run.",
         "move": {
           "draw": 0
-        }
+        },
+        "text": "Player 1 · Draw 2. Draw two cards before deciding what to lay down. Additional cards can complete a set or start a natural suited run."
       },
       {
-        "text": "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns.",
         "move": {
           "cards": [
             94,
             65,
             55
           ]
+        },
+        "text": "Player 1 · Show a meld → Meld 5♠ 2♦ 5♣. Lay the fives together using the eligible wild card. Cards placed on the table can be extended on later turns."
+      },
+      {
+        "move": {
+          "discard": 10
+        },
+        "text": "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together."
+      },
+      {
+        "move": {
+          "draw": 0
         }
       },
       {
-        "text": "Player 1 · Select Q♣ → Discard Q♣. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.",
         "move": {
-          "discard": 10
+          "cards": [
+            13,
+            18,
+            83
+          ]
         }
+      },
+      {
+        "move": {
+          "discard": 21
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 44
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            9,
+            152,
+            159
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 49
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 24
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 77
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 98
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            120,
+            67,
+            121
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            105,
+            1,
+            53
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 128
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            144,
+            118,
+            78
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 28
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 151
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 5
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 84
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            132,
+            54,
+            93
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 96
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 3
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            2,
+            91
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            6,
+            58,
+            136
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 46
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 59
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 30
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            3,
+            130
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 140
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            3,
+            149
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            3,
+            156
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 137
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            3,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 20
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            3,
+            157
+          ]
+        }
+      },
+      {
+        "move": {
+          "append": [
+            1,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 122
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 11
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 134
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 110
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            2,
+            80
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 113
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "discard": 101
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            0,
+            133
+          ]
+        }
+      },
+      {
+        "move": {
+          "cards": [
+            36,
+            38,
+            141
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 25
+        }
+      },
+      {
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "move": {
+          "append": [
+            3,
+            92
+          ]
+        }
+      },
+      {
+        "move": {
+          "discard": 15
+        },
+        "text": "Discard the final card of the turn. Scoring the melds and remaining cards will give Player 1 270 points. Player 1 will win."
       }
     ]
   }

@@ -22,7 +22,7 @@ import json
 import secrets
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Callable
 
 import httpx
@@ -342,6 +342,10 @@ class OAuthState:
     redirect_uri: str
     code_verifier: str | None
     deadline: float
+    link_user_id: str | None = None
+    native: bool = False
+    profile: ProviderProfile | None = None
+    portal_origin: str = ""
 
 
 class OAuthStateStore:
@@ -356,21 +360,31 @@ class OAuthStateStore:
         self._lock = threading.Lock()
         self._states: dict[str, OAuthState] = {}
 
-    def issue(self, provider: str, redirect_uri: str, code_verifier: str | None) -> str:
+    def issue(self, provider: str, redirect_uri: str, code_verifier: str | None,
+              *, link_user_id: str | None = None, native: bool = False, portal_origin: str = "") -> str:
         with self._lock:
             now = self._clock()
             self._states = {k: v for k, v in self._states.items() if v.deadline > now}
             if len(self._states) >= 1000:
                 raise ProviderError("Too many pending logins. Try again shortly.")
             token = secrets.token_urlsafe(32)
-            self._states[token] = OAuthState(provider, redirect_uri, code_verifier, now + self.TTL_SECONDS)
+            self._states[token] = OAuthState(provider, redirect_uri, code_verifier, now + self.TTL_SECONDS, link_user_id, native, portal_origin=portal_origin)
             return token
 
-    def consume(self, token: str, provider: str) -> OAuthState:
+    def verified_link(self, pending: OAuthState, profile: ProviderProfile) -> str:
+        # Only the returning browser gets this second, independent proof.
+        with self._lock:
+            token = secrets.token_urlsafe(32)
+            self._states[token] = replace(pending, profile=profile)
+            return token
+
+    def consume(self, token: str, provider: str, *, link_user_id: str | None = None) -> OAuthState:
         with self._lock:
             state = self._states.pop(token, None)
             if state is None or state.deadline <= self._clock() or state.provider != provider:
                 raise ProviderError("This login link expired or was already used. Start again.")
+            if (state.profile is not None) != (link_user_id is not None) or (link_user_id is not None and state.link_user_id != link_user_id):
+                raise ProviderError("This login does not belong to this link request.")
             return state
 
 

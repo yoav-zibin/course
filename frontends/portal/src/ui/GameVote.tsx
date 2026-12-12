@@ -2,6 +2,7 @@
 // "You rated this 👍 · Change" on the game's details page.
 import React, {useEffect, useRef, useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
+import {getItem, setItem} from '../platform/storage';
 import {copyText} from '../platform/i18n';
 import {GAME_VOTE_COMMENT_MAX, type GameVote, type GameVoteValue, type VoteMatch, ratingLabel, shouldAskForVote, voteComment} from '../core/game-vote';
 import {createRatingsBatcher, type CardRating, type RatingsBatcher} from '../core/game-card-ratings';
@@ -85,6 +86,17 @@ export function GameVoteCard({match, gameTitle}: {match: VoteMatch & {game_id: s
   const [stage, setStage] = useState<'ask' | 'comment' | 'thanks' | 'closed'>('ask');
   const [busy, setBusy] = useState(false);
   const asked = useRef(false);
+  const dismissKey = JSON.stringify(['buildplay.vote.dismissed', p.baseUrl, p.account?.canonical_user_id || p.account?.id, match.game_id]);
+  const [promptKey, setPromptKey] = useState('');
+  useEffect(() => {
+    let current = true;
+    getItem(dismissKey).then(value => { if (current && !value) setPromptKey(dismissKey); }).catch(() => {});
+    return () => { current = false; };
+  }, [dismissKey]);
+  const dismiss = () => {
+    setStage('closed');
+    void setItem(dismissKey, '1').catch(() => {});
+  };
   const ids = [p.account?.id, p.account?.canonical_user_id, p.profile?.id];
   useEffect(() => { setStage('ask'); asked.current = false; }, [match.id, p.account?.id]);
   useEffect(() => {
@@ -92,7 +104,7 @@ export function GameVoteCard({match, gameTitle}: {match: VoteMatch & {game_id: s
     const timer = setTimeout(() => setStage('closed'), 2500);
     return () => clearTimeout(timer);
   }, [stage]);
-  if (stage === 'closed') return null;
+  if (promptKey !== dismissKey || stage === 'closed') return null;
   if (stage === 'ask' && !asked.current && !shouldAskForVote(match, ids, vote)) return null;
   asked.current = true;  // Keep the card while it's being answered, even after the vote saves.
   const act = (work: () => Promise<void>) => run(async () => { setBusy(true); try { await work(); } finally { setBusy(false); } });
@@ -104,7 +116,7 @@ export function GameVoteCard({match, gameTitle}: {match: VoteMatch & {game_id: s
         <Thumb testID="game-vote-down" value="down" disabled={busy || !p.network} onPress={() => act(async () => { await send('down', {match_id: match.id}); setStage('comment'); })}/>
       </Row>
       <View style={{flex: 1}}/>
-      <Button compact secondary testID="game-vote-skip" onPress={() => setStage('closed')}>{copyText('Not now')}</Button>
+      <Button compact secondary testID="game-vote-skip" onPress={dismiss}>{copyText('Not now')}</Button>
     </Row>}
     {stage === 'comment' && <CommentBox busy={busy} onSkip={() => setStage('thanks')}
       onSend={text => act(async () => { await send('down', {comment: text}); setStage('thanks'); })}/>}

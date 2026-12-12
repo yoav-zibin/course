@@ -4363,7 +4363,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "Phom (Ta La), el rummy vietnamita para dos jugadores: come descartes para completar phoms, muestra tus phoms en la última de cuatro rondas y sal con U, o deja los menores puntos sobrantes.",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "Jugador 1 · Carta K♦. El crupier comienza con una tarjeta extra y descarta el rey de diamantes. Quitar una tarjeta alta aislada puede reducir el total de madera muerta.",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "Jugador 2 · Robar. Sacar de la población para buscar una combinación útil. Un descarte puede tomarse en lugar de sólo cuando completa una phom elegible.",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jugador 2 · Carta K♠. Descartar elimina una carta poco útil para la combinación buscada. Las demás aún pueden combinarse."
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jugador 2 · Carta K♠. Descartar elimina una carta poco útil para la combinación buscada. Las demás aún pueden combinarse.",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "Deseche el diez de corazones para terminar la última mano. Marcar las cartas restantes favorecerá al jugador 2. Jugador 2 ganará."
       },
       "client_strings": {
         "title": "Phom",
@@ -4466,7 +4467,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "Phom (Ta La), le rami vietnamien pour deux joueurs : mangez les défausses pour compléter des phoms, montrez vos phoms au dernier des quatre tours et sortez avec U — ou laissez le moins de points restants.",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "Joueur 1 · Carte K♦. Le concessionnaire commence avec une carte supplémentaire et jette le roi des diamants. Enlever une carte isolée haute peut réduire le total de bois mort éventuel.",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "Joueur 2 · Piocher. Tirez du stock pour rechercher une combinaison utile. Un rejet ne peut être pris à la place que lorsqu'il complète un phom admissible.",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Joueur 2 · Carte K♠. La défausse écarte une carte peu utile à la combinaison visée. Les autres peuvent toujours aller ensemble."
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Joueur 2 · Carte K♠. La défausse écarte une carte peu utile à la combinaison visée. Les autres peuvent toujours aller ensemble.",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "Jetez les dix cœurs pour terminer la dernière main. La notation des cartes restantes favorisera le joueur 2. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Phom",
@@ -4569,7 +4571,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "Phom (Ta La), das vietnamesische Rommé für zwei Spieler: Nimm Ablagen, um Phoms zu bilden, zeige deine Phoms in der letzten von vier Runden und gehe mit U aus — oder hinterlasse die wenigsten Restpunkte.",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "Spieler 1 · Karte K♦. Der Geber beginnt mit einer zusätzlichen Karte und wirft den König der Diamanten ab. Das Entfernen einer isolierten hohen Karte kann die eventuelle Totholzsumme verringern.",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "Spieler 2 · Ziehen. Ziehen Sie aus dem Bestand, um eine nützliche Kombination zu suchen. Ein Rückwurf kann stattdessen nur genommen werden, wenn er ein förderungsfähiges Phom vervollständigt.",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Spieler 2 · Karte K♠. Das Abwerfen entfernt eine Karte, die wenig zur geplanten Kombination beiträgt. Die übrigen Karten passen weiterhin zusammen."
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Spieler 2 · Karte K♠. Das Abwerfen entfernt eine Karte, die wenig zur geplanten Kombination beiträgt. Die übrigen Karten passen weiterhin zusammen.",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "Verwerfen Sie die Herz zehn, um die letzte Hand zu beenden. Die Bewertung der restlichen Karten wird Spieler 2 begünstigen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Phom",
@@ -4672,7 +4675,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "Phom (Ta La), o rummy vietnamita para dois jogadores: coma descartes para completar phoms, mostre seus phoms na última de quatro rodadas e saia com U — ou deixe os menores pontos restantes.",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "Jogador 1 · Carta K♦. O concessionário começa com um cartão extra e descarta o rei de diamantes. Remover um cartão alto isolado pode reduzir o total de madeira morta eventual.",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "Jogador 2 · Comprar. Desenha do estoque para buscar uma combinação útil. Uma devolução pode ser tomada em vez disso apenas quando completa um phom elegível.",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jogador 2 · Carta K♠. Descartar retira uma carta pouco útil à combinação desejada. As outras ainda podem combinar."
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "Jogador 2 · Carta K♠. Descartar retira uma carta pouco útil à combinação desejada. As outras ainda podem combinar.",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "Descarte o dez de corações para terminar a última mão. Marcar as cartas restantes irá favorecer o jogador 2. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Phom",
@@ -4775,7 +4779,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "Phom（Tá Lả），双人越南拉米游戏：吃弃牌组成 phom，在四轮的最后一轮亮出你的 phom，并以 U 出完——或者留下最少的剩余点数。",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "玩家 1 · 牌 K♦. 交易商首先要多一张卡片,然后抛弃钻石王。 取消孤立的高卡片可以减少最终的木头总量。",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "玩家 2 · 摸牌. 从鱼群中提取资源,以寻求有用的组合。只有当弃鱼完成符合资格的磷光时,才能取而代之。",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "玩家 2 · 牌 K♠. 弃去对预期组合帮助不大的牌，让其余各牌保留配合的机会。"
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "玩家 2 · 牌 K♠. 弃去对预期组合帮助不大的牌，让其余各牌保留配合的机会。",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "丢弃红桃 10 以完成最后一只手。 分选剩下的牌将会有利于玩家 2 。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "title": "Phom牌",
@@ -4878,7 +4883,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "फोम (ता ला), दो खिलाड़ियों के लिए वियतनामी रम्मी खेल: फोम पूरे करने के लिए फेंके पत्ते खाएँ, चार दौरों के आखिरी दौर में अपने फोम दिखाएँ, और U के साथ निकलें — या सबसे कम बचे अंक छोड़ें।",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "खिलाड़ी 1 · पत्ता K♦. एक अलग - अलग उच्च कार्ड निकाल सकते हैं जो मृत फूल को कुल मिलाकर कम कर सकता है ।",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "खिलाड़ी 2 · उठाएँ. एक उपयोगी संयोजन की खोज करने के लिए स्टॉक से निकाले. एक भाग को केवल तभी लिया जा सकता है जब यह योग्य ईफोरम पूरा हो जाता है.",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "खिलाड़ी 2 · पत्ता K♠. त्यागने से वह पत्ता हटता है जो चुने समूह में कम उपयोगी है। बाकी पत्ते अभी भी साथ काम कर सकते हैं।"
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "खिलाड़ी 2 · पत्ता K♠. त्यागने से वह पत्ता हटता है जो चुने समूह में कम उपयोगी है। बाकी पत्ते अभी भी साथ काम कर सकते हैं।",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "आखिरी बाज़ी खत्म करने के लिए पान का दहला फेंकें। हाथ में बचे पत्तों के अंक गिनने पर खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "फोम",
@@ -4981,7 +4987,8 @@
         "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points.": "فوم (تا لا)، لعبة الرامي الفيتنامية للاعبين: كُل البطاقات المرمية لإكمال الفومات، واعرض فوماتك في الجولة الأخيرة من أربع جولات، واخرج بحالة U — أو اترك أقل نقاط متبقية.",
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "اللاعب 1 · البطاقة K♦. يبدأ التاجر ببطاقة إضافية ويتجاهل ملك الماس. يمكن أن يؤدي إزالة بطاقة عالية معزولة إلى تقليل إجمالي الخشب الميت في نهاية المطاف.",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "اللاعب 2 · اسحب. ارسم من المخزون للحصول على تركيبة مفيدة. لا يمكن أخذ التجاهل بدلاً من ذلك إلا عندما يكمل phom مؤهل.",
-        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "اللاعب 2 · البطاقة K♠. يُبعد الرمي ورقة لا تفيد كثيراً في المجموعة المنشودة، وتبقى الأوراق الأخرى قابلة للجمع."
+        "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "اللاعب 2 · البطاقة K♠. يُبعد الرمي ورقة لا تفيد كثيراً في المجموعة المنشودة، وتبقى الأوراق الأخرى قابلة للجمع.",
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "تجاهل عشرة من القلوب لإنهاء اليد الأخيرة. سوف يسجل البطاقات المتبقية لصالح لاعب 2. لاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "لعبة فوم",
@@ -5226,22 +5233,101 @@
         "text": "Phom (Ta La), the Vietnamese rummy game for two players: eat discards to complete phoms, show your phoms in the last of four rounds, and go out with U — or leave the fewest leftover points."
       },
       {
-        "text": "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.",
         "move": {
           "card": "KD"
-        }
+        },
+        "text": "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total."
       },
       {
-        "text": "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.",
+        "move": {
+          "action": "draw"
+        },
+        "text": "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom."
+      },
+      {
+        "move": {
+          "card": "KS"
+        },
+        "text": "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together."
+      },
+      {
         "move": {
           "action": "draw"
         }
       },
       {
-        "text": "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.",
         "move": {
-          "card": "KS"
+          "card": "KC"
         }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "show",
+          "phoms": []
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "show",
+          "phoms": [
+            [
+              "8D",
+              "9D",
+              "10D"
+            ]
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        },
+        "text": "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win."
       }
     ]
   }

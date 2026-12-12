@@ -1411,7 +1411,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "وأول لاعب يحمل أربع ملكات أو 40 نقطة من الملكات يفوز فوراً.",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "اللاعب 1 · 5 → تخلّص من 5. تجاهل بطاقة رقم لدورة اليد. رسم بديل يعطي فرصة للعثور على الملك الذي يمكن أن يوقظ الملكة.",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "اللاعب 2 · 2 → تخلّص من 2. اللاعب الثاني يتاجر أيضا عدد غير مفيد لبطاقة جديدة. إبقاء العين على البطاقات التي يمكن أن تحمي الملكات في وقت لاحق.",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "اللاعب 1 · التنين → تخلّص من التنين. التنين في اليد هو أفضل حارس شخصي للملكة."
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "اللاعب 1 · التنين → تخلّص من التنين. التنين في اليد هو أفضل حارس شخصي للملكة.",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "العب البطاقة لجمع نقاط الملكة النهائية. سيصل اللاعب 2 إلى 35 نقطة. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "card_names": "الملك|الفارس|التنين|جرعة النوم|العصا السحرية",
@@ -1474,7 +1475,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "Wer zuerst vier Königinnen oder 40 Königinnenpunkte hält, gewinnt sofort.",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Spieler 1 · 5 → 5 abwerfen. Verwerfen Sie eine Zahlenkarte, um die Hand zu radeln. Das Zeichnen eines Ersatzes gibt die Chance, einen König zu finden, der eine Königin wecken kann.",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Spieler 2 · 2 → 2 abwerfen. Der zweite Spieler gibt auch eine unhilfslose Zahl für eine frische Karte. Behalten Sie ein Auge auf Karten, die später die Königin schützen könnten.",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Spieler 1 · Drache → Drache abwerfen. Ein Drache auf der Hand ist der beste Leibwächter einer Königin."
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Spieler 1 · Drache → Drache abwerfen. Ein Drache auf der Hand ist der beste Leibwächter einer Königin.",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "Spielen Sie die Karte, um die letzten Queen-Punkte zu sammeln. Spieler 2 erreicht 35 Punkte. Spieler 2 gewinnt."
       },
       "client_strings": {
         "card_names": "König|Ritter|Drache|Schlaftrank|Zauberstab",
@@ -1537,7 +1539,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "El primer jugador que tenga cuatro reinas o 40 puntos de reinas gana al instante.",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Jugador 1 · 5 → Descartar 5. Desechar una tarjeta de número para el ciclo de la mano. El dibujo de un reemplazo da la oportunidad de encontrar un rey que puede despertar a una reina.",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Jugador 2 · 2 → Descartar 2. El segundo jugador también intercambia un número inútil por una carta nueva. Mantenga un ojo en las cartas que podrían proteger a las reinas más tarde.",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Jugador 1 · Dragón → Descartar Dragón. Un Dragón en la mano es el mejor guardaespaldas de una reina."
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Jugador 1 · Dragón → Descartar Dragón. Un Dragón en la mano es el mejor guardaespaldas de una reina.",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "Juega la carta para recoger los puntos finales de la reina. El jugador 2 alcanzará 35 puntos. El jugador 2 ganará."
       },
       "client_strings": {
         "card_names": "Rey|Caballero|Dragón|Poción de dormir|Varita mágica",
@@ -1600,7 +1603,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "Le premier joueur à tenir quatre reines ou 40 points de reines gagne aussitôt.",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Joueur 1 · 5 → Défausser 5. Jeter une carte numérique pour faire tourner la main. Dessiner un remplacement donne une chance de trouver un roi qui peut réveiller une reine.",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Joueur 2 · 2 → Défausser 2. Le deuxième joueur trade également un nombre inutile pour une carte fraîche. Gardez un oeil sur les cartes qui pourraient protéger les reines plus tard.",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Joueur 1 · Dragon → Défausser Dragon. Un Dragon en main est le meilleur garde du corps d'une reine."
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Joueur 1 · Dragon → Défausser Dragon. Un Dragon en main est le meilleur garde du corps d'une reine.",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "Jouez à la carte pour recueillir les derniers points queen. Le joueur 2 atteindra 35 points. Le joueur 2 gagnera."
       },
       "client_strings": {
         "card_names": "Roi|Chevalier|Dragon|Potion de sommeil|Baguette magique",
@@ -1663,7 +1667,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "चार रानियाँ या रानियों के 40 अंक पहले रखने वाला खिलाड़ी तुरंत जीतता है।",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "खिलाड़ी 1 · 5 → 5 त्यागें. हाथपर हाथ बढ़ाने के लिये संख्या कार्ड फेंको. बदलने से एक राजा को ढूँढ़ने का मौका मिलता है जो रानी को जगा सकता है.",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "खिलाड़ी 2 · 2 → 2 त्यागें. दूसरे खिलाड़ी ने एक नए कार्ड के लिए भी एक अविस्मरणीय संख्या का व्यापार किया है ।",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "खिलाड़ी 1 · अजगर → अजगर त्यागें. हाथ में अजगर रानी का सबसे अच्छा अंगरक्षक है।"
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "खिलाड़ी 1 · अजगर → अजगर त्यागें. हाथ में अजगर रानी का सबसे अच्छा अंगरक्षक है।",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "अंतिम रानी बिन्दुओं को इकट्ठा करने के लिए कार्ड खेलें. खिलाड़ी 2 बिन्दुओं पर पहुँच जाएगा. खिलाड़ी 2 खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "card_names": "राजा|शूरवीर|अजगर|नींद की दवा|जादू की छड़ी",
@@ -1726,7 +1731,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "O primeiro jogador a ter quatro rainhas ou 40 pontos de rainhas vence de imediato.",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Jogador 1 · 5 → Descartar 5. Descarregue um cartão de número para ciclo a mão. Desenho de uma substituição dá a chance de encontrar um rei que pode acordar uma rainha.",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Jogador 2 · 2 → Descartar 2. O segundo jogador também troca um número inútil por uma carta nova. Fique de olho em cartas que poderiam proteger as rainhas mais tarde.",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Jogador 1 · Dragão → Descartar Dragão. Um Dragão na mão é o melhor guarda-costas de uma rainha."
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Jogador 1 · Dragão → Descartar Dragão. Um Dragão na mão é o melhor guarda-costas de uma rainha.",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "Jogue a carta para recolher os pontos finais da rainha. O jogador 2 alcançará 35 pontos. O jogador 2 ganhará."
       },
       "client_strings": {
         "card_names": "Rei|Cavaleiro|Dragão|Poção de Sono|Varinha Mágica",
@@ -1789,7 +1795,8 @@
         "The first player to hold four queens or 40 points of queens wins at once.": "率先持有四位女王或 40 分女王的玩家立即获胜。",
         "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "玩家 1 · 5 → 弃掉5. 丢弃一个数字卡来循环手动。 绘制替换的牌可以找到能够唤醒女王的国王 。",
         "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "玩家 2 · 2 → 弃掉2. 第二个玩家还用一个无益的号码交换新牌。 注意牌面, 以后可以保护女王 。",
-        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "玩家 1 · 龙 → 弃掉龙. 手中的龙是女王最好的保镖。"
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "玩家 1 · 龙 → 弃掉龙. 手中的龙是女王最好的保镖。",
+        "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win.": "玩牌以收集最后的 Q 点。 玩家 2 将达到 35 点。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "card_names": "国王|骑士|龙|安眠药水|魔法棒",
@@ -1989,7 +1996,30 @@
         "text": "The first player to hold four queens or 40 points of queens wins at once."
       },
       {
-        "text": "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.",
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        },
+        "text": "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen."
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        },
+        "text": "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later."
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        },
+        "text": "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard."
+      },
+      {
         "move": {
           "card": 0,
           "card2": -1,
@@ -1997,7 +2027,6 @@
         }
       },
       {
-        "text": "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.",
         "move": {
           "card": 0,
           "card2": -1,
@@ -2005,12 +2034,124 @@
         }
       },
       {
-        "text": "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.",
+        "move": {
+          "card": 4,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
         "move": {
           "card": 0,
           "card2": -1,
           "target": -1
         }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "card2": -1,
+          "target": 0
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "card2": -1,
+          "target": 0
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 1,
+          "card2": -1,
+          "target": 0
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "move": {
+          "card": 4,
+          "card2": -1,
+          "target": -1
+        },
+        "text": "Play the card to collect the final queen points. Player 2 will reach 35 points. Player 2 will win."
       }
     ]
   }

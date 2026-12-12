@@ -1772,7 +1772,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "سجل عشر نقاط لكل إجابة صحيحة. يفوز اللاعب الذي حصل على أكبر عدد من النقاط بعد السؤال الأخير.",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "اللاعب 1\nاسم ليوناردو دا فينشي كرسام الموناليزا. هذا يكسب عشر نقاط.",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "اللاعب 2\nأدخل 1947 للسنة حصلت الهند على استقلالها عن بريطانيا. كلا اللاعبين لديهم الآن عشر نقاط.",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "اللاعب 1\nاسم أبراهام لينكولن رئيسا للولايات المتحدة خلال الحرب الأهلية. أول لاعب يقود عشرين إلى عشرة."
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "اللاعب 1\nاسم أبراهام لينكولن رئيسا للولايات المتحدة خلال الحرب الأهلية. أول لاعب يقود عشرين إلى عشرة.",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "اللاعب 2\nستتحدد النتيجة بحسب عدد الإجابات الصحيحة عن الأسئلة الستة عشر. ستكون النقاط النهائية 50 / 70 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "draw": "تنتهي المسابقة بالتعادل.",
@@ -1808,7 +1809,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "Punkte zehn Punkte pro richtige Antwort. Der Spieler mit den meisten Punkten nach der letzten Frage gewinnt.",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Spieler 1\nName Leonardo da Vinci als Maler der Mona Lisa. Dies verdient zehn Punkte.",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Spieler 2\nEnter 1947 für das Jahr Indien erlangte Unabhängigkeit von Großbritannien. Beide Spieler haben jetzt zehn Punkte.",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Spieler 1\nNennen Sie Abraham Lincoln als US-Präsident während des Bürgerkriegs. Der erste Spieler führt zwanzig bis zehn."
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Spieler 1\nNennen Sie Abraham Lincoln als US-Präsident während des Bürgerkriegs. Der erste Spieler führt zwanzig bis zehn.",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "Spieler 2\nFür das Ergebnis zählt die Zahl der richtigen Antworten auf sechzehn Fragen. Die Endstände werden in Sitzreihenfolge 50 / 70 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "draw": "Das Quiz endet unentschieden.",
@@ -1844,7 +1846,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "Anote diez puntos por respuesta correcta. El jugador con más puntos después de que la última pregunta gane.",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Jugador 1\nNombra a Leonardo da Vinci como el pintor de la Mona Lisa. Esto gana diez puntos.",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Jugador 2\nEntra en 1947 para el año en que India obtuvo la independencia de Gran Bretaña. Ambos jugadores ahora tienen diez puntos.",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Jugador 1\nNombra a Abraham Lincoln como el presidente de los EE.UU. durante la Guerra Civil. El primer jugador lleva de veinte a diez."
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Jugador 1\nNombra a Abraham Lincoln como el presidente de los EE.UU. durante la Guerra Civil. El primer jugador lleva de veinte a diez.",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "Jugador 2\nEl resultado dependerá de el número de aciertos en las dieciséis preguntas. Las puntuaciones finales serán 50 / 70, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "draw": "El concurso termina en empate.",
@@ -1880,7 +1883,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "Noter dix points par réponse correcte. Le joueur ayant le plus de points après la dernière question gagne.",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Joueur 1\nNommer Leonardo da Vinci comme peintre de la Joconde. Cela gagne dix points.",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Joueur 2\nEntré en 1947 pour l'année l'Inde a obtenu l'indépendance de la Grande-Bretagne. Les deux joueurs ont maintenant dix points.",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Joueur 1\nNommer Abraham Lincoln comme président des États-Unis pendant la guerre civile. Le premier joueur mène vingt à dix."
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Joueur 1\nNommer Abraham Lincoln comme président des États-Unis pendant la guerre civile. Le premier joueur mène vingt à dix.",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "Joueur 2\nLe résultat dépendra de la quantité de bonnes réponses aux seize questions. Les scores finaux seront de 50 / 70, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "draw": "Le quiz se termine à égalité.",
@@ -1916,7 +1920,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "सही जवाब के लिए 10 अंक प्राप्त करें। अंतिम प्रश्न के बाद सबसे अधिक अंक वाले खिलाड़ी जीतते हैं।",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "खिलाड़ी 1\nLeonardo da Vinci को मोना लिसा के चित्रकार के रूप में जाना जाता है। इससे दस अंक मिलते हैं।",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "खिलाड़ी 2\n1947 में भारत ने ब्रिटेन से स्वतंत्रता हासिल की। अब दोनों खिलाड़ियों के पास 10 अंक हैं।",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "खिलाड़ी 1\nइब्राहीम लिंकोलन ने नागरिक युद्ध के दौरान अमेरिकी राष्ट्रपति के रूप में नाम दिया। पहला खिलाड़ी बीस से दस तक चलता है।"
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "खिलाड़ी 1\nइब्राहीम लिंकोलन ने नागरिक युद्ध के दौरान अमेरिकी राष्ट्रपति के रूप में नाम दिया। पहला खिलाड़ी बीस से दस तक चलता है।",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "खिलाड़ी 2\nनतीजा सोलह सवालों के सही जवाबों की संख्या से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 50 / 70 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "draw": "क्विज़ बराबरी पर खत्म हुआ।",
@@ -1952,7 +1957,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "Pontuação de dez pontos por resposta correta. O jogador com mais pontos após a última pergunta ganha.",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Jogador 1\nNomea Leonardo da Vinci como o pintor da Mona Lisa. Isso ganha dez pontos.",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Jogador 2\nEntrar 1947 para o ano da Índia ganhou independência da Grã-Bretanha. Ambos os jogadores agora têm dez pontos.",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Jogador 1\nNomear Abraham Lincoln como o presidente dos EUA durante a Guerra Civil. O primeiro jogador leva vinte a dez."
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Jogador 1\nNomear Abraham Lincoln como o presidente dos EUA durante a Guerra Civil. O primeiro jogador leva vinte a dez.",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "Jogador 2\nO resultado dependerá de a quantidade de acertos nas dezesseis perguntas. Os placares finais serão 50 / 70, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "draw": "O quiz termina empatado.",
@@ -1988,7 +1994,8 @@
         "Score ten points per correct answer. The player with the most points after the last question wins.": "答案正确,得分十分。在最后一个问题后, 得分最多的玩家获胜 。",
         "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "玩家 1\n将莱昂纳多·达芬奇 命名为蒙娜丽莎的画家赚了十分",
         "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "玩家 2\n1947年印度从英国获得独立两个球员现在都有十分",
-        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "玩家 1\n将亚伯拉罕·林肯命名为内战期间美国总统。第一个玩家领先20比10"
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "玩家 1\n将亚伯拉罕·林肯命名为内战期间美国总统。第一个玩家领先20比10",
+        "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win.": "玩家 2\n胜负将取决于十六道题中答对的题数。 按座位顺序，最终得分将为50 / 70。 玩家2将获胜。"
       },
       "client_strings": {
         "draw": "问答以平局结束。",
@@ -2018,8 +2025,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Score ten points per correct answer. The player with the most points after the last question wins.",
-        "move": null
+        "text": "Score ten points per correct answer. The player with the most points after the last question wins."
       },
       {
         "text": "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.",
@@ -2038,6 +2044,72 @@
         "move": {
           "answer": "Abraham Lincoln"
         }
+      },
+      {
+        "move": {
+          "answer": "Egyptians"
+        }
+      },
+      {
+        "move": {
+          "answer": "Ferdinand Magellan"
+        }
+      },
+      {
+        "move": {
+          "answer": "Greece"
+        }
+      },
+      {
+        "move": {
+          "answer": "Delaware"
+        }
+      },
+      {
+        "move": {
+          "answer": "England"
+        }
+      },
+      {
+        "move": {
+          "answer": "1903"
+        }
+      },
+      {
+        "move": {
+          "answer": "Roman Empire"
+        }
+      },
+      {
+        "move": {
+          "answer": "Turkey"
+        }
+      },
+      {
+        "move": {
+          "answer": "Joseph Stalin"
+        }
+      },
+      {
+        "move": {
+          "answer": "1666"
+        }
+      },
+      {
+        "move": {
+          "answer": "France"
+        }
+      },
+      {
+        "move": {
+          "answer": "Greece"
+        }
+      },
+      {
+        "move": {
+          "answer": "Scandinavia"
+        },
+        "text": "Player 2\nThe result will depend on the number of correct answers across all sixteen questions. The final scores will be 50 / 70 in seat order. Player 2 will win."
       }
     ]
   }

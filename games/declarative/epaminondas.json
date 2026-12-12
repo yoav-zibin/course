@@ -10363,7 +10363,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "Ganas cuando, al comienzo de tu turno, tienes más piedras en la fila inicial de tu oponente que él en la tuya — así que una piedra que cruza debe sobrevivir a la respuesta de tu oponente, o ser igualada.",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "Jugador 1 · Seleccionar pieza en e2 → Mover a c4. Mueve un par de piedras juntas. Una falange puede viajar más allá de una sola piedra y puede dominar una línea opuesta más corta.",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "Jugador 2 · Seleccionar pieza en e11 → Mover a c9. Avance otra línea hacia la fila de casa opuesta. Mantenga a sus miembros juntos para preservar su fuerza.",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Jugador 1 · Seleccionar pieza en d3 → Mover a d6. Solo las falanges capturan: la cabeza de tu falange puede caer sobre una piedra enemiga cuando la línea enemiga detrás de ella, contada desde la piedra golpeada, es más corta que tu grupo en movimiento — entonces todas esas piedras enemigas se retiran."
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Jugador 1 · Seleccionar pieza en d3 → Mover a d6. Solo las falanges capturan: la cabeza de tu falange puede caer sobre una piedra enemiga cuando la línea enemiga detrás de ella, contada desde la piedra golpeada, es más corta que tu grupo en movimiento — entonces todas esas piedras enemigas se retiran.",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "Avance la falange de tres piedras. La respuesta dejará el jugador 1 con la mayor presencia en la fila de casa enemigo. Jugador 1 ganará."
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10419,7 +10420,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "Vous gagnez lorsque, au début de votre tour, vous avez plus de pierres sur la rangée de départ de votre adversaire qu'il n'en a sur la vôtre — une pierre qui traverse doit donc survivre à la réplique de votre adversaire, ou être égalée.",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "Joueur 1 · Choisir la pièce en e2 → Déplacer en c4. Déplacez une paire de pierres ensemble. Un phalanx peut voyager plus loin qu'une seule pierre et peut surpasser une ligne plus courte opposée.",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "Joueur 2 · Choisir la pièce en e11 → Déplacer en c9. Faites avancer une autre ligne vers la rangée opposée. Gardez ses membres ensemble pour préserver leur force.",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Joueur 1 · Choisir la pièce en d3 → Déplacer en d6. Seules les phalanges capturent : la tête de votre phalange peut atterrir sur une pierre ennemie lorsque la ligne ennemie derrière elle, comptée depuis la pierre frappée, est plus courte que votre groupe en mouvement — toutes ces pierres ennemies sont alors retirées."
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Joueur 1 · Choisir la pièce en d3 → Déplacer en d6. Seules les phalanges capturent : la tête de votre phalange peut atterrir sur une pierre ennemie lorsque la ligne ennemie derrière elle, comptée depuis la pierre frappée, est plus courte que votre groupe en mouvement — toutes ces pierres ennemies sont alors retirées.",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "Avancez la phalange à trois pierres. La réponse laissera le joueur 1 avec la plus grande présence sur la rangée de la maison ennemie. Le joueur 1 gagnera."
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10475,7 +10477,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "Sie gewinnen, wenn Sie zu Beginn Ihres Zuges mehr Steine auf der Grundreihe Ihres Gegners haben als er auf Ihrer — ein Stein, der hinübergelangt, muss also die Antwort Ihres Gegners überstehen oder ausgeglichen werden.",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "Spieler 1 · Figur auf e2 auswählen → Nach c4 ziehen. Bewegen Sie ein Paar Steine zusammen. Eine Phalanx kann weiter als ein einzelner Stein reisen und kann eine kürzere gegnerische Linie überwältigen.",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "Spieler 2 · Figur auf e11 auswählen → Nach c9 ziehen. Weiter in Richtung der gegenüberliegenden Hauptreihe. Halten Sie ihre Mitglieder zusammen, um ihre Stärke zu erhalten.",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Spieler 1 · Figur auf d3 auswählen → Nach d6 ziehen. Nur Phalangen schlagen: Der Kopf Ihrer Phalanx darf auf einem feindlichen Stein landen, wenn die feindliche Linie dahinter, gezählt vom getroffenen Stein, kürzer ist als Ihre bewegte Gruppe — dann werden alle diese feindlichen Steine entfernt."
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Spieler 1 · Figur auf d3 auswählen → Nach d6 ziehen. Nur Phalangen schlagen: Der Kopf Ihrer Phalanx darf auf einem feindlichen Stein landen, wenn die feindliche Linie dahinter, gezählt vom getroffenen Stein, kürzer ist als Ihre bewegte Gruppe — dann werden alle diese feindlichen Steine entfernt.",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "Vorrücken der drei-Stein-Phalanx. Die Antwort wird Spieler 1 mit der größeren Präsenz auf der feindlichen Heimat-Reihe verlassen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10531,7 +10534,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "Vence quando, no início do seu turno, tiver mais pedras na fileira inicial do seu oponente do que ele na sua — por isso uma pedra que atravessa tem de sobreviver à resposta do oponente, ou ser igualada.",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "Jogador 1 · Selecionar peça em e2 → Mover para c4. Mova um par de pedras juntas. Uma falange pode viajar mais longe do que uma única pedra e pode sobrepor uma linha oposta mais curta.",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "Jogador 2 · Selecionar peça em e11 → Mover para c9. Avance outra linha para a fila oposta. Mantenha seus membros juntos para preservar sua força.",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Jogador 1 · Selecionar peça em d3 → Mover para d6. Só as falanges capturam: a cabeça da sua falange pode pousar sobre uma pedra inimiga quando a linha inimiga atrás dela, contada a partir da pedra atingida, é mais curta do que o seu grupo em movimento — então todas essas pedras inimigas são removidas."
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "Jogador 1 · Selecionar peça em d3 → Mover para d6. Só as falanges capturam: a cabeça da sua falange pode pousar sobre uma pedra inimiga quando a linha inimiga atrás dela, contada a partir da pedra atingida, é mais curta do que o seu grupo em movimento — então todas essas pedras inimigas são removidas.",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "Avance a falange de três pedras. A resposta vai deixar o Jogador 1 com a maior presença na fila de casa inimigo. O Jogador 1 vai ganhar."
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10587,7 +10591,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "当轮到你行动时，你在对方底线上的棋子比对方在你底线上的棋子多，你就获胜——因此越过底线的棋子必须挺过对方的一步回应，或者被对方追平。",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "玩家 1 · 选择 e2 上的棋子 → 移到 c4. 将一块石头放在一块。一块石块可以比一块石头更远,并可以压倒一条较短的对立线。",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "玩家 2 · 选择 e11 上的棋子 → 移到 c9. 向对面的原排前进另一条线 保持会员们的团结以保持他们的实力",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "玩家 1 · 选择 d3 上的棋子 → 移到 d6. 只有方阵能吃子：当你方阵的头部落在某枚敌子之上，且从被击中的棋子起向后数的敌方棋列短于你的移动组时，那些敌子全部被移除。"
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "玩家 1 · 选择 d3 上的棋子 → 移到 d6. 只有方阵能吃子：当你方阵的头部落在某枚敌子之上，且从被击中的棋子起向后数的敌方棋列短于你的移动组时，那些敌子全部被移除。",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "推进三石法兰。 回答会让玩家 1 在敌人主行有更大的存在。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10643,7 +10648,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "आप तब जीतते हैं जब अपनी बारी की शुरुआत में आपके प्रतिद्वंद्वी की घरेलू पंक्ति पर आपके पत्थर उसके आपकी पंक्ति पर पत्थरों से अधिक हों — इसलिए पार गए पत्थर को प्रतिद्वंद्वी के जवाब से बचना होगा, या बराबरी होनी होगी।",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "खिलाड़ी 1 · e2 की गोटी चुनें → c4 पर चलें. एक गड़क एक पत्थर से ज़्यादा आगे यात्रा कर सकता है और शायद छोटी - सी दीवार पर चढ़ सकता है ।",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "खिलाड़ी 2 · e11 की गोटी चुनें → c9 पर चलें. अपने सदस्यों को एक साथ मिलकर उनकी ताकत बरकरार रखने के लिए एक और लाइन में आगे बढ़ते रहिए ।",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "खिलाड़ी 1 · d3 की गोटी चुनें → d6 पर चलें. केवल फ़ैलैंक्स ही पकड़ते हैं: आपके फ़ैलैंक्स का सिरा किसी दुश्मन पत्थर पर तब उतर सकता है जब उसके पीछे की दुश्मन पंक्ति, मारे गए पत्थर से गिनती करने पर, आपके चल रहे समूह से छोटी हो — तब वे सभी दुश्मन पत्थर हटा दिए जाते हैं।"
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "खिलाड़ी 1 · d3 की गोटी चुनें → d6 पर चलें. केवल फ़ैलैंक्स ही पकड़ते हैं: आपके फ़ैलैंक्स का सिरा किसी दुश्मन पत्थर पर तब उतर सकता है जब उसके पीछे की दुश्मन पंक्ति, मारे गए पत्थर से गिनती करने पर, आपके चल रहे समूह से छोटी हो — तब वे सभी दुश्मन पत्थर हटा दिए जाते हैं।",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "तीन पत्थरों की बारी. उत्तर खिलाड़ी 1 को शत्रुओं के घर पंक्ति में बड़ी उपस्थिति के साथ छोड़ देगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10699,7 +10705,8 @@
         "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched.": "تفوز عندما تملك في بداية دورك حجارة على الصف الرئيسي لخصمك أكثر مما يملك على صفك — لذا يجب أن ينجو الحجر العابر من رد خصمك، أو أن تتم معادلته.",
         "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.": "اللاعب 1 · حدد القطعة على e2 → انتقل إلى c4. تحرك زوج من الحجارة معا. يمكن أن يسافر الكتائب أبعد من حجر واحد وقد يغلب على خط معارضة أقصر.",
         "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.": "اللاعب 2 · حدد القطعة على e11 → انتقل إلى c9. تقدم خط آخر نحو الصف المعاكس. الحفاظ على أعضائها معا للحفاظ على قوتهم.",
-        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "اللاعب 1 · حدد القطعة على d3 → انتقل إلى d6. الكتيبة وحدها تلتهم: يمكن لرأس كتيبتك أن يهبط على حجر للعدو عندما يكون صف العدو خلفه، محسوباً من الحجر المصاب، أقصر من مجموعتك المتحركة — وعندها تُزال كل تلك الحجارة."
+        "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.": "اللاعب 1 · حدد القطعة على d3 → انتقل إلى d6. الكتيبة وحدها تلتهم: يمكن لرأس كتيبتك أن يهبط على حجر للعدو عندما يكون صف العدو خلفه، محسوباً من الحجر المصاب، أقصر من مجموعتك المتحركة — وعندها تُزال كل تلك الحجارة.",
+        "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win.": "تقدم الكتائب ثلاثة حجر. الرد سوف يترك لاعب 1 مع وجود أكبر على صف الوطن العدو. لاعب 1 سيفوز."
       },
       "client_strings": {
         "server_a_move_onto_the_far_home_row_may_not_mirror_the_board": "a move onto the far home row may not mirror the board",
@@ -10912,28 +10919,204 @@
         "text": "You win when, at the start of your turn, you have more stones on your opponent's home row than they have on yours — so a crossing stone must survive your opponent's reply, or be matched."
       },
       {
-        "text": "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line.",
         "move": {
           "from": 18,
           "to": 44,
           "count": 2
-        }
+        },
+        "text": "Player 1 · Select piece on e2 → Move to c4. Move a pair of stones together. A phalanx can travel farther than a single stone and may overpower a shorter opposing line."
       },
       {
-        "text": "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength.",
         "move": {
           "from": 144,
           "to": 114,
           "count": 2
-        }
+        },
+        "text": "Player 2 · Select piece on e11 → Move to c9. Advance another line toward the opposite home row. Keep its members together to preserve their strength."
       },
       {
-        "text": "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed.",
         "move": {
           "from": 31,
           "to": 73,
           "count": 3
+        },
+        "text": "Player 1 · Select piece on d3 → Move to d6. Only phalanxes capture: the head of your phalanx may land on an enemy stone when the enemy line behind it, counted from the stone hit, is shorter than your moving group — then all of those enemy stones are removed."
+      },
+      {
+        "move": {
+          "from": 129,
+          "to": 90,
+          "count": 3
         }
+      },
+      {
+        "move": {
+          "from": 73,
+          "to": 115,
+          "count": 3
+        }
+      },
+      {
+        "move": {
+          "from": 145,
+          "to": 115,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 101,
+          "to": 115,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 141,
+          "to": 115,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 52,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 90,
+          "to": 51,
+          "count": 3
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 51,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 51,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 51,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 130,
+          "to": 91,
+          "count": 3
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 64,
+          "count": 3
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 52,
+          "count": 3
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 52,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 52,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 65,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 146,
+          "to": 116,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 64,
+          "to": 116,
+          "count": 5
+        }
+      },
+      {
+        "move": {
+          "from": 115,
+          "to": 116,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 103,
+          "to": 116,
+          "count": 4
+        }
+      },
+      {
+        "move": {
+          "from": 151,
+          "to": 123,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 116,
+          "to": 155,
+          "count": 4
+        }
+      },
+      {
+        "move": {
+          "from": 157,
+          "to": 155,
+          "count": 2
+        }
+      },
+      {
+        "move": {
+          "from": 142,
+          "to": 155,
+          "count": 3
+        }
+      },
+      {
+        "move": {
+          "from": 137,
+          "to": 92,
+          "count": 3
+        },
+        "text": "Advance the three-stone phalanx. The reply will leave Player 1 with the greater presence on the enemy home row. Player 1 will win."
       }
     ]
   }

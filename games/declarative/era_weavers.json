@@ -102,7 +102,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "Gana el mayor marcador con nueve sucesos o tras 14 turnos.",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Jugador 1 · Suceso añadido · +2 ✦ 36. Inventa un suceso para el año indicado y elige su posición en la cronología.",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Jugador 2 · Suceso añadido · +2 ✦ 27. Una inserción correcta vale dos y añade el suceso.",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Jugador 1 · Suceso añadido · +2 ✦ 28. Compara los totales tras la jugada para ver si valió la pena."
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Jugador 1 · Suceso añadido · +2 ✦ 28. Compara los totales tras la jugada para ver si valió la pena.",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. Gana el mayor marcador con nueve sucesos o tras 14 turnos. Esta jugada dará la victoria a P1. Marcador final: 6 – 4."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -135,7 +136,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "Le meilleur score l’emporte à neuf événements ou après 14 tours.",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Joueur 1 · Événement ajouté · +2 ✦ 36. Inventez un événement pour l’année tirée et choisissez sa place dans la chronologie commune.",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Joueur 2 · Événement ajouté · +2 ✦ 27. Une insertion correcte vaut deux points et ajoute l’événement.",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Joueur 1 · Événement ajouté · +2 ✦ 28. Comparez les totaux après ce coup pour en mesurer le résultat."
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Joueur 1 · Événement ajouté · +2 ✦ 28. Comparez les totaux après ce coup pour en mesurer le résultat.",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. Le meilleur score l’emporte à neuf événements ou après 14 tours. Ce coup donnera la victoire à P1. Score final : 6 – 4."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -168,7 +170,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "Höchstwert bei neun Ereignissen oder nach 14 Zügen gewinnt.",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Spieler 1 · Ereignis eingefügt · +2 ✦ 36. Erfinde ein Ereignis für das gezogene Jahr und wähle seinen Platz im gemeinsamen Zeitstrahl.",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Spieler 2 · Ereignis eingefügt · +2 ✦ 27. Ein richtig eingesetztes Ereignis bringt zwei Punkte.",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Spieler 1 · Ereignis eingefügt · +2 ✦ 28. Vergleiche die Punktestände nach diesem Zug, um seinen Ertrag zu sehen."
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Spieler 1 · Ereignis eingefügt · +2 ✦ 28. Vergleiche die Punktestände nach diesem Zug, um seinen Ertrag zu sehen.",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. Höchstwert bei neun Ereignissen oder nach 14 Zügen gewinnt. Mit diesem Zug gewinnt P1. Endstand: 6 – 4."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -201,7 +204,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "Maior pontuação com nove eventos ou após 14 turnos vence.",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Jogador 1 · Acontecimento adicionado · +2 ✦ 36. Invente um acontecimento para o ano sorteado e escolha a sua posição na cronologia.",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Jogador 2 · Acontecimento adicionado · +2 ✦ 27. Uma inserção correta vale dois pontos e adiciona o evento.",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Jogador 1 · Acontecimento adicionado · +2 ✦ 28. Compare os totais depois da jogada para ver o resultado."
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Jogador 1 · Acontecimento adicionado · +2 ✦ 28. Compare os totais depois da jogada para ver o resultado.",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. Maior pontuação com nove eventos ou após 14 turnos vence. Esta jogada dará a vitória a P1. Placar final: 6 – 4."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -234,7 +238,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "年表有九个事件或14回合后最高分获胜。",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "玩家 1 · 已加入年表 · +2分 ✦ 36. 为抽到的年份编一个事件，选择其在共同年表中的位置。",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "玩家 2 · 已加入年表 · +2分 ✦ 27. 插对得两分，并把事件加入年表。",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "玩家 1 · 已加入年表 · +2分 ✦ 28. 比较这一步之后的分数，看看这次选择有没有回报。"
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "玩家 1 · 已加入年表 · +2分 ✦ 28. 比较这一步之后的分数，看看这次选择有没有回报。",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. 年表有九个事件或14回合后最高分获胜。 这一步将让 P1 获胜。 最终比分为 6 – 4。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -267,7 +272,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "नौ घटनाओं या 14 चालों के बाद अधिक अंक वाला जीतता है।",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "खिलाड़ी 1 · समयरेखा में जुड़ी · +2 ✦ 36. दिए गए वर्ष के लिए घटना गढ़ें और साझा समयरेखा में उसकी जगह चुनें।",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "खिलाड़ी 2 · समयरेखा में जुड़ी · +2 ✦ 27. सही जगह पर दो अंक मिलते हैं और घटना जुड़ती है।",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "खिलाड़ी 1 · समयरेखा में जुड़ी · +2 ✦ 28. देखें कि इस चाल के बाद अंकों में कितना बदलाव आया।"
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "खिलाड़ी 1 · समयरेखा में जुड़ी · +2 ✦ 28. देखें कि इस चाल के बाद अंकों में कितना बदलाव आया।",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. नौ घटनाओं या 14 चालों के बाद अधिक अंक वाला जीतता है। इस चाल से P1 जीतेंगे। अंतिम स्कोर 6 – 4 होगा।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -300,7 +306,8 @@
         "Highest score when the timeline holds nine events or after 14 turns wins.": "يفوز الأعلى عند تسعة أحداث أو بعد 14 دورًا.",
         "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "اللاعب 1 · أضيف الحدث إلى الخط الزمني · +2 ✦ 36. ابتكر حدثًا للسنة المسحوبة واختر مكانه في التسلسل المشترك.",
         "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "اللاعب 2 · أضيف الحدث إلى الخط الزمني · +2 ✦ 27. يمنح الإدراج الصحيح نقطتين ويضيف الحدث.",
-        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "اللاعب 1 · أضيف الحدث إلى الخط الزمني · +2 ✦ 28. قارن المجموعين بعد هذه اللعبة لترى ما حققته."
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "اللاعب 1 · أضيف الحدث إلى الخط الزمني · +2 ✦ 28. قارن المجموعين بعد هذه اللعبة لترى ما حققته.",
+        "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4.": "✦ 30. يفوز الأعلى عند تسعة أحداث أو بعد 14 دورًا. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 6 – 4."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1651,25 +1658,92 @@
         "text": "Highest score when the timeline holds nine events or after 14 turns wins."
       },
       {
-        "text": "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.",
         "move": {
           "index": 1,
           "entry": "✦ 36"
-        }
+        },
+        "text": "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology."
       },
       {
-        "text": "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.",
         "move": {
           "index": 1,
           "entry": "✦ 27"
-        }
+        },
+        "text": "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline."
       },
       {
-        "text": "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.",
         "move": {
           "index": 2,
           "entry": "✦ 28"
+        },
+        "text": "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off."
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "✦ 29"
         }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "✦ 29"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✦ 29"
+        }
+      },
+      {
+        "move": {
+          "index": 1,
+          "entry": "✦ 29"
+        }
+      },
+      {
+        "move": {
+          "index": 3,
+          "entry": "✦ 29"
+        }
+      },
+      {
+        "move": {
+          "index": 1,
+          "entry": "✦ 26"
+        }
+      },
+      {
+        "move": {
+          "index": 1,
+          "entry": "✦ 30"
+        }
+      },
+      {
+        "move": {
+          "index": 0,
+          "entry": "✦ 30"
+        }
+      },
+      {
+        "move": {
+          "index": 2,
+          "entry": "✦ 30"
+        }
+      },
+      {
+        "move": {
+          "index": 4,
+          "entry": "✦ 30"
+        }
+      },
+      {
+        "move": {
+          "index": 3,
+          "entry": "✦ 30"
+        },
+        "text": "✦ 30. Highest score when the timeline holds nine events or after 14 turns wins. This move will give P1 the win. Final score: 6 – 4."
       }
     ]
   }

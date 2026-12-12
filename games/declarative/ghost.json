@@ -1236,7 +1236,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Añadir letras sin terminar una palabra de cuatro o más letras. Mantenga una continuación real en mente en caso de que alguien se enfrenta.",
         "Start with G. A single letter leaves many possible words open.": "Empieza con G. Una sola letra deja muchas palabras posibles abiertas.",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "Añadir H para hacer GH. Esto todavía comienza palabras reales, por lo que un desafío ahora necesitaría una buena razón.",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Añadir A para hacer GHA. Una posible continuación es GHAST; completarlo usted mismo más tarde perdería la ronda."
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Añadir A para hacer GHA. Una posible continuación es GHAST; completarlo usted mismo más tarde perdería la ronda.",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. Con las cinco quedas eliminado; gana el último jugador que queda. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Fantasma",
@@ -1293,7 +1294,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Ajoutez des lettres sans terminer un mot de quatre lettres ou plus. Gardez une vraie continuation à l'esprit au cas où quelqu'un défie.",
         "Start with G. A single letter leaves many possible words open.": "Commencez par G. Une seule lettre laisse beaucoup de mots possibles ouverts.",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "Ajouter H pour faire GH. Cela commence toujours des mots réels, donc un défi maintenant aurait besoin d'une bonne raison.",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Ajouter A pour faire GHA. Une possible continuation est GHAST; le compléter vous-même plus tard perdrait le tour."
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Ajouter A pour faire GHA. Une possible continuation est GHAST; le compléter vous-même plus tard perdrait le tour.",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. Avec les cinq, vous êtes éliminé ; le dernier joueur restant gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Fantôme",
@@ -1350,7 +1352,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Fügen Sie Buchstaben hinzu, ohne ein Wort von vier oder mehr Buchstaben zu beenden. Halten Sie eine echte Fortsetzung im Kopf, falls jemand Herausforderungen.",
         "Start with G. A single letter leaves many possible words open.": "Beginnen Sie mit G. Ein einziger Buchstabe lässt viele mögliche Wörter offen.",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "H hinzufügen, um GH zu machen. Dies beginnt immer noch echte Worte, so dass eine Herausforderung jetzt einen guten Grund brauchen würde.",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Fügen Sie A, um GHA. Eine mögliche Fortsetzung ist GHAST; Abschluss es selbst später würde die Runde verlieren."
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Fügen Sie A, um GHA. Eine mögliche Fortsetzung ist GHAST; Abschluss es selbst später würde die Runde verlieren.",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. Mit allen fünf scheidest du aus; der letzte verbliebene Spieler gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Gespenst",
@@ -1407,7 +1410,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Adicione cartas sem terminar uma palavra de quatro ou mais cartas. Tenha em mente uma continuação real no caso de alguém desafiar.",
         "Start with G. A single letter leaves many possible words open.": "Comece com G. Uma única carta deixa muitas palavras possíveis abertas.",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "Adicione H para fazer GH. Isso ainda começa palavras reais, então um desafio agora precisaria de uma boa razão.",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Adicione A para fazer GHA. Uma possível continuação é GHAST; completá-lo você mesmo mais tarde perderia a rodada."
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Adicione A para fazer GHA. Uma possível continuação é GHAST; completá-lo você mesmo mais tarde perderia a rodada.",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. Com as cinco você está eliminado; o último jogador restante vence. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Fantasma",
@@ -1464,7 +1468,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "添加字母, 但不完成四个或四个以上字母的字句。 注意在遇到有人挑战时要保持真实的连续性 。",
         "Start with G. A single letter leaves many possible words open.": "以 G开头。 单封信留下许多可能的字词。",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "添加 H 来制造 GH 。 这仍然开始 真实的文字, 所以现在的挑战需要一个很好的理由。",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "增加A,使GHA成为GHA。 可能的一个延续是GHAST; 完成后自己会失去这一回合。"
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "增加A,使GHA成为GHA。 可能的一个延续是GHAST; 完成后自己会失去这一回合。",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. 五个字母集齐即出局；最后留下的玩家获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "幽灵拼词",
@@ -1521,7 +1526,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "खतों को चार या उससे ज़्यादा अक्षरों के शब्दों में लिख दीजिए ।",
         "Start with G. A single letter leaves many possible words open.": "जी. एक अक्षर के साथ प्रारंभ करें",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "जीएच को यह अभी भी सच कह देने के लिए, तो अब एक चुनौती की एक अच्छी वजह होनी चाहिए ।",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "जीबी बनाने के लिए एक जोड़े. एक संभावित परिपथ है; खुद को पूरा करना आगे चलकर गोल खो देगा."
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "जीबी बनाने के लिए एक जोड़े. एक संभावित परिपथ है; खुद को पूरा करना आगे चलकर गोल खो देगा.",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. पाँचों मिलने पर आप बाहर; आख़िर में बचा खिलाड़ी जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "घोस्ट",
@@ -1578,7 +1584,8 @@
         "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "أضف حروفًا دون إنهاء كلمة من أربعة أحرف أو أكثر. ضع في اعتبارك استمرارًا حقيقيًا في حالة تحدي شخص ما.",
         "Start with G. A single letter leaves many possible words open.": "حرف واحد يترك العديد من الكلمات الممكنة مفتوحة.",
         "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "إضافة H لجعل GH. هذا لا يزال يبدأ كلمات حقيقية ، لذلك فإن التحدي الآن يحتاج إلى سبب وجيه.",
-        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "إضافة A لجعل GHA. استمرار محتمل هو GHAST ؛ الانتهاء من ذلك بنفسك في وقت لاحق سوف تفقد الجولة."
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "إضافة A لجعل GHA. استمرار محتمل هو GHAST ؛ الانتهاء من ذلك بنفسك في وقت لاحق سوف تفقد الجولة.",
+        "G. With all five you are out; the last player left wins. This move will give P1 the win.": "G. بالأحرف الخمسة تخرج؛ ويفوز آخر لاعب يبقى. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "الشبح",
@@ -1718,22 +1725,248 @@
         "text": "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges."
       },
       {
-        "text": "Start with G. A single letter leaves many possible words open.",
+        "move": {
+          "letter": "g"
+        },
+        "text": "Start with G. A single letter leaves many possible words open."
+      },
+      {
+        "move": {
+          "letter": "h"
+        },
+        "text": "Add H to make GH. This still begins real words, so a challenge now would need a good reason."
+      },
+      {
+        "move": {
+          "letter": "a"
+        },
+        "text": "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round."
+      },
+      {
+        "move": {
+          "letter": "s"
+        }
+      },
+      {
+        "move": {
+          "letter": "t"
+        }
+      },
+      {
+        "move": {
+          "letter": "l"
+        }
+      },
+      {
+        "move": {
+          "letter": "i"
+        }
+      },
+      {
+        "move": {
+          "letter": "e"
+        }
+      },
+      {
+        "move": {
+          "letter": "s"
+        }
+      },
+      {
+        "move": {
+          "letter": "t"
+        }
+      },
+      {
+        "move": {
+          "letter": "r"
+        }
+      },
+      {
+        "move": {
+          "letter": "o"
+        }
+      },
+      {
         "move": {
           "letter": "g"
         }
       },
       {
-        "text": "Add H to make GH. This still begins real words, so a challenge now would need a good reason.",
+        "move": {
+          "letter": "u"
+        }
+      },
+      {
+        "move": {
+          "letter": "i"
+        }
+      },
+      {
+        "move": {
+          "letter": "s"
+        }
+      },
+      {
         "move": {
           "letter": "h"
         }
       },
       {
-        "text": "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.",
         "move": {
           "letter": "a"
         }
+      },
+      {
+        "move": {
+          "letter": "k"
+        }
+      },
+      {
+        "move": {
+          "letter": "i"
+        }
+      },
+      {
+        "move": {
+          "letter": "n"
+        }
+      },
+      {
+        "move": {
+          "letter": "x"
+        }
+      },
+      {
+        "move": {
+          "letter": "e"
+        }
+      },
+      {
+        "move": {
+          "letter": "n"
+        }
+      },
+      {
+        "move": {
+          "letter": "o"
+        }
+      },
+      {
+        "move": {
+          "letter": "p"
+        }
+      },
+      {
+        "move": {
+          "letter": "h"
+        }
+      },
+      {
+        "move": {
+          "letter": "o"
+        }
+      },
+      {
+        "move": {
+          "letter": "b"
+        }
+      },
+      {
+        "move": {
+          "letter": "i"
+        }
+      },
+      {
+        "move": {
+          "letter": "a"
+        }
+      },
+      {
+        "move": {
+          "letter": "h"
+        }
+      },
+      {
+        "move": {
+          "letter": "y"
+        }
+      },
+      {
+        "move": {
+          "letter": "p"
+        }
+      },
+      {
+        "move": {
+          "letter": "h"
+        }
+      },
+      {
+        "move": {
+          "letter": "e"
+        }
+      },
+      {
+        "move": {
+          "letter": "n"
+        }
+      },
+      {
+        "move": {
+          "letter": "e"
+        }
+      },
+      {
+        "move": {
+          "letter": "l"
+        }
+      },
+      {
+        "move": {
+          "letter": "a"
+        }
+      },
+      {
+        "move": {
+          "letter": "b"
+        }
+      },
+      {
+        "move": {
+          "letter": "o"
+        }
+      },
+      {
+        "move": {
+          "letter": "r"
+        }
+      },
+      {
+        "move": {
+          "letter": "a"
+        }
+      },
+      {
+        "move": {
+          "letter": "t"
+        }
+      },
+      {
+        "move": {
+          "letter": "i"
+        }
+      },
+      {
+        "move": {
+          "letter": "n"
+        }
+      },
+      {
+        "move": {
+          "letter": "g"
+        },
+        "text": "G. With all five you are out; the last player left wins. This move will give P1 the win."
       }
     ]
   }

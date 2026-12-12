@@ -28,6 +28,8 @@ def update_fields(game, repair):
         directory = Path(working_dir)
         ui = directory / "ui.js"
         server = directory / "server.js"
+        boards = directory / "boards.json"
+        boards.write_text(json.dumps(spec["boards"], ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
         schema_file = directory / "game-schemas.json"
         ui.write_text(spec["ui_code"].rstrip("\n") + "\n", encoding="utf-8")
         server_source = game["server_code"].rstrip("\n") + "\n"
@@ -37,6 +39,7 @@ def update_fields(game, repair):
         subprocess.run(["patch", "--batch", "--fuzz=0", "-p1", "-i", str(REPAIRS / repair["patch"])],
                        cwd=working_dir, check=True, stdout=subprocess.DEVNULL)
         spec["ui_code"] = ui.read_text(encoding="utf-8")
+        spec["boards"] = json.loads(boards.read_text(encoding="utf-8"))
         patched_server = server.read_text(encoding="utf-8")
         patched_schemas = json.loads(schema_file.read_text(encoding="utf-8"))
     if source := repair.get("ui_source"):
@@ -136,7 +139,7 @@ def record_traces(out):
     (game,) = json.loads((out / "game-catalog.json").read_text())
     body = GameImport.model_construct(
         server_code=game["server_code"], declarative_ui=game["declarative_ui"],
-        allowed_player_counts=game["allowed_player_counts"],
+        allowed_player_counts=game["allowed_player_counts"], all_state_public=game.get("public_rules_state", False),
         unit_tests={name + "_schema": schema for name, schema in game["game_schemas"].items()},
     )
     find_event = {"Azul": azul_event, "Splendor": splendor_event, "Metro": metro_event}.get(game["name"], scene_event)

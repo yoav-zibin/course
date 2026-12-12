@@ -1430,7 +1430,8 @@
         "Empty your hand and survive the challenge to win.": "Juega hasta cuatro cartas boca abajo y anuncia el siguiente valor. Los demás pueden desafiar o pasar. Si era cierto, el desafiante recoge la pila; si no, la recoge quien mintió. Vence al quedarte sin cartas si tu jugada se mantiene. En el límite gana quien tenga menos cartas. Las respuestas empiezan con el jugador siguiente a quien hizo la jugada y siguen en sentido horario.",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "Jugador 1 · A♥ → Jugar 1 como A. El primer jugador tiene un as, así que reclamar uno es veraz. Los oponentes ven la reclamación, no la carta.",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "Jugador 2 · Pasar. El paso deja que la reclamación se mantenga por ahora. Desafiar una reclamación veraz haría que el retador tome la pila.",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "Jugador 3 · Pasar. Juega hasta cuatro cartas boca abajo y anuncia el siguiente valor. Los demás pueden desafiar o pasar. Si era cierto, el desafiante recoge la pila; si no, la recoge quien mintió. Vence al quedarte sin cartas si tu jugada se mantiene. En el límite gana quien tenga menos cartas. Las respuestas empiezan con el jugador siguiente a quien hizo la jugada y siguen en sentido horario."
+        "Player 3 · Pass. If it was false, the claimant takes it.": "Jugador 3 · Pasar. Juega hasta cuatro cartas boca abajo y anuncia el siguiente valor. Los demás pueden desafiar o pasar. Si era cierto, el desafiante recoge la pila; si no, la recoge quien mintió. Vence al quedarte sin cartas si tu jugada se mantiene. En el límite gana quien tenga menos cartas. Las respuestas empiezan con el jugador siguiente a quien hizo la jugada y siguen en sentido horario.",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "Pase la última reclamación. Dejando sin cuestionarlo permitirá que la mano vacía del jugador 3 se quede en pie. El jugador 3 ganará."
       },
       "client_strings": {
         "bluff_win": "Gana {name}",
@@ -1482,7 +1483,8 @@
         "Empty your hand and survive the challenge to win.": "Posez jusqu’à quatre cartes face cachée et annoncez la valeur suivante. Les autres peuvent contester ou passer. Si c’est vrai, le contestataire prend le tas; sinon, le menteur le prend. Videz votre main et survivez à la contestation. À la limite, la plus petite main gagne. Les réponses commencent après la personne qui a fait l’annonce, dans le sens des aiguilles d’une montre.",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "Joueur 1 · A♥ → Jouer 1 comme A. Le premier joueur a en fait un as, donc réclamer un est vrai. Les adversaires voient la revendication, pas la carte.",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "Joueur 2 · Passer. Passer laisse la revendication se tenir pour le moment. Contester une revendication sincère ferait le défieur prendre la pile.",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "Joueur 3 · Passer. Posez jusqu’à quatre cartes face cachée et annoncez la valeur suivante. Les autres peuvent contester ou passer. Si c’est vrai, le contestataire prend le tas; sinon, le menteur le prend. Videz votre main et survivez à la contestation. À la limite, la plus petite main gagne. Les réponses commencent après la personne qui a fait l’annonce, dans le sens des aiguilles d’une montre."
+        "Player 3 · Pass. If it was false, the claimant takes it.": "Joueur 3 · Passer. Posez jusqu’à quatre cartes face cachée et annoncez la valeur suivante. Les autres peuvent contester ou passer. Si c’est vrai, le contestataire prend le tas; sinon, le menteur le prend. Videz votre main et survivez à la contestation. À la limite, la plus petite main gagne. Les réponses commencent après la personne qui a fait l’annonce, dans le sens des aiguilles d’une montre.",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "Passer sur la dernière revendication. Le laisser sans contestation permettra au joueur 3 , la main vide pour se tenir. Le joueur 3 gagnera."
       },
       "client_strings": {
         "bluff_win": "{name} gagne",
@@ -1534,7 +1536,8 @@
         "Empty your hand and survive the challenge to win.": "Lege bis zu vier Karten verdeckt und sage den nächsten Rang an. Alle anderen dürfen anzweifeln oder passen. Stimmt die Ansage, nimmt der Anzweifelnde den Stapel, sonst der Bluffende. Gewinne mit leerer Hand nach der Prüfung. Am Limit gewinnt die kleinste Hand. Die Antworten beginnen im Uhrzeigersinn beim nächsten Sitz nach der Ansage.",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "Spieler 1 · A♥ → 1 als A spielen. Der erste Spieler hat tatsächlich ein Ass, also behauptet man, ist wahr. Die Gegner sehen den Anspruch, nicht die Karte.",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "Spieler 2 · Passen. Wenn der Anspruch vorerst bestanden wird, würde der Herausforderer den Haufen nehmen.",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "Spieler 3 · Passen. Lege bis zu vier Karten verdeckt und sage den nächsten Rang an. Alle anderen dürfen anzweifeln oder passen. Stimmt die Ansage, nimmt der Anzweifelnde den Stapel, sonst der Bluffende. Gewinne mit leerer Hand nach der Prüfung. Am Limit gewinnt die kleinste Hand. Die Antworten beginnen im Uhrzeigersinn beim nächsten Sitz nach der Ansage."
+        "Player 3 · Pass. If it was false, the claimant takes it.": "Spieler 3 · Passen. Lege bis zu vier Karten verdeckt und sage den nächsten Rang an. Alle anderen dürfen anzweifeln oder passen. Stimmt die Ansage, nimmt der Anzweifelnde den Stapel, sonst der Bluffende. Gewinne mit leerer Hand nach der Prüfung. Am Limit gewinnt die kleinste Hand. Die Antworten beginnen im Uhrzeigersinn beim nächsten Sitz nach der Ansage.",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "Geben Sie auf den letzten Anspruch. Verlassen Sie es unangefochten wird Spieler 3 s leere Hand zu stehen. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "bluff_win": "{name} gewinnt",
@@ -1586,7 +1589,8 @@
         "Empty your hand and survive the challenge to win.": "Jogue até quatro cartas fechadas e anuncie o próximo valor. Os demais podem contestar ou passar. Se for verdade, quem contestou pega a pilha; se for mentira, quem blefou pega. Vença sem cartas após a contestação. No limite, vence quem tem menos cartas. As respostas começam com a pessoa seguinte a quem fez a declaração e seguem em sentido horário.",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "Jogador 1 · A♥ → Jogar 1 como A. O primeiro jogador tem um ás, então afirmar um é verdadeiro. Os adversários vêem a reivindicação, não a carta.",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "Jogador 2 · Passar. Passar deixa a reivindicação ficar por agora. Desafiar uma reivindicação verdadeira faria o desafiador pegar a pilha.",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "Jogador 3 · Passar. Jogue até quatro cartas fechadas e anuncie o próximo valor. Os demais podem contestar ou passar. Se for verdade, quem contestou pega a pilha; se for mentira, quem blefou pega. Vença sem cartas após a contestação. No limite, vence quem tem menos cartas. As respostas começam com a pessoa seguinte a quem fez a declaração e seguem em sentido horário."
+        "Player 3 · Pass. If it was false, the claimant takes it.": "Jogador 3 · Passar. Jogue até quatro cartas fechadas e anuncie o próximo valor. Os demais podem contestar ou passar. Se for verdade, quem contestou pega a pilha; se for mentira, quem blefou pega. Vença sem cartas após a contestação. No limite, vence quem tem menos cartas. As respostas começam com a pessoa seguinte a quem fez a declaração e seguem em sentido horário.",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "Passar sobre a última reivindicação. Deixando-o sem contestação vai permitir que o jogador 3 . mão vazia para ficar. O jogador 3 vai ganhar."
       },
       "client_strings": {
         "bluff_win": "{name} vence",
@@ -1638,7 +1642,8 @@
         "Empty your hand and survive the challenge to win.": "每次暗出最多四张牌并声称下一个点数。其他玩家可以质疑或跳过。若声明属实，质疑者拿走牌堆；否则由声明者拿走。出完手牌且通过质疑即获胜。达到步数上限时，剩牌最少者获胜。 从声明者顺时针方向的下一位玩家开始依次回应。",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "玩家 1 · A♥ → 以 A 打出 1 张. 第一个玩家其实有A,所以说一个是真实的。对手看到的是A,而不是卡。",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "玩家 2 · 跳过. 质疑真实的主张会使挑战者承担全部责任。",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "玩家 3 · 跳过. 每次暗出最多四张牌并声称下一个点数。其他玩家可以质疑或跳过。若声明属实，质疑者拿走牌堆；否则由声明者拿走。出完手牌且通过质疑即获胜。达到步数上限时，剩牌最少者获胜。 从声明者顺时针方向的下一位玩家开始依次回应。"
+        "Player 3 · Pass. If it was false, the claimant takes it.": "玩家 3 · 跳过. 每次暗出最多四张牌并声称下一个点数。其他玩家可以质疑或跳过。若声明属实，质疑者拿走牌堆；否则由声明者拿走。出完手牌且通过质疑即获胜。达到步数上限时，剩牌最少者获胜。 从声明者顺时针方向的下一位玩家开始依次回应。",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "传递上一个要求。 离开它而不受到质疑, 将允许玩家 3 的空手站立。 玩家 3 将获胜 。"
       },
       "client_strings": {
         "bluff_win": "{name} 获胜",
@@ -1690,7 +1695,8 @@
         "Empty your hand and survive the challenge to win.": "चार तक पत्ते उल्टे रखें और अगला रैंक बोलें। बाकी खिलाड़ी चुनौती दें या पास करें। दावा सही हो तो चुनौती देने वाला ढेर लेता है, गलत हो तो दावा करने वाला। हाथ खाली कर चुनौती से बचें। चाल सीमा पर कम पत्ते होने पर जीत है। जवाब दावा करने वाले के बाद घड़ी की दिशा में अगले खिलाड़ी से शुरू होते हैं।",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "खिलाड़ी 1 · A♥ → 1 पत्ते A कहकर खेलें. पहले खिलाड़ी में एक इक्का है, इसलिए दावा किया जा रहा है कि एक सच है ।",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "खिलाड़ी 2 · पास. एक सच दावा पूरा करने से वह ढेर उठा लेता है ।",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "खिलाड़ी 3 · पास. चार तक पत्ते उल्टे रखें और अगला रैंक बोलें। बाकी खिलाड़ी चुनौती दें या पास करें। दावा सही हो तो चुनौती देने वाला ढेर लेता है, गलत हो तो दावा करने वाला। हाथ खाली कर चुनौती से बचें। चाल सीमा पर कम पत्ते होने पर जीत है। जवाब दावा करने वाले के बाद घड़ी की दिशा में अगले खिलाड़ी से शुरू होते हैं।"
+        "Player 3 · Pass. If it was false, the claimant takes it.": "खिलाड़ी 3 · पास. चार तक पत्ते उल्टे रखें और अगला रैंक बोलें। बाकी खिलाड़ी चुनौती दें या पास करें। दावा सही हो तो चुनौती देने वाला ढेर लेता है, गलत हो तो दावा करने वाला। हाथ खाली कर चुनौती से बचें। चाल सीमा पर कम पत्ते होने पर जीत है। जवाब दावा करने वाले के बाद घड़ी की दिशा में अगले खिलाड़ी से शुरू होते हैं।",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "अंतिम दावा पर पास जाएँ. इसे खाली हाथ से छोड़ देने से खिलाड़ी 3 का खाली हाथ खड़ा हो जाएगा. खिलाड़ी 3 जीता."
       },
       "client_strings": {
         "bluff_win": "{name} जीते",
@@ -1742,7 +1748,8 @@
         "Empty your hand and survive the challenge to win.": "العب حتى أربع أوراق مقلوبة وأعلن الرتبة التالية. يستطيع الجميع الاعتراض أو التمرير. إن صدق الادعاء أخذ المعترض الكومة وإلا أخذها المدعي. يفوز من يفرغ يده ويتجاوز الاعتراض. عند حد الحركات يفوز الأقل أوراقًا. تبدأ الردود باللاعب التالي لصاحب الادعاء وتستمر باتجاه عقارب الساعة.",
         "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.": "اللاعب 1 · A♥ → العب 1 على أنها A. اللاعب الأول لديه في الواقع الآس ، لذلك يدعي واحد صادق. يرى المعارضون المطالبة ، وليس البطاقة.",
         "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.": "اللاعب 2 · مرّر. تمرير المطالبة يتيح الوقوف في الوقت الراهن. تحدي مطالبة صادقة من شأنه أن يجعل المنافس يأخذ كومة.",
-        "Player 3 · Pass. If it was false, the claimant takes it.": "اللاعب 3 · مرّر. العب حتى أربع أوراق مقلوبة وأعلن الرتبة التالية. يستطيع الجميع الاعتراض أو التمرير. إن صدق الادعاء أخذ المعترض الكومة وإلا أخذها المدعي. يفوز من يفرغ يده ويتجاوز الاعتراض. عند حد الحركات يفوز الأقل أوراقًا. تبدأ الردود باللاعب التالي لصاحب الادعاء وتستمر باتجاه عقارب الساعة."
+        "Player 3 · Pass. If it was false, the claimant takes it.": "اللاعب 3 · مرّر. العب حتى أربع أوراق مقلوبة وأعلن الرتبة التالية. يستطيع الجميع الاعتراض أو التمرير. إن صدق الادعاء أخذ المعترض الكومة وإلا أخذها المدعي. يفوز من يفرغ يده ويتجاوز الاعتراض. عند حد الحركات يفوز الأقل أوراقًا. تبدأ الردود باللاعب التالي لصاحب الادعاء وتستمر باتجاه عقارب الساعة.",
+        "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win.": "تمرير على المطالبة الأخيرة. تركها دون منازع سيسمح للاعب 3 بالوقوف. اللاعب 3 سيفوز."
       },
       "client_strings": {
         "bluff_win": "فاز {name}",
@@ -1902,25 +1909,602 @@
         "text": "Empty your hand and survive the challenge to win."
       },
       {
-        "text": "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card.",
         "move": {
           "kind": "play",
           "cards": [
             1
           ]
+        },
+        "text": "Player 1 · A♥ → Play 1 as A. The first player actually has an ace, so claiming one is truthful. The opponents see the claim, not the card."
+      },
+      {
+        "move": {
+          "kind": "pass"
+        },
+        "text": "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile."
+      },
+      {
+        "move": {
+          "kind": "pass"
+        },
+        "text": "Player 3 · Pass. If it was false, the claimant takes it."
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            18,
+            32,
+            21
+          ]
         }
       },
       {
-        "text": "Player 2 · Pass. Passing lets the claim stand for now. Challenging a truthful claim would make the challenger take the pile.",
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      {
         "move": {
           "kind": "pass"
         }
       },
       {
-        "text": "Player 3 · Pass. If it was false, the claimant takes it.",
         "move": {
           "kind": "pass"
         }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            13
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            48,
+            51,
+            1,
+            13
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            45,
+            51,
+            20,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            36,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            33,
+            25,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            31,
+            7,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            15,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            18,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            29,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            34,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            45,
+            36,
+            49,
+            15
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            28,
+            41
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            0,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            19,
+            45,
+            40
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            32,
+            12
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            22,
+            39,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            16,
+            17,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "bs"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            51,
+            25,
+            37,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "play",
+          "cards": [
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "move": {
+          "kind": "pass"
+        },
+        "text": "Pass on the last claim. Leaving it unchallenged will allow Player 3’s empty hand to stand. Player 3 will win."
       }
     ]
   }

@@ -4167,7 +4167,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "El clásico juego español de pesca: juega una carta y captura cartas de la mesa que sumen exactamente 15 con ella, barre la mesa para hacer escobas y persigue el siete de oros.",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "Jugador 1 · Jugar 8♥ → Llevarte 7♠ → Capturar. Los ocho y siete total quince. Tomar los siete convierte la carta jugada en una captura de puntuación.",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "Jugador 2 · Jugar 4✦ → Jugar a la mesa. Los cuatro no tienen captura aquí, por lo que sigue disponible en la mesa. Compruebe si su descarte da al oponente un total de quince.",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Jugador 1 · Jugar 8♠ → Llevarte 3♠ → Llevarte 4✦ → Capturar. Capturar todas las cartas de la mesa es una escoba y vale un punto."
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Jugador 1 · Jugar 8♠ → Llevarte 3♠ → Llevarte 4✦ → Capturar. Capturar todas las cartas de la mesa es una escoba y vale un punto.",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "Juega el siete de tréboles para terminar la mano. Las categorías de cartas capturadas determinarán el ganador. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Escoba",
@@ -4249,7 +4250,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "Le jeu de pêche espagnol classique : jouez une carte et capturez des cartes de la table qui font exactement 15 avec elle, balayez la table pour des escobas et convoitez le sept de pièces.",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "Joueur 1 · Jouer 8♥ → Prendre 7♠ → Capturer. Les huit et sept au total quinze. Prendre les sept convertit la carte jouée en une capture de scores.",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "Joueur 2 · Jouer 4✦ → Jouer sur la table. Les quatre n'ont pas de capture ici, donc il reste disponible sur la table. Vérifiez si votre rejet donne à l'adversaire un total de quinze.",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Joueur 1 · Jouer 8♠ → Prendre 3♠ → Prendre 4✦ → Capturer. Capturer toutes les cartes de la table est une escoba et vaut un point."
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Joueur 1 · Jouer 8♠ → Prendre 3♠ → Prendre 4✦ → Capturer. Capturer toutes les cartes de la table est une escoba et vaut un point.",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "Jouez les sept clubs pour finir la main. Les catégories de cartes capturées détermineront le gagnant. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Escoba",
@@ -4331,7 +4333,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "Das klassische spanische Angelspiel: Spielen Sie eine Karte und fangen Sie Tischkarten, die mit ihr genau 15 ergeben, fegen Sie den Tisch für Escobas und jagen Sie die Münzen-Sieben.",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "Spieler 1 · 8♥ spielen → 7♠ nehmen → Fangen. Die acht und sieben insgesamt fünfzehn. Mit den sieben wandelt die gespielte Karte in eine Punkteeinspielung.",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "Spieler 2 · 4✦ spielen → Auf den Tisch spielen. Die vier haben hier keine Erfassung, also bleibt sie auf dem Tisch. Prüfen Sie, ob Ihr Abwurf dem Gegner insgesamt fünfzehn gibt.",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Spieler 1 · 8♠ spielen → 3♠ nehmen → 4✦ nehmen → Fangen. Alle Karten auf dem Tisch zu fangen ist eine Escoba und gibt einen Punkt."
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Spieler 1 · 8♠ spielen → 3♠ nehmen → 4✦ nehmen → Fangen. Alle Karten auf dem Tisch zu fangen ist eine Escoba und gibt einen Punkt.",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "Spielen Sie die sieben Clubs, um die Hand zu beenden. Die Kategorien der gefangenen Karten bestimmen den Gewinner. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Escoba",
@@ -4413,7 +4416,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "O clássico jogo espanhol de pesca: jogue uma carta e capture cartas da mesa que somem exatamente 15 com ela, varra a mesa para fazer escobas e persiga o sete de ouros.",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "Jogador 1 · Jogar 8♥ → Levar 7♠ → Capturar. Os oito e sete total de quinze. Tomando os sete converte o cartão jogado em uma captura de pontuação.",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "Jogador 2 · Jogar 4✦ → Jogar para a mesa. Os quatro não têm captura aqui, então permanece disponível na mesa. Verifique se a sua devolução dá ao adversário um total de quinze.",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Jogador 1 · Jogar 8♠ → Levar 3♠ → Levar 4✦ → Capturar. Capturar todas as cartas da mesa é uma escoba e vale um ponto."
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "Jogador 1 · Jogar 8♠ → Levar 3♠ → Levar 4✦ → Capturar. Capturar todas as cartas da mesa é uma escoba e vale um ponto.",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "Jogue o sete de clubes para terminar a mão. As categorias de cartas capturadas determinarão o vencedor. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Escoba",
@@ -4495,7 +4499,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "经典西班牙钓鱼牌游戏:打出一张牌,捕获与它合计恰好为 15 的桌面牌,扫清桌面得分,并追逐金币 7。",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "玩家 1 · 打出 8♥ → 拿取 7♠ → 捕获. 共八七张牌,共十五张,用这七张牌 将打牌牌转换成得分",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "玩家 2 · 打出 4✦ → 放到桌面. 4 无法在此捕捉, 因此它仍然可以在桌面上 。 检查您的丢弃是否给对手总共 15 个 。",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "玩家 1 · 打出 8♠ → 拿取 3♠ → 拿取 4✦ → 捕获. 捕获桌面上所有的牌称为 escoba,得一分。"
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "玩家 1 · 打出 8♠ → 拿取 3♠ → 拿取 4✦ → 捕获. 捕获桌面上所有的牌称为 escoba,得一分。",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "播放梅花 7 来完成手。 抓取的卡类将决定赢家。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "Escoba",
@@ -4577,7 +4582,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "क्लासिक स्पेनिश फिशिंग खेल: एक कार्ड खेलें और मेज़ की उन कार्डों को पकड़ें जो उसके साथ ठीक 15 बनाते हैं, escoba के लिए मेज़ साफ़ करें और सिक्कों के सात के पीछे भागें।",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "खिलाड़ी 1 · 8♥ खेलें → 7♠ लें → पकड़ें. आठ और सात कुल पंद्रह. सातों को बदलकर एक कार्ड को एक कैंची में बदल दिया गया है ।",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "खिलाड़ी 2 · 4✦ खेलें → मेज़ पर खेलें. 4 यहाँ कोई कैप्चर नहीं है, तो यह तालिका पर उपलब्ध रहता है. जाँचें कि क्या आपकी उपलब्ध अनुमति विरोधी को कुल पंद्रह देता है.",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "खिलाड़ी 1 · 8♠ खेलें → 3♠ लें → 4✦ लें → पकड़ें. मेज़ के हर कार्ड को पकड़ना एक escoba है और एक अंक देता है।"
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "खिलाड़ी 1 · 8♠ खेलें → 3♠ लें → 4✦ लें → पकड़ें. मेज़ के हर कार्ड को पकड़ना एक escoba है और एक अंक देता है।",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "हाथ पूरा करने के लिये चिड़ी की सत्ता खेलें. ली- कार्ड श्रेणियाँ विजेता को निर्धारित करेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "title": "Escoba",
@@ -4659,7 +4665,8 @@
         "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins.": "لعبة الصيد الإسبانية الكلاسيكية: العب ورقة والتقط أوراق الطاولة التي تجمع معها 15 تمامًا، واكنس الطاولة لتحقق escoba، وطارد سبعة العملات.",
         "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.": "اللاعب 1 · العب 8♥ → خذ 7♠ → التقط. ثمانية وسبعة مجموع خمسة عشر. أخذ سبعة يحول بطاقة لعبت في التقاط التهديف.",
         "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.": "اللاعب 2 · العب 4✦ → العب على الطاولة. لا يوجد التقاط للأربعة هنا ، لذلك يبقى متاحًا على الطاولة. تحقق مما إذا كان التجاهل الخاص بك يعطي الخصم ما مجموعه خمسة عشر.",
-        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "اللاعب 1 · العب 8♠ → خذ 3♠ → خذ 4✦ → التقط. التقاط كل أوراق الطاولة هو escoba ويسجل نقطة."
+        "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.": "اللاعب 1 · العب 8♠ → خذ 3♠ → خذ 4✦ → التقط. التقاط كل أوراق الطاولة هو escoba ويسجل نقطة.",
+        "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win.": "لعب سبعة من الأندية لإنهاء اليد. فئات بطاقة القبض على تحديد الفائز. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "Escoba",
@@ -4877,29 +4884,238 @@
         "text": "The classic Spanish fishing game: play a card and capture table cards that add up to exactly 15 with it, sweep the table for escobas, and chase the seven of coins."
       },
       {
-        "text": "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture.",
         "move": {
           "card": "JC",
           "take": [
             "7E"
           ]
-        }
+        },
+        "text": "Player 1 · Play 8♥ → Take 7♠ → Capture. The eight and seven total fifteen. Taking the seven converts the played card into a scoring capture."
       },
       {
-        "text": "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen.",
         "move": {
           "card": "4B"
-        }
+        },
+        "text": "Player 2 · Play 4✦ → Play to the table. The four has no capture here, so it remains available on the table. Check whether your discard gives the opponent a total of fifteen."
       },
       {
-        "text": "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point.",
         "move": {
           "card": "JE",
           "take": [
             "3E",
             "4B"
           ]
+        },
+        "text": "Player 1 · Play 8♠ → Take 3♠ → Take 4✦ → Capture. Capturing every card on the table is an escoba and scores a point."
+      },
+      {
+        "move": {
+          "card": "JB"
         }
+      },
+      {
+        "move": {
+          "card": "4O"
+        }
+      },
+      {
+        "move": {
+          "card": "KO"
+        }
+      },
+      {
+        "move": {
+          "card": "5E",
+          "take": [
+            "KO"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "3B",
+          "take": [
+            "JB",
+            "4O"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "move": {
+          "card": "4E"
+        }
+      },
+      {
+        "move": {
+          "card": "7O",
+          "take": [
+            "4C",
+            "4E"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "KE"
+        }
+      },
+      {
+        "move": {
+          "card": "6C",
+          "take": [
+            "HB"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "5O",
+          "take": [
+            "KB"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "2O"
+        }
+      },
+      {
+        "move": {
+          "card": "3C",
+          "take": [
+            "KE",
+            "2O"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "HE"
+        }
+      },
+      {
+        "move": {
+          "card": "7B"
+        }
+      },
+      {
+        "move": {
+          "card": "6B",
+          "take": [
+            "HE"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "1B"
+        }
+      },
+      {
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "move": {
+          "card": "5B",
+          "take": [
+            "7B",
+            "1B",
+            "2C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "2B"
+        }
+      },
+      {
+        "move": {
+          "card": "6E"
+        }
+      },
+      {
+        "move": {
+          "card": "HC",
+          "take": [
+            "6E"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "1E"
+        }
+      },
+      {
+        "move": {
+          "card": "2E"
+        }
+      },
+      {
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "move": {
+          "card": "3O"
+        }
+      },
+      {
+        "move": {
+          "card": "JO",
+          "take": [
+            "2B",
+            "2E",
+            "3O"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "KC",
+          "take": [
+            "5C"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "1C"
+        }
+      },
+      {
+        "move": {
+          "card": "1O"
+        }
+      },
+      {
+        "move": {
+          "card": "HO"
+        }
+      },
+      {
+        "move": {
+          "card": "6O",
+          "take": [
+            "HO"
+          ]
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        },
+        "text": "Play the seven of clubs to finish the hand. The captured-card categories will determine the winner. Player 1 will win."
       }
     ]
   }

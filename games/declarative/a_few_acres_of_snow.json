@@ -4959,7 +4959,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "خذ عاصمة العدو، أو تنافس على النقاط من خلال تنمية المستوطنات وأخذ السجناء.",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "اللاعب 1 · إجراء مقترح · تطوير قرية إلى بلدة · New Haven · New Haven / Boston\nبريطانيا تنفق بطاقة موقع ومستوطن لتحويل قرية إلى بلدة. بلدة يضاعف نقاط ذلك الموقع.",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "اللاعب 1 · إنهاء الإجراءات المجانية وملء اليد\nتنتهي بريطانيا من دورها الافتتاحي لإعادة ملء يدها. في وقت لاحق يتحول تسمح اثنين من الإجراءات المدفوعة.",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "اللاعب 2 · إجراء مقترح · تطوير قرية إلى بلدة · Louisbourg · Louisbourg / Quebec\nفرنسا تطور مدينة أيضا. يمكن للجانبين بناء زمام المبادرة في الداخل بينما تستعد للتنافس على العاصمة."
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "اللاعب 2 · إجراء مقترح · تطوير قرية إلى بلدة · Louisbourg · Louisbourg / Quebec\nفرنسا تطور مدينة أيضا. يمكن للجانبين بناء زمام المبادرة في الداخل بينما تستعد للتنافس على العاصمة.",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "اللاعب 2 · إنهاء الإجراءات المجانية وملء اليد\nستتحدد النتيجة بحسب قيمة المستوطنات بعد نفاد الإمداد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "a_ambush": "كمين",
@@ -5105,7 +5106,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "Nehmen Sie die feindliche Hauptstadt, oder konkurrieren um Punkte durch wachsende Siedlungen und Gefangene.",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "Spieler 1 · Vorgeschlagene Aktion · Dorf zur Stadt ausbauen · New Haven · New Haven / Boston\nGroßbritannien gibt eine Standortkarte und einen Siedler aus, um ein Dorf in eine Stadt zu verwandeln. Eine Stadt verdoppelt die Punkte dieses Ortes.",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "Spieler 1 · Freie Aktionen beenden und nachziehen\nGroßbritannien beendet seine Öffnungskurve, um seine Hand wieder aufzufüllen. Spätere Runden erlauben zwei bezahlte Aktionen.",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Spieler 2 · Vorgeschlagene Aktion · Dorf zur Stadt ausbauen · Louisbourg · Louisbourg / Quebec\nAuch Frankreich entwickelt eine Stadt. Beide Seiten können eine Führung zu Hause bauen, während sie sich auf den Kampf um die Hauptstadt vorbereiten."
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Spieler 2 · Vorgeschlagene Aktion · Dorf zur Stadt ausbauen · Louisbourg · Louisbourg / Quebec\nAuch Frankreich entwickelt eine Stadt. Beide Seiten können eine Führung zu Hause bauen, während sie sich auf den Kampf um die Hauptstadt vorbereiten.",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "Spieler 2 · Freie Aktionen beenden und nachziehen\nFür das Ergebnis zählt der Siedlungswert nach Erschöpfung des Vorrats. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "a_ambush": "Hinterhalt",
@@ -5251,7 +5253,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "Tomen el capital enemigo, o compitan por puntos por medio de los asentamientos crecientes y tomar prisioneros.",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "Jugador 1 · Acción sugerida · Desarrollar aldea en ciudad · New Haven · New Haven / Boston\nGran Bretaña gasta una tarjeta de ubicación y un colono para convertir un pueblo en una ciudad. Un pueblo duplica los puntos de esa ubicación.",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "Jugador 1 · Terminar acciones gratis y robar\nGran Bretaña termina su turno de apertura para rellenar su mano. Las vueltas posteriores permiten dos acciones pagadas.",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Jugador 2 · Acción sugerida · Desarrollar aldea en ciudad · Louisbourg · Louisbourg / Quebec\nFrancia también desarrolla una ciudad. Ambas partes pueden construir una ventaja en casa mientras se prepara para competir con la capital."
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Jugador 2 · Acción sugerida · Desarrollar aldea en ciudad · Louisbourg · Louisbourg / Quebec\nFrancia también desarrolla una ciudad. Ambas partes pueden construir una ventaja en casa mientras se prepara para competir con la capital.",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "Jugador 2 · Terminar acciones gratis y robar\nEl resultado dependerá de los puntos de los asentamientos al agotarse la reserva. Ganará el jugador 1."
       },
       "client_strings": {
         "a_ambush": "Emboscar",
@@ -5397,7 +5400,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "Prenez la capitale ennemie, ou rivalisez pour des points en augmentant les colonies et en prenant des prisonniers.",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "Joueur 1 · Action suggérée · Développer un village en ville · New Haven · New Haven / Boston\nLa Grande-Bretagne dépense une carte de localisation et un colon pour transformer un village en une ville. Une ville double les points de cet emplacement.",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "Joueur 1 · Finir les actions gratuites et piocher\nLa Grande-Bretagne termine son tour d'ouverture pour remplir sa main. Les tours ultérieurs permettent deux actions rémunérées.",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Joueur 2 · Action suggérée · Développer un village en ville · Louisbourg · Louisbourg / Quebec\nLa France développe aussi une ville. Les deux camps peuvent construire une piste à la maison tout en se préparant à contester la capitale."
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Joueur 2 · Action suggérée · Développer un village en ville · Louisbourg · Louisbourg / Quebec\nLa France développe aussi une ville. Les deux camps peuvent construire une piste à la maison tout en se préparant à contester la capitale.",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "Joueur 2 · Finir les actions gratuites et piocher\nLe résultat dépendra de la valeur des colonies après épuisement de la réserve. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "a_ambush": "Embuscade",
@@ -5543,7 +5547,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "दुश्मन के पूंजी को ले लो, या बढ़ती बस्तियों और कैदियों को लेने से अंक के लिए प्रतिस्पर्धा करें।",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "खिलाड़ी 1 · सुझाई गई कार्रवाई · गाँव को नगर बनाएँ · New Haven · New Haven / Boston\nब्रिटेन एक स्थान कार्ड और एक निवासियों को एक गांव को एक शहर में बदलने के लिए खर्च करता है। एक शहर उस स्थान के बिंदुओं को दोगुना करता है।",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "खिलाड़ी 1 · मुफ़्त क्रियाएँ समाप्त कर हाथ भरें\nब्रिटेन अपने हाथों को फिर से खोलने के लिए अपनी खुली मोड़ समाप्त करता है। बाद में, दो भुगतान किए गए कार्यों की अनुमति दी जाती है।",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "खिलाड़ी 2 · सुझाई गई कार्रवाई · गाँव को नगर बनाएँ · Louisbourg · Louisbourg / Quebec\nफ्रांस एक शहर भी विकसित करता है। दोनों पक्ष घर पर एक लीड बनाने में सक्षम हैं, जबकि पूंजी के लिए प्रतिस्पर्धा करने के लिए तैयार हैं।"
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "खिलाड़ी 2 · सुझाई गई कार्रवाई · गाँव को नगर बनाएँ · Louisbourg · Louisbourg / Quebec\nफ्रांस एक शहर भी विकसित करता है। दोनों पक्ष घर पर एक लीड बनाने में सक्षम हैं, जबकि पूंजी के लिए प्रतिस्पर्धा करने के लिए तैयार हैं।",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "खिलाड़ी 2 · मुफ़्त क्रियाएँ समाप्त कर हाथ भरें\nनतीजा भंडार खत्म होने पर बस्तियों के अंक से तय होगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "a_ambush": "घात लगाएँ",
@@ -5689,7 +5694,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "Pegue a capital inimiga, ou compita por pontos, aumentando os assentamentos e tomando prisioneiros.",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "Jogador 1 · Ação sugerida · Desenvolver aldeia em cidade · New Haven · New Haven / Boston\nA Grã-Bretanha gasta um cartão de localização e um colono para transformar uma aldeia em cidade. Uma cidade duplica os pontos.",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "Jogador 1 · Encerrar ações grátis e comprar\nA Grã-Bretanha termina a sua abertura para encher a mão. Mais tarde, permitem duas ações pagas.",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Jogador 2 · Ação sugerida · Desenvolver aldeia em cidade · Louisbourg · Louisbourg / Quebec\nA França desenvolve uma cidade também. Ambos os lados podem construir uma liderança em casa enquanto se preparam para contestar a capital."
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "Jogador 2 · Ação sugerida · Desenvolver aldeia em cidade · Louisbourg · Louisbourg / Quebec\nA França desenvolve uma cidade também. Ambos os lados podem construir uma liderança em casa enquanto se preparam para contestar a capital.",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "Jogador 2 · Encerrar ações grátis e comprar\nO resultado dependerá de os pontos dos assentamentos após o esgotamento da reserva. O jogador 1 vencerá."
       },
       "client_strings": {
         "a_ambush": "Emboscar",
@@ -5835,7 +5841,8 @@
         "Take the enemy capital, or compete for points by growing settlements and taking prisoners.": "占领敌人的资本,或者通过扩大定居点和俘虏来竞争分数。",
         "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.": "玩家 1 · 建议行动 · 村庄升级为城镇 · New Haven · New Haven / Boston\n英国花费了一张地点卡和一个定居者把一个村庄变成一个城镇。一个城镇将这个位置翻倍。",
         "Player 1 · Finish free actions and refill hand\nBritain ends its opening turn to refill its hand. Later turns allow two paid actions.": "玩家 1 · 结束免费行动并补充手牌\n英国结束其开放回合以重新填满手。 稍后转弯允许两种付费行动 。",
-        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "玩家 2 · 建议行动 · 村庄升级为城镇 · Louisbourg · Louisbourg / Quebec\n法兰西也发展了一个城镇。双方可以在国内建立领先地位,同时准备与首都竞争。"
+        "Player 2 · Suggested action · Develop village to town · Louisbourg · Louisbourg / Quebec\nFrance develops a town too. Both sides can build a lead at home while preparing to contest the capital.": "玩家 2 · 建议行动 · 村庄升级为城镇 · Louisbourg · Louisbourg / Quebec\n法兰西也发展了一个城镇。双方可以在国内建立领先地位,同时准备与首都竞争。",
+        "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win.": "玩家 2 · 结束免费行动并补充手牌\n胜负将取决于供应耗尽后各聚落的分值。 玩家1将获胜。"
       },
       "client_strings": {
         "a_ambush": "伏击",
@@ -6190,8 +6197,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Take the enemy capital, or compete for points by growing settlements and taking prisoners.",
-        "move": null
+        "text": "Take the enemy capital, or compete for points by growing settlements and taking prisoners."
       },
       {
         "text": "Player 1 · Suggested action · Develop village to town · New Haven · New Haven / Boston\nBritain spends a location card and a settler to turn a village into a town. A town doubles that location's points.",
@@ -6228,6 +6234,1707 @@
           "siege": -1,
           "mode": "none"
         }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            54,
+            52
+          ],
+          "target": 25,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            56,
+            57
+          ],
+          "target": 27,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            101,
+            14
+          ],
+          "target": 9,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            87,
+            15
+          ],
+          "target": 7,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            57,
+            30
+          ],
+          "target": 28,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            73,
+            52
+          ],
+          "target": 32,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            86,
+            19
+          ],
+          "target": 11,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            91
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            0
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            41,
+            73,
+            57
+          ],
+          "target": 5,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "besiege",
+          "cards": [
+            15,
+            96,
+            13
+          ],
+          "target": 27,
+          "siege": -1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "trader",
+          "cards": [
+            22,
+            87
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            30
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            52
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            9
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            15
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            54
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            47
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            96
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            101
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            41
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            57
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "home",
+          "cards": [
+            91
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            86,
+            14
+          ],
+          "target": 26,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            103,
+            19
+          ],
+          "target": 12,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "leader",
+          "cards": [
+            47
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            33,
+            0
+          ],
+          "target": 5,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            2
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            14,
+            86
+          ],
+          "target": 13,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "trader",
+          "cards": [
+            22,
+            80,
+            87
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            2
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            57
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            4,
+            6
+          ],
+          "target": 14,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            16
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "lose",
+          "cards": [
+            13
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            56,
+            73
+          ],
+          "target": 10,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            57
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "home",
+          "cards": [
+            91
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            93,
+            4
+          ],
+          "target": 34,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "trader",
+          "cards": [
+            22,
+            103,
+            19,
+            86
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            57,
+            41,
+            0
+          ],
+          "target": 1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            43
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "merchant",
+          "cards": [
+            16,
+            14
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            1
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            56,
+            54,
+            30
+          ],
+          "target": 18,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            33
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            6,
+            18
+          ],
+          "target": 15,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            80
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            52
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            106
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "home",
+          "cards": [
+            91
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            15,
+            1
+          ],
+          "target": 29,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            87,
+            9
+          ],
+          "target": 17,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "fortify",
+          "cards": [
+            40,
+            2
+          ],
+          "target": 10,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            47
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            20,
+            4
+          ],
+          "target": 16,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "trader",
+          "cards": [
+            22,
+            93,
+            86
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            52,
+            106,
+            73
+          ],
+          "target": 0,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            33
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "piracy",
+          "cards": [
+            96,
+            16
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            14
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            107,
+            0
+          ],
+          "target": 18,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "besiege",
+          "cards": [
+            56,
+            30,
+            41
+          ],
+          "target": 29,
+          "siege": -1,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            16
+          ],
+          "target": -1,
+          "siege": 0,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            101
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            54
+          ],
+          "target": -1,
+          "siege": 0,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "home",
+          "cards": [
+            43
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            52
+          ],
+          "target": -1,
+          "siege": 0,
+          "mode": "ship"
+        }
+      },
+      {
+        "move": {
+          "kind": "leader",
+          "cards": [
+            47
+          ],
+          "target": -1,
+          "siege": 0,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "home",
+          "cards": [
+            91
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            14,
+            1
+          ],
+          "target": 35,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            10
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "lose",
+          "cards": [
+            16
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "occupy",
+          "cards": [
+            30
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            104,
+            57
+          ],
+          "target": 0,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            105
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            4
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            19
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "merchant",
+          "cards": [
+            107,
+            33
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            61
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            15
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            20
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            0
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            2
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "trader",
+          "cards": [
+            22,
+            103,
+            87,
+            86
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            11
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            40
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            56
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            23,
+            18
+          ],
+          "target": 8,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            9,
+            90
+          ],
+          "target": 19,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "settle",
+          "cards": [
+            54,
+            104,
+            73
+          ],
+          "target": 31,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            61
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            4
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            6
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "home",
+          "cards": [
+            43
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            58,
+            0
+          ],
+          "target": 29,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "besiege",
+          "cards": [
+            107,
+            41,
+            47
+          ],
+          "target": 20,
+          "siege": -1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "lose",
+          "cards": [
+            47
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "besiege",
+          "cards": [
+            18,
+            93,
+            11
+          ],
+          "target": 0,
+          "siege": -1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "draft",
+          "cards": [
+            85
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            2
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "reinforce",
+          "cards": [
+            52
+          ],
+          "target": -1,
+          "siege": 1,
+          "mode": "army"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "merchant",
+          "cards": [
+            96,
+            14
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            80
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "lose",
+          "cards": [
+            11
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            105,
+            30
+          ],
+          "target": 1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "money",
+          "cards": [
+            57
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "develop",
+          "cards": [
+            84,
+            1
+          ],
+          "target": 8,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "discard",
+          "cards": [
+            86
+          ],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        }
+      },
+      {
+        "move": {
+          "kind": "end",
+          "cards": [],
+          "target": -1,
+          "siege": -1,
+          "mode": "none"
+        },
+        "text": "Player 2 · Finish free actions and refill hand\nThe result will depend on settlement points after the supply runs out. Player 1 will win."
       }
     ]
   }

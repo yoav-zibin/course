@@ -3538,7 +3538,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "Haga la última curva legal. Cada punto puede tener como máximo tres líneas unidas.",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "Jugador 1 · Empezar en el punto 2, 3 vidas → Dibujar un bucle\nDibuja un bucle de vuelta al mismo lugar. El bucle utiliza dos vidas allí y crea un nuevo lugar en la línea.",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "Jugador 2 · Empezar en el punto 1, 3 vidas → Unir al punto 2, 1 vidas\nÚnete a otro lugar al punto de partida del bucle, usando su última vida libre.",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Jugador 1 · Empezar en el punto 1, 2 vidas → Unir al punto 3, 3 vidas\nConecte otros dos puntos. Compruebe tanto sus vidas restantes como si la curva puede ser dibujada sin cruzar una línea."
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Jugador 1 · Empezar en el punto 1, 2 vidas → Unir al punto 3, 3 vidas\nConecte otros dos puntos. Compruebe tanto sus vidas restantes como si la curva puede ser dibujada sin cruzar una línea.",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jugador 2 · Empezar en el punto 9, 1 vidas → Unir al punto 11, 1 vidas\nTras esta jugada el rival no tendrá ninguna respuesta legal. Ganará el jugador 2."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -3590,7 +3591,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "Faites la dernière courbe légale. Chaque endroit peut avoir au plus trois lignes attachées.",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "Joueur 1 · Partir du point 2, 3 vies → Tracer une boucle\nDessinez une boucle vers le même endroit. La boucle utilise deux vies là et crée un nouveau endroit sur la ligne.",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "Joueur 2 · Partir du point 1, 3 vies → Relier au point 2, 1 vies\nRejoignez un autre endroit pour le point de départ de la boucle, en utilisant sa dernière vie libre.",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Joueur 1 · Partir du point 1, 2 vies → Relier au point 3, 3 vies\nRelier deux autres points. Vérifiez à la fois leur vie restante et si la courbe peut être tracée sans franchir une ligne."
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Joueur 1 · Partir du point 1, 2 vies → Relier au point 3, 3 vies\nRelier deux autres points. Vérifiez à la fois leur vie restante et si la courbe peut être tracée sans franchir une ligne.",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Joueur 2 · Partir du point 9, 1 vies → Relier au point 11, 1 vies\nAprès ce coup, l’adversaire ne pourra plus jouer de coup légal. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -3642,7 +3644,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "Machen Sie die letzte rechtliche Kurve. Jeder Punkt kann höchstens drei Linien angehängt haben.",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "Spieler 1 · Von Punkt 2 mit 3 Leben starten → Schleife zeichnen\nZeichnen Sie eine Schleife zurück an den gleichen Punkt. Die Schleife verwendet zwei Leben dort und schafft einen neuen Punkt auf der Linie.",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "Spieler 2 · Von Punkt 1 mit 3 Leben starten → Mit Punkt 2 mit 1 Leben verbinden\nBegleiten Sie einen anderen Punkt zum Startpunkt der Schleife, mit seinem letzten freien Leben.",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Spieler 1 · Von Punkt 1 mit 2 Leben starten → Mit Punkt 3 mit 3 Leben verbinden\nVerbinden Sie zwei weitere Punkte. Überprüfen Sie sowohl ihre verbleibenden Leben und ob die Kurve gezeichnet werden kann, ohne eine Linie zu überqueren."
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Spieler 1 · Von Punkt 1 mit 2 Leben starten → Mit Punkt 3 mit 3 Leben verbinden\nVerbinden Sie zwei weitere Punkte. Überprüfen Sie sowohl ihre verbleibenden Leben und ob die Kurve gezeichnet werden kann, ohne eine Linie zu überqueren.",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Spieler 2 · Von Punkt 9 mit 1 Leben starten → Mit Punkt 11 mit 1 Leben verbinden\nNach diesem Zug wird der Gegner keinen legalen Gegenzug haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "waiting_platform": "Warten auf die Plattform…",
@@ -3694,7 +3697,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "Faça a última curva legal. Cada ponto pode ter no máximo três linhas anexadas.",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "Jogador 1 · Começar no ponto 2, 3 vidas → Desenhar um laço\nDesenhar um laço de volta para o mesmo lugar. O laço usa duas vidas lá e cria um novo lugar na linha.",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "Jogador 2 · Começar no ponto 1, 3 vidas → Ligar ao ponto 2, 1 vidas\nJunte-se a outro ponto para o ponto de partida do loop, usando sua última vida livre.",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Jogador 1 · Começar no ponto 1, 2 vidas → Ligar ao ponto 3, 3 vidas\nConecte dois outros pontos. Verifique tanto as vidas remanescentes como se a curva pode ser desenhada sem cruzar uma linha."
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "Jogador 1 · Começar no ponto 1, 2 vidas → Ligar ao ponto 3, 3 vidas\nConecte dois outros pontos. Verifique tanto as vidas remanescentes como se a curva pode ser desenhada sem cruzar uma linha.",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "Jogador 2 · Começar no ponto 9, 1 vidas → Ligar ao ponto 11, 1 vidas\nDepois desta jogada o adversário ficará sem resposta legal. O jogador 2 vencerá."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -3746,7 +3750,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "绘制最后的曲线。 每个点最多可以有三条线连接",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "玩家 1 · 从点 2 开始，剩余 3 条命 → 画一个环\n绘制回回到同一点的环。 环使用两个住在那里, 并创建新的线上点 。",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "玩家 2 · 从点 1 开始，剩余 3 条命 → 连接到点 2，剩余 1 条命\n加入另一个点 进入循环的起点 使用它的最后自由生活",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "玩家 1 · 从点 1 开始，剩余 2 条命 → 连接到点 3，剩余 3 条命\n连接另外两个点。 检查它们的剩余生命, 以及是否可以在不跨越一条线的情况下绘制曲线 。"
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "玩家 1 · 从点 1 开始，剩余 2 条命 → 连接到点 3，剩余 3 条命\n连接另外两个点。 检查它们的剩余生命, 以及是否可以在不跨越一条线的情况下绘制曲线 。",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "玩家 2 · 从点 9 开始，剩余 1 条命 → 连接到点 11，剩余 1 条命\n这一步之后，对手将无棋可走。 玩家2将获胜。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -3798,7 +3803,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "आखिरी कानूनी मुद्रा बनाएं। प्रत्येक बिंदु में अधिकतम तीन लाइनों को जोड़ा जा सकता है।",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "खिलाड़ी 1 · बिंदु 2 से शुरू करें, 3 जीवन शेष → फंदा खींचें\nएक ही स्थान पर वापस लौटें। लूप वहां दो जीवन का उपयोग करता है और लाइन पर एक नया स्थान बनाता है।",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "खिलाड़ी 2 · बिंदु 1 से शुरू करें, 3 जीवन शेष → बिंदु 2 से जोड़ें, 1 जीवन शेष\nलॉक के प्रारंभिक स्थान पर एक और बिंदु में शामिल हों, अपने अंतिम मुक्त जीवन का उपयोग करें।",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "खिलाड़ी 1 · बिंदु 1 से शुरू करें, 2 जीवन शेष → बिंदु 3 से जोड़ें, 3 जीवन शेष\nदो अन्य स्थानों को कनेक्ट करें। दोनों उनके शेष जीवनों की जांच करें और यह सुनिश्चित करें कि एक लाइन को पार किए बिना घुमावदार को खींच लिया जा सकता है।"
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "खिलाड़ी 1 · बिंदु 1 से शुरू करें, 2 जीवन शेष → बिंदु 3 से जोड़ें, 3 जीवन शेष\nदो अन्य स्थानों को कनेक्ट करें। दोनों उनके शेष जीवनों की जांच करें और यह सुनिश्चित करें कि एक लाइन को पार किए बिना घुमावदार को खींच लिया जा सकता है।",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "खिलाड़ी 2 · बिंदु 9 से शुरू करें, 1 जीवन शेष → बिंदु 11 से जोड़ें, 1 जीवन शेष\nइस चाल के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा…",
@@ -3850,7 +3856,8 @@
         "Make the last legal curve. Each spot can have at most three lines attached.": "جعل منحنى القانوني الأخير. يمكن أن يكون لكل بقعة على الأكثر ثلاثة أسطر المرفقة.",
         "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.": "اللاعب 1 · ابدأ من النقطة 2، الحيوات المتبقية 3 → ارسم حلقة\nارسم حلقة إلى نفس المكان. تستخدم الحلقة حياتين هناك وتخلق بقعة جديدة على الخط.",
         "Player 2 · Start at spot 1, 3 lives left → Join to spot 2, 1 lives left\nJoin another spot to the loop's starting spot, using its last free life.": "اللاعب 2 · ابدأ من النقطة 1، الحيوات المتبقية 3 → صِل بالنقطة 2، الحيوات المتبقية 1\nانضم إلى مكان آخر إلى نقطة البداية للحلقة ، باستخدام آخر حياة حرة لها.",
-        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "اللاعب 1 · ابدأ من النقطة 1، الحيوات المتبقية 2 → صِل بالنقطة 3، الحيوات المتبقية 3\nقم بتوصيل بقعتين أخريين. تحقق من حياتهم المتبقية وما إذا كان يمكن رسم المنحنى دون عبور خط."
+        "Player 1 · Start at spot 1, 2 lives left → Join to spot 3, 3 lives left\nConnect two other spots. Check both their remaining lives and whether the curve can be drawn without crossing a line.": "اللاعب 1 · ابدأ من النقطة 1، الحيوات المتبقية 2 → صِل بالنقطة 3، الحيوات المتبقية 3\nقم بتوصيل بقعتين أخريين. تحقق من حياتهم المتبقية وما إذا كان يمكن رسم المنحنى دون عبور خط.",
+        "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win.": "اللاعب 2 · ابدأ من النقطة 9، الحيوات المتبقية 1 → صِل بالنقطة 11، الحيوات المتبقية 1\nبعد هذه الحركة لن تبقى للخصم أي حركة قانونية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -4017,8 +4024,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Make the last legal curve. Each spot can have at most three lines attached.",
-        "move": null
+        "text": "Make the last legal curve. Each spot can have at most three lines attached."
       },
       {
         "text": "Player 1 · Start at spot 2, 3 lives left → Draw a loop\nDraw a loop back to the same spot. The loop uses two lives there and creates a new spot on the line.",
@@ -4040,6 +4046,37 @@
           "a": 9,
           "b": 26
         }
+      },
+      {
+        "move": {
+          "a": 26,
+          "b": 26
+        }
+      },
+      {
+        "move": {
+          "a": 15,
+          "b": 17
+        }
+      },
+      {
+        "move": {
+          "a": 39,
+          "b": 39
+        }
+      },
+      {
+        "move": {
+          "a": 23,
+          "b": 40
+        }
+      },
+      {
+        "move": {
+          "a": 16,
+          "b": 32
+        },
+        "text": "Player 2 · Start at spot 9, 1 lives left → Join to spot 11, 1 lives left\nAfter this move the opponent will have no legal reply. Player 2 will win."
       }
     ]
   }

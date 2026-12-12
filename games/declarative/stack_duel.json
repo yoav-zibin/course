@@ -2728,7 +2728,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Limpia las filas completas para anotar puntos. Cuando la siguiente pieza no puede encajar, gana la puntuación más alta.",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Jugador 1\nGira la primera pieza y lárgala a la izquierda. Su huella determina qué cabe junto a ella.",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Jugador 2 · Vista previa de columna 4 → Soltar pieza\nSuelta la siguiente pieza en el medio, llenando más de la fila inferior compartida.",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Jugador 1 · Vista previa de columna 7 → Soltar pieza\nCaiga en el hueco restante a la derecha. La fila completa desaparece y el primer jugador marca un punto."
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Jugador 1 · Vista previa de columna 7 → Soltar pieza\nCaiga en el hueco restante a la derecha. La fila completa desaparece y el primer jugador marca un punto.",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "Jugador 2 · Vista previa de columna 3 → Soltar pieza\nEl resultado dependerá de las filas completadas antes de que ya no quepa la siguiente pieza. Las puntuaciones finales serán 1 / 0, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Duelo de bloques",
@@ -2767,7 +2768,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Effacer les lignes complètes pour marquer des points. Lorsque la pièce suivante ne peut pas s'adapter, le score plus élevé gagne.",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Joueur 1\nRotation de la première pièce et déposez-la à gauche. Son empreinte détermine ce qui peut s'y adapter.",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Joueur 2 · Aperçu colonne 4 → Poser la pièce\nDéposez la pièce suivante au milieu, en remplissant davantage la rangée inférieure partagée.",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Joueur 1 · Aperçu colonne 7 → Poser la pièce\nPassez dans l'écart restant à droite. La ligne terminée disparaît et le premier joueur marque un point."
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Joueur 1 · Aperçu colonne 7 → Poser la pièce\nPassez dans l'écart restant à droite. La ligne terminée disparaît et le premier joueur marque un point.",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "Joueur 2 · Aperçu colonne 3 → Poser la pièce\nLe résultat dépendra de la quantité de lignes effacées avant le blocage de la pièce suivante. Les scores finaux seront de 1 / 0, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Duel de blocs",
@@ -2806,7 +2808,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Volle Reihen auf Punkte löschen. Wenn das nächste Stück nicht passt, gewinnt die höhere Punktzahl.",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Spieler 1\nDrehen Sie das erste Stück und legen Sie es links. Sein Fußabdruck bestimmt, was neben ihm passen kann.",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Spieler 2 · Vorschau für Spalte 4 → Stein fallen lassen\nDas nächste Stück in der Mitte fallen lassen und mehr von der geteilten unteren Reihe füllen.",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Spieler 1 · Vorschau für Spalte 7 → Stein fallen lassen\nIn die verbleibende Lücke rechts fallen lassen. Die fertige Reihe verschwindet und der erste Spieler punktet."
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Spieler 1 · Vorschau für Spalte 7 → Stein fallen lassen\nIn die verbleibende Lücke rechts fallen lassen. Die fertige Reihe verschwindet und der erste Spieler punktet.",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "Spieler 2 · Vorschau für Spalte 3 → Stein fallen lassen\nFür das Ergebnis zählt die Zahl der abgeräumten Reihen, bevor das nächste Teil nicht mehr passt. Die Endstände werden in Sitzreihenfolge 1 / 0 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Stapelduell",
@@ -2845,7 +2848,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Limpar linhas completas para marcar pontos. Quando a peça seguinte não se encaixa, a pontuação mais alta ganha.",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Jogador 1\nRote a primeira peça e solte-a à esquerda. A sua pegada determina o que pode caber ao lado dela.",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Jogador 2 · Prévia da coluna 4 → Soltar peça\nLargue a peça seguinte no meio, preenchendo mais da linha inferior compartilhada.",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Jogador 1 · Prévia da coluna 7 → Soltar peça\nBaixe na lacuna restante à direita. A linha completa desaparece e o primeiro jogador marca um ponto."
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Jogador 1 · Prévia da coluna 7 → Soltar peça\nBaixe na lacuna restante à direita. A linha completa desaparece e o primeiro jogador marca um ponto.",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "Jogador 2 · Prévia da coluna 3 → Soltar peça\nO resultado dependerá de as linhas eliminadas antes de a peça seguinte deixar de caber. Os placares finais serão 1 / 0, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Duelo de blocos",
@@ -2884,7 +2888,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "清除整行以得分。 当下一段不能匹配时, 高分者将赢。",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "玩家 1\n旋转第一个碎片, 将其放在左边。 它的足迹决定了哪些可以与它相配 。",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "玩家 2 · 预览第 4 列 → 落下方块\n下一块在中间 填充更多共享底线",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "玩家 1 · 预览第 7 列 → 落下方块\n向右侧的剩余空格投下。 完成的行会消失, 第一个玩家会得分一个点 。"
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "玩家 1 · 预览第 7 列 → 落下方块\n向右侧的剩余空格投下。 完成的行会消失, 第一个玩家会得分一个点 。",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "玩家 2 · 预览第 3 列 → 落下方块\n胜负将取决于下一块放不下之前消除的行数。 按座位顺序，最终得分将为1 / 0。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "方块对决",
@@ -2923,7 +2928,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "बिंदुओं को पूरा करने के लिए पूर्ण पंक्तियों को स्पष्ट करें। जब अगला टुकड़ा फिट नहीं होता है, तो उच्च स्कोर जीतता है।",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "खिलाड़ी 1\nपहला टुकड़ा घुमाएं और इसे बाईं ओर फेंक दें। इसका निशान निर्धारित करता है कि इसके अलावा क्या फिट हो सकता है।",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "खिलाड़ी 2 · कॉलम 4 का पूर्वावलोकन → टुकड़ा गिराएँ\nअगले टुकड़े को मध्य में फेंक दें, साझा नीचे की पंक्ति से अधिक भरें।",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "खिलाड़ी 1 · कॉलम 7 का पूर्वावलोकन → टुकड़ा गिराएँ\nदाईं ओर शेष अंतराल में फेंक दें। पूरा पंक्ति गायब हो जाती है और पहला खिलाड़ी एक अंक प्राप्त करता है।"
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "खिलाड़ी 1 · कॉलम 7 का पूर्वावलोकन → टुकड़ा गिराएँ\nदाईं ओर शेष अंतराल में फेंक दें। पूरा पंक्ति गायब हो जाती है और पहला खिलाड़ी एक अंक प्राप्त करता है।",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "खिलाड़ी 2 · कॉलम 3 का पूर्वावलोकन → टुकड़ा गिराएँ\nनतीजा अगला टुकड़ा फँसने से पहले हटाई गई पूरी पंक्तियों से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 1 / 0 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "स्टैक ड्यूल",
@@ -2962,7 +2968,8 @@
         "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "امسح الصفوف الكاملة لتسجيل النقاط. عندما لا يمكن أن تتناسب القطعة التالية ، تفوز النتيجة الأعلى.",
         "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "اللاعب 1\nتدوير القطعة الأولى وإسقاطها في اليسار. تحدد بصمتها ما يمكن أن يصلح بجانبها.",
         "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "اللاعب 2 · معاينة العمود 4 → أسقط القطعة\nإسقاط قطعة المقبل في الوسط، وملء المزيد من الصف السفلي المشترك.",
-        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "اللاعب 1 · معاينة العمود 7 → أسقط القطعة\nإسقاط في الفجوة المتبقية في اليمين. يختفي الصف المكتمل ويسجل اللاعب الأول نقطة."
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "اللاعب 1 · معاينة العمود 7 → أسقط القطعة\nإسقاط في الفجوة المتبقية في اليمين. يختفي الصف المكتمل ويسجل اللاعب الأول نقطة.",
+        "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win.": "اللاعب 2 · معاينة العمود 3 → أسقط القطعة\nستتحدد النتيجة بحسب عدد الصفوف المزالة قبل تعذر وضع القطعة التالية. ستكون النقاط النهائية 1 / 0 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "مبارزة التكديس",
@@ -3013,8 +3020,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Clear full rows to score points. When the next piece cannot fit, the higher score wins.",
-        "move": null
+        "text": "Clear full rows to score points. When the next piece cannot fit, the higher score wins."
       },
       {
         "text": "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.",
@@ -3036,6 +3042,85 @@
           "rot": 0,
           "col": 6
         }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 2
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 5
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 0
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 2
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 0
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 5
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 2
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 0
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 5
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 2
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 0
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 5
+        }
+      },
+      {
+        "move": {
+          "rot": 0,
+          "col": 2
+        },
+        "text": "Player 2 · Preview column 3 → Drop piece\nThe result will depend on rows cleared before the next piece no longer fits. The final scores will be 1 / 0 in seat order. Player 1 will win."
       }
     ]
   }

@@ -4050,7 +4050,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "اللاعب 1 · انتقل إلى شيكاغو · 0 مكعبات. انتقل إلى مدينة مجاورة لوضع الفريق للسفر والعلاج في وقت لاحق. تستخدم الحركة أحد الإجراءات المتاحة.",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "اللاعب 1 · انتقل إلى أتلانتا · 0 مكعبات. العودة إلى أتلانتا للبقاء على اتصال مع المحور. تحقق من المدن التي تتلقى إصابات جديدة قبل اختيار الطريق التالي. العدوى: مومباي · لاغوس.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "اللاعب 2 · انتقل إلى مدريد · 0 مكعبات. المدينة التي لديها 3 مكعبات تتفشى بدلًا من ذلك وتنشر المكعبات إلى جيرانها.",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "اللاعب 2 · انتقل إلى لاغوس · 1 مكعبات. يخسر الفريق عند التفشي الثامن أو عند نفاد مجموعة العدوى."
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "إنتقلوا إلى المدينة المجاورة، العدوى التي ستتلو ذلك ستسبب التفشي الثامن وسيخسر الفريق"
       },
       "client_strings": {
         "actions_left": "الإجراءات المتبقية: {count}",
@@ -4128,7 +4128,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "Spieler 1 · Nach Chicago ziehen · 0 Würfel. Umzug in eine Nachbarstadt, um das Team für spätere Reisen und Behandlung zu positionieren. Bewegung nutzt eine der verfügbaren Aktionen.",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "Spieler 1 · Nach Atlanta ziehen · 0 Würfel. Zurück nach Atlanta, um an der Drehscheibe zu bleiben. Überprüfen Sie, welche Städte neue Infektionen erhalten, bevor Sie die nächste Route wählen. Infiziert: Bombay · Lagos.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "Spieler 2 · Nach Madrid ziehen · 0 Würfel. Eine Stadt mit 3 Würfeln erleidet stattdessen einen Ausbruch und verteilt Würfel an ihre Nachbarn.",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "Spieler 2 · Nach Lagos ziehen · 1 Würfel. Heilt alle 4 Krankheiten, um zu gewinnen. Das Team verliert beim 8. Ausbruch oder wenn das Infektionsdeck aufgebraucht ist."
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "Die folgenden Infektionen verursachen den achten Ausbruch und das Team verliert."
       },
       "client_strings": {
         "actions_left": "Aktionen übrig: {count}",
@@ -4206,7 +4206,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "Jugador 1 · Ir a Chicago · 0 cubos. Mudarse a una ciudad vecina para posicionar al equipo para más tarde viajar y tratar. El movimiento utiliza una de las acciones disponibles.",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "Jugador 1 · Ir a Atlanta · 0 cubos. Regresa a Atlanta para mantenerte conectado al centro. Revisa qué ciudades reciben nuevas infecciones antes de elegir la siguiente ruta. Infección: Bombay · Lagos.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "Jugador 2 · Ir a Madrid · 0 cubos. Una ciudad con 3 cubos sufre un brote y contagia cubos a sus vecinas.",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "Jugador 2 · Ir a Lagos · 1 cubos. El equipo pierde en el octavo brote o cuando se agota el mazo de infección."
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "Las infecciones que se producen causarán el octavo brote y el equipo perderá."
       },
       "client_strings": {
         "actions_left": "Acciones restantes: {count}",
@@ -4284,7 +4284,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "Joueur 1 · Aller à Chicago · 0 cubes. Déplacez-vous dans une ville voisine pour positionner l'équipe pour un voyage et un traitement ultérieurs.",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "Joueur 1 · Aller à Atlanta · 0 cubes. Retour à Atlanta pour rester connecté au centre. Vérifiez quelles villes reçoivent de nouvelles infections avant de choisir le prochain itinéraire. Infection : Bombay · Lagos.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "Joueur 2 · Aller à Madrid · 0 cubes. Une ville avec 3 cubes subit une éclosion et propage des cubes à ses voisines.",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "Joueur 2 · Aller à Lagos · 1 cubes. L'équipe perd à la 8e éclosion ou quand le paquet d'infection est épuisé."
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "Déplacez-vous dans la ville voisine. Les infections qui en découlent provoqueront la huitième épidémie et l'équipe perdra."
       },
       "client_strings": {
         "actions_left": "Actions restantes : {count}",
@@ -4362,7 +4362,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "खिलाड़ी 1 · शिकागो जाएँ · 0 घन. एक पड़ोसी शहर में जाकर, वह टीम को आगे बढ़ने के लिए ले जाएँ और बाद में यात्रा और उपचार के लिए उसे जगह दे सके ।",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "खिलाड़ी 1 · अटलांटा जाएँ · 0 घन. अगली बार जब आप अगली बार रास्ते से गुज़रते हैं तो वहाँ के शहरों को नए संक्रमण के लिए दोबारा तैयार कीजिए । संक्रमण: मुंबई · लागोस.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "खिलाड़ी 2 · मैड्रिड जाएँ · 0 घन. 3 घन वाला शहर प्रकोप करता है और पड़ोसी शहरों में घन फैलाता है।",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "खिलाड़ी 2 · लागोस जाएँ · 1 घन. 8वें प्रकोप पर या संक्रमण डेक खत्म होने पर टीम हार जाती है।"
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "जब एक व्यक्‍ति को पता चलता है कि वह एक - दूसरे से बिलकुल अलग है, तो वह अपने परिवार के साथ - साथ चलता है ।"
       },
       "client_strings": {
         "actions_left": "बची क्रियाएँ: {count}",
@@ -4440,7 +4440,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "Jogador 1 · Ir para Chicago · 0 cubos. Mover para uma cidade vizinha para posicionar a equipe para viagens e tratamentos posteriores. Movimento usa uma das ações disponíveis.",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "Jogador 1 · Ir para Atlanta · 0 cubos. Voltar para Atlanta para permanecer conectado ao hub. Verifique quais cidades recebem novas infecções antes de escolher a próxima rota. Infecção: Bombaim · Lagos.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "Jogador 2 · Ir para Madrid · 0 cubos. Uma cidade com 3 cubos sofre um surto e espalha cubos para suas vizinhas.",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "Jogador 2 · Ir para Lagos · 1 cubos. A equipe perde no 8º surto ou quando o baralho de infecção acaba."
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "As infecções que seguem causarão o oitavo surto e a equipa perderá."
       },
       "client_strings": {
         "actions_left": "Ações restantes: {count}",
@@ -4518,7 +4518,7 @@
         "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.": "玩家 1 · 前往芝加哥 · 0 个方块. 迁移到邻近城市后, 将团队定位为稍后的旅行和治疗。 移动使用可用的动作之一 。",
         "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.": "玩家 1 · 前往亚特兰大 · 0 个方块. 返回亚特兰大与中心保持连接。 在选择下一路线之前先检查哪些城市感染了新感染。 。 感染：孟买 · 拉各斯.",
         "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.": "玩家 2 · 前往马德里 · 0 个方块. 已有 3 个方块的城市会爆发，向相邻城市扩散方块。",
-        "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.": "玩家 2 · 前往拉各斯 · 1 个方块. 发生第 8 次爆发或感染牌堆用完时，团队失败。"
+        "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose.": "搬到邻近城市 感染将引发第八次爆发"
       },
       "client_strings": {
         "actions_left": "剩余行动：{count}",
@@ -4827,32 +4827,102 @@
         "text": "Cure all 4 diseases to win."
       },
       {
-        "text": "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions.",
         "move": {
           "action": "move",
           "to": 1
-        }
+        },
+        "text": "Player 1 · Move to Chicago · 0 cubes. Move to a neighboring city to position the team for later travel and treatment. Movement uses one of the available actions."
       },
       {
-        "text": "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos.",
         "move": {
           "action": "move",
           "to": 0
+        },
+        "text": "Player 1 · Move to Atlanta · 0 cubes. Return to Atlanta to stay connected to the hub. Check which cities receive new infections before choosing the next route. Infected: Mumbai · Lagos."
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        },
+        "text": "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours."
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 5
         }
       },
       {
-        "text": "Player 2 · Move to Madrid · 0 cubes. A city with 3 cubes outbreaks instead, spreading cubes to its neighbours.",
         "move": {
           "action": "move",
           "to": 4
         }
       },
       {
-        "text": "Player 2 · Move to Lagos · 1 cubes. The team loses on the 8th outbreak or when the infection deck runs out.",
         "move": {
           "action": "move",
           "to": 5
         }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "action": "cure",
+          "disease": 3
+        }
+      },
+      {
+        "move": {
+          "action": "treat"
+        }
+      },
+      {
+        "move": {
+          "action": "cure",
+          "disease": 0
+        }
+      },
+      {
+        "move": {
+          "action": "cure",
+          "disease": 2
+        }
+      },
+      {
+        "move": {
+          "action": "treat"
+        }
+      },
+      {
+        "move": {
+          "action": "move",
+          "to": 4
+        },
+        "text": "Move to the neighboring city. The ensuing infections will cause the eighth outbreak and the team will lose."
       }
     ]
   }

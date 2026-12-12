@@ -855,7 +855,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "عبور خط النهاية دون القيادة خارج المسار. خطوة تغير السرعة أولاً ، ثم تنتقل السيارة بهذه السرعة الجديدة.",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "تسارع أفقيا من الراحة. السيارة تقدم عمود واحد لأن سرعته الآن واحد.",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "الخصم يفعل الشيء نفسه في حارة لها. بطانة تصل المسائل المسار قبل إضافة المزيد من السرعة.",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "تسارع مرة أخرى. السيارة الأولى الآن يسافر عمودين في منعطف واحد. الكبح أيضا يأخذ وقتا، لذلك نتطلع إلى الأمام إلى منحنى."
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "تسارع مرة أخرى. السيارة الأولى الآن يسافر عمودين في منعطف واحد. الكبح أيضا يأخذ وقتا، لذلك نتطلع إلى الأمام إلى منحنى.",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "اعبر خط النهاية · (+3، 0). يفوز أول من يعبر خط النهاية. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "reset": "أعد ضبط السيارة",
@@ -889,7 +890,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Überqueren Sie die Ziellinie, ohne von der Strecke zu fahren. Ein Zug ändert die Geschwindigkeit zuerst, dann fährt das Auto mit dieser neuen Geschwindigkeit.",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Beschleunigung horizontal von der Ruhe. Das Auto vorrückt eine Säule, weil seine Geschwindigkeit ist jetzt eine.",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "Der Gegner tut das gleiche in seiner Spur. Einstellen des Pfades zählt, bevor mehr Geschwindigkeit.",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Beschleunigen Sie wieder. Das erste Auto fährt nun zwei Säulen in einer einzigen Kurve; Bremsen dauert auch Zeit, so schauen Sie nach vorn zur Kurve."
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Beschleunigen Sie wieder. Das erste Auto fährt nun zwei Säulen in einer einzigen Kurve; Bremsen dauert auch Zeit, so schauen Sie nach vorn zur Kurve.",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "Ziellinie überqueren · (+3, 0). Wer zuerst das Ziel erreicht, gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "reset": "Auto zurücksetzen",
@@ -923,7 +925,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Cruza la línea de meta sin salir de la pista. Un movimiento cambia la velocidad primero, luego el coche viaja a esa nueva velocidad.",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Acelere horizontalmente desde el descanso. El coche avanza una columna porque su velocidad es ahora una.",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "El oponente hace lo mismo en su carril. Forrar el camino importa antes de añadir más velocidad.",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Acelere de nuevo. El primer coche viaja ahora dos columnas en un solo giro; frenar también toma tiempo, así que mire hacia adelante a la curva."
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Acelere de nuevo. El primer coche viaja ahora dos columnas en un solo giro; frenar también toma tiempo, así que mire hacia adelante a la curva.",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "Cruzar la meta · (+3, 0). Gana quien cruza primero. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "reset": "Recolocar coche",
@@ -957,7 +960,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Traversez la ligne d'arrivée sans sortir de la piste. Un mouvement change de vitesse d'abord, puis la voiture voyage à cette nouvelle vitesse.",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Accélérer horizontalement du repos. La voiture avance une colonne parce que sa vitesse est maintenant une.",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "L'adversaire fait la même chose dans sa voie. L'enroulement du chemin compte avant d'ajouter plus de vitesse.",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Accélérer encore. La première voiture voyage maintenant deux colonnes en un seul tour; le freinage prend aussi du temps, alors regardez vers l'avant au virage."
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Accélérer encore. La première voiture voyage maintenant deux colonnes en un seul tour; le freinage prend aussi du temps, alors regardez vers l'avant au virage.",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "Franchir l’arrivée · (+3, 0). Le premier à franchir la ligne gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "reset": "Replacer la voiture",
@@ -991,7 +995,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "एक चाल की गति पहले, फिर कार उस नयी गति पर चलती है ।",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "कार ने एक स्तंभ को बढ़ाया क्योंकि इसकी गति अब एक ही है ।",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "विरोधी भी अपने रास्ते पर चलते हैं ।",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "अब पहली कार दो स्तम्भ एक बारी में चलती है; बुआज को भी समय लगता है, सो सामने से आगे बढ़ते हुए देखिए ।"
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "अब पहली कार दो स्तम्भ एक बारी में चलती है; बुआज को भी समय लगता है, सो सामने से आगे बढ़ते हुए देखिए ।",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "फ़िनिश पार करें · (+3, 0). पहले रेखा पार करने वाला जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "reset": "गाड़ी रीसेट करें",
@@ -1025,7 +1030,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Cruzar a linha de chegada sem conduzir fora da pista. Um movimento muda de velocidade primeiro, depois o carro viaja a essa nova velocidade.",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Acelere horizontalmente do descanso. O carro avança uma coluna porque a sua velocidade é agora uma.",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "O oponente faz o mesmo na sua pista. A revestimento do caminho importa antes de adicionar mais velocidade.",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Acelere novamente. O primeiro carro viaja agora duas colunas em uma única volta; a travagem também leva tempo, então olhe para a frente para a curva."
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Acelere novamente. O primeiro carro viaja agora duas colunas em uma única volta; a travagem também leva tempo, então olhe para a frente para a curva.",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "Cruzar a meta · (+3, 0). Vence quem cruza primeiro. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "reset": "Reposicionar carro",
@@ -1059,7 +1065,8 @@
         "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "移动先改变速度,然后汽车以新速度行驶",
         "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "汽车在休息时 水平加速 汽车向前推进一列 因为它的速度是现在的一列",
         "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "对手在车道上也这样做。 结束路径在增加速度之前很重要 。",
-        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "第一辆车一转一转,两列行;制动也需要时间,所以向前看弯曲。"
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "第一辆车一转一转,两列行;制动也需要时间,所以向前看弯曲。",
+        "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win.": "冲线 ·（+3，0）. 先过终点者获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "reset": "重置赛车",
@@ -1275,25 +1282,156 @@
         "text": "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed."
       },
       {
-        "text": "Accelerate horizontally from rest. The car advances one column because its speed is now one.",
+        "move": {
+          "ax": 1,
+          "ay": 0
+        },
+        "text": "Accelerate horizontally from rest. The car advances one column because its speed is now one."
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        },
+        "text": "The opponent does the same in its lane. Lining up the path matters before adding more speed."
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        },
+        "text": "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend."
+      },
+      {
         "move": {
           "ax": 1,
           "ay": 0
         }
       },
       {
-        "text": "The opponent does the same in its lane. Lining up the path matters before adding more speed.",
+        "move": {
+          "ax": 1,
+          "ay": 1
+        }
+      },
+      {
         "move": {
           "ax": 1,
           "ay": 0
         }
       },
       {
-        "text": "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.",
         "move": {
           "ax": 1,
           "ay": 0
         }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 1
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": -1
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": -1
+        }
+      },
+      {
+        "move": {
+          "ax": 0,
+          "ay": -1
+        }
+      },
+      {
+        "move": {
+          "ax": 0,
+          "ay": -1
+        }
+      },
+      {
+        "move": {
+          "ax": 0,
+          "ay": 1
+        }
+      },
+      {
+        "move": {
+          "ax": 0,
+          "ay": 1
+        }
+      },
+      {
+        "move": {
+          "reset": true
+        }
+      },
+      {
+        "move": {
+          "reset": true
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": -1
+        }
+      },
+      {
+        "move": {
+          "ax": 1,
+          "ay": -1
+        }
+      },
+      {
+        "move": {
+          "ax": -1,
+          "ay": 1
+        },
+        "text": "Cross finish · (+3, 0). First to cross the finish line wins. This move will give P1 the win."
       }
     ]
   }

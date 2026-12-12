@@ -3955,7 +3955,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "نقل كل ما تبذلونه من القطع في الأراضي الوطن المعاكس. استخدام قطع أخرى كأحجار يخطو.",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "اللاعب 1 · حدد القطعة على j2 → اقفز إلى h4 → إنهاء الدور\nالقفز فوق مساحة محتلة إلى هبوط فارغ. قطعة قفز يبقى في مكانه.",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "اللاعب 2 · حدد القطعة على a10 → اقفز إلى c8 → إنهاء الدور\nالخصم أيضا يقفز من معسكر البداية. حفظ القطع قريبة يعطي العدائين في وقت لاحق المزيد من الحجارة يخطو.",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "اللاعب 1\nحرك عداءً أبعد عبر اللوحة. ابحث دائمًا عن قفزة ثانية قبل إنهاء الحركة."
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "اللاعب 1\nحرك عداءً أبعد عبر اللوحة. ابحث دائمًا عن قفزة ثانية قبل إنهاء الحركة.",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "اللاعب 2 · حدد القطعة على j5 → انتقل إلى j4\nستنقل هذه الحركة القطعة الأخيرة إلى خط النهاية. سيفوز اللاعب 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -3992,7 +3993,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Verschieben Sie alle Ihre Stücke in das entgegengesetzte Heimatgebiet. Verwenden Sie andere Stücke als Trittsteine.",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Spieler 1 · Figur auf j2 auswählen → Springe nach h4 → Zug beenden\nSpringt über einen besetzten Raum zu einer leeren Landung. Das springende Stück bleibt an seinem Platz.",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Spieler 2 · Figur auf a10 auswählen → Springe nach c8 → Zug beenden\nDer Gegner springt auch aus dem Startlager. Die Nähe der Stücke gibt später Läufern mehr Trittsteine.",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Spieler 1\nBewegen Sie einen Läufer weiter über das Brett. Suchen Sie immer nach einem zweiten Sprung, bevor Sie den Zug beenden."
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Spieler 1\nBewegen Sie einen Läufer weiter über das Brett. Suchen Sie immer nach einem zweiten Sprung, bevor Sie den Zug beenden.",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "Spieler 2 · Figur auf j5 auswählen → Nach j4 ziehen\nDieser Zug bringt die letzte Figur ins Ziel. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4029,7 +4031,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Mueva todas sus piezas al territorio de casa opuesto. Utilice otras piezas como piedras de paso.",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Jugador 1 · Seleccionar pieza en j2 → Saltar a h4 → Terminar turno\nSalta sobre un espacio ocupado a un aterrizaje vacío. La pieza saltada permanece en su lugar.",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Jugador 2 · Seleccionar pieza en a10 → Saltar a c8 → Terminar turno\nEl oponente también salta fuera del campo de partida. Mantener las piezas cerca da más corredores más piedras de paso.",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jugador 1\nMueve un corredor más lejos a través del tablero. Siempre busca un segundo salto antes de terminar el movimiento."
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jugador 1\nMueve un corredor más lejos a través del tablero. Siempre busca un segundo salto antes de terminar el movimiento.",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "Jugador 2 · Seleccionar pieza en j5 → Mover a j4\nEsta jugada llevará la última ficha a la meta. Ganará el jugador 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4066,7 +4069,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Déplacez toutes vos pièces dans le territoire d'origine opposé. Utilisez d'autres pièces comme pierres de marche.",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Joueur 1 · Choisir la pièce en j2 → Sauter vers h4 → Terminer le tour\nSautez sur un espace occupé pour un atterrissage vide. L'élément sauté reste en place.",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Joueur 2 · Choisir la pièce en a10 → Sauter vers c8 → Terminer le tour\nL'adversaire saute également du camp de départ. Garder les pièces près donne plus de marches aux coureurs.",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Joueur 1\nDéplacez un coureur plus loin dans le tableau. Cherchez toujours un deuxième saut avant de terminer le mouvement."
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Joueur 1\nDéplacez un coureur plus loin dans le tableau. Cherchez toujours un deuxième saut avant de terminer le mouvement.",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "Joueur 2 · Choisir la pièce en j5 → Déplacer en j4\nCe coup amènera le dernier pion à l’arrivée. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4103,7 +4107,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "अपने सभी टुकड़ों को विपरीत घर के क्षेत्र में स्थानांतरित करें। अन्य टुकड़ों का उपयोग स्टेपिंग पत्थर के रूप में करें।",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "खिलाड़ी 1 · j2 की गोटी चुनें → h4 पर कूदें → बारी समाप्त करें\nएक खाली लैंडिंग के लिए एक कब्जे वाले स्थान पर कूदें। कूदने वाला टुकड़ा जगह पर है।",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "खिलाड़ी 2 · a10 की गोटी चुनें → c8 पर कूदें → बारी समाप्त करें\nविरोधी भी प्रारंभिक शिविर से बाहर निकलता है। टुकड़ों को करीब रखने से बाद के दौड़ने वालों को अधिक कदम-दर-कदम पत्थर मिलते हैं।",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "खिलाड़ी 1\nएक चालक को बोर्ड के माध्यम से आगे बढ़ाएं। हमेशा कदम खत्म करने से पहले एक दूसरा कूदने की तलाश करें।"
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "खिलाड़ी 1\nएक चालक को बोर्ड के माध्यम से आगे बढ़ाएं। हमेशा कदम खत्म करने से पहले एक दूसरा कूदने की तलाश करें।",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "खिलाड़ी 2 · j5 की गोटी चुनें → j4 पर चलें\nयह चाल आखिरी मोहरे को मंज़िल तक पहुँचाएगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4140,7 +4145,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Mova todas as suas peças para o território do lar oposto. Use outras peças como pedras de passo.",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Jogador 1 · Selecionar peça em j2 → Saltar para h4 → Terminar a vez\nSalta sobre um espaço ocupado para um aterrissamento vazio. A peça saltou permanece no lugar.",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Jogador 2 · Selecionar peça em a10 → Saltar para c8 → Terminar a vez\nO oponente também salta do acampamento inicial. Manter as peças perto dá corredores mais tarde pedras de passo.",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jogador 1\nMova um corredor mais longe do tabuleiro. Sempre procure por um segundo salto antes de terminar o movimento."
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jogador 1\nMova um corredor mais longe do tabuleiro. Sempre procure por um segundo salto antes de terminar o movimento.",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "Jogador 2 · Selecionar peça em j5 → Mover para j4\nEsta jogada levará a última peça à chegada. O jogador 2 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4177,7 +4183,8 @@
         "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "将你们所有的碎片 移到对面的本土用其他碎片作为踏脚石。",
         "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "玩家 1 · 选择 j2 上的棋子 → 跳至h4 → 结束回合\n跳过一个空位跳到空着陆 。跳弹就位",
         "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "玩家 2 · 选择 a10 上的棋子 → 跳至c8 → 结束回合\n对手也跳出营地紧紧地把碎片留着 让后来的跑者有更多踏脚石",
-        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "玩家 1\n将一个跑者移动到横跨版面的更远处。在结束移动之前总是寻找第二次跳跃。"
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "玩家 1\n将一个跑者移动到横跨版面的更远处。在结束移动之前总是寻找第二次跳跃。",
+        "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win.": "玩家 2 · 选择 j5 上的棋子 → 移到 j4\n这一步将让最后一枚棋子抵达终点。 玩家2将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4208,8 +4215,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.",
-        "move": null
+        "text": "Move all your pieces into the opposite home territory. Use other pieces as stepping stones."
       },
       {
         "text": "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.",
@@ -4238,6 +4244,593 @@
             57
           ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            1,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            88,
+            68,
+            46
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            98,
+            76,
+            58,
+            56,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            11,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            47,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            57,
+            35,
+            15
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            2,
+            4,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            45,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            15,
+            13,
+            31,
+            11
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            2,
+            4,
+            24,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            11,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            23,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            43,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            25,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            35,
+            57
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            10
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            56,
+            58
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            46,
+            68,
+            88
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            67,
+            89
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            69,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            22,
+            33
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            13
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            32,
+            34,
+            56
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            13,
+            2
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            67
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            57,
+            77,
+            99
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            79,
+            77,
+            57,
+            37,
+            15
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            58,
+            76,
+            98
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            97,
+            77,
+            57,
+            37,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            15,
+            4
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            37,
+            57,
+            77,
+            79
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            6
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            27,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            41
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            25
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            33,
+            44
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            25,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            49
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            41,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            87,
+            76
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            55
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            76,
+            65
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            57,
+            77
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            78,
+            76,
+            54
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            56,
+            78
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            65,
+            43
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            52,
+            63
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            54,
+            32
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            63,
+            74
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            43,
+            21
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            67,
+            87
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            96,
+            85
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            74,
+            96
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            85,
+            74
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            77,
+            97
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            74,
+            63
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            49,
+            59
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            63,
+            52
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            59,
+            69
+          ]
+        },
+        "text": "Player 2 · Select piece on j5 → Move to j4\nThis move will bring the last runner home. Player 2 will win."
       }
     ]
   }

@@ -4995,9 +4995,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "جرب البيدق الأبيض المربع الواحد للأمام. تقدم المحاولة القانونية البيدق ، لكنها لا تكشف عن إعداد Black.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "الأسود أيضا يتقدم على البيدق. من مقعد الأبيض تبقى قطعة الخصم مخفية.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "طور فارس الأبيض إلى c3. يهاجم الآن d5 على الرغم من أن الأبيض لا يستطيع رؤية ما قد يصل إلى هناك.",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "الأسود السلف بيدق إلى d5. الدرس يظهر هذه الخطوة، ولكن في مباراة حقيقية الأبيض يجب أن يستنتج مواقع العدو.",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "الأبيض يحاول الفارس على d5. الالتقاط المقبول يوفر معلومات جديدة ويزيل البيدق.",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "الأسود يستعيد مع الملكة. يقول لك التقاط المبلغ عنها قطعة فقدت دون الكشف عن بقية لوحة العدو."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "اختر ملك على f4 → جرّب e3. لن تكون للطرف صاحب الدور حركة قانونية مع أن ملكه ليس في كش. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5042,9 +5040,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Versuchen Sie, die weiße a-pawn ein Quadrat nach vorne. Ein legaler Versuch bringt die Bauer, aber nicht zeigen Black's Setup.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "Schwarz geht auch eine a-Pawn. Von Whites Sitz bleibt das gegnerische Stück verborgen.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Entwickeln Sie den Ritter von White zu c3. Es greift jetzt d5 an, obwohl White nicht sehen kann, was dort ankommen könnte.",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "Schwarz rückt einen Pfand auf d5 vor.Die Lektion zeigt den Zug, aber in einem echten Match muss White feindliche Orte ableiten.",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "Weiß versucht den Ritter auf d5. Die akzeptierte Einfangen liefert neue Informationen und entfernt die Bauer.",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "Eine gemeldete Einnahme sagt, dass ein Stück verloren ging, ohne den Rest des feindlichen Brettes zu enthüllen."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "König auf f4 wählen → e3 versuchen. Die Seite am Zug kann nicht ziehen, steht aber nicht im Schach. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5089,9 +5085,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Prueba el blanco un bostezo cuadrado hacia adelante. Un intento legal avanza el peón, pero no revela la configuración de Negro.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "El negro también avanza un bostezo. Desde el asiento de White la pieza del oponente permanece oculta.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Ahora ataca a d5 aunque White no puede ver lo que podría llegar allí.",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "Negro avanza un peón a d5. La lección muestra el movimiento, pero en un partido real Blanco debe inferir ubicaciones enemigas.",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "Blanco intenta el caballero en d5. La captura aceptada suministra nueva información y quita el peón.",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "Una captura reportada te dice que una pieza se perdió sin revelar el resto de la tabla enemiga."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Elige rey en f4 → Prueba e3. El bando al turno carecerá de jugada legal sin estar en jaque. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5136,9 +5130,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Essayez le pion blanc un carré en avant. Une tentative légale avance le pion, mais ne révèle pas la configuration de Black.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "Le noir avance aussi un pion. De la place de White, la pièce de l'adversaire reste cachée.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Développez le chevalier de White à c3. Il attaque maintenant d5 même si White ne voit pas ce qui pourrait arriver là.",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "Black avance un pion à d5. La leçon montre le mouvement, mais dans un vrai match blanc doit déduire les emplacements ennemis.",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "White essaie le chevalier sur le d5. La capture acceptée fournit de nouvelles informations et enlève le pion.",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "Une capture rapportée vous dit qu'une pièce a été perdue sans révéler le reste du tableau ennemi."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Sélectionner roi en f4 → Essayer e3. Le camp au trait n’aura aucun coup légal sans être en échec. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5183,9 +5175,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "सफेद एक वर्ग आगे कोशिश करें. एक कानूनी प्रयास प्यादा, लेकिन काला सेटअप नहीं दिखाता.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "ब्लैक ने एक-पिप भी प्रगति की है, और विरोधी की सीट से छिपा रहता है।",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "C3 के लिए व्हाइट के घोड़े को विकसित करें। यह अब D5 हमले करता है हालांकि सफेद वहाँ क्या हो सकता है।",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "काला प्रक्षेपास्त्रित एक पैदल को D5. सबक चाल दिखाता है, लेकिन एक वास्तविक मैच सफेद स्थान में होना चाहिए दुश्मनी स्थान में.",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "सफेद घोड़े की कोशिश डी5 पर. स्वीकृत रूप से नई जानकारी उपलब्ध है और प्यादों को हटा देता है.",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "रानी के साथ ब्लैक रीप. एक रिपोर्ट बताता है कि आप एक टुकड़ा खो गया है दुश्मन बोर्ड के बाकी संकेत के बिना."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "f4 पर राजा चुनें → e3 पर चाल आज़माएँ. जिसकी बारी होगी उसके पास वैध चाल नहीं होगी और राजा को शह भी नहीं होगी। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5230,9 +5220,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Tente o branco a-pawn um quadrado para frente. Uma tentativa legal avança o peão, mas não revela a configuração de Black.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "Black também avança um peão a. Do lugar de White a peça do oponente permanece escondida.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Desenvolver o cavaleiro de White para c3. Agora ataca d5 mesmo que White não possa ver o que pode chegar lá.",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "Black avança um peão para d5. A lição mostra o movimento, mas em uma verdadeira partida White deve inferir locais inimigos.",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "White tenta o cavaleiro em d5. A captura aceita fornece novas informações e remove o peão.",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "Uma captura relatada diz que uma peça foi perdida sem revelar o resto da placa inimiga."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Selecionar rei em f4 → Tente e3. O lado a jogar ficará sem lance legal e sem estar em xeque. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5277,9 +5265,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "白大号的白大号的一平方向前试。法律尝试先推进了当子,但并未显示黑板的设置。",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "黑手党也推进了一只手当,从白手座上,对手的碎片仍然隐藏着。",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "白种人骑士发展到C3,现在它攻击d5 尽管白种人看不到会到达那里的东西",
-        "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.": "黑色的棋子是D5. 教训显示了这个动作, 但真正的吻合中 白方必须推断敌人的位置。",
-        "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.": "白军在D5上尝试骑士 被接受的捕捉提供新信息 并移除了棋子",
-        "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.": "据报的捕捉显示 一块碎片丢失了"
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "选择 f4 的王 → 试走到 e3. 轮到对方时，王没有被将军，却无任何合法走法。 对局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5320,31 +5306,30 @@
         "text": "Checkmate the hidden opposing king. You see your own pieces and rely on the referee's reports about accepted moves and captures."
       },
       {
-        "text": "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.",
         "move": {
           "from": 8,
           "to": 16,
           "promo": ""
-        }
+        },
+        "text": "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup."
       },
       {
-        "text": "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.",
         "move": {
           "from": 48,
           "to": 40,
           "promo": ""
-        }
+        },
+        "text": "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden."
       },
       {
-        "text": "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.",
         "move": {
           "from": 1,
           "to": 18,
           "promo": ""
-        }
+        },
+        "text": "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there."
       },
       {
-        "text": "Black advances a pawn to d5. The lesson shows the move, but in a real match White must infer enemy locations.",
         "move": {
           "from": 51,
           "to": 35,
@@ -5352,7 +5337,6 @@
         }
       },
       {
-        "text": "White tries the knight on d5. The accepted capture supplies new information and removes the pawn.",
         "move": {
           "from": 18,
           "to": 35,
@@ -5360,12 +5344,1657 @@
         }
       },
       {
-        "text": "Black recaptures with the queen. A reported capture tells you a piece was lost without revealing the rest of the enemy board.",
         "move": {
           "from": 59,
           "to": 35,
           "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 19,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 2,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 4,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 8,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 35,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 20,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 13,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 8,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 36,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 27,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 63,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 25,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 63,
+          "to": 0,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 3,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 44,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 0,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 10,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 10,
+          "to": 42,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 1,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 5,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 48,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 61,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 39,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 9,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 50,
+          "to": 49,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 57,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 7,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 55,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 6,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 58,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 55,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 54,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 14,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 58,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 62,
+          "promo": "N"
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 51,
+          "to": 59,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 31,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 62,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 23,
+          "to": 15,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 59,
+          "to": 60,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 22,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 53,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 21,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 30,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 21,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 52,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 29,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 20,
+          "promo": ""
+        },
+        "text": "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw."
       }
     ]
   }

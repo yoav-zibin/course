@@ -2578,7 +2578,8 @@
         "The highest total after five hands wins.": "يفوز صاحب أكبر مجموع بعد خمس أيادٍ.",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "اللاعب 1 · راهن بـ 5. جعل أصغر استمرار الرهان على البقاء في اليد ورؤية المزيد من بطاقات المجتمع.",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "اللاعب 2 · راهن بـ 5. اللاعب الثاني يحد أيضا من المبلغ في خطر. الشوارع في وقت لاحق تجلب المزيد من المعلومات ولكن تتطلب قرارا آخر.",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "اللاعب 1 · راهن بـ 5. تُكشف بطاقة مشتركة بعد أن يتصرف كل من بقي في اليد."
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "اللاعب 1 · راهن بـ 5. تُكشف بطاقة مشتركة بعد أن يتصرف كل من بقي في اليد.",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "رفع في شارع الرهان الأخير. تسوية اليدين سوف تترك الأرصدة في 200 و 400. لاعب 2 سيفوز."
       },
       "client_strings": {
         "community": "الأوراق المشتركة",
@@ -2638,7 +2639,8 @@
         "The highest total after five hands wins.": "Nach fünf Händen gewinnt der höchste Chipstand.",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Spieler 1 · 5 setzen. Machen Sie die kleinste Fortsetzung Wette, um in der Hand zu bleiben und sehen Sie mehr von den Community-Karten.",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Spieler 2 · 5 setzen. Der zweite Spieler begrenzt auch den Betrag in Gefahr. Später Straßen bringen mehr Informationen, sondern erfordern eine andere Entscheidung.",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Spieler 1 · 5 setzen. Eine Gemeinschaftskarte wird aufgedeckt, sobald alle verbliebenen Spieler gehandelt haben."
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Spieler 1 · 5 setzen. Eine Gemeinschaftskarte wird aufgedeckt, sobald alle verbliebenen Spieler gehandelt haben.",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "Erheben Sie sich auf der letzten Wettstraße. Die Einstellung der Hände wird die Balancen bei 200 und 400 verlassen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "community": "Gemeinschaftskarten",
@@ -2698,7 +2700,8 @@
         "The highest total after five hands wins.": "Gana quien tenga más fichas tras cinco manos.",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Jugador 1 · Apostar 5. Haga la apuesta de continuación más pequeña para permanecer en la mano y ver más de las tarjetas comunitarias.",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Jugador 2 · Apostar 5. El segundo jugador también limita la cantidad en riesgo. Más tarde las calles traen más información, pero requieren otra decisión.",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Jugador 1 · Apostar 5. Cada carta comunitaria se descubre cuando todos los que siguen en la mano han jugado."
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Jugador 1 · Apostar 5. Cada carta comunitaria se descubre cuando todos los que siguen en la mano han jugado.",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "Elevar en la última calle de apuestas. Colocar las manos dejará los saldos en 200 y 400. Jugador 2 ganará."
       },
       "client_strings": {
         "community": "Cartas comunes",
@@ -2758,7 +2761,8 @@
         "The highest total after five hands wins.": "Le total le plus élevé après cinq mains l’emporte.",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Joueur 1 · Miser 5. Faites le plus petit pari de suite pour rester dans la main et voir plus de cartes communautaires.",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Joueur 2 · Miser 5. Le deuxième joueur limite également le montant à risque. Plus tard, les rues apportent plus d'informations mais nécessitent une autre décision.",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Joueur 1 · Miser 5. Chaque carte commune est révélée après que toutes les personnes encore en jeu ont agi."
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Joueur 1 · Miser 5. Chaque carte commune est révélée après que toutes les personnes encore en jeu ont agi.",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "Levez-vous sur la dernière rue de paris. Régler les mains laissera les soldes à 200 et 400. Le joueur 2 gagnera."
       },
       "client_strings": {
         "community": "Cartes communes",
@@ -2818,7 +2822,8 @@
         "The highest total after five hands wins.": "पाँच हाथों के बाद सबसे अधिक चिप वाला खिलाड़ी जीतता है।",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "खिलाड़ी 1 · 5 का दाँव. छोटे - से समूह को हाथ में रखने और समाज के ताश के ज़्यादा कार्ड देखने के लिए न सिर्फ एक छोटी - सी जगह पर रहने की जगह बनाइए ।",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "खिलाड़ी 2 · 5 का दाँव. दूसरे खिलाड़ी भी खतरे में हैं ।",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "खिलाड़ी 1 · 5 का दाँव. हाथ में बचे सभी खिलाड़ियों की बारी के बाद एक साझा पत्ता खुलता है।"
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "खिलाड़ी 1 · 5 का दाँव. हाथ में बचे सभी खिलाड़ियों की बारी के बाद एक साझा पत्ता खुलता है।",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "अंतिम बार सड़क पर उठा लो. हाथ रखने से शेष राशि 200 और 400 पर छोड़ जाएगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "community": "साझा पत्ते",
@@ -2878,7 +2883,8 @@
         "The highest total after five hands wins.": "Vence quem tiver mais fichas após cinco mãos.",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Jogador 1 · Apostar 5. Faça a menor aposta de continuação para ficar na mão e ver mais dos cartões da comunidade.",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Jogador 2 · Apostar 5. O segundo jogador também limita a quantidade em risco. Ruas mais tarde trazer mais informações, mas requer outra decisão.",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Jogador 1 · Apostar 5. Cada carta comunitária é revelada depois que todos que continuam na mão jogarem."
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Jogador 1 · Apostar 5. Cada carta comunitária é revelada depois que todos que continuam na mão jogarem.",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "Levante na última rua de apostas. A fixação das mãos vai deixar os saldos em 200 e 400. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "community": "Cartas comunitárias",
@@ -2938,7 +2944,8 @@
         "The highest total after five hands wins.": "五手后筹码最多者获胜。",
         "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "玩家 1 · 下注 5. 将最少的继续赌注 留在手边,看到更多的社区卡。",
         "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "玩家 2 · 下注 5. 第二个玩家也限制风险金额。 以后的街道带来更多信息, 但需要做出另一项决定 。",
-        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "玩家 1 · 下注 5. 仍在本手的玩家都行动后，翻开一张公共牌。"
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "玩家 1 · 下注 5. 仍在本手的玩家都行动后，翻开一张公共牌。",
+        "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win.": "赌注在最后一街上拉起 赢家二号"
       },
       "client_strings": {
         "community": "公共牌",
@@ -2993,22 +3000,158 @@
         "text": "The highest total after five hands wins."
       },
       {
-        "text": "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.",
+        "move": {
+          "bet": 1
+        },
+        "text": "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards."
+      },
+      {
+        "move": {
+          "bet": 1
+        },
+        "text": "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision."
+      },
+      {
+        "move": {
+          "bet": 1
+        },
+        "text": "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted."
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
         "move": {
           "bet": 1
         }
       },
       {
-        "text": "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.",
         "move": {
           "bet": 1
         }
       },
       {
-        "text": "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.",
+        "move": {
+          "bet": 3
+        }
+      },
+      {
         "move": {
           "bet": 1
         }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        }
+      },
+      {
+        "move": {
+          "bet": 3
+        },
+        "text": "Raise on the last betting street. Settling the hands will leave the balances at 200 and 400. Player 2 will win."
       }
     ]
   }

@@ -2945,7 +2945,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "اقفز على الصفوف والأعمدة للأسر، وتوّج ملكًا على الصف الأخير.",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "استخدم المربعات الـ64 وخطّط لمسار يأسر أكبر عدد من قطع الخصم لإزالتها أو حصارها.",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "اللاعب 1 · حدد القطعة على b3 → انتقل إلى c4. يتقدم الرجل قطريا نحو رتبة بعيدة، حيث يمكن أن يصبح ملكا.",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "اللاعب 2 · حدد القطعة على g6 → انتقل إلى h5. الانتقال إلى الحافة يحد من الاتجاهات التي يمكن الاقتراب من هذا الرجل. ابحث في صفوف وملفات لالتقاط."
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "اللاعب 2 · حدد القطعة على g6 → انتقل إلى h5. الانتقال إلى الحافة يحد من الاتجاهات التي يمكن الاقتراب من هذا الرجل. ابحث في صفوف وملفات لالتقاط.",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "نقل المدقق من f3 إلى g4. وسوف تقدم نحو تعزيز في حين إعطاء تلك القطعة قطري جديد للهجوم.",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "القفز المدقق الخصم. بعد هذا التقاط الخصم لن يكون لها أي رد قانوني. لاعب 1 سيفوز."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2986,7 +2988,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "Springe entlang der Reihen und Linien zum Schlagen und kröne einen König auf der letzten Reihe.",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Nutze alle 64 Felder und plane die längste Schlagfolge, um den Gegner zu schlagen oder zu blockieren.",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Spieler 1 · Figur auf b3 auswählen → Nach c4 ziehen. Der Mann geht diagonal in Richtung des weit entfernten Ranges, wo er ein König werden kann.",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Spieler 2 · Figur auf g6 auswählen → Nach h5 ziehen. Das Umziehen an die Kante begrenzt die Richtungen, aus denen dieser Mann angesprochen werden kann."
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Spieler 2 · Figur auf g6 auswählen → Nach h5 ziehen. Das Umziehen an die Kante begrenzt die Richtungen, aus denen dieser Mann angesprochen werden kann.",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "Bewegen Sie den Checker von f3 nach g4. Er wird in Richtung Förderung voranschreiten, während er diesem Stück eine neue Diagonale zum Angriff gibt.",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "Springen Sie den gegnerischen Dame. Nach diesem Fang der Gegner hat keine rechtliche Antwort. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -3027,7 +3031,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "Salta por filas y columnas para capturar y corona una dama en la última fila.",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Usa las 64 casillas y planea la secuencia de capturas más larga para eliminar o bloquear al rival.",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Jugador 1 · Seleccionar pieza en b3 → Mover a c4. El hombre avanza diagonalmente hacia el rango lejano, donde puede convertirse en un rey.",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Jugador 2 · Seleccionar pieza en g6 → Mover a h5. Mover al borde limita las direcciones desde las cuales este hombre puede ser abordado. Busque a lo largo de filas y archivos para capturas."
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Jugador 2 · Seleccionar pieza en g6 → Mover a h5. Mover al borde limita las direcciones desde las cuales este hombre puede ser abordado. Busque a lo largo de filas y archivos para capturas.",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "Mueva la barra de f3 a g4. Avanzará hacia la promoción mientras que le da a esa pieza una nueva diagonal para atacar.",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "Saltar el contramaestre. Después de esta captura el oponente no tendrá respuesta legal. Jugador 1 ganará."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3068,7 +3074,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "Sautez le long des lignes et des colonnes pour capturer, et couronnez une dame sur la dernière rangée.",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Utilisez les 64 cases et préparez la plus longue prise pour éliminer ou bloquer l’adversaire.",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Joueur 1 · Choisir la pièce en b3 → Déplacer en c4. L'homme avance en diagonale vers le rang lointain, où il peut devenir roi.",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Joueur 2 · Choisir la pièce en g6 → Déplacer en h5. Le déplacement vers le bord limite les directions d'où cet homme peut être approché. Regardez le long des rangs et des fichiers pour les captures."
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Joueur 2 · Choisir la pièce en g6 → Déplacer en h5. Le déplacement vers le bord limite les directions d'où cet homme peut être approché. Regardez le long des rangs et des fichiers pour les captures.",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "Déplacez le checker de f3 à g4. Il progressera vers la promotion tout en donnant à cette pièce une nouvelle diagonale pour attaquer.",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "Sauter le vérificateur adverse. Après cette capture, l'adversaire n'aura aucune réponse légale. Le joueur 1 gagnera."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -3109,7 +3117,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "मारने के लिए पंक्तियों और स्तंभों के साथ छलांग लगाएँ, और अंतिम पंक्ति पर राजा बनाएँ।",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "सभी 64 खानों का उपयोग करें और विरोधी की गोटियाँ हटाने या रोकने के लिए सबसे लंबी पकड़-श्रृंखला बनाएँ।",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "खिलाड़ी 1 · b3 की गोटी चुनें → c4 पर चलें. वह आदमी दूर - दूर तक जाने की कोशिश करता है, जहाँ वह एक राजा बन सकता है ।",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "खिलाड़ी 2 · g6 की गोटी चुनें → h5 पर चलें. यह आदमी जिस दिशा से जा सकता है, उसकी सीमाों में जाना ।"
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "खिलाड़ी 2 · g6 की गोटी चुनें → h5 पर चलें. यह आदमी जिस दिशा से जा सकता है, उसकी सीमाों में जाना ।",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "f3 से g4 तक चेकर को खिसकाएँ. यह बढ़ने की ओर आगे बढ़ जाएगा जब कि हमला करने के लिए एक नया टुकड़ा.",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "विरोधी को पकड़ने के बाद कोई कानूनी जवाब नहीं मिलेगा. खिलाड़ी 1 जीता."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -3150,7 +3160,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "Salte ao longo de filas e colunas para capturar e coroe um rei na última fila.",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Use as 64 casas e planeje a sequência de capturas mais longa para eliminar ou bloquear o adversário.",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Jogador 1 · Selecionar peça em b3 → Mover para c4. O homem avança diagonalmente para o alto nível, onde pode se tornar um rei.",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Jogador 2 · Selecionar peça em g6 → Mover para h5. Mover para a borda limita as direções a partir das quais este homem pode ser abordado. Olhe ao longo de filas e arquivos para capturas."
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Jogador 2 · Selecionar peça em g6 → Mover para h5. Mover para a borda limita as direções a partir das quais este homem pode ser abordado. Olhe ao longo de filas e arquivos para capturas.",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "Mova o verificador de f3 para g4. Ele irá avançar para a promoção, enquanto dá a essa peça uma nova diagonal para atacar.",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "Salte o verificador oposto. Depois desta captura o oponente não terá resposta legal. O jogador 1 vai ganhar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3191,7 +3203,9 @@
         "Leap along ranks and files to capture, and crown a king on the far rank.": "沿横竖直线跳跃吃子,在底线升王。",
         "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "利用全部 64 个方格，规划吃子最多的路线，吃光或封锁对手的棋子。",
         "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "玩家 1 · 选择 b3 上的棋子 → 移到 c4. 男人向远级进军 在那里他可以成为国王",
-        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "玩家 2 · 选择 g6 上的棋子 → 移到 h5. 向边缘移动限制可以接近这个人的方向。 向各个军阶和文件看以抓捕他们 。"
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "玩家 2 · 选择 g6 上的棋子 → 移到 h5. 向边缘移动限制可以接近这个人的方向。 向各个军阶和文件看以抓捕他们 。",
+        "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack.": "将检查器从 f3 移动到 g4 。 它会向晋升前进, 并给该片以新的对角线来攻击 。",
+        "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win.": "跳过对立棋。 抓取此棋后, 对手将没有法律回应 。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3230,22 +3244,421 @@
         "text": "Move across all 64 squares and plan the longest capture route to clear or block the opposing side."
       },
       {
-        "text": "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.",
         "move": {
           "path": [
             41,
             34
           ]
-        }
+        },
+        "text": "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king."
       },
       {
-        "text": "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.",
         "move": {
           "path": [
             22,
             31
           ]
+        },
+        "text": "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures."
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            38
+          ]
+        },
+        "text": "Move the checker from f3 to g4. It will advance toward promotion while giving that piece a new diagonal to attack."
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            27
+          ]
         }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            31,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            46,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            29,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            13,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            47,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            15,
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            22,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            22
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            35,
+            19,
+            3
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            12,
+            13
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            3,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            42,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            36,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            34,
+            36
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            44,
+            28,
+            12,
+            14
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            21,
+            20
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            14,
+            5
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            37
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            5,
+            45
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            47
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            55,
+            39
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            20,
+            29
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            45,
+            21,
+            23
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            26
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            23,
+            30
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            26,
+            34
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            30,
+            38
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            10,
+            18
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            38,
+            33,
+            1
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            8,
+            17
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            0,
+            24
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            17,
+            16
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            24,
+            0
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            0,
+            27
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            19,
+            35
+          ]
+        }
+      },
+      {
+        "move": {
+          "path": [
+            43,
+            27
+          ]
+        },
+        "text": "Jump the opposing checker. After this capture the opponent will have no legal reply. Player 1 will win."
       }
     ]
   }

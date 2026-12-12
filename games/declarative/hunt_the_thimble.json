@@ -3163,7 +3163,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "العثور على الكشتبان المخفية أولا. استخدام أدلة الساخنة والدافئة والباردة لتضييق نطاق البحث.",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "اللاعب 1 · فتّش الخانة 1\nابحث عن مكان واحد للحصول على القراءة الأولى. لم يتم العثور على الكشتبان هناك.",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "اللاعب 2 · فتّش الخانة 2\nابحث في المنطقة المجاورة وقارن دليلها مع القراءة الأولى.",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "اللاعب 1 · فتّش الخانة 6\nحاولي تحديد 6 في الصف التالي الكشتبان هناك ، لذلك ينتهي البحث على الفور."
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "اللاعب 1 · فتّش الخانة 6\nسيكشف هذا التخمين الإجابة المخفية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "cold": "بارد",
@@ -3213,7 +3213,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "Finden Sie zuerst den versteckten Fingerhut. Verwenden Sie heiße, warme und kalte Hinweise, um die Suche zu verengen.",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "Spieler 1 · Feld 1 absuchen\nSuch einen Ort, um eine erste Lesung zu bekommen. Dort wurde der Fingerhut nicht gefunden.",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "Spieler 2 · Feld 2 absuchen\nDurchsuchen Sie den benachbarten Ort und vergleichen Sie seinen Hinweis mit der ersten Lesung.",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "Spieler 1 · Feld 6 absuchen\nVersuchen Sie, Punkt sechs in der nächsten Reihe. Der Fingerhut ist da, so dass die Suche sofort endet."
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "Spieler 1 · Feld 6 absuchen\nMit diesem Tipp wird die verborgene Lösung gefunden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "cold": "Kalt",
@@ -3263,7 +3263,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "Encuentra primero el dedal oculto. Usa pistas calientes, cálidas y frías para reducir la búsqueda.",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "Jugador 1 · Explorar casilla 1\nBusca en el lugar uno para obtener una primera lectura. El dedal no ha sido encontrado allí.",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "Jugador 2 · Explorar casilla 2\nBusque en el lugar vecino y compare su pista con la primera lectura.",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "Jugador 1 · Explorar casilla 6\nPrueba el punto seis en la siguiente fila. El dedal está ahí, así que la búsqueda termina inmediatamente."
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "Jugador 1 · Explorar casilla 6\nEsta propuesta identificará la respuesta oculta. Ganará el jugador 1."
       },
       "client_strings": {
         "cold": "Frío",
@@ -3313,7 +3313,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "Trouvez d'abord le timble caché. Utilisez des indices chauds, chauds et froids pour restreindre la recherche.",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "Joueur 1 · Fouiller la case 1\nLe spot 1 pour une première lecture. Le timble n'a pas été trouvé là.",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "Joueur 2 · Fouiller la case 2\nRecherchez le point voisin et comparez son indice avec la première lecture.",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "Joueur 1 · Fouiller la case 6\nEssayez le point six sur la rangée suivante. Le timble est là, donc la recherche se termine immédiatement."
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "Joueur 1 · Fouiller la case 6\nCette proposition révélera la bonne réponse. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "cold": "Froid",
@@ -3363,7 +3363,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "सबसे पहले छिपे हुए तम्बू को ढूंढें। खोज को संकीर्ण करने के लिए गर्म, गर्म और ठंडे संकेतों का उपयोग करें।",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "खिलाड़ी 1 · खाना 1 खोजें\nपहली बार पढ़ने के लिए एक जगह खोजें। वहां गड्ढा नहीं पाया गया।",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "खिलाड़ी 2 · खाना 2 खोजें\nपड़ोसी स्थान की तलाश करें और पहली पढ़ाई के साथ इसके संकेतों की तुलना करें।",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "खिलाड़ी 1 · खाना 6 खोजें\nअगली पंक्ति में 6 अंक लगाएं। तलवार वहां है, इसलिए खोज तुरंत समाप्त हो जाती है।"
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "खिलाड़ी 1 · खाना 6 खोजें\nइस अनुमान से छिपा हुआ जवाब मिल जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "cold": "ठंडा",
@@ -3413,7 +3413,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "Encontre o dedal escondido primeiro. Use pistas quentes, quentes e frias para estreitar a busca.",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "Jogador 1 · Explorar casa 1\nBusca um ponto para obter uma primeira leitura. O dente não foi encontrado lá.",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "Jogador 2 · Explorar casa 2\nProcure no local vizinho e compare a pista com a primeira leitura.",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "Jogador 1 · Explorar casa 6\nTenta o ponto seis na próxima linha. O dente está lá, então a busca termina imediatamente."
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "Jogador 1 · Explorar casa 6\nEste palpite identificará a resposta oculta. O jogador 1 vencerá."
       },
       "client_strings": {
         "cold": "Frio",
@@ -3463,7 +3463,7 @@
         "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.": "先找到隐藏的脚印使用热、暖和冷的线索缩小搜索范围。",
         "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.": "玩家 1 · 搜索第 1 格\n搜索第一个位置, 以便进行一读。 尚未找到该点 。",
         "Player 2 · Search spot 2\nSearch the neighboring spot and compare its clue with the first reading.": "玩家 2 · 搜索第 2 格\n搜索附近地点 比较线索和一读",
-        "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.": "玩家 1 · 搜索第 6 格\n试试下一排的第六位脚印就在那里 所以搜索马上结束"
+        "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win.": "玩家 1 · 搜索第 6 格\n这次猜测将找出隐藏的答案。 玩家1将获胜。"
       },
       "client_strings": {
         "cold": "冷",
@@ -3507,8 +3507,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search.",
-        "move": null
+        "text": "Find the hidden thimble first. Use hot, warm and cold clues to narrow the search."
       },
       {
         "text": "Player 1 · Search spot 1\nSearch spot one to get a first reading. The thimble has not been found there.",
@@ -3523,10 +3522,10 @@
         }
       },
       {
-        "text": "Player 1 · Search spot 6\nTry spot six on the next row. The thimble is there, so the search ends immediately.",
         "move": {
           "cell": 5
-        }
+        },
+        "text": "Player 1 · Search spot 6\nThis guess will identify the hidden answer. Player 1 will win."
       }
     ]
   }

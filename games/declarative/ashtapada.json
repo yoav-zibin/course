@@ -969,7 +969,8 @@
         "Bring your racing pieces home ahead of the other side.": "أحضر قطع السباق الخاصة بك إلى المنزل قبل الجانب الآخر.",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "اللاعب 1 · 1 → حرّك القطعة 1\nاستخدم الرمية المتوفرة على قطعة واحدة لبدء رحلتها حول المسار.",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "اللاعب 2 · 4 → حرّك القطعة 4\nالخصم يرتكب عداء مختلف. مشاهدة المربعات الآمنة ملحوظ عندما يقترب منافسيه.",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "اللاعب 1 · 2 → حرّك القطعة 2\nتقدم عداء آخر. يمنحك التقدم في الانتشار المزيد من الخيارات في الرميات اللاحقة."
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "اللاعب 1 · 2 → حرّك القطعة 2\nتقدم عداء آخر. يمنحك التقدم في الانتشار المزيد من الخيارات في الرميات اللاحقة.",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "اللاعب 1 · 3 → حرّك القطعة 3\nهذه الحركة رقم 300، وهي الأخيرة المسموح بها. ستنتهي المباراة بالتعادل."
       }
     },
     "de": {
@@ -1015,7 +1016,8 @@
         "Bring your racing pieces home ahead of the other side.": "Bringen Sie Ihre Rennstücke vor die andere Seite.",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Spieler 1 · 1 → Figur 1 ziehen\nVerwenden Sie den verfügbaren Wurf auf einem Stück, um seine Reise um die Strecke zu starten.",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Spieler 2 · 4 → Figur 4 ziehen\nDer Gegner verpflichtet einen anderen Läufer. Beobachten Sie die markierten sicheren Plätze, wenn Rivalen näher kommen.",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Spieler 1 · 2 → Figur 2 ziehen\nNoch einen Läufer vorrücken. Verbreiten Fortschritt gibt Ihnen mehr Möglichkeiten auf später Werfe."
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Spieler 1 · 2 → Figur 2 ziehen\nNoch einen Läufer vorrücken. Verbreiten Fortschritt gibt Ihnen mehr Möglichkeiten auf später Werfe.",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "Spieler 1 · 3 → Figur 3 ziehen\nDies ist Zug 300, der letzte erlaubte Zug. Die Partie wird unentschieden enden."
       }
     },
     "es": {
@@ -1061,7 +1063,8 @@
         "Bring your racing pieces home ahead of the other side.": "Lleva tus piezas de carreras a casa por delante del otro lado.",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Jugador 1 · 1 → Mover el peón 1\nUtilice el lanzamiento disponible en una pieza para iniciar su viaje alrededor de la pista.",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Jugador 2 · 4 → Mover el peón 4\nEl oponente comete un corredor diferente. Vea los cuadrados de seguridad marcados cuando los rivales se acercan.",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Jugador 1 · 2 → Mover el peón 2\nAvance otro corredor. Difundir el progreso le da más opciones en lanzamientos posteriores."
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Jugador 1 · 2 → Mover el peón 2\nAvance otro corredor. Difundir el progreso le da más opciones en lanzamientos posteriores.",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "Jugador 1 · 3 → Mover el peón 3\nEsta es la jugada 300, la última permitida. La partida terminará en empate."
       }
     },
     "fr": {
@@ -1107,7 +1110,8 @@
         "Bring your racing pieces home ahead of the other side.": "Ramène tes pièces de course à la maison devant l'autre côté.",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Joueur 1 · 1 → Jouer le pion 1\nUtilisez le lancer disponible sur une pièce pour commencer son voyage autour de la piste.",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Joueur 2 · 4 → Jouer le pion 4\nL'adversaire engage un coureur différent. Regardez les carrés marqués quand les rivaux s'approchent.",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Joueur 1 · 2 → Jouer le pion 2\nAvancez un autre coureur. La propagation des progrès vous donne plus de choix sur les lancers ultérieurs."
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Joueur 1 · 2 → Jouer le pion 2\nAvancez un autre coureur. La propagation des progrès vous donne plus de choix sur les lancers ultérieurs.",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "Joueur 1 · 3 → Jouer le pion 3\nC’est le coup numéro 300, le dernier autorisé. La partie se terminera par un match nul."
       }
     },
     "hi": {
@@ -1153,7 +1157,8 @@
         "Bring your racing pieces home ahead of the other side.": "अपने दौड़ टुकड़ों को दूसरी तरफ से सामने घर लाएं।",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "खिलाड़ी 1 · 1 → गोटी 1 चलाएँ\nट्रैक के चारों ओर अपनी यात्रा शुरू करने के लिए एक टुकड़े पर उपलब्ध फेंक का उपयोग करें।",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "खिलाड़ी 2 · 4 → गोटी 4 चलाएँ\nविरोधी एक अलग दौड़ने वाला कार्य करता है। सुरक्षित मैदानों को देखो जब प्रतिद्वंद्वियों निकट आते हैं।",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "खिलाड़ी 1 · 2 → गोटी 2 चलाएँ\nएक और रनर को आगे बढ़ाएं। प्रगति का विस्तार आपको बाद में फेंकने पर अधिक विकल्प देता है।"
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "खिलाड़ी 1 · 2 → गोटी 2 चलाएँ\nएक और रनर को आगे बढ़ाएं। प्रगति का विस्तार आपको बाद में फेंकने पर अधिक विकल्प देता है।",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "खिलाड़ी 1 · 3 → गोटी 3 चलाएँ\nयह चाल संख्या 300 है, जो आखिरी अनुमत चाल है। खेल बराबरी पर समाप्त होगा।"
       }
     },
     "pt": {
@@ -1199,7 +1204,8 @@
         "Bring your racing pieces home ahead of the other side.": "Traga as suas peças de corrida para casa antes do outro lado.",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Jogador 1 · 1 → Mover o peão 1\nUse o lançamento disponível em uma peça para começar a sua viagem ao redor da pista.",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Jogador 2 · 4 → Mover o peão 4\nO oponente comete um corredor diferente. Observe os quadrados seguros marcados quando os rivais se aproximam.",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Jogador 1 · 2 → Mover o peão 2\nAvançar outro corredor. Difundir o progresso dá-lhe mais escolhas em lances posteriores."
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Jogador 1 · 2 → Mover o peão 2\nAvançar outro corredor. Difundir o progresso dá-lhe mais escolhas em lances posteriores.",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "Jogador 1 · 3 → Mover o peão 3\nEsta é a jogada 300, a última permitida. A partida terminará empatada."
       }
     },
     "zh": {
@@ -1245,7 +1251,8 @@
         "Bring your racing pieces home ahead of the other side.": "把你的赛车碎片带回家 前面的对面。",
         "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "玩家 1 · 1 → 移动棋子 1\n使用可用投球的一块开始轨道上的旅程。",
         "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "玩家 2 · 4 → 移动棋子 4\n对手有不同的对手当竞争对手接近时 注意标记的安全方形",
-        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "玩家 1 · 2 → 移动棋子 2\n推进另一个选手。 传播进度可以让您在以后的投球中有更多的选择。"
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "玩家 1 · 2 → 移动棋子 2\n推进另一个选手。 传播进度可以让您在以后的投球中有更多的选择。",
+        "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw.": "玩家 1 · 3 → 移动棋子 3\n这是第300步，也是允许的最后一步。 这局将以平局结束。"
       }
     }
   },
@@ -1452,8 +1459,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bring your racing pieces home ahead of the other side.",
-        "move": null
+        "text": "Bring your racing pieces home ahead of the other side."
       },
       {
         "text": "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.",
@@ -1472,6 +1478,1492 @@
         "move": {
           "piece": 1
         }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 1
+        }
+      },
+      {
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "move": {
+          "piece": 2
+        },
+        "text": "Player 1 · 3 → Move pawn 3\nThis is move 300, the last move allowed. The game will end in a draw."
       }
     ]
   }

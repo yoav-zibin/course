@@ -1413,12 +1413,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "اللاعب 1 · “busy”. الجاسوس يقدم فكرة واسعة، مشغول، لأن الموقع غير معروف. فكرة غامضة أكثر أمانا ولكن قد تجذب الشكوك.",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "اللاعب 2 · “menu”. القائمة تشير إلى الموقع دون تسميته صراحة. المطلعين يريدون التعرف على بعضهم البعض دون مساعدة الجاسوس كثيرا.",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "اللاعب 3 · “table”. يعزز الجدول الإعداد المشترك ولكنه لا يزال يناسب أكثر من مكان واحد.",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "اللاعب 1 · “queue”. قائمة الانتظار تعكس فكرة الحشد. لاحظ ما إذا كان الدليل يوضح المعرفة أو يكرر فقط ما تضمنه الآخرون.",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "اللاعب 2 · “plate”. اللوحة أكثر تحديدا، لذلك يساعد المطلعين على التعرف على بعضهم البعض ولكن يضيق إمكانيات الجاسوس.",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "اللاعب 3 · “service”. الخدمة تناسب نفس الموقع. المجموعة لديها الآن جولتين من القرائن للمقارنة.",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "اللاعب 1 · صوّت لـ P2 → أكّد التصويت لـ P2. الجاسوس يصوت للاعب آخر لإبعاد الشك",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "اللاعب 2 · صوّت لـ P1 → أكّد التصويت لـ P1. صوت من الداخل للاعب الذي بقيت خيوطه واسعة.",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "اللاعب 3 · صوّت لـ P1 → أكّد التصويت لـ P1. التصويت الأخير يعطي الجاسوس الأغلبية. وقد أدت القرائن المجموعة إلى اللاعب الصحيح."
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "يلقي التصويت الأخير للاعب 1. لاعبين آخرين اثنين سوف تحدد بشكل صحيح الجاسوس. اللاعبين 2 و 3 سيفوز معا."
       },
       "client_strings": {
         "title": "سقوط الجاسوس",
@@ -1492,12 +1487,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Spieler 1 · “busy”. Der Spion bietet einen breiten Hinweis, beschäftigt, weil der Ort unbekannt ist. Ein vager Hinweis ist sicherer, kann aber Verdacht gewinnen.",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Spieler 2 · “menu”. Menü schlägt den Ort vor, ohne ihn direkt zu nennen. Die Insider wollen einander erkennen, ohne dem Spion zu viel zu helfen.",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Spieler 3 · “table”. Tabelle verstärkt die gemeinsame Einstellung, passt aber immer noch mehr als ein Platz.",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Spieler 1 · “queue”. Warteschlange hallt der Massenidee nach. Beachtet, ob ein Hinweis Wissen demonstriert oder einfach wiederholt, was andere angedeutet haben.",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Spieler 2 · “plate”. Die Platte ist spezifischer, so dass sie den Insidern hilft, sich gegenseitig zu identifizieren, aber die Möglichkeiten für den Spion beschränkt.",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Spieler 3 · “service”. Service passt an den gleichen Ort. Die Gruppe hat jetzt zwei Runden von Hinweisen zu vergleichen.",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Spieler 1 · Für P2 stimmen → Stimme für P2 bestätigen. Der Spion stimmt für einen anderen Spieler, um den Verdacht abzulenken.",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Spieler 2 · Für P1 stimmen → Stimme für P1 bestätigen. Ein Insider stimmt für den Spieler, dessen Hinweise breit geblieben sind.",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Spieler 3 · Für P1 stimmen → Stimme für P1 bestätigen. Die letzte Abstimmung gibt dem Spion eine Mehrheit. Die Hinweise haben die Gruppe zum richtigen Spieler geführt."
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "Die letzten Stimmen für Spieler 1 wählen. Die anderen beiden Spieler identifizieren den Spion korrekt. Spieler 2 und 3 gewinnen zusammen."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1571,12 +1561,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Jugador 1 · “busy”. El espía ofrece una pista amplia, ocupado, porque la ubicación es desconocida. Una pista vaga es más segura, pero puede atraer sospechas.",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Jugador 2 · “menu”. Menú sugiere la ubicación sin nombrarlo directamente. Los internos quieren reconocerse unos a otros sin ayudar al espía demasiado.",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Jugador 3 · “table”. La tabla refuerza el ajuste compartido, pero todavía se ajusta a más de un lugar.",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Jugador 1 · “queue”. La cola se hace eco de la idea de la multitud. Observe si una pista demuestra conocimiento o simplemente repite lo que otros han implicado.",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Jugador 2 · “plate”. La placa es más específica, por lo que ayuda a los internos a identificarse entre sí pero reduce las posibilidades para el espía.",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Jugador 3 · “service”. El servicio encaja en la misma ubicación. El grupo ahora tiene dos rondas de pistas para comparar.",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Jugador 1 · Votar por P2 → Confirmar voto por P2. El espía vota por otro jugador para desviar sospechas.",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Jugador 2 · Votar por P1 → Confirmar voto por P1. Un interno vota por el jugador cuyas pistas se mantuvieron amplias.",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Jugador 3 · Votar por P1 → Confirmar voto por P1. El último voto da al espía una mayoría. Las pistas han llevado al grupo al jugador correcto."
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "Los otros dos jugadores identificarán correctamente al espía. Los jugadores 2 y 3 ganarán juntos."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1650,12 +1635,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Joueur 1 · “busy”. L'espion offre un indice large, occupé, parce que l'emplacement est inconnu. Un indice vague est plus sûr, mais peut attirer la suspicion.",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Joueur 2 · “menu”. Menu suggère l'emplacement sans le nommer clairement. Les initiés veulent se reconnaître les uns les autres sans trop aider l'espion.",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Joueur 3 · “table”. La table renforce le cadre partagé mais convient toujours à plus d'un endroit.",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Joueur 1 · “queue”. La file d'attente fait écho à l'idée de foule. Notez si un indice démontre la connaissance ou se contente de répéter ce que d'autres ont laissé entendre.",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Joueur 2 · “plate”. La plaque est plus spécifique, donc elle aide les initiés à s'identifier les uns les autres mais réduit les possibilités pour l'espion.",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Joueur 3 · “service”. Le service est au même endroit. Le groupe a maintenant deux séries d'indices à comparer.",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Joueur 1 · Voter pour P2 → Confirmer le vote pour P2. L'espion vote pour un autre joueur pour détourner les soupçons.",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Joueur 2 · Voter pour P1 → Confirmer le vote pour P1. Un initié vote pour le joueur dont les indices restent larges.",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Joueur 3 · Voter pour P1 → Confirmer le vote pour P1. Le dernier vote donne à l'espion une majorité. Les indices ont conduit le groupe au bon joueur."
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "Les deux autres joueurs vont identifier correctement l'espion. Les joueurs 2 et 3 vont gagner ensemble."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1729,12 +1709,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "खिलाड़ी 1 · “busy”. जासूस एक बड़े सुराग पेश करता है, क्योंकि स्थान अज्ञात है ।",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "खिलाड़ी 2 · “menu”. मेन्यू संकेत करता है कि बिना नामकरण के स्थान को स्पष्ट रूप से सूचित करें ।",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "खिलाड़ी 3 · “table”. लेकिन एक से ज़्यादा जगह पर, तालिका में एक - से - ज़्यादा मामले होते हैं ।",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "खिलाड़ी 1 · “queue”. लोगों के विचार को दोहराना शुरू कीजिए ।",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "खिलाड़ी 2 · “plate”. इसलिए यह अंदरूनी समझ में आता है, मगर जासूसों के लिए यह मुमकिन नहीं कि वे अपने अंदर की जाँच करें ।",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "खिलाड़ी 3 · “service”. सेवा समान स्थान पर है. समूह अब संकेत के दो दौरों के है तुलना करने के लिए.",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "खिलाड़ी 1 · P2 को वोट दें → P2 के लिए वोट पक्का करें. संदेहों को नज़रअंदाज़ करने के लिए एक अन्य खिलाड़ी के लिए जासूस वोट.",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "खिलाड़ी 2 · P1 को वोट दें → P1 के लिए वोट पक्का करें. खिलाड़ी के लिए एक भीतरी वोट जिसके सुराग विस्तृत रहे.",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "खिलाड़ी 3 · P1 को वोट दें → P1 के लिए वोट पक्का करें. अंतिम वोट जासूसों को ज्यादा बताता है. सुरागों ने सही खिलाड़ी के लिए समूह का नेतृत्व किया है."
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "खिलाड़ी 1 के लिए अंतिम वोट दें. अन्य दो खिलाड़ी जासूसों को सही तरह से पहचानेंगे. खिलाड़ी 2 तथा 3 एक साथ जीते."
       },
       "client_strings": {
         "title": "स्पायफॉल",
@@ -1808,12 +1783,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Jogador 1 · “busy”. O espião oferece uma ampla pista, ocupada, porque a localização é desconhecida. Uma pista vaga é mais segura, mas pode atrair suspeitas.",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Jogador 2 · “menu”. Menu sugere a localização sem nomeá-lo totalmente. Os insiders querem reconhecer-se uns aos outros sem ajudar o espião demais.",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Jogador 3 · “table”. A mesa reforça o ambiente compartilhado, mas ainda se encaixa em mais de um lugar.",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Jogador 1 · “queue”. A fila faz eco à ideia da multidão. Note se uma pista demonstra conhecimento ou simplesmente repete o que outros têm implicado.",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Jogador 2 · “plate”. A placa é mais específica, por isso ajuda os insiders a identificar-se uns aos outros, mas reduz as possibilidades para o espião.",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Jogador 3 · “service”. O serviço se encaixa no mesmo local. O grupo agora tem duas rodadas de pistas para comparar.",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Jogador 1 · Votar em P2 → Confirmar voto em P2. O espião vota em outro jogador para desviar a suspeita.",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Jogador 2 · Votar em P1 → Confirmar voto em P1. Um infiltrado vota pelo jogador cujas pistas permaneceram amplas.",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Jogador 3 · Votar em P1 → Confirmar voto em P1. A última votação dá ao espião a maioria, as pistas levaram o grupo ao jogador certo."
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "Lançar o último voto para o jogador 1. Os outros dois jogadores irá identificar corretamente o espião. Os jogadores 2 e 3 vão ganhar juntos."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1887,12 +1857,7 @@
         "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "玩家 1 · “busy”. 间谍提供了一条广泛的线索,忙碌,因为地点未知。一个模糊的线索更安全,但可能会引起怀疑。",
         "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "玩家 2 · “menu”. 菜单建议地点,但不给它直命名。内幕者希望彼此认识,而不会给间谍带来太多帮助。",
         "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "玩家 3 · “table”. 表加强了共同环境,但仍然符合一个以上的地方。",
-        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "玩家 1 · “queue”. 提示显示一个线索是否显示知识, 或只是重复其他人的暗示。",
-        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "玩家 2 · “plate”. 这张牌更具体, 有助于内幕人士识别对方, 但却缩小间谍的可能性。",
-        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "玩家 3 · “service”. 服务处的位置和地点相同 现在小组有两轮线索要比较",
-        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "玩家 1 · 投票给 P2 → 确认投票给 P2. 间谍投票给另一个玩家 转移怀疑",
-        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "玩家 2 · 投票给 P1 → 确认投票给 P1. 内幕人士投票支持 线索一直很宽广的玩家",
-        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "玩家 3 · 投票给 P1 → 确认投票给 P1. 上一轮投票让间谍占多数 线索已经将小组引向了正确的球员"
+        "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together.": "投最后一票给玩家 其它两个球员可以正确识别间谍"
       },
       "client_strings": {
         "title": "间谍危机",
@@ -2084,58 +2049,53 @@
         "text": "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues."
       },
       {
-        "text": "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.",
         "move": {
           "hint": "busy"
-        }
+        },
+        "text": "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion."
       },
       {
-        "text": "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.",
         "move": {
           "hint": "menu"
-        }
+        },
+        "text": "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much."
       },
       {
-        "text": "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.",
         "move": {
           "hint": "table"
-        }
+        },
+        "text": "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place."
       },
       {
-        "text": "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.",
         "move": {
           "hint": "queue"
         }
       },
       {
-        "text": "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.",
         "move": {
           "hint": "plate"
         }
       },
       {
-        "text": "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.",
         "move": {
           "hint": "service"
         }
       },
       {
-        "text": "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.",
         "move": {
           "vote": 1
         }
       },
       {
-        "text": "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.",
         "move": {
           "vote": 0
         }
       },
       {
-        "text": "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.",
         "move": {
           "vote": 0
-        }
+        },
+        "text": "Cast the last vote for Player 1. The other two players will correctly identify the spy. Players 2 and 3 will win together."
       }
     ]
   }

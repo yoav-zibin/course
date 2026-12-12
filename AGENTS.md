@@ -33,7 +33,8 @@ feature. Existing per-game suites outside Tic-tac-toe are opt-in diagnostics.
 # Walkthroughs
 
 Every new game needs a guided example on its real board. Explain the goal,
-why each move was chosen, and what the final position teaches a beginner.
+the first three moves, and why the final move will end the match. Use silent
+autoplay moves between those explanations to demonstrate a short legal finish.
 Include each caption in every locale’s tutorial strings. See the walkthrough
 contract in [the authoring guide](docs/declarative-games.md#guided-walkthroughs).
 

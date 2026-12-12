@@ -2942,7 +2942,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Acabar lo más cerca posible de nueve. Sólo el dígito de uno de la mano cuenta total.",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Jugador 2 · Plantarse\nDe pie para mantener el valor actual de la mano. Una carta extra podría empujar el total pasados nueve y envolverlo alrededor.",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Jugador 1 · Robar una carta\nLa siguiente decisión es la de dibujar, asumiendo ese riesgo en busca de un valor más fuerte.",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Jugador 1 · Plantarse\nPárate con la nueva mano. Compara el último dígito, no la suma bruta de las cartas."
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Jugador 1 · Plantarse\nPárate con la nueva mano. Compara el último dígito, no la suma bruta de las cartas.",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "Jugador 2 · Robar una carta\nEl resultado dependerá de cuántas rondas ganó cada mano acercándose más a nueve. Los jugadores terminarán con 3 / 3 rondas ganadas, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -2993,7 +2994,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Terminez le plus près possible de neuf. Seul le chiffre de la main total compte.",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Joueur 2 · Rester\nTenez-vous prêt à garder la valeur courante de la main. Une carte supplémentaire pourrait pousser le total neuf derniers et l'envelopper.",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Joueur 1 · Tirer une carte\nLa prochaine décision est de tirer, en prenant ce risque à la recherche d'une valeur plus forte.",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Joueur 1 · Rester\nTenez-vous avec la nouvelle main. Comparez les chiffres finals, pas la somme brute des cartes."
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Joueur 1 · Rester\nTenez-vous avec la nouvelle main. Comparez les chiffres finals, pas la somme brute des cartes.",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "Joueur 2 · Tirer une carte\nLe résultat dépendra de la quantité de manches gagnées en s’approchant de neuf. Les joueurs termineront avec 3 / 3 manches remportées, dans l’ordre des sièges. La partie se terminera par un match nul."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -3044,7 +3046,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Beenden Sie so nah wie möglich an neun. Nur die eine Ziffer der Handsumme zählt.",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Spieler 2 · Stehen bleiben\nStehen Sie, um den aktuellen Wert der Hand zu halten. Eine zusätzliche Karte könnte die Summe nach neun drücken und sie umwickeln.",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Spieler 1 · Karte ziehen\nDie nächste Entscheidung ist, dieses Risiko zu übernehmen, um einen stärkeren Wert zu erreichen.",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Spieler 1 · Stehen bleiben\nMit der neuen Hand stehen. Vergleichen Sie die letzte Ziffer, nicht die Rohsumme der Karten."
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Spieler 1 · Stehen bleiben\nMit der neuen Hand stehen. Vergleichen Sie die letzte Ziffer, nicht die Rohsumme der Karten.",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "Spieler 2 · Karte ziehen\nFür das Ergebnis zählt die Rundensiege durch größere Nähe zur Neun. In Sitzreihenfolge werden die Spieler 3 / 3 Rundensiege erreicht haben. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "waiting_platform": "Warten auf die Plattform…",
@@ -3095,7 +3098,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Termine o mais perto possível de nove. Apenas os dígitos do total da mão conta.",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Jogador 2 · Parar\nFique para manter o valor atual da mão. Um cartão extra pode empurrar o total de nove e enrolá-lo.",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Jogador 1 · Comprar uma carta\nA próxima decisão é tirar, assumindo esse risco em busca de um valor mais forte.",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Jogador 1 · Parar\nFique com a mão nova. Compare os últimos dígitos, não a soma bruta das cartas."
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Jogador 1 · Parar\nFique com a mão nova. Compare os últimos dígitos, não a soma bruta das cartas.",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "Jogador 2 · Comprar uma carta\nO resultado dependerá de quantas rodadas cada mão venceu ao chegar mais perto de nove. Os jogadores terminarão com 3 / 3 rodadas vencidas, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "waiting_platform": "Aguardando a plataforma…",
@@ -3146,7 +3150,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "尽可能完成近九次。 只有手总数的数位数。",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "玩家 2 · 停牌\n保持手的当前值。 额外的卡片可能会将全部九点推到过去, 并包扎它 。",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "玩家 1 · 摸牌\n下一个决定是利用这一风险来寻求更强大的价值。",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "玩家 1 · 停牌\n与新手站在一起。 比较最后的数字, 而不是牌的生价。"
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "玩家 1 · 停牌\n与新手站在一起。 比较最后的数字, 而不是牌的生价。",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "玩家 2 · 摸牌\n胜负将取决于双方凭更接近九点各自赢下的轮数。 按座位顺序，玩家最终分别赢得3 / 3轮。 这局将以平局结束。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -3197,7 +3202,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "जितना संभव हो उतना करीब नौ तक पहुंचें। केवल हाथ की संख्या कुल गिनती करती है।",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "खिलाड़ी 2 · रुकें\nहाथ के वर्तमान मूल्य को बनाए रखें। एक अतिरिक्त कार्ड पिछले कुल नौ को धक्का दे सकता है और इसे चारों ओर लपेट सकता है।",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "खिलाड़ी 1 · पत्ता खींचें\nअगला निर्णय खींचना है, एक मजबूत मूल्य की तलाश में जोखिम लेना है।",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "खिलाड़ी 1 · रुकें\nनए हाथ के साथ खड़े हो जाओ। अंतिम संख्याओं की तुलना करें, न कि कार्डों की कच्ची राशि।"
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "खिलाड़ी 1 · रुकें\nनए हाथ के साथ खड़े हो जाओ। अंतिम संख्याओं की तुलना करें, न कि कार्डों की कच्ची राशि।",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "खिलाड़ी 2 · पत्ता खींचें\nनतीजा नौ के सबसे करीब पहुँचकर जीते गए दौरों की संख्या से तय होगा। खिलाड़ियों के क्रम में जीते गए दौरों की संख्या 3 / 3 होगी। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
@@ -3248,7 +3254,8 @@
         "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "انتهي من أقرب ما يمكن من تسعة. فقط عدد الأرقام من مجموع اليد.",
         "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "اللاعب 2 · قف\nالوقوف للحفاظ على القيمة الحالية لليد. بطاقة إضافية قد تدفع إجمالي التسعة الماضية والتفاف حولها.",
         "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "اللاعب 1 · اسحب بطاقة\nالقرار التالي هو الرسم، مع أخذ هذا الخطر بحثا عن قيمة أقوى.",
-        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "اللاعب 1 · قف\nقف مع اليد الجديدة. قارن الأرقام النهائية ، وليس المجموع الخام للبطاقات."
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "اللاعب 1 · قف\nقف مع اليد الجديدة. قارن الأرقام النهائية ، وليس المجموع الخام للبطاقات.",
+        "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw.": "اللاعب 2 · اسحب بطاقة\nستتحدد النتيجة بحسب عدد الجولات التي ربحتها كل يد بالاقتراب أكثر من تسعة. سيكون عدد الجولات التي فاز بها كل لاعب 3 / 3 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "waiting_platform": "…في انتظار المنصة",
@@ -3405,8 +3412,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Finish as close to nine as possible. Only the ones digit of the hand total counts.",
-        "move": null
+        "text": "Finish as close to nine as possible. Only the ones digit of the hand total counts."
       },
       {
         "text": "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.",
@@ -3425,6 +3431,52 @@
         "move": {
           "action": "stand"
         }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "move": {
+          "action": "draw"
+        },
+        "text": "Player 2 · Draw a card\nThe result will depend on how many rounds each hand won by getting closer to nine. The players will finish with 3 / 3 round wins, in seat order. The game will end in a draw."
       }
     ]
   }

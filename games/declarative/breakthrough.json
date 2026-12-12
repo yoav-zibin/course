@@ -1866,7 +1866,8 @@
         "Get one pawn all the way to the opponent's back row.": "أحضر بيدق واحد حتى الصف الخلفي للخصم",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "اللاعب 1 · اختر البيدق في c2 → تحرك إلى c3\nتقدم بيدق للأمام مباشرة. كل خطوة إلى الأمام تجلب عداء محتمل أقرب إلى الحافة البعيدة.",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "اللاعب 2 · اختر البيدق في c7 → تحرك إلى c6\nيتقدم البيدق المقابل على نفس الملف. يمكن أن تلتقط البيادق قطريا ، وبالتالي فإن الملفات المجاورة مهمة.",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "اللاعب 1 · اختر البيدق في b2 → تحرك إلى a3\nبيدق آخر يتقدم قطريا في الفضاء. العديد من العدائين يجبرون الدفاع على تغطية أكثر من طريق واحد."
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "اللاعب 1 · اختر البيدق في b2 → تحرك إلى a3\nبيدق آخر يتقدم قطريا في الفضاء. العديد من العدائين يجبرون الدفاع على تغطية أكثر من طريق واحد.",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "اللاعب 1 · اختر البيدق في h7 → تحرك إلى h8\nستصل هذه القطعة إلى الحافة المقابلة. سيفوز اللاعب 1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1907,7 +1908,8 @@
         "Get one pawn all the way to the opponent's back row.": "Besorgen Sie sich einen Pfand bis zur hinteren Reihe des Gegners.",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Spieler 1 · Bauern auf c2 wählen → Nach c3 ziehen\nVorrücken einer Bauer geradeaus. Jeder Vorwärtsgang bringt einen potenziellen Läufer näher an den äußersten Rand.",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Spieler 2 · Bauern auf c7 wählen → Nach c6 ziehen\nDie Gegenseite der Pfand geht auf der gleichen Datei voran. Pfands kann diagonal erfassen, so dass die benachbarten Dateien wichtig sind.",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Spieler 1 · Bauern auf b2 wählen → Nach a3 ziehen\nEin anderer Bauer rückt diagonal in den Weltraum. Mehrere Läufer zwingen die Verteidigung, mehr als eine Route zu bedecken."
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Spieler 1 · Bauern auf b2 wählen → Nach a3 ziehen\nEin anderer Bauer rückt diagonal in den Weltraum. Mehrere Läufer zwingen die Verteidigung, mehr als eine Route zu bedecken.",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "Spieler 1 · Bauern auf h7 wählen → Nach h8 ziehen\nDiese Figur wird den gegenüberliegenden Rand erreichen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1948,7 +1950,8 @@
         "Get one pawn all the way to the opponent's back row.": "Consigue un peón hasta la fila de atrás del oponente.",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Jugador 1 · Elige el peón en c2 → Mueve a c3\nAvanza un peón hacia adelante. Cada movimiento hacia adelante trae un corredor potencial más cerca del borde lejano.",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Jugador 2 · Elige el peón en c7 → Mueve a c6\nEl peón opuesto avanza en el mismo archivo. Peones pueden capturar diagonalmente, por lo que los archivos vecinos importan.",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Jugador 1 · Elige el peón en b2 → Mueve a a3\nOtro peón avanza diagonalmente hacia el espacio. Varios corredores obligan a la defensa a cubrir más de una ruta."
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Jugador 1 · Elige el peón en b2 → Mueve a a3\nOtro peón avanza diagonalmente hacia el espacio. Varios corredores obligan a la defensa a cubrir más de una ruta.",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "Jugador 1 · Elige el peón en h7 → Mueve a h8\nEsta pieza llegará al borde opuesto. Ganará el jugador 1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1989,7 +1992,8 @@
         "Get one pawn all the way to the opponent's back row.": "On a un pion jusqu'au dernier rang de l'adversaire.",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Joueur 1 · Choisir le pion en c2 → Avancer en c3\nAvancez un pion tout droit. Chaque mouvement avancé rapproche un coureur potentiel du bord lointain.",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Joueur 2 · Choisir le pion en c7 → Avancer en c6\nLes avances de pion adverses sur le même fichier. Pawns peut capturer diagonalement, donc les fichiers voisins comptent.",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Joueur 1 · Choisir le pion en b2 → Avancer en a3\nUn autre pion avance diagonalement dans l'espace. Plusieurs coureurs forcent la défense à couvrir plus d'une route."
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Joueur 1 · Choisir le pion en b2 → Avancer en a3\nUn autre pion avance diagonalement dans l'espace. Plusieurs coureurs forcent la défense à couvrir plus d'une route.",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "Joueur 1 · Choisir le pion en h7 → Avancer en h8\nCette pièce atteindra le bord opposé. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2030,7 +2034,8 @@
         "Get one pawn all the way to the opponent's back row.": "विरोधी की पीछे की पंक्ति तक एक पाउंड प्राप्त करें।",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "खिलाड़ी 1 · c2 पर प्यादा चुनें → c3 पर चलें\nआगे की ओर एक कंघी सीधे आगे बढ़ें। प्रत्येक आगे की गति एक संभावित दौड़ने वाले को दूर की सीमा के करीब लाती है।",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "खिलाड़ी 2 · c7 पर प्यादा चुनें → c6 पर चलें\nविपरीत पाउंड उसी फ़ाइल पर आगे बढ़ता है। पाउन्स डायगॉनिक रूप से पकड़ सकते हैं, इसलिए पड़ोसी फ़ाइलों का मामला है।",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "खिलाड़ी 1 · b2 पर प्यादा चुनें → a3 पर चलें\nएक और पाउंड अंतरिक्ष में डायगोनल रूप से आगे बढ़ता है। कई दौड़ने वालों ने रक्षा को एक से अधिक मार्ग को कवर करने के लिए मजबूर किया।"
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "खिलाड़ी 1 · b2 पर प्यादा चुनें → a3 पर चलें\nएक और पाउंड अंतरिक्ष में डायगोनल रूप से आगे बढ़ता है। कई दौड़ने वालों ने रक्षा को एक से अधिक मार्ग को कवर करने के लिए मजबूर किया।",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "खिलाड़ी 1 · h7 पर प्यादा चुनें → h8 पर चलें\nयह मोहरा सामने वाले किनारे पर पहुँच जाएगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2071,7 +2076,8 @@
         "Get one pawn all the way to the opponent's back row.": "Arranja um peão até à fila do oponente.",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Jogador 1 · Escolher o peão em c2 → Mover para c3\nAvance um peão em frente. Cada movimento para a frente traz um corredor potencial mais perto da extremidade.",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Jogador 2 · Escolher o peão em c7 → Mover para c6\nO peão oposto avança no mesmo arquivo. Peões podem capturar diagonalmente, por isso os arquivos vizinhos importam.",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Jogador 1 · Escolher o peão em b2 → Mover para a3\nOutro peão avança diagonalmente para o espaço. Vários corredores forçam a defesa a cobrir mais de uma rota."
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Jogador 1 · Escolher o peão em b2 → Mover para a3\nOutro peão avança diagonalmente para o espaço. Vários corredores forçam a defesa a cobrir mais de uma rota.",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "Jogador 1 · Escolher o peão em h7 → Mover para h8\nEsta peça alcançará a borda oposta. O jogador 1 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2112,7 +2118,8 @@
         "Get one pawn all the way to the opponent's back row.": "单挑一个当子 一直到对手的后排",
         "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "玩家 1 · 选择 c2 的棋子 → 移动到 c3\n前面先先提一个当子每一个向前的移动都使潜在跑者更接近最远边缘。",
         "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "玩家 2 · 选择 c7 的棋子 → 移动到 c6\n同一文档上的对等当量推进。 单人可以捕捉对角, 所以相邻文件很重要 。",
-        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "玩家 1 · 选择 b2 的棋子 → 移动到 a3\n另一把棋子进太空了数名跑者迫使辩方 覆盖不止一条路线"
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "玩家 1 · 选择 b2 的棋子 → 移动到 a3\n另一把棋子进太空了数名跑者迫使辩方 覆盖不止一条路线",
+        "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win.": "玩家 1 · 选择 h7 的棋子 → 移动到 h8\n这枚棋子将抵达对边。 玩家1将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2147,8 +2154,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Get one pawn all the way to the opponent's back row.",
-        "move": null
+        "text": "Get one pawn all the way to the opponent's back row."
       },
       {
         "text": "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.",
@@ -2170,6 +2176,283 @@
           "from": 49,
           "to": 40
         }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 57,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 40,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 4,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 52,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 60,
+          "to": 53
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 49,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 38
+        }
+      },
+      {
+        "move": {
+          "from": 9,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 53,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 6,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 45,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 56,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 54
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 11
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 38,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 1,
+          "to": 10
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 37
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 7,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 7
+        },
+        "text": "Player 1 · Select pawn on h7 → Move to h8\nThis piece will reach the opposite edge. Player 1 will win."
       }
     ]
   }

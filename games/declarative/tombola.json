@@ -1566,7 +1566,8 @@
         "Complete any row of five on your ticket to win.": "اسحب الأرقام حتى يكتمل صف.",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "اللاعب 1 · اسحب رقماً. ارسم رقمًا من الحقيبة المشتركة. يتم وضع علامة على كل تذكرة تحتوي عليها تلقائيًا ، حتى عندما يرسمها لاعب آخر. المسحوبة: 35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "اللاعب 2 · اسحب رقماً. سحب آخر يمكن أن يساعد عدة تذاكر في وقت واحد. تحقق صفوف كاملة من خمسة بدلا من عد علامات متناثرة. المسحوبة: 35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "اللاعب 1 · اسحب رقماً. اسحب الأرقام حتى يكتمل صف."
+        "Player 1 · Draw number. Simultaneous winners share the win.": "اللاعب 1 · اسحب رقماً. اسحب الأرقام حتى يكتمل صف.",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "ارسم الرقم التالي. سوف يكمل بطاقة الفوز للاعب 2. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "draw": "اسحب رقماً",
@@ -1598,7 +1599,8 @@
         "Complete any row of five on your ticket to win.": "Ziehe Zahlen bis eine Reihe vollständig ist.",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Spieler 1 · Zahl ziehen. Zeichnen Sie eine Nummer aus der geteilten Tasche. Jedes Ticket, das es enthält, wird automatisch markiert, auch wenn ein anderer Spieler es gezeichnet hat. Gezogen: 35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Spieler 2 · Zahl ziehen. Ein weiteres Ziehen kann mehreren Tickets auf einmal helfen. Überprüfen Sie komplette Reihen von fünf anstatt Zählen verstreute Markierungen. Gezogen: 35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "Spieler 1 · Zahl ziehen. Ziehe Zahlen bis eine Reihe vollständig ist."
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Spieler 1 · Zahl ziehen. Ziehe Zahlen bis eine Reihe vollständig ist.",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "Ziehen Sie die nächste Zahl. Es wird Spieler 2 . Gewinnen Karte. Spieler 2 gewinnen."
       },
       "client_strings": {
         "draw": "Zahl ziehen",
@@ -1630,7 +1632,8 @@
         "Complete any row of five on your ticket to win.": "Saca números hasta completar una fila.",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Jugador 1 · Sacar número. Dibuja un número de la bolsa compartida. Cada ticket que lo contiene se marca automáticamente, incluso cuando otro jugador lo dibuja. Sorteados: 35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Jugador 2 · Sacar número. Otro sorteo puede ayudar a varios tickets a la vez. Compruebe filas completas de cinco en lugar de contar marcas dispersas. Sorteados: 35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "Jugador 1 · Sacar número. Saca números hasta completar una fila."
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Jugador 1 · Sacar número. Saca números hasta completar una fila.",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "Dibuja el siguiente número. Completará la carta ganadora del Jugador 2. El Jugador 2 ganará."
       },
       "client_strings": {
         "draw": "Sacar número",
@@ -1662,7 +1665,8 @@
         "Complete any row of five on your ticket to win.": "Tirez des nombres pour compléter une ligne.",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Joueur 1 · Tirer un numéro. Dessinez un numéro du sac partagé. Chaque billet contenant ce dernier est marqué automatiquement, même quand un autre joueur l'a dessiné. Tirés : 35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Joueur 2 · Tirer un numéro. Un autre tirage peut aider plusieurs tickets à la fois. Vérifiez les rangées complètes de cinq plutôt que de compter les marques dispersées. Tirés : 35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "Joueur 1 · Tirer un numéro. Tirez des nombres pour compléter une ligne."
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Joueur 1 · Tirer un numéro. Tirez des nombres pour compléter une ligne.",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "Dessinez le numéro suivant. Il complétera la carte gagnante du joueur 2 , le joueur 2 gagnera."
       },
       "client_strings": {
         "draw": "Tirer un numéro",
@@ -1694,7 +1698,8 @@
         "Complete any row of five on your ticket to win.": "एक पंक्ति पूरी होने तक नंबर निकालें।",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "खिलाड़ी 1 · नंबर निकालें. साझा बैग से कई टिकट निकाले. हर टिकट जिसमें से प्राप्त होते हैं, तब भी जब अन्य खिलाड़ी इसे आकर्षित करते हैं. निकले: 35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "खिलाड़ी 2 · नंबर निकालें. एक और चित्र से कई टिकट एक साथ लगाने में मदद मिल सकती है । निकले: 35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "खिलाड़ी 1 · नंबर निकालें. एक पंक्ति पूरी होने तक नंबर निकालें।"
+        "Player 1 · Draw number. Simultaneous winners share the win.": "खिलाड़ी 1 · नंबर निकालें. एक पंक्ति पूरी होने तक नंबर निकालें।",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "अगला क्रमांक चित्र निकालऐ. यह खिलाड़ी 2 का जीते जीते जीते. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "draw": "नंबर निकालें",
@@ -1726,7 +1731,8 @@
         "Complete any row of five on your ticket to win.": "Sorteia números até completar uma linha.",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Jogador 1 · Sortear número. Desenhar um número da bolsa partilhada. Cada bilhete que o contém é marcado automaticamente, mesmo quando outro jogador o desenhou. Sorteados: 35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Jogador 2 · Sortear número. Outro sorteio pode ajudar vários tickets de uma só vez. Verifique linhas completas de cinco em vez de contar marcas dispersas. Sorteados: 35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "Jogador 1 · Sortear número. Sorteia números até completar uma linha."
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Jogador 1 · Sortear número. Sorteia números até completar uma linha.",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "Desenhar o próximo número. Ele irá completar o jogador 2 . cartão vencedor. Jogador 2 vai ganhar."
       },
       "client_strings": {
         "draw": "Sortear número",
@@ -1758,7 +1764,8 @@
         "Complete any row of five on your ticket to win.": "轮流抽号，最先填满一行获胜。",
         "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "玩家 1 · 抽号. 从共享的包中绘制数字。 包含该套的每张票都会自动标记, 即使当另一个玩家绘制时 。 已抽出：35.",
         "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "玩家 2 · 抽号. 另一张抽奖可以同时帮助几张票。 检查5行的整排, 而不是计算零散的标记 。 已抽出：35 · 70.",
-        "Player 1 · Draw number. Simultaneous winners share the win.": "玩家 1 · 抽号. 轮流抽号，最先填满一行获胜。"
+        "Player 1 · Draw number. Simultaneous winners share the win.": "玩家 1 · 抽号. 轮流抽号，最先填满一行获胜。",
+        "Draw the next number. It will complete Player 2’s winning card. Player 2 will win.": "绘制下一个数字。 这将完成玩家 2 的赢牌。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "draw": "抽号",
@@ -1895,22 +1902,338 @@
         "text": "Complete any row of five on your ticket to win."
       },
       {
-        "text": "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.",
+        "move": {
+          "draw": true
+        },
+        "text": "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35."
+      },
+      {
+        "move": {
+          "draw": true
+        },
+        "text": "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70."
+      },
+      {
+        "move": {
+          "draw": true
+        },
+        "text": "Player 1 · Draw number. Simultaneous winners share the win."
+      },
+      {
         "move": {
           "draw": true
         }
       },
       {
-        "text": "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.",
         "move": {
           "draw": true
         }
       },
       {
-        "text": "Player 1 · Draw number. Simultaneous winners share the win.",
         "move": {
           "draw": true
         }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        },
+        "text": "Draw the next number. It will complete Player 2’s winning card. Player 2 will win."
       }
     ]
   }

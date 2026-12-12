@@ -449,7 +449,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "Jugador 1 · Tomar 1. Una estrella se aleja y cinco quedan.",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "Jugador 2 · Tomar 2. Toma dos para dejar tres. Eso da al oponente más de lo que pueden tomar a la vez.",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "Jugador 1 · Tomar 2. Tomar dos deja una estrella para el otro jugador.",
-        "Player 2 · Take 1. Take the final star to win.": "Jugador 2 · Tomar 1. Toma la última estrella para ganar."
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "Toma la última estrella. El jugador 2 vaciará la pila y ganará. El jugador 2 ganará."
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -477,7 +477,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "Joueur 1 · Prendre 1. Une étoile s'en sort et cinq restent.",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "Joueur 2 · Prendre 2. Prenez deux pour laisser trois. Cela donne à l'adversaire plus qu'ils peuvent prendre à la fois.",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "Joueur 1 · Prendre 2. Prendre deux feuilles une étoile pour l'autre joueur.",
-        "Player 2 · Take 1. Take the final star to win.": "Joueur 2 · Prendre 1. Prenez la dernière étoile pour gagner."
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "Prenez la dernière étoile. Le joueur 2 videra la pile et gagnera. Le joueur 2 gagnera."
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -505,7 +505,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "Spieler 1 · 1 nehmen. Ein Stern kommt weg und fünf bleiben.",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "Spieler 2 · 2 nehmen. Nimm zwei, um drei zu verlassen. Das gibt dem Gegner mehr, als sie auf einmal nehmen können.",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "Spieler 1 · 2 nehmen. Zwei Blätter für den anderen Spieler.",
-        "Player 2 · Take 1. Take the final star to win.": "Spieler 2 · 1 nehmen. Nimm den letzten Stern, um zu gewinnen."
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "Nimm den letzten Stern. Spieler 2 wird den Stapel leeren und gewinnen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -533,7 +533,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "Jogador 1 · Pegar 1. Uma estrela sai e cinco permanecem.",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "Jogador 2 · Pegar 2. Leva dois para deixar três, o que dá ao oponente mais do que eles podem levar de uma vez.",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "Jogador 1 · Pegar 2. Tirando duas deixa uma estrela para o outro jogador.",
-        "Player 2 · Take 1. Take the final star to win.": "Jogador 2 · Pegar 1. Leva a estrela final para ganhar."
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "Pegue a última estrela. O jogador 2 vai esvaziar a pilha e ganhar. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -561,7 +561,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "玩家 1 · 取走 1 个. 一颗星星一落千丈 剩下五颗",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "玩家 2 · 取走 2 个. 以两分三秒后离开三分 对手的胜负比他们一次能承受的多",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "玩家 1 · 取走 2 个. 给另一个玩家取两颗叶子一星",
-        "Player 2 · Take 1. Take the final star to win.": "玩家 2 · 取走 1 个. 夺冠"
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "玩家二号会把球打空,赢"
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -589,7 +589,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "खिलाड़ी 1 · 1 लें. एक तारे दूर आता है और पांच रहता है.",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "खिलाड़ी 2 · 2 लें. तीन को जाने के लिए ले लो. यह विरोधी को एक बार में वे ले सकते हैं से अधिक देता है.",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "खिलाड़ी 1 · 2 लें. अन्य खिलाड़ी के लिए दो पत्ते लेना.",
-        "Player 2 · Take 1. Take the final star to win.": "खिलाड़ी 2 · 1 लें. जीतने के लिए अंतिम स्टार ले लो."
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "अंतिम तारा ले लो. खिलाड़ी 2 ढेर को खाली करेगा और जीत जाएगा. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -617,7 +617,7 @@
         "Player 1 · Take 1. One star comes away and five remain.": "اللاعب 1 · خذ 1. نجمة واحدة تأتى بعيدا وخمسة تبقى.",
         "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.": "اللاعب 2 · خذ 2. خذ اثنين لترك ثلاثة. وهذا يعطي الخصم أكثر مما يمكن أن تأخذ في وقت واحد.",
         "Player 1 · Take 2. Taking two leaves one star for the other player.": "اللاعب 1 · خذ 2. أخذ اثنين يترك نجمة واحدة للاعب الآخر.",
-        "Player 2 · Take 1. Take the final star to win.": "اللاعب 2 · خذ 1. خذ النجم النهائي للفوز."
+        "Take the last star. Player 2 will empty the pile and win. Player 2 will win.": "خذ النجم الأخير. اللاعب 2 سيفرغ الكومة ويفوز. اللاعب 2 سيفوز."
       },
       "client_strings": {
         "title": "Nine Stars (Demo)",
@@ -639,40 +639,40 @@
         "text": "The player who takes the last star wins."
       },
       {
-        "text": "Player 1 · Take 2. Take two of nine stars. Seven remain, so the other player can leave a multiple of three.",
         "move": {
           "take": 2
-        }
+        },
+        "text": "Player 1 · Take 2. Take two of nine stars. Seven remain, so the other player can leave a multiple of three."
       },
       {
-        "text": "Player 2 · Take 1. Remove one to leave six. As each move removes one or two, aim for pairs of turns that remove three altogether.",
         "move": {
           "take": 1
-        }
+        },
+        "text": "Player 2 · Take 1. Remove one to leave six. As each move removes one or two, aim for pairs of turns that remove three altogether."
       },
       {
-        "text": "Player 1 · Take 1. One star comes away and five remain.",
         "move": {
           "take": 1
-        }
+        },
+        "text": "Player 1 · Take 1. One star comes away and five remain."
       },
       {
-        "text": "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once.",
         "move": {
           "take": 2
-        }
+        },
+        "text": "Player 2 · Take 2. Take two to leave three. That gives the opponent more than they can take at once."
       },
       {
-        "text": "Player 1 · Take 2. Taking two leaves one star for the other player.",
         "move": {
           "take": 2
-        }
+        },
+        "text": "Player 1 · Take 2. Taking two leaves one star for the other player."
       },
       {
-        "text": "Player 2 · Take 1. Take the final star to win.",
         "move": {
           "take": 1
-        }
+        },
+        "text": "Take the last star. Player 2 will empty the pile and win. Player 2 will win."
       }
     ]
   }

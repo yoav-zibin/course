@@ -1190,7 +1190,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Fire in the Lake: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
         "How to play": "كيفية اللعب",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "اللاعب 1 · ضع وحدة في المنطقة 6، 3 نجوم، شاغرة. المطالبة بمنطقة فارغة قيمة مع وحدة احتياطية قبل الخصم يأخذها. ل1 P1 · 7 نقطة · 5 احتياط.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "اللاعب 2 · ضع وحدة في المنطقة 3، 2 نجوم، شاغرة. خذ منطقة مختلفة ذات قيمة عالية. الهجوم في وقت لاحق يتطلب ما يكفي من الوحدات بجانب الهدف. ل2 P2 · 5 نقطة · 5 احتياط."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "اللاعب 2 · ضع وحدة في المنطقة 3، 2 نجوم، شاغرة. خذ منطقة مختلفة ذات قيمة عالية. الهجوم في وقت لاحق يتطلب ما يكفي من الوحدات بجانب الهدف. ل2 P2 · 5 نقطة · 5 احتياط.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "ضع وحدة في المنطقة غير المطالب بها أربعة. سيبدأ نجماها في التسجيل دون الحاجة أولاً إلى طرد عدو.",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "تمرير الإجراء الأخير. القوات التي تسيطر بالفعل على الأراضي ستنتهي من المستوى في القيمة. ستنتهي اللعبة بالتعادل."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1250,7 +1252,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Fire in the Lake: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
         "How to play": "So wird gespielt",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "Spieler 1 · Einheit setzen in Gebiet 6, 3 Sterne, frei. Beanspruchen Sie eine wertvolle leere Region mit einer Reserveeinheit, bevor der Gegner sie nimmt. S1 P1 · 7 Pkt. · 5 Reserve.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Spieler 2 · Einheit setzen in Gebiet 3, 2 Sterne, frei. Nehmen Sie eine andere hochwertige Region. Später zu greifen erfordert genügend Einheiten neben dem Ziel. S2 P2 · 5 Pkt. · 5 Reserve."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Spieler 2 · Einheit setzen in Gebiet 3, 2 Sterne, frei. Nehmen Sie eine andere hochwertige Region. Später zu greifen erfordert genügend Einheiten neben dem Ziel. S2 P2 · 5 Pkt. · 5 Reserve.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "Platzieren Sie eine Einheit in nicht beanspruchten Bereich vier. Seine zwei Sterne werden beginnen, ohne zuerst einen Feind auszuschalten.",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "Die Kräfte, die bereits Territorium halten, werden Wertstufe beenden. Das Spiel endet in einem Unentschieden."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1310,7 +1314,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Fire in the Lake: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
         "How to play": "Cómo jugar",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "Jugador 1 · Colocar una unidad en Región 6, 3 estrellas, libre. Reclama una valiosa región vacía con una unidad de reserva antes de que el oponente la tome. J1 P1 · 7 pts · 5 reserva.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Jugador 2 · Colocar una unidad en Región 3, 2 estrellas, libre. Tome una región diferente de alto valor. Ataque más tarde requiere suficientes unidades junto al objetivo. J2 P2 · 5 pts · 5 reserva."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Jugador 2 · Colocar una unidad en Región 3, 2 estrellas, libre. Tome una región diferente de alto valor. Ataque más tarde requiere suficientes unidades junto al objetivo. J2 P2 · 5 pts · 5 reserva.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "Coloca una unidad en la no reclamada región cuatro. Sus dos estrellas comenzarán a anotar sin tener que desalojar primero a un enemigo.",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "Pasa la última acción. Las fuerzas que ya tienen territorio terminarán nivelando en valor. El juego terminará en empate."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1370,7 +1376,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Fire in the Lake centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
         "How to play": "Comment jouer",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "Joueur 1 · Placer une unité dans Région 6, 3 étoiles, libre. Déclarez une région vide précieuse avec une unité de réserve avant que l'adversaire ne la prenne. J1 P1 · 7 pts · 5 réserve.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Joueur 2 · Placer une unité dans Région 3, 2 étoiles, libre. Prendre une région de haute valeur différente. Attaquer plus tard nécessite assez d'unités à côté de la cible. J2 P2 · 5 pts · 5 réserve."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Joueur 2 · Placer une unité dans Région 3, 2 étoiles, libre. Prendre une région de haute valeur différente. Attaquer plus tard nécessite assez d'unités à côté de la cible. J2 P2 · 5 pts · 5 réserve.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "Placez une unité dans la région 4 non réclamée. Ses deux étoiles commenceront à marquer sans avoir d'abord à déloger un ennemi.",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "Passer la dernière action. Les forces déjà en territoire de détention finiront niveau en valeur. Le jeu se terminera par un tirage au sort."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1430,7 +1438,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "Fire in the Lake का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
         "How to play": "कैसे खेलें",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "खिलाड़ी 1 · एक इकाई रखें: क्षेत्र 6, 3 सितारे, खाली. विरोधी इसे लेने से पहले एक बहुमूल्य खाली क्षेत्र की घोषणा करें. खि1 P1 · 7 अंक · 5 रिज़र्व.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "खिलाड़ी 2 · एक इकाई रखें: क्षेत्र 3, 2 सितारे, खाली. एक अलग से उच्च मूल्य के क्षेत्र ले लो. बाद में हमला करने के लिए पर्याप्त इकाई की आवश्यकता है लक्ष्य के लिए. खि2 P2 · 5 अंक · 5 रिज़र्व."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "खिलाड़ी 2 · एक इकाई रखें: क्षेत्र 3, 2 सितारे, खाली. एक अलग से उच्च मूल्य के क्षेत्र ले लो. बाद में हमला करने के लिए पर्याप्त इकाई की आवश्यकता है लक्ष्य के लिए. खि2 P2 · 5 अंक · 5 रिज़र्व.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "बिना शत्रु को हटाने के लिए इसके दो तारे प्रारंभ होंगे.",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "अंतिम क्रिया पास करें. सेना पहले से ही क्षेत्र को धारण कर लेती है मूल्य में. खेल खत्म हो जाएगा."
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1490,7 +1500,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Fire in the Lake: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
         "How to play": "Como jogar",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "Jogador 1 · Colocar uma unidade em Região 6, 3 estrelas, livre. Reclamar uma região vazia valiosa com uma unidade de reserva antes que o oponente a leve. J1 P1 · 7 pts · 5 reserva.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Jogador 2 · Colocar uma unidade em Região 3, 2 estrelas, livre. Atacar mais tarde requer unidades suficientes ao lado do alvo. J2 P2 · 5 pts · 5 reserva."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "Jogador 2 · Colocar uma unidade em Região 3, 2 estrelas, livre. Atacar mais tarde requer unidades suficientes ao lado do alvo. J2 P2 · 5 pts · 5 reserva.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "Coloque uma unidade na região não reclamada quatro. Suas duas estrelas começarão a marcar sem primeiro ter que deslocar um inimigo.",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "Passar a última ação. As forças que já estão em território terminarão o nível em valor. O jogo terminará em empate."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1550,7 +1562,9 @@
         "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map.": "Fire in the Lake的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
         "How to play": "玩法",
         "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.": "玩家 1 · 放置一个单位：区域 6，3 星，无主. 在对方夺取前,先要求一个拥有后备部队的宝贵空地区域。 玩家1 P1 · 7 分 · 后备 5.",
-        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "玩家 2 · 放置一个单位：区域 3，2 星，无主. 取不同的高价值区域。 攻击后需要足够单位与目标相邻。 玩家2 P2 · 5 分 · 后备 5."
+        "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.": "玩家 2 · 放置一个单位：区域 3，2 星，无主. 取不同的高价值区域。 攻击后需要足够单位与目标相邻。 玩家2 P2 · 5 分 · 后备 5.",
+        "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy.": "将一个单位位于四号区域, 其两颗恒星将开始得分, 而不首先驱散敌人 。",
+        "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw.": "通过最后一个动作。 已经持有领土的力量将完成价值水平。 游戏将结束一个平局 。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1609,16 +1623,100 @@
         "text": "A simplified area-control version of Fire in the Lake: place units, attack neighbouring regions and hold the most valuable map."
       },
       {
-        "text": "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve.",
+        "move": {
+          "place": 5
+        },
+        "text": "Player 1 · Place a unit in Region 6, 3 stars, unclaimed. Claim a valuable empty region with a reserve unit before the opponent takes it. P1 P1 · 7 pts · 5 reserve."
+      },
+      {
+        "move": {
+          "place": 2
+        },
+        "text": "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve."
+      },
+      {
+        "move": {
+          "place": 3
+        },
+        "text": "Place a unit in unclaimed region four. Its two stars will start scoring without first having to dislodge an enemy."
+      },
+      {
+        "move": {
+          "place": 0
+        }
+      },
+      {
         "move": {
           "place": 5
         }
       },
       {
-        "text": "Player 2 · Place a unit in Region 3, 2 stars, unclaimed. Take a different high-value region. Attacking later requires enough units next to the target. P2 P2 · 5 pts · 5 reserve.",
+        "move": {
+          "place": 1
+        }
+      },
+      {
+        "move": {
+          "place": 4
+        }
+      },
+      {
         "move": {
           "place": 2
         }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "from": 5,
+          "to": 0
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      {
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        }
+      },
+      {
+        "move": {
+          "pass": 1
+        },
+        "text": "Pass the last action. The forces already holding territory will finish level in value. The game will end in a draw."
       }
     ]
   }

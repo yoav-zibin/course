@@ -5091,7 +5091,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "اللاعب 2 · استيقظ 8:00 · مزاج 1 · 1 لكل بلاطة. الاستيقاظ المتأخر يعطي هذا الرسام مزاج أفضل وبلاط السوق أرخص. المقايضة تعمل في وقت لاحق من اليوم.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "اللاعب 1 · استيقظ 7:00 · مزاج 0 · 2 لكل بلاطة. الاستيقاظ قبل ساعة يعطي الأولوية في السوق ، بسعر أعلى. قارن التكلفة مقابل الحصول على الألوان التي تريدها.",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "بداية الساعة الخامسة تضع هذا الرسام أولاً في ترتيب اليوم. سعر الخيار الأول هو مزاج أقل وأربعة thalers لكل بلاط السوق.",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "اللاعب 1 · اقتراح · اختم هذا التوزيع. السوق والكاتدرائية والمرسم والورشة والمسرح؛ بكل مكان ترتيب الاستيقاظ وإكمال أفعالك قبل التالي."
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "استعادة القسم الأخير من اللوحة الجدارية. سوف يترك التهديف النهائي لاعب 2 إلى الأمام على 106 نقطة. لاعب 2 سيفوز."
       },
       "client_strings": {
         "allocation": "وُزع {n} / {total} متدربين",
@@ -5197,7 +5197,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Spieler 2 · Aufstehen 8:00 · Stimmung 1 · 1 je Plättchen. Ein spätes Weck-Up gibt diesem Maler eine bessere Stimmung und billigere Marktfliesen. Der Tradeoff wirkt später am Tag.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Spieler 1 · Aufstehen 7:00 · Stimmung 0 · 2 je Plättchen. Eine Stunde früher zu erwachen gibt Priorität auf dem Markt, zu einem höheren Preis. Vergleichen Sie die Kosten gegen die Farben, die Sie wollen.",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "Der fünf Uhr Start stellt diesen Maler an erster Stelle in der Tagesordnung. Der Preis der ersten Wahl ist niedrigere Stimmung und vier Taler pro Marktfliese.",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Spieler 1 · Vorschlag · Verteilung versiegeln. Markt, Dom, Atelier, Werkstatt, Theater; je Ort nach Aufstehzeit alle eigenen Aktionen vor Nächstem."
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "Restore den letzten Abschnitt des Freskos. Letzten Punktepunkt wird Spieler 2 auf 106 Punkte voraus. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "allocation": "{n} / {total} Lehrlinge verteilt",
@@ -5303,7 +5303,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Jugador 2 · Despertar 8:00 · ánimo 1 · 1 por ficha. Un despertar tardío le da a este pintor un mejor estado de ánimo y azulejos más baratos del mercado. La compensación está actuando más tarde en el día.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Jugador 1 · Despertar 7:00 · ánimo 0 · 2 por ficha. Despertarse una hora antes da prioridad en el mercado, a un precio más alto. Compare el costo contra conseguir los colores que desea.",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "El inicio de las cinco pone a este pintor en primer lugar en el orden del día. El precio de primera elección es de menor humor y cuatro thalers por ficha de mercado.",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Jugador 1 · Sugerencia · Sellar asignación. Todos asignan en secreto todos los aprendices, máximo tres por lugar. Los planes sellados se muestran juntos. Orden: Mercado, Catedral, Estudio, Taller, Teatro. En cada lugar actúan por hora de despertar, terminando todas las acciones antes del siguiente. Se puede renunciar. Teatro solo cambia aprendices tras el PRÓXIMO ajuste al despertar."
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "Restaurar la última sección del fresco. La puntuación final dejará al jugador 2 por delante en 106 puntos. Jugador 2 ganará."
       },
       "client_strings": {
         "allocation": "{n} / {total} aprendices asignados",
@@ -5409,7 +5409,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Joueur 2 · Lever 8:00 · humeur 1 · 1 par tuile. Un réveil tardif donne à ce peintre une meilleure humeur et des carreaux de marché moins chers. Le compromis se produit plus tard dans la journée.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Joueur 1 · Lever 7:00 · humeur 0 · 2 par tuile. Se réveiller une heure plus tôt donne la priorité sur le marché, à un prix plus élevé. Comparez le coût contre obtenir les couleurs que vous voulez.",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "Le départ à cinq heures met ce peintre en premier dans l'ordre de jour. Le prix du premier choix est de moins d'humeur et quatre thalers par carrelage de marché.",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Joueur 1 · Suggestion · Sceller cette répartition. Marché, Cathédrale, Portraits, Couleurs, Théâtre ; dans chaque lieu, ordre du lever et toutes ses actions avant le suivant."
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "Restaurer la dernière partie de la fresque. La dernière note laissera le joueur 2 devant sur 106 points. Le joueur 2 gagnera."
       },
       "client_strings": {
         "allocation": "{n} / {total} apprentis placés",
@@ -5515,7 +5515,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "खिलाड़ी 2 · 8:00 उठें · मनोदशा 1 · प्रति बाज़ार पट्टी 1. एक देर से जाग उठा यह चित्रकार एक बेहतर मूड और मकान टाइल देता है. व्यापार मालिक बाद में काम कर रहा है दिन में.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "खिलाड़ी 1 · 7:00 उठें · मनोदशा 0 · प्रति बाज़ार पट्टी 2. आप जो रंग चाहते हैं, उसके लिए क़ीमत से तुलना कीजिए ।",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "पहला चुनाव कम होता है और बाज़ार के टाइल पर चार फफूँद होता है ।",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "खिलाड़ी 1 · सुझाव · यह बँटवारा बंद करें. बाज़ार, गिरजाघर, चित्रशाला, कार्यशाला, रंगमंच क्रम; हर जगह उठने के क्रम में अपनी सारी क्रियाएँ अगले से पहले।"
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "frecoto के अंतिम खण्ड को बहाल करें. अंतिम स्केल खिलाड़ी 2 को 106 बिंदु पर आगे छोड़ देगा. खिलाड़ी 2 पर."
       },
       "client_strings": {
         "allocation": "{n} / {total} प्रशिक्षु बाँटे",
@@ -5621,7 +5621,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Jogador 2 · Acordar 8:00 · humor 1 · 1 por ficha. Um despertar tardio dá a este pintor um humor melhor e telhas de mercado mais baratas. A troca está agindo mais tarde no dia.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Jogador 1 · Acordar 7:00 · humor 0 · 2 por ficha. Acordar uma hora antes dá prioridade no mercado, a um preço mais alto. Compare o custo contra obter as cores que você deseja.",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "O começo de cinco horas coloca este pintor primeiro no dia da ordem. O preço da primeira escolha é menor humor e quatro tálers por telha de mercado.",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Jogador 1 · Sugestão · Selar distribuição. Mercado, Catedral, Estúdio, Oficina, Teatro; por local ordem de despertar, todas as próprias ações antes do próximo."
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "Restaure a última seção do fresco. A pontuação final vai deixar o jogador 2 à frente em 106 pontos. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "allocation": "{n} / {total} aprendizes alocados",
@@ -5727,7 +5727,7 @@
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "玩家 2 · 8:00起床 · 心情1 · 每市场牌1塔勒. 晚觉醒让画家心情好些,市场牌价便宜些。 交易在一天晚些时候进行。",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "玩家 1 · 7:00起床 · 心情0 · 每市场牌2塔勒. 一小时前醒来后, 就会在市场上以更高的价格优先使用。 比较成本与您想要的颜色相比 。",
         "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "五点开工时将这位画家放在当年的首位。 首先选择的价格是情绪低落和每张市场牌子四个推车。",
-        "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "玩家 1 · 建议 · 密封提交此分配. 依市场、大教堂、画室、工坊、剧院结算；每处按起床先后，每位先做完自己的全部行动。"
+        "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win.": "恢复壁画的最后部分。 最后的分数将会让玩家 2 提前106分。 玩家 2 将获胜 。"
       },
       "client_strings": {
         "allocation": "已分配{n} / {total}学徒",
@@ -6141,7 +6141,153 @@
         "text": "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel."
       },
       {
-        "text": "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.",
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        },
+        "text": "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day."
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        },
+        "text": "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want."
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        },
+        "text": "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile."
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21011"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21011"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": "bc"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "58"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 11,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 17,
+          "b": 17,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 16,
+          "b": -1,
+          "c": 1,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "001"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "010"
+        }
+      },
+      {
+        "move": {
+          "type": "theatre",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "theatre",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
         "move": {
           "type": "wake",
           "a": 3,
@@ -6151,7 +6297,6 @@
         }
       },
       {
-        "text": "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.",
         "move": {
           "type": "wake",
           "a": 2,
@@ -6161,7 +6306,114 @@
         }
       },
       {
-        "text": "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.",
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21110"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "2c"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "b"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 6,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 10,
+          "b": 10,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "100"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "001"
+        }
+      },
+      {
         "move": {
           "type": "wake",
           "a": 0,
@@ -6171,14 +6423,815 @@
         }
       },
       {
-        "text": "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.",
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
         "move": {
           "type": "plan",
           "a": 0,
           "b": 0,
           "c": 0,
-          "values": "21011"
+          "values": "21110"
         }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "c5"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "2d"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 21,
+          "b": -1,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 20,
+          "b": 20,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "000"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "001"
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21110"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "d2"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": "b5"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 9,
+          "b": 3,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 8,
+          "b": -1,
+          "c": 1,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "100"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "100"
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": "98"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "2a"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 4,
+          "b": 4,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 18,
+          "b": -1,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "011"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "100"
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "8b"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "5"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 23,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 19,
+          "b": 19,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "skip",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "101"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "000"
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21210"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "a2"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "bd"
+        }
+      },
+      {
+        "move": {
+          "type": "leo",
+          "a": 22,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 24,
+          "b": 18,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "skip",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "011"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "001"
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 3,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "wake",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21111"
+        }
+      },
+      {
+        "move": {
+          "type": "plan",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "21111"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": "3d"
+        }
+      },
+      {
+        "move": {
+          "type": "market",
+          "a": 2,
+          "b": 0,
+          "c": 0,
+          "values": "8"
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 12,
+          "b": 18,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 13,
+          "b": 13,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "studio",
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "values": ""
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "001"
+        }
+      },
+      {
+        "move": {
+          "type": "blend",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "011"
+        }
+      },
+      {
+        "move": {
+          "type": "altar",
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "values": "125"
+        }
+      },
+      {
+        "move": {
+          "type": "restore",
+          "a": 7,
+          "b": 7,
+          "c": 0,
+          "values": ""
+        },
+        "text": "Restore the last section of the fresco. Final scoring will leave Player 2 ahead on 106 points. Player 2 will win."
       }
     ]
   }

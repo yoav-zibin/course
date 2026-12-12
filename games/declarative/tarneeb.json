@@ -2436,7 +2436,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Libra el número de trucos que tu pareja espera tomar, luego usa el triunfo elegido para cumplir con la oferta.",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Jugador 2 · Pasar\nPase sin levantar. Una mano incierta puede dejar el compromiso a otro jugador.",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Jugador 3 · Pasar\nUna segunda pasada mantiene la oferta abierta para la otra asociación.",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Jugador 4 · Pujar 12\nLa oferta número doce. Esto promete casi todos los trucos, así que triunfará el control y las cartas altas importarán."
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Jugador 4 · Pujar 12\nLa oferta número doce. Esto promete casi todos los trucos, así que triunfará el control y las cartas altas importarán.",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "Jugador 3 · Jugar A♥\nAsí se resolverá la última baza del reparto. Ganarán juntos los jugadores 1 y 3."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2488,7 +2489,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Faites une offre avec le nombre de tours que votre société compte prendre, puis utilisez le atout choisi pour répondre à l'offre.",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Joueur 2 · Passer\nPasser sans lever. Une main incertaine peut laisser l'engagement à un autre joueur.",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Joueur 3 · Passer\nUn deuxième laissez-passer permet de maintenir l'offre ouverte pour l'autre partenariat.",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Joueur 4 · Enchère 12\nEnchérir douze. Cela promet presque tous les tours, donc le contrôle et les cartes hautes importeront."
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Joueur 4 · Enchère 12\nEnchérir douze. Cela promet presque tous les tours, donc le contrôle et les cartes hautes importeront.",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "Joueur 3 · Jouer A♥\nCela décidera de la dernière levée de la donne. Les joueurs 1 et 3 gagneront ensemble."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2540,7 +2542,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Bieten Sie die Anzahl der Tricks, die Ihre Partnerschaft erwartet, um zu nehmen, dann verwenden Sie den gewählten Trumpf, um das Gebot zu erfüllen.",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Spieler 2 · Passen\nPass ohne zu erhöhen. Eine unsichere Hand kann das Engagement einem anderen Spieler überlassen.",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Spieler 3 · Passen\nEin zweiter Pass hält das Gebot für die andere Partnerschaft offen.",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Spieler 4 · 12 bieten\nGib mir zwölf. Dies verspricht fast jeden Stich, so Trumpf Kontrolle und hohe Karten wird wichtig."
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Spieler 4 · 12 bieten\nGib mir zwölf. Dies verspricht fast jeden Stich, so Trumpf Kontrolle und hohe Karten wird wichtig.",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "Spieler 3 · A♥ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Spieler 1 und 3 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2592,7 +2595,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Lance o número de truques que sua parceria espera tomar, em seguida, use o trunfo escolhido para atender a lance.",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Jogador 2 · Passar\nPasse sem levantar. Uma mão incerta pode deixar o compromisso para outro jogador.",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Jogador 3 · Passar\nUm segundo passe mantém a licitação aberta para a outra parceria.",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Jogador 4 · Licitar 12\nOferece-me doze. Isto promete quase todos os truques, então, controle de triunfo e cartas altas importam."
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Jogador 4 · Licitar 12\nOferece-me doze. Isto promete quase todos os truques, então, controle de triunfo e cartas altas importam.",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "Jogador 3 · Jogar A♥\nIsso decidirá a última vaza da distribuição. Os jogadores 1 e 3 vencerão juntos."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2644,7 +2648,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "买下你们合伙者想要的技巧 然后再用所选的王牌来完成投标",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "玩家 2 · 跳过\n不举手通过。不确定的手可以让另一个玩家来承担承诺。",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "玩家 3 · 跳过\n第二张通行证让另一家公司的投标公开。",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "玩家 4 · 叫牌 12\n12号赌注这几乎保证了所有的诡计 所以控制力和高卡 将很重要"
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "玩家 4 · 叫牌 12\n12号赌注这几乎保证了所有的诡计 所以控制力和高卡 将很重要",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "玩家 3 · 打出 A♥\n这将决定本副牌的最后一墩。 玩家1和3将共同获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2696,7 +2701,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "अपने भागीदारी की उम्मीद है कि लेने के लिए कितने ट्रिक्स देते हैं, फिर प्रस्ताव को पूरा करने के लिए चुने हुए ट्रम्प का उपयोग करें।",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "खिलाड़ी 2 · पास\nबढ़ने के बिना पारित करें। एक अविश्वसनीय हाथ दूसरे खिलाड़ी को प्रतिबद्धता छोड़ सकता है।",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "खिलाड़ी 3 · पास\nदूसरा पास दूसरे भागीदारी के लिए प्रस्ताव को खुला रखता है।",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "खिलाड़ी 4 · 12 की बोली\nदस दे दो। यह लगभग हर चाल का वादा करता है, इसलिए ट्रम्प नियंत्रण और उच्च कार्ड मायने रखेंगे।"
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "खिलाड़ी 4 · 12 की बोली\nदस दे दो। यह लगभग हर चाल का वादा करता है, इसलिए ट्रम्प नियंत्रण और उच्च कार्ड मायने रखेंगे।",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "खिलाड़ी 3 · A♥ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ी 1 और 3 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2748,7 +2754,8 @@
         "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "قم بعرض عدد الحيل التي تتوقع شراكتك اتخاذها ، ثم استخدم الرابح المختار لتلبية العرض.",
         "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "اللاعب 2 · مرّر\nتمرير دون رفع. يمكن أن تترك اليد غير المؤكدة الالتزام للاعب آخر.",
         "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "اللاعب 3 · مرّر\nتمريرة ثانية تبقي المزايدة مفتوحة للشراكة الأخرى.",
-        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "اللاعب 4 · زايد بـ 12\nمحاولة اثني عشر. هذا يعد كل خدعة تقريبا ، لذلك السيطرة على الرابحة والبطاقات العالية ستكون مهمة."
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "اللاعب 4 · زايد بـ 12\nمحاولة اثني عشر. هذا يعد كل خدعة تقريبا ، لذلك السيطرة على الرابحة والبطاقات العالية ستكون مهمة.",
+        "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together.": "اللاعب 3 · العب A♥\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. سيفوز اللاعبون 1 و3 معًا."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2794,8 +2801,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.",
-        "move": null
+        "text": "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid."
       },
       {
         "text": "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.",
@@ -2814,6 +2820,277 @@
         "move": {
           "bid": 12
         }
+      },
+      {
+        "move": {
+          "bid": 0
+        }
+      },
+      {
+        "move": {
+          "trump": 1
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        },
+        "text": "Player 3 · Play A♥\nThis will settle the last trick of the deal. Players 1 and 3 will win together."
       }
     ]
   }

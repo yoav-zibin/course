@@ -1646,7 +1646,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "الانتهاء مع معظم المال عن طريق شراء العقارات بثمن بخس وبيعها للشيكات عالية.",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "محاولة ألف للبقاء في مزاد الملكية. يمكن أن يفوز التمسك بملكية أفضل ، لكن كل عرض أعلى يخفض الميزانية.",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "تمرير دون الحاجة إلى محاولة. يأخذ هذا اللاعب أرخص الممتلكات المتبقية مقابل صفر ، مع الاحتفاظ بجميع أموالهم.",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "يمر اللاعب التالي أيضًا للحصول على ملكية مجانية. يجب على مقدم العرض النهائي الآن دفع العرض الكامل لأفضل واحد متبقي."
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "يمر اللاعب التالي أيضًا للحصول على ملكية مجانية. يجب على مقدم العرض النهائي الآن دفع العرض الكامل لأفضل واحد متبقي.",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "بع العقار 30. يفوز صاحب أكبر مبلغ. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -1687,7 +1688,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "Beenden Sie mit dem meisten Geld, indem Sie Immobilien billig kaufen und verkaufen sie für hohe Kontrollen.",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "Bieten Sie tausend in der Immobilien-Auktion bleiben. Halten auf kann eine bessere Eigenschaft gewinnen, aber jedes höhere Gebot reduziert sich in das Budget.",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "Pass ohne Gebot. Dieser Spieler nimmt die billigste übrige Eigenschaft für Null, halten alle ihre Bargeld.",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "Der nächste Spieler geht auch für eine freie Eigenschaft. Der Endbietende muss nun das volle Gebot für das beste übrige zahlen."
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "Der nächste Spieler geht auch für eine freie Eigenschaft. Der Endbietende muss nun das volle Gebot für das beste übrige zahlen.",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "Immobilie 30 verkaufen. Das meiste Geld gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -1728,7 +1730,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "Terminar con la mayor cantidad de dinero comprando propiedades a bajo costo y vendiéndolas para cheques altos.",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "Libra mil para permanecer en la subasta de la propiedad. Mantener en puede ganar una propiedad mejor, pero cada oferta más alta se reduce en el presupuesto.",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "Pase sin tener puja. Este jugador toma la propiedad restante más barata por cero, manteniendo todo su dinero en efectivo.",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "El siguiente jugador también pasa por una propiedad gratuita. El postor final debe ahora pagar la oferta completa para el mejor restante."
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "El siguiente jugador también pasa por una propiedad gratuita. El postor final debe ahora pagar la oferta completa para el mejor restante.",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "Vender propiedad 30. Gana quien tenga más dinero. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -1769,7 +1772,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "Terminez avec le plus d'argent en achetant des propriétés à bon marché et les vendant pour des chèques élevés.",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "Enchérir mille pour rester dans la vente aux enchères. La détention peut gagner une meilleure propriété, mais chaque plus grande soumission coupe dans le budget.",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "Passez sans avoir d'offre. Ce joueur prend la propriété restante la moins chère pour zéro, en conservant toute leur argent.",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "Le joueur suivant passe également pour une propriété gratuite. Le soumissionnaire final doit maintenant payer la totalité de l'offre pour le meilleur restant."
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "Le joueur suivant passe également pour une propriété gratuite. Le soumissionnaire final doit maintenant payer la totalité de l'offre pour le meilleur restant.",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "Vendre le bien 30. Le plus riche gagne. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -1810,7 +1814,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "सबसे अधिक पैसा खरीदने के द्वारा और उच्च जांच के लिए उन्हें बेचने के द्वारा खत्म करें.",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "संपत्ति की प्राप्ति में रहने के लिए एक हजार. पर बने रहने पर एक बेहतर संपत्ति जीत सकते हैं, लेकिन प्रत्येक उच्च आदेश बजट में कटौती.",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "बिना कहे पास जाओ. यह खिलाड़ी शून्य के लिए सबसे अधिक शेष संपत्ति लेता है, अपने सभी नकदी को बनाए.",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "अगला खिलाड़ी मुक्त संपत्ति के लिए भी जाता है. अंतिम बोलीन अब सबसे अच्छे शेष के लिए पूरे आदेश का पालन करना चाहिए."
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "अगला खिलाड़ी मुक्त संपत्ति के लिए भी जाता है. अंतिम बोलीन अब सबसे अच्छे शेष के लिए पूरे आदेश का पालन करना चाहिए.",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "संपत्ति 30 बेचें. सबसे अधिक धन वाला जीतता है। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -1851,7 +1856,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "Termine com o mais dinheiro comprando propriedades barato e vendendo-os para cheques altos.",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "Oferecer mil para ficar no leilão de propriedade. A segurar pode ganhar uma propriedade melhor, mas cada maior corte de licitação no orçamento.",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "Passe sem ter licitado. Este jogador leva a propriedade restante mais barata para zero, mantendo todo o seu dinheiro.",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "O próximo jogador também passa por uma propriedade livre. O último licitador deve agora pagar a oferta completa para o melhor restante."
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "O próximo jogador também passa por uma propriedade livre. O último licitador deve agora pagar a oferta completa para o melhor restante.",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "Vender propriedade 30. Vence quem tiver mais dinheiro. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -1892,7 +1898,8 @@
         "Finish with the most money by buying properties cheaply and selling them for high checks.": "以廉价买房 卖掉这些房产 以备高额检查 来完成最大笔的金钱",
         "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.": "持有可以赢得更好的财产,但每次高价都削减预算。",
         "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.": "球员拿最便宜的剩余财产零分 保留他们所有的现金",
-        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "下一个玩家也通过免费财产。 最后出价者现在必须全额支付剩余最佳的标价。"
+        "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.": "下一个玩家也通过免费财产。 最后出价者现在必须全额支付剩余最佳的标价。",
+        "Sell property 30. The most money wins. This move will give P1 the win.": "出售房产 30. 资金最多者获胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2008,22 +2015,233 @@
         "text": "Finish with the most money by buying properties cheaply and selling them for high checks."
       },
       {
-        "text": "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget.",
+        "move": {
+          "bid": 1
+        },
+        "text": "Bid one thousand to stay in the property auction. Holding on can win a better property, but every higher bid cuts into the budget."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash."
+      },
+      {
+        "move": {
+          "pass": true
+        },
+        "text": "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one."
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "Pass without having bid. This player takes the cheapest remaining property for zero, keeping all of their cash.",
         "move": {
           "pass": true
         }
       },
       {
-        "text": "The next player also passes for a free property. The final bidder must now pay the full bid for the best remaining one.",
+        "move": {
+          "bid": 2
+        }
+      },
+      {
         "move": {
           "pass": true
         }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "move": {
+          "sell": 23
+        }
+      },
+      {
+        "move": {
+          "sell": 6
+        }
+      },
+      {
+        "move": {
+          "sell": 22
+        }
+      },
+      {
+        "move": {
+          "sell": 12
+        }
+      },
+      {
+        "move": {
+          "sell": 9
+        }
+      },
+      {
+        "move": {
+          "sell": 20
+        }
+      },
+      {
+        "move": {
+          "sell": 2
+        }
+      },
+      {
+        "move": {
+          "sell": 26
+        }
+      },
+      {
+        "move": {
+          "sell": 15
+        }
+      },
+      {
+        "move": {
+          "sell": 21
+        }
+      },
+      {
+        "move": {
+          "sell": 27
+        }
+      },
+      {
+        "move": {
+          "sell": 5
+        }
+      },
+      {
+        "move": {
+          "sell": 16
+        }
+      },
+      {
+        "move": {
+          "sell": 17
+        }
+      },
+      {
+        "move": {
+          "sell": 10
+        }
+      },
+      {
+        "move": {
+          "sell": 18
+        }
+      },
+      {
+        "move": {
+          "sell": 29
+        }
+      },
+      {
+        "move": {
+          "sell": 28
+        }
+      },
+      {
+        "move": {
+          "sell": 25
+        }
+      },
+      {
+        "move": {
+          "sell": 11
+        }
+      },
+      {
+        "move": {
+          "sell": 3
+        }
+      },
+      {
+        "move": {
+          "sell": 24
+        }
+      },
+      {
+        "move": {
+          "sell": 19
+        }
+      },
+      {
+        "move": {
+          "sell": 30
+        },
+        "text": "Sell property 30. The most money wins. This move will give P1 the win."
       }
     ]
   }

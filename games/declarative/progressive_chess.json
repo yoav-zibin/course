@@ -2733,7 +2733,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "كش ملك العدو كل دور جديد يحصل على حركة واحدة أكثر من الدور السابق",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "الأبيض لديه حركة واحدة فقط ويتقدم في البيدق. الآن الأسود يحصل على سلسلة من خطوتين.",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "يستخدم الأسود الخطوة الأولى لدفع البيدق. يبقى المنعطف مع الأسود لأن السلسلة غير مكتملة.",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "يستخدم الأسود الخطوة الثانية على الفرس. التخطيط لكلا الحركتين معا هو الفرق الرئيسي من الشطرنج العادي."
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "يستخدم الأسود الخطوة الثانية على الفرس. التخطيط لكلا الحركتين معا هو الفرق الرئيسي من الشطرنج العادي.",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "حدد القطعة على f5 → انتقل إلى f4. لن يبقى للملك المهدد أي مخرج قانوني. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2782,7 +2783,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Schachmat der feindliche König. Jede neue Runde bekommt eine mehr Bewegung als die vorherige Runde.",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White hat nur einen Zug und bringt die a-pawn voran. Jetzt bekommt Schwarz eine Reihe von zwei Zügen.",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black nutzt den ersten Zug, um die a-pawn. Der Turn bleibt mit Black, weil die Serie unvollendet ist.",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Schwarz verwendet den zweiten Zug auf dem f-pawn. Beide Bewegungen zusammen zu planen ist der Hauptunterschied zum gewöhnlichen Schach."
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Schwarz verwendet den zweiten Zug auf dem f-pawn. Beide Bewegungen zusammen zu planen ist der Hauptunterschied zum gewöhnlichen Schach.",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "Figur auf f5 auswählen → Nach f4 ziehen. Der angegriffene König kann dem Schach nicht mehr entkommen. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2831,7 +2833,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Jaque mate al rey enemigo. Cada nuevo turno recibe un movimiento más que el turno anterior.",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White tiene un solo movimiento y avanza el bostezo. Ahora Black recibe una serie de dos movimientos.",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black usa el primer movimiento para avanzar el bostezo. El turno se queda con Black porque la serie está inacabada.",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Black usa el segundo movimiento en el bostezo. Planear ambos movimientos juntos es la principal diferencia con el ajedrez ordinario."
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Black usa el segundo movimiento en el bostezo. Planear ambos movimientos juntos es la principal diferencia con el ajedrez ordinario.",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "Seleccionar pieza en f5 → Mover a f4. El rey amenazado quedará sin escapatoria legal. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2880,7 +2883,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Vérifiez le roi ennemi, chaque nouveau tour est plus mouvementé que le précédent.",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White a juste un mouvement et avance le pion. Maintenant Black obtient une série de deux mouvements.",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black utilise le premier mouvement pour faire avancer le pion. Le tour reste avec Black parce que la série est inachevée.",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Black utilise le deuxième mouvement sur le f-pawn. La planification des deux mouvements ensemble est la principale différence avec les échecs ordinaires."
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Black utilise le deuxième mouvement sur le f-pawn. La planification des deux mouvements ensemble est la principale différence avec les échecs ordinaires.",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "Choisir la pièce en f5 → Déplacer en f4. Le roi menacé n’aura plus de parade légale. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2929,7 +2933,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "शत्रु राजा को जांचिए ।",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "सफेद में सिर्फ एक चाल है और एक-पपप की प्रगति. अब काला दो चाल की एक श्रृंखला हो जाता है.",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "काला पहले चाल का उपयोग करता है एक plape को आगे बढ़ाने के लिए. बारी काला के साथ रहता है क्योंकि क्रम अनवर है.",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "ब्लैक fphlllls पर दूसरी चाल का उपयोग करता है. दोनों चाल की देखरेख साधारण शतरंज से मुख्य अंतर है."
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "ब्लैक fphlllls पर दूसरी चाल का उपयोग करता है. दोनों चाल की देखरेख साधारण शतरंज से मुख्य अंतर है.",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "f5 की गोटी चुनें → f4 पर चलें. शह में घिरे राजा को बचाने की कोई वैध चाल नहीं रहेगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2978,7 +2983,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Cada novo giro recebe mais um passo do que o anterior.",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White tem apenas um movimento e avança o a-pawn. Agora Black recebe uma série de dois movimentos.",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black usa o primeiro passo para avançar o a-pawn. A volta permanece com Black porque a série está inacabada.",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "O preto usa o segundo movimento no f-pawn. Planejar ambos movimentos juntos é a principal diferença do xadrez comum."
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "O preto usa o segundo movimento no f-pawn. Planejar ambos movimentos juntos é a principal diferença do xadrez comum.",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "Selecionar peça em f5 → Mover para f4. O rei ameaçado ficará sem saída legal. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3027,7 +3033,8 @@
         "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "将敌人的国王将军将军,每转一个新转一个比前转一个转一个多",
         "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "白种人只有一个动作 并且推进了一只手当。现在黑种人得到一系列的两步。",
         "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "黑 黑 使用第一个动作推进一个窗帘。 转弯会留在黑 , 因为序列未完成 。",
-        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "黑手党在f-pawn上使用第二步。 计划两者同时移动是普通象棋的主要区别。"
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "黑手党在f-pawn上使用第二步。 计划两者同时移动是普通象棋的主要区别。",
+        "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win.": "选择 f5 上的棋子 → 移到 f4. 被将军的王将无路可逃。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3073,28 +3080,71 @@
         "text": "Checkmate the enemy king. Each new turn gets one more move than the preceding turn."
       },
       {
-        "text": "White has just one move and advances the a-pawn. Now Black gets a series of two moves.",
         "move": {
           "from": 8,
           "to": 16,
           "promo": ""
-        }
+        },
+        "text": "White has just one move and advances the a-pawn. Now Black gets a series of two moves."
       },
       {
-        "text": "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.",
         "move": {
           "from": 48,
           "to": 40,
           "promo": ""
-        }
+        },
+        "text": "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished."
       },
       {
-        "text": "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.",
         "move": {
           "from": 53,
           "to": 37,
           "promo": ""
+        },
+        "text": "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess."
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 28,
+          "promo": ""
         }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 3,
+          "to": 39,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 54,
+          "to": 46,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 29,
+          "promo": ""
+        },
+        "text": "Select piece on f5 → Move to f4. The threatened king will have no legal escape. This move will give P1 the win."
       }
     ]
   }

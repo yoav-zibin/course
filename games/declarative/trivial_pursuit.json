@@ -4088,7 +4088,8 @@
     "Collect category wedges, then answer the final question to win.": "Recoge cuñas de categoría, luego responde la pregunta final para ganar.",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "Jugador 1 · Tirar el dado\nRodar para determinar dónde aterriza el símbolo y qué categoría aparece.",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "Jugador 1 · George Washington\nElija George Washington como la respuesta. Una respuesta correcta puede ganar una cuña en un espacio de puntuación.",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Jugador 1 · Tirar el dado\nRecorra de nuevo la siguiente pregunta. Busque categorías que aún faltan de la colección."
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Jugador 1 · Tirar el dado\nRecorra de nuevo la siguiente pregunta. Busque categorías que aún faltan de la colección.",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "Jugador 2 · Gravity\nEsta propuesta identificará la respuesta oculta. Ganará el jugador 2."
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4113,7 +4114,8 @@
     "Collect category wedges, then answer the final question to win.": "Recueillir les coin de catégorie, puis répondre à la dernière question pour gagner.",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "Joueur 1 · Lancer le dé\nRoulez pour déterminer où les terres en jeton et quelle catégorie se présentent.",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "Joueur 1 · George Washington\nChoisissez George Washington comme réponse. Une réponse correcte peut gagner un coin sur un espace de notation.",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Joueur 1 · Lancer le dé\nFaites encore un tour pour la prochaine question. Cherchez des catégories qui manquent encore à la collection."
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Joueur 1 · Lancer le dé\nFaites encore un tour pour la prochaine question. Cherchez des catégories qui manquent encore à la collection.",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "Joueur 2 · Gravity\nCette proposition révélera la bonne réponse. Le joueur 2 remportera la partie."
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4138,7 +4140,8 @@
     "Collect category wedges, then answer the final question to win.": "Sammeln Sie Kategorie Keile, dann beantworten Sie die letzte Frage zu gewinnen.",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "Spieler 1 · Würfeln\nRollen Sie, um festzustellen, wo das Token landet und welche Kategorie kommt.",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "Spieler 1 · George Washington\nWählen Sie George Washington als Antwort. Eine richtige Antwort kann einen Keil auf einem Punkteplatz verdienen.",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Spieler 1 · Würfeln\nRollen Sie wieder für die nächste Frage. Suchen Sie nach Kategorien, die noch aus der Sammlung fehlen."
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Spieler 1 · Würfeln\nRollen Sie wieder für die nächste Frage. Suchen Sie nach Kategorien, die noch aus der Sammlung fehlen.",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "Spieler 2 · Gravity\nMit diesem Tipp wird die verborgene Lösung gefunden. Spieler 2 wird gewinnen."
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4163,7 +4166,8 @@
     "Collect category wedges, then answer the final question to win.": "Colete cunhas de categoria, em seguida, responder a pergunta final para ganhar.",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "Jogador 1 · Lançar o dado\nRole para determinar onde o símbolo aterrissado e qual categoria surge.",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "Jogador 1 · George Washington\nEscolha George Washington como resposta. Uma resposta correta pode ganhar uma cunha em um espaço de pontuação.",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Jogador 1 · Lançar o dado\nRole novamente para a próxima pergunta. Procure por categorias ainda faltando na coleção."
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "Jogador 1 · Lançar o dado\nRole novamente para a próxima pergunta. Procure por categorias ainda faltando na coleção.",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "Jogador 2 · Gravity\nEste palpite identificará a resposta oculta. O jogador 2 vencerá."
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4188,7 +4192,8 @@
     "Collect category wedges, then answer the final question to win.": "收集分类网格, 然后回答最后的问题以获胜 。",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "玩家 1 · 掷骰子\n滚动以确定象征性土地的位置和类别。",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "玩家 1 · George Washington\n选择乔治华盛顿作为答案。 正确的响应可以在评分空间上获得一个网格 。",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "玩家 1 · 掷骰子\n重新滚动以回答下一个问题。 查找收藏中仍然丢失的分类 。"
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "玩家 1 · 掷骰子\n重新滚动以回答下一个问题。 查找收藏中仍然丢失的分类 。",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "玩家 2 · Gravity\n这次猜测将找出隐藏的答案。 玩家2将获胜。"
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4213,7 +4218,8 @@
     "Collect category wedges, then answer the final question to win.": "श्रेणी जुआ इकट्ठा करें, फिर जीतने के लिए अंतिम सवाल का जवाब दें।",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "खिलाड़ी 1 · पासा फेंकें\nयह निर्धारित करने के लिए रोल करें कि टोकन जमीन कहां है और किस श्रेणी में आता है।",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "खिलाड़ी 1 · George Washington\nजवाब के रूप में जॉर्ज वाशिंगटन का चयन करें। एक सही जवाब एक स्कोर स्थान पर एक जुआ कमा सकता है।",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "खिलाड़ी 1 · पासा फेंकें\nअगले सवाल के लिए फिर से रोल करें। संग्रह से अभी भी गायब श्रेणियों की तलाश करें।"
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "खिलाड़ी 1 · पासा फेंकें\nअगले सवाल के लिए फिर से रोल करें। संग्रह से अभी भी गायब श्रेणियों की तलाश करें।",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "खिलाड़ी 2 · Gravity\nइस अनुमान से छिपा हुआ जवाब मिल जाएगा। खिलाड़ी 2 जीतेगा।"
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4238,7 +4244,8 @@
     "Collect category wedges, then answer the final question to win.": "جمع أسافين الفئة، ثم الإجابة على السؤال النهائي للفوز.",
     "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.": "اللاعب 1 · ارمِ النرد\nلفة لتحديد أين الأراضي الرمزية والفئة التي تأتي.",
     "Player 1 · George Washington\nChoose George Washington as the answer. A correct response can earn a wedge on a scoring space.": "اللاعب 1 · George Washington\nاختر جورج واشنطن كإجابة. يمكن أن تحصل الاستجابة الصحيحة على إسفين على مساحة تسجيل.",
-    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "اللاعب 1 · ارمِ النرد\nلفّ مرة أخرى للسؤال التالي. ابحث عن الفئات التي لا تزال مفقودة من المجموعة."
+    "Player 1 · Roll die\nRoll again for the next question. Look for categories still missing from the collection.": "اللاعب 1 · ارمِ النرد\nلفّ مرة أخرى للسؤال التالي. ابحث عن الفئات التي لا تزال مفقودة من المجموعة.",
+    "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win.": "اللاعب 2 · Gravity\nسيكشف هذا التخمين الإجابة المخفية. سيفوز اللاعب 2."
    },
    "client_strings": {
     "title": "Trivial Pursuit",
@@ -4257,8 +4264,7 @@
  "walkthrough": {
   "steps": [
    {
-    "text": "Collect category wedges, then answer the final question to win.",
-    "move": null
+    "text": "Collect category wedges, then answer the final question to win."
    },
    {
     "text": "Player 1 · Roll die\nRoll to determine where the token lands and which category comes up.",
@@ -4278,6 +4284,442 @@
     "move": {
      "type": "roll"
     }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 3
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 1
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 0
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    }
+   },
+   {
+    "move": {
+     "type": "roll"
+    }
+   },
+   {
+    "move": {
+     "type": "answer",
+     "choice": 2
+    },
+    "text": "Player 2 · Gravity\nThis guess will identify the hidden answer. Player 2 will win."
    }
   ]
  }

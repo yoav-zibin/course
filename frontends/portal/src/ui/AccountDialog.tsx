@@ -3,6 +3,7 @@ import {CosmeticFrame} from './CosmeticFrame';
 import {CosmeticName} from './CosmeticName';
 import {PresenceDot} from './Presence';
 import {visibleErrorMessage} from '../core/account-scope';
+import * as WebBrowser from 'expo-web-browser';
 import {copyText} from '../platform/i18n';
 import React, {useEffect, useRef, useState} from 'react';
 import {Image, Linking, Platform, Pressable, Text, View} from 'react-native';
@@ -18,7 +19,7 @@ import {accountDeletion} from '../core/account-deletion';
 import {AccountDeletionStatus} from './AccountDeletion';
 import {InactiveSignInError} from '../core/api';
 import {AvatarPicker} from './AvatarPicker';
-import {configuredOAuthProviders, oauthStartUrl} from '../core/feature-bundle';
+import {configuredOAuthProviders, oauthStartUrl, OAUTH_PROVIDER_LABELS, OAUTH_PROVIDER_ORDER} from '../core/feature-bundle';
 
 type LinkedLogin = {kind:string; identifier?:string; google_email?:string};
 
@@ -73,7 +74,6 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   const verifiedMethods=[...(p.authConfig?.google_client_id?[{value:'google',label:'Google'}]:[]),...(p.authConfig?.email_login_enabled?[{value:'email',label:t('ui.auth.email','Email')}]:[]),...(p.authConfig?.phone_login_enabled?[{value:'phone',label:t('ui.auth.phone','Phone')}]:[])];
   const methods=[...verifiedMethods,...(!p.account?[{value:'guest',label:t('ui.auth.guest','Guest')}]:[])];
   const oauthProviders=configuredOAuthProviders(p.authConfig);
-  const startOAuth=(provider:string)=>{const url=oauthStartUrl(p.baseUrl,provider);if(Platform.OS==='web'){window.open(url,'buildplay-auth','width=520,height=640');}else{void Linking.openURL(url);}};
   const selected=methods.some(item=>item.value===method)?method:methods[0]?.value;
   const allowed=!p.account||approvedLink===epoch;
   const act=async(task:()=>Promise<unknown>,showError=setError)=>{
@@ -82,6 +82,35 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
     try{await task();}catch(e){if(current.current===own&&current.current.visible&&revision.current===rev)showError(visibleErrorMessage(e)??'');}
   };
   const authGuard=()=>{const own=current.current,rev=revision.current;return()=>{if(current.current!==own||!own.visible||revision.current!==rev||p.account&&approvedLink!==own.epoch)throw new InactiveSignInError(copyText('This sign-in request is no longer active. Try again.'));};};
+  const startOAuth=(provider:string)=>{
+    if(!p.account){
+      const url=oauthStartUrl(p.baseUrl,provider);
+      if(Platform.OS==='web')window.open(url,'buildplay-auth','width=520,height=640');
+      else void Linking.openURL(url);
+      return;
+    }
+    const guard=authGuard();
+    void act(async()=>{
+      guard();
+      const path='/auth/oauth/'+encodeURIComponent(provider)+'/link';
+      const {url}=await p.actions.request('POST',path+(Platform.OS==='web'?'':'?native=true'));
+      guard();
+      if(Platform.OS==='web'){
+        window.location.assign(url);
+        return;
+      }
+      const state=new URL(url).searchParams.get('state');
+      if(!state)throw new Error('Invalid provider authorization URL.');
+      const result=await WebBrowser.openAuthSessionAsync(url,'buildplay://oauth-link');
+      guard();
+      if(result.type!=='success')return;
+      const callback=new URL(result.url),ticket=callback.searchParams.get('ticket');
+      if(callback.protocol!=='buildplay:'||callback.hostname!=='oauth-link'||callback.searchParams.get('state')!==state||callback.searchParams.get('provider')!==provider||!ticket)throw new Error('Unexpected account link response.');
+      await p.actions.completeOAuthLink(provider,ticket,guard);
+      setSuccess(copyText('Login verified and linked.'));
+      setApprovedLink(null);
+    });
+  };
   const requestVerification=(delivery: 'sms' | 'call' = 'sms')=>{
     if(selected!=='phone'&&selected!=='email')return;
     const guard=authGuard(),value=identifier.trim();
@@ -122,21 +151,27 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
       {editing&&<><Field label={t('ui.auth.display_name','Display name')} value={name} onChangeText={setName} maxLength={200}/><Button disabled={!name.trim()} onPress={()=>act(async()=>{await p.actions.updateProfile({display_name:name.trim()});setEditing(false);})}>{t('ui.action.save','Save')}</Button></>}
     </Card>}
     {p.account&&<NotificationPreferences/>}
-    {p.account&&<AvatarPicker/>}
+    {p.account&&<AvatarPicker key={p.account.id}/>}
     {!p.account&&p.accounts.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Saved accounts on this device')}</Copy>{p.accounts.map(a=><Button key={a.id} secondary onPress={()=>authenticate(guard=>p.actions.switchAccount(a.id,guard))}>{copyText('Sign in as {v0}',{v0:a.display_name})}</Button>)}</View>}
     {p.account&&<><Title small>{copyText('Link a verified login')}</Title><Copy small muted>{copyText('To use a different BuildPlay account, log out first.')}</Copy>
       {success&&<Notice>{success}</Notice>}
       <Card><Title small>{t('ui.auth.linked_logins','Linked logins')}</Title>
-        {['google','email','phone'].map(kind=>{
+        {[
+          {name:'google',label:'Google'},
+          {name:'email',label:t('ui.auth.email','Email')},
+          {name:'phone',label:t('ui.auth.phone','Phone number')},
+          ...OAUTH_PROVIDER_ORDER
+            .filter(name=>oauthProviders.some(provider=>provider.name===name)||linked.some(login=>login.kind===name))
+            .map(name=>({name,label:OAUTH_PROVIDER_LABELS[name]})),
+        ].map(({name:kind,label})=>{
           const entries=linked.filter(login=>login.kind===kind);
-          const label=kind==='google'?'Google':kind==='email'?t('ui.auth.email','Email'):t('ui.auth.phone','Phone number');
           return <View key={kind} style={{gap:4}}><Copy>{label} ({entries.length})</Copy>
             {entries.map((login,index)=><Copy key={login.identifier??index} small muted>{login.google_email||login.identifier}</Copy>)}
           </View>;
         })}
       </Card>
-      {verifiedMethods.length>0&&!allowed&&<>{confirmLink===epoch?<Card testID="confirm-login-link"><Title small>{copyText('Link this login to your current account?')}</Title><Copy>{copyText('All linked login methods open the same BuildPlay account, with the same profile, matches and tokens.')}</Copy><Row><Button onPress={()=>{if(current.current.epoch===epoch&&current.current.visible){setApprovedLink(epoch);setConfirmLink(null);}}}>{copyText('Confirm link')}</Button><Button secondary onPress={()=>setConfirmLink(null)}>{copyText('Cancel')}</Button></Row></Card>:<Button secondary onPress={()=>{setSuccess('');setConfirmLink(epoch);}}>{copyText('Link a verified login')}</Button>}</>}
-      {verifiedMethods.length===0&&<Copy muted>{copyText('Verified login methods are unavailable right now.')}</Copy>}
+      {(verifiedMethods.length>0||oauthProviders.length>0)&&!allowed&&<>{confirmLink===epoch?<Card testID="confirm-login-link"><Title small>{copyText('Link this login to your current account?')}</Title><Copy>{copyText('All linked login methods open the same BuildPlay account, with the same profile, matches and tokens.')}</Copy><Row><Button onPress={()=>{if(current.current.epoch===epoch&&current.current.visible){setApprovedLink(epoch);setConfirmLink(null);}}}>{copyText('Confirm link')}</Button><Button secondary onPress={()=>setConfirmLink(null)}>{copyText('Cancel')}</Button></Row></Card>:<Button secondary onPress={()=>{setSuccess('');setConfirmLink(epoch);}}>{copyText('Link a verified login')}</Button>}</>}
+      {verifiedMethods.length===0&&oauthProviders.length===0&&<Copy muted>{copyText('Verified login methods are unavailable right now.')}</Copy>}
     </>}
     {(!p.account||!linked.length)&&<Copy small muted testID="verified-login-bonus">{t('ui.auth.verified_bonus','Get 10 tokens with your first verified login, then 10 on each later day you visit, up to 100 free tokens total. Days do not need to be consecutive. Guests receive no free tokens.')}</Copy>}
     {allowed&&methods.length>0&&<>
@@ -160,7 +195,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
       </>}
     </>}
     {allowed&&selected==='email'&&<View style={{gap:10}}><Copy small muted>{copyText('Prefer a link instead of a code?')}</Copy>{magicSent?<Copy small>{copyText('Check your email for your sign-in link. It works once and expires in 15 minutes.')}</Copy>:<Button secondary disabled={!identifier.trim()||!p.network} onPress={()=>act(async()=>{await p.actions.request('POST','/auth/email/magic/start',{email:identifier.trim()});setMagicSent(true);})}>{copyText('Email me a sign-in link')}</Button>}</View>}
-    {allowed&&oauthProviders.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Or continue with')}</Copy>{oauthProviders.map(provider=><OAuthProviderButton key={provider.name} provider={provider.name} label={copyText('Continue with {v0}',{v0:provider.label})} onPress={()=>startOAuth(provider.name)}/>)}</View>}
+    {allowed&&oauthProviders.length>0&&<View style={{gap:10}}>{oauthProviders.map(provider=><OAuthProviderButton key={provider.name} provider={provider.name} label={copyText('Continue with {v0}',{v0:provider.label})} onPress={()=>startOAuth(provider.name)}/>)}</View>}
     <Button secondary compact onPress={()=>setPrivacy(true)}>{t('ui.privacy.title','Privacy')}</Button>
     <PrivacyDialog visible={visible&&privacy} onClose={()=>setPrivacy(false)} />
   </Dialog>;

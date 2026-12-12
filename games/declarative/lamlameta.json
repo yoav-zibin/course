@@ -2852,7 +2852,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, el mancala konso de Etiopía descrito por Pankhurst en 1971: siembra por relevos en dos filas de doce hoyos, salta los pares y captúralos todos a la vez.",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Jugador 1 · Siembra 2 semillas del hoyo 11. Levantar las dos semillas de un hoyo y sembrarlas a lo largo de la tabla. El hoyo de aterrizaje, no sólo el recuento inicial, determina la siguiente acción.",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Jugador 2 · Siembra 3 semillas del hoyo 8. Tres semillas alcanzan un hoyo de terminación diferente. Observe si la cerda continúa o conduce a una captura.",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Jugador 1 · Siembra 4 semillas del hoyo 2. No hay almacenes; las semillas capturadas se cuentan junto al tablero."
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Jugador 1 · Siembra 4 semillas del hoyo 2. No hay almacenes; las semillas capturadas se cuentan junto al tablero.",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "Sembrar desde el último hoyo elegido. Los totales de captura final serán 20 y 28 semillas. Jugador 2 ganará."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2891,7 +2892,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, le mancala konso d'Éthiopie décrit par Pankhurst en 1971 : semez en relais sur deux rangées de douze trous, sautez les paires et capturez-les toutes d'un coup.",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Joueur 1 · Semez les 2 graines de la case 11. Soulever les deux graines d'une seule fosse et les semer le long du plateau. La fosse d'atterrissage, pas seulement le nombre de départ, détermine l'action suivante.",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Joueur 2 · Semez les 3 graines de la case 8. Trois graines atteignent une fosse de fin différente. Regardez si la truie continue ou mène à une capture.",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Joueur 1 · Semez les 4 graines de la case 2. Il n'y a pas de réserve ; les graines capturées sont comptées à côté du plateau."
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Joueur 1 · Semez les 4 graines de la case 2. Il n'y a pas de réserve ; les graines capturées sont comptées à côté du plateau.",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "Semis du dernier trou choisi. Les totaux de capture finale seront de 20 et 28 graines. Le joueur 2 gagnera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2930,7 +2932,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, das von Pankhurst 1971 beschriebene Konso-Mancala aus Äthiopien: Säe im Staffellauf über zwei Reihen mit zwölf Mulden, überspringe die Paare und erobere sie alle auf einmal.",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Spieler 1 · Säe 2 Samen aus Mulde 11. Heben Sie die beiden Samen aus einer Grube und säen Sie sie entlang der Platine. Die Landegrube, nicht nur die Startzahl, bestimmt die nächste Aktion.",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Spieler 2 · Säe 3 Samen aus Mulde 8. Drei Samen erreichen eine andere Endgrube. Sehen Sie, ob die Sau weitergeht oder in eine Einfangen führt.",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Spieler 1 · Säe 4 Samen aus Mulde 2. Es gibt keine Speicher; eroberte Samen werden neben dem Brett gezählt."
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Spieler 1 · Säe 4 Samen aus Mulde 2. Es gibt keine Speicher; eroberte Samen werden neben dem Brett gezählt.",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "Aus der letzten Box säen. Die Endabnahmesumme beträgt 20 und 28 Samen. Spieler 2 gewinnt."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2969,7 +2972,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, o mancala konso da Etiópia descrito por Pankhurst em 1971: semeie em revezamento por duas fileiras de doze buracos, pule os pares e capture todos de uma vez.",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Jogador 1 · Semeie 2 sementes da casa 11. Levante as duas sementes de um poço e semeá-las ao longo da placa. O poço de pouso, não apenas a contagem inicial, determina a ação seguinte.",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Jogador 2 · Semeie 3 sementes da casa 8. Três sementes atingem um poço de final diferente. Observe se a porca continua ou leva a uma captura.",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Jogador 1 · Semeie 4 sementes da casa 2. Não há celeiros; as sementes capturadas são contadas ao lado do tabuleiro."
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Jogador 1 · Semeie 4 sementes da casa 2. Não há celeiros; as sementes capturadas são contadas ao lado do tabuleiro.",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "Semeia do último poço escolhido. Os totais de captura final serão 20 e 28 sementes. O jogador 2 vai ganhar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3008,7 +3012,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "拉姆拉梅塔，Pankhurst 于 1971 年记载的埃塞俄比亚孔索族播棋：在两排各十二个棋洞间接力播子，跳过种子对，并一次性把它们全部捕获。",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "玩家 1 · 播下坑 11 中的 2 粒种子. 着陆坑,不只是起计,决定下一步行动。",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "玩家 2 · 播下坑 8 中的 3 粒种子. 三个种子到达不同的终点坑。 看播种是否继续,还是导致捕获。",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "玩家 1 · 播下坑 2 中的 4 粒种子. 没有仓库；捕获的种子在棋盘旁计数。"
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "玩家 1 · 播下坑 2 中的 4 粒种子. 没有仓库；捕获的种子在棋盘旁计数。",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "最终捕捉总数将是20和28种种子。玩家2将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3047,7 +3052,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "लामलामेटा, इथियोपिया का कोंसो मैनकाला जिसका वर्णन पैंकहर्स्ट ने 1971 में किया था: बारह-बारह गड्ढों की दो पंक्तियों में रिले-बुवाई करें, जोड़ों को छोड़ें, और उन्हें एक साथ पकड़ लें।",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "खिलाड़ी 1 · गड्ढे 11 के 2 बीज बोएँ. दोनों बीज एक ही गड़हे में से खींच लीजिए और उन्हें नाव के बीच में बोइए ।",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "खिलाड़ी 2 · गड्ढे 8 के 3 बीज बोएँ. गौर कीजिए कि बीज का मतलब है, किसी चीज़ को लेकर या तो उसे मिटाना ।",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "खिलाड़ी 1 · गड्ढे 2 के 4 बीज बोएँ. कोई भंडार नहीं है; पकड़े गए बीज बोर्ड के पास गिने जाते हैं।"
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "खिलाड़ी 1 · गड्ढे 2 के 4 बीज बोएँ. कोई भंडार नहीं है; पकड़े गए बीज बोर्ड के पास गिने जाते हैं।",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "अंतिम चुना हुआ गड़हे से लो. अंतिम कैप्चर कुल 20 और 28 बीज होंगे. खिलाड़ी 2 जीता."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -3086,7 +3092,8 @@
         "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "لاملاميتا، لعبة المانكالا الكونسو من إثيوبيا التي وصفها بانكهرست عام 1971: ازرع بالتتابع على صفين من اثنتي عشرة حفرة، وتخطَّ الأزواج، والتقطها كلها دفعة واحدة.",
         "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "اللاعب 1 · ازرع 2 بذور من الحفرة 11. ارفع البذرتين من حفرة واحدة وزرعهما على طول اللوحة. تحدد حفرة الهبوط ، وليس فقط عدد البداية ، الإجراء التالي.",
         "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "اللاعب 2 · ازرع 3 بذور من الحفرة 8. ثلاث بذور تصل إلى حفرة نهاية مختلفة. راقب ما إذا كان البذر يستمر أو يؤدي إلى الالتقاط.",
-        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "اللاعب 1 · ازرع 4 بذور من الحفرة 2. لا توجد مخازن؛ تُعدّ البذور المُلتقطة بجانب اللوح."
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "اللاعب 1 · ازرع 4 بذور من الحفرة 2. لا توجد مخازن؛ تُعدّ البذور المُلتقطة بجانب اللوح.",
+        "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win.": "زرع من الحفرة المختارة الأخيرة. ستكون المجاميع النهائية للالتقاط 20 و 28 بذور. لاعب 2 سيفوز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3118,22 +3125,588 @@
         "text": "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once."
       },
       {
-        "text": "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.",
+        "move": {
+          "pit": 10
+        },
+        "text": "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action."
+      },
+      {
+        "move": {
+          "pit": 19
+        },
+        "text": "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture."
+      },
+      {
+        "move": {
+          "pit": 1
+        },
+        "text": "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board."
+      },
+      {
+        "move": {
+          "pit": 23
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 18
+        }
+      },
+      {
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "move": {
+          "pit": 23
+        }
+      },
+      {
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "move": {
+          "pit": 22
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
         "move": {
           "pit": 10
         }
       },
       {
-        "text": "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.",
         "move": {
           "pit": 19
         }
       },
       {
-        "text": "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.",
+        "move": {
+          "pit": 6
+        }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 6
+        }
+      },
+      {
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "move": {
+          "pit": 12
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 14
+        }
+      },
+      {
         "move": {
           "pit": 1
         }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "move": {
+          "pit": 12
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
+        "move": {
+          "pit": 18
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 23
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
+        "move": {
+          "pit": 14
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 14
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 20
+        }
+      },
+      {
+        "move": {
+          "pit": 6
+        }
+      },
+      {
+        "move": {
+          "pit": 14
+        }
+      },
+      {
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 15
+        }
+      },
+      {
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "move": {
+          "pit": 14
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 18
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 15
+        }
+      },
+      {
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 5
+        }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 6
+        }
+      },
+      {
+        "move": {
+          "pit": 20
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 11
+        }
+      },
+      {
+        "move": {
+          "pit": 13
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 15
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 17
+        }
+      },
+      {
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "move": {
+          "pit": 14
+        }
+      },
+      {
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "move": {
+          "pit": 23
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 15
+        }
+      },
+      {
+        "move": {
+          "pit": 0
+        }
+      },
+      {
+        "move": {
+          "pit": 17
+        }
+      },
+      {
+        "move": {
+          "pit": 7
+        }
+      },
+      {
+        "move": {
+          "pit": 22
+        }
+      },
+      {
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "move": {
+          "pit": 23
+        }
+      },
+      {
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "move": {
+          "pit": 21
+        }
+      },
+      {
+        "move": {
+          "pit": 4
+        }
+      },
+      {
+        "move": {
+          "pit": 22
+        }
+      },
+      {
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "move": {
+          "pit": 23
+        },
+        "text": "Sow from the last chosen pit. Final capture totals will be 20 and 28 seeds. Player 2 will win."
       }
     ]
   }

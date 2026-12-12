@@ -811,7 +811,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "Azul y Rojo cortan por turnos una rama de su propio color. Las ramas que dejan de estar conectadas con el suelo caen. Pierde quien no tenga ninguna rama de su color que cortar.",
         "A player who has no branch of their colour left to cut loses.": "Pierde quien no tenga ninguna rama de su color que cortar.",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "Jugador 1 · Cortar rama 5. Corta una rama de tu propio color. Mira las ramas que soporta, ya que cualquier cosa desconectada del suelo también cae.",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Jugador 2 · Cortar rama 6. El oponente también tiene que cortar su propio color. Un buen corte elimina opciones opuestas mientras que deja otra rama de su color para más adelante."
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Jugador 2 · Cortar rama 6. El oponente también tiene que cortar su propio color. Un buen corte elimina opciones opuestas mientras que deja otra rama de su color para más adelante.",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "Cortar rama uno. Inspeccione qué ramas superiores dependen de esta conexión, porque las ramas no soportadas también caerán.",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "Cortar este borde. No borde del color del oponente permanecerá disponible para cortar. Jugador 1 ganará."
       },
       "client_strings": {
         "title": "Hackenbush",
@@ -840,7 +842,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "Bleu et Rouge coupent à tour de rôle une branche de leur couleur. Les branches qui ne sont plus reliées au sol tombent. Celui qui n'a plus de branche de sa couleur à couper perd.",
         "A player who has no branch of their colour left to cut loses.": "Celui qui n'a plus de branche de sa couleur à couper perd.",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "Joueur 1 · Couper la branche 5. Coupez une branche de votre propre couleur. Regardez les branches qu'elle supporte, puisque tout ce qui est déconnecté du sol tombe aussi bien.",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Joueur 2 · Couper la branche 6. L'adversaire doit également couper sa propre couleur. Une bonne coupe supprime les options adverses tout en laissant une autre branche de votre couleur pour plus tard."
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Joueur 2 · Couper la branche 6. L'adversaire doit également couper sa propre couleur. Une bonne coupe supprime les options adverses tout en laissant une autre branche de votre couleur pour plus tard.",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "Couper la branche un. Vérifier quelles branches supérieures dépendent de cette connexion, car les branches non soutenues tomberont aussi.",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "Couper ce bord. Aucun bord de la couleur de l'adversaire restera disponible pour couper. Le joueur 1 gagnera."
       },
       "client_strings": {
         "title": "Hackenbush",
@@ -869,7 +873,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "Blau und Rot schneiden abwechselnd einen Ast der eigenen Farbe ab. Äste ohne Verbindung zum Boden fallen weg. Wer keinen Ast der eigenen Farbe mehr abschneiden kann, verliert.",
         "A player who has no branch of their colour left to cut loses.": "Wer keinen Ast der eigenen Farbe mehr abschneiden kann, verliert.",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "Spieler 1 · Ast 5 abschneiden. Schneiden Sie einen Zweig Ihrer eigenen Farbe. Schauen Sie sich die Zweige, die es unterstützt, da alles, was vom Boden getrennt fällt als gut.",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Spieler 2 · Ast 6 abschneiden. Der Gegner muss auch ihre eigene Farbe schneiden. Ein guter Schnitt entfernt gegnerische Optionen, während er einen anderen Zweig Ihrer Farbe für später verlässt."
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Spieler 2 · Ast 6 abschneiden. Der Gegner muss auch ihre eigene Farbe schneiden. Ein guter Schnitt entfernt gegnerische Optionen, während er einen anderen Zweig Ihrer Farbe für später verlässt.",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "Schneiden Sie Zweig eins. Inspektieren Sie, welche oberen Zweige von dieser Verbindung abhängen, weil nicht unterstützte Zweige auch fallen.",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "Schneiden Sie diese Kante. Keine Kante der Gegner Farbe bleibt verfügbar zu schneiden. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Hackenbush",
@@ -898,7 +904,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "Azul e Vermelho cortam em turnos um galho da própria cor. Os galhos que perdem a ligação com o chão caem. Perde quem não tiver mais galhos da sua cor para cortar.",
         "A player who has no branch of their colour left to cut loses.": "Perde quem não tiver mais galhos da sua cor para cortar.",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "Jogador 1 · Cortar galho 5. Corte um ramo da sua própria cor. Olhe para os ramos que ele suporta, já que qualquer coisa desconectada do solo também cai.",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Jogador 2 · Cortar galho 6. O oponente também tem que cortar a sua própria cor. Um bom corte remove opções opostas, deixando outro ramo da sua cor para mais tarde."
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "Jogador 2 · Cortar galho 6. O oponente também tem que cortar a sua própria cor. Um bom corte remove opções opostas, deixando outro ramo da sua cor para mais tarde.",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "Corte ramo um. Inspecione quais ramos superiores dependem desta conexão, porque ramos não suportados cairão também.",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "Cortar esta borda. Nenhuma borda da cor adversária permanecerá disponível para cortar. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "title": "Hackenbush",
@@ -927,7 +935,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "蓝方和红方轮流剪掉一根自己颜色的树枝。与地面断开的树枝会掉落。没有自己颜色树枝可剪的一方落败。",
         "A player who has no branch of their colour left to cut loses.": "没有自己颜色树枝可剪的一方落败。",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "玩家 1 · 剪断树枝 5. 切除自己颜色的分支。 看看它支持的分支, 因为任何与地面脱节的分支也会掉下来。",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "玩家 2 · 剪断树枝 6. 对手还必须切开自己的颜色。 良好的切开可以消除对立选项, 然后再保留您颜色的另一分支 。"
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "玩家 2 · 剪断树枝 6. 对手还必须切开自己的颜色。 良好的切开可以消除对立选项, 然后再保留您颜色的另一分支 。",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "切除分支一。 检查哪个上端分支依赖于此连接, 因为不支持的分支也会掉下来 。",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "切开此边缘。 对手的颜色将不再有边缘可以切开。 玩家 1 将获胜 。"
       },
       "client_strings": {
         "title": "砍树游戏",
@@ -956,7 +966,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "नीला और लाल बारी-बारी से अपने रंग की एक शाखा काटते हैं। जो शाखाएँ जमीन से जुड़ी नहीं रहतीं, वे गिर जाती हैं। जिसके पास अपने रंग की कोई शाखा काटने को न बचे, वह हार जाता है।",
         "A player who has no branch of their colour left to cut loses.": "जिसके पास अपने रंग की कोई शाखा काटने को न बचे, वह हार जाता है।",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "खिलाड़ी 1 · शाखा 5 काटें. अपने रंग की शाखा काटकर देखो, उसकी डालियों को देखिए, क्योंकि भूमि से कुछ भी घट गया है ।",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "खिलाड़ी 2 · शाखा 6 काटें. विरोधी को अपना रंग काटना भी होगा ।"
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "खिलाड़ी 2 · शाखा 6 काटें. विरोधी को अपना रंग काटना भी होगा ।",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "शाखा एक. जाँच करें कि कौन सी ऊपरी डालियों इस कनेक्शन पर निर्भर है, क्योंकि असमर्थित डालियों को भी गिर जाएगा.",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "इस किनारे को काटिए ।"
       },
       "client_strings": {
         "title": "हैकेनबुश",
@@ -985,7 +997,9 @@
         "Blue and Red take turns cutting one branch of their own colour from the picture. Any branches no longer connected to the ground fall away. A player who has no branch of their colour left to cut loses.": "يتناوب الأزرق والأحمر على قطع فرع واحد بلونه. الفروع التي ينقطع اتصالها بالأرض تسقط. من لا يبقى له فرع بلونه ليقطعه يخسر.",
         "A player who has no branch of their colour left to cut loses.": "من لا يبقى له فرع بلونه ليقطعه يخسر.",
         "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.": "اللاعب 1 · اقطع الفرع 5. قطع فرع من اللون الخاص بك. انظر إلى الفروع التي يدعمها ، لأن أي شيء منفصل عن الأرض يقع أيضًا.",
-        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "اللاعب 2 · اقطع الفرع 6. الخصم أيضا أن يقطع لونها. قطع جيدة يزيل خيارات معارضة في حين ترك فرع آخر من لونك في وقت لاحق."
+        "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.": "اللاعب 2 · اقطع الفرع 6. الخصم أيضا أن يقطع لونها. قطع جيدة يزيل خيارات معارضة في حين ترك فرع آخر من لونك في وقت لاحق.",
+        "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too.": "فرع قطع واحد. تحقق من الفروع العليا التي تعتمد على هذا الصدد ، لأن الفروع غير المدعومة ستسقط أيضًا.",
+        "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win.": "قطع هذه الحافة. لن تظل أي حافة من لون الخصم متاحة للقطع. لاعب 1 سيفوز."
       },
       "client_strings": {
         "title": "هاكنبوش",
@@ -1012,16 +1026,43 @@
         "text": "A player who has no branch of their colour left to cut loses."
       },
       {
-        "text": "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well.",
         "move": {
           "edge": 4
+        },
+        "text": "Player 1 · Cut branch 5. Cut a branch of your own color. Look at the branches it supports, since anything disconnected from the ground falls as well."
+      },
+      {
+        "move": {
+          "edge": 5
+        },
+        "text": "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later."
+      },
+      {
+        "move": {
+          "edge": 0
+        },
+        "text": "Cut branch one. Inspect which upper branches depend on this connection, because unsupported branches will fall too."
+      },
+      {
+        "move": {
+          "edge": 13
         }
       },
       {
-        "text": "Player 2 · Cut branch 6. The opponent also has to cut their own color. A good cut removes opposing options while leaving another branch of your color for later.",
         "move": {
-          "edge": 5
+          "edge": 11
         }
+      },
+      {
+        "move": {
+          "edge": 10
+        }
+      },
+      {
+        "move": {
+          "edge": 9
+        },
+        "text": "Cut this edge. No edge of the opponent’s color will remain available to cut. Player 1 will win."
       }
     ]
   }

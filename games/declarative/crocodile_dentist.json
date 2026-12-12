@@ -2461,7 +2461,9 @@
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "اللاعب 1 · 1. قبل الكشف الأول، أي من الأسنان المخفية يمكن أن يكون سيئا.",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "اللاعب 2 · 4. هذا السن يُطلق العضة اللاعب الذي ضغط عليها يخسر، لذا يفوز اللاعب الآخر فاز P1!"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "اضغط على الأسنان اثنين. لا يزال غير مجرب ، والضغط عليه بأمان سوف يضيق الخيارات المتبقية.",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "جرب الأسنان الثلاثة. بمجرد أن يثبت أنه آمن ، لا يمكن لأي لاعب اختيار أي من الأسنان الثلاثة التي تم اختبارها مرة أخرى.",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "اضغط على السن. وسوف يؤدي لدغة التمساح والقضاء على اللاعب الذي ضغط عليه. لاعب 1 سيفوز."
       },
       "client_strings": {
         "bad_tooth": "السن السيئة",
@@ -2498,7 +2500,9 @@
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "Spieler 1 · 1. Drücken Sie einen ungetesteten Zahn. Bevor die erste Enthüllung, jeder der versteckten Zähne könnte die schlechte sein.",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "Spieler 2 · 4. Dieser Zahn löst den Biss aus. Der Spieler, der ihn gedrückt hat, verliert, so dass der andere Spieler gewinnt. P1 gewinnt!"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "Drücken Zahn zwei. Es ist immer noch ungetestet, und Drücken es sicher wird die verbleibenden Entscheidungen zu beschränken.",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "Versuchen Sie Zahn drei. Sobald es sich als sicher erweist, kann kein Spieler eine der drei getesteten Zähne wieder wählen.",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "Drücken Sie den Zahn. Es wird das Krokodil auslösen und den Spieler, der es gedrückt zu beseitigen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "bad_tooth": "Böser Zahn",
@@ -2535,7 +2539,9 @@
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "Jugador 1 · 1. Presiona un diente sin probar. Antes de que la primera revelación, cualquiera de los dientes ocultos podría ser el malo.",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "Jugador 2 · 4. Este diente desencadena la mordedura. El jugador que lo presiona pierde, por lo que el otro jugador gana. ¡P1 gana!"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "Pulsa el diente dos. Todavía no está probado, y presionarlo con seguridad reducirá las opciones restantes.",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "Prueba diente tres. Una vez que se demuestra seguro, ninguno de los jugadores puede elegir ninguno de los tres dientes probados de nuevo.",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "Presiona el diente. Se activará la mordedura del cocodrilo y eliminar el jugador que lo presionó. Jugador 1 va a ganar."
       },
       "client_strings": {
         "bad_tooth": "Diente malo",
@@ -2572,7 +2578,9 @@
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "Joueur 1 · 1. Appuyez sur une dent non testée. Avant la première révélation, n'importe quelle dent cachée pourrait être la mauvaise.",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "Joueur 2 · 4. Cette dent déclenche la morsure. Le joueur qui l'a pressé perd, donc l'autre joueur gagne. P1 gagne !"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "Appuyez sur la dent deux. Il n'est toujours pas testé, et le pressurage en toute sécurité va réduire les choix restants.",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "Une fois qu'il s'avère sûr, aucun joueur ne peut choisir à nouveau les trois dents testées.",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "Appuyez sur la dent. Il déclenchera la morsure de crocodile et éliminera le joueur qui l'a pressé. Le joueur 1 gagnera."
       },
       "client_strings": {
         "bad_tooth": "Mauvaise dent",
@@ -2609,7 +2617,9 @@
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "खिलाड़ी 1 · 1. एक बिना परखा दांत दबाइए ।",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "खिलाड़ी 2 · 4. यह दांत काटता है. खिलाड़ी को दबाता है जिस ने उसे दबा दिया, वैसे ही अन्य खिलाड़ी जीता. P1 जीता!"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "दाँत को दबाओ. यह अब भी नहीं परखा जाता है, और इसे सुरक्षित रूप से शेष चुनावों को कम करेगा.",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "दाँत की जाँच कीजिए ।",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "यह मगरमच्छ के काटने और उसे दबाने के उन खिलाड़ी को खत्म कर देगा, जिसने उसे दबाया है ।"
       },
       "client_strings": {
         "bad_tooth": "ख़राब दाँत",
@@ -2646,7 +2656,9 @@
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "Jogador 1 · 1. Antes da primeira revelação, qualquer um dos dentes escondidos pode ser o mau.",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "Jogador 2 · 4. Este dente ativa a mordida. O jogador que pressionou perde, então o outro jogador ganha. P1 vence!"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "Pressione o dente dois. Ainda não foi testado, e pressionando-o com segurança irá reduzir as escolhas restantes.",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "Tente o dente três. Uma vez que se prova seguro, nenhum dos jogadores pode escolher qualquer dos três dentes testados novamente.",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "Pressione o dente. Ele vai ativar a mordida de crocodilo e eliminar o jogador que pressionou. Jogador 1 vai ganhar."
       },
       "client_strings": {
         "bad_tooth": "Dente mau",
@@ -2683,7 +2695,9 @@
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
         "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
         "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.": "玩家 1 · 1. 第一次揭发之前 任何隐藏的牙齿都可能是坏的",
-        "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!": "玩家 2 · 4. 这颗牙触发了咬牙的力气 推它的人输了 对方赢 P1 获胜！"
+        "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices.": "按2号牙,它还没有测试, 安全地按它, 将缩小剩下的选择。",
+        "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again.": "试牙三,一旦证明安全, 任何玩家都无法再选择三个测试过的牙齿",
+        "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win.": "按下牙,它会触发鳄鱼的咬咬,并消灭按下它的人。 玩家一号会赢。"
       },
       "client_strings": {
         "bad_tooth": "坏牙",
@@ -2717,16 +2731,28 @@
         "text": "Take turns pressing the crocodile's teeth; whoever presses the one hidden bad tooth loses and everyone else wins."
       },
       {
-        "text": "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one.",
         "move": {
           "tooth": 0
-        }
+        },
+        "text": "Player 1 · 1. Press one untested tooth. Before the first reveal, any of the hidden teeth could be the bad one."
       },
       {
-        "text": "Player 2 · 4. This tooth triggers the bite. The player who pressed it loses, so the other player wins. P1 wins!",
+        "move": {
+          "tooth": 1
+        },
+        "text": "Press tooth two. It is still untested, and pressing it safely will narrow the remaining choices."
+      },
+      {
+        "move": {
+          "tooth": 2
+        },
+        "text": "Try tooth three. Once it proves safe, neither player can choose any of the three tested teeth again."
+      },
+      {
         "move": {
           "tooth": 3
-        }
+        },
+        "text": "Press the tooth. It will trigger the crocodile’s bite and eliminate the player who pressed it. Player 1 will win."
       }
     ]
   }

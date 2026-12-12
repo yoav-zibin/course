@@ -10312,7 +10312,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Golpea al Faraón opuesto con un láser mientras mantienes tu propia seguridad. Cada movimiento es seguido por un rayo de tu Esfinge.",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Mueve una pirámide en diagonal. El movimiento cambia donde su cara reflectante puede interceptar el haz.",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "El oponente mueve un espejo en respuesta. Trace cada curva antes de asumir que una línea es segura.",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Mueva la pirámide de nuevo y siga el nuevo camino láser. Un espejo puede proteger a un Faraón o redirigir un rayo hacia él."
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Mueva la pirámide de nuevo y siga el nuevo camino láser. Un espejo puede proteger a un Faraón o redirigir un rayo hacia él.",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "Pirámide de Rojo en C8, mirando al sur → Mover a D8. Si alcanza a un faraón, el dueño de ese faraón pierde, incluso si fue él quien disparó. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "color_red": "Rojo",
@@ -10381,7 +10382,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Frappez le Pharaon adverse avec un laser tout en gardant votre propre sécurité. Chaque mouvement est suivi d'un faisceau de votre Sphinx.",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Déplacer une pyramide en diagonale. Le déplacement change où sa face réfléchissante peut intercepter le faisceau.",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "L'adversaire déplace un miroir en réponse. Tracez chaque virage avant de supposer qu'une ligne est sûre.",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Déplacez la pyramide à nouveau et suivez le nouveau chemin laser. Un miroir peut protéger un Pharaon ou rediriger un faisceau vers lui."
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Déplacez la pyramide à nouveau et suivez le nouveau chemin laser. Un miroir peut protéger un Pharaon ou rediriger un faisceau vers lui.",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "Pyramide Rouge sur C8, face au sud → Aller sur D8. S'il atteint un pharaon, le propriétaire de ce pharaon perd — même si c'est lui qui a tiré. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "color_red": "Rouge",
@@ -10450,7 +10452,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Schlagen Sie den gegnerischen Pharao mit einem Laser, während Sie Ihren eigenen Safe. Jede Bewegung wird von einem Strahl von Ihrem Sphinx gefolgt.",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Bewegen Sie eine Pyramide diagonal. Die Bewegung ändert sich, wo sein reflektierendes Gesicht den Strahl abfangen kann.",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "Der Gegner bewegt einen Spiegel in Reaktion. Verfolgen Sie jede Kurve, bevor eine Linie sicher ist.",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Bewegen Sie die Pyramide wieder und folgen Sie dem neuen Laserweg. Ein Spiegel kann einen Pharao schützen oder einen Strahl dorthin umleiten."
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Bewegen Sie die Pyramide wieder und folgen Sie dem neuen Laserweg. Ein Spiegel kann einen Pharao schützen oder einen Strahl dorthin umleiten.",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "Rot Pyramide auf C8, nach Süden zeigend → Nach D8 ziehen. Erreicht er einen Pharao, verliert dessen Besitzer — selbst wenn er selbst gefeuert hat. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "color_red": "Rot",
@@ -10519,7 +10522,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Acerte o faraó oposto com um laser enquanto mantém o seu próprio seguro. Cada movimento é seguido por um feixe de sua Esfinge.",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Mova uma pirâmide em diagonal. O movimento muda onde a sua face refletiva pode interceptar o feixe.",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "O oponente move um espelho em resposta. Trace cada curva antes de assumir uma linha é seguro.",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Mova a pirâmide novamente e siga o novo caminho laser. Um espelho pode proteger um Faraó ou redirecionar um feixe para ele."
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Mova a pirâmide novamente e siga o novo caminho laser. Um espelho pode proteger um Faraó ou redirecionar um feixe para ele.",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "Pirâmide de Vermelho em C8, virado a sul → Mover para D8. Se alcançar um faraó, o dono desse faraó perde — mesmo que tenha sido ele a disparar. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "color_red": "Vermelho",
@@ -10588,7 +10592,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "用激光攻击对立的法老,同时保护自己的安全。每次行动,都有一个波束,从你的斯芬克斯射出。",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "金字塔对角移动。移动会改变其反射面可以截住光束的位置。",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "对手移动镜子作为响应。 假设一条线安全之前, 在每个弯曲处都追踪 。",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "镜像可以保护法老,也可以将光束转向它。"
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "镜像可以保护法老,也可以将光束转向它。",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "C8 上的红方金字塔，朝南 → 移动到 D8. 如果光束击中法老，该法老的主人落败——即便是他自己发射的。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "color_red": "红方",
@@ -10657,7 +10662,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "अपने सुरक्षित रखने के दौरान विरोधी फिरौन को मार डालो. हर कदम का पालन आपके स्पक्स से एक बृहंत्र हो जाता है.",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "एक पिरामिड को एक जगह ले जाएँ ।",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "विरोधी एक दर्पण में एक दर्पण की ओर ले जाता है ।",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "एक दर्पण फिरौन की रक्षा कर सकता है या उसकी ओर एक बाँग्लादेश की ओर ले जा सकता है ।"
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "एक दर्पण फिरौन की रक्षा कर सकता है या उसकी ओर एक बाँग्लादेश की ओर ले जा सकता है ।",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "C8 पर लाल पिरामिड, दक्षिण की ओर मुख किए → D8 पर जाएँ. यदि वह किसी फ़ैरो तक पहुँचे, तो उस फ़ैरो का मालिक हार जाता है — भले ही फ़ायर उसी ने किया हो। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "color_red": "लाल",
@@ -10726,7 +10732,8 @@
         "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "اضرب فرعون الخصم بالليزر مع الحفاظ على سلامتك. كل خطوة يتبعها شعاع من أبو الهول الخاص بك.",
         "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "تحرك هرم قطريا. تتغير الحركة حيث يمكن لوجهها العاكس اعتراض الشعاع.",
         "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "الخصم يتحرك مرآة في الاستجابة. تتبع كل منحنى قبل افتراض خط آمن.",
-        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "حرك الهرم مرة أخرى واتبع مسار الليزر الجديد. يمكن للمرآة حماية فرعون أو إعادة توجيه شعاع نحوه."
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "حرك الهرم مرة أخرى واتبع مسار الليزر الجديد. يمكن للمرآة حماية فرعون أو إعادة توجيه شعاع نحوه.",
+        "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win.": "هرم الأحمر على C8، باتجاه الجنوب → الانتقال إلى D8. إذا وصل إلى فرعون، يخسر صاحب ذلك الفرعون — حتى لو كان هو من أطلق. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "color_red": "الأحمر",
@@ -11027,25 +11034,68 @@
         "text": "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx."
       },
       {
-        "text": "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.",
         "move": {
           "from": 23,
           "to": 14
-        }
+        },
+        "text": "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam."
       },
       {
-        "text": "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.",
         "move": {
           "from": 56,
           "to": 65
-        }
+        },
+        "text": "The opponent moves a mirror in response. Trace each bend before assuming a line is safe."
       },
       {
-        "text": "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.",
         "move": {
           "from": 14,
           "to": 15
+        },
+        "text": "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it."
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 2
         }
+      },
+      {
+        "move": {
+          "from": 74,
+          "to": 63
+        }
+      },
+      {
+        "move": {
+          "rotate": 0,
+          "dir": -1
+        }
+      },
+      {
+        "move": {
+          "from": 42,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "rotate": 6,
+          "dir": -1
+        }
+      },
+      {
+        "move": {
+          "rotate": 15,
+          "dir": -1
+        }
+      },
+      {
+        "move": {
+          "from": 2,
+          "to": 3
+        },
+        "text": "Red Pyramid on C8, facing south → Move to D8. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. This move will give P2 the win."
       }
     ]
   }

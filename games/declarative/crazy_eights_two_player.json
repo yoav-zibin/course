@@ -2989,7 +2989,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "كن أول من يفرغ يدك بمطابقة الرتبة أو البدلة. يمكن لثمانية تغيير البدلة النشطة.",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "اللاعب 1 · 8♠ → أعلن ♦\nالعب ثمانية من البستوني واسم الماس. ثمانية البرية يعطي السيطرة على الدعوى القادمة.",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "اللاعب 2 · 6♦\nالعب ستة من الماس لمتابعة الدعوى المعلنة.",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "اللاعب 1 · 6♣\nستة من النوادي يطابق الرتبة بدلا من ذلك. التي تحول البدلة النشطة إلى النوادي."
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "اللاعب 1 · 6♣\nستة من النوادي يطابق الرتبة بدلا من ذلك. التي تحول البدلة النشطة إلى النوادي.",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "اللاعب 2 · Q♠\nبهذه الحركة ستفرغ يد الفائز من الأوراق. سيفوز اللاعب 2."
       },
       "client_strings": {
         "blocked_win": "{name} يفوز باللعبة المحظورة بأوراق أقل.",
@@ -3067,7 +3068,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Leeren Sie zuerst Ihre Hand durch passenden Rang oder Anzug. Eine Acht kann den aktiven Anzug ändern.",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Spieler 1 · 8♠ → ♦ ansagen\nSpielen Sie die Pik-und Namensdiamanten. Eine wilde Acht gibt Kontrolle über den nächsten Anzug.",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Spieler 2 · 6♦\nSpielen Sie die Diamanten sechs, um den erklärten Anzug zu folgen.",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Spieler 1 · 6♣\nDie Vereins sechs passen stattdessen zum Rang. Das wechselt den aktiven Anzug in Vereine."
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Spieler 1 · 6♣\nDie Vereins sechs passen stattdessen zum Rang. Das wechselt den aktiven Anzug in Vereine.",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "Spieler 2 · Q♠\nMit diesem Zug wird die siegreiche Hand leer sein. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "blocked_win": "{name} gewinnt das blockierte Spiel mit weniger Karten.",
@@ -3145,7 +3147,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Sé el primero en vaciar tu mano haciendo coincidir rango o traje. Un ocho puede cambiar el traje activo.",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Jugador 1 · 8♠ → Declarar ♦\nJuega el ocho de picas y nombra diamantes. Un ocho salvaje da control sobre el siguiente palo.",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Jugador 2 · 6♦\nJuega el seis de diamantes para seguir el traje declarado.",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Jugador 1 · 6♣\nEl seis de tréboles en su lugar coincide con el rango. Eso cambia el traje activo a palos."
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Jugador 1 · 6♣\nEl seis de tréboles en su lugar coincide con el rango. Eso cambia el traje activo a palos.",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "Jugador 2 · Q♠\nEsta jugada dejará sin cartas al ganador. Ganará el jugador 2."
       },
       "client_strings": {
         "blocked_win": "{name} gana la partida bloqueada con menos cartas.",
@@ -3223,7 +3226,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Soyez d'abord videz votre main en assortissant le grade ou le costume. Un huit peut changer le costume actif.",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Joueur 1 · 8♠ → Déclarer ♦\nJouer le huit de piques et de nom diamants. Un huit sauvage donne le contrôle sur le costume suivant.",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Joueur 2 · 6♦\nJouez les six diamants pour suivre le costume déclaré.",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Joueur 1 · 6♣\nLes six clubs correspondent à la place. Ça change le costume actif en clubs."
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Joueur 1 · 6♣\nLes six clubs correspondent à la place. Ça change le costume actif en clubs.",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "Joueur 2 · Q♠\nCe coup videra la main du gagnant. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "blocked_win": "{name} gagne la partie bloquée avec moins de cartes.",
@@ -3301,7 +3305,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "पहले अपने हाथ को रैंक या सूट के अनुरूप करके खाली करें। एक आठ सक्रिय पोशाक बदल सकते हैं।",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "खिलाड़ी 1 · 8♠ → ♦ घोषित करें\nआठ स्पाड और नाम हीरे खेलते हैं। एक जंगली आठ अगले कोट पर नियंत्रण देता है।",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "खिलाड़ी 2 · 6♦\nछह डायमंडों को खेलने के लिए घोषित सूट का पालन करें।",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "खिलाड़ी 1 · 6♣\nइसके बजाय, छह क्लबों ने रैंक के साथ मैच किया। यह क्लबों के लिए सक्रिय अनुकूलन को बदल देता है।"
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "खिलाड़ी 1 · 6♣\nइसके बजाय, छह क्लबों ने रैंक के साथ मैच किया। यह क्लबों के लिए सक्रिय अनुकूलन को बदल देता है।",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "खिलाड़ी 2 · Q♠\nइस चाल से विजेता के हाथ के सभी पत्ते खत्म हो जाएँगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "blocked_win": "{name} कम पत्तों के साथ अवरुद्ध खेल जीतता है।",
@@ -3379,7 +3384,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Seja primeiro a esvaziar a mão combinando com o ranking ou o fato. Um oito pode mudar o fato ativo.",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Jogador 1 · 8♠ → Declarar ♦\nJogue o oito de espadas e nome de diamantes. Um oito selvagem dá controle sobre o próximo fato.",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Jogador 2 · 6♦\nJogue o seis de diamantes para seguir o fato declarado.",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Jogador 1 · 6♣\nOs seis de clubes coincidem com o ranking. Isso muda o fato ativo para paus."
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Jogador 1 · 6♣\nOs seis de clubes coincidem com o ranking. Isso muda o fato ativo para paus.",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "Jogador 2 · Q♠\nEsta jogada esvaziará a mão do vencedor. O jogador 2 vencerá."
       },
       "client_strings": {
         "blocked_win": "{name} vence o jogo bloqueado com menos cartas.",
@@ -3457,7 +3463,8 @@
         "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "先用相配的军衔或西装来清空你的手八分可以改变现行西装",
         "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "玩家 1 · 8♠ → 声明 ♦\n播放黑桃 8 和 方块名称 。 野形 8 控制了下一套西装 。",
         "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "玩家 2 · 6♦\n播放钻石的六 跟随宣布的诉讼。",
-        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "玩家 1 · 6♣\n梅花 6 与 级别相符。 将活动西装切换为梅花 。"
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "玩家 1 · 6♣\n梅花 6 与 级别相符。 将活动西装切换为梅花 。",
+        "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win.": "玩家 2 · Q♠\n这一步将让胜者出完手牌。 玩家2将获胜。"
       },
       "client_strings": {
         "blocked_win": "{name} 以更少的手牌赢得僵局。",
@@ -3658,8 +3665,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Be first to empty your hand by matching rank or suit. An eight can change the active suit.",
-        "move": null
+        "text": "Be first to empty your hand by matching rank or suit. An eight can change the active suit."
       },
       {
         "text": "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.",
@@ -3679,6 +3685,152 @@
         "move": {
           "play": 0
         }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 7
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "play": 5
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "move": {
+          "play": 6
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "move": {
+          "play": 1
+        }
+      },
+      {
+        "move": {
+          "play": 0
+        },
+        "text": "Player 2 · Q♠\nThis play will empty the winning hand. Player 2 will win."
       }
     ]
   }

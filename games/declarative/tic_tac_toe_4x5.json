@@ -147,7 +147,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "ضع علامات على اللوحة أربعة من خمسة. قم بتوصيل أربعة من علاماتك الخاصة في خط أفقي أو رأسي أو قطري مستقيم للفوز.",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "اللاعب 1 · ضع X في الصف 2، العمود 3. ابدأ في خلية مركزية حيث يمكن أن ينمو خط من أربع علامات في أكثر من اتجاه واحد.",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "اللاعب 2 · ضع O في الصف 3، العمود 3. شغل الخلية المركزية المجاورة. يحجب سطرًا واحدًا ممكنًا مع إبقاء الخطوط الأخرى مفتوحة للرد.",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "اللاعب 1 · ضع X في الصف 3، العمود 4. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "اللاعب 1 · ضع X في الصف 3، العمود 4. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "ملء المربع الأخير. مع عدم وجود خط الفوز لأي من الجانبين، فإن المجلس الكامل تنتج التعادل."
       }
     },
     "de": {
@@ -182,7 +183,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "Legen Sie Markierungen auf das Vier-für-fünf-Board. Verbinden Sie vier Ihrer eigenen Markierungen in einer geraden horizontalen, vertikalen oder diagonalen Linie zu gewinnen.",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "Spieler 1 · Setze X in Reihe 2, Spalte 3. Starten Sie in einer zentralen Zelle, in der eine Vier-Marken-Linie in mehr als eine Richtung wachsen kann.",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "Spieler 2 · Setze O in Reihe 3, Spalte 3. Besetzen Sie die benachbarte zentrale Zelle. Es blockiert eine mögliche Linie, während andere Zeilen offen für die Antwort.",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Spieler 1 · Setze X in Reihe 3, Spalte 4. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Spieler 1 · Setze X in Reihe 3, Spalte 4. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "Füllen Sie das letzte Quadrat. Ohne Gewinnlinie für beide Seiten, wird das volle Brett eine Ziehung produzieren."
       }
     },
     "es": {
@@ -217,7 +219,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "Colocar marcas en el tablero de cuatro por cinco. Conectar cuatro de tus propias marcas en una línea recta horizontal, vertical o diagonal para ganar.",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "Jugador 1 · Coloca X en la fila 2, columna 3. Comience en una celda central donde una línea de cuatro marcas puede crecer en más de una dirección.",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "Jugador 2 · Coloca O en la fila 3, columna 3. Ocupar la celda central vecina. Bloquea una línea posible mientras mantiene otras líneas abiertas para la respuesta.",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Jugador 1 · Coloca X en la fila 3, columna 4. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Jugador 1 · Coloca X en la fila 3, columna 4. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "Llena el último cuadrado. Sin ninguna línea ganadora para cada lado, el tablero completo producirá un empate."
       }
     },
     "fr": {
@@ -252,7 +255,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "Placez des marques sur le tableau quatre sur cinq. Connectez quatre de vos propres marques dans une ligne droite horizontale, verticale ou diagonale pour gagner.",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "Joueur 1 · Posez X à la ligne 2, colonne 3. Commencez dans une cellule centrale où une ligne à quatre marques peut croître dans plus d'une direction.",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "Joueur 2 · Posez O à la ligne 3, colonne 3. Occupez la cellule centrale voisine. Il bloque une ligne possible tout en gardant d'autres lignes ouvertes pour la réponse.",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Joueur 1 · Posez X à la ligne 3, colonne 4. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Joueur 1 · Posez X à la ligne 3, colonne 4. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "Remplissez le dernier carré. Sans ligne gagnante pour chaque côté, la planche complète produira un tirage."
       }
     },
     "hi": {
@@ -287,7 +291,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "चार से पहले के बोर्ड पर चिह्न लगाएँ. अपने स्वयं के चार निशान सीधे क्षैतिज, खड़ा लकीर में कनेक्ट करें.",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 3 में X रखें. मध्य कक्ष में शुरू करें जहाँ एक से अधिक दिशा में चार-मार्क पंक्ति विकसित हो सकते हैं.",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "खिलाड़ी 2 · पंक्ति 3, स्तंभ 3 में O रखें. यह एक संभव रेखा पर घूमता हुआ उत्तर के लिए अन्य लाइनों को खुला रखने के दौरान ।",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 4 में X रखें. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 4 में X रखें. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "अंतिम वर्ग भरें. दोनों तरफ से कोई विजेता पंक्ति नहीं, पूरे बोर्ड को ड्रा कर देगा."
       }
     },
     "pt": {
@@ -322,7 +327,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "Coloque marcas na placa quatro por cinco. Conecte quatro das suas próprias marcas em uma linha horizontal, vertical ou diagonal para ganhar.",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "Jogador 1 · Coloque X na linha 2, coluna 3. Comece em uma célula central onde uma linha de quatro marcas pode crescer em mais de uma direção.",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "Jogador 2 · Coloque O na linha 3, coluna 3. Ocupe a célula central vizinha. Bloqueia uma linha possível enquanto mantém outras linhas abertas para a resposta.",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Jogador 1 · Coloque X na linha 3, coluna 4. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "Jogador 1 · Coloque X na linha 3, coluna 4. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "Preencha o último quadrado. Sem linha de vitória para qualquer lado, a placa completa produzirá um sorteio."
       }
     },
     "zh": {
@@ -357,7 +363,8 @@
         "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win.": "将四乘五的棋盘上的标记位置连接到四个您自己的标记, 直线水平、 垂直或对角线以赢。",
         "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.": "玩家 1 · 在第 2 行、第 3 列放置 X. 在一个中央单元格中开始,四标记线可以向多个方向增长。",
         "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.": "玩家 2 · 在第 3 行、第 3 列放置 O. 占据邻近的中央单元格。 它会阻断一条可能的线, 同时保持其他线打开以获得回复 。",
-        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "玩家 1 · 在第 3 行、第 4 列放置 X. Tap an empty cell to place your X or O."
+        "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.": "玩家 1 · 在第 3 行、第 4 列放置 X. Tap an empty cell to place your X or O.",
+        "Fill the last square. With no winning line for either side, the full board will produce a draw.": "填满最后一个方形。 任何一方没有胜出线, 整盘会画出一个平局 。"
       }
     }
   },
@@ -1382,22 +1389,108 @@
         "text": "Place marks on the four-by-five board. Connect four of your own marks in a straight horizontal, vertical or diagonal line to win."
       },
       {
-        "text": "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction.",
         "move": {
           "cell": 7
-        }
+        },
+        "text": "Player 1 · Place X at row 2, column 3. Start in a central cell where a four-mark line can grow in more than one direction."
       },
       {
-        "text": "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply.",
         "move": {
           "cell": 12
+        },
+        "text": "Player 2 · Place O at row 3, column 3. Occupy the neighboring central cell. It blocks one possible line while keeping other lines open for the reply."
+      },
+      {
+        "move": {
+          "cell": 13
+        },
+        "text": "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O."
+      },
+      {
+        "move": {
+          "cell": 6
         }
       },
       {
-        "text": "Player 1 · Place X at row 3, column 4. Tap an empty cell to place your X or O.",
         "move": {
-          "cell": 13
+          "cell": 19
         }
+      },
+      {
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "move": {
+          "cell": 17
+        }
+      },
+      {
+        "move": {
+          "cell": 14
+        }
+      },
+      {
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "move": {
+          "cell": 5
+        },
+        "text": "Fill the last square. With no winning line for either side, the full board will produce a draw."
       }
     ]
   }

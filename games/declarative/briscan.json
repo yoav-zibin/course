@@ -5055,7 +5055,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "Capturar tarjetas de alto valor y ganar puntos de matrimonios y trucos.",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Jugador 1 · Jugar 7♦\nLidera el siete de diamantes. Un pequeño plomo escupe el traje sin arriesgar un as o diez.",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Jugador 2 · Jugar 9♦\nEl nueve de diamantes responde en el palo. El ganador del truco gana las cartas y la siguiente ventaja.",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Jugador 2 · Jugar J♦\nLleva la jota de diamantes al siguiente truco. Mira qué diamantes altos ya han aparecido."
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Jugador 2 · Jugar J♦\nLleva la jota de diamantes al siguiente truco. Mira qué diamantes altos ya han aparecido.",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "Jugador 2 · Jugar 10♦\nAsí se resolverá la última baza del reparto. Las puntuaciones finales serán 85 / 55, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5145,7 +5146,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "Capturez des cartes de grande valeur et gagnez des points de mariage et des tours.",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Joueur 1 · Jouer 7♦\nDirigez le sept de diamants. Un petit plomb sonne le costume sans risquer un as ou dix.",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Joueur 2 · Jouer 9♦\nLe neuf de diamants répond en costume. Le gagnant de l'astuce gagne les cartes et la prochaine avance.",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Joueur 2 · Jouer J♦\nConduisez le cric de diamants dans le prochain tour. Regardez quels diamants hauts sont déjà apparus."
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Joueur 2 · Jouer J♦\nConduisez le cric de diamants dans le prochain tour. Regardez quels diamants hauts sont déjà apparus.",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "Joueur 2 · Jouer 10♦\nCela décidera de la dernière levée de la donne. Les scores finaux seront de 85 / 55, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "cards_score": "Cartes : {mine} – {theirs}",
@@ -5235,7 +5237,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "Erobere hochwertige Karten und gewinne Punkte aus Ehen und Tricks.",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Spieler 1 · 7♦ spielen\nFühren Sie die Diamanten-Sieben. Ein kleines Bleisonden den Anzug, ohne ein Ass oder zehn riskieren.",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Spieler 2 · 9♦ spielen\nDie neun Diamanten antworten in Farbe. Der Stichgewinner gewinnt die Karten und die nächste Führung.",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Spieler 2 · J♦ spielen\nFühren Sie den Diamantenheber in den nächsten Trick. Sehen Sie, welche hohen Diamanten bereits erschienen sind."
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Spieler 2 · J♦ spielen\nFühren Sie den Diamantenheber in den nächsten Trick. Sehen Sie, welche hohen Diamanten bereits erschienen sind.",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "Spieler 2 · 10♦ spielen\nDamit wird der letzte Stich der Runde entschieden. Die Endstände werden in Sitzreihenfolge 85 / 55 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "cards_score": "Karten: {mine} – {theirs}",
@@ -5325,7 +5328,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "Capture cartas de alto valor e ganhe pontos de casamentos e truques.",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Jogador 1 · Jogar 7♦\nLeve o sete de diamantes. Um pequeno chumbo sonda o terno sem arriscar um ás ou dez.",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Jogador 2 · Jogar 9♦\nO nove de diamantes responde em terno. O vencedor do truque ganha as cartas e o próximo líder.",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Jogador 2 · Jogar J♦\nLeva o valete de diamantes para o próximo truque. Observem que diamantes altos já apareceram."
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Jogador 2 · Jogar J♦\nLeva o valete de diamantes para o próximo truque. Observem que diamantes altos já apareceram.",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "Jogador 2 · Jogar 10♦\nIsso decidirá a última vaza da distribuição. Os placares finais serão 85 / 55, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5415,7 +5419,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "抢走高价值的卡片 和婚姻和诡计的赢分",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "玩家 1 · 出 7♦\n领导钻石七。小铅探针 不冒A或A或10的风险",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "玩家 2 · 出 9♦\n钻石的9个答案是相对应的。骗局赢家赢得了牌局 下一场领先",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "玩家 2 · 出 J♦\n将钻石 J 引向下一个戏法。 看哪些高方块已经出现 。"
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "玩家 2 · 出 J♦\n将钻石 J 引向下一个戏法。 看哪些高方块已经出现 。",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "玩家 2 · 出 10♦\n这将决定本副牌的最后一墩。 按座位顺序，最终得分将为85 / 55。 玩家1将获胜。"
       },
       "client_strings": {
         "cards_score": "赢得的牌：{mine} – {theirs}",
@@ -5505,7 +5510,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "उच्च मूल्य कार्ड पकड़ो और शादी और चालों से अंक जीतो।",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "खिलाड़ी 1 · 7♦ खेलें\nसात हीराओं का नेतृत्व करें। एक छोटे से पनीर एक एसी या दस के जोखिम के बिना कपड़े का परीक्षण करता है।",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "खिलाड़ी 2 · 9♦ खेलें\nनौ डायमंडों का जवाब उचित है। ट्रिक्स विजेता कार्ड और अगले लीड जीतता है।",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "खिलाड़ी 2 · J♦ खेलें\nअगले ट्रिक्स में डायमंड के जैक को ले जाएं। देखो कौन-कौन से उच्च हीरे पहले से ही दिखाई दे रहे हैं।"
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "खिलाड़ी 2 · J♦ खेलें\nअगले ट्रिक्स में डायमंड के जैक को ले जाएं। देखो कौन-कौन से उच्च हीरे पहले से ही दिखाई दे रहे हैं।",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "खिलाड़ी 2 · 10♦ खेलें\nइससे बाज़ी के आखिरी हाथ का फैसला होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 85 / 55 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "cards_score": "पत्ते: {mine} – {theirs}",
@@ -5595,7 +5601,8 @@
         "Capture high-value cards and win points from marriages and tricks.": "التقاط بطاقات عالية القيمة والفوز نقاط من الزواج والحيل.",
         "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "اللاعب 1 · العب 7♦\nقيادة سبعة من الماس. الرصاص الصغيرة تحقيقات الدعوى دون المخاطرة الآس أو عشرة.",
         "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "اللاعب 2 · العب 9♦\nتسعة من الماس يجيب في الدعوى. الفائز خدعة يكسب البطاقات والرصاص المقبل.",
-        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "اللاعب 2 · العب J♦\nقد الماس إلى الخدعة التالية. شاهد أي الماسات العالية قد ظهرت بالفعل."
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "اللاعب 2 · العب J♦\nقد الماس إلى الخدعة التالية. شاهد أي الماسات العالية قد ظهرت بالفعل.",
+        "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win.": "اللاعب 2 · العب 10♦\nستحسم هذه الحركة اللمّة الأخيرة في التوزيعة. ستكون النقاط النهائية 85 / 55 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "cards_score": "البطاقات: {mine} – {theirs}",
@@ -5824,8 +5831,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Capture high-value cards and win points from marriages and tricks.",
-        "move": null
+        "text": "Capture high-value cards and win points from marriages and tricks."
       },
       {
         "text": "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.",
@@ -5844,6 +5850,152 @@
         "move": {
           "card": "JD"
         }
+      },
+      {
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "move": {
+          "card": "JC"
+        }
+      },
+      {
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "move": {
+          "card": "KC"
+        }
+      },
+      {
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "move": {
+          "card": "QH"
+        }
+      },
+      {
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "move": {
+          "card": "QD"
+        }
+      },
+      {
+        "move": {
+          "card": "KH"
+        }
+      },
+      {
+        "move": {
+          "card": "QC"
+        }
+      },
+      {
+        "move": {
+          "card": "7H"
+        }
+      },
+      {
+        "move": {
+          "card": "8H"
+        }
+      },
+      {
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "move": {
+          "card": "JS"
+        }
+      },
+      {
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "move": {
+          "card": "10S"
+        }
+      },
+      {
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "move": {
+          "card": "KD"
+        }
+      },
+      {
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "move": {
+          "card": "AS"
+        }
+      },
+      {
+        "move": {
+          "card": "10C"
+        }
+      },
+      {
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "move": {
+          "card": "AH"
+        }
+      },
+      {
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "move": {
+          "card": "10D"
+        },
+        "text": "Player 2 · Play 10♦\nThis will settle the last trick of the deal. The final scores will be 85 / 55 in seat order. Player 1 will win."
       }
     ]
   }

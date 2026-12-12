@@ -3425,11 +3425,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "El jugador 2 declara un corazón. Con cuatro corazones y dos ases, se compromete a ganar siete de las trece bazas con corazones como triunfo.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "El jugador 3 pasa. Su palo más largo es diamantes, pero un diamante vale menos que un corazón. Declarar dos diamantes exigiría ocho bazas.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "El jugador 4 pasa. Sus cuatro corazones respaldan la elección de su pareja y el objetivo sigue siendo de siete bazas.",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "El jugador 1 pasa. Tres pases cierran la subasta. El jugador 2 es el declarante y jugará sus propias cartas y las cartas expuestas de su pareja, el muerto.",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "El jugador 3 sale con el K♦ de un palo de cinco cartas. Esta carta alta puede ganar la baza y con la salida se descubre la mano del muerto.",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "El declarante juega el 3♦ del muerto. El muerto debe seguir el palo y ninguno de sus diamantes supera al rey, así que juega el menor.",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "El jugador 1 aporta el 4♦. El rey de su pareja ya va ganando, así que puede guardar su diamante más alto.",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "El declarante juega el A♦ de su mano. Vence al rey, gana la primera de las siete bazas necesarias y da al declarante la próxima salida."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Jugador 1 · J♠\nEl resultado dependerá de el contrato final y el bono de 250 por ganar la manga. Los totales de las parejas serán 0 / 380. Ganarán juntos los jugadores 2 y 4."
       },
       "client_strings": {
         "seat": "Asiento {n}",
@@ -3472,11 +3468,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "Le joueur 2 annonce un cœur. Avec quatre cœurs et deux as, il propose de remporter sept des treize levées avec cœur à l’atout.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "Le joueur 3 passe. Sa couleur la plus longue est carreau, mais un carreau vaut moins qu’un cœur. Annoncer deux carreaux l’engagerait à faire huit levées.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "Le joueur 4 passe. Ses quatre cœurs soutiennent le choix de son partenaire et l’objectif reste de sept levées.",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "Le joueur 1 passe. Trois passes terminent les enchères. Le joueur 2 devient déclarant et jouera ses cartes ainsi que celles de son partenaire, le mort, qui seront exposées.",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "Le joueur 3 entame du K♦ dans une couleur cinquième. Cette carte forte peut remporter la levée. L’entame dévoile le jeu du mort.",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "Le déclarant joue le 3♦ du mort. Le mort doit fournir à carreau et aucun de ses carreaux ne bat le roi. Le déclarant choisit donc le plus petit.",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "Le joueur 1 fournit le 4♦. Le roi de son partenaire tient déjà la levée, il peut donc conserver son plus gros carreau.",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "Le déclarant joue l’A♦ de sa main. Il bat le roi, remporte la première des sept levées nécessaires et aura la main pour la suivante."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Joueur 1 · J♠\nLe résultat dépendra de l’issue du dernier contrat et la prime de 250 points du robre. Les totaux des équipes seront de 0 / 380. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "seat": "Place {n}",
@@ -3519,11 +3511,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "Spieler 2 bietet ein Herz. Mit vier Herzen und zwei Assen verspricht er sieben der dreizehn Stiche mit Herz als Trumpf.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "Spieler 3 passt. Karo ist seine längste Farbe, aber ein Karo ist weniger wert als ein Herz. Zwei Karo würden acht Stiche verlangen.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "Spieler 4 passt. Seine vier Herzen passen zur Trumpfwahl des Partners. Durch das Passen bleibt das Ziel bei sieben Stichen.",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "Spieler 1 passt. Nach drei Pässen endet das Reizen. Spieler 2 wird Alleinspieler und spielt die eigenen Karten sowie die offenliegenden Karten des Partners, des Dummys.",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "Spieler 3 spielt K♦ aus einer Fünferfarbe aus. Diese hohe Karte kann den Stich gewinnen. Nach dem Ausspiel werden die Karten des Dummys aufgedeckt.",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "Der Alleinspieler legt 3♦ vom Dummy. Der Dummy muss Karo bedienen. Da keines seiner Karos den König schlägt, reicht das kleinste.",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "Spieler 1 bedient mit 4♦. Der König seines Partners liegt bereits vorn, daher kann er sein höheres Karo behalten.",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "Der Alleinspieler legt A♦ aus der Hand. Das Ass schlägt den König und holt den ersten der sieben benötigten Stiche. Der Alleinspieler spielt als Nächster aus."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Spieler 1 · J♠\nFür das Ergebnis zählt der letzte Kontrakt samt 250 Punkten Rubberprämie. Die Punktestände der Teams werden 0 / 380 betragen. Die Spieler 2 und 4 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "seat": "Platz {n}",
@@ -3566,11 +3554,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "O jogador 2 declara um em copas. Com quatro copas e dois ases, oferece ganhar sete das treze vazas com copas como trunfo.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "O jogador 3 passa. Ouros é seu naipe mais longo, mas um em ouros vale menos que um em copas. Declarar dois em ouros exigiria oito vazas.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "O jogador 4 passa. Suas quatro copas apoiam a escolha do parceiro e o alvo continua em sete vazas.",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "O jogador 1 passa. Três passes encerram o leilão. O jogador 2 é o declarante e jogará suas cartas e as cartas expostas de seu parceiro, o morto.",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "O jogador 3 sai com o K♦ de um naipe de cinco cartas. Essa carta alta pode ganhar a vaza. A saída revela as cartas do morto.",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "O declarante joga o 3♦ do morto. O morto precisa seguir ouros e nenhum de seus ouros supera o rei, então basta jogar o menor.",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "O jogador 1 segue com o 4♦. O rei de seu parceiro já está ganhando, então ele pode guardar seu ouro mais alto.",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "O declarante joga o A♦ da mão. O ás vence o rei, ganha a primeira das sete vazas necessárias e dá ao declarante a próxima saída."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Jogador 1 · J♠\nO resultado dependerá de o contrato final e o bônus de 250 pelo rubber. Os totais das duplas serão 0 / 380. Os jogadores 2 e 4 vencerão juntos."
       },
       "client_strings": {
         "seat": "Posição {n}",
@@ -3613,11 +3597,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "玩家2叫一红桃。手里有四张红桃和两张A，这一叫表示愿意以红桃为将牌，在十三墩中赢七墩。",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "玩家3不叫。方块是其最长的花色，但一方块的价值低于一红桃。若叫二方块，就得承诺赢八墩。",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "玩家4不叫。手里的四张红桃能支持搭档的将牌选择，不加叫就能把目标保持在七墩。",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "玩家1不叫。连续三家不叫，叫牌结束。玩家2成为庄家，既打自己的牌，也打搭档摊开的牌。搭档是明手。",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "玩家3从五张方块中首攻K♦。这张大牌有机会赢墩。首攻后，明手摊牌。",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "庄家从明手打3♦。明手必须跟方块，手里的方块又都大不过K，所以出最小的一张。",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "玩家1跟4♦。搭档的K暂时领先，自己较大的方块可以留下。",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "庄家从手中打A♦，盖过K。这是庄家一方所需七墩中的第一墩，下一墩也由庄家先出。"
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "玩家 1 · J♠\n胜负将取决于最后一副定约和拿下盘胜的250分奖励。 两对搭档的总分将为0 / 380。 玩家2和4将共同获胜。"
       },
       "client_strings": {
         "seat": "座位 {n}",
@@ -3660,11 +3640,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "खिलाड़ी 2 एक पान की बोली लगाता है। चार पान और दो इक्कों के साथ वह पान को तुरुप बनाकर तेरह में से सात हाथ जीतने का वादा करता है।",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "खिलाड़ी 3 पास करता है। उसके पास सबसे अधिक ईंट हैं, लेकिन एक ईंट की बोली एक पान से कम की है। दो ईंट की बोली लगाने पर आठ हाथ जीतने होंगे।",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "खिलाड़ी 4 पास करता है। उसके चार पान साथी के चुने तुरुप का साथ देंगे और लक्ष्य सात हाथ ही रहेगा।",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "खिलाड़ी 1 पास करता है। लगातार तीन पास से बोली खत्म होती है। खिलाड़ी 2 अब अपने और साथी के खुले पत्ते चलाएगा। साथी के खुले हाथ को डमी कहते हैं।",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "खिलाड़ी 3 अपनी पाँच ईंटों में से K♦ चलता है। यह बड़ा पत्ता हाथ जीत सकता है। पहली चाल के साथ डमी के पत्ते खुल जाते हैं।",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "बोली जीतने वाला डमी से 3♦ चलता है। डमी को ईंट चलनी है और उसकी कोई ईंट राजा को नहीं हरा सकती, इसलिए सबसे छोटी ईंट चलना काफ़ी है।",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "खिलाड़ी 1 उसी रंग का 4♦ चलता है। उसके साथी का राजा अभी आगे है, इसलिए वह अपनी बड़ी ईंट बचा सकता है।",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "बोली जीतने वाला अपने हाथ से A♦ चलाता है। इक्का राजा को हराकर जोड़ी को ज़रूरी सात में से पहला हाथ और अगली चाल देता है।"
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "खिलाड़ी 1 · J♠\nनतीजा आखिरी कॉन्ट्रैक्ट और रबर जीतने के 250 बोनस अंक से तय होगा। दोनों जोड़ियों के कुल अंक 0 / 380 होंगे। खिलाड़ी 2 और 4 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "seat": "स्थान {n}",
@@ -3707,11 +3683,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "يزايد اللاعب 2 بواحد ♥. معه أربع أوراق ♥ وورقتا آس، فيتعهد بالفوز بسبع لمّات من أصل ثلاث عشرة على أن يكون ♥ هو الحكم.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "يمرّر اللاعب 3. أكثر أوراقه من نوع ♦، لكن عرض واحد ♦ أقل قيمة من واحد ♥. أما عرض اثنين ♦ فيلزمه بثماني لمّات.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "يمرّر اللاعب 4. أوراق ♥ الأربع لديه تدعم اختيار شريكه للحكم، والتمرير يبقي الهدف عند سبع لمّات.",
-        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "يمرّر اللاعب 1. تنتهي المزايدة بعد ثلاث تمريرات. يصبح اللاعب 2 منفّذ العقد وسيلعب أوراقه وأوراق شريكه التي ستُكشف للجميع وتُسمّى اليد المكشوفة.",
-        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "يبدأ اللاعب 3 بورقة K♦ من أوراق ♦ الخمس التي يحملها. قد يفوز هذا الملك باللمّة، وتُكشف أوراق الشريك بعد هذه البداية.",
-        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "يلعب منفّذ العقد 3♦ من اليد المكشوفة. يجب اتباع النوع، ولا تستطيع أي ورقة ♦ فيها هزيمة الملك، لذا يلعب أصغرها.",
-        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "يتبع اللاعب 1 النوع بورقة 4♦. ملك شريكه متقدّم بالفعل، فيحتفظ بورقته الأعلى من نوع ♦.",
-        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "يلعب منفّذ العقد A♦ من يده. يتغلّب الآس على الملك، فيفوز الفريق بأول لمّة من السبع المطلوبة ويبدأ منفّذ العقد اللمّة التالية."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "اللاعب 1 · J♠\nستتحدد النتيجة بحسب العقد الأخير ومكافأة المطاط البالغة 250 نقطة. سيكون مجموعا نقاط الفريقين 0 / 380. سيفوز اللاعبون 2 و4 معًا."
       },
       "client_strings": {
         "seat": "المقعد {n}",
@@ -3769,35 +3741,840 @@
         }
       },
       {
-        "text": "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.",
         "move": {
           "call": "pass"
         }
       },
       {
-        "text": "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.",
         "move": {
           "card": 37
         }
       },
       {
-        "text": "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.",
         "move": {
           "card": 27
         }
       },
       {
-        "text": "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.",
         "move": {
           "card": 28
         }
       },
       {
-        "text": "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.",
         "move": {
           "card": 38
         }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "level": 1,
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "level": 2,
+          "suit": 1
+        }
+      },
+      {
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "level": 1,
+          "suit": 2
+        }
+      },
+      {
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "move": {
+          "card": 51
+        }
+      },
+      {
+        "move": {
+          "card": 40
+        }
+      },
+      {
+        "move": {
+          "card": 41
+        }
+      },
+      {
+        "move": {
+          "card": 39
+        }
+      },
+      {
+        "move": {
+          "card": 11
+        }
+      },
+      {
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "move": {
+          "card": 2
+        }
+      },
+      {
+        "move": {
+          "card": 3
+        }
+      },
+      {
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "move": {
+          "card": 29
+        }
+      },
+      {
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "move": {
+          "card": 50
+        }
+      },
+      {
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "move": {
+          "card": 47
+        }
+      },
+      {
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "move": {
+          "card": 17
+        }
+      },
+      {
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "move": {
+          "card": 15
+        }
+      },
+      {
+        "move": {
+          "card": 23
+        }
+      },
+      {
+        "move": {
+          "card": 19
+        }
+      },
+      {
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "move": {
+          "card": 16
+        }
+      },
+      {
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "move": {
+          "card": 30
+        }
+      },
+      {
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "move": {
+          "card": 49
+        }
+      },
+      {
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "move": {
+          "card": 12
+        }
+      },
+      {
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "move": {
+          "card": 42
+        }
+      },
+      {
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "move": {
+          "card": 4
+        }
+      },
+      {
+        "move": {
+          "card": 34
+        }
+      },
+      {
+        "move": {
+          "card": 36
+        }
+      },
+      {
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "move": {
+          "card": 7
+        }
+      },
+      {
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "move": {
+          "card": 8
+        }
+      },
+      {
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "move": {
+          "card": 45
+        }
+      },
+      {
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "move": {
+          "card": 9
+        },
+        "text": "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

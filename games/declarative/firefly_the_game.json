@@ -1302,8 +1302,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "اللاعب 1 · اجمع الخشب (+2)\nجمع اثنين من الخشب. يحتاج البناء إلى كل من الخشب والحجر.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "اللاعب 2 · اجمع الحجر (+2)\nالخصم يختار الحجر. أخذ مساحة يؤثر على ما يمكن للعامل الآخر استخدام هذه الجولة.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "اللاعب 1 · اجمع الحجر (+2)\nجمع الحجر المفقود. سوف اثنين من الخشب واثنين من الحجر دفع لبناء خمس نقاط.",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "اللاعب 2 · اجمع الخشب (+2)\nالخصم يجمع الخشب لتجميع نفس المزيج.",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "اللاعب 1 · ابنِ (2 خشب + 2 حجر = 5 نقاط)\nأنفق الموارد المخزنة للبناء. النقاط الخمس مؤمنة الآن."
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "اللاعب 2 · اجمع الخشب (+2)\nستتحدد النتيجة بحسب نقاط النصر المكتسبة من وضع العمال. ستكون النقاط النهائية 10 / 9 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -1376,8 +1375,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Spieler 1 · Holz sammeln (+2)\nSammeln Sie zwei Holz. Ein Bau braucht sowohl Holz und Stein.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Spieler 2 · Stein sammeln (+2)\nDer Gegner wählt Stein. Die Aufnahme eines Raumes beeinflusst, was der andere Arbeiter diese Runde verwenden kann.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Spieler 1 · Stein sammeln (+2)\nSammeln Sie den fehlenden Stein. Zwei Holz und zwei Stein wird für einen Fünf-Punkte-Bau bezahlen.",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Spieler 2 · Holz sammeln (+2)\nDer Gegner sammelt Holz, um die gleiche Kombination zu montieren.",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Spieler 1 · Bauen (2 Holz + 2 Stein = 5 Punkte)\nVergeben Sie die gespeicherten Ressourcen zum Bauen. Die fünf Punkte sind jetzt gesichert."
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "Spieler 2 · Holz sammeln (+2)\nFür das Ergebnis zählt der Ertrag der Arbeitereinsätze in Siegpunkten. Die Endstände werden in Sitzreihenfolge 10 / 9 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -1450,8 +1448,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Jugador 1 · Recoger madera (+2)\nRecoge dos maderas. Una construcción necesita tanto madera como piedra.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Jugador 2 · Recoger piedra (+2)\nEl oponente elige la piedra. Tomar un espacio afecta lo que el otro trabajador puede utilizar esta ronda.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Jugador 1 · Recoger piedra (+2)\nRecoge la piedra que falta. Dos de madera y dos de piedra pagarán por una construcción de cinco puntos.",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Jugador 2 · Recoger madera (+2)\nEl oponente recoge madera para montar la misma combinación.",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Jugador 1 · Construir (2 madera + 2 piedra = 5 puntos)\nGasta los recursos almacenados para construirlos. Los cinco puntos están ahora asegurados."
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "Jugador 2 · Recoger madera (+2)\nEl resultado dependerá de los puntos ganados al colocar trabajadores. Las puntuaciones finales serán 10 / 9, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1524,8 +1521,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Joueur 1 · Récolter du bois (+2)\nRecueillir deux bois. Une construction a besoin à la fois de bois et de pierre.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Joueur 2 · Récolter de la pierre (+2)\nL'adversaire choisit la pierre. Prendre un espace affecte ce que l'autre travailleur peut utiliser ce tour.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Joueur 1 · Récolter de la pierre (+2)\nRassemblez la pierre manquante. Deux bois et deux pierres paieront pour une construction en cinq points.",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Joueur 2 · Récolter du bois (+2)\nL'adversaire collecte du bois pour assembler la même combinaison.",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Joueur 1 · Construire (2 bois + 2 pierre = 5 points)\nDépensez les ressources stockées à construire. Les cinq points sont maintenant sécurisés."
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "Joueur 2 · Récolter du bois (+2)\nLe résultat dépendra de la valeur des placements d’ouvriers en points de victoire. Les scores finaux seront de 10 / 9, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -1598,8 +1594,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "खिलाड़ी 1 · लकड़ी जुटाएँ (+2)\nदो पेड़ों को इकट्ठा करें एक इमारत को लकड़ी और पत्थर दोनों की आवश्यकता होती है।",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "खिलाड़ी 2 · पत्थर जुटाएँ (+2)\nविरोधी पत्थर चुनते हैं। एक स्थान लेने से प्रभावित होता है कि दूसरे श्रमिकों को इस दौर में क्या उपयोग किया जा सकता है।",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "खिलाड़ी 1 · पत्थर जुटाएँ (+2)\nखोए हुए पत्थर को इकट्ठा करें दो लकड़ी और दो पत्थर एक पांच-पॉइंट निर्माण के लिए भुगतान करेंगे।",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "खिलाड़ी 2 · लकड़ी जुटाएँ (+2)\nविरोधी एक ही संयोजन को इकट्ठा करने के लिए लकड़ी को इकट्ठा करता है।",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "खिलाड़ी 1 · निर्माण (2 लकड़ी + 2 पत्थर = 5 अंक)\nनिर्माण के लिए भंडारित संसाधनों का खर्च करें। अब पांच अंक सुरक्षित हैं।"
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "खिलाड़ी 2 · लकड़ी जुटाएँ (+2)\nनतीजा कामगारों को लगाने से मिले जीत के अंक से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 10 / 9 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -1672,8 +1667,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Jogador 1 · Recolher madeira (+2)\nRecolha duas madeiras. Uma construção precisa de madeira e pedra.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Jogador 2 · Recolher pedra (+2)\nO oponente escolhe a pedra. Tomar um espaço afeta o que o outro trabalhador pode usar esta rodada.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Jogador 1 · Recolher pedra (+2)\nRecolha a pedra que falta. Duas madeiras e duas pedras vão pagar por uma construção de cinco pontos.",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Jogador 2 · Recolher madeira (+2)\nO adversário coleta madeira para montar a mesma combinação.",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Jogador 1 · Construir (2 madeira + 2 pedra = 5 pontos)\nGaste os recursos armazenados para construir. Os cinco pontos agora estão seguros."
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "Jogador 2 · Recolher madeira (+2)\nO resultado dependerá de os pontos de vitória obtidos ao colocar trabalhadores. Os placares finais serão 10 / 9, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1746,8 +1740,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "玩家 1 · 采集木材（+2）\n收集两根木头建筑需要木头和石头。",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "玩家 2 · 采集石头（+2）\n对手选择石头。 占据空间会影响其他工人使用这轮工作的能力。",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "玩家 1 · 采集石头（+2）\n收集丢失的石头。两块木头和两块石头 将支付一个五点建筑的费用",
-        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "玩家 2 · 采集木材（+2）\n对手收集木柴组装相同的组合。",
-        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "玩家 1 · 建造（2木材+2石头=5分）\n花费储存的资源来建造。五点现已安全。"
+        "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win.": "玩家 2 · 采集木材（+2）\n胜负将取决于派遣工人所得的胜利点。 按座位顺序，最终得分将为10 / 9。 玩家1将获胜。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -1813,8 +1806,7 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Score the most points by placing workers to collect materials, build and trade.",
-        "move": null
+        "text": "Score the most points by placing workers to collect materials, build and trade."
       },
       {
         "text": "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.",
@@ -1835,16 +1827,50 @@
         }
       },
       {
-        "text": "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.",
         "move": {
           "spot": 0
         }
       },
       {
-        "text": "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.",
         "move": {
           "spot": 3
         }
+      },
+      {
+        "move": {
+          "spot": 2
+        }
+      },
+      {
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "move": {
+          "spot": 3
+        }
+      },
+      {
+        "move": {
+          "spot": 1
+        }
+      },
+      {
+        "move": {
+          "spot": 4
+        }
+      },
+      {
+        "move": {
+          "spot": 3
+        }
+      },
+      {
+        "move": {
+          "spot": 0
+        },
+        "text": "Player 2 · Gather wood (+2)\nThe result will depend on the victory points earned from worker placements. The final scores will be 10 / 9 in seat order. Player 1 will win."
       }
     ]
   }
