@@ -313,8 +313,9 @@ def install(app):
 
     @app.post("/messenger/rooms")
     def create_room(body: Conversation, platform: Platform, caller_id: CallerId):
-        ensure_store(platform)
-        with platform._lock:
+        store = ensure_store(platform)
+
+        def create_or_open():
             ids = {platform._resolve_replaced(platform._require_user(i)).id for i in body.members}
             for code in body.member_codes:
                 ids.add(platform.friend_by_code(caller_id, code).id)
@@ -324,6 +325,8 @@ def install(app):
             if len(ids) < 2:
                 raise HTTPException(400, "Choose another player")
             return thread(platform, ids, body.title.strip())
+
+        return retry_transaction(store, create_or_open)
 
     @app.get("/messenger/inbox")
     def inbox(platform: Platform, caller_id: CallerId, after: int | None = None, before: int | None = None,

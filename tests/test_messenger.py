@@ -162,6 +162,33 @@ def test_presence_expires_without_a_foreground_heartbeat():
     assert friend not in online(me, [friend])
 
 
+def test_open_contact_chat_retries_room_creation_after_contention(monkeypatch):
+    from google.api_core.exceptions import Aborted
+    from game_platform.tests.fake_firestore import Transaction
+
+    store = query_store("room_contention")
+    api = Api(store=store)
+    me, friend = [api.new_user(name) for name in ("Me", "Friend")]
+    collection = store.collection("messenger_rooms").path
+    commit = Transaction._commit
+    attempts = 0
+
+    def commit_with_contention(transaction):
+        nonlocal attempts
+        if any(path.startswith(collection + "/") for path in transaction._staged):
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("concurrent room creation")
+        return commit(transaction)
+
+    monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+    room = api.ok("POST", "/messenger/rooms", as_user=me, json={"members": [friend]})
+    reopened = api.ok("POST", "/messenger/rooms", as_user=friend, json={"members": [me]})
+    assert attempts == 2
+    assert reopened == room
+    assert set(room["members"]) == {me, friend}
+
+
 def test_presence_retries_a_firestore_abort_and_persists_one_heartbeat(monkeypatch):
     from google.api_core.exceptions import Aborted
     from game_platform.tests.fake_firestore import Transaction
