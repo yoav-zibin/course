@@ -205,3 +205,27 @@ def test_eligible_play_can_pay_missions_already_completed_against_guests():
     assert earned == 1 + engagement.ALL_MISSIONS_BONUS
     assert state["points"] == 5
     assert engagement.record(state, DAY, {"people_moves": 3, "people_win": 1})[1] == 0
+
+
+@pytest.mark.parametrize("storage", ["memory", "firestore"])
+def test_merge_reindexes_game_and_week_and_combines_daily_progress(monkeypatch, storage):
+    api = make_api(monkeypatch, storage)
+    platform = api.client.app.state.platform
+    store = platform._store
+    if storage == "firestore":
+        store.raw_put(store.collection("meta").document("account_lookups"), {"ready": True})
+    source, survivor = api.new_user("source"), api.new_user("survivor")
+    today = platform._utc_today()
+    first, _ = engagement.record(None, today, {"moves": 3, "computer_win": 1}, pays=False)
+    second, _ = engagement.record(None, today, {"moves": 2, "friend_move": 1}, pays=False)
+    for uid, state, count in [(source, first, 3), (survivor, second, 2)]:
+        store.put_user(replace(store.get_user(uid), daily=state, game_ratings={"rated": 1550},
+                               game_rated_counts={"rated": count}))
+    api.ok("POST", f"/users/{source}/merge", as_user=source,
+           json={"into_user_id": survivor, "into_password": api.passwords_by_user_id[survivor]})
+    user = store.get_user(survivor)
+    assert user.daily["points"] == 3 and user.daily["streak"] == 1
+    assert set(user.daily["done"]) == {"moves", "computer_win", "friend_move"}
+    assert store.get_leaderboard("rated") == [{"user_id": survivor, "rating": 1550, "matches": 5}]
+    board = store.get_leaderboard("weekly:" + engagement.week_of(today))
+    assert [(row["user_id"], row["points"]) for row in board] == [(survivor, 3)]

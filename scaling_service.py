@@ -398,7 +398,7 @@ class ScalablePlatform(GamePlatform):
             "invites", [("participants", "array_contains", source.id)]
         ):
             jobs._merge_invite(store, row, source.id, into.id)
-        jobs._merge_finalize(store, {"source_id": source.id, "into_id": into.id})
+        jobs._merge_finalize(store, {"source_id": source.id, "into_id": into.id}, today=self._utc_today())
         return store.get_user(into.id)
 
     def admin_delete_user(self, user_id):

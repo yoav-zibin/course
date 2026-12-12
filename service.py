@@ -1959,6 +1959,7 @@ class GamePlatform:
             ):
                 invited_by = source_inviter
                 attribution = source
+        today = self._utc_today()
         owned_cosmetics, worn_cosmetics, refund = merged_cosmetics(into, source)
         self._record_token_movement(into, source.token_balance, reason="account_merged")
         self._record_token_movement(into, refund, reason="account_merged")
@@ -1979,7 +1980,7 @@ class GamePlatform:
                 game: into.game_rated_counts.get(game, 0) + source.game_rated_counts.get(game, 0)
                 for game in {*into.game_rated_counts, *source.game_rated_counts}
             },
-            daily=engagement.merge(into.daily, source.daily),
+            daily=engagement.merge(into.daily, source.daily, today),
             friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *replaced_ids},
             previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
             - {into.id, *replaced_ids} - into.friend_ids - source.friend_ids,
@@ -2010,6 +2011,7 @@ class GamePlatform:
             updated_at=self._clock(),
         )
         self._store.put_user(into)
+        engagement.reindex_merged_player(self._store, source, into, today)
         recruitment_history.mark_merged(self._store, source.id, into.id, at=self._clock())
         # The durable graph also collapses ancestry inside a merged account.
         # Keep the live pointer aligned, including an inviter deleted earlier.
@@ -6556,7 +6558,7 @@ class GamePlatform:
             if index is None:
                 raise InvalidRequestError("invalid notification cursor")
             start = index + 1
-        seen: set[str] = set()
+        seen: set[tuple[str, str]] = set()
         unread = []
         for index, item in enumerate(entries):
             group = self._notification_group(item)

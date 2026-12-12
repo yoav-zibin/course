@@ -188,15 +188,50 @@ def view(state: dict | None, today: dt.date) -> dict:
     }
 
 
-def merge(first: dict | None, second: dict | None) -> dict:
-    """When two accounts become one, keep the longer streak and the freezes."""
-    first, second = dict(first or {}), dict(second or {})
+def merge(first: dict | None, second: dict | None, today: dt.date) -> dict:
+    """Combine current-day activity and current-week standings on account merge."""
     if not first or not second:
-        return first or second
-    keep, other = sorted((first, second), key=lambda s: (s.get("streak", 0), s.get("best", 0)), reverse=True)
-    keep["best"] = max(keep.get("best", 0), other.get("best", 0))
-    keep["freezes"] = min(MAX_FREEZES, max(keep.get("freezes", 0), other.get("freezes", 0)))
-    return keep
+        return dict(first or second or {})
+    a, b = roll(first, today), roll(second, today)
+    keep, other = sorted((a, b), key=lambda state: (state["streak"], state["last_day"] or ""), reverse=True)
+    merged = dict(keep)
+    merged["best"] = max(a["best"], b["best"])
+    merged["freezes"] = max(a["freezes"], b["freezes"])
+    merged["paid"] = sorted(set(a.get("paid", ())) | set(b.get("paid", ())))
+    merged["bonus"] = bool(a.get("bonus") or b.get("bonus"))
+    merged["played"] = sorted(set(a.get("played", ())) | set(b.get("played", ())))
+    for key in ("progress", "eligible_progress"):
+        merged[key] = {name: min(target, a.get(key, {}).get(name, 0) + b.get(key, {}).get(name, 0))
+                       for name, target, _ in MISSIONS}
+    merged["done"] = [name for name, target, _ in MISSIONS if merged["progress"][name] >= target]
+    merged["points"] = a["points"] + b["points"] - len(a["done"]) - len(b["done"]) + len(merged["done"])
+    merged["seconds"] = a["seconds"] + b["seconds"]
+    losses = {}
+    for state in (a, b):
+        for day, size in {**state.get("other_losses", {}), state.get("lost_day"): state["lost"]}.items():
+            if day and size:
+                losses[day] = max(losses.get(day, 0), size)
+    merged.update(lost=0, lost_day=None, other_losses=losses)
+    if merged["done"] and merged["progress"]["moves"] and merged["last_day"] != today.isoformat():
+        merged["streak"] += 1
+        merged["last_day"] = today.isoformat()
+        merged["best"] = max(merged["best"], merged["streak"])
+        if merged["streak"] % FREEZE_EVERY_DAYS == 0 and other["last_day"] != today.isoformat():
+            merged["freezes"] = min(MAX_FREEZES, merged["freezes"] + 1)
+    return roll(merged, today)
+
+
+def reindex_merged_player(store, source, survivor, today: dt.date) -> None:
+    """Replace the absorbed player's board rows in the same operation as the merge."""
+    for game in source.game_rated_counts:
+        board = [row for row in store.get_leaderboard(game) if row["user_id"] != source.id]
+        store.put_leaderboard(game, ranked(board, survivor.id, survivor.game_ratings.get(game, 1500),
+                                           survivor.game_rated_counts[game]))
+    weekly = roll(survivor.daily, today)
+    if weekly["points"]:
+        key = "weekly:" + weekly["week"]
+        board = [row for row in store.get_leaderboard(key) if row["user_id"] != source.id]
+        store.put_leaderboard(key, ranked_week(board, survivor.id, weekly["points"], weekly["seconds"]))
 
 
 def ranked(entries: list[dict], user_id: str, rating: int, matches: int) -> list[dict]:

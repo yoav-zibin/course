@@ -39,6 +39,7 @@ import datetime as dt
 import json
 from dataclasses import replace
 
+from game_platform import engagement
 from game_platform.cosmetics import merged_cosmetics
 from game_platform.move_history import MoveHistory
 from game_platform.models import TokenMovement
@@ -430,7 +431,8 @@ def _check_merge_lifecycle(store, source_id, into_id):
     return source, into
 
 
-def _merge_finalize(store, job):
+def _merge_finalize(store, job, *, today=None):
+    today = today or _now().date()
     source, into = _check_merge_lifecycle(store, job["source_id"], job["into_id"])
     if source.id == into.id:
         raise ValueError("cannot merge a user into itself")
@@ -487,6 +489,9 @@ def _merge_finalize(store, job):
         owned_cosmetic_ids=owned,
         equipped_cosmetic_ids=worn,
         game_ratings=merge_ratings(into.game_ratings, source.game_ratings),
+        game_rated_counts={game: into.game_rated_counts.get(game, 0) + source.game_rated_counts.get(game, 0)
+                           for game in into.game_rated_counts.keys() | source.game_rated_counts.keys()},
+        daily=engagement.merge(into.daily, source.daily, today),
         friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *into.replaced_user_ids, *absorbed},
         previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
         - {into.id, *into.replaced_user_ids, *absorbed} - into.friend_ids - source.friend_ids,
@@ -515,6 +520,7 @@ def _merge_finalize(store, job):
         updated_at=_now(),
     )
     store.put_user(into)
+    engagement.reindex_merged_player(store, source, into, today)
     from game_platform.recruitment_history import mark_merged
     for uid in absorbed:
         old = store.get_user(uid)
@@ -530,7 +536,7 @@ def _merge_finalize(store, job):
                 token_balance=0,
                 owned_cosmetic_ids=(),
                 equipped_cosmetic_ids=(),
-                game_ratings={},
+                game_ratings={}, game_rated_counts={}, daily={},
                 friend_ids=frozenset(),
                 previous_opponent_ids=frozenset(),
                 notifications=(),
