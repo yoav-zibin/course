@@ -60,7 +60,9 @@ test('My record only fetches account data when signed in', async ({page, request
   await page.goto('/portal');
   const loaded = page.waitForResponse(response => new URL(response.url()).pathname === '/me/record');
   await selectDrawerItem(page, 'record');
-  expect((await loaded).ok()).toBeTruthy();
-  await expect(page.getByText(user.display_name, {exact: true})).toBeVisible();
+  const response = await loaded;
+  expect(response.ok()).toBeTruthy();
+  expect(await response.json()).toMatchObject({display_name: user.display_name});
+  await expect(page.getByText('Win rate', {exact: true})).toBeVisible();
   expect(recordRequests).toContain('GET');
 });
