@@ -154,5 +154,10 @@
     "id": "1da58a86-f2b6-41a4-b582-d8e9ee37c7f3",
     "version": 3,
     "patch": "snakes-v3-reported-play.patch"
+  },
+  {
+    "id": "f7955bff-d213-4a08-a3a7-ae2b558adda7",
+    "version": 3,
+    "patch": "yote-v3-center-touch-targets.patch"
   }
 ]
