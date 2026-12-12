@@ -1,0 +1,50 @@
+[
+  {
+    "id": "snow-day",
+    "name": "Snow Day",
+    "description": "Soft winter colors with a snow leopard and frosted frame.",
+    "items": [
+      "avatar-animal-snow-leopard",
+      "frame-frost",
+      "name-aqua",
+      "effect-glow"
+    ],
+    "reward_tokens": 25
+  },
+  {
+    "id": "ocean",
+    "name": "Ocean",
+    "description": "A leafy seadragon, rolling waves and luminous sea-green lettering.",
+    "items": [
+      "avatar-animal-leafy-seadragon",
+      "frame-tide",
+      "name-aqua",
+      "effect-neon"
+    ],
+    "reward_tokens": 25
+  },
+  {
+    "id": "blossom",
+    "name": "Blossom",
+    "description": "A red panda, peach flowers and a warm handwritten finish.",
+    "items": [
+      "avatar-animal-red-panda",
+      "frame-blossom",
+      "name-ember",
+      "effect-signature"
+    ],
+    "reward_tokens": 25
+  },
+  {
+    "id": "starry-night",
+    "name": "Starry Night",
+    "description": "A sugar glider, crescent moon and shimmering violet lettering.",
+    "items": [
+      "avatar-animal-sugar-glider",
+      "frame-orbit",
+      "name-violet",
+      "effect-pulse"
+    ],
+    "reward_tokens": 25
+  }
+]

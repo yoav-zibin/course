@@ -14,7 +14,7 @@ from typing import Literal
 from game_platform.avatars import STORE_AVATAR_IDS
 from game_platform.models import User
 
-CosmeticKind = Literal["frame", "name_color", "name_effect", "avatar"]
+CosmeticKind = Literal["frame", "name_color", "name_effect", "avatar", "background"]
 
 AVATAR_PRICE = 20
 
@@ -56,7 +56,18 @@ _FRAMES = (
     Cosmetic(id="frame-eclipse", kind="frame", name="Moon garden", price=300, rarity="Legendary"),
     Cosmetic(id="frame-phoenix", kind="frame", name="Sunbird wings", price=350, rarity="Legendary"),
     Cosmetic(id="frame-dragon", kind="frame", name="Jade dragon", price=400, rarity="Legendary"),
+    Cosmetic(id="frame-crystal-bloom", kind="frame", name="Crystal bloom", price=200, rarity="Super Rare"),
+    Cosmetic(id="frame-lunar-moth", kind="frame", name="Lunar moth", price=200, rarity="Super Rare"),
+    Cosmetic(id="frame-koi-current", kind="frame", name="Koi current", price=200, rarity="Super Rare"),
+    Cosmetic(id="frame-cloud-castle", kind="frame", name="Cloud castle", price=200, rarity="Super Rare"),
+    Cosmetic(id="frame-enchanted-ivy", kind="frame", name="Enchanted ivy", price=200, rarity="Super Rare"),
 )
+
+_BACKGROUND_CATALOG = json.loads((Path(__file__).parent / "static/backgrounds/catalog.json").read_text())
+_BACKGROUNDS = tuple(Cosmetic(id=item["id"], kind="background", name=item["name"],
+    price=item["price"], picture="/static/backgrounds/" + item["file"], rarity=item["rarity"])
+    for item in _BACKGROUND_CATALOG)
+
 
 _NAME_COLORS = (
     Cosmetic(id="name-ember", kind="name_color", name="Ember name", price=30, color="#ff7a45", rarity="Common"),
@@ -82,6 +93,11 @@ _NAME_EFFECTS = (
     Cosmetic(id="effect-aurora", kind="name_effect", name="Aurora drift", price=300, rarity="Legendary"),
     Cosmetic(id="effect-inferno", kind="name_effect", name="Inferno script", price=300, rarity="Legendary"),
     Cosmetic(id="effect-cosmic", kind="name_effect", name="Hologram", price=350, rarity="Legendary"),
+    Cosmetic(id="effect-moonstone", kind="name_effect", name="Moonstone", price=200, rarity="Super Rare"),
+    Cosmetic(id="effect-opal", kind="name_effect", name="Opal ink", price=200, rarity="Super Rare"),
+    Cosmetic(id="effect-rose-quartz", kind="name_effect", name="Rose quartz", price=200, rarity="Super Rare"),
+    Cosmetic(id="effect-jade", kind="name_effect", name="Jade engraving", price=200, rarity="Super Rare"),
+    Cosmetic(id="effect-frosted", kind="name_effect", name="Frosted glass", price=200, rarity="Super Rare"),
 )
 
 def _avatar_name(item: dict) -> str:
@@ -110,7 +126,7 @@ _AVATARS = tuple(
 
 # Retired ids still resolve for purchases already owned, worn or merged. Only the
 # new collection is offered in the catalog; account pictures are never migrated.
-COSMETICS = (*_FRAMES, *_NAME_COLORS, *_NAME_EFFECTS, *_AVATARS, *_LEGACY_AVATARS)
+COSMETICS = (*_BACKGROUNDS, *_FRAMES, *_NAME_COLORS, *_NAME_EFFECTS, *_AVATARS, *_LEGACY_AVATARS)
 
 _BY_ID = {cosmetic.id: cosmetic for cosmetic in COSMETICS}
 
@@ -171,3 +187,11 @@ def worn_name_color(user: User) -> str:
 def worn_name_effect(user: User) -> str:
     effect = worn_cosmetic(user, "name_effect")
     return effect.id if effect is not None else ""
+
+
+def worn_background(user: User) -> str:
+    background = worn_cosmetic(user, "background")
+    return background.picture if background is not None else ""
+
+
+SHOP_COLLECTIONS = tuple(json.loads((Path(__file__).parent / "frontends/portal/assets/shop-collections.json").read_text()))

@@ -24,6 +24,12 @@ const CSS=`
 .bp-name.effect-aurora{font-weight:600;letter-spacing:.04em;background-image:linear-gradient(110deg,#84e6c3,#9ec9f5,#d4acf0,#8be8cc,#a0c5f2);animation:bp-shimmer 6s linear infinite;filter:drop-shadow(0 0 8px #5f9eb744)}
 .bp-name.effect-inferno{font-family:Georgia,serif;font-style:italic;font-weight:700;background-image:linear-gradient(0deg,#db442a 0%,#ed8141 30%,#ffe2a4 60%,#fff7db 73%,#ed8845 100%);background-size:100% 200%;animation:bp-ember 3s ease-in-out infinite alternate;filter:drop-shadow(0 -2px 4px #d65d3060)}
 .bp-name.effect-cosmic{font-family:monospace;font-weight:700;letter-spacing:.055em;background-image:repeating-linear-gradient(112deg,#a5b7ee 0%,#e5c2f3 16%,#fff 24%,#a2ebed 32%,#c9b6ef 46%,#a5b7ee 60%);animation:bp-shimmer 4s linear infinite;filter:drop-shadow(1px 1px 0 #4d597c)}
+.bp-name.effect-moonstone,.bp-name.effect-opal,.bp-name.effect-rose-quartz,.bp-name.effect-jade,.bp-name.effect-frosted{color:transparent;background-clip:text;-webkit-background-clip:text}
+.bp-name.effect-moonstone{font-family:Georgia,serif;letter-spacing:.035em;font-weight:700;background-image:linear-gradient(180deg,#fff5c9 0%,#d0c3f5 48%,#9381bf 52%,#eee5ff 100%);filter:drop-shadow(0 1px 0 #554174)}
+.bp-name.effect-opal{font-style:italic;font-weight:600;letter-spacing:.025em;background-image:linear-gradient(115deg,#a0e4d6 5%,#f9e7cb 26%,#d8b7ed 48%,#b4dbf2 70%,#f5d7df 95%);filter:drop-shadow(0 0 4px #b3d8eb55)}
+.bp-name.effect-rose-quartz{font-weight:900;letter-spacing:.02em;background-image:linear-gradient(165deg,#fff0ee 5%,#f2b5c8 40%,#a45280 43%,#eab2d6 48%,#ffd7d5 80%);filter:drop-shadow(0 2px 0 #743b62)}
+.bp-name.effect-jade{font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;background-image:linear-gradient(180deg,#e6ffe1 0%,#8fdcb8 45%,#408f79 48%,#a4e8bd 65%,#d9f9bf 100%);filter:drop-shadow(0 1px 0 #235f50)}
+.bp-name.effect-frosted{font-weight:800;letter-spacing:.03em;background-image:linear-gradient(180deg,#fff 0%,#cceafb 40%,#7b9abf 46%,#eefaff 52%,#b2d5ec 100%);-webkit-text-stroke:.35px #d9f3ff;filter:drop-shadow(0 2px 2px #51749a88)}
 @keyframes bp-shimmer{from{background-position:220% 50%}to{background-position:0% 50%}}
 @keyframes bp-ember{from{background-position:50% 10%;filter:drop-shadow(0 -1px 3px #d65d3040)}to{background-position:50% 90%;filter:drop-shadow(0 -3px 6px #ed783d88)}}
 @media(prefers-reduced-motion:reduce){.bp-name{animation:none!important}}

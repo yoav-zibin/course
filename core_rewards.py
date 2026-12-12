@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from zoneinfo import ZoneInfo
 
 from game_platform.avatars import STORE_AVATARS, USER_AVATARS
+from game_platform.cosmetics import COSMETICS
 from game_platform.models import Match, User
 
 NEW_YORK = ZoneInfo("America/New_York")
@@ -124,6 +125,8 @@ def _avatar_item_id(picture: str) -> str:
     return f"avatar-{stem}"
 
 
+_CAPYBARA = next(item for item in COSMETICS if item.id == "avatar-animal-capybara")
+
 STORE_CATALOG: tuple[StoreItem, ...] = (
     *(
         StoreItem(
@@ -141,6 +144,10 @@ STORE_CATALOG: tuple[StoreItem, ...] = (
     StoreItem(id="frame-platinum", kind="frame", name="Platinum frame", price=150),
 )
 STORE_ITEM_BY_ID = {item.id: item for item in STORE_CATALOG}
+# Pass rewards can include current shop cosmetics without changing the legacy catalog.
+PASS_ITEM_BY_ID = {**STORE_ITEM_BY_ID, _CAPYBARA.id: StoreItem(
+    id=_CAPYBARA.id, kind=_CAPYBARA.kind, name=_CAPYBARA.name,
+    price=_CAPYBARA.price, picture=_CAPYBARA.picture)}
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -159,14 +166,7 @@ class PassTier:
     goal: str  # "matches" | "wins" | "games" | "streak"
     target: int
     reward_tokens: int = 0
-    reward_item_id: str = ""  # a STORE_CATALOG id, granted free on claim
-
-
-def _first_avatar_item_id() -> str:
-    for item in STORE_CATALOG:
-        if item.kind == "avatar":
-            return item.id
-    return ""
+    reward_item_id: str = ""  # a PASS_ITEM_BY_ID id, granted free on claim
 
 
 PASS_TIERS: tuple[PassTier, ...] = (
@@ -179,7 +179,7 @@ PASS_TIERS: tuple[PassTier, ...] = (
     PassTier(id="five-games", name="Play 5 different games", goal="games", target=5, reward_tokens=25),
     PassTier(id="seven-day-streak", name="Reach a 7-day streak", goal="streak", target=7, reward_item_id="frame-silver"),
     PassTier(id="twenty-five-wins", name="Win 25 games", goal="wins", target=25, reward_item_id="frame-gold"),
-    PassTier(id="ten-games", name="Play 10 different games", goal="games", target=10, reward_item_id=_first_avatar_item_id()),
+    PassTier(id="ten-games", name="Play 10 different games", goal="games", target=10, reward_item_id=_CAPYBARA.id),
     PassTier(id="fifty-wins", name="Win 50 games", goal="wins", target=50, reward_item_id="frame-platinum"),
 )
 PASS_TIER_BY_ID = {tier.id: tier for tier in PASS_TIERS}
@@ -188,7 +188,7 @@ PASS_TIER_BY_ID = {tier.id: tier for tier in PASS_TIERS}
 def pass_reward_name(tier: PassTier) -> str:
     """What the player sees for a tier's reward, e.g. "+20 tokens" or "Gold frame"."""
     if tier.reward_item_id:
-        item = STORE_ITEM_BY_ID.get(tier.reward_item_id)
+        item = PASS_ITEM_BY_ID.get(tier.reward_item_id)
         if item is not None:
             return item.name
     return f"+{tier.reward_tokens} tokens"

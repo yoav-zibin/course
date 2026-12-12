@@ -343,6 +343,8 @@ class User:
     # The store cosmetics (see cosmetics.py) the user has bought, oldest first.
     # Defaults to empty so older data files load.
     owned_cosmetic_ids: tuple[str, ...] = ()
+    # Durable once-only claims; old users start with no collection claims.
+    claimed_cosmetic_collection_ids: tuple[str, ...] = ()
     # The cosmetics the user is wearing: at most one per kind. Defaults to empty so
     # older data files load.
     equipped_cosmetic_ids: tuple[str, ...] = ()

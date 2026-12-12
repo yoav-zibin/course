@@ -49,6 +49,7 @@ from game_platform.cosmetics import (
     worn_frame_id,
     worn_name_color,
     worn_name_effect,
+    worn_background,
 )
 from game_platform.i18n import LOCALE_CODES, Locale, get_locale, normalize_locale
 from game_platform.service import GameStrings, TranslationBundle
@@ -204,6 +205,8 @@ class UserOut(BaseModel):
     frame: str = ""
     name_color: str = ""
     name_effect: str = ""
+    background: str = ""
+    original_picture_url: str | None = None
     free_tokens_granted: int | None = None
     is_verified: bool | None = None
     notifications_enabled: bool | None = None
@@ -236,6 +239,8 @@ class UserOut(BaseModel):
             frame=worn_frame_id(user),
             name_color=worn_name_color(user),
             name_effect=worn_name_effect(user),
+            background=worn_background(user),
+            original_picture_url=user.picture_url if own else None,
             replaced_by_user_id=user.replaced_by_user_id,
             replaced_user_ids=list(user.replaced_user_ids),
             created_at=user.created_at,
@@ -357,6 +362,12 @@ class CosmeticOut(BaseModel):
 
 def cosmetics_catalog() -> list[CosmeticOut]:
     return [CosmeticOut.of(cosmetic) for cosmetic in COSMETICS if cosmetic.available]
+
+
+class StoreLookRequest(_Request):
+    cosmetic_ids: list[str] = Field(min_length=1, max_length=5)
+    buy_missing: bool = False
+    replace_equipped: bool = False
 
 
 class StorePurchaseRequest(_Request):

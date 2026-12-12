@@ -718,5 +718,125 @@
     "rarity": "Super Rare",
     "price": 200,
     "file": "tasmanian-devil.png"
+  },
+  {
+    "id": "avatar-animal-fennec-fox",
+    "animal": "fennec-fox",
+    "name": "Fennec Fox",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "fennec-fox.png"
+  },
+  {
+    "id": "avatar-animal-sugar-glider",
+    "animal": "sugar-glider",
+    "name": "Sugar Glider",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "sugar-glider.png"
+  },
+  {
+    "id": "avatar-animal-echidna",
+    "animal": "echidna",
+    "name": "Echidna",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "echidna-v2.png"
+  },
+  {
+    "id": "avatar-animal-kiwi",
+    "animal": "kiwi",
+    "name": "Kiwi",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "kiwi-v2.png"
+  },
+  {
+    "id": "avatar-animal-tenrec",
+    "animal": "tenrec",
+    "name": "Tenrec",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "tenrec.png"
+  },
+  {
+    "id": "avatar-animal-slow-loris",
+    "animal": "slow-loris",
+    "name": "Slow Loris",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "slow-loris.png"
+  },
+  {
+    "id": "avatar-animal-serval",
+    "animal": "serval",
+    "name": "Serval",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "serval.png"
+  },
+  {
+    "id": "avatar-animal-quoll",
+    "animal": "quoll",
+    "name": "Quoll",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "quoll.png"
+  },
+  {
+    "id": "avatar-animal-binturong",
+    "animal": "binturong",
+    "name": "Binturong",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "binturong.png"
+  },
+  {
+    "id": "avatar-animal-pika",
+    "animal": "pika",
+    "name": "Pika",
+    "rarity": "Super Rare",
+    "price": 200,
+    "file": "pika.png"
+  },
+  {
+    "id": "avatar-animal-leafy-seadragon",
+    "animal": "leafy-seadragon",
+    "name": "Leafy Seadragon",
+    "rarity": "Legendary",
+    "price": 400,
+    "file": "leafy-seadragon.png"
+  },
+  {
+    "id": "avatar-animal-dumbo-octopus",
+    "animal": "dumbo-octopus",
+    "name": "Dumbo Octopus",
+    "rarity": "Legendary",
+    "price": 400,
+    "file": "dumbo-octopus.png"
+  },
+  {
+    "id": "avatar-animal-blue-dragon",
+    "animal": "blue-dragon",
+    "name": "Blue Dragon",
+    "rarity": "Legendary",
+    "price": 400,
+    "file": "blue-dragon.png"
+  },
+  {
+    "id": "avatar-animal-glass-frog",
+    "animal": "glass-frog",
+    "name": "Glass Frog",
+    "rarity": "Legendary",
+    "price": 400,
+    "file": "glass-frog.png"
+  },
+  {
+    "id": "avatar-animal-pink-fairy-armadillo",
+    "animal": "pink-fairy-armadillo",
+    "name": "Pink Fairy Armadillo",
+    "rarity": "Legendary",
+    "price": 400,
+    "file": "pink-fairy-armadillo-v2.png"
   }
 ]

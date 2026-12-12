@@ -1,5 +1,5 @@
-import React, {type ReactNode} from 'react';
-import {Image, StyleSheet, View, type ImageSourcePropType, type StyleProp, type ViewStyle} from 'react-native';
+import React, {type ReactNode,useEffect,useRef,useState} from 'react';
+import {AccessibilityInfo,Animated,Image,Platform,StyleSheet,View, type ImageSourcePropType, type StyleProp, type ViewStyle} from 'react-native';
 
 type FrameFit={left:number;top:number;width:number;height:number;diameter:number};
 const FIT:Record<string,FrameFit>=require('../../assets/frames/fit.json');
@@ -24,11 +24,21 @@ const ART:Record<string,ImageSourcePropType>={
   eclipse:require('../../assets/frames/eclipse-cartoon-v2.png'),
   phoenix:require('../../assets/frames/phoenix-cartoon-v2.png'),
   dragon:require('../../assets/frames/dragon-cartoon-v2-clean.png'),
+  'crystal-bloom':require('../../assets/frames/crystal-bloom-cartoon-v1.png'),
+  'lunar-moth':require('../../assets/frames/lunar-moth-cartoon-v2.png'),
+  'koi-current':require('../../assets/frames/koi-current-cartoon-v1.png'),
+  'cloud-castle':require('../../assets/frames/cloud-castle-cartoon-v1.png'),
+  'enchanted-ivy':require('../../assets/frames/enchanted-ivy-cartoon-v1.png'),
 };
 
 // Artwork is static PNG. Its measured opening is aligned to one circular avatar
 // size across the collection; only the border art receives aspect correction.
 export function CosmeticFrame({id,size,style,children}:{id?:string;size:number;style?:StyleProp<ViewStyle>;children?:ReactNode}){
+  const phase=useRef(new Animated.Value(0)).current;
+  const [reduced,setReduced]=useState(true);
+  const moving=['frame-flame','frame-orbit','frame-eclipse','frame-phoenix','frame-dragon'].includes(id||'')&&size>=44;
+  useEffect(()=>{let active=true;AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)setReduced(value);}).catch(()=>{});const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);return()=>{active=false;sub.remove();};},[]);
+  useEffect(()=>{phase.setValue(0);if(!moving||reduced)return;const loop=Animated.loop(Animated.sequence([Animated.timing(phase,{toValue:1,duration:id==='frame-flame'?1400:2600,useNativeDriver:Platform.OS!=='web',isInteraction:false}),Animated.timing(phase,{toValue:0,duration:2200,useNativeDriver:Platform.OS!=='web',isInteraction:false})]));loop.start();return()=>loop.stop();},[id,moving,reduced,phase]);
   const kind=id?.replace('frame-','')||'';
   const source=ART[kind],fit=FIT[kind];
   const framed=Boolean(source&&fit);
@@ -41,6 +51,9 @@ export function CosmeticFrame({id,size,style,children}:{id?:string;size:number;s
     </View>
     {framed&&<Image testID={`cosmetic-frame-art-${kind}`} source={source} pointerEvents="none" accessible={false} resizeMode="stretch"
       style={{position:'absolute',left:size*fit.left,top:size*fit.top,width:size*fit.width,height:size*fit.height}}/>}
+    {moving&&!reduced&&<View testID="cosmetic-frame-motion" pointerEvents="none" accessible={false} style={StyleSheet.absoluteFill}>
+      {[[.5,.13],[.84,.43],[.74,.78],[.28,.82],[.14,.4]].map(([x,y],index)=><Animated.View key={index} style={{position:'absolute',left:size*x-2,top:size*y-2,width:Math.max(2,size*.026),height:Math.max(3,size*.035),borderRadius:3,backgroundColor:id==='frame-flame'||id==='frame-phoenix'?'#ffc96f':id==='frame-dragon'?'#b6edbb':'#e3d8ff',opacity:phase.interpolate({inputRange:[0,1],outputRange:index%2?[.85,.15]:[.15,.85]}),transform:[{translateY:phase.interpolate({inputRange:[0,1],outputRange:[0,-size*.045]})},{rotate:'35deg'}]}}/>)}
+    </View>}
   </View>;
 }
 const s=StyleSheet.create({picture:{position:'absolute',overflow:'hidden',backgroundColor:'#f8f3e7'}});

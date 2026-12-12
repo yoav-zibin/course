@@ -536,3 +536,23 @@ def test_winner_derivation_matches_result_out_logic():
         moves=(), hidden_for_user_ids=frozenset(), created_at=now, updated_at=now)
     assert core_rewards.winner_seat_indices(match) == (1,)
     assert core_rewards.is_competitive_finish(match) is True
+
+
+def test_ten_games_pass_grants_capybara_once_and_can_be_worn():
+    api = Api()
+    alice = api.new_user('Capybara collector')
+    platform = api.platform
+    platform._store.put_player_stats(PlayerStats(user_id=alice, played_game_ids=tuple(f'fixture-{i}' for i in range(10))))
+    before = platform._store.get_user(alice).token_balance
+    record = api.ok('POST', '/me/pass/claim', as_user=alice, json={'tier_id': 'ten-games'})
+    tier = next(t for t in record['pass']['tiers'] if t['id'] == 'ten-games')
+    assert tier['reward_name'] == 'Capybara'
+    assert tier['reward_item_id'] == 'avatar-animal-capybara'
+    assert tier['claimed'] is True
+    user = platform._store.get_user(alice)
+    assert user.token_balance == before
+    assert 'avatar-animal-capybara' in user.owned_cosmetic_ids
+    api.ok('POST', '/me/pass/claim', as_user=alice, json={'tier_id': 'ten-games'})
+    assert platform._store.get_user(alice).owned_cosmetic_ids.count('avatar-animal-capybara') == 1
+    api.ok('PUT', '/users/me/equipped/avatar-animal-capybara', as_user=alice)
+    assert api.ok('GET', f'/users/{alice}')['picture_url'] == '/static/avatars/shop/capybara.png'

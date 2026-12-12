@@ -1,5 +1,9 @@
-import {test, expect} from '@playwright/test';
+import {test, expect,type Page} from '@playwright/test';
 import {createUser, loginAs} from './helpers';
+async function openFilters(page:Page){await page.getByRole('button',{name:'Filters',exact:true}).click();}
+async function showItems(page:Page){await page.getByRole('button',{name:'Show items',exact:true}).click();}
+async function openMore(page:Page,name:string){await page.getByRole('button',{name:'More',exact:true}).click();await page.getByTestId('store-more-menu').getByRole('button',{name,exact:true}).click();}
+
 
 test('shop collection filters, safe previews and mobile layout', async ({page,request,baseURL}) => {
   if (!baseURL || !['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('Shop checks require a disposable local server.');
@@ -8,7 +12,7 @@ test('shop collection filters, safe previews and mobile layout', async ({page,re
   const purchases: string[] = [];
   page.on('request', request => {if (['POST','PUT','DELETE'].includes(request.method()) && /\/users\/me\/(?:cosmetics|equipped)\//.test(request.url())) purchases.push(request.url());});
   await page.goto('/portal#store');
-  await expect(page.locator('[data-testid^="store-item-avatar-"]')).toHaveCount(90);
+  await expect(page.locator('[data-testid^="store-item-avatar-"]')).toHaveCount(105);
   await expect(page.getByRole('heading',{name:'Profile pictures',exact:true})).toHaveCount(0);
   const fivePerRow = async () => {
     if (page.viewportSize()!.width < 1000) return;
@@ -22,11 +26,18 @@ test('shop collection filters, safe previews and mobile layout', async ({page,re
     expect(Math.abs(preview.width-first.width)).toBeLessThan(2);
   };
   await fivePerRow();
-  const filterSizes = await page.locator('[data-testid^="store-rarity-"]').evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
+  await expect(page.getByTestId('store-primary-tabs').getByRole('button')).toHaveCount(5);
+  await expect(page.getByRole('button',{name:'Affordable',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Collections',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Legendary (10)',exact:true})).toBeVisible();
+  const filterSizes = await page.getByTestId('store-rarity-bar').getByRole('button').evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
   expect(new Set(filterSizes.map(s=>Math.round(s.width))).size).toBe(1);
   expect(new Set(filterSizes.map(s=>Math.round(s.height))).size).toBe(1);
   const firstCardHeight=(await page.locator('[data-testid^="store-item-avatar-"]').first().boundingBox())!.height;
-  await expect(page.getByRole('button',{name:'Super Rare (10)',exact:true})).toBeAttached();
+  await expect(page.getByRole('button',{name:'Super Rare (20)',exact:true})).toBeAttached();
+  expect(filterSizes[0].height).toBe(36);
+  await page.getByRole('button',{name:'Legendary (10)',exact:true}).click();
+  await expect(page.locator('[data-testid^="store-item-avatar-"]')).toHaveCount(10);
   await page.getByRole('button',{name:'Rare (20)',exact:true}).click();
   await expect(page.locator('[data-testid^="store-item-avatar-"]')).toHaveCount(20);
   expect(Math.abs((await page.locator('[data-testid^="store-item-avatar-"]').first().boundingBox())!.height-firstCardHeight)).toBeLessThan(2);
@@ -37,15 +48,15 @@ test('shop collection filters, safe previews and mobile layout', async ({page,re
   await expect(page.getByTestId('store-preview').getByRole('img')).toHaveAttribute('src', /shop\/narwhal\.png/);
   await expect(narwhal.getByRole('button',{name:'Buy',exact:true})).toBeDisabled();
   await page.getByRole('button',{name:'Frames',exact:true}).click();
-  await expect(page.locator('[data-testid^="store-item-frame-"]')).toHaveCount(20);
+  await expect(page.locator('[data-testid^="store-item-frame-"]')).toHaveCount(25);
   await fivePerRow();
-  for(const tier of ['Common','Uncommon','Rare','Legendary']) await expect(page.getByRole('button',{name:`${tier} (5)`,exact:true})).toBeAttached();
+  for(const tier of ['Common','Uncommon','Rare','Super Rare','Legendary']) await expect(page.getByRole('button',{name:`${tier} (5)`,exact:true})).toBeAttached();
   await page.getByTestId('store-item-frame-platinum').getByRole('button',{name:'Preview: Platinum frame',exact:true}).click();
   await expect(page.getByTestId('store-preview').getByTestId('cosmetic-frame-frame-platinum')).toBeVisible();
   const flame=page.getByTestId('store-item-frame-flame');
   await expect(flame.getByText('Legendary',{exact:true})).toBeVisible();
   const frameCards=page.locator('[data-testid^="store-item-frame-"]');
-  for(let index=0;index<20;index++) {
+  for(let index=0;index<25;index++) {
     const card=frameCards.nth(index);
     const circle=card.getByTestId('cosmetic-avatar-circle');
     const bounds=await circle.boundingBox();
@@ -58,13 +69,25 @@ test('shop collection filters, safe previews and mobile layout', async ({page,re
     await expect(art).toBeAttached();
     const image=art.locator('img');
     await expect.poll(()=>image.evaluate((node:any)=>node.complete&&node.naturalWidth>0)).toBe(true);
-    const tier=await card.getByText(/^(Common|Uncommon|Rare|Legendary)$/).first().textContent();
-    expect(tier).toBe(['Common','Uncommon','Rare','Legendary'][Math.floor(index/5)]);
+    const tier=await card.getByText(/^(Common|Uncommon|Rare|Super Rare|Legendary)$/).first().textContent();
+    expect(tier).toBe(['Common','Uncommon','Rare','Super Rare','Legendary'][Math.floor(index/5)]);
   }
   await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.getByTestId('cosmetic-frame-motion')).toHaveCount(0);
   await page.getByRole('button',{name:'Names',exact:true}).click();
-  await expect(page.locator('[data-testid^="store-item-"]')).toHaveCount(20);
-  for(const tier of ['Common','Uncommon','Rare','Legendary']) await expect(page.getByRole('button',{name:`${tier} (5)`,exact:true})).toBeAttached();
+  await expect(page.locator('[data-testid^="store-item-"]')).toHaveCount(25);
+  for(const tier of ['Common','Uncommon','Rare','Super Rare','Legendary']) await expect(page.getByRole('button',{name:`${tier} (5)`,exact:true})).toBeAttached();
+  await page.getByRole('button',{name:'Super Rare (5)',exact:true}).click();
+  await expect(page.locator('[data-testid^="store-item-"]')).toHaveCount(5);
+  const superRareNames=[['moonstone','Moonstone'],['opal','Opal ink'],['rose-quartz','Rose quartz'],['jade','Jade engraving'],['frosted','Frosted glass']];
+  const finishes=[];
+  for(const [id,label] of superRareNames){
+    await page.getByTestId(`store-item-effect-${id}`).getByRole('button',{name:`Preview: ${label}`,exact:true}).click();
+    await expect(page.getByTestId('store-preview-name')).not.toHaveCSS('background-image','none');
+    finishes.push(await page.getByTestId('store-preview-name').evaluate(node=>getComputedStyle(node).backgroundImage));
+  }
+  expect(new Set(finishes).size).toBe(5);
+  await page.getByRole('button',{name:'All (25)',exact:true}).click();
   await expect(page.getByTestId('store-item-effect-glow')).toBeVisible();
   await fivePerRow();
   await page.getByTestId('store-item-effect-glow').getByRole('button',{name:'Preview: Soft glow',exact:true}).click();
@@ -79,6 +102,166 @@ test('shop collection filters, safe previews and mobile layout', async ({page,re
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   expect(overflow).toBe(false);
   await page.reload();
-  await expect(page.getByRole('button',{name:'All (90)',exact:true})).toBeAttached();
+  await expect(page.getByRole('button',{name:'All (105)',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Reset preview',exact:true})).toHaveCount(0);
+});
+
+test('shop favorites persist, details preview safely, and collections are reviewed before purchase',async({page,request,baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw Error('Local shop fixtures only');
+  const user=await createUser(request,'Shop expanded flow');await loginAs(page,user);
+  let wallet={token_balance:500,owned_cosmetic_ids:[] as string[],equipped_cosmetic_ids:[] as string[]};
+  let applied:string[]=[];
+  await page.route('**/users/me/store',route=>route.fulfill({json:wallet}));
+  await page.route('**/users/me/store/look',async route=>{
+    const body=route.request().postDataJSON();applied=body.cosmetic_ids;
+    expect(body.buy_missing).toBe(true);
+    wallet={token_balance:145,owned_cosmetic_ids:applied,equipped_cosmetic_ids:applied};
+    await route.fulfill({json:wallet});
+  });
+  await page.goto('/portal#store');
+  await page.getByRole('button',{name:'Manage equipped items',exact:true}).click();
+  await expect(page.getByTestId('store-equipped')).toContainText('Your default look is active.');
+  await expect(page.getByTestId('store-equipped').getByText('None',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Hide equipped items',exact:true}).click();
+  await page.getByTestId('store-favorite-avatar-animal-bat').click();
+  await expect(page.locator('[data-testid^="store-item-avatar-"]').first()).toHaveAttribute('data-testid','store-item-avatar-animal-bat');
+  await expect(page.getByRole('button',{name:'Remove favorite: Bat',exact:true})).toBeAttached();
+  await page.reload();
+  await expect(page.locator('[data-testid^="store-item-avatar-"]').first()).toHaveAttribute('data-testid','store-item-avatar-animal-bat');
+  await expect(page.getByRole('button',{name:'Remove favorite: Bat',exact:true})).toBeAttached();
+  await openFilters(page);
+  await page.getByRole('button',{name:'Favorites',exact:true}).click();
+  await showItems(page);
+  await expect(page.locator('[data-testid^="store-item-avatar-"]')).toHaveCount(1);
+  await page.getByRole('button',{name:'View details: Bat',exact:true}).click();
+  await expect(page.getByTestId('store-item-details')).toBeVisible();
+  await expect(page.getByTestId('store-item-details').getByText('Profile size',{exact:true})).toBeVisible();
+  expect(applied).toEqual([]);
+  await page.getByRole('button',{name:'Try in my look',exact:true}).click();
+  await openMore(page,'Collections');
+  await expect(page.getByRole('heading',{name:'Collections',exact:true})).toBeVisible();
+  const collectionArt=await page.getByTestId('store-collection-ocean').getByTestId('cosmetic-frame-frame-tide').boundingBox();
+  expect(collectionArt!.width).toBeGreaterThanOrEqual(150);
+  await expect(page.getByTestId('store-collections')).not.toContainText('tokens to complete');
+  await expect(page.getByTestId('store-collection-ocean')).toContainText('Leafy Seadragon');
+  await page.getByTestId('store-collection-ocean').getByRole('button',{name:'Try complete look',exact:true}).click();
+  await expect(page.getByTestId('store-apply-look')).toBeDisabled();
+  expect(applied).toEqual([]);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await page.getByTestId('store-collection-blossom').getByRole('button',{name:'Try complete look',exact:true}).click();
+  await expect(page.getByTestId('store-look-review')).toBeVisible();
+  await expect(page.getByTestId('store-apply-look')).toHaveText('Buy & wear · 355 tokens');
+  expect(applied).toEqual([]);
+  await page.getByTestId('store-apply-look').click();
+  await expect(page.getByTestId('store-look-review')).toHaveCount(0);
+  expect(applied).toEqual(['avatar-animal-red-panda','frame-blossom','name-ember','effect-signature']);
+  await expect(page.getByTestId('store-token-balance').getByText('145',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Manage equipped items',exact:true}).click();
+  await expect(page.getByTestId('store-equipped').getByRole('button',{name:'Remove: Peach blossom',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Frames',exact:true}).click();
+  await openFilters(page);
+  await page.getByRole('button',{name:'Favorites',exact:true}).click();
+  await page.getByRole('button',{name:'Affordable',exact:true}).click();
+  await page.getByRole('button',{name:'Not owned',exact:true}).click();
+  await page.getByRole('button',{name:'Price ↑',exact:true}).click();
+  await showItems(page);
+  await expect(page.getByTestId('store-item-frame-dragon')).toHaveCount(0);
+  await expect(page.getByTestId('store-item-frame-blossom')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="store-item-frame-"]').first()).toHaveAttribute('data-testid','store-item-frame-bronze');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
+
+test('shop claims existing pass goals and refreshes ownership',async({page,request})=>{
+  const user=await createUser(request,'Shop pass flow');await loginAs(page,user);
+  let claimed=false;
+  const coinTier={id:'first-match',name:'Play your first match',target:1,progress:0,done:false,claimed:false,reward_tokens:5,reward_item_id:'',reward_name:'+5 tokens'};
+  const tier=()=>({id:'ten-wins',name:'Win 10 games',target:10,progress:10,done:true,claimed,reward_tokens:0,reward_item_id:'frame-bronze',reward_name:'Bronze frame'});
+  await page.route('**/me/record',route=>route.fulfill({json:{pass:{tiers:[coinTier,tier()],claimed:claimed?1:0,total:2}}}));
+  await page.route('**/me/pass/claim',route=>{expect(route.request().postDataJSON()).toEqual({tier_id:'ten-wins'});claimed=true;return route.fulfill({json:{pass:{tiers:[tier()],claimed:1,total:1}}});});
+  await page.route('**/users/me/store',route=>route.fulfill({json:{token_balance:0,owned_cosmetic_ids:claimed?['frame-bronze']:[],equipped_cosmetic_ids:[]}}));
+  await page.goto('/portal#store');await openMore(page,'Pass rewards');
+  await expect(page.getByTestId('store-pass-first-match')).toHaveCount(0);
+  await expect(page.getByTestId('store-pass-ten-wins')).toContainText('Bronze frame');
+  await page.getByTestId('store-pass-ten-wins').getByRole('button',{name:'Claim reward',exact:true}).click();
+  await expect(page.getByTestId('store-pass-ten-wins').getByText('Claimed',{exact:true})).toBeVisible();
+  await openMore(page,'Owned');
+  await expect(page.getByTestId('store-item-frame-bronze')).toBeVisible();
+});
+
+test('shop backgrounds preview safely and saved looks survive reload before explicit application',async({page,request,baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw Error('Local shop fixtures only');
+  const user=await createUser(request,'Background review');await loginAs(page,user);
+  let wallet={token_balance:500,owned_cosmetic_ids:[] as string[],equipped_cosmetic_ids:[] as string[]};
+  let applied=0;
+  const profile=(await (await request.get(`/users/${user.id}`)).json());
+  await page.route(`**/users/${user.id}`,route=>route.fulfill({json:{...profile,background:applied?'/static/backgrounds/woodland.png':''}}));
+  await page.route('**/users/me/store',route=>route.fulfill({json:wallet}));
+  await page.route('**/users/me/store/look',route=>{
+    expect(route.request().postDataJSON()).toEqual({cosmetic_ids:['background-woodland'],buy_missing:true,replace_equipped:true});
+    applied++;wallet={token_balance:425,owned_cosmetic_ids:['background-woodland'],equipped_cosmetic_ids:['background-woodland']};return route.fulfill({json:wallet});
+  });
+  await page.goto('/portal#store');await page.getByRole('button',{name:'Backgrounds',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Profile backgrounds',exact:true})).toHaveCount(0);
+  await expect(page.locator('[data-testid^="store-item-background-"]')).toHaveCount(25);
+  for(const tier of ['Common','Uncommon','Rare','Super Rare','Legendary'])await expect(page.getByRole('button',{name:`${tier} (5)`,exact:true})).toBeVisible();
+  const woodland=page.getByTestId('store-item-background-woodland');
+  await expect(woodland.getByText('New',{exact:true})).toBeVisible();
+  await woodland.getByRole('button',{name:'Preview: Woodland clearing',exact:true}).click();
+  await expect(page.getByTestId('store-preview').getByTestId('profile-backdrop-image').locator('img')).toHaveAttribute('src',/woodland\.png/);
+  await expect(page.getByTestId('store-preview-halo')).toHaveCount(0);
+  expect(applied).toBe(0);
+  await openMore(page,'Saved looks');await page.getByRole('textbox',{name:'Look name',exact:true}).fill('Forest');
+  await page.getByRole('button',{name:'Save current look',exact:true}).click();
+  await expect(page.getByTestId('store-saved-looks')).toContainText('Forest');
+  await page.reload();await openMore(page,'Saved looks');
+  await expect(page.getByTestId('store-saved-looks')).toContainText('Forest');
+  await page.getByRole('button',{name:'Load look',exact:true}).click();
+  await expect(page.getByTestId('store-look-review')).toContainText('75 tokens');
+  expect(applied).toBe(0);
+  await page.getByTestId('store-apply-look').click();await expect(page.getByTestId('store-look-review')).toHaveCount(0);
+  await expect(page.getByTestId('store-token-balance')).toContainText('425');
+  await expect(page.getByTestId('store-preview').getByTestId('profile-backdrop-image').locator('img')).toHaveAttribute('src',/woodland\.png/);
+  expect(applied).toBe(1);
+  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  const accountDialog=page.getByRole('dialog',{name:'Your account',exact:true});
+  await expect(accountDialog.getByTestId('profile-backdrop-image').locator('img')).toHaveAttribute('src',/woodland\.png/);
+  await accountDialog.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await page.getByRole('button',{name:'Delete saved look',exact:true}).click();
+  await expect(page.getByTestId('store-saved-looks')).toContainText('Your saved looks will appear here.');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
+
+test('shop cosmetic pass groups wins first and orders targets within each group',async({page,request})=>{
+  const user=await createUser(request,'Pass ordering');await loginAs(page,user);
+  const make=(id:string,name:string,target:number,reward_item_id:string,reward_name:string)=>({id,name,target,progress:0,done:false,claimed:false,reward_tokens:0,reward_item_id,reward_name});
+  const tiers=[make('fifty-wins','Win 50 games',50,'frame-platinum','Platinum frame'),make('seven-day-streak','Reach a 7-day streak',7,'frame-silver','Silver frame'),make('ten-games','Play 10 different games',10,'avatar-animal-capybara','Capybara'),make('twenty-five-wins','Win 25 games',25,'frame-gold','Gold frame'),make('ten-wins','Win 10 games',10,'frame-bronze','Bronze frame')];
+  await page.route('**/me/record',route=>route.fulfill({json:{pass:{tiers,claimed:0,total:5}}}));
+  await page.goto('/portal#store');await openMore(page,'Pass rewards');
+  const groupIds=await page.locator('[data-testid^="store-pass-group-"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-testid')));
+  expect(groupIds).toEqual(['store-pass-group-wins','store-pass-group-games','store-pass-group-streaks']);
+  const winIds=await page.getByTestId('store-pass-group-wins').locator('[data-testid^="store-pass-"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-testid')));
+  expect(winIds).toEqual(['store-pass-ten-wins','store-pass-twenty-five-wins','store-pass-fifty-wins']);
+  await expect(page.getByTestId('store-pass-ten-games').getByRole('img',{name:'Capybara',exact:true})).toBeVisible();
+});
+
+test('shop collection reward is explicit, refreshes the wallet and remains claimed after reload',async({page,request})=>{
+  const user=await createUser(request,'Collection reward');await loginAs(page,user);
+  const owned=['avatar-animal-red-panda','frame-blossom','name-ember','effect-signature'];
+  let claimed=false,claims=0;
+  const status=()=>({verification_required:false,token_balance:claimed?525:500,collections:[{id:'blossom',claimed,reward_tokens:25,complete:true,owned_count:4,total:4}]});
+  await page.route('**/users/me/store',route=>route.fulfill({json:{token_balance:claimed?525:500,owned_cosmetic_ids:owned,equipped_cosmetic_ids:[]}}));
+  await page.route('**/users/me/store/collections',route=>route.fulfill({json:status()}));
+  await page.route('**/users/me/store/collections/blossom/claim',route=>{claims++;claimed=true;return route.fulfill({json:status()});});
+  await page.goto('/portal#store');await openMore(page,'Collections');
+  const blossom=page.getByTestId('store-collection-blossom');
+  await expect(blossom).toContainText('4 of 4 owned');
+  await expect(blossom.getByRole('button',{name:'Claim 25 tokens',exact:true})).toBeEnabled();
+  expect(claims).toBe(0);
+  await blossom.getByRole('button',{name:'Claim 25 tokens',exact:true}).click();
+  await expect(blossom).toContainText('Reward claimed');
+  await expect(page.getByTestId('store-token-balance')).toContainText('525');
+  await page.reload();await openMore(page,'Collections');
+  await expect(page.getByTestId('store-collection-blossom')).toContainText('Reward claimed');
+  await expect(page.getByTestId('store-collection-blossom').getByRole('button',{name:'Claim 25 tokens',exact:true})).toHaveCount(0);
+  expect(claims).toBe(1);
 });

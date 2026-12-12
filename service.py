@@ -1974,6 +1974,7 @@ class GamePlatform:
             ))[:100],
             linked_accounts=(*into.linked_accounts, *moved),
             token_balance=into.token_balance + source.token_balance + refund,
+            unminted_reward_tokens=into.unminted_reward_tokens + source.unminted_reward_tokens,
             game_ratings=ratings.merge_ratings(into.game_ratings, source.game_ratings),
             game_rated_counts={
                 game: into.game_rated_counts.get(game, 0) + source.game_rated_counts.get(game, 0)
@@ -2003,6 +2004,7 @@ class GamePlatform:
             ),
             recent_games_backfilled=into.recent_games_backfilled and source.recent_games_backfilled,
             owned_cosmetic_ids=owned_cosmetics,
+            claimed_cosmetic_collection_ids=tuple(dict.fromkeys((*into.claimed_cosmetic_collection_ids, *source.claimed_cosmetic_collection_ids))),
             equipped_cosmetic_ids=worn_cosmetics,
             invited_by_user_id=invited_by,
             invited_via_invite_token=attribution.invited_via_invite_token,
@@ -2042,6 +2044,8 @@ class GamePlatform:
                     linked_accounts=(),
                     replaced_user_ids=(),
                     token_balance=0,
+                    unminted_reward_tokens=0,
+                    claimed_cosmetic_collection_ids=(),
                     owned_cosmetic_ids=(),
                     equipped_cosmetic_ids=(),
                     updated_at=self._clock(),
@@ -6262,6 +6266,73 @@ class GamePlatform:
 
     # The token store
 
+    def cosmetic_collection_rewards(self, *, caller_id: str) -> dict:
+        from game_platform.cosmetics import SHOP_COLLECTIONS
+        user = self._resolve_replaced(self._require_user(caller_id))
+        owned = set(user.owned_cosmetic_ids)
+        return {"verification_required": not bool(user.linked_accounts),
+                "token_balance": user.token_balance,
+                "collections": [dict(id=collection["id"],
+                    owned_count=sum(item in owned for item in collection["items"]),
+                    total=len(collection["items"]), reward_tokens=collection["reward_tokens"],
+                    complete=all(item in owned for item in collection["items"]),
+                    claimed=collection["id"] in user.claimed_cosmetic_collection_ids)
+                    for collection in SHOP_COLLECTIONS]}
+
+    def claim_cosmetic_collection(self, *, caller_id: str, collection_id: str) -> dict:
+        from game_platform.cosmetics import SHOP_COLLECTIONS
+        collection = next((item for item in SHOP_COLLECTIONS if item["id"] == collection_id), None)
+        if collection is None:
+            raise NotFoundError("collection not found")
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            if collection_id not in user.claimed_cosmetic_collection_ids:
+                if not set(collection["items"]).issubset(user.owned_cosmetic_ids):
+                    raise ConflictError("own every item in this collection before claiming its reward")
+                self._reward_or_defer(user, collection["reward_tokens"], reason="challenge_reward",
+                    source=f"cosmetic_collection:{collection_id}", match_id=None, staked=False)
+                current = self._store.get_user(user.id) or user
+                self._store.put_user(replace(current,
+                    claimed_cosmetic_collection_ids=(*current.claimed_cosmetic_collection_ids, collection_id),
+                    updated_at=self._clock()))
+        return self.cosmetic_collection_rewards(caller_id=caller_id)
+
+    def apply_cosmetic_look(self, *, caller_id: str, cosmetic_ids: list[str], buy_missing: bool = False, replace_equipped: bool = False) -> User:
+        """All prices and ownership come from the server. Validate the entire
+        selection before any debit; retries charge only items still unowned.
+        The existing operation lock supplies the query store transaction.
+        """
+        if not 1 <= len(cosmetic_ids) <= 5 or len(set(cosmetic_ids)) != len(cosmetic_ids):
+            raise InvalidRequestError("select one to five different cosmetics")
+        items = [self._get_cosmetic(cid) for cid in cosmetic_ids]
+        kinds = {item.kind for item in items}
+        if len(kinds) != len(items):
+            raise InvalidRequestError("select at most one cosmetic of each kind")
+        with self._lock:
+            user = self._require_user(caller_id)
+            missing = [item for item in items if item.id not in user.owned_cosmetic_ids]
+            if missing and not buy_missing:
+                raise ConflictError("you don't own every cosmetic in this look")
+            if any(not item.available for item in missing):
+                raise ConflictError("this cosmetic is no longer for sale")
+            cost = sum(item.price for item in missing)
+            if user.token_balance < cost:
+                raise ConflictError("you don't have enough tokens for this look")
+            if cost:
+                self._record_token_movement(user, -cost, reason="cosmetic_purchase")
+            user = replace(
+                user,
+                token_balance=user.token_balance - cost,
+                owned_cosmetic_ids=(*user.owned_cosmetic_ids, *(item.id for item in missing)),
+                equipped_cosmetic_ids=(
+                    *(cid for cid in user.equipped_cosmetic_ids if not replace_equipped and _cosmetic_kind(cid) not in kinds),
+                    *(item.id for item in items),
+                ),
+                updated_at=self._clock(),
+            )
+            self._store.put_user(user)
+            return user
+
     def purchase_cosmetic(self, *, caller_id: str, cosmetic_id: str) -> User:
         """Spends tokens on a cosmetic."""
         cosmetic = self._get_cosmetic(cosmetic_id)
@@ -7892,7 +7963,7 @@ class GamePlatform:
                     raise ConflictError("this pass goal is not finished yet")
                 minted = 0
                 if tier.reward_item_id:
-                    item = core_rewards.STORE_ITEM_BY_ID[tier.reward_item_id]
+                    item = core_rewards.PASS_ITEM_BY_ID[tier.reward_item_id]
                     if item.id in user.owned_store_item_ids or item.id in user.owned_cosmetic_ids:
                         minted = self._reward_or_defer(
                             user, item.price, reason="pass_reward",
@@ -7900,7 +7971,7 @@ class GamePlatform:
                         user = self._store.get_user(user.id) or user
                     else:
                         owned_cosmetics = user.owned_cosmetic_ids
-                        if item.kind == "frame" and find_cosmetic(item.id) is not None and item.id not in owned_cosmetics:
+                        if find_cosmetic(item.id) is not None and item.id not in owned_cosmetics:
                             owned_cosmetics = (*owned_cosmetics, item.id)
                         user = replace(
                             user,
@@ -8009,7 +8080,7 @@ class GamePlatform:
             self._record_token_movement(
                 user, -item.price, reason="store_purchase", source=source)
             owned_cosmetics = user.owned_cosmetic_ids
-            if item.kind == "frame" and find_cosmetic(item.id) is not None and item.id not in owned_cosmetics:
+            if find_cosmetic(item.id) is not None and item.id not in owned_cosmetics:
                 owned_cosmetics = (*owned_cosmetics, item.id)
             user = replace(
                 user,

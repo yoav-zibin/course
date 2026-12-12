@@ -1,0 +1,177 @@
+[
+  {
+    "id": "background-sunny-meadow",
+    "name": "Sunny meadow",
+    "rarity": "Common",
+    "price": 25,
+    "file": "sunny-meadow.png"
+  },
+  {
+    "id": "background-cloudy-skies",
+    "name": "Cloud picnic",
+    "rarity": "Common",
+    "price": 25,
+    "file": "cloudy-skies.png"
+  },
+  {
+    "id": "background-sandy-shore",
+    "name": "Sandy shore",
+    "rarity": "Common",
+    "price": 25,
+    "file": "sandy-shore.png"
+  },
+  {
+    "id": "background-lavender-field",
+    "name": "Lavender field",
+    "rarity": "Common",
+    "price": 25,
+    "file": "lavender-field.png"
+  },
+  {
+    "id": "background-picnic-grove",
+    "name": "Picnic grove",
+    "rarity": "Common",
+    "price": 25,
+    "file": "picnic-grove.png"
+  },
+  {
+    "id": "background-bamboo",
+    "name": "Bamboo hideaway",
+    "rarity": "Uncommon",
+    "price": 75,
+    "file": "bamboo.png"
+  },
+  {
+    "id": "background-koi-pond",
+    "name": "Garden pond",
+    "rarity": "Uncommon",
+    "price": 75,
+    "file": "koi-pond.png"
+  },
+  {
+    "id": "background-autumn-trail",
+    "name": "Autumn trail",
+    "rarity": "Uncommon",
+    "price": 75,
+    "file": "autumn-trail.png"
+  },
+  {
+    "id": "background-apple-orchard",
+    "name": "Apple orchard",
+    "rarity": "Uncommon",
+    "price": 75,
+    "file": "apple-orchard.png"
+  },
+  {
+    "id": "background-cherry-blossom",
+    "name": "Blossom breeze",
+    "rarity": "Rare",
+    "price": 100,
+    "file": "cherry-blossom.png"
+  },
+  {
+    "id": "background-snowy-valley",
+    "name": "Snowy valley",
+    "rarity": "Rare",
+    "price": 100,
+    "file": "snowy-valley.png"
+  },
+  {
+    "id": "background-coral-lagoon",
+    "name": "Coral lagoon",
+    "rarity": "Rare",
+    "price": 100,
+    "file": "coral-lagoon.png"
+  },
+  {
+    "id": "background-firefly-glade",
+    "name": "Firefly glade",
+    "rarity": "Rare",
+    "price": 100,
+    "file": "firefly-glade.png"
+  },
+  {
+    "id": "background-aurora-mountains",
+    "name": "Aurora peaks",
+    "rarity": "Super Rare",
+    "price": 150,
+    "file": "aurora-mountains.png"
+  },
+  {
+    "id": "background-crystal-grotto",
+    "name": "Crystal grotto",
+    "rarity": "Super Rare",
+    "price": 150,
+    "file": "crystal-grotto.png"
+  },
+  {
+    "id": "background-glowing-forest",
+    "name": "Glowleaf forest",
+    "rarity": "Super Rare",
+    "price": 150,
+    "file": "glowing-forest.png"
+  },
+  {
+    "id": "background-floating-islands",
+    "name": "Cloud islands",
+    "rarity": "Super Rare",
+    "price": 150,
+    "file": "floating-islands.png"
+  },
+  {
+    "id": "background-moonlit-waterfall",
+    "name": "Moonlit falls",
+    "rarity": "Super Rare",
+    "price": 150,
+    "file": "moonlit-waterfall.png"
+  },
+  {
+    "id": "background-celestial-garden",
+    "name": "Celestial garden",
+    "rarity": "Legendary",
+    "price": 200,
+    "file": "celestial-garden.png"
+  },
+  {
+    "id": "background-dragon-peak",
+    "name": "Jade sanctuary",
+    "rarity": "Legendary",
+    "price": 200,
+    "file": "dragon-peak.png"
+  },
+  {
+    "id": "background-phoenix-sunrise",
+    "name": "Sunbird sunrise",
+    "rarity": "Legendary",
+    "price": 200,
+    "file": "phoenix-sunrise.png"
+  },
+  {
+    "id": "background-dream-observatory",
+    "name": "Dream observatory",
+    "rarity": "Legendary",
+    "price": 200,
+    "file": "dream-observatory.png"
+  },
+  {
+    "id": "background-woodland",
+    "name": "Woodland clearing",
+    "rarity": "Uncommon",
+    "price": 75,
+    "file": "woodland.png"
+  },
+  {
+    "id": "background-ocean",
+    "name": "Ocean garden",
+    "rarity": "Rare",
+    "price": 100,
+    "file": "ocean.png"
+  },
+  {
+    "id": "background-starlight",
+    "name": "Starlight sky",
+    "rarity": "Legendary",
+    "price": 200,
+    "file": "starlight.png"
+  }
+]

@@ -111,6 +111,7 @@ from game_platform.schemas import (
     GameVoteCreate,
     GameVoteOut,
     StorePurchaseRequest,
+    StoreLookRequest,
     AvatarChoiceRequest,
     PassClaimRequest,
     GameRatingsOut,
@@ -773,6 +774,23 @@ def list_cosmetics() -> list[CosmeticOut]:
 def get_store(platform: Platform, caller_id: CallerId) -> StoreOut:
     """The token store: the caller's balance, and which cosmetics they own and wear."""
     return StoreOut.of(platform.get_user(caller_id))
+
+
+@router.get("/users/me/store/collections")
+def cosmetic_collection_rewards(platform: Platform, caller_id: CallerId) -> dict:
+    return platform.cosmetic_collection_rewards(caller_id=caller_id)
+
+
+@router.post("/users/me/store/collections/{collection_id}/claim")
+def claim_cosmetic_collection(platform: Platform, caller_id: CallerId, collection_id: str) -> dict:
+    return platform.claim_cosmetic_collection(caller_id=caller_id, collection_id=collection_id)
+
+
+@router.post("/users/me/store/look")
+def apply_store_look(platform: Platform, caller_id: CallerId, body: StoreLookRequest) -> StoreOut:
+    """Validate, optionally buy, and equip a complete look as one operation."""
+    return StoreOut.of(platform.apply_cosmetic_look(
+        caller_id=caller_id, cosmetic_ids=body.cosmetic_ids, buy_missing=body.buy_missing, replace_equipped=body.replace_equipped))
 
 
 @router.post("/users/me/cosmetics/{cosmetic_id}")
