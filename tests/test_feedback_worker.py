@@ -120,3 +120,25 @@ def test_thread_lookup_matches_exact_report_and_recipient(worker, tmp_path, monk
 
     mail.uid.side_effect = fetch
     assert inbox.previous_outgoing(tmp_path, "one", "player@example.org") == "<1@example.org>"
+
+
+def test_confirmation_finishes_reply_without_reclosing_report(worker, tmp_path, monkeypatch):
+    result = dict(state="acknowledged", scope="no_change", email="", changes_summary="", next_steps="",
+                  investigation="The reporter confirmed receipt.", rationale="Delivery confirmation only.",
+                  commit="", score=0)
+    with pytest.raises(ValueError, match="handled report"):
+        worker.checked_result(result, "player@example.org")
+    worker.checked_result(result, "player@example.org", handled_reply=True)
+    identifier = "a" * 32
+    api = Mock()
+    api.get.return_value = {"id": identifier, "updated_at": "v1", "status": "handled"}
+    monkeypatch.setattr(worker.review, "BugAPI", lambda *_: api)
+    with worker.queue.database(tmp_path) as db:
+        worker.queue.enqueue(db, identifier, "confirmation", "reply")
+        db.execute("UPDATE jobs SET prepared=?", (json.dumps({"result": result, "expected": "v1"}),))
+        job = db.execute("SELECT * FROM jobs").fetchone()
+    worker.process(tmp_path, {}, job)
+    api.request.assert_not_called()
+    with worker.queue.database(tmp_path) as db:
+        finished = db.execute("SELECT finished,delivery FROM jobs").fetchone()
+        assert finished["finished"] and finished["delivery"] is None

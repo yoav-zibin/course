@@ -122,9 +122,13 @@ def arrivals(state, config):
             queue.checkpoint(db, "arrivals", current)
 
 
-def checked_result(result, address):
+def checked_result(result, address, *, handled_reply=False):
     stage = result["state"]
-    if stage not in agent.STATES:
+    if stage == "acknowledged":
+        if not handled_reply or result["scope"] != "no_change" or any(
+                result[k] for k in ("commit", "changes_summary", "email", "next_steps")):
+            raise ValueError("Only an acknowledgment of a handled report can finish without action")
+    elif stage not in agent.STATES:
         raise ValueError("Unknown outcome")
     for field, limit in {"investigation": 11000, "next_steps": 4500, "changes_summary": 2000,
                          "rationale": 2000, "email": 4000, "commit": 40}.items():
@@ -238,7 +242,8 @@ def investigate(state, config, job, row, evidence, api):
                   f"Read the freshly checked-out copy at {policy_path} and private evidence at {evidence_file}. "
                   "If screenshot is present, decode and inspect it locally. Write only the requested result. "
                   "For pending_owner keep next_steps within 500 characters. Do not change reports or send mail.")
-        result = checked_result(agent.invoke(repo, prompt, agent.REPORT), address)
+        result = checked_result(agent.invoke(repo, prompt, agent.REPORT), address,
+                                handled_reply=job["source"] == "reply" and row["status"] == "handled")
         verify_authority(result, policy)
         if result["commit"]:
             agent.git(repo, "fetch", "origin", "main")
@@ -285,6 +290,10 @@ def process(state, config, job):
             with queue.database(state) as db:
                 if job["source"] not in ("recovery", "submission", "followup"):
                     queue.enqueue(db, row["id"], job["event"] + ":" + current["updated_at"], job["source"], evidence)
+            finish(state, job)
+            return
+        if stage == "acknowledged":
+            # The incoming evidence and reviewed disposition are already in the job ledger.
             finish(state, job)
             return
         notes = (f"Investigation\n{result['investigation']}\n\nNext steps\n{result['next_steps'] or 'None'}")

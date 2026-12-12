@@ -21,7 +21,7 @@ def schema(properties):
 STATES = {"pending": "handling", "pending_user": "open", "pending_owner": "escalated",
           "pending_verification": "handling", "closed": "handled", "verified": "handled"}
 STRING = {"type": "string"}
-REPORT = schema({"state": {"type": "string", "enum": list(STATES)}, "investigation": STRING,
+REPORT = schema({"state": {"type": "string", "enum": [*STATES, "acknowledged"]}, "investigation": STRING,
                  "scope": {"type": "string", "enum": ["routine", "substantial", "student_concern", "no_change"]},
                  "next_steps": STRING, "changes_summary": STRING, "score": {"type": ["integer", "null"]},
                  "rationale": STRING, "commit": STRING, "email": STRING})
