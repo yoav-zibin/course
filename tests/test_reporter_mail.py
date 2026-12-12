@@ -44,7 +44,6 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
         mail.send(tmp_path, {}, api, "one", "receipt")
     mail.send(tmp_path, {}, api, "one", "receipt")
     assert delivered.call_count == 1
-    quoted = "> The dialog freezes.\n> Then the close button disappears."
     receipt = delivered.call_args.args[1]["text"]
     assert row["text"] in receipt and "Screenshot: none submitted" in receipt
     assert "Dec 09, 2026 at 07:01 PM EST" in receipt
@@ -73,9 +72,11 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
             monkeypatch.setattr(mail.review, "includes_revision", lambda *args: True)
             image.write_bytes(b"\x89PNG\r\n\x1a\n")
         mail.send(tmp_path, {}, api, "one", kind, body=body, parent="<copy@example.test>", screenshot=image)
-        email = delivered.call_args.args[1]["text"]
-        assert "Response from Codex\n\n" + message in email
-        assert quoted in email
+        payload = delivered.call_args.args[1]
+        assert payload["text"] == message
+        assert payload["headers"]["In-Reply-To"] == "<copy@example.test>"
+        assert [a["filename"] for a in payload.get("attachments", [])] == (
+            ["buildplay-fix.png"] if kind == "release" else [])
 
 
 @pytest.mark.parametrize("mime,extension", [("jpeg", "jpg"), ("png", "png")])

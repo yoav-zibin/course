@@ -60,6 +60,33 @@ def matching(mail, subject):
     return data[0].split()
 
 
+def outgoing_to(message, contact):
+    senders = [a.casefold() for _, a in getaddresses(message.get_all("From", []))]
+    recipients = [a.casefold() for _, a in getaddresses(message.get_all("To", []))]
+    return senders in (["admin@buildplay.fun"], ["yoavgamingcoursezibin@gmail.com"]) and contact.casefold() in recipients
+
+
+def previous_outgoing(state, identifier, address):
+    """Find an earlier message to this reporter, including receipts from older senders."""
+    subject = "BuildPlay report " + review.report_id(identifier)
+    with connect(json.loads((state / "mailbox.json").read_text())) as mail:
+        for _ in report_folders(mail):
+            for uid in reversed(matching(mail, subject)):
+                status, parts = mail.uid("fetch", uid, "(BODY.PEEK[HEADER.FIELDS (FROM TO SUBJECT MESSAGE-ID)])")
+                if status != "OK":
+                    raise RuntimeError("Cannot read report thread headers")
+                for part in parts:
+                    if not isinstance(part, tuple):
+                        continue
+                    message = BytesParser(policy=policy.default).parsebytes(part[1])
+                    title = re.sub(r"^(?:re:\s*)+", "", str(message.get("Subject", "")), flags=re.I)
+                    parent = str(message.get("Message-ID", "")).strip()
+                    if (title.strip().casefold() == subject.casefold() and outgoing_to(message, address)
+                            and re.fullmatch(r"<[^<>\s@]+@[^<>\s@]+>", parent)):
+                        return parent
+    return None
+
+
 def read_thread(mail, subject, contact, folder):
     messages = []
     for uid in matching(mail, subject)[-50:]:
@@ -71,9 +98,7 @@ def read_thread(mail, subject, contact, folder):
                 continue
             message = BytesParser(policy=policy.default).parsebytes(part[1])
             sender = [addr.lower() for _, addr in getaddresses(message.get_all("From", []))]
-            outgoing = sender in (["admin@buildplay.fun"], ["yoavgamingcoursezibin@gmail.com"]) and contact in [
-                addr.lower() for _, addr in getaddresses(message.get_all("To", []))]
-            if sender != [contact] and not outgoing:
+            if sender != [contact] and not outgoing_to(message, contact):
                 continue
             if str(message.get("Subject", "")).casefold().split(":")[-1].strip() != subject.casefold():
                 continue

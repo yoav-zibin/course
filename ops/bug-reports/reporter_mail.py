@@ -25,7 +25,7 @@ SENDER = "admin@buildplay.fun"
 
 def submission_content(row, report_text, address):
     submitted = datetime.fromisoformat(row["created_at"]).astimezone(ZoneInfo("America/New_York"))
-    name = row["user"].get("display_name")
+    name = (row.get("user") or {}).get("display_name")
     reporter = f"{name} ({address})" if name else address
     text = (f"Your submitted report\n{report_text}\n\n"
             f"Reported by: {reporter}\nSubmitted: {submitted:%b %d, %Y at %I:%M %p %Z}\n"
@@ -113,7 +113,6 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
                 if row["status"] == "handled":
                     raise ValueError("Questions require an unresolved report")
                 event += "-" + hashlib.sha256((parent + message).encode()).hexdigest()
-                payload["text"] += "\n\nYour report is still open. Please reply here."
             elif kind == "decline":
                 if review.stored_decision(config, row) != "declined":
                     raise ValueError("A current recorded decline is required")
@@ -143,14 +142,11 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
             payload["text"], attachments = receipt_content(row, report_text)
             if attachments:
                 payload["attachments"] = attachments
-        elif kind == "decision-update" or (kind == "decline" and new_thread):
+        elif new_thread:
             details, attachments = submission_content(row, report_text, address)
             payload["text"] = f"Response from Codex\n\n{payload['text']}\n\n{details}"
             if attachments:
                 payload["attachments"] = attachments
-        else:
-            quoted_report = "\n".join("> " + line for line in report_text.split("\n"))
-            payload["text"] = f"Response from Codex\n\n{payload['text']}\n\nYour submitted report\n\n{quoted_report}"
         path = directory / (identifier + ".json")
         history = json.loads(path.read_text()) if path.exists() else {}
         entry = history.setdefault(event, {"started": time.time()})

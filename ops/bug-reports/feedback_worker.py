@@ -20,6 +20,7 @@ import feedback_agent as agent
 import feedback_inbox
 import feedback_queue as queue
 import report_digest
+import report_inbox
 import reporter_mail
 import review
 
@@ -305,7 +306,8 @@ def process(state, config, job):
         review.complete_authorization(state, config, row["id"])
     if delivery is None and config.get("reporter_mail") and saved["address"] and result["email"]:
         delivery = {"kind": "reporter", "text": result["email"], "address": saved["address"],
-                    "user": saved["user"], "state": stage, "parent": evidence.get("parent")}
+                    "user": saved["user"], "state": stage, "parent": evidence.get("parent"),
+                    "anchor": evidence.get("anchor")}
     if stage in ("pending", "pending_verification"):
         followup = {"version": row["updated_at"]}
         delay = 600
@@ -351,6 +353,29 @@ def owner_message(state, config, row, delivery, job):
     approval_mail.send_once(path, record, config)
 
 
+def reporter_update(state, row, delivery, run):
+    address = delivery["address"]
+    anchor = delivery.get("anchor") or row["id"]
+    parent = delivery.get("parent") or report_inbox.previous_outgoing(state, anchor, address)
+    subject = "BuildPlay report " + anchor
+    payload = {"from": "BuildPlay <" + reporter_mail.SENDER + ">", "to": [address],
+               "reply_to": reporter_mail.SENDER, "subject": subject, "text": delivery["text"]}
+    if address.casefold() != reporter_mail.SENDER:
+        payload["bcc"] = [reporter_mail.SENDER]
+    if parent:
+        payload.update(subject="Re: " + subject, headers={"In-Reply-To": parent, "References": parent})
+    elif not row.get("mail_stage"):
+        # Older reports can receive a decision as their first correspondence.
+        details, files = reporter_mail.submission_content(row, row["text"], address)
+        payload["text"] += "\n\n" + details
+        payload["attachments"] = files
+    if delivery["state"] == "verified":
+        proof = (state / "feedback-proofs" / (run + ".png")).read_bytes()
+        payload.setdefault("attachments", []).append({"filename": "verified-fix.png",
+                                                     "content": base64.b64encode(proof).decode()})
+    return payload
+
+
 def send_outbox(state, config):
     api = review.BugAPI(config)
     while True:
@@ -378,21 +403,7 @@ def send_outbox(state, config):
                 if path.exists():
                     record = json.loads(path.read_text())
                 else:
-                    labels = {"closed": "Closed", "verified": "Fixed and verified", "pending_user": "Awaiting your reply",
-                              "pending": "In progress", "pending_verification": "Awaiting verification"}
-                    text, html, files = report_digest.section(row, address, labels[delivery["state"]],
-                                                              delivery["text"], "Your BuildPlay report")
-                    if delivery["state"] == "verified":
-                        proof = (state / "feedback-proofs" / (job["run"] + ".png")).read_bytes()
-                        files.append({"filename": "verified-fix.png", "content": base64.b64encode(proof).decode()})
-                    payload = {"from": "BuildPlay <" + reporter_mail.SENDER + ">", "to": [address],
-                               "reply_to": reporter_mail.SENDER, "subject": "BuildPlay report " + row["id"],
-                               "text": text, "html": html, "attachments": files}
-                    if address.casefold() != reporter_mail.SENDER:
-                        payload["bcc"] = [reporter_mail.SENDER]
-                    if delivery.get("parent"):
-                        payload["headers"] = {"In-Reply-To": delivery["parent"], "References": delivery["parent"]}
-                        payload["subject"] = "Re: " + payload["subject"]
+                    payload = reporter_update(state, row, delivery, job["run"])
                     record = {"payload": payload, "created": time.time(), "reason": "Feedback " + delivery["state"]}
                     review.save_json(path, record)
                 approval_mail.send_once(path, record, config)

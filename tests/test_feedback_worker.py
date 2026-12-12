@@ -72,3 +72,49 @@ def test_substantial_changes_require_owner_approval(worker):
         worker.verify_authority(result, policy)
     worker.verify_authority({**result, "state": "pending_owner", "changes_summary": "", "commit": ""}, policy)
     worker.verify_authority({**result, "scope": "routine"}, policy)
+
+
+def test_reporter_update_threads_new_information_and_only_attaches_new_proof(worker, tmp_path, monkeypatch):
+    lookup = Mock(return_value="<receipt@example.org>")
+    monkeypatch.setattr(worker.report_inbox, "previous_outgoing", lookup)
+    row = {"id": "one", "text": "Original submission", "mail_stage": "sent",
+           "screenshot": "data:image/png;base64,b2xk", "diagnostics": {"platform": "web"}}
+    update = {"address": "player@example.org", "state": "pending_user", "text": "Which button froze?"}
+    payload = worker.reporter_update(tmp_path, row, update, "first")
+    lookup.assert_called_once_with(tmp_path, "one", update["address"])
+    assert payload["text"] == update["text"] and "html" not in payload and "attachments" not in payload
+    assert payload["subject"] == "Re: BuildPlay report one"
+    assert payload["headers"] == {"In-Reply-To": "<receipt@example.org>", "References": "<receipt@example.org>"}
+
+    update.update(parent="<reply@example.org>", state="verified", text="Close now dismisses the dialog.")
+    proofs = tmp_path / "feedback-proofs"
+    proofs.mkdir()
+    (proofs / "second.png").write_bytes(b"new")
+    payload = worker.reporter_update(tmp_path, row, update, "second")
+    assert lookup.call_count == 1
+    assert payload["headers"]["In-Reply-To"] == update["parent"]
+    assert payload["text"] == update["text"]
+    assert payload["attachments"] == [{"filename": "verified-fix.png", "content": "bmV3"}]
+
+
+def test_thread_lookup_matches_exact_report_and_recipient(worker, tmp_path, monkeypatch):
+    from unittest.mock import MagicMock
+
+    inbox = worker.report_inbox
+    (tmp_path / "mailbox.json").write_text("{}")
+    connection = MagicMock()
+    mail = connection.__enter__.return_value
+    monkeypatch.setattr(inbox, "connect", lambda _: connection)
+    monkeypatch.setattr(inbox, "report_folders", lambda _: ["All Mail"])
+    monkeypatch.setattr(inbox, "matching", lambda *_: [b"1", b"2", b"3"])
+
+    def fetch(command, uid, fields):
+        assert command == "fetch" and "HEADER.FIELDS" in fields
+        recipient = "other" if uid == b"3" else "player"
+        report = "one-more" if uid == b"2" else "one"
+        headers = (f"From: BuildPlay <admin@buildplay.fun>\r\nTo: {recipient}@example.org\r\n"
+                   f"Subject: Re: BuildPlay report {report}\r\nMessage-ID: <{uid.decode()}@example.org>\r\n\r\n")
+        return "OK", [(b"", headers.encode())]
+
+    mail.uid.side_effect = fetch
+    assert inbox.previous_outgoing(tmp_path, "one", "player@example.org") == "<1@example.org>"
