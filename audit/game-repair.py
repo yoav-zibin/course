@@ -161,8 +161,6 @@ def wheel_event(ui, message, frame, move):
 
 def scattergories_event(ui, message, frame, move):
     for index, answer in enumerate(move["answers"]):
-        if not answer:
-            continue
         field = f"ans{index}"
         event = {"type": "change", "id": field, "value": answer}
         if event not in offered_events(frame["scene"], {field: answer}):
