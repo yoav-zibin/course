@@ -135,6 +135,27 @@ def metro_event(ui, message, frame, move):
     return tap_sequence(ui, message, frame, move, ids)
 
 
+def zendo_event(ui, message, frame, move):
+    if move["action"] == "guess":
+        rule = move["rule"]
+        ids = ["mode-guess", *(["rules-next"] * (rule // 4)), f"guess-{rule}", "confirm_guess"]
+    elif move["action"] == "build":
+        ids = []
+        for piece in move["pieces"]:
+            ids.extend([f"color-{piece // 9}", f"pal-{piece}"])
+        ids.append("confirm_build")
+    else:
+        return scene_event(ui, message, frame, move)
+    return tap_sequence(ui, message, frame, move, ids)
+
+
+def wheel_event(ui, message, frame, move):
+    if move["action"] != "solve":
+        return scene_event(ui, message, frame, move)
+    keys = ["key-space" if char == " " else f"key-{char}" for char in move["answer"]]
+    return tap_sequence(ui, message, frame, move, ["spell_start", *keys, "solve_confirm"])
+
+
 def record_traces(out):
     (game,) = json.loads((out / "game-catalog.json").read_text())
     body = GameImport.model_construct(
@@ -142,7 +163,10 @@ def record_traces(out):
         allowed_player_counts=game["allowed_player_counts"], all_state_public=game.get("public_rules_state", False),
         unit_tests={name + "_schema": schema for name, schema in game["game_schemas"].items()},
     )
-    find_event = {"Azul": azul_event, "Splendor": splendor_event, "Metro": metro_event}.get(game["name"], scene_event)
+    find_event = {
+        "Azul": azul_event, "Splendor": splendor_event, "Metro": metro_event,
+        "Wheel of Fortune": wheel_event, "Zendo": zendo_event,
+    }.get(game["name"], scene_event)
     sessions = []
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         trace, observations = play_trace(body, seed=903 + i, mode=mode,
