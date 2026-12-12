@@ -114,14 +114,14 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   // handoff page leaves in shared device storage before returning to the portal.
   useEffect(()=>{
     if(Platform.OS!=='web'||!p.ready||!p.baseUrl)return;
-    const emailLink=window.location.hash.startsWith('#link-email=');
+    const returningLink=/^#link-(email|oauth)=/.test(window.location.hash);
     const link=takeOAuthLinkResult();
     if(link){
       setAccount(true);
       void p.actions.completeOAuthLink(link.provider,link.ticket).catch(()=>{});
     }
     let active=true;
-    void takeStoredAuthResponse().then(stored=>{if(active&&!link&&!emailLink&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
+    void takeStoredAuthResponse().then(stored=>{if(active&&!link&&!returningLink&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
     const unsubscribe=subscribeAuthHandoff(p.baseUrl,auth=>{void p.actions.importLogin(auth).catch(()=>{});});
     return ()=>{active=false;unsubscribe();};
   },[p.ready,p.baseUrl]);
@@ -230,22 +230,26 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     }
     await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[message]});
   };
-  const completingEmail=useRef<string|null>(null);
+  const completingLink=useRef<string|null>(null);
   const receiveLink = async (raw: string | null, attributed=false) => {
     if(!raw)return;
     onCloseMatchMenu();
     const target=playerLink(raw,routeBase);
     const homeUrl=new URL(raw,routeBase);
-    const emailToken=new URLSearchParams(homeUrl.hash.slice(1)).get('link-email');
-    if(homeUrl.pathname==='/portal'&&emailToken&&homeUrl.origin===new URL(routeBase).origin){
-      if(completingEmail.current===emailToken)return;
-      completingEmail.current=emailToken;
+    const fragment=new URLSearchParams(homeUrl.hash.slice(1));
+    const emailToken=fragment.get('link-email'),provider=fragment.get('link-oauth');
+    const ticket=provider ? fragment.get('ticket') : null;
+    const proof=ticket||emailToken;
+    if(homeUrl.pathname==='/portal'&&proof&&homeUrl.origin===new URL(routeBase).origin){
+      if(completingLink.current===proof)return;
+      completingLink.current=proof;
       try {
         setAccount(true);
-        await p.actions.completeEmailLink(emailToken);
         if(Platform.OS==='web'&&window.location.href===homeUrl.href)window.history.replaceState(null,'','/portal');
+        if(provider&&ticket)await p.actions.completeOAuthLink(provider,ticket);
+        else if(emailToken)await p.actions.completeEmailLink(emailToken);
       } finally {
-        if(completingEmail.current===emailToken)completingEmail.current=null;
+        if(completingLink.current===proof)completingLink.current=null;
       }
       return;
     }

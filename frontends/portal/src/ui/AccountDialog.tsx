@@ -94,13 +94,12 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
       const path='/auth/oauth/'+encodeURIComponent(provider)+'/link';
       const {url}=await p.actions.request('POST',path+(Platform.OS==='web'?'':'?native=true'));
       guard();
-      const state=new URL(url).searchParams.get('state');
-      if(!state)throw new Error('Invalid provider authorization URL.');
       if(Platform.OS==='web'){
-        window.sessionStorage.setItem('buildplay.oauth-link-state',state);
         window.location.assign(url);
         return;
       }
+      const state=new URL(url).searchParams.get('state');
+      if(!state)throw new Error('Invalid provider authorization URL.');
       const result=await WebBrowser.openAuthSessionAsync(url,'buildplay://oauth-link');
       guard();
       if(result.type!=='success')return;

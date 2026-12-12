@@ -337,12 +337,14 @@ def test_oauth_link_preserves_verified_account(monkeypatch, already_registered, 
     assert api.request("POST", path).status_code == 401
     start = api.ok("POST", path, as_user=owner)
     state = parse_qs(urlparse(start["url"]).query)["state"][0]
-    callback = api.client.get(f"/auth/oauth/{provider}/callback", params={"code": "code", "state": state})
-    assert callback.status_code == 200
-    assert "game-platform.auth-response" not in callback.text
-    result = json.loads(re.search(r"const result = (.*?);", callback.text)[1])
-    assert result["state"] == state
-    proof = {"ticket": result["ticket"]}
+    callback = api.client.get(f"/auth/oauth/{provider}/callback",
+                              params={"code": "code", "state": state}, follow_redirects=False)
+    assert callback.status_code == 303
+    target = urlparse(callback.headers["location"])
+    assert (target.netloc, target.path, target.query) == ("", "/portal", "")
+    result = parse_qs(target.fragment, strict_parsing=True)
+    assert result["link-oauth"] == [provider]
+    proof = {"ticket": result["ticket"][0]}
     auth = api.ok("POST", path + "/complete", as_user=owner, json=proof)
     assert auth["user_id"] == owner
     assert auth["display_name"] == "Original player"

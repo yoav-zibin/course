@@ -1346,14 +1346,10 @@ def oauth_callback(
         headers = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
         if pending.native:
             return RedirectResponse("buildplay://oauth-link?" + urlencode(result), status_code=302, headers=headers)
-        # Continue in the same tab. A different tab cannot claim this callback.
-        return HTMLResponse(
-            "<!doctype html><meta charset=utf-8><p>Return to the tab where you started linking.</p><script>"
-            f"const result = {json.dumps(result)};"
-            "if (sessionStorage.getItem('buildplay.oauth-link-state') === result.state) {"
-            "sessionStorage.setItem('buildplay.oauth-link-result', JSON.stringify(result));"
-            "location.replace('/portal');}</script>", headers=headers,
-        )
+        # Completion still requires the account that started linking. Carry only
+        # its short-lived, single-use proof back to the portal (outside the query).
+        fragment = urlencode({"link-oauth": provider, "ticket": ticket})
+        return RedirectResponse(f"/portal#{fragment}", status_code=303, headers=headers)
     return _auth_result(_oauth_profile_login(platform, provider, profile, None), request)
 
 
