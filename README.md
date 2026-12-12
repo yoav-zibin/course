@@ -1396,21 +1396,23 @@ are grouped across sizes. The audit is in `audit/audit.spec.ts`; add checks to `
 
 `.github/workflows/ci.yml` runs the pytest suite and the UI tests on pushes to `main` and pull
 requests. On a push to `main`, once those and the production-runtime check pass, it SSHes into the Google Cloud VM and runs a
-command. Configure these repository secrets (Settings > Secrets and variables > Actions):
+staged deployment using the VM host, SSH user and deploy key configured in GitHub Actions.
 
-| Secret | Meaning |
-|--------|---------|
-| `GCP_VM_HOST` | VM external IP or hostname |
-| `GCP_VM_USER` | SSH user |
-| `GCP_VM_SSH_KEY` | Private key of a deploy key whose public half is in the VM's `~/.ssh/authorized_keys` |
-| `GCP_VM_DEPLOY_COMMAND` | Command run on the VM, e.g. `cd ~/game_platform && git pull --ff-only && ~/venv/bin/pip install -r requirements.txt && sudo systemctl restart game-platform` (the real path and service name depend on how the server is set up) |
+### Production configuration changes
 
-**Status (Oct 23, 2026): configured.** All four secrets are set in this repo, with a
-dedicated deploy key on the VM (user `yoavgamingcoursezibin`). The deploy command checks
-out the pushed `main` on the VM (`git fetch` + `git reset --hard origin/main` under
-`/opt/game-platform/game_platform`), installs `requirements.txt` into the server venv, and
-restarts `game-platform.service`. So every push to `main` that passes the unit and UI tests
-now deploys to https://buildplay.fun automatically — no manual VM step needed.
+To apply configuration to the running production game service, run the following on the VM.
+If you edited a systemd unit or drop-in, run `sudo systemctl daemon-reload` first.
+
+```bash
+cd /opt/game-platform/game_platform &&
+  sudo bash deploy/prepare-startup.sh "$(git rev-parse HEAD)" &&
+  sudo systemctl reload game-platform.service &&
+  curl --fail --silent --show-error https://buildplay.fun/auth/config --output /dev/null
+```
+
+The reload warms a replacement worker while the current worker continues serving players.
+The proxy switches to the ready worker before the previous worker drains. If preparation or
+reload fails, check the service journal and the public endpoint before taking further action.
 
 ## Agent game imports
 

@@ -238,7 +238,7 @@ Translation is off until configured (`"translation": {"provider": "off"}`).
    ```
 
 3. In `config.json`: `"translation": {"provider": "google", "daily_character_limit": 200000}`, then
-   `sudo systemctl restart game-platform`.
+   follow the [production configuration reload procedure](../README.md#production-configuration-changes).
 
 Instead of a key, the VM's own service account can sign in (leave the key empty): it needs the Cloud
 Translation API User role **and** the VM's access scopes must include `cloud-platform` (set when the VM is

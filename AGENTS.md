@@ -4,6 +4,13 @@ Push completed, tested changes directly to `main`; the user does not want pull
 requests. Fetch and integrate current upstream changes and resolve any conflicts
 before pushing. Use the existing CI and deployment workflow.
 
+# Production service configuration
+
+For configuration changes on the running production server, use the staged
+worker reload in the [operator instructions](README.md#production-configuration-changes).
+A direct service restart closes the upstream listener and can return HTTP 502
+to players while the replacement starts.
+
 # BuildPlay TestFlight delivery
 
 Push compatible JavaScript or UI changes to `main`. GitHub Actions automatically

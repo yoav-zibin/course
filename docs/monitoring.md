@@ -199,7 +199,7 @@ maintenance can generate events between requests. Cache hits generate no RPC eve
    "monitoring": {"log_format": "json", "log_file": "/var/log/game-platform/server.log"}
    ```
 
-   then `sudo systemctl restart game-platform`. The file appears (rotated at 50 MB, 5 kept).
+   then follow the [production configuration reload procedure](../README.md#production-configuration-changes). The file appears (rotated at 50 MB, 5 kept).
    Everything else keeps its default; see `config.example.json` for the thresholds.
 
 2. **The Ops Agent on the VM** (it ships the file to Cloud Logging and sends the VM's metrics).
