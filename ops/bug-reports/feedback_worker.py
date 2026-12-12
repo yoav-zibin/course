@@ -244,10 +244,13 @@ def investigate(state, config, job, row, evidence, api):
             agent.git(repo, "fetch", "origin", "main")
             if not review.includes_revision({"repository_path": str(repo)}, result["commit"], "origin/main"):
                 raise ValueError("Commit not on main")
-        if result["state"] == "verified" and not review.includes_revision(
-                {"repository_path": str(repo)}, result["commit"], review.live_web_revision(api)):
-            result.update(state="pending_verification", email="",
-                          next_steps="Verify the published change on the live website.")
+        if result["state"] == "verified":
+            live = review.live_web_revision(api)
+            if not live or not review.includes_revision({"repository_path": str(repo)}, result["commit"], live):
+                observed = f"The live web revision was {live}." if live else "The live web revision was unavailable."
+                result.update(state="pending_verification", email="", next_steps=(
+                    f"{observed} Read /static/app/version.json again and confirm its commit includes "
+                    f"{result['commit']}. Preserve the live behavior checks already recorded in the investigation."))
         if result["state"] == "verified" and address and not save_proof(state, repo.parent, job["run"]):
             result.update(state="pending_verification", email="",
                           next_steps="Capture the shareable production screenshot for the release email.")
