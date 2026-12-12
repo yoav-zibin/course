@@ -69,13 +69,7 @@
       "twilio_voice_enabled": false
     },
     "email": {
-      "provider": "log",
-      "smtp_host": "",
-      "smtp_port": 587,
-      "smtp_username": "",
-      "smtp_password": "",
-      "smtp_from_address": "",
-      "smtp_use_tls": true
+      "provider": "log"
     },
     "oauth": {}
   },

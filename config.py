@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 import uuid
 
-from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator, model_validator, model_validator
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
@@ -72,15 +72,18 @@ class SmsAuthConfig(_Section):
 
 
 class EmailAuthConfig(_Section):
-    # How login codes are emailed. "log" writes them to the server log (development
-    # only); "smtp" sends real email through any SMTP server.
-    provider: Literal["log", "smtp"] = "log"
-    smtp_host: str = ""
-    smtp_port: Annotated[int, Field(ge=1, le=65535)] = 587
-    smtp_username: str = ""
-    smtp_password: str = ""
-    smtp_from_address: str = ""
-    smtp_use_tls: bool = True
+    provider: Literal["log", "gmail"] = "log"
+
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_legacy_email_settings(cls, value):
+        # Old installed configs can roll forward before the private file is cleaned.
+        if isinstance(value, dict):
+            value = {k: v for k, v in value.items() if k not in {
+                "smtp_host", "smtp_port", "smtp_username", "smtp_password", "smtp_from_address", "smtp_use_tls"}}
+            if value.get("provider") == "smtp":
+                value["provider"] = "gmail"
+        return value
 
 
 class OAuthProviderConfig(_Section):

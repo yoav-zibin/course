@@ -10,15 +10,17 @@ from pathlib import Path
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 import uuid
 from zoneinfo import ZoneInfo
 
 import review
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from outbound_mail import OutboundMail, OWNER as ALERT_RECIPIENT
+
+OUTBOX = OutboundMail()
+
 SENDER = "admin@buildplay.fun"
-ALERT_RECIPIENT = "yoav.zibin@gmail.com"
 
 
 def submission_content(row, report_text, address):
@@ -46,22 +48,19 @@ def receipt_content(row, report_text):
             "\n\nReply to this email to add details to this report."), attachments
 
 
-def deliver(config, payload, key):
-    settings = json.loads(Path(config["server_config"]).read_text())["auth"]["email"]
-    if (settings["provider"], settings["smtp_host"], settings["smtp_from_address"]) != (
-            "smtp", "smtp.resend.com", SENDER):
-        raise ValueError("Configure the BuildPlay report sender")
-    request = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(payload).encode(),
-                                     headers={"Authorization": "Bearer " + settings["smtp_password"],
-                                              "Content-Type": "application/json", "Idempotency-Key": key,
-                                              "User-Agent": "BuildPlay-report-mail/1"})
-    with urllib.request.build_opener(review.NoRedirect).open(request, timeout=20) as response:
-        return str(uuid.UUID(json.load(response)["id"]))
+class MailPending(RuntimeError):
+    """The central worker owns delivery and retries; check its receipt later."""
 
 
-def rate_limited_delivery(config, payload, key):
-    with review.mail_slot("delivery"):
-        return deliver(config, payload, key)
+def confirmed_delivery(config, payload, key, reason=None):
+    reason = reason or ("Feedback " + key.split("/")[-1].split("-")[0] if key.startswith("report/")
+                        else "Feedback correspondence")
+    record = OUTBOX.enqueue(reason, payload, key="feedback/" + key)
+    if record["status"] == "sent":
+        return record["id"]
+    if record["status"] in ("queued", "sending", "uncertain"):
+        raise MailPending("Awaiting Gmail confirmation")
+    raise RuntimeError("Gmail delivery ended with status " + record["status"])
 
 
 def send(state, config, api, identifier, kind, *, body=None, screenshot=None, parent=None):
@@ -152,11 +151,11 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
         entry = history.setdefault(event, {"started": time.time()})
         if not entry.get("provider_id"):
             digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
-            if entry.get("digest", digest) != digest or time.time() - entry["started"] >= 23 * 3600:
+            if entry.get("digest", digest) != digest:
                 raise ValueError("Reconcile the previous delivery attempt with the mailbox before retrying")
             entry["digest"] = digest
             review.save_json(path, history)
-            entry["provider_id"] = rate_limited_delivery(config, payload, "report/" + identifier + "/" + event)
+            entry["provider_id"] = confirmed_delivery(config, payload, "report/" + identifier + "/" + event)
             review.save_json(path, history)
         if kind in ("decline", "decision-update"):
             conversations = state / "decline-conversations"
@@ -190,41 +189,12 @@ def pending_declines(state, config, api):
             yield identifier
 
 
-def check_queue(state, config, api):
-    marker = state / "mail-backlog-alert.json"
-    with (state / "mail-backlog-alert.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        receipts = set(api.mail_queue("receipt"))
-        releases = set(api.mail_queue("release"))
-        total = len(receipts | releases) + sum(1 for _ in pending_declines(state, config, api))
-        total += sum(1 for _ in pending_decision_updates(state))
-        if total <= 60:
-            marker.unlink(missing_ok=True)
-            return total
-        if marker.exists():
-            alert = json.loads(marker.read_text())
-        else:
-            observed = datetime.now(ZoneInfo("America/New_York")).strftime("%b %d at %I:%M %p %Z")
-            alert = {"key": "mail-backlog/" + uuid.uuid4().hex,
-                     "text": (f"At {observed}, {total} outbound report emails were pending. "
-                              f"The send limit is one email per minute. At that rate, clearing this "
-                              f"backlog takes about {total} minutes if no more messages arrive.")}
-            review.save_json(marker, alert)
-        if not alert.get("provider_id"):
-            payload = {"from": "BuildPlay <" + SENDER + ">", "to": [ALERT_RECIPIENT],
-                       "subject": "BuildPlay alert: outbound email queue exceeded 60", "text": alert["text"]}
-            alert["provider_id"] = rate_limited_delivery(config, payload, alert["key"])
-            review.save_json(marker, alert)
-        return total
-
-
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state-dir", type=Path, default=review.DEFAULT_STATE)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("receipts")
-    commands.add_parser("check-queue")
     commands.add_parser("pending-releases")
     trust = commands.add_parser("trust")
     trust.add_argument("user_id", type=uuid.UUID)
@@ -245,8 +215,6 @@ def main():
         result = api.request(f"/admin/report-trust/{args.user_id}?trusted={str(setting).lower()}", method="PUT")
         if result.get("trusted") is not setting:
             raise RuntimeError("Trust update was not confirmed")
-    elif args.command == "check-queue":
-        print(f"Pending outbound reports: {check_queue(args.state_dir, config, api)}")
     elif args.command == "pending-declines":
         for identifier in pending_declines(args.state_dir, config, api):
             print(identifier)
@@ -258,6 +226,8 @@ def main():
         for identifier in api.mail_queue("receipt"):
             try:
                 send(args.state_dir, config, api, identifier, "receipt")
+            except MailPending:
+                continue
             except (ValueError, OSError, RuntimeError):
                 failures += 1
         parents = args.state_dir / "latest-two-parents.json"
@@ -268,6 +238,8 @@ def main():
                 continue
             try:
                 send(args.state_dir, config, api, identifier, "decision-update", parent=parent)
+            except MailPending:
+                continue
             except (ValueError, OSError, RuntimeError):
                 failures += 1
         if failures:

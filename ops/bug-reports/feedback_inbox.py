@@ -34,7 +34,7 @@ def message_jobs(state, config, api, raw):
     subject = re.sub(r"^(?:re:\s*)+", "", str(message.get("Subject", "")), flags=re.I).strip()
     sender = [addr.casefold() for _, addr in getaddresses(message.get_all("From", []))]
     parent = str(message.get("Message-ID", "")).strip()
-    if not re.fullmatch(r"<[^<>\s@]+@[^<>\s@]+>", parent) or sender == [reporter_mail.SENDER]:
+    if not re.fullmatch(r"<[^<>\s@]+@[^<>\s@]+>", parent) or sender in ([reporter_mail.SENDER], [approval_mail.REPORT_LOGIN]):
         return []
     fingerprint = hashlib.sha256(parent.encode()).hexdigest()
     if match := re.fullmatch(re.escape(approval_mail.PREFIX) + r"([0-9a-f]{24})", subject):

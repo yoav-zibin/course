@@ -153,7 +153,7 @@ assets and the docs pages are excluded. Fields:
   `request_body` and `response_body`.
 - `external_calls`: per service, how many calls the request waited on and their total seconds —
   `firestore` (snapshot store reads/writes and query-store reads/queries),
-  `email` (SMTP login-code mail) and `sms` (Twilio Verify). Push
+  the [outbound mail ledger](outbound-mail.md) for login email and `sms` (Twilio Verify). Push
   notifications are not attributed: they are delivered from a background thread after the
   response, outside any request.
 

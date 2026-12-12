@@ -131,9 +131,7 @@ def deliver(path, record, state, config, api):
                 or (review.correspondence_address(state, config, row) or "").casefold() != event["address"].casefold()):
             raise ValueError("Reporter identity or address changed")
     if not record.get("provider_id"):
-        if time.time() - record["created"] >= 23 * 3600:
-            raise ValueError("Reconcile unconfirmed digest delivery in the mailbox")
-        record["provider_id"] = reporter_mail.rate_limited_delivery(config, record["payload"], path.stem)
+        record["provider_id"] = reporter_mail.confirmed_delivery(config, record["payload"], path.stem, "Feedback digest")
         review.save_json(path, record)
     for event in record["events"]:
         identifier = event["id"]

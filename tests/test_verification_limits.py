@@ -77,7 +77,7 @@ def test_global_cap_alerts_on_each_blocked_login_code(monkeypatch: pytest.Monkey
     response = api.request("POST", "/auth/email/start", json={"email": "new@example.com"})
     assert response.status_code == 409
     assert email.send_login_code.call_count == 5
-    assert [call.args[0] for call in email.send_message.call_args_list] == ["yoavzibin@gmail.com"] * 2
+    assert [call.args[0] for call in email.send_message.call_args_list] == ["yoav.zibin@gmail.com"] * 2
 
 
 def test_old_request_records_are_forgotten() -> None:

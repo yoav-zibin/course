@@ -2,7 +2,6 @@
 from game_platform.tests.helpers import TEST_DECLARATIVE_UI
 
 import datetime as dt
-import smtplib
 from dataclasses import replace
 from unittest.mock import patch
 
@@ -21,7 +20,7 @@ from game_platform.config import (
 )
 from game_platform.json_file_store import JsonFileStore
 from game_platform.models import GameRules
-from game_platform.senders import SmtpSender
+from game_platform.senders import QueuedEmailSender
 from game_platform.service import (
     ConflictError,
     GamePlatform,
@@ -277,24 +276,14 @@ def test_email_login_needs_configuration() -> None:
 
 
 @pytest.mark.parametrize("route", ["/auth/email/start", "/auth/email/magic/start"])
-@pytest.mark.parametrize(("reply", "status"), [
-    (b"Invalid `to` field. Use a testing domain.", 400),
-    (b"Sender domain is not verified.", 502),
-])
-def test_smtp_recipient_rejection_is_a_client_error(route, reply, status) -> None:
-    sender = SmtpSender(
-        host="smtp.example.test", port=587, username="", password="",
-        from_address="login@example.test", use_tls=True,
-    )
-    api = Api(auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")), email_sender=sender)
-    with patch("game_platform.senders.smtplib.SMTP") as smtp:
-        smtp.return_value.__enter__.return_value.send_message.side_effect = (
-            smtplib.SMTPDataError(550, reply)
-        )
+def test_email_requests_enqueue_before_returning(route) -> None:
+    sender = QueuedEmailSender()
+    api = Api(auth_config=AuthConfig(email=EmailAuthConfig(provider="gmail")), email_sender=sender)
+    with patch.object(sender.outbox, "enqueue", return_value={"id": "mail", "status": "queued"}) as enqueue:
         response = api.request("POST", route, json={"email": "player@example.test"})
-    assert response.status_code == status
-    if status == 400:
-        assert response.json()["detail"] == "This email address cannot receive a sign-in email"
+    assert response.status_code == 200
+    assert enqueue.call_args.args[1]["to"] == ["player@example.test"]
+    assert enqueue.call_args.kwargs["ttl"] == (600 if route == "/auth/email/start" else 900)
 
 
 def test_bad_phone_numbers_and_emails_are_rejected() -> None:

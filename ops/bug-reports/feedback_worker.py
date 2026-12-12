@@ -377,7 +377,7 @@ def send_outbox(state, config):
                     if delivery.get("parent"):
                         payload["headers"] = {"In-Reply-To": delivery["parent"], "References": delivery["parent"]}
                         payload["subject"] = "Re: " + payload["subject"]
-                    record = {"payload": payload, "created": time.time()}
+                    record = {"payload": payload, "created": time.time(), "reason": "Feedback " + delivery["state"]}
                     review.save_json(path, record)
                 approval_mail.send_once(path, record, config)
                 current = api.get(row["id"])
@@ -386,6 +386,9 @@ def send_outbox(state, config):
             with queue.database(state) as db:
                 db.execute("UPDATE jobs SET delivered=?,error=NULL WHERE seq=?", (time.time(), job["seq"]))
                 log_event(db, job["seq"], "mail completed")
+        except reporter_mail.MailPending:
+            with queue.database(state) as db:
+                db.execute("UPDATE jobs SET due=? WHERE seq=?", (time.time() + 3, job["seq"]))
         except Exception as exc:
             failed(state, job, "mail", exc)
 

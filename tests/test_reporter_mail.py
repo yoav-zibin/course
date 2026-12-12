@@ -38,7 +38,7 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
            "created_at": "2026-12-10T00:01:00+00:00", "automatic": False, "status": "open", "mail_stage": "receipt"}
     api.get.return_value = row
     delivered = Mock(return_value="provider-id")
-    monkeypatch.setattr(mail, "deliver", delivered)
+    monkeypatch.setattr(mail, "confirmed_delivery", delivered)
     api.request.side_effect = [RuntimeError("Lost receipt confirmation"), {}]
     with pytest.raises(RuntimeError):
         mail.send(tmp_path, {}, api, "one", "receipt")
@@ -60,7 +60,7 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     assert delivered.call_count == 1
 
     row["automatic"] = False
-    monkeypatch.setattr(mail, "rate_limited_delivery", delivered)
+    monkeypatch.setattr(mail, "confirmed_delivery", delivered)
     api.request.side_effect = None
     for kind, message in (("question", "Which button did you press before the dialog froze?"),
                           ("release", "The dialog now closes when you tap Close.")):
@@ -78,34 +78,6 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
         assert quoted in email
 
 
-def test_concurrent_report_emails_share_one_minute_even_after_provider_timeout(tmp_path, monkeypatch):
-    from concurrent.futures import ThreadPoolExecutor
-
-    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
-    mail = import_module("reporter_mail")
-    monkeypatch.setattr(mail.review, "DEFAULT_STATE", tmp_path)
-    uptime = [100.0]
-    attempts = []
-
-    def advance(seconds):
-        uptime[0] += seconds
-
-    def provider(config, payload, key):
-        attempts.append(uptime[0])
-        advance(2)
-        if len(attempts) == 1:
-            raise TimeoutError("response lost")
-        return key
-
-    monkeypatch.setattr(mail.time, "clock_gettime", lambda _: uptime[0])
-    monkeypatch.setattr(mail.time, "sleep", advance)
-    monkeypatch.setattr(mail, "deliver", provider)
-    with ThreadPoolExecutor(max_workers=3) as workers:
-        deliveries = [workers.submit(mail.rate_limited_delivery, {}, {}, event)
-                      for event in ("receipt-one", "question-two", "release-three")]
-        assert sum(isinstance(result.exception(), TimeoutError) for result in deliveries) == 1
-    assert attempts == [100, 162, 224]
-
 @pytest.mark.parametrize("mime,extension", [("jpeg", "jpg"), ("png", "png")])
 def test_receipt_attaches_submitted_image_and_identifies_reporter(monkeypatch, mime, extension):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
@@ -117,50 +89,6 @@ def test_receipt_attaches_submitted_image_and_identifies_reporter(monkeypatch, m
     assert "Alex (reporter@example.test)" in text and "Report ID: report-1" in text
     assert attachments == [{"filename": f"submitted-screenshot.{extension}", "content": "cGljdHVyZQ=="}]
     assert attachments[0]["filename"] in text
-
-def test_mailbox_commands_share_read_limit_across_connections(tmp_path, monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
-    inbox = import_module("report_inbox")
-    monkeypatch.setattr(inbox.review, "DEFAULT_STATE", tmp_path)
-    now = [100.0]
-    calls = []
-
-    def advance(seconds):
-        now[0] += seconds
-
-    def command(connection, name, *args):
-        calls.append((name, now[0]))
-        if name == "LIST":
-            raise TimeoutError("response lost")
-        return "OK", []
-
-    monkeypatch.setattr(inbox.review.time, "clock_gettime", lambda _: now[0])
-    monkeypatch.setattr(inbox.review.time, "sleep", advance)
-    monkeypatch.setattr(inbox.imaplib.IMAP4_SSL, "_simple_command", command)
-    first = object.__new__(inbox.ReportMailbox)
-    second = object.__new__(inbox.ReportMailbox)
-    with pytest.raises(TimeoutError):
-        first._simple_command("LIST")
-    second._simple_command("UID", "SEARCH")
-    first._simple_command("UID", "FETCH")
-    assert calls == [("LIST", 100), ("UID", 160), ("UID", 220)]
-
-
-def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
-    mail = import_module("reporter_mail")
-    send = Mock(return_value="confirmed")
-    monkeypatch.setattr(mail, "rate_limited_delivery", send)
-    monkeypatch.setattr(mail, "pending_declines", lambda *_: ())
-    queues = {"receipt": list(range(59)), "release": [59]}
-    api = Mock()
-    api.mail_queue.side_effect = queues.__getitem__
-    for count, expected_alerts in ((60, 0), (61, 1), (65, 1), (60, 1), (61, 2)):
-        queues["release"] = list(range(59, count))
-        assert mail.check_queue(tmp_path, {}, api) == count
-        assert send.call_count == expected_alerts
-    assert send.call_args.args[1]["to"] == ["yoav.zibin@gmail.com"]
-    assert send.call_args_list[0].args[2] != send.call_args_list[1].args[2]
 
 def test_decline_notice_and_reporter_reply_are_independently_idempotent(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
@@ -175,7 +103,7 @@ def test_decline_notice_and_reporter_reply_are_independently_idempotent(tmp_path
            "created_at": "2026-12-01T10:00:00Z", "text": "Please change the rules."}
     api.get.return_value = row
     delivered = Mock(return_value="provider-id")
-    monkeypatch.setattr(mail, "rate_limited_delivery", delivered)
+    monkeypatch.setattr(mail, "confirmed_delivery", delivered)
     body = tmp_path / "response"
     body.write_text("We declined because this would change the rules for all players.")
     for _ in range(2):
@@ -207,7 +135,7 @@ def test_decision_update_requires_selected_account_and_current_decision(tmp_path
     directory.mkdir()
     mail.review.save_json(directory / "abc.json", selected)
     delivery = Mock(return_value="confirmed")
-    monkeypatch.setattr(mail, "rate_limited_delivery", delivery)
+    monkeypatch.setattr(mail, "confirmed_delivery", delivery)
     row["workflow_stage"] = "unhandled"
     with pytest.raises(ValueError, match="changed report"):
         mail.send(tmp_path, {}, api, "abc", "decision-update")
@@ -254,7 +182,7 @@ def test_approval_digest_groups_all_pending_rows_and_skips_repeated_runs(tmp_pat
     clock = Mock(return_value=10000)
     monkeypatch.setattr(mail.time, "time", clock)
     send = Mock(return_value="provider-id")
-    monkeypatch.setattr(mail.reporter_mail, "rate_limited_delivery", send)
+    monkeypatch.setattr(mail.reporter_mail, "confirmed_delivery", send)
     for now, count in [(10000, 18), (13599, 0), (13600, 0), (17200, 0)]:
         clock.return_value = now
         assert mail.digest(tmp_path, tmp_path, config, api) == {"new_rows": count}
@@ -315,7 +243,7 @@ def test_hourly_digest_groups_by_reporter_and_retries_once(tmp_path, monkeypatch
     send = Mock(return_value="sent")
     monkeypatch.setattr(digest.review, "configuration", lambda _: {})
     monkeypatch.setattr(digest.review, "BugAPI", lambda _: api)
-    monkeypatch.setattr(digest.reporter_mail, "rate_limited_delivery", send)
+    monkeypatch.setattr(digest.reporter_mail, "confirmed_delivery", send)
     for _ in range(2):
         digest.run(tmp_path, "2026-12-11T17", manifest)
     assert send.call_count == 2

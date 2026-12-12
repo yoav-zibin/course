@@ -147,8 +147,7 @@ def main():
     subprocess.run(["systemd-analyze", "--user", "verify", str(service), str(audit), str(timer),
                     str(slice_unit)], check=True)
     if config.get("reporter_mail"):
-        mail_units = [("buildplay-report-receipts", "receipts", "Send BuildPlay manual report receipts"),
-                      ("buildplay-mail-backlog", "check-queue", "Check the BuildPlay outbound email backlog")]
+        mail_units = [("buildplay-report-receipts", "receipts", "Queue BuildPlay manual report receipts")]
         for mail_unit, command, description in mail_units:
             (directory / (mail_unit + ".service")).write_text(
                 f"[Unit]\nDescription={description}\n[Service]\nType=oneshot\nUMask=0077\n"
@@ -158,9 +157,9 @@ def main():
                 f"[Unit]\nDescription={description}\n[Timer]\n"
                 "OnStartupSec=30s\nOnUnitInactiveSec=1min\nAccuracySec=10s\n[Install]\nWantedBy=timers.target\n")
     subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
-    legacy = directory / "buildplay-bug-reports.timer"
-    if legacy.exists():
-        subprocess.run(["systemctl", "--user", "disable", "--now", legacy.name], check=True)
+    for retired in ("buildplay-bug-reports.timer", "buildplay-mail-backlog.timer"):
+        if (directory / retired).exists():
+            subprocess.run(["systemctl", "--user", "disable", "--now", retired], check=True)
     subprocess.run(["systemctl", "--user", "enable", UNIT + ".service", AUDIT + ".timer"], check=True)
     subprocess.run(["systemctl", "--user", "restart", UNIT + ".service", AUDIT + ".timer"], check=True)
     if config.get("reporter_mail"):

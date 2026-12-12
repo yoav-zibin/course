@@ -43,33 +43,6 @@ def save_json(path, value):
         temporary.unlink(missing_ok=True)
 
 
-@contextmanager
-def mail_slot(direction):
-    state = DEFAULT_STATE
-    # All report IDs and message kinds share this lock. A separate lock file
-    # keeps the inode stable while save_json atomically replaces the timestamp.
-    timestamp = state / f"mail-last-{direction}.json"
-    with (state / f"mail-{direction}.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
-        if timestamp.exists():
-            previous = json.loads(timestamp.read_text())
-            # After a reboot, waiting until uptime reaches one minute also
-            # covers a delivery made immediately before the machine stopped.
-            last = previous["uptime"] if previous["boot"] == boot else 0
-            while (remaining := last + 60 - time.clock_gettime(time.CLOCK_BOOTTIME)) > 0:
-                time.sleep(remaining)
-        def record_attempt():
-            save_json(timestamp, {"boot": boot, "uptime": time.clock_gettime(time.CLOCK_BOOTTIME)})
-
-        record_attempt()
-        try:
-            yield
-        finally:
-            # A failed or ambiguous operation also consumes the minute.
-            record_attempt()
-
-
 def configuration(state_dir):
     config = json.loads((state_dir / "config.json").read_text())
     if config.get("repository") != "yoav-zibin/course" or config.get("branch") != "main":

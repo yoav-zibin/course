@@ -1,19 +1,18 @@
 """Sends login codes by text message and email.
 
 The "log" provider writes codes to the server log: fine for development, useless for
-real users. Real sending needs credentials: Twilio for SMS, any SMTP server for
+real users. Real sending needs credentials: Twilio for SMS, the private Gmail outbox for
 email. See config.example.json.
 """
 
 import logging
 import os
-import smtplib
-from email.message import EmailMessage
 from typing import Protocol
 
 import httpx
 
 from game_platform.config import EmailAuthConfig, SmsAuthConfig
+from game_platform.outbound_mail import OutboundMail, QueueError
 from game_platform.observability import timed_external
 
 logger = logging.getLogger(__name__)
@@ -202,51 +201,30 @@ def make_verify_client(config: SmsAuthConfig) -> TwilioVerifyClient | None:
     )
 
 
-class SmtpSender:
-    """Sends email through any SMTP server."""
+class QueuedEmailSender:
+    """Queue authentication and operational emails without waiting on Google."""
 
-    def __init__(
-        self,
-        *,
-        host: str,
-        port: int,
-        username: str,
-        password: str,
-        from_address: str,
-        use_tls: bool,
-    ) -> None:
-        self._host = host
-        self._port = port
-        self._username = username
-        self._password = password
-        self._from_address = from_address
-        self._use_tls = use_tls
+    def __init__(self):
+        self.outbox = OutboundMail()
+
+    def enqueue(self, destination, subject, body, reason, ttl=None):
+        try:
+            result = self.outbox.enqueue(reason, {"to": [destination], "subject": subject, "text": body}, ttl=ttl)
+            if result["status"] == "failed":
+                raise SenderError("Could not queue the email")
+        except QueueError as exc:
+            raise SenderError("Could not queue the email") from exc
 
     def send_login_code(self, destination: str, code: str) -> None:
-        self.send_message(destination, "Your game platform login code", f"Your game platform login code is {code}. It expires in 10 minutes.\n\nIf you didn't ask for this, just ignore this email.")
+        self.enqueue(destination, "Your game platform login code",
+                     f"Your game platform login code is {code}. It expires in 10 minutes.\n\n"
+                     "If you didn't ask for this, just ignore this email.", "Login code", ttl=600)
 
     def send_message(self, destination: str, subject: str, body: str) -> None:
-        message = EmailMessage()
-        message["Subject"] = subject
-        message["From"] = self._from_address
-        message["To"] = destination
-        message.set_content(body)
-        try:
-            with timed_external("email"):
-                with smtplib.SMTP(self._host, self._port, timeout=10) as smtp:
-                    if self._use_tls:
-                        smtp.starttls()
-                    if self._username:
-                        smtp.login(self._username, self._password)
-                    smtp.send_message(message)
-        except smtplib.SMTPDataError as error:
-            # The provider reports an invalid destination at DATA, where a 550
-            # alone could also indicate a sender or message policy failure.
-            if error.smtp_code == 550 and error.smtp_error.startswith(b"Invalid `to` field."):
-                raise EmailRecipientRejected("This email address cannot receive a sign-in email") from error
-            raise SenderError(f"couldn't send the email: {error}") from error
-        except (smtplib.SMTPException, OSError) as error:
-            raise SenderError(f"couldn't send the email: {error}") from error
+        if subject == "Your BuildPlay sign-in link":
+            self.enqueue(destination, subject, body, "Sign-in link", ttl=900)
+        else:
+            self.enqueue(destination, subject, body, subject)
 
 
 def make_sms_sender(config: SmsAuthConfig) -> CodeSender:
@@ -260,15 +238,8 @@ def make_sms_sender(config: SmsAuthConfig) -> CodeSender:
 
 
 def make_email_sender(config: EmailAuthConfig) -> CodeSender:
-    if config.provider == "smtp":
-        return SmtpSender(
-            host=config.smtp_host,
-            port=config.smtp_port,
-            username=config.smtp_username,
-            password=config.smtp_password,
-            from_address=config.smtp_from_address,
-            use_tls=config.smtp_use_tls,
-        )
+    if config.provider == "gmail":
+        return QueuedEmailSender()
     return LogSender()
 
 

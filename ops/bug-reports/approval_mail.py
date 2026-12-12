@@ -33,9 +33,8 @@ def questions(state, config):
 def send_once(path, record, config):
     if record.get("provider_id"):
         return
-    if time.time() - record["created"] >= 23 * 3600:
-        raise RuntimeError("Reconcile the unconfirmed delivery in the mailbox before retrying")
-    record["provider_id"] = reporter_mail.rate_limited_delivery(config, record["payload"], path.stem)
+    record["provider_id"] = reporter_mail.confirmed_delivery(config, record["payload"], path.stem,
+        record.get("reason", "Feedback owner approval"))
     record["sent_at"] = time.time()
     review.save_json(path, record)
 

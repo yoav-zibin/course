@@ -1080,7 +1080,7 @@ def _start_login_code(
             if send_alert is None:
                 raise SenderError("Configured email sender cannot send alerts")
             send_alert(
-                "yoavzibin@gmail.com",
+                "yoav.zibin@gmail.com",
                 "BuildPlay hourly login-code limit reached",
                 f"A {kind} login-code request was blocked because BuildPlay reached its "
                 f"site-wide limit of {VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL} codes per hour. "

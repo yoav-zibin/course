@@ -17,16 +17,8 @@ import tempfile
 import review
 
 
-class ReportMailbox(imaplib.IMAP4_SSL):
-    def _simple_command(self, name, *args):
-        # imaplib uses this path for handshake, login, folder selection, LIST,
-        # UID SEARCH, individual UID FETCH requests, and logout.
-        with review.mail_slot("read"):
-            return super()._simple_command(name, *args)
-
-
 def connect(settings):
-    mail = ReportMailbox(settings["host"], timeout=20, ssl_context=ssl.create_default_context())
+    mail = imaplib.IMAP4_SSL(settings["host"], timeout=20, ssl_context=ssl.create_default_context())
     try:
         mail.login(settings["username"], settings["password"])
         if mail.select("INBOX", readonly=True)[0] != "OK":
@@ -79,7 +71,7 @@ def read_thread(mail, subject, contact, folder):
                 continue
             message = BytesParser(policy=policy.default).parsebytes(part[1])
             sender = [addr.lower() for _, addr in getaddresses(message.get_all("From", []))]
-            outgoing = sender == ["admin@buildplay.fun"] and contact in [
+            outgoing = sender in (["admin@buildplay.fun"], ["yoavgamingcoursezibin@gmail.com"]) and contact in [
                 addr.lower() for _, addr in getaddresses(message.get_all("To", []))]
             if sender != [contact] and not outgoing:
                 continue
