@@ -66,7 +66,11 @@ def roll(state: dict | None, today: dt.date) -> dict:
     if state.get("week") != monday:
         state.update(week=monday, points=0, seconds=0)
     if state.get("day") != today.isoformat():
-        state.update(day=today.isoformat(), progress={}, done=[], paid=[], bonus=False, played=[])
+        state.update(day=today.isoformat(), progress={}, eligible_progress={}, done=[], paid=[], bonus=False, played=[])
+    # A second lapse can occur while the first one is still revivable.
+    losses = dict(state.get("other_losses", {}))
+    if state["lost"] and state["lost_day"]:
+        losses[state["lost_day"]] = state["lost"]
     yesterday = today - dt.timedelta(days=1)
     if state["streak"] and state["last_day"] and _day(state["last_day"]) < yesterday:
         last = _day(state["last_day"])
@@ -75,11 +79,13 @@ def roll(state: dict | None, today: dt.date) -> dict:
             state["freezes"] -= missed
             state["last_day"] = yesterday.isoformat()
         else:
-            state["lost"] = state["streak"]
-            state["lost_day"] = (last + dt.timedelta(days=1)).isoformat()
+            losses[(last + dt.timedelta(days=1)).isoformat()] = state["streak"]
             state["streak"] = 0
-    if state["lost"] and (today - _day(state["lost_day"])).days > REVIVE_WINDOW_DAYS:
-        state.update(lost=0, lost_day=None)
+    losses = {day: size for day, size in losses.items()
+              if (today - _day(day)).days <= REVIVE_WINDOW_DAYS}
+    best_day = max(losses, key=lambda day: (losses[day], day), default=None)
+    state.update(lost=losses.pop(best_day) if best_day else 0, lost_day=best_day,
+                 other_losses=losses)
     return state
 
 
@@ -96,20 +102,25 @@ def record(state: dict | None, today: dt.date, events: dict[str, int],
     state = roll(state, today)
     progress, done = dict(state["progress"]), list(state["done"])
     paid = list(state.get("paid", []))
+    eligible = dict(state.get("eligible_progress", {}))
     earned = 0
     for mission, target, reward in MISSIONS:
         amount = events.get(mission, 0)
-        if amount <= 0 or mission in done:
+        if amount <= 0:
+            continue
+        if reward and pays and mission not in paid:
+            eligible[mission] = min(target, eligible.get(mission, 0) + amount)
+            if eligible[mission] == target:
+                earned += reward
+                paid.append(mission)
+        if mission in done:
             continue
         progress[mission] = min(target, progress.get(mission, 0) + amount)
         if progress[mission] >= target:
             done.append(mission)
             state["points"] += 1
             state["seconds"] += seconds
-            if reward and pays:
-                earned += reward
-                paid.append(mission)
-    state.update(progress=progress, done=done, paid=paid)
+    state.update(progress=progress, eligible_progress=eligible, done=done, paid=paid)
     # The last mission to finish may be one that never pays, so the bonus looks at
     # how the paying ones were earned, not at this activity.
     if (not state.get("bonus") and len(done) == len(MISSIONS)
@@ -139,7 +150,7 @@ def revive(state: dict | None, today: dt.date) -> dict:
     state["best"] = max(state["best"], state["streak"])
     if state["last_day"] != today.isoformat():
         state["last_day"] = (today - dt.timedelta(days=1)).isoformat()
-    state.update(lost=0, lost_day=None)
+    state.update(lost=0, lost_day=None, other_losses={})
     return state
 
 

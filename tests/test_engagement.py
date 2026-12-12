@@ -171,3 +171,37 @@ def test_buying_freezes_and_ranking_after_placement(api: Api):
         play(api, game, ann, bob, winner=ann)
     board = api.ok("GET", f"/games/{game}/leaderboard", as_user=bob)
     assert [row["display_name"] for row in board["entries"]] == ["ann", "bob"] and board["you"]["rank"] == 2
+
+    block = "/messenger/blocks/" + ann
+    api.ok("PUT", block, as_user=bob)
+    filtered = api.ok("GET", f"/games/{game}/leaderboard", as_user=bob)
+    assert [row["display_name"] for row in filtered["entries"]] == ["bob"]
+    assert filtered["you"]["rank"] == filtered["entries"][0]["rank"] == 1
+    assert len(api.ok("GET", f"/games/{game}/leaderboard")["entries"]) == 2
+    api.ok("PUT", block + "?blocked=false", as_user=bob)
+    assert api.ok("GET", f"/games/{game}/leaderboard", as_user=bob) == board
+
+
+def test_still_revivable_longer_streak_survives_second_lapse():
+    first = streak_of(10)
+    first["freezes"] = 0
+    # Lose ten days, start a one-day streak, then miss the following day.
+    one_day, _ = engagement.record(first, later(11), {"moves": 5})
+    overlapping = engagement.roll(one_day, later(13))
+    assert engagement.view(overlapping, later(13))["lost_streak"] == 10
+    assert engagement.revive(overlapping, later(13))["streak"] == 10
+    assert engagement.view(overlapping, later(14))["lost_streak"] == 1
+    assert engagement.view(overlapping, later(16))["lost_streak"] == 0
+
+
+def test_eligible_play_can_pay_missions_already_completed_against_guests():
+    state, earned = engagement.record(None, DAY, {
+        "moves": 5, "people_moves": 3, "friend_move": 1, "people_win": 1, "computer_win": 1,
+    }, pays=False)
+    assert earned == 0
+    state, earned = engagement.record(state, DAY, {"people_moves": 2, "people_win": 1})
+    assert earned == 1 and not state["bonus"]
+    state, earned = engagement.record(state, DAY, {"people_moves": 1})
+    assert earned == 1 + engagement.ALL_MISSIONS_BONUS
+    assert state["points"] == 5
+    assert engagement.record(state, DAY, {"people_moves": 3, "people_win": 1})[1] == 0

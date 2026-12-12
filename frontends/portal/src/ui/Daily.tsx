@@ -63,6 +63,7 @@ export function DailyBadge() {
     <Dialog visible={open} title={copyText('Daily missions')} onClose={() => setOpen(false)}>
       <Copy testID="daily-streak" style={{fontWeight: '800', fontSize: 22}}>{`🔥 ${copyText('{count}-day streak', {count: daily.streak})}`}</Copy>
       <Copy muted small>{daily.counted_today ? copyText('Today counts toward your streak.')
+        : finished > 0 ? copyText('Make a move today to keep your streak.')
         : copyText('Finish one mission today to keep your streak.')}</Copy>
       {daily.missions.map(mission => <View key={mission.id} testID={`mission-${mission.id}`} style={{gap: 4}}>
         <Row style={{justifyContent: 'space-between', flexWrap: 'nowrap'}}>

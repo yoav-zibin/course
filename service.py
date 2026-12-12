@@ -7425,10 +7425,12 @@ class GamePlatform:
         humans = [s.user_id for s in match.seats if s.kind == "human" and s.user_id]
         made: dict[str, int] = {}
         for move in match.moves[len(previous.moves):]:
+            if move.move == {"type": "player_left"}:
+                continue
             if move.made_by_user_id is not None and move.made_by_user_id in humans:
                 made[move.made_by_user_id] = made.get(move.made_by_user_id, 0) + 1
         winners: set[str] = set()
-        if previous.status != "over" and match.status == "over" and len(match.moves) >= engagement.MIN_MOVES_FOR_WIN:
+        if previous.status != "over" and match.status == "over" and self._enough_mission_moves(match):
             order = ratings.result_order(match, payout_order) or {}
             best = max(order.values(), default=0)
             places = {index for index, place in order.items() if best and place == best}
@@ -7458,6 +7460,18 @@ class GamePlatform:
             )
             self._record_daily(user_id, events, match_id=match.id, pays=people and verified,
                                game_id=match.game_id)
+
+    @staticmethod
+    def _enough_mission_moves(match: Match) -> bool:
+        minimum = engagement.MIN_MOVES_FOR_WIN
+        if len(match.moves) < minimum:
+            return False
+        # Each departed seat contributes at most one departure record. Only a
+        # short game near the threshold needs a history read.
+        departures = sum(not seat.active for seat in match.seats)
+        if len(match.moves) - departures >= minimum:
+            return True
+        return sum(move.move != {"type": "player_left"} for move in match.moves) >= minimum
 
     def _record_single_player_missions(self, previous: Match | None, snapshot: dict, caller_id: str) -> None:
         """Progress from a synced device match. It never pays tokens: the rules ran
@@ -7573,10 +7587,13 @@ class GamePlatform:
         caller = self._store.get_user(caller_id) if caller_id else None
         if caller is not None:
             caller = self._resolve_replaced(caller)
+        hidden = caller.blocked_user_ids if caller is not None else frozenset()
         entries, you_rank, rank = [], None, 0
         for row in self._store.get_leaderboard(game_id):
             if len(entries) >= engagement.LEADERBOARD_SHOWN and you_rank is not None:
                 break
+            if row["user_id"] in hidden:
+                continue
             user = self._store.get_user(row["user_id"])
             if user is None or user.replaced_by_user_id is not None or user.deletion_started_at is not None:
                 continue

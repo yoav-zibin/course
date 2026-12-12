@@ -4796,6 +4796,15 @@
     "hi": "आज आपकी स्ट्रीक में गिना गया।",
     "ar": "اليوم محسوب ضمن سلسلتك."
   },
+  "Make a move today to keep your streak.": {
+    "es": "Haz una jugada hoy para mantener tu racha.",
+    "fr": "Jouez un coup aujourd’hui pour garder votre série.",
+    "de": "Mach heute einen Spielzug, um deine Serie zu halten.",
+    "pt": "Faça uma jogada hoje para manter sua sequência.",
+    "zh": "今天走一步即可保持连续记录。",
+    "hi": "अपनी स्ट्रीक बनाए रखने के लिए आज एक चाल चलें।",
+    "ar": "العب نقلة اليوم للحفاظ على سلسلتك."
+  },
   "Finish one mission today to keep your streak.": {
     "es": "Completa una misión hoy para mantener tu racha.",
     "fr": "Terminez une mission aujourd’hui pour garder votre série.",
