@@ -121,7 +121,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
       {editing&&<><Field label={t('ui.auth.display_name','Display name')} value={name} onChangeText={setName} maxLength={200}/><Button disabled={!name.trim()} onPress={()=>act(async()=>{await p.actions.updateProfile({display_name:name.trim()});setEditing(false);})}>{t('ui.action.save','Save')}</Button></>}
     </Card>}
     {p.account&&<NotificationPreferences/>}
-    {p.account&&<AvatarPicker/>}
+    {p.account&&<AvatarPicker key={p.account.id}/>}
     {!p.account&&p.accounts.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Saved accounts on this device')}</Copy>{p.accounts.map(a=><Button key={a.id} secondary onPress={()=>authenticate(guard=>p.actions.switchAccount(a.id,guard))}>{copyText('Sign in as {v0}',{v0:a.display_name})}</Button>)}</View>}
     {p.account&&<><Title small>{copyText('Link a verified login')}</Title><Copy small muted>{copyText('To use a different BuildPlay account, log out first.')}</Copy>
       {success&&<Notice>{success}</Notice>}
