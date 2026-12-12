@@ -84,6 +84,8 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [, setThemeVersion] = useState(0);
   useEffect(() => { applyTheme(themeKey); setThemeVersion(version => version + 1); }, [themeKey]);
   const {width,height} = useWindowDimensions();
+  const [detailViewportHeight,setDetailViewportHeight] = useState(0);
+  const detailPadding = width < 600 ? 14 : 28;
   const insets=useSafeAreaInsets();
   const headerHeight=matchDockSize(width,insets,boardVisible).height+4;
   const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
@@ -541,7 +543,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={drawerItems} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
-      : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
+      : screen==='games' ? p.selectedGameId ? <GameDetail viewportHeight={Math.max(0,detailViewportHeight-2*detailPadding)} /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
       : Calls ? <Calls key={chatScope} onCall={enterCall}/>
       : Store ? <Store/>
       : Leaderboard ? <Leaderboard/>
@@ -566,16 +568,19 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           contentContainerStyle={gameDetails?s.detailScrollContent:[s.content,gameVisible&&{maxWidth:920},fittedBoard?s.fittedBoard:{padding:width<600?14:28}]}
           keyboardShouldPersistTaps="handled"
           onLayout={contentKey==='games' ? event=>catalogViewport.resize(event.nativeEvent.layout.height)
-            : gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{layout}})=>recordDiagnosticEvent('game_detail_viewport',{
-              height:Math.round(layout.height),width:Math.round(layout.width),
-            }) : undefined}
+            : gameDetails ? ({nativeEvent:{layout}})=>{
+              setDetailViewportHeight(layout.height);
+              if(Platform.OS!=='web')recordDiagnosticEvent('game_detail_viewport',{
+                height:Math.round(layout.height),width:Math.round(layout.width),
+              });
+            } : undefined}
           onScroll={contentKey==='games' ? event=>catalogViewport.update(event.nativeEvent.contentOffset.y,event.nativeEvent.layoutMeasurement.height) : undefined}
           onContentSizeChange={gameDetails&&Platform.OS!=='web' ? (_,height)=>recordDiagnosticEvent('game_detail_content_size',{height:Math.round(height)}) : undefined}
           onScrollEndDrag={gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{contentOffset,contentSize,layoutMeasurement}})=>recordDiagnosticEvent('game_detail_scroll',{
             offset:Math.round(contentOffset.y),contentHeight:Math.round(contentSize.height),viewportHeight:Math.round(layoutMeasurement.height),
           }) : undefined}
           scrollEventThrottle={32}>
-          {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
+          {gameDetails?<View style={[s.content,s.detailContent,{padding:detailPadding}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
       {banner}

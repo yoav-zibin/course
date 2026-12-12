@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {View} from 'react-native';
+import {ScrollView, View, useWindowDimensions} from 'react-native';
 import {usesPublicRulesState} from '../core/public-game-state';
 import type {Game} from '../core/types';
 import {reportClientIssue} from '../core/reporting';
@@ -38,7 +38,11 @@ function walkthroughCall(game: Game, players: ReturnType<typeof walkthroughPlaye
   };
 }
 
-export function Walkthrough({game, data, onExit}: {game: Game; data: WalkthroughData; onExit: () => void}) {
+export function Walkthrough({game, data, viewportHeight, onExit}: {
+  game: Game; data: WalkthroughData; viewportHeight: number; onExit: () => void;
+}) {
+  const {width,height} = useWindowDimensions();
+  const dockNavigation = width < height && viewportHeight > 0;
   const {p} = useApp();
   const t = (key: string, fallback: string, params: Record<string, unknown> = {}) => text(p, key, fallback, params);
   const sessionRef = useRef<{machine: WalkthroughMachine; players: ReturnType<typeof walkthroughPlayers>} | null>(null);
@@ -96,33 +100,25 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
     ? walkthroughMessage(players, current,
         gameTexts(game)?.strings || game.declarative_ui?.strings || {}, getLocale(), getDirection())
     : null;
-  return <View testID="walkthrough" style={{gap: 16, minWidth: 0}}>
-    <Row>
-      <Title small>{t('ui.portal.walkthrough', 'Walkthrough')}</Title>
-      <View style={{flex: 1}}/>
-      <Button compact secondary testID="walkthrough-exit" onPress={onExit}>{t('ui.walkthrough.exit', 'Exit walkthrough')}</Button>
-    </Row>
-    {error ? <Notice error>{error}</Notice> : null}
-    {message
-      ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
-          <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
-            contextKey={`walkthrough:${game.id}:${game.version}`}
-            onScene={(_scene, applied) => {paint.current.move = applied.move_count ?? null; paint.current.notify?.();}}
-            onAnimationStateChange={(busy) => {paint.current.animating = busy; paint.current.notify?.();}}
-            onMove={() => { /* a walkthrough is watched, not played */ }}
-            onError={(failure) => { setError(failure.message); reportClientIssue('game_error', failure); }}/>
-        </View>
-      : <Copy muted>{t('ui.state.loading', 'Loading…')}</Copy>}
-    <Card>
-      {range && current ? <WalkthroughRemote key={range.start} {...range} index={current.index}
+  const board = message
+    ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
+        <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
+          contextKey={`walkthrough:${game.id}:${game.version}`}
+          onScene={(_scene, applied) => {paint.current.move = applied.move_count ?? null; paint.current.notify?.();}}
+          onAnimationStateChange={(busy) => {paint.current.animating = busy; paint.current.notify?.();}}
+          onMove={() => { /* a walkthrough is watched, not played */ }}
+          onError={(failure) => { setError(failure.message); reportClientIssue('game_error', failure); }}/>
+      </View>
+    : <Copy muted>{t('ui.state.loading', 'Loading…')}</Copy>;
+  const caption = !range && <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">
+    {finished ? t('ui.match.finished', 'Match finished') : current ? current.text : t('ui.state.loading', 'Loading…')}
+  </Copy>;
+  const navigationControls = range && current
+    ? <WalkthroughRemote key={range.start} {...range} index={current.index}
         moveCount={current.moveCount} autoplay={autoplay.current} paint={paint.current} seek={seek}
-        onError={reason => setError(reason.message)}/> : <>
-      <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">
-        {finished ? t('ui.match.finished', 'Match finished') : current ? current.text : t('ui.state.loading', 'Loading…')}
-      </Copy>
-      <Row>
-        <Button compact secondary testID="walkthrough-back"
-          disabled={busy || !current || current.isFirst}
+        onError={reason => setError(reason.message)}/>
+    : <Row>
+        <Button compact secondary testID="walkthrough-back" disabled={busy || !current || current.isFirst}
           onPress={() => stepBy(-1)}>
           {t('ui.walkthrough.back', '← Back')}
         </Button>
@@ -130,12 +126,29 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
           {current ? t('ui.walkthrough.step', 'Step {n} of {total}', {n: current.index + 1, total: current.total}) : ''}
         </Copy>
         <View style={{flex: 1}}/>
-        <Button compact testID="walkthrough-next"
-          disabled={busy || !current || current.isLast}
+        <Button compact testID="walkthrough-next" disabled={busy || !current || current.isLast}
           onPress={() => stepBy(1)}>
           {t('ui.walkthrough.next', 'Next →')}
         </Button>
-      </Row></>}
+      </Row>;
+
+  return <View testID="walkthrough" style={[{gap: 16, minWidth: 0}, dockNavigation && {height:viewportHeight}]}>
+    <Row>
+      <Title small>{t('ui.portal.walkthrough', 'Walkthrough')}</Title>
+      <View style={{flex: 1}}/>
+      <Button compact secondary testID="walkthrough-exit" onPress={onExit}>{t('ui.walkthrough.exit', 'Exit walkthrough')}</Button>
+    </Row>
+    {error ? <Notice error>{error}</Notice> : null}
+    {dockNavigation
+      ? <ScrollView testID="walkthrough-body-scroll" nestedScrollEnabled
+          style={{flex: 1,minHeight: 0}} contentContainerStyle={{gap: 16}}>
+          {board}
+          {caption}
+        </ScrollView>
+      : board}
+    <Card testID="walkthrough-navigation">
+      {!dockNavigation && caption}
+      {navigationControls}
     </Card>
   </View>;
 }

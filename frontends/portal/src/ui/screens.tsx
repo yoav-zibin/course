@@ -191,7 +191,7 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
 
 type PlayMode = 'computer' | 'online' | 'pass' | 'random';
 
-export function GameDetail() {
+export function GameDetail({viewportHeight}: {viewportHeight:number}) {
   const {p,run,openAccount,showSelectedMatch,callGame,navigate} = useApp(),t=useText();
   const {width}=useWindowDimensions();
   // Catalog cards already include the available player counts. A player can
@@ -338,7 +338,7 @@ export function GameDetail() {
       </Card>;
     }
     const {Walkthrough}=require('./Walkthrough') as typeof import('./Walkthrough');
-    return <Walkthrough key={`${game.id}:${game.version}`} game={game} data={walkthrough} onExit={()=>setWalkthroughOpen(false)}/>;
+    return <Walkthrough key={`${game.id}:${game.version}`} game={game} data={walkthrough} viewportHeight={viewportHeight} onExit={()=>setWalkthroughOpen(false)}/>;
   }
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>

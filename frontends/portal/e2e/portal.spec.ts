@@ -312,6 +312,7 @@ test('browser Back from a local match restores its game detail screen and play c
 });
 
 test('walkthrough remote autoplays silent moves and waits before the winning move',async({page,request})=>{
+  await page.setViewportSize({width:390,height:667});
   const created=await game(request,uniqueName('Walkthrough playback'));
   // Three silent replies separate the opening from the winning move.
   const moves=[4,0,2,6,3,7,5];
@@ -321,6 +322,13 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   await page.goto(`/portal#game=${created.id}`);
   await page.getByTestId('game-detail-walkthrough').click();
   const next=page.getByTestId('walkthrough-next'),caption=page.getByTestId('walkthrough-text');
+  const body=page.getByTestId('walkthrough-body-scroll'),footer=page.getByTestId('walkthrough-navigation');
+  await expect(next).toBeInViewport();
+  await expect(body).toBeVisible();
+  const bodyBounds=await body.boundingBox(),footerBounds=await footer.boundingBox();
+  expect(bodyBounds!.y+bodyBounds!.height).toBeLessThanOrEqual(footerBounds!.y);
+  expect(footerBounds!.y+footerBounds!.height).toBeGreaterThan(627);
+
   for(const text of captions.slice(0,3)){
     await next.click();await expect(caption).toHaveText(text!);
   }
@@ -336,6 +344,8 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   await page.getByTestId('walkthrough-back').click();
   await page.getByTestId('history-start').click();await expect(caption).toHaveText(captions[2]!);
   await next.click();await page.getByTestId('history-end').click();await expect(caption).toHaveText(captions[6]!);
+  await page.setViewportSize({width:900,height:600});
+  await expect(body).toHaveCount(0);
 });
 
 test('full localized instructions remain available between public turns, at game end and read-only replay',async({page,request})=>{
