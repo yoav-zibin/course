@@ -1264,6 +1264,7 @@ def _omit_request_bodies(scope: Scope) -> bool:
             or path == "/game-test" or path.startswith("/game-test/")
             or path == "/game-server-bugs" or path.startswith("/game-server-bugs/")
             or path == "/bug-reports" or path.startswith("/bug-reports/")
+            or path == "/admin/report-arrivals"
             or path == "/admin/bug-reports" or path.startswith("/admin/bug-reports/")
             or path == "/auth/app-sessions" or path.startswith("/auth/app-sessions/"))
 
@@ -1435,7 +1436,11 @@ class RequestLogMiddleware:
         finally:
             duration_ms = (time.perf_counter() - started) * 1000
             route = getattr(scope.get("route"), "path", None)
-            monitor.request_finished(request_id, status or 500, duration_ms, route=route)
+            # Report the full wall time in API_CALL. Intentional long-poll idle
+            # time is excluded from service latency alerts and percentiles.
+            wait_ms = scope.get("state", {}).get("long_poll_wait_ms", 0)
+            service_ms = max(0, duration_ms - wait_ms)
+            monitor.request_finished(request_id, status or 500, service_ms, route=route)
             self._log_api_call(
                 config,
                 request_id=request_id,
@@ -1457,7 +1462,7 @@ class RequestLogMiddleware:
                 memory_before=memory_before,
                 crashed=crashed,
             )
-            self._log_if_noteworthy(monitor, status, duration_ms, describe, crashed=crashed)
+            self._log_if_noteworthy(monitor, status, service_ms, describe, crashed=crashed)
             REQUEST_ID.reset(id_token)
             CLIENT.reset(client_token)
 

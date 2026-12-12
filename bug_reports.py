@@ -12,6 +12,7 @@ import datetime as dt
 import hashlib
 import json
 import re
+import time
 import uuid
 from collections import deque
 from dataclasses import replace
@@ -428,10 +429,12 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
                         dependencies=[Depends(master_dependency)])
 
     @private.get("/admin/report-arrivals")
-    def report_arrivals(cursor: str = Query(default="", max_length=100)):
+    def report_arrivals(request: Request, cursor: str = Query(default="", max_length=100)):
         with arrival_condition:
             if cursor == f"{instance}/{sequence}":
+                waiting = time.monotonic()
                 arrival_condition.wait(timeout=15)
+                request.state.long_poll_wait_ms = (time.monotonic() - waiting) * 1000
             prefix, _, number = cursor.partition("/")
             after = int(number) if prefix == instance and number.isascii() and number.isdigit() else -1
             return {"cursor": f"{instance}/{sequence}", "reconcile": not sequence - len(arrivals) <= after <= sequence,
