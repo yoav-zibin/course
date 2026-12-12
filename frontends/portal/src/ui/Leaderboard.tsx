@@ -14,10 +14,13 @@ export function Leaderboard() {
   const [showDetails, setShowDetails] = useState(false);
   const [error, setError] = useState('');
 
+  const needsSignIn = scope === 'friends' && !p.account;
+
   useEffect(() => {
     let current = true;
     setData(null);
     setError('');
+    if (needsSignIn) return;
     (async () => {
       try {
         const result: LeaderboardData = await p.actions.request('GET', `/leaderboard?scope=${scope}`);
@@ -29,7 +32,7 @@ export function Leaderboard() {
     return () => {
       current = false;
     };
-  }, [scope, p.baseUrl, p.account?.id]);
+  }, [scope, p.baseUrl, p.account?.id, needsSignIn]);
 
   const renderEntry = (entry: LeaderboardEntry, index: number) => {
     let picture = '';
@@ -71,7 +74,7 @@ export function Leaderboard() {
       <Copy>{copyText('Tokens earned are rewards credited for wins, daily challenges (including the streak challenge) and pass tiers. They do not affect rank.')}</Copy>
       <Copy>{copyText('Global shows up to 100 players. Friends filters that list to you, your friends, past opponents and players connected by an invitation. Reopen the board or switch tabs to see the latest totals.')}</Copy>
     </Card>}
-    {scope === 'friends' && !p.account
+    {needsSignIn
       ? <Card style={s.note}>
           <Copy muted>{copyText('Sign in to see the friends leaderboard.')}</Copy>
           <Button secondary onPress={openAccount}>{copyText('Log in')}</Button>
