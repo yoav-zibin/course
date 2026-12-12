@@ -6531,6 +6531,16 @@ class GamePlatform:
             if remaining != user.notifications:
                 self._store.put_user(replace(user, notifications=remaining))
 
+    @staticmethod
+    def _notification_group(item: UserNotification) -> tuple[str, str]:
+        if item.match_id:
+            return "match", item.match_id
+        if item.event not in ("audio", "video"):
+            room = parse_qs(urlsplit(item.url).fragment).get("chat", [""])[0]
+            if re.fullmatch(r"[0-9a-f]{64}", room):
+                return "chat", room
+        return "notification", item.id
+
     def list_notifications(self, *, caller: User, limit: int = 20,
                            cursor: str | None = None) -> dict[str, Any]:
         """Unread updates, newest per match, from the fresh authenticated account."""
@@ -6549,7 +6559,7 @@ class GamePlatform:
         seen: set[str] = set()
         unread = []
         for index, item in enumerate(entries):
-            group = item.match_id or item.id
+            group = self._notification_group(item)
             if item.read_at is not None or group in seen:
                 continue
             seen.add(group)
@@ -6575,11 +6585,9 @@ class GamePlatform:
                 fields = parse_qs(urlsplit(item.url).fragment)
                 if all(key in fields for key in ("chat", "sender", "message")):
                     acknowledge(self._store, caller_id, fields["chat"][0], fields["sender"][0], fields["message"][0], "read")
-            dismissed_ids = tuple(
-                entry.id for entry in entries[index:]
-                if entry.id == item.id or item.match_id is not None
-                and entry.match_id == item.match_id
-            )
+            group = self._notification_group(item)
+            dismissed_ids = tuple(entry.id for entry in entries[index:]
+                                  if self._notification_group(entry) == group)
             now = self._clock()
             updated = tuple(
                 replace(entry, read_at=now) if entry.id in dismissed_ids and entry.read_at is None
