@@ -84,5 +84,35 @@
     "id": "d6a745c7-bec1-4d0a-9ad5-901896d5ff91",
     "version": 3,
     "patch": "ludo-v3-readable-pass.patch"
+  },
+  {
+    "id": "2638335a-1a83-435b-89c1-0fd064ab75fb",
+    "version": 2,
+    "patch": "smugglers-v2-report.patch"
+  },
+  {
+    "id": "8661849e-934e-4325-ba7f-64f4e8a008e8",
+    "version": 2,
+    "patch": "sueca-v2-report.patch"
+  },
+  {
+    "id": "1327b91b-4d8d-4b16-9648-4b399fb60da8",
+    "version": 5,
+    "patch": "ghost-v5-report.patch"
+  },
+  {
+    "id": "2b153861-650a-4c26-af5c-36d5efcfe27d",
+    "version": 4,
+    "patch": "lingo-v4-report.patch"
+  },
+  {
+    "id": "df547d72-4116-4a25-b3ae-44e3b4e44a7d",
+    "version": 4,
+    "patch": "minigolf-v4-report.patch"
+  },
+  {
+    "id": "96189029-0cf8-401e-8320-50e08458cfe9",
+    "version": 10,
+    "patch": "mancala-v10-report.patch"
   }
 ]

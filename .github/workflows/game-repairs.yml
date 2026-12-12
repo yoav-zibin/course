@@ -11,7 +11,7 @@ on:
         default: '271828'
 
 concurrency:
-  group: workflow-game-repairs:${{ github.ref }}
+  group: workflow-game-repairs:${{ github.ref }}:${{ inputs.patch || 'default' }}
   cancel-in-progress: false
 
 permissions:
