@@ -53,6 +53,7 @@ case "${SCENARIO:-board}" in
   report-keyboard) actions=(ReportKeyboard) ;;
   *) echo "Expected board, landscape, or report-keyboard scenario" >&2; exit 2 ;;
 esac
+failed=0
 for action in "${actions[@]}"; do
   xcrun simctl terminate "$sim" "$bundle" 2>/dev/null || true
   cp "$fixture/$filename" "$store/$filename"
@@ -69,7 +70,10 @@ for action in "${actions[@]}"; do
   if [[ "$action" == ReportKeyboard ]]; then
     xcrun xcresulttool export attachments --path "$results/$action.xcresult" --output-path "$results/report-keyboard-attachments"
   fi
-  if (( test_status != 0 )); then exit "$test_status"; fi
+  if (( test_status != 0 )); then
+    failed=$test_status
+    continue
+  fi
   case "$action" in
     CommitChecker) verify_move "$results/legal-drop.json" ;;
     CommitLandscapeChecker) verify_move "$results/landscape-drop.json" ;;
@@ -79,6 +83,7 @@ for action in "${actions[@]}"; do
   esac
 done
 
-if [[ "${SCENARIO:-board}" == board ]]; then
+if [[ "${SCENARIO:-board}" == board && -s "$results/DragChecker.json" ]]; then
   python3 "$scripts/tracking.py" "$results/drag.mov" "$results/DragChecker.log" "$results/tracking.json"
 fi
+exit "$failed"

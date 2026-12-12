@@ -50,14 +50,15 @@ final class BoardTests: XCTestCase {
     // launch header has collapsed. Verify a real selection at the projected
     // coordinates, then wait for the unselected canvas to regain its bounds.
     private func readyOpening(fill: Bool = false) -> CGRect {
-        let cancel = element("Cancel selection")
+        let target = element(pose.target)
         let deadline = Date().addingTimeInterval(35)
         repeat {
             let frame = board.frame
-            coordinate(location(pose.source, in: frame, fill: fill)).tap()
-            if cancel.waitForExistence(timeout: 2) {
-                cancel.tap()
-                XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
+            let source = coordinate(location(pose.source, in: frame, fill: fill))
+            source.tap()
+            if target.waitForExistence(timeout: 2) {
+                source.tap()
+                XCTAssertTrue(target.waitForNonExistence(timeout: 5))
                 let restored = NSPredicate { _,_ in
                     let current = self.board.frame
                     return abs(current.height-frame.height)<1 && abs(current.minY-frame.minY)<1
@@ -79,16 +80,16 @@ final class BoardTests: XCTestCase {
     }
 
     func testSelectChecker() {
-        let cancel = element("Cancel selection")
+        let target = element(pose.target)
         _ = readyOpening()
         sample {
             let source = coordinate(location(pose.source, in: board.frame))
             startMeasuring()
             source.tap()
-            XCTAssertTrue(cancel.waitForExistence(timeout: 5))
+            XCTAssertTrue(target.waitForExistence(timeout: 5))
             stopMeasuring()
-            cancel.tap()
-            XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
+            source.tap()
+            XCTAssertTrue(target.waitForNonExistence(timeout: 5))
         }
     }
 
@@ -103,8 +104,8 @@ final class BoardTests: XCTestCase {
             startMeasuring()
             from.press(forDuration: 0.05, thenDragTo: to, withVelocity: 95, thenHoldForDuration: 0)
             stopMeasuring()
-            let cancel = element("Cancel selection")
-            if cancel.exists { cancel.tap() }
+            let target = element(pose.target)
+            if target.exists { from.tap() }
         }
     }
 
@@ -139,7 +140,7 @@ final class BoardTests: XCTestCase {
     func testTapLandscapeChecker() {
         let frame = landscapeOpening()
         coordinate(location(pose.source, in: frame, fill: true)).tap()
-        XCTAssertTrue(element("Cancel selection").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(pose.target).waitForExistence(timeout: 5))
         coordinate(location(pose.destination, in: board.frame, fill: true)).tap()
         waitForCommittedChecker()
     }
