@@ -17,6 +17,16 @@ test('the report composer and send button stay visible below the preview on a sh
   await expect(send).toBeInViewport({ratio:1});
   await input.fill('The report controls are visible on a short screen.');
   await expect(send).toBeEnabled();
+  await page.evaluate(()=>{
+    const cover=document.createElement('div');
+    cover.setAttribute('popover','manual');
+    cover.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none';
+    document.querySelector('dialog[open]')!.append(cover);
+    cover.showPopover();
+  });
+  await dialog.getByTestId('bug-report-button').click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('The report controls are visible on a short screen.');
 });
 
 test.describe('HTTP error reporting with an active service worker',()=>{
