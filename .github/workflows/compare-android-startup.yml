@@ -43,12 +43,13 @@ jobs:
             adb shell wm size 480x854
             adb shell wm density 180
             sleep 2
-            adb shell input swipe 240 750 240 250 440
+            adb shell input swipe 240 608 240 170 250
             sleep 2
             adb exec-out screencap -p > evidence/app-drawer.png
             adb shell uiautomator dump /sdcard/drawer.xml
             adb pull /sdcard/drawer.xml evidence/app-drawer.xml
-            python3 -c 'import re, subprocess, xml.etree.ElementTree as E; nodes = [n for n in E.parse("evidence/app-drawer.xml").iter("node") if "BuildPlay" in (n.get("text"), n.get("content-desc"))]; assert nodes, "BuildPlay icon not located"; x, y, r, b = map(int, re.findall(r"\d+", nodes[0].get("bounds"))); subprocess.run(["adb", "shell", "input", "tap", str((x+r)//2), str((y+b)//2)], check=True)'
+            if ! grep -qi buildplay evidence/app-drawer.xml; then adb shell input swipe 240 797 240 140 310; sleep 2; adb exec-out screencap -p > evidence/app-drawer.png; adb shell uiautomator dump /sdcard/drawer.xml; adb pull /sdcard/drawer.xml evidence/app-drawer.xml; fi
+            python3 -c 'import re, subprocess, xml.etree.ElementTree as E; nodes = [n for n in E.parse("evidence/app-drawer.xml").iter("node") if any("buildplay" in (n.get(a) or "").lower() for a in ("text", "content-desc"))]; assert nodes, "BuildPlay icon not located"; x, y, r, b = map(int, re.findall(r"\d+", nodes[0].get("bounds"))); subprocess.run(["adb", "shell", "input", "tap", str((x+r)//2), str((y+b)//2)], check=True)'
             sleep 5
             adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | tee evidence/foreground.txt
             adb exec-out screencap -p > evidence/after-tap.png
