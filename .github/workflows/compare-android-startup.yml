@@ -1,58 +1,61 @@
-name: Compare Android cold starts
+name: Android launcher capture
 on:
   workflow_dispatch:
     inputs:
       reference_run:
-        description: Earlier Portal apps run with an Android APK
+        description: Portal apps run supplying the APK
         required: true
         type: string
       candidate_run:
-        description: Portal apps run to compare on the same emulator
-        required: true
+        description: Optional compatibility input
+        required: false
         type: string
 permissions:
   actions: read
   contents: read
 jobs:
-  compare:
+  capture:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: BuildPlay-android-apk
           run-id: ${{ inputs.reference_run }}
           github-token: ${{ github.token }}
-          path: reference
-      - uses: actions/download-artifact@v4
-        with:
-          name: BuildPlay-android-apk
-          run-id: ${{ inputs.candidate_run }}
-          github-token: ${{ github.token }}
-          path: candidate
-      - name: Identify the host and the exact APKs
-        run: |
+          path: release
+      - run: |
           sudo chmod a+rw /dev/kvm
-          lscpu
-          sha256sum {reference,candidate}/BuildPlay.apk
-      # Match the standalone release check. Reverse the order for the second
-      # pass to expose post-boot effects. Neither APK is rebuilt or published.
+          mkdir evidence
+          sha256sum release/BuildPlay.apk | tee evidence/apk.sha256
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 30
           target: google_apis
           arch: x86_64
-          profile: pixel_6
-          avd-name: first-draw
-          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
-          script: bash scripts/compare-android-startup.sh
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb shell getprop ro.build.version.release > evidence/android-version.txt
+            adb install --no-streaming release/BuildPlay.apk
+            adb shell input keyevent 82
+            adb shell input keyevent HOME
+            adb shell wm size 480x854
+            adb shell wm density 180
+            sleep 2
+            adb shell input swipe 240 750 240 250 440
+            sleep 2
+            adb exec-out screencap -p > evidence/app-drawer.png
+            adb shell uiautomator dump /sdcard/drawer.xml
+            adb pull /sdcard/drawer.xml evidence/app-drawer.xml
+            python3 -c 'import re, subprocess, xml.etree.ElementTree as E; nodes = [n for n in E.parse("evidence/app-drawer.xml").iter("node") if "BuildPlay" in (n.get("text"), n.get("content-desc"))]; assert nodes, "BuildPlay icon not located"; x, y, r, b = map(int, re.findall(r"\d+", nodes[0].get("bounds"))); subprocess.run(["adb", "shell", "input", "tap", str((x+r)//2), str((y+b)//2)], check=True)'
+            sleep 5
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | tee evidence/foreground.txt
+            adb exec-out screencap -p > evidence/after-tap.png
+            grep -q 'fun.buildplay' evidence/foreground.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cold-start-samples
-          path: samples/*.json
-          retention-days: 14
+          name: android-launcher-captures
+          path: evidence/
+          retention-days: 30
