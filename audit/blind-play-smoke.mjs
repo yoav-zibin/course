@@ -7,15 +7,17 @@ import path from 'node:path';
 import {createInterface} from 'node:readline';
 import {setTimeout as delay} from 'node:timers/promises';
 
-const [catalog, output] = process.argv.slice(2);
+const [catalog, output, scope = 'standard'] = process.argv.slice(2);
 
-async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog} = {}) {
-  const name = rosterCatalog ? 'mobile-scroll-roster' : scrollOnly ? 'mobile-scroll' : mode;
+async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog, fixedSeats} = {}) {
+  const name = fixedSeats ? `fixed-seats-${fixedSeats}` : rosterCatalog ? 'mobile-scroll-roster' : scrollOnly ? 'mobile-scroll' : mode;
+  const players = fixedSeats ?? (rosterCatalog ? 4 : 2);
+  const seats = Array.from({length: players}, (_, index) => index + 1);
   const settings = path.join(output, `${name}.json`);
   const evidence = path.join(output, name);
   await writeFile(settings, JSON.stringify({
-    catalog: path.resolve(rosterCatalog ?? catalog), mode, players: rosterCatalog ? 4 : 2, width: mobile ? 390 : 1200,
-    height: scrollOnly ? 667 : mobile ? 844 : 960, mobile, allowed_seats: mode === 'multiplayer' && !rosterCatalog ? [1, 2] : [1],
+    catalog: path.resolve(rosterCatalog ?? catalog), mode, players, width: mobile ? 390 : 1200,
+    height: scrollOnly ? 667 : mobile ? 844 : 960, mobile, allowed_seats: mode === 'multiplayer' && (!rosterCatalog || fixedSeats) ? seats : [1],
   }));
   const child = spawn(process.execPath, ['audit/blind-play-host.mjs', settings, evidence],
     {stdio: ['pipe', 'pipe', 'inherit']});
@@ -26,7 +28,7 @@ async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog} = {}) 
   let activeCommand;
   const eventsFrom = async () => (await readFile(path.join(evidence, 'events.jsonl'), 'utf8'))
     .trim().split('\n').map(JSON.parse);
-  const terminal = events => events.find(event => event.kind === 'match_finished' && event.mode === mode && event.seats === 2);
+  const terminal = events => events.find(event => event.kind === 'match_finished' && event.mode === mode && event.seats === players);
   function act(command) {
     // One operation at a time is part of the broker protocol.
     activeCommand = JSON.stringify(command);
@@ -67,8 +69,56 @@ async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog} = {}) 
   }
   try {
     assert.equal((await act({action: 'evaluate', source: 'window.location'})).ok, false);
-    assert.equal((await act({action: 'switch_seat', seat: 10})).ok, false);
+    assert.equal((await act({action: 'switch_seat', seat: players + 1})).ok, false);
     assert.equal((await act({action: 'tap', x: -2, y: 30})).ok, false);
+    if (fixedSeats) {
+      stage = `open ${fixedSeats} independent Portal seats through the same invite`;
+      await tap(await waitControl(/^Invite your friends to play$/, true));
+      await tap(await waitControl(/^Create invite$/));
+      for (const next of seats.slice(1)) {
+        for (let attempt = 0; seat !== next && attempt < 20; attempt++) {
+          if (!await switchTo(next)) await delay(250);
+        }
+        assert.equal(seat, next);
+        await tap(await waitControl(/^Join match$/, true));
+      }
+      stage = 'accept a move from each seat in the lobby';
+      for (let attempt = 0; attempt < players * 18; attempt++) {
+        const events = await eventsFrom();
+        if (terminal(events)) break;
+        const view = await observe();
+        const cell = view.controls.find(control => !control.disabled && /^Cell 1$/.test(control.label));
+        if (cell) {
+          await tap(cell);
+        } else {
+          const waiting = view.text.match(/Waiting for Player (\d+)\b/);
+          const next = waiting ? Number(waiting[1]) : seat % players + 1;
+          if (next !== seat) assert.equal(await switchTo(next), true);
+        }
+        await delay(200);
+      }
+      const end = terminal(await eventsFrom());
+      assert.equal(end?.moves, players, 'All fixed seats must have accepted one move and reached a terminal result');
+      stage = 'retain a terminal board from each fixed seat';
+      for (const next of seats) {
+        assert.equal(await switchTo(next), true);
+        for (let attempt = 0; attempt < 20; attempt++) {
+          await observe();
+          if ((await eventsFrom()).some(event => event.kind === 'finished_board' && event.seat === next && event.match === end.match)) break;
+          await delay(250);
+        }
+      }
+      child.stdin.end();
+      assert.equal(await ended, 0);
+      const events = await eventsFrom();
+      const moves = events.filter(event => ['match_update', 'match_finished'].includes(event.kind)
+        && event.match === end.match && event.operation === 'move');
+      assert.deepEqual(moves.map(event => event.seat).sort((a, b) => a - b), seats);
+      const frames = events.filter(event => event.kind === 'finished_board' && event.match === end.match);
+      assert.deepEqual(frames.map(event => event.seat).sort((a, b) => a - b), seats);
+      assert.equal(new Set(frames.map(event => event.image)).size, players);
+      return;
+    }
     if (rosterCatalog) {
       stage = 'select the below-fold four-player roster immediately after a touch scroll';
       await tap(await waitControl(/^How to play$/));
@@ -177,17 +227,47 @@ async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog} = {}) 
 }
 
 const [boardFixture] = JSON.parse(await readFile(catalog, 'utf8'));
-const rosterCatalog = path.join(output, 'roster-catalog.json');
-const gameRules = Array.from({length: 13}, () =>
-  'Take your turn by choosing an open square. You can review the board and rules whenever you need them.',
-).join('\n\n');
-await writeFile(rosterCatalog, JSON.stringify([{
-  ...boardFixture, id: 'blind-smoke-roster', name: 'Roster selection fixture',
-  allowed_player_counts: [2, 3, 4], game_logic_rules: gameRules,
-}]));
+if (scope === 'expanded') {
+  // Reuse the smoke board for a test-only clockwise turn fixture. Each seat
+  // makes one visible move. The disposable package never enters the catalog.
+  const gameSchemas = structuredClone(boardFixture.game_schemas);
+  for (const key of ['state', 'view']) gameSchemas[key].properties.turn = {type: 'integer', minimum: 0, maximum: 9};
+  const server = `
+const game = {
+  newMatch(ctx) {
+    return {state: {board: Array(9).fill(-1), turn: 0, scores: [0, 0], selected: [], matched: [],
+      roll: 0, total: 0, winner: -1, turns: 0, over: false}, turn: [ctx.players[0].id]};
+  },
+  applyMove(state, id, move, ctx) {
+    if (state.over || id !== ctx.players[state.turn].id || move.cell !== 0) throw new InvalidMove("Illegal move");
+    const next = state.turn + 1;
+    if (next === ctx.players.length) return {state: {...state, over: true}, turn: null, outcome: {kind: "draw"}, payouts: {}};
+    return {state: {...state, turn: next}, turn: [ctx.players[next].id]};
+  }
+};`;
+  for (const fixedSeats of [5, 10]) {
+    const rosterCatalog = path.join(output, `fixed-catalog-${fixedSeats}.json`);
+    await writeFile(rosterCatalog, JSON.stringify([{
+      ...boardFixture, name: 'Fixed-seat lobby fixture',
+      game_logic_rules: 'Each player taps the first cell once.', allowed_player_counts: [fixedSeats],
+      supported_match_kinds: ['multiplayer'], server_code: server, game_schemas: gameSchemas, walkthrough: null,
+    }]));
+    await scenario('multiplayer', true, {fixedSeats, rosterCatalog});
+  }
+} else {
+  assert.equal(scope, 'standard');
+  const rosterCatalog = path.join(output, 'roster-catalog.json');
+  const gameRules = Array.from({length: 13}, () =>
+    'Take your turn by choosing an open square. You can review the board and rules whenever you need them.',
+  ).join('\n\n');
+  await writeFile(rosterCatalog, JSON.stringify([{
+    ...boardFixture, id: 'blind-smoke-roster', name: 'Roster selection fixture',
+    allowed_player_counts: [2, 3, 4], game_logic_rules: gameRules,
+  }]));
 
-await scenario('multiplayer', true, {rosterCatalog});
-await scenario('pass_and_play', true, {scrollOnly: true});
-await scenario('pass_and_play', true);
-await scenario('computer', false);
-await scenario('multiplayer', false);
+  await scenario('multiplayer', true, {rosterCatalog});
+  await scenario('pass_and_play', true, {scrollOnly: true});
+  await scenario('pass_and_play', true);
+  await scenario('computer', false);
+  await scenario('multiplayer', false);
+}

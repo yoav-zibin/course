@@ -1,6 +1,12 @@
 name: Blind Portal playtest smoke
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Smoke scenarios
+        type: choice
+        default: standard
+        options: [standard, expanded]
 
 permissions:
   contents: read
@@ -51,7 +57,8 @@ jobs:
           PY
       - env:
           BLIND_PLAY_CI_DIAGNOSTICS: '1'
-        run: node audit/blind-play-smoke.mjs "$RUNNER_TEMP/blind-portal/catalog.json" "$RUNNER_TEMP/blind-portal"
+          BLIND_PLAY_SCOPE: ${{ inputs.scope }}
+        run: node audit/blind-play-smoke.mjs "$RUNNER_TEMP/blind-portal/catalog.json" "$RUNNER_TEMP/blind-portal" "$BLIND_PLAY_SCOPE"
       - uses: actions/upload-artifact@v4
         if: '!cancelled()'
         with:

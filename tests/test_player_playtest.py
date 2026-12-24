@@ -5,6 +5,7 @@ import json
 import pytest
 
 from game_platform import player_playtest
+from game_platform.player_playtest_seats import SeatBrowserBroker
 
 
 def observation():
@@ -101,3 +102,47 @@ def test_seat_switch_requires_explicit_multiplayer_assignment():
     assert controls.call("switch_seat", {"seat": 2}) == {"ok": True}
     assert commands[-1] == {"action": "switch_seat", "seat": 2}
     assert "error" in controls.call("tap", {"x": 1, "y": 1})
+
+
+@pytest.mark.parametrize("players", [5, 10])
+def test_expanded_broker_keeps_each_player_and_receipt_bound_to_one_seat(players):
+    seat = 1
+    ordinal = 0
+
+    def host(command):
+        nonlocal seat, ordinal
+        if command["action"] == "switch_seat":
+            seat = command["seat"]
+            return {"ok": True}
+        if command["action"] == "observe":
+            ordinal += 1
+            return {"ok": True, "private": "host internals", "view": {
+                "seat": seat, "seats": players, "ordinal": ordinal,
+                "width": 390, "height": 844, "text": f"Visible seat {seat}",
+                "screenshot": {}, "controls": ["hidden input metadata"],
+            }}
+        assert command["action"] == "tap"
+        return {"ok": True, "private": "host internals"}
+
+    broker = SeatBrowserBroker(host, players)
+    seats = range(1, players + 1)
+    reviewers = {n: broker.bind(n, f"run-{n}") for n in seats}
+    assert all(broker.ready(n) for n in seats)
+    expected = {}
+    for order in [list(reversed(seats)), list(seats)]:
+        for n in order:
+            browser, _ = reviewers[n]
+            assert browser({"action": "switch_seat", "seat": n % players + 1}) == {"ok": False}
+            assert browser({"action": "tap", "x": 25, "y": 25}) == {"ok": True}
+            assert browser({"action": "observe"}) == {"ok": True, "view": {
+                "seat": n, "seats": players, "width": 390, "height": 844,
+                "text": f"Visible seat {n}", "screenshot": {},
+            }}
+            expected.setdefault(n, []).append(ordinal)
+    assert not broker.ready(players + 1)
+    for n, (_, receipt) in reviewers.items():
+        assert receipt() == {"seat": n, "run_id": f"run-{n}", "ordinals": expected[n]}
+    with pytest.raises(ValueError, match="already bound"):
+        broker.bind(players, "different-run")
+    with pytest.raises(ValueError, match="requires an online roster"):
+        SeatBrowserBroker(host, 11)
