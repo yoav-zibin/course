@@ -46,3 +46,51 @@ def test_unknown_or_malformed_setup_does_not_increase_task_allowance(setup):
 ])
 def test_unverified_catalog_roster_does_not_increase_task_allowance(catalog):
     assert VM.browser_task_limit(roster(10), catalog) == 192
+
+
+def wide_policy():
+    return {
+        "FragmentPath": str(VM.SYSTEM_UNIT_ROOT / VM.WIDE_SLICE),
+        "DropInPaths": "",
+        "TasksMax": "352",
+        "MemoryMax": "1610612736",
+        "MemorySwapMax": "0",
+        "CPUQuotaPerSecUSec": "500ms",
+        "CPUWeight": "10",
+        "IOWeight": "10",
+    }
+
+
+def test_wide_browser_requires_managed_slice_and_effective_parent(monkeypatch, tmp_path):
+    parent = tmp_path / "buildplay.slice"
+    parent.mkdir()
+    hard_limit = parent / "pids.max"
+    hard_limit.write_text("max\n")
+    monkeypatch.setattr(VM, "CGROUP_ROOT", tmp_path)
+    wide = wide_policy()
+    ancestor = {"TasksMax": "infinity"}
+    monkeypatch.setattr(VM, "slice_properties", lambda name, _: wide if name == VM.WIDE_SLICE else ancestor)
+    VM.require_wide_slice(320)
+    hard_limit.write_text("224\n")
+    with pytest.raises(ValueError, match="managed wide audit slice"):
+        VM.require_wide_slice(320)
+    hard_limit.write_text("max\n")
+    ancestor["TasksMax"] = "224"
+    with pytest.raises(ValueError, match="managed wide audit slice"):
+        VM.require_wide_slice(320)
+    ancestor["TasksMax"] = "infinity"
+    wide["FragmentPath"] = ""
+    with pytest.raises(ValueError, match="managed wide audit slice"):
+        VM.require_wide_slice(320)
+
+
+def test_repository_slice_matches_wide_bounds():
+    from configparser import ConfigParser
+    policy = ConfigParser(interpolation=None)
+    policy.read(SCRIPT.parents[1] / "deploy" / VM.WIDE_SLICE)
+    assert policy["Slice"] == {
+        "cpuquota": "50%", "cpuweight": "10", "ioweight": "10",
+        "memorymax": "1536M", "memoryswapmax": "0", "tasksmax": "352",
+    }
+    assert VM.WIDE_SLICE == "buildplay-wideaudits.slice"
+    assert VM.WIDE_UNIT == "buildplay-blind-play-wide"

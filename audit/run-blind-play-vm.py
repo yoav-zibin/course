@@ -16,6 +16,12 @@ WEB = Path("/opt/game-platform/game_platform/static/app")
 PYTHON = Path("/opt/game-platform/.venv")
 CATALOG_LIMIT = 2_000_000
 DEFAULT_TASK_LIMIT = 192
+AUDIT_SLICE = "buildplay-audits.slice"
+WIDE_SLICE = "buildplay-wideaudits.slice"
+WIDE_UNIT = "buildplay-blind-play-wide"
+WIDE_PARENT_TASK_LIMIT = 352
+SYSTEM_UNIT_ROOT = Path("/etc/systemd/system")
+CGROUP_ROOT = Path("/sys/fs/cgroup")
 RUNTIME_FILES = (
     "deploy/retain_portal_entry_scripts.py",
     "schemas/declarative-ui.schema.json",
@@ -59,6 +65,41 @@ def browser_task_limit(setup, catalog):
     return DEFAULT_TASK_LIMIT + 32 * (players - 6)
 
 
+def slice_properties(name, keys):
+    result = subprocess.check_output(
+        ["/usr/bin/systemctl", "show", name, *(f"--property={key}" for key in keys)],
+        text=True,
+    )
+    return dict(line.split("=", 1) for line in result.splitlines() if "=" in line)
+
+
+def require_wide_slice(task_limit):
+    policy = {
+        "FragmentPath": str(SYSTEM_UNIT_ROOT / WIDE_SLICE),
+        "DropInPaths": "",
+        "TasksMax": str(WIDE_PARENT_TASK_LIMIT),
+        "MemoryMax": str(1536 * 1024**2),
+        "MemorySwapMax": "0",
+        "CPUQuotaPerSecUSec": "500ms",
+        "CPUWeight": "10",
+        "IOWeight": "10",
+    }
+    try:
+        settings = slice_properties(WIDE_SLICE, policy)
+        parent = slice_properties("buildplay.slice", ("TasksMax",))
+        if settings != policy or (parent["TasksMax"] != "infinity" and int(parent["TasksMax"]) < task_limit):
+            raise ValueError
+        # If these cgroups are already materialized, check kernel ceilings as well.
+        for cgroup in (CGROUP_ROOT / "buildplay.slice", CGROUP_ROOT / "buildplay.slice" / WIDE_SLICE):
+            limit_file = cgroup / "pids.max"
+            if limit_file.is_file():
+                ceiling = limit_file.read_text().strip()
+                if ceiling != "max" and int(ceiling) < task_limit:
+                    raise ValueError
+    except (OSError, subprocess.CalledProcessError, KeyError, ValueError) as exc:
+        raise ValueError("The managed wide audit slice is unavailable or its resource policy differs.") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("setup", type=Path)
@@ -77,6 +118,20 @@ def main():
     except (UnicodeDecodeError, ValueError):
         parser.error("The catalog is not valid JSON")
     task_limit = browser_task_limit(setup, catalog_data)
+    audit_slice = AUDIT_SLICE
+    if task_limit > DEFAULT_TASK_LIMIT:
+        try:
+            require_wide_slice(task_limit)
+        except ValueError as exc:
+            parser.error(str(exc))
+        active_hosts = subprocess.check_output(
+            ["/usr/bin/systemctl", "list-units", "buildplay-blind-play-*.service",
+             "--state=active,activating,deactivating", "--plain", "--no-legend", "--no-pager"],
+            text=True,
+        )
+        if active_hosts.strip():
+            parser.error("An existing blind browser host must exit before the wide browser launches")
+        audit_slice = WIDE_SLICE
     evidence = args.evidence.absolute()
     if evidence.exists() or not evidence.parent.is_dir() or os.getuid() == 0:
         parser.error("Run as the operator with a new evidence directory and an existing parent")
@@ -95,7 +150,7 @@ def main():
         settings = {**setup, "catalog": "catalog.json"}
         (incoming / "setup.json").write_text(json.dumps(settings), encoding="utf-8")
         (incoming / "catalog.json").write_bytes(catalog_bytes)
-        unit = "buildplay-blind-play-" + secrets.token_hex(12)
+        unit = WIDE_UNIT if audit_slice == WIDE_SLICE else "buildplay-blind-play-" + secrets.token_hex(12)
         # Only the isolated checkout, public renderer assets, synthetic
         # catalog and a fresh output directory are mounted for the host.
         mounts = [
@@ -111,7 +166,7 @@ def main():
         operator = pwd.getpwuid(os.getuid()).pw_name
         command = [
             "/usr/bin/sudo", "-n", "/usr/bin/systemd-run", "--quiet", "--wait", "--pipe", "--collect",
-            f"--unit={unit}", "--slice=buildplay-audits.slice",
+            f"--unit={unit}", f"--slice={audit_slice}",
             f"--uid={operator}", "--working-directory=/run/blind/repo",
             "--property=Type=exec", "--property=PrivateNetwork=yes", "--property=PrivateIPC=yes",
             "--property=PrivateDevices=yes", "--property=ProtectSystem=strict", "--property=ProtectHome=yes",
