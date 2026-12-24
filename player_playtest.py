@@ -19,7 +19,8 @@ KEYS = ("Enter", "Escape", "Tab", "Shift+Tab", "Space",
 MAX_REPLY_BYTES = 2_000_000
 MAX_IMAGE_BYTES = 1_200_000
 MAX_VISIBLE_TEXT = 12_000
-MAX_ACTIONS = 800
+DEFAULT_ACTION_LIMIT = 800
+MAX_ACTIONS = 1600
 
 
 class PlaytestError(RuntimeError):
@@ -149,7 +150,11 @@ class BrowserObservation:
 
 
 class PlayerControls:
-    def __init__(self, browser, mode, *, allow_seat_switch=False):
+    def __init__(self, browser, mode, *, allow_seat_switch=False, action_limit=DEFAULT_ACTION_LIMIT):
+        if type(action_limit) is not int or not DEFAULT_ACTION_LIMIT <= action_limit <= MAX_ACTIONS:
+            raise ValueError("Choose a player review action limit between 800 and 1600.")
+        self.action_limit = action_limit
+        self.action_limit_reached = False
         self.browser = browser
         self.mode = mode
         self.actions = self.observations = 0
@@ -164,7 +169,8 @@ class PlayerControls:
     def call(self, name, args):
         if name not in self.names or not ACTION_VALIDATORS[name].is_valid(args):
             return {"error": "Choose one of the listed Portal actions and its supported arguments."}
-        if self.actions >= MAX_ACTIONS:
+        if self.actions >= self.action_limit:
+            self.action_limit_reached = True
             return {"error": "The action limit was reached. Record any gaps in the review."}
         if name != "observe" and self.view is None:
             return {"error": "Observe the current Portal view before interacting."}
@@ -196,7 +202,7 @@ class PlayerReview:
 
 
 def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_switch=False,
-                review_seconds=PLAYER_REVIEW_SECONDS):
+                review_seconds=PLAYER_REVIEW_SECONDS, action_limit=DEFAULT_ACTION_LIMIT, record_action_usage=None):
     """Assess one lane. The host independently verifies completed real play."""
     if mode not in MODES or type(players) is not int or not 1 <= players <= 10:
         raise ValueError("Choose a supported playtest mode and roster.")
@@ -204,12 +210,20 @@ def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_
         raise ValueError("The operator must configure the blind player instructions.")
     if type(review_seconds) is not int or not PLAYER_REVIEW_SECONDS <= review_seconds <= MAX_PLAYER_REVIEW_SECONDS:
         raise ValueError("Choose a player review budget between 900 and 1800 seconds.")
-    controls = PlayerControls(browser, mode, allow_seat_switch=allow_seat_switch)
-    text = run_codex(
-        codex_user, instructions, json.dumps({"mode": mode, "players": players}),
-        schema=REPORT, tools=controls.tools(), call_tool=controls.call,
-        web_search=False, security_review=True, player_review_seconds=review_seconds,
-    )
+    controls = PlayerControls(browser, mode, allow_seat_switch=allow_seat_switch, action_limit=action_limit)
+    try:
+        text = run_codex(
+            codex_user, instructions, json.dumps({"mode": mode, "players": players}),
+            schema=REPORT, tools=controls.tools(), call_tool=controls.call,
+            web_search=False, security_review=True, player_review_seconds=review_seconds,
+        )
+    finally:
+        if record_action_usage is not None:
+            record_action_usage({
+                "review_action_limit": controls.action_limit,
+                "actions_dispatched": controls.actions,
+                "action_limit_reached": controls.action_limit_reached,
+            })
     try:
         assessment = json.loads(text)
     except (TypeError, ValueError) as exc:
