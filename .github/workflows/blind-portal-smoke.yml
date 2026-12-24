@@ -59,6 +59,11 @@ jobs:
           BLIND_PLAY_CI_DIAGNOSTICS: '1'
           BLIND_PLAY_SCOPE: ${{ inputs.scope }}
         run: node audit/blind-play-smoke.mjs "$RUNNER_TEMP/blind-portal/catalog.json" "$RUNNER_TEMP/blind-portal" "$BLIND_PLAY_SCOPE"
+      - name: Verify isolated seat bindings and receipts
+        if: inputs.scope == 'expanded'
+        run: |
+          pip install -r requirements-dev.txt
+          PYTHONPATH=.. python -m pytest -q tests/test_player_playtest.py
       - uses: actions/upload-artifact@v4
         if: '!cancelled()'
         with:
