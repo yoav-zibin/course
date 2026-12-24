@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import secrets
 import shutil
 import subprocess
@@ -13,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEPOT = Path("/opt/buildplay-game-audit")
 WEB = Path("/opt/game-platform/game_platform/static/app")
 PYTHON = Path("/opt/game-platform/.venv")
+CATALOG_LIMIT = 2_000_000
+DEFAULT_TASK_LIMIT = 192
 RUNTIME_FILES = (
     "deploy/retain_portal_entry_scripts.py",
     "schemas/declarative-ui.schema.json",
@@ -25,6 +28,37 @@ RUNTIME_FILES = (
 )
 
 
+def browser_task_limit(setup, catalog):
+    """Reserve extra Chromium threads only for a complete larger online roster."""
+    if not isinstance(setup, dict) or setup.get("mode") != "multiplayer":
+        return DEFAULT_TASK_LIMIT
+    players = setup.get("players")
+    if type(players) is not int or not 7 <= players <= 10:
+        return DEFAULT_TASK_LIMIT
+    width, height, mobile = setup.get("width", 390), setup.get("height", 844), setup.get("mobile", True)
+    if (type(width) is not int or not 300 <= width <= 1920 or type(height) is not int
+            or not 300 <= height <= 1200 or type(mobile) is not bool):
+        return DEFAULT_TASK_LIMIT
+    seats = setup.get("allowed_seats")
+    if (not isinstance(seats, list) or any(type(seat) is not int for seat in seats)
+            or seats != list(range(1, players + 1))):
+        return DEFAULT_TASK_LIMIT
+    if not isinstance(catalog, list) or len(catalog) != 1 or not isinstance(catalog[0], dict):
+        return DEFAULT_TASK_LIMIT
+    [game] = catalog
+    game_id, version = game.get("id"), game.get("version")
+    if (not isinstance(game_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}", game_id)
+            or type(version) is not int or not 1 <= version < 2**53):
+        return DEFAULT_TASK_LIMIT
+    counts = game.get("allowed_player_counts")
+    modes = game.get("supported_match_kinds")
+    if (game.get("renderer_type") != "declarative" or not isinstance(counts, list)
+            or any(type(count) is not int for count in counts) or players not in counts
+            or (modes is not None and (not isinstance(modes, list) or "multiplayer" not in modes))):
+        return DEFAULT_TASK_LIMIT
+    return DEFAULT_TASK_LIMIT + 32 * (players - 6)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("setup", type=Path)
@@ -34,6 +68,15 @@ def main():
     os.umask(0o077)
     setup = json.loads(args.setup.read_text(encoding="utf-8"))
     catalog = (args.setup.resolve().parent / setup["catalog"]).resolve(strict=True)
+    with catalog.open("rb") as source:
+        catalog_bytes = source.read(CATALOG_LIMIT + 1)
+    if len(catalog_bytes) > CATALOG_LIMIT:
+        parser.error("The catalog exceeds the browser host size limit")
+    try:
+        catalog_data = json.loads(catalog_bytes)
+    except (UnicodeDecodeError, ValueError):
+        parser.error("The catalog is not valid JSON")
+    task_limit = browser_task_limit(setup, catalog_data)
     evidence = args.evidence.absolute()
     if evidence.exists() or not evidence.parent.is_dir() or os.getuid() == 0:
         parser.error("Run as the operator with a new evidence directory and an existing parent")
@@ -51,7 +94,7 @@ def main():
         outgoing.mkdir()
         settings = {**setup, "catalog": "catalog.json"}
         (incoming / "setup.json").write_text(json.dumps(settings), encoding="utf-8")
-        shutil.copyfile(catalog, incoming / "catalog.json")
+        (incoming / "catalog.json").write_bytes(catalog_bytes)
         unit = "buildplay-blind-play-" + secrets.token_hex(12)
         # Only the isolated checkout, public renderer assets, synthetic
         # catalog and a fresh output directory are mounted for the host.
@@ -78,7 +121,7 @@ def main():
             "--property=InaccessiblePaths=-/run/credentials -/run/user -/run/systemd/private "
             "-/run/dbus/system_bus_socket -/run/docker.sock /etc/game-platform",
             "--property=RuntimeMaxSec=10800", "--property=MemoryMax=1536M", "--property=MemorySwapMax=0",
-            "--property=TasksMax=192", "--property=Nice=15", "--property=IOSchedulingClass=idle",
+            f"--property=TasksMax={task_limit}", "--property=Nice=15", "--property=IOSchedulingClass=idle",
             f"--property=BindPaths={outgoing}:/run/blind/output",
             "--property=BindReadOnlyPaths=" + " ".join(f"{source}:{target}" for source, target in mounts),
             "--setenv=HOME=/tmp", "--setenv=E2E_PYTHON=/run/blind/venv/bin/python",
