@@ -10,7 +10,7 @@ import time
 
 from jsonschema import Draft202012Validator
 
-from .game_builder_codex import ToolImage, run_codex
+from .game_builder_codex import MAX_PLAYER_REVIEW_SECONDS, PLAYER_REVIEW_SECONDS, ToolImage, run_codex
 
 MODES = ("computer", "pass_and_play", "multiplayer")
 KEYS = ("Enter", "Escape", "Tab", "Shift+Tab", "Space",
@@ -200,17 +200,19 @@ class PlayerReview:
 
 
 def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_switch=False,
-                wait_for_turn=False):
+                review_seconds=PLAYER_REVIEW_SECONDS, wait_for_turn=False):
     """Assess one lane. The host independently verifies completed real play."""
     if mode not in MODES or type(players) is not int or not 1 <= players <= 10:
         raise ValueError("Choose a supported playtest mode and roster.")
     if not isinstance(instructions, str) or not instructions.strip():
         raise ValueError("The operator must configure the blind player instructions.")
+    if type(review_seconds) is not int or not PLAYER_REVIEW_SECONDS <= review_seconds <= MAX_PLAYER_REVIEW_SECONDS:
+        raise ValueError("Choose a player review budget between 900 and 1800 seconds.")
     controls = PlayerControls(browser, mode, allow_seat_switch=allow_seat_switch, wait_for_turn=wait_for_turn)
     text = run_codex(
         codex_user, instructions, json.dumps({"mode": mode, "players": players}),
         schema=REPORT, tools=controls.tools(), call_tool=controls.call,
-        web_search=False, security_review=True, timeout_seconds=900,
+        web_search=False, security_review=True, player_review_seconds=review_seconds,
     )
     try:
         assessment = json.loads(text)

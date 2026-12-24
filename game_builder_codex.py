@@ -21,6 +21,8 @@ MODEL = "gpt-6.2-sol"
 IDLE_SECONDS = 240
 CATALOG_SECONDS = 900
 EDIT_SECONDS = 1800
+PLAYER_REVIEW_SECONDS = 900
+MAX_PLAYER_REVIEW_SECONDS = 1800
 CREATION_SECONDS = 2 * 60 * 60
 REVIEW_SECONDS = 180
 WORKSPACE = "/run/buildplay-work"
@@ -174,10 +176,20 @@ class Session:
 
     def run(self, instructions, prompt, *, tools=(), call_tool=None, schema=None,
             web_search=False, effort="medium", advance=None, inputs=(), login=None, timeout_seconds=None,
-            security_review=False, creation_deadline=None, renew_creation=None, initial_effort=None):
+            security_review=False, creation_deadline=None, renew_creation=None, initial_effort=None,
+            player_review_seconds=None):
         self.security_review = security_review
         tools = list(tools)
         self.allowed_tools = {tool["name"] for tool in tools}
+        author = "test_game_draft" in self.allowed_tools
+        seconds = EDIT_SECONDS if author else CATALOG_SECONDS
+        if player_review_seconds is not None:
+            if (type(player_review_seconds) is not int
+                    or not PLAYER_REVIEW_SECONDS <= player_review_seconds <= MAX_PLAYER_REVIEW_SECONDS
+                    or not security_review or web_search or author or advance is not None
+                    or creation_deadline is not None or timeout_seconds is not None):
+                raise ValueError("The player review budget requires a restricted single-turn review.")
+            seconds = player_review_seconds
         self.initialize()
         if login:
             self.request(0, "account/login/start", {"type": "chatgptAuthTokens", **login})
@@ -192,8 +204,6 @@ class Session:
                 or thread["sandbox"]["type"] != "readOnly" or thread["runtimeWorkspaceRoots"]):
             raise CodexError("Codex returned an unexpected permission or model configuration.")
         thread_id = thread["thread"]["id"]
-        author = "test_game_draft" in self.allowed_tools
-        seconds = EDIT_SECONDS if author else CATALOG_SECONDS
         self.renew_creation = None
         if author and creation_deadline is not None:
             seconds = CREATION_SECONDS
