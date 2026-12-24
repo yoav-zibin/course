@@ -110,3 +110,35 @@ def test_seat_switch_requires_explicit_multiplayer_assignment():
     assert controls.call("switch_seat", {"seat": 2}) == {"ok": True}
     assert commands[-1] == {"action": "switch_seat", "seat": 2}
     assert "error" in controls.call("tap", {"x": 1, "y": 1})
+
+
+@pytest.mark.parametrize("limit", [800, 1600])
+def test_review_reports_action_limit_and_accepts_only_captured_citations(monkeypatch, limit):
+    action_usage = {}
+
+    def run(user, instructions, prompt, **options):
+        call = options["call_tool"]
+        for ordinal in range(1, limit + 1):
+            assert call("observe", {}).info["observation"] == ordinal
+        assert "action limit" in call("observe", {})["error"]
+        assessment = report()
+        assessment["grades"]["feedback"]["observations"] = [limit]
+        assessment["incomplete_reason"] = "The action limit was reached before the result screen."
+        return json.dumps(assessment)
+
+    monkeypatch.setattr(player_playtest, "run_codex", run)
+    options = {} if limit == 800 else {"action_limit": limit}
+    result = player_playtest.review_lane(
+        "unprivileged-test-runner", lambda _: observation(), mode="computer", players=2,
+        instructions="Fixed reviewer rubric", record_action_usage=action_usage.update, **options,
+    )
+    assert result.observations == limit
+    assert action_usage == {
+        "review_action_limit": limit, "actions_dispatched": limit, "action_limit_reached": True,
+    }
+
+
+@pytest.mark.parametrize("limit", [799, 1601, True])
+def test_review_rejects_invalid_action_limit(limit):
+    with pytest.raises(ValueError, match="action limit between 800 and 1600"):
+        player_playtest.PlayerControls(lambda _: pytest.fail("unexpected tool dispatch"), "computer", action_limit=limit)
