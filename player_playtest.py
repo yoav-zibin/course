@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+from copy import deepcopy
 from dataclasses import dataclass
 import json
 import os
@@ -21,6 +22,7 @@ MAX_IMAGE_BYTES = 1_200_000
 MAX_VISIBLE_TEXT = 12_000
 DEFAULT_ACTION_LIMIT = 800
 MAX_ACTIONS = 1600
+MAX_SAME_DEVICE_ACTIONS = 4800
 
 
 class PlaytestError(RuntimeError):
@@ -73,6 +75,16 @@ REPORT = record(
     incomplete_reason=string(600),
 )
 REPORT_VALIDATOR = Draft202012Validator(REPORT)
+
+
+def extended_report(action_limit):
+    schema = deepcopy(REPORT)
+    grades = schema["properties"]["grades"]["properties"]
+    finding = schema["properties"]["findings"]["items"]
+    for entry in (*grades.values(), finding):
+        observations = entry["properties"]["observations"]
+        entry["properties"]["observations"] = {**observations, "items": integer(1, action_limit)}
+    return schema
 
 
 class BrowserPipe:
@@ -151,8 +163,9 @@ class BrowserObservation:
 
 class PlayerControls:
     def __init__(self, browser, mode, *, allow_seat_switch=False, action_limit=DEFAULT_ACTION_LIMIT):
-        if type(action_limit) is not int or not DEFAULT_ACTION_LIMIT <= action_limit <= MAX_ACTIONS:
-            raise ValueError("Choose a player review action limit between 800 and 1600.")
+        ceiling = MAX_SAME_DEVICE_ACTIONS if mode == "pass_and_play" else MAX_ACTIONS
+        if type(action_limit) is not int or not DEFAULT_ACTION_LIMIT <= action_limit <= ceiling:
+            raise ValueError(f"Choose a player review action limit between {DEFAULT_ACTION_LIMIT} and {ceiling}.")
         self.action_limit = action_limit
         self.action_limit_reached = False
         self.browser = browser
@@ -211,10 +224,16 @@ def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_
     if type(review_seconds) is not int or not PLAYER_REVIEW_SECONDS <= review_seconds <= MAX_PLAYER_REVIEW_SECONDS:
         raise ValueError("Choose a player review budget between 900 and 1800 seconds.")
     controls = PlayerControls(browser, mode, allow_seat_switch=allow_seat_switch, action_limit=action_limit)
+    schema, validator = REPORT, REPORT_VALIDATOR
+    if controls.action_limit > MAX_ACTIONS:
+        if review_seconds != MAX_PLAYER_REVIEW_SECONDS:
+            raise ValueError("Extended same-device play requires an explicit 1800-second review budget.")
+        schema = extended_report(controls.action_limit)
+        validator = Draft202012Validator(schema)
     try:
         text = run_codex(
             codex_user, instructions, json.dumps({"mode": mode, "players": players}),
-            schema=REPORT, tools=controls.tools(), call_tool=controls.call,
+            schema=schema, tools=controls.tools(), call_tool=controls.call,
             web_search=False, security_review=True, player_review_seconds=review_seconds,
         )
     finally:
@@ -228,7 +247,7 @@ def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_
         assessment = json.loads(text)
     except (TypeError, ValueError) as exc:
         raise PlaytestError("Reviewer did not return a structured assessment.") from exc
-    if not REPORT_VALIDATOR.is_valid(assessment):
+    if not validator.is_valid(assessment):
         raise PlaytestError("Reviewer did not return a structured assessment.")
     grades = list(assessment["grades"].values())
     citations = grades + assessment["findings"]
