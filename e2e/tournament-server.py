@@ -90,6 +90,7 @@ def serve():
         for _ in range(40):
             due = list(store.collection("jobs").where(filter=FieldFilter("due_at", "<=", now)).limit(1).stream())
             if not due:
+                platform.run_outbox(limit=100)
                 return {"now": now}
             platform.run_due_jobs()
         raise RuntimeError("Tournament test did not drain its due jobs")
