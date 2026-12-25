@@ -1234,11 +1234,15 @@ def test_shared_ios_tickets_survive_banner_and_app_restart(tmp_path, monkeypatch
     reply.write_text('{"ready":true}')
     replace = Path.replace
     tickets, shots = [], []
+    keyboard_tickets = ("invite-keyboard-ready", "invite-keyboard-bank")
 
     def respond(path, target):
         replaced = replace(path, target)
         if target == request:
             ticket = request.read_text()
+            if ticket in keyboard_tickets:
+                reply.write_text(json.dumps({"ticket": ticket, "keyboard": {"height": 300}}))
+                return replaced
             tickets.append(ticket)
             result = dict(ticket=ticket, key=keys[int(ticket)])
             if timeout and ticket == "1":
@@ -1253,7 +1257,11 @@ def test_shared_ios_tickets_survive_banner_and_app_restart(tmp_path, monkeypatch
             assert not request.exists() and not reply.exists()
             reply.write_text('{"ready":true}')
         elif command[2] == "io":
-            shots.append(request.read_text())
+            ticket = request.read_text()
+            if ticket in keyboard_tickets:
+                Image.new("RGB", (1179, 420)).save(command[-1])
+                return
+            shots.append(ticket)
             # The first frame is obstructed. Its replacement is stale and
             # causes a restart after the next ticket has already been issued.
             image = Image.new("RGB", (1179, 420), "white" if not timeout and not paint and len(shots) == 1 else "black")
@@ -1315,3 +1323,8 @@ def test_shared_ios_tickets_survive_banner_and_app_restart(tmp_path, monkeypatch
     assert shots == ["0", "0", "0", "1"]
     assert tickets == ["0", "1", "0", "1"]
     assert json.loads((tmp_path / "shots/errors.json").read_text()) == []
+    diagnostics = tmp_path / "shots/diagnostics"
+    keyboard_receipts = json.loads((diagnostics / "invite-keyboard.json").read_text())
+    assert keyboard_receipts == {ticket: {"ticket": ticket, "keyboard": {"height": 300}}
+                                 for ticket in keyboard_tickets}
+    assert all((diagnostics / f"{ticket}.png").is_file() for ticket in keyboard_tickets)
