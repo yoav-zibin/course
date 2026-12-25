@@ -112,8 +112,8 @@ def test_scheduled_verification_uses_full_attempt_even_when_rerun_is_listed(
     api.assert_called_once_with("actions/runs/2/attempts/1")
     last_check = q.get("last_check")
     assert isinstance(last_check, dict)
-    assert last_check["run"] == review.record(first)
-    assert last_check["result"] == first_result
+    assert last_check.get("run") == review.record(first)
+    assert last_check.get("result") == first_result
     assert "check" not in q
     if first_result == "success":
         assert len(q["history"]) == 1 and not q["open"]
