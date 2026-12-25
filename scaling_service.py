@@ -611,7 +611,9 @@ class ScalablePlatform(GamePlatform):
         return report
 
     def _advance_tournament_job(self, job, ref, token):
-        store = self._store
+        from game_platform.query_store import QueryStore
+
+        store = cast(QueryStore, self._store)
 
         def advance():
             current = store.raw_get(ref)
