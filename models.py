@@ -875,7 +875,7 @@ class Match:
     def community_seat_of(self, user_id: str | None) -> Seat | None:
         if not self.community_match or not user_id:
             return None
-        digest = hashlib.sha256(user_id.encode()).digest()
+        digest = hashlib.sha256(f"{user_id}:{self.game_id}".encode()).digest()
         return self.seats[int.from_bytes(digest, "big") % len(self.seats)]
 
     def player_id_of(self, seat: Seat) -> str:

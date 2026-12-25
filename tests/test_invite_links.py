@@ -22,9 +22,10 @@ def test_short_invite_opens_shared_application_without_a_redirect(api: Api):
 def test_community_link_uses_game_code_and_keeps_the_player_count(api: Api):
     with patch.object(api.platform, "_new_id", return_value="alice"):
         owner = api.new_user("Community player")
-    game = api.create_game({
-        "name": "Community Example", "code": "<div>Example</div>", "allowed_player_counts": [2, 3],
-    }, owner)["id"]
+    with patch.object(api.platform, "_new_id", return_value="community-fixture-b"):
+        game = api.create_game({
+            "name": "Community Example", "code": "<div>Example</div>", "allowed_player_counts": [2, 3],
+        }, owner)["id"]
     path = "/community/community-example"
     response = api.client.get(path)
     assert response.status_code == 200
@@ -52,8 +53,17 @@ def test_community_link_uses_game_code_and_keeps_the_player_count(api: Api):
         "expected_move_count": 0, "move": {"turn_indices": None},
     })
     assert ended["status"] == "over"
-    assert api.ok("POST", join, as_user=owner)["id"] != duo["id"]
+    next_duo = api.ok("POST", join, as_user=owner)
+    assert next_duo["id"] != duo["id"]
+    assert next_duo["community_player_index"] == duo["community_player_index"]
     assert api.ok("POST", join, as_user=owner, params={"player_count": "3"})["id"] == trio["id"]
+
+    with patch.object(api.platform, "_new_id", return_value="community-fixture-a"):
+        api.create_game({
+            "name": "Another Community Example", "code": "<div>Example</div>", "allowed_player_counts": [2],
+        }, owner)
+    other_game = api.ok("POST", "/matches/community/another-community-example", as_user=owner)
+    assert other_game["community_player_index"] != duo["community_player_index"]
 
 
 def test_chat_link_includes_public_preview_in_the_portal_html(api: Api):

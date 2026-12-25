@@ -772,8 +772,8 @@ def test_community_round_and_first_move_are_shared_across_instances(store):
 
     api = api_for(store)
     first = api.client.app.state.platform
-    with patch.object(first, "_new_id", side_effect=["alice", "bob", "dave"]):
-        alice, bob, dave = (api.new_user(name) for name in ("Alice", "Bob", "Dave"))
+    with patch.object(first, "_new_id", side_effect=["alice", "eve", "carol"]):
+        alice, eve, carol = (api.new_user(name) for name in ("Alice", "Eve", "Carol"))
     cold = QueryStore(store.client, namespace=store.namespace)
     second = ScalablePlatform(store=cold, computer_move_delay_seconds=0)
     game_id = "bundled-tictactoe"
@@ -802,22 +802,22 @@ def test_community_round_and_first_move_are_shared_across_instances(store):
         })
         assert unsupported.status_code == 400
         assert unsupported.json()["code"] == "unsupported_target_player_count"
-        opened, joined = race(lambda: join(first, alice), lambda: join(second, dave))
+        opened, joined = race(lambda: join(first, alice), lambda: join(second, carol))
         assert opened.id == joined.id
         assert opened.turn_of_player_indices == frozenset({0})
         assert {match.id for match in store.list_all_matches()} == {opened.id}
         path = f"/matches/{opened.id}"
 
         assert api.ok("GET", path, as_user=alice)["community_player_index"] == 0
-        assert api.ok("GET", path, as_user=dave)["community_player_index"] == 0
-        assert api.ok("GET", path, as_user=bob)["community_player_index"] == 1
+        assert api.ok("GET", path, as_user=carol)["community_player_index"] == 0
+        assert api.ok("GET", path, as_user=eve)["community_player_index"] == 1
         assert "community_player_index" not in api.ok("GET", path)
         missing_move_count = api.request("POST", path + "/moves", as_user=alice, json={
             "move": {"cell": 0},
         })
         assert missing_move_count.status_code == 400
         assert missing_move_count.json()["code"] == "community_move_count_required"
-        assert api.request("POST", path + "/moves", as_user=bob, json={
+        assert api.request("POST", path + "/moves", as_user=eve, json={
             "move": {"cell": 0}, "expected_move_count": 0,
         }).status_code == 403
 
@@ -827,24 +827,24 @@ def test_community_round_and_first_move_are_shared_across_instances(store):
                 move={"cell": cell}, expected_move_count=count,
             )
 
-        left, right = race(lambda: move(first, alice, 0, 0), lambda: move(second, dave, 2, 0))
+        left, right = race(lambda: move(first, alice, 0, 0), lambda: move(second, carol, 2, 0))
         assert len(left.moves) == len(right.moves) == 1
         assert left.state == right.state
         assert left.state["board"].count(0) == 1
 
         # A delayed proposal must also be ignored when the same seat has the turn again.
-        move(first, bob, 3, 1)
-        stale = move(second, dave, 1, 0)
+        move(first, eve, 3, 1)
+        stale = move(second, carol, 1, 0)
         assert len(stale.moves) == 2 and stale.state["board"][1] == -1
-        move(second, dave, 1, 2)
-        move(first, bob, 4, 3)
+        move(second, carol, 1, 2)
+        move(first, eve, 4, 3)
         final_cell = 2 if left.state["board"][0] == 0 else 0
         finished = move(first, alice, final_cell, 4)
         assert finished.status == "over"
 
         next_round, rematch = race(
-            lambda: join(first, bob),
-            lambda: second.request_rematch(caller_id=dave, match_id=opened.id),
+            lambda: join(first, eve),
+            lambda: second.request_rematch(caller_id=carol, match_id=opened.id),
         )
         assert next_round.id == rematch.id != opened.id
         assert api.ok("POST", path + "/join", as_user=alice)["id"] == next_round.id
