@@ -610,6 +610,20 @@ class ScalablePlatform(GamePlatform):
             raise RuntimeError("experiment report build published nothing")
         return report
 
+    def _advance_tournament_job(self, job, ref, token):
+        store = self._store
+
+        def advance():
+            current = store.raw_get(ref)
+            if not current or current.get("lease") != token:
+                return
+            tournament.advance(self, job["tournament_id"])
+            final = store.raw_get(ref)
+            if final and final.get("lease") == token:
+                store.raw_put(ref, None)
+
+        self._retry_transaction(advance)
+
     def run_due_jobs(self, limit=10):
         from google.cloud.firestore_v1.base_query import FieldFilter
         from game_platform.query_store import QueryStore
@@ -646,15 +660,12 @@ class ScalablePlatform(GamePlatform):
                 if job.get("kind") == "tournament_review":
                     tournament.finish_review(self, job["tournament_id"], token, doc.reference)
                     continue
+                if job.get("kind") == "tournament":
+                    self._advance_tournament_job(job, doc.reference, token)
+                    continue
                 with self._store.atomic():
                     current = self._store.raw_get(doc.reference)
                     if not current or current.get("lease") != token:
-                        continue
-                    if job.get("kind") == "tournament":
-                        tournament.advance(self, job["tournament_id"])
-                        final = store.raw_get(doc.reference)
-                        if final and final.get("lease") == token:
-                            store.raw_put(doc.reference, None)
                         continue
                     row = self._store.raw_get(
                         self._store.ref("matches", job["match_id"])
