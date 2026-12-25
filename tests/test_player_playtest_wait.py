@@ -12,6 +12,7 @@ class Host:
     def __init__(self):
         self.seat = 1
         self.ordinal = 0
+        self.disputed_next_observation = False
         self.commands = []
         self.probing = Event()
         self.active_gesture = Event()
@@ -30,6 +31,10 @@ class Host:
             self.active_gesture.set()
         if action == "observe":
             self.ordinal += 1
+            if self.disputed_next_observation:
+                # The host archives the disputed image and delivers only the recapture.
+                self.ordinal += 1
+                self.disputed_next_observation = False
             return {"ok": True, "view": {
                 "seat": self.seat, "seats": 2, "ordinal": self.ordinal, "width": 390, "height": 844,
                 "text": f"Fixed seat {self.seat}", "screenshot": {
@@ -87,3 +92,17 @@ def test_timeout_gets_fresh_frame_and_default_has_no_wait_tool(monkeypatch):
 def test_wait_is_only_for_fixed_online_control(mode, switches):
     with pytest.raises(ValueError, match="fixed online seat"):
         player_playtest.PlayerControls(lambda _: None, mode, allow_seat_switch=switches, wait_for_turn=True)
+
+
+def test_wait_maps_only_delivered_recapture_to_reviewers_fixed_seat():
+    host = Host()
+    host.active_gesture.set()
+    broker = player_playtest_seats.SeatBrowserBroker(host, 2, wait_for_turn=True)
+    browser, receipt = broker.bind(2, "wait-and-recheck")
+    controls = player_playtest.PlayerControls(browser, "multiplayer", wait_for_turn=True, action_limit=1600)
+    assert controls.call("observe", {}).info["observation"] == 1
+    host.disputed_next_observation = True
+    delivered = controls.call("wait_for_turn", {})
+    assert delivered.info["observation"] == 2 and delivered.info["view"] == 2
+    assert receipt() == {"run_id": "wait-and-recheck", "seat": 2, "ordinals": [1, 3]}
+    assert controls.actions == 2
