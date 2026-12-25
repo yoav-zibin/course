@@ -142,6 +142,10 @@ final class ChatTests: XCTestCase {
     // A plain PNG attachment avoids recompression by XCTest.
     private func capture(_ name: String, settle: TimeInterval = 0.65) {
         Thread.sleep(forTimeInterval: settle)
+        if name == "08-long" && !standalone && profile == "iphone" {
+            captureLongHistory()
+            return
+        }
         if name == "07-audio-viewer" && !standalone && profile == "ipad" {
             // Quick Look can block XCTest's screenshot service on iPad.
             // Leave the player open for run.sh to capture through simctl
@@ -176,6 +180,41 @@ final class ChatTests: XCTestCase {
             proof.lifetime = .keepAlways
             add(proof)
             XCTAssertFalse(bannerCoversChat(image, name), "Notification still covering \(name)")
+        }
+    }
+
+    private func captureLongHistory() {
+        // The history assertions passed in 51835447374, but XCTest's
+        // screenshot service timed out on this frame. Hold the checkpoint
+        // in place while the host captures the same simulator display.
+        requestingFrame = "08-long"
+        do {
+            let folder = FileManager.default.temporaryDirectory
+            let frameURL = folder.appendingPathComponent("chat-long-history.png")
+            let failureURL = folder.appendingPathComponent("chat-long-history.error")
+            try Data().write(to: folder.appendingPathComponent("chat-long-history.ready"), options: .atomic)
+            let start = ProcessInfo.processInfo.systemUptime
+            while ProcessInfo.processInfo.systemUptime - start < 110 {
+                if FileManager.default.fileExists(atPath: failureURL.path) {
+                    XCTFail(try String(contentsOf: failureURL, encoding: .utf8))
+                    return
+                }
+                if FileManager.default.fileExists(atPath: frameURL.path) {
+                    let data = try Data(contentsOf: frameURL)
+                    requestingFrame = nil
+                    let frame = try XCTUnwrap(UIImage(data: data)?.cgImage, "Unreadable long-history PNG")
+                    let proof = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
+                    proof.name = "chat-frame-08-long"
+                    proof.lifetime = .keepAlways
+                    add(proof)
+                    XCTAssertFalse(bannerInHeader(frame), "Notification still covering 08-long")
+                    return
+                }
+                Thread.sleep(forTimeInterval: 0.2)
+            }
+            XCTFail("CoreSimulator did not return the 08-long screenshot")
+        } catch {
+            XCTFail("Could not capture 08-long: \(error.localizedDescription)")
         }
     }
 
