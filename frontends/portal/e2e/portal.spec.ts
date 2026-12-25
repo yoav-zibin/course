@@ -664,7 +664,25 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   await next.click();await expect(caption).toHaveText(captions[6]!);
   await expect(caption).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('walkthrough-winning-caption.png')});
+  const finishTransition=await footer.evaluateHandle(root=>{
+    const boxes:{pending?:number[];ready?:number[]}={};
+    const observer=new MutationObserver(()=>{
+      const begin=root.querySelector('[data-testid="walkthrough-begin-play"]');
+      if(!begin)return;
+      const {x,y,width,height}=begin.getBoundingClientRect();
+      const state=begin.getAttribute('aria-disabled')==='true'?'pending':'ready';
+      boxes[state]??=[x,y,width,height];
+    });
+    observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-disabled']});
+    return {finish:()=>{observer.disconnect();return boxes;}};
+  });
   await next.click().then(()=>painted(7));await expect(caption).toHaveText('Match finished');
+  await expect(page.getByTestId('walkthrough-begin-play')).toBeEnabled();
+  const finishBoxes=await finishTransition.evaluate(probe=>probe.finish());
+  await finishTransition.dispose();
+  expect(finishBoxes.pending).toHaveLength(4);
+  expect(finishBoxes.ready).toHaveLength(4);
+  finishBoxes.ready!.forEach((edge,index)=>expect(edge).toBeCloseTo(finishBoxes.pending![index]!,0));
   const replay=page.getByTestId('walkthrough-replay');
   for(const action of [page.getByTestId('walkthrough-begin-play'),page.getByTestId('walkthrough-exit-end'),replay]){
     await expect(action).toBeVisible();
