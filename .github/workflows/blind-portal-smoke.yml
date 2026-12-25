@@ -51,6 +51,8 @@ jobs:
           PY
       - name: Check screenshot and visible metadata synchronization
         run: node audit/blind-play-observation-smoke.mjs
+      - name: Check scoped native game text keys
+        run: node audit/blind-play-text-keys-smoke.mjs
       - env:
           BLIND_PLAY_CI_DIAGNOSTICS: '1'
         run: node audit/blind-play-smoke.mjs "$RUNNER_TEMP/blind-portal/catalog.json" "$RUNNER_TEMP/blind-portal"
