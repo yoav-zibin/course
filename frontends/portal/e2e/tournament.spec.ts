@@ -158,11 +158,22 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
 
   try{
     const [ava,ben,cam,dee,eli]=accounts.map(account=>account.display_name);
-    for(const name of [ava,ben,cam,dee])await enter(name,name===ava);
+    const balance=async(name:string)=>(await read<{token_balance:number}>(request,`/users/${accountFor(name).id}`,accountFor(name))).token_balance;
+    const initialBalance=await balance(ava);
+    await enter(ava,true);
+    expect(await balance(ava)).toBe(initialBalance-300);
+    const card=pageFor(ava).getByTestId('tournament-page');
+    await card.getByRole('button',{name:'Leave tournament',exact:true}).click();
+    await expect(card.getByText('Registration open · 0 entered',{exact:true})).toBeVisible();
+    await expect(card.getByText('You’re entered.',{exact:true})).toHaveCount(0);
+    expect(await balance(ava)).toBe(initialBalance);
+    for(const name of [ava,ben,cam,dee])await enter(name);
     const scheduled=await bracket();
     expect(scheduled.entrant_count).toBe(4);
     edition=scheduled.id;
     expect(scheduled.can_enter).toBe(true);
+    await expect((await showBracket(ava)).getByText('You’re entered.',{exact:true})).toBeVisible();
+    await expect(card.getByRole('button',{name:'Leave tournament',exact:true})).toHaveCount(0);
     expect(new Date(scheduled.start).toISOString()).toBe('2026-12-15T17:00:00.000Z');
     await capture(dee,'Four players schedule the tournament','Registration stays open until noon',5);
     await advance('2026-12-15T15:45:00Z');
@@ -201,7 +212,6 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const final=(await bracket()).rounds[2].pairs;
     expect(final).toHaveLength(1);
     const {winner,loser}=await play(final[0],'Final');
-    const balance=async(name:string)=>(await read<{token_balance:number}>(request,`/users/${accountFor(name).id}`,accountFor(name))).token_balance;
     const before=await Promise.all(accounts.map(account=>balance(account.display_name)));
     await advance('2026-12-17T17:00:10Z');
     const awarded=await bracket();

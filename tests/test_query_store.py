@@ -2239,6 +2239,13 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     assert response.status_code == 403
     assert tournament.registration(platform, code, a.id, body) == {"entered": True}
     assert tournament.registration(platform, code, a.id, body) == {"entered": True}
+    first_entry = api.ok("GET", f"/tournaments/{code}", as_user=a.id)
+    left = api.ok("POST", f"/tournaments/{code}/leave", as_user=a.id, json={
+        "tournament_id": edition, "entry_id": first_entry["withdrawal_entry_id"],
+    })
+    assert not left["entered"] and left["entrant_count"] == 0
+    assert store.get_user(a.id).token_balance == 400
+    assert tournament.registration(platform, code, a.id, body) == {"entered": True}
     assert tournament.registration(platform, code, b.id, body) == {"entered": True}
     for entrant_id in (a.id, b.id):
         account = store.get_user(entrant_id)
@@ -2382,11 +2389,48 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
         entrants.append(user.id)
 
     body = {"tier": "regular", "entry_tokens": 250, "accept_rules": True}
-    for uid in entrants[:4]:
+    first, spectator = entrants[:2]
+    api.ok("POST", path + "/enter", as_user=first, json=body)
+    first_view = api.ok("GET", path, params={"tier": "regular"}, as_user=first)
+    first_edition = first_view["id"]
+    first_ref = store.ref("tournaments", first_edition)
+    legacy = store.raw_get(first_ref)
+    legacy_entry = {key: value for key, value in legacy["entrants"][0].items() if key != "entry_id"}
+    store.raw_put(first_ref, {**legacy, "entrants": [legacy_entry]})
+
+    def status(uid):
+        return api.ok("GET", path, params={"edition": first_edition}, as_user=uid)
+
+    legacy_leave = {"tournament_id": first_edition, "entry_id": status(first)["withdrawal_entry_id"]}
+    assert status(spectator)["withdrawal_entry_id"] is None
+    assert api.ok("POST", path + "/leave", as_user=spectator, json=legacy_leave)["entrant_count"] == 1
+    assert store.get_user(spectator).token_balance == 1000
+    monkeypatch.setattr(app_content, "tournaments", app_content.TournamentSettings(entry_tokens=400))
+    left = api.ok("POST", path + "/leave", as_user=first, json=legacy_leave)
+    assert not left["entered"] and left["withdrawal_entry_id"] is None
+    assert left["can_enter"] and left["entrant_count"] == left["winner_tokens"] == left["runner_up_tokens"] == 0
+    assert store.get_user(first).token_balance == 1000
+    api.ok("POST", path + "/leave", as_user=first, json=legacy_leave)
+    assert store.get_user(first).token_balance == 1000
+
+    api.ok("POST", path + "/enter", as_user=first, json={**body, "tournament_id": first_edition})
+    new_leave = {**legacy_leave, "entry_id": status(first)["withdrawal_entry_id"]}
+    assert new_leave != legacy_leave
+    assert api.request("POST", path + "/leave", as_user=first, json=legacy_leave).status_code == 409
+    assert store.get_user(first).token_balance == 750
+    api.ok("POST", path + "/leave", as_user=first, json=new_leave)
+    assert store.get_user(first).token_balance == 1000
+
+    api.ok("POST", path + "/enter", as_user=first, json=body)
+    scheduled_leave = {**legacy_leave, "entry_id": status(first)["withdrawal_entry_id"]}
+    for uid in entrants[1:4]:
         api.ok("POST", path + "/enter", as_user=uid, json=body)
     current = api.ok("GET", path, params={"tier": "regular"})
     edition = current["id"]
     assert current["can_enter"]
+    assert status(first)["withdrawal_entry_id"] is None
+    assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
+    assert store.get_user(first).token_balance == 750
     assert dt.datetime.fromisoformat(current["start"]) == dt.datetime(2026, 12, 25, 17, 0, tzinfo=dt.UTC)
     assert current["winner_tokens"] == 1000 and current["runner_up_tokens"] == 100
     ref = store.ref("tournaments", edition)

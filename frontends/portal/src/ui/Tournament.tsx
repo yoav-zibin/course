@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {View} from 'react-native';
 import {copyText} from '../platform/i18n';
 import {shareInvite} from '../platform/share';
@@ -17,7 +17,7 @@ type Tournament = {
   id?:string; name:string; status:string; capacity:number; minimum:number; entry_tokens:number;
   tier?:TournamentTier; tier_name?:string|null; can_enter?:boolean; gift_card_usd?:number|null;
   winner_tokens?:number|null; runner_up_tokens?:number|null; runner_up?:string|null;
-  entrant_count?:number; rules?:string; registered_account?:boolean; entered?:boolean;
+  entrant_count?:number; rules?:string; registered_account?:boolean; entered?:boolean; withdrawal_entry_id?:string|null;
   start?:string; champion?:string|null; rounds?:Day[]; timing?:Timing|null;
 };
 
@@ -77,17 +77,23 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
   const [error,setError]=useState('');
   const [confirm,setConfirm]=useState(false);
   const [joining,setJoining]=useState(false);
+  const [leaving,setLeaving]=useState(false);
+  const withdrawal=useRef({pending:false});
   const [checkingIn,setCheckingIn]=useState(false);
   const [ownBracket,setOwnBracket]=useState(false);
   const tier=row?.tier??target.tier??'gift_card';
   const path=endpoint(target.id,target.edition,target.tier);
   useEffect(()=>{
     let active=true;
-    const read=()=>void p.actions.request('GET',path,undefined,'inline').then((data:Tournament)=>{
-      if(active){setRow(data);setError('');}
-    }).catch((reason:unknown)=>{
-      if(active)setError(reason instanceof Error?reason.message:String(reason));
-    });
+    const read=()=>{
+      const requestVersion=withdrawal.current;
+      if(requestVersion.pending)return;
+      void p.actions.request('GET',path,undefined,'inline').then((data:Tournament)=>{
+        if(active&&withdrawal.current===requestVersion){setRow(data);setError('');}
+      }).catch((reason:unknown)=>{
+        if(active&&withdrawal.current===requestVersion)setError(reason instanceof Error?reason.message:String(reason));
+      });
+    };
     read();
     const interval=setInterval(read,10000);
     return ()=>{active=false;clearInterval(interval);};
@@ -105,6 +111,26 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     }catch(reason){
       setError(reason instanceof Error?reason.message:String(reason));
     }finally{setJoining(false);}
+  };
+  const leave=async()=>{
+    if(!row?.id||!row.withdrawal_entry_id||withdrawal.current.pending)return;
+    withdrawal.current={pending:true};
+    setLeaving(true);
+    try{
+      const updated:Tournament=await p.actions.request('POST',endpoint(target.id)+'/leave',{
+        tournament_id:row.id,entry_id:row.withdrawal_entry_id,
+      },'inline');
+      setRow(updated);
+      setError('');
+      setConfirm(false);
+      void p.actions.refreshProfile().catch(()=>{});
+      notifyStatus(copyText('You left the tournament. Your entry fee was refunded.'));
+    }catch(reason){
+      setError(reason instanceof Error?reason.message:String(reason));
+    }finally{
+      withdrawal.current={pending:false};
+      setLeaving(false);
+    }
   };
   const ready=async(game:BracketGame)=>{
     if(!row?.id||checkingIn)return;
@@ -149,7 +175,9 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
       {row?.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
       {row?.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
       {row?.entered&&<Copy>{copyText('You’re entered.')}</Copy>}
-      {row&&<Row><Button compact secondary onPress={()=>void run(async()=>{
+      {row&&<Row>{row.withdrawal_entry_id&&<Button compact secondary disabled={leaving||!p.network}
+        onPress={()=>void leave()}>{copyText('Leave tournament')}</Button>}
+      <Button compact secondary onPress={()=>void run(async()=>{
         const url=new URL(tournamentPath(target.id,row.id,tier),p.baseUrl).href;
         if(await shareInvite(url)==='copied')notifyStatus(copyText('Tournament link copied.'));
       })}>{copyText('Share tournament')}</Button></Row>}
@@ -164,6 +192,7 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
       <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>
+      <Copy>{copyText('You can leave and get your entry fee back before the minimum number of players is reached.')}</Copy>
       <Copy>{copyText('One knockout round per day at noon EST (17:00 UTC). The number of rounds depends on the final field. Some players may advance with a first-round bye.')}</Copy>
       {timing?.ready_seconds? <Copy>{copyText('Check in within {v0}. The match starts when both players are ready.',{v0:duration(timing.ready_seconds)})}</Copy>:null}
       {turnSeconds!==null&&<Copy>{copyText('{v0} per turn',{v0:duration(turnSeconds)})}</Copy>}

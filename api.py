@@ -2403,6 +2403,13 @@ def tournament_enter(game_code: str, body: tournament.EntryRequest, platform: Pl
     return tournament.registration(platform, game_code, caller_id, body, platform.get_game(game.id))
 
 
+@router.post("/tournaments/{game_code}/leave")
+def tournament_leave(game_code: str, body: tournament.LeaveRequest, platform: Platform, caller_id: CallerId):
+    """Withdraw the indicated entry and refund its fee before the edition reaches its minimum."""
+    _tournament_store(platform)
+    return tournament.leave(platform, game_code, caller_id, body)
+
+
 @router.post("/tournaments/{game_code}/ready")
 def tournament_ready(game_code: str, body: tournament.ReadyRequest, platform: Platform, caller_id: CallerId):
     _tournament_store(platform)

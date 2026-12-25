@@ -56,6 +56,11 @@ class ReadyRequest(BaseModel):
     match_code: str = Field(min_length=1, max_length=64)
 
 
+class LeaveRequest(BaseModel):
+    tournament_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    entry_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+
+
 class GiftCards(BaseModel):
     cards: list[SecretStr] = Field(min_length=1, max_length=100)
     amount_usd: int = Field(default=20, ge=1, le=2000, strict=True)
@@ -234,10 +239,11 @@ def registration(platform, code, caller, body, game=None):
         if body.entry_tokens is not None and body.entry_tokens != fee:
             raise HTTPException(409, "The entry fee changed. Reload the tournament before entering.")
         platform._check_can_stake(user.id, fee)
-        platform._record_token_movement(user, -fee, reason="tournament_entry", source=row["id"])
+        entry = {"id": user.id, "name": user.display_name, "entry_id": uuid.uuid4().hex}
+        platform._record_token_movement(user, -fee, reason="tournament_entry", source=entry_source(row, entry))
         user = replace(user, token_balance=user.token_balance - fee)
         store.put_user(user)
-        row["entrants"].append({"id": user.id, "name": user.display_name})
+        row["entrants"].append(entry)
         if row["status"] == "registration" and len(row["entrants"]) >= row.get("minimum", CAPACITY):
             if "tier" in row:
                 row.update(status="scheduled", start=first_start(now + NOTICE), noticed=[])
@@ -253,6 +259,44 @@ def registration(platform, code, caller, body, game=None):
         if create:
             store.raw_put(pointer, {"id": row["id"]})
         return {"entered": True}
+
+    return retry_transaction(store, operation)
+
+
+def entry_source(row, entry):
+    return row["id"] + "/" + entry.get("entry_id", entry["id"])
+
+
+def withdrawal_open(row):
+    return row["status"] == "registration" and len(row["entrants"]) < row.get("minimum", CAPACITY)
+
+
+def leave(platform, code, caller, body):
+    store = platform._store
+
+    def operation():
+        ref = store.ref("tournaments", body.tournament_id)
+        row = store.raw_get(ref)
+        if not row or row["code"] != code:
+            raise HTTPException(404, "Tournament not found")
+        user = platform._require_user(caller)
+        known_ids = {user.id, *user.replaced_user_ids}
+        entries = [entry for entry in row["entrants"] if entry["id"] in known_ids]
+        if not entries:
+            return view(store, row, caller, platform.now())
+        if not withdrawal_open(row):
+            raise HTTPException(409, "You can no longer leave this tournament")
+        if entries[0].get("entry_id", row["id"]) != body.entry_id:
+            raise HTTPException(409, "Reload the tournament before leaving")
+        fee = row.get("entry_tokens", ENTRY)
+        for entry in entries:
+            if platform._award_tokens(user, fee, reason="tournament_refund", source=entry_source(row, entry)):
+                user = replace(user, token_balance=user.token_balance + fee)
+        if fee:
+            store.put_user(user)
+        row["entrants"] = [entry for entry in row["entrants"] if entry["id"] not in known_ids]
+        store.raw_put(ref, row)
+        return view(store, row, caller, platform.now())
 
     return retry_transaction(store, operation)
 
@@ -648,9 +692,11 @@ def view(store, row, caller, now=None):
     names = {e["id"]: public_name(e["name"]) for e in row["entrants"]}
     user = store.get_user(caller) if caller else None
     known_ids = {user.id, *user.replaced_user_ids} if user else set()
+    entry = next((entry for entry in row["entrants"] if entry["id"] in known_ids), None)
     return {
         "id": row["id"], "name": row["name"], "status": row["status"], **terms(row),
-        "rules": row.get("rules"), "entered": bool(known_ids.intersection(names)),
+        "rules": row.get("rules"), "entered": entry is not None,
+        "withdrawal_entry_id": entry.get("entry_id", row["id"]) if entry and withdrawal_open(row) else None,
         "can_enter": registration_open(row, now) if now is not None else False,
         "entrant_count": len(names), "registered_account": bool(user and signed_in(user)),
         "start": row.get("start"), "champion": names.get(row.get("winner")),
@@ -900,7 +946,7 @@ def refund_next(platform, ref, row):
     if entry:
         user = platform._opponent_account(entry["id"])
         if user is not None:
-            source = row["id"] + "/" + entry["id"]
+            source = entry_source(row, entry)
             fee = row.get("entry_tokens", ENTRY)
             if platform._award_tokens(user, fee, reason="tournament_refund", source=source):
                 store.put_user(replace(user, token_balance=user.token_balance + fee))
