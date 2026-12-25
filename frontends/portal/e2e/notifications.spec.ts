@@ -3,6 +3,7 @@ import {expectTurnName,expectPaintedMarks,showFully,selectDrawerItem,ensureMatch
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
 import {logoutAndSignIn,seedAccounts,verifiedSignInFixtures} from './auth-fixtures';
 import {randomUUID} from 'node:crypto';
+import {fakeWebPush} from './web-push-fixture';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 async function createMatch(request:APIRequestContext,user:any,gameId:string) {
@@ -42,29 +43,6 @@ async function openInboxEntry(page:Page,id:string,afterClick?:()=>Promise<void>)
   await expect(entry).toBeInViewport({ratio:1});
   await entry.click().then(afterClick);
 }
-async function fakeWebPush(page:Page, {stubPermission = true} = {}) {
-  const vapid=Buffer.alloc(65).toString('base64url');
-  await page.route('**/push/config',route=>route.fulfill({json:{enabled:true,native_enabled:false,vapid_public_key:vapid}}));
-  await page.addInitScript(stubPermission=>{
-    let subscription:any=null;
-    (window as any).__notificationPrompts=0;
-    class NotificationStub {
-      static permission='default';
-      static async requestPermission(){(window as any).__notificationPrompts++;this.permission='granted';return 'granted';}
-    }
-    if (stubPermission) Object.defineProperty(window,'Notification',{configurable:true,value:NotificationStub});
-    Object.defineProperty(window,'PushManager',{configurable:true,value:class {}});
-    const b64=(length:number)=>btoa(String.fromCharCode(...new Uint8Array(length))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    const registration={pushManager:{
-      getSubscription:async()=>subscription,
-      subscribe:async(options:any)=>subscription={endpoint:`https://fcm.googleapis.com/fcm/send/e2e-${Math.random().toString(16).slice(2)}`,options,expirationTime:null,toJSON(){return {endpoint:this.endpoint,keys:{p256dh:b64(65),auth:b64(16)}};},async unsubscribe(){subscription=null;return true;}},
-    }};
-    const worker=new EventTarget() as any;
-    worker.register=async()=>registration;worker.getRegistration=async()=>registration;worker.ready=Promise.resolve(registration);
-    Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:worker});
-  },stubPermission);
-}
-
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Notification acceptance uses only a disposable loopback server.');});
 
 test('the open multiplayer board plays a cue each time the local player gains the turn',async({page,request},info)=>{
@@ -132,37 +110,6 @@ test('notification cards use the chat activity timestamp format',async({page,req
     await expect(card.getByText(label,{exact:true})).toBeVisible();
     await expect(card.getByText(label,{exact:true})).toBeInViewport({ratio:1});
   }
-});
-
-test.describe('Browser notification permission',()=>{
-  // Headless Shell has no platform notification service, so its getter always reports denied.
-  test.use({channel:'chromium'});
-
-  test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL})=>{
-    await page.setViewportSize({width:820,height:1024});
-    await stubAccountCatalog(page.context());
-    await fakeWebPush(page,{stubPermission:false});
-    const user=await createUser(request,uniqueName('Blocked notifications'));
-    const session=await page.context().newCDPSession(page);
-    const {targetInfo:{browserContextId}}=await session.send('Target.getTargetInfo');
-    expect(browserContextId).toBeTruthy();
-    const permission={permission:{name:'notifications'},origin:new URL(baseURL!).origin,browserContextId};
-    await session.send('Browser.setPermission',{...permission,setting:'denied'});
-    await loginAs(page,user);
-    await page.goto('/portal').then(()=>waitForAccountCatalog(page));
-    await selectDrawerItem(page,'account');
-    const blocked=page.getByText('Notifications are blocked. Allow them in your browser or device settings.',{exact:true});
-    const enable=page.getByRole('button',{name:'Enable on this device',exact:true});
-    await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
-    await expect(blocked).toBeVisible();
-    await expect(enable).toHaveCount(0);
-
-    await session.send('Browser.resetPermissions',{browserContextId});
-    await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('default');
-    await expect(blocked).toHaveCount(0);
-    await expect(enable).toBeVisible();
-    await expect(enable).toBeEnabled();
-  });
 });
 
 test('a current account still sees a failed notification enrollment',async({page,request})=>{
