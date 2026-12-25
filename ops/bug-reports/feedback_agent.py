@@ -53,6 +53,16 @@ class ReviewTurnRejected(RuntimeError):
 class ReviewTurnIncomplete(RuntimeError):
     """The review turn ended before producing a usable answer."""
 
+    def __init__(self, status):
+        # Only fixed labels can reach worker activity. The transport may include private text.
+        self.reason = {"failed": "turn failed", "interrupted": "turn interrupted"}.get(
+            status if isinstance(status, str) else "", "unknown turn status")
+        super().__init__(self.reason)
+
+
+class ReviewResultTooLarge(ValueError):
+    """The completed review answer exceeded the worker's size limit."""
+
 
 class ReviewTransportJSONError(ValueError):
     """A Codex session message could not be decoded as JSON."""
@@ -175,12 +185,15 @@ def invoke(repo, prompt, contract, *, thread_file=None, run=None, images=(), sec
                     if item["type"] == "agentMessage" and item.get("phase") != "commentary":
                         answer = item["text"]
                 elif method == "turn/completed":
-                    if params["turn"]["status"] != "completed" or len(answer.encode()) > 128_000:
+                    status = params["turn"]["status"]
+                    if status != "completed":
                         error = json.dumps(params["turn"].get("error"))
                         if model_connection and ("buildplay_monthly_budget" in error or
                                                  ("would exceed your $" in error and "monthly agent budget" in error)):
                             raise MonthlyBudgetExceeded()
-                        raise ReviewTurnIncomplete("Incomplete review")
+                        raise ReviewTurnIncomplete(status)
+                    if len(answer.encode()) > 128_000:
+                        raise ReviewResultTooLarge("Review result exceeded the size limit")
                     try:
                         result = json.loads(answer)
                     except json.JSONDecodeError:

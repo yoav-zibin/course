@@ -920,6 +920,8 @@ def failed(state, job, phase, exc):
         error += ": " + str(exc)
     elif isinstance(exc, agent.ReviewCodexTimeout):
         error = f"{phase}: CodexTimeout ({exc.stage})"
+    elif isinstance(exc, agent.ReviewTurnIncomplete):
+        error += f" ({exc.reason})"
     elif isinstance(exc, BuildRouteUnavailable):
         error = "Build poll: HTTP 404, using capped backoff"
     elif isinstance(exc, BuildRequestTransportError):

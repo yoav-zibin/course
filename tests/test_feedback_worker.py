@@ -886,6 +886,10 @@ def test_compaction_events_do_not_interrupt_direct_reviews(worker, tmp_path, mon
     ("read", "CodexTimeout (turn processing)"),
     ("transport_json", "ReviewTransportJSONError"),
     ("result_json", "ReviewResultJSONError"),
+    ("failed", "ReviewTurnIncomplete (turn failed)"),
+    ("interrupted", "ReviewTurnIncomplete (turn interrupted)"),
+    ("private diagnostic", "ReviewTurnIncomplete (unknown turn status)"),
+    ("oversized", "ReviewResultTooLarge"),
 ])
 def test_retry_activity_identifies_codex_failure_stage(worker, tmp_path, monkeypatch, capsys, operation, label):
     from unittest.mock import MagicMock
@@ -900,16 +904,21 @@ def test_retry_activity_identifies_codex_failure_stage(worker, tmp_path, monkeyp
     session.request.return_value = {"thread": {"id": "session"}}
     if operation == "transport_json":
         session.read.side_effect = json.JSONDecodeError("invalid frame", "private diagnostic", 0)
-    elif operation == "result_json":
+    elif operation in {"result_json", "oversized"}:
         session.read.side_effect = [
             {"method": "item/completed", "params": {"item": {
-                "type": "agentMessage", "text": "private diagnostic",
+                "type": "agentMessage", "text": "private diagnostic" * (8_000 if operation == "oversized" else 1),
             }}},
             {"method": "turn/completed", "params": {"turn": {"status": "completed"}}},
         ]
+    elif operation in {"failed", "interrupted", "private diagnostic"}:
+        session.read.side_effect = [
+            {"method": "turn/completed", "params": {"turn": {"status": operation, "error": "private diagnostic"}}},
+        ]
     else:
         getattr(session, operation).side_effect = agent.CodexTimeout("private diagnostic")
-    with pytest.raises((agent.CodexTimeout, agent.ReviewTransportJSONError, agent.ReviewResultJSONError)) as failure:
+    with pytest.raises((agent.CodexTimeout, agent.ReviewTransportJSONError, agent.ReviewResultJSONError,
+                        agent.ReviewTurnIncomplete, agent.ReviewResultTooLarge)) as failure:
         agent.invoke(tmp_path, "review", agent.schema({"answer": agent.STRING}))
 
     with worker.queue.database(tmp_path) as db:
