@@ -32,6 +32,7 @@ def test_calendar_month_and_shared_reservations(monkeypatch):
     old = datetime.fromisoformat("2027-03-01T04:59:59+00:00").timestamp()
     monkeypatch.setattr(agent_usage.time, "time", lambda: old)
     store = platform._store
+    assert isinstance(store, QueryStore)
     feb = store.ref(agent_usage.MONTHS, f"{user}/2027-02")
     store.raw_put(feb, {
         "user_id": user, "month": "2027-02", "spent_nanodollars": 19_900_000_000,
@@ -41,6 +42,7 @@ def test_calendar_month_and_shared_reservations(monkeypatch):
     personal = ledger.context(user, "personal_agent", "assistant-1", "match assistance")
     feedback = ledger.context(user, "feedback", "report-2", "trusted review")
     first = ledger.reserve(build, MODEL, 1_000, 24_000, web_search=False)
+    assert first is not None
     assert first.month_ref.id == feb.id
     assert first.max_output_tokens == 9_750
     with pytest.raises(agent_usage.BudgetExceeded, match="March 1 at midnight ET"):
@@ -53,11 +55,13 @@ def test_calendar_month_and_shared_reservations(monkeypatch):
     with pytest.raises(agent_usage.BudgetExceeded):
         ledger.reserve(feedback, MODEL, 1, 100, web_search=False)
     other = platform.create_user(display_name="Other").id
-    assert ledger.reserve(ledger.context(other, "feedback", "report-3", "review"), MODEL,
-                          1_000, 24_000, web_search=False).max_output_tokens == 24_000
+    other_booking = ledger.reserve(ledger.context(other, "feedback", "report-3", "review"), MODEL,
+                                   1_000, 24_000, web_search=False)
+    assert other_booking is not None and other_booking.max_output_tokens == 24_000
 
     monkeypatch.setattr(agent_usage.time, "time", lambda: old + 1)
-    assert ledger.reserve(feedback, MODEL, 1_000, 24_000, web_search=False).max_output_tokens == 24_000
+    next_month = ledger.reserve(feedback, MODEL, 1_000, 24_000, web_search=False)
+    assert next_month is not None and next_month.max_output_tokens == 24_000
     records = ledger.inspect(user, "2027-02", 1, None)
     assert records["next_cursor"]
     second = ledger.inspect(user, "2027-02", 1, records["next_cursor"])
@@ -95,6 +99,7 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     month = agent_usage.month_at(time.time())
     store = platform._store
     assert isinstance(store, QueryStore)
+    assert isinstance(store, QueryStore)
     owner = store.get_user(user)
     assert owner is not None
     store.put_user(replace(owner, linked_accounts=(
@@ -110,6 +115,7 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     context = ledger.context(user, "feedback", "report-1", "review")
     for expect_alert in (False, True, True):
         booking = ledger.reserve(context, MODEL, 0, 100, web_search=False)
+        assert booking is not None
         ledger.settle(booking, response={"id": booking.call_ref.id, "usage": {"input_tokens": 0, "output_tokens": 1}})
         assert bool(store.raw_get(month_ref).get("alert_pending")) is expect_alert
     box = Outbox(tmp_path / "mail.sqlite3")
@@ -125,6 +131,7 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
 
     refreshed = ledger.context(user, "personal_agent", "request-2", "chat")
     booking = ledger.reserve(refreshed, MODEL, 0, 100, web_search=False)
+    assert booking is not None
     ledger.settle(booking, response={"id": booking.call_ref.id, "usage": {"input_tokens": 0, "output_tokens": 1}})
     enqueue.side_effect = box.enqueue
     ledger.send_alerts(mail, "owner@example.test")
@@ -164,6 +171,7 @@ def test_trusted_accounts_keep_accounting_without_budget_or_alerts(owner_pin):
     context = ledger.context(user_id, "feedback", "report-1", "trusted review")
     ledger.require_codex_budget(user_id)
     booking = ledger.reserve(context, MODEL, 1_000, 24_000, web_search=True)
+    assert booking is not None
     assert booking.max_output_tokens == 24_000
     ledger.settle(booking, response={"id": "resp", "usage": {"input_tokens": 1_000, "output_tokens": 100}})
     summary = ledger.inspect(user_id, month, 50, None)
@@ -198,6 +206,7 @@ def test_alert_counts_a_response_settled_after_account_merge(already_alerted):
     assert source is not None
     context = ledger.context(source_id, "feedback", "report-in-flight", "review")
     booking = ledger.reserve(context, MODEL, 0, 100, web_search=False)
+    assert booking is not None
     month = store.raw_get(booking.month_ref)["month"]
     survivor_ref = store.ref(agent_usage.MONTHS, f"{survivor.id}/{month}")
     source_spent = agent_usage.ALERT if already_alerted else agent_usage.ALERT // 2
@@ -270,11 +279,14 @@ def test_responses_counts_and_settles_each_tool_round(monkeypatch):
 
 def test_report_attribution_and_trusted_session_is_bound_to_report_version(monkeypatch):
     platform, user, ledger = account()
+    store = platform._store
+    assert isinstance(store, QueryStore)
     report = "a" * 32
-    header = platform._store.ref("bug_reports", report)
+    header = store.ref("bug_reports", report)
     row = {"id": report, "reporter_user_id": user, "status": "open", "updated_at": "v1", "build": True}
-    platform._store.raw_put(header, row)
-    assert ReportBuild(platform._store).usage_context({"id": report, "report_version": "v1"}, ledger).feature == "game_build"
+    store.raw_put(header, row)
+    context = ReportBuild(store).usage_context({"id": report, "report_version": "v1"}, ledger)
+    assert context is not None and context.feature == "game_build"
     app = create_app(platform, master_password="local-test", automation_port=8003,
                      game_builder_api_key="fake", agent_usage=ledger)
     local = TestClient(app, base_url="http://127.0.0.1:8003", client=("127.0.0.1", 12345))
@@ -296,5 +308,5 @@ def test_report_attribution_and_trusted_session_is_bound_to_report_version(monke
     assert args[1]["max_output_tokens"] == 24_000 and args[1]["store"] is False
     assert args[2].user_id == user and args[2].reference == report
 
-    platform._store.raw_put(header, {**row, "updated_at": "v2"})
+    store.raw_put(header, {**row, "updated_at": "v2"})
     assert local.post(proxy, headers=headers, json=body).status_code == 401
