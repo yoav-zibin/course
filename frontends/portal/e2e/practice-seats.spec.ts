@@ -255,28 +255,52 @@ test('game details show a shared player count and align play actions',async({pag
   await expect(seats).toBeInViewport({ratio:1});
 });
 
-test('phone game details keep the rules and all play modes reachable',async({page})=>{
+test('phone game details show primary play actions before optional explanations',async({page,hasTouch})=>{
   await page.setViewportSize({width:390,height:844});
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:{...fixture,game_logic_rules:'Advance once on your turn.'}}));
   await page.goto('/portal#game=practice-seat-fixture').then(()=>page.getByTestId('play-computer').waitFor());
   const rules=page.getByTestId('game-detail-rules');
-  const computer=page.getByTestId('play-computer');
-  const multiplayer=page.getByTestId('play-online');
+  const chooser=page.getByTestId('play-mode-section');
+  const computer=chooser.getByTestId('play-computer').getByRole('button');
+  const pass=chooser.getByTestId('play-pass').getByRole('button');
+  const invite=chooser.getByTestId('play-online').getByRole('button');
+  const explanations=chooser.getByRole('button',{name:'About these modes',exact:true});
+  const localDescription=chooser.getByText('Take turns with friends on one device.',{exact:true});
   await expect(rules).toBeInViewport();
   await rules.click();
   await expect(page.getByTestId('game-instructions')).toHaveText('Advance once on your turn.');
   await rules.click();
-  const computerBounds=await computer.boundingBox();
-  const onlineBounds=await multiplayer.boundingBox();
-  expect(computerBounds!.height).toBeLessThan(300);
-  expect(onlineBounds!.y).toBeGreaterThanOrEqual(computerBounds!.y+computerBounds!.height);
-  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).scrollIntoViewIfNeeded();
-  await expect(page.getByTestId('play-pass')).toBeInViewport();
-  for(const mode of ['computer','online','pass','random']){
-    const action=page.getByTestId('play-'+mode).getByRole('button');
-    await action.scrollIntoViewIfNeeded();
+  await page.getByRole('button',{name:'Players: 4',exact:true}).click();
+  for(const action of [computer,pass,invite]){
     await expect(action).toBeInViewport({ratio:1});
+    expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
+  const orderedModes=chooser.locator('[data-testid^="play-"]');
+  await expect.poll(()=>orderedModes.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-testid'))))
+    .toEqual(['play-computer','play-pass','play-online','play-random','play-community']);
+  await computer.focus();
+  await page.keyboard.press('Tab');
+  await expect(pass).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(invite).toBeFocused();
+  await expect(explanations).toHaveAttribute('aria-expanded','false');
+  await expect(localDescription).toHaveCount(0);
+  await explanations.click();
+  await expect(explanations).toHaveAttribute('aria-expanded','true');
+  await expect(localDescription).toBeVisible();
+  await expect(chooser.getByRole('button',{name:'Pass and play',exact:true})).toHaveCount(1);
+  await explanations.click();
+  await expect(localDescription).toHaveCount(0);
+  await expect(pass).toBeInViewport({ratio:1});
+  if(hasTouch)await pass.tap();
+  else await pass.click();
+  await expect(page.getByRole('button',{name:'I’m ready',exact:true})).toBeVisible();
+  await expect(page).toHaveURL(/#match=local-/);
+  const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  await expect.poll(async()=>{
+    const match=await savedMatch(page,id);
+    return [match?.match_kind,match?.players.length];
+  }).toEqual(['pass_and_play',4]);
 });
 
 test('clicking a scene action submits edits made in browser text fields',async({page})=>{
@@ -333,6 +357,7 @@ test('clicking a scene action submits edits made in browser text fields',async({
 });
 
 test('fixed-count and solo games skip the selector and mixed games default above one',async({page})=>{
+  await page.setViewportSize({width:820,height:900});
   const invite=page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true});
   const countsByGame:Record<string,number[]>={'practice-fixed':[2],'practice-mixed':[1,4,3],'practice-solo':[1]};
   await page.route(url=>/^\/games\/practice-(?:fixed|mixed|solo)(?:\/versions\/1)?$/.test(url.pathname),route=>{
@@ -358,6 +383,9 @@ test('fixed-count and solo games skip the selector and mixed games default above
   await expect(page.getByRole('button',{name:/^Players: /})).toHaveCount(0);
   const local=page.getByTestId('play-pass');
   await expect(local.getByRole('heading',{name:'Single player',exact:true})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect(invite).toHaveCount(0);
+  await expect(local.getByRole('button',{name:'Start game',exact:true})).toBeInViewport({ratio:1});
   await local.getByRole('button',{name:'Start game',exact:true}).click();
   await expect(page.getByRole('button',{name:'Advance',exact:true})).toBeVisible();
 });

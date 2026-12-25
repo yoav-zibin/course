@@ -240,6 +240,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
   const [starting,setStarting]=useState<PlayMode|null>(null);
   const [ratingBracket,setRatingBracket]=useState<{scope:string;lower:number;upper:number}>();
   const [rulesExpanded,setRulesExpanded]=useState(false);
+  const [modeDetailsExpanded,setModeDetailsExpanded]=useState(false);
   const [walkthroughOpen,setWalkthroughOpen]=useState(false);
   const [beginPlayFocus,setBeginPlayFocus]=useState(false);
   const playModeY=useRef(0);
@@ -255,7 +256,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     }).catch(()=>{});
     return ()=>{current=false;};
   },[p.account?.id,p.network,p.actions,bracketGameId,bracketScope]);
-  useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);setWalkthroughOpen(false);setBeginPlayFocus(false);},[game?.id]);
+  useEffect(()=>{setRulesExpanded(false);setModeDetailsExpanded(false);setSelectedPlayers(null);setWalkthroughOpen(false);setBeginPlayFocus(false);},[game?.id]);
   useEffect(()=>{
     if(!beginPlayFocus||walkthroughOpen)return;
     const frame=requestAnimationFrame(()=>scrollContentTo?.(playModeY.current));
@@ -314,7 +315,6 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
   const communityAllowed=game.renderer_type!=='html'&&(solo?passAllowed:onlineAllowed);
   const canChoose=(mode:PlayMode)=>mode==='community'?communityAllowed:mode==='pass'?passAllowed:!solo&&(mode==='computer'?computerAllowed:onlineAllowed);
   const columns=width>=1160?4:width>=600?2:1;
-  const modeCard=columns>1?s.modeCard:undefined;
   const computerTitle=copyText('Play against the computer');
   const multiplayerTitle=copyText('Multiplayer');
   const passTitle=t('ui.practice.pass','Pass and play');
@@ -359,27 +359,24 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
       setOnlineSetup(true);
     }else return run(()=>start(mode));
   };
-  const modes=[
-    computerAllowed&&!solo&&<Card key="computer" testID="play-computer" style={modeCard}><Title small>{computerTitle}</Title><Copy muted>{copyText('A match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
-        {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
-        <View style={s.modeAction}><Button disabled={Boolean(starting)} onPress={()=>chooseMode('computer')}>{computerTitle}</Button></View>
-    </Card>,
-    onlineAllowed&&<Card key="online" testID="play-online" style={modeCard}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
-        <View style={s.modeAction}><Button disabled={solo||Boolean(starting)} onPress={()=>chooseMode('online')}>{inviteLabel}</Button></View>
-    </Card>,
-    passAllowed&&<Card key="pass" testID="play-pass" style={modeCard}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted>{solo?copyText('A game saved to your account.'):copyText('Take turns with friends on one device.')}</Copy>
-        {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
-        <View style={s.modeAction}><Button disabled={Boolean(starting)} onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button></View>
-    </Card>,
-    onlineAllowed&&!solo&&<Card key="random" testID="play-random" style={modeCard}><Title small>{randomLabel}</Title><Copy muted>{randomHint}</Copy>
-        <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button></View>
-    </Card>,
-    communityAllowed&&<Card key="community" testID="play-community" style={modeCard}>
-        <Title small>{copyText('Community match')}</Title>
-        <Copy muted>{copyText('Play one shared match with everyone. The first legal move from your seat’s players counts.')}</Copy>
-        <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('community')}>{starting==='community'?copyText('Opening match…'):copyText('Community match')}</Button></View>
-    </Card>,
-  ].filter(Boolean);
+  const passModeTitle=solo?copyText('Single player'):passTitle;
+  const communityTitle=copyText('Community match');
+  const modes:Record<PlayMode,{title:string;description:string;label:string}>={
+    computer:{title:computerTitle,description:copyText('A match against computers, saved to your account. Your seat is chosen randomly.'),label:computerTitle},
+    online:{title:multiplayerTitle,description:copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.'),label:inviteLabel},
+    pass:{title:passModeTitle,description:solo?copyText('A game saved to your account.'):copyText('Take turns with friends on one device.'),label:solo?copyText('Start game'):passTitle},
+    random:{title:randomLabel,description:randomHint,label:starting==='random'?copyText('Finding a match…'):randomLabel},
+    community:{title:communityTitle,description:copyText('Play one shared match with everyone. The first legal move from your seat’s players counts.'),label:starting==='community'?copyText('Opening match…'):communityTitle},
+  };
+  const phoneOrder:PlayMode[]=['computer','pass','online','random','community'];
+  const wideOrder:PlayMode[]=['computer','online','pass','random','community'];
+  const phoneModes=phoneOrder.filter(canChoose);
+  const wideModes=wideOrder.filter(mode=>mode==='online'?onlineAllowed:canChoose(mode));
+  const needsDownload=!p.network&&!game.server_code;
+  const downloadNote=needsDownload?copyText('Connect once to download this game before playing offline.'):null;
+  const modeButton=(mode:PlayMode)=><Button
+    disabled={Boolean(starting)||!canChoose(mode)||(!p.network&&(mode==='random'||mode==='community'))}
+    onPress={()=>chooseMode(mode)}>{modes[mode].label}</Button>;
   if(walkthroughOpen){
     const walkthrough=walkthroughOf(game);
     if(!game.server_code||!game.declarative_ui||!walkthrough){
@@ -411,10 +408,27 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     <View testID="play-mode-section" onLayout={event=>{playModeY.current=event.nativeEvent.layout.y;}}
       style={[{gap:18,borderRadius:14},beginPlayFocus&&{borderWidth:2,borderColor:colors.accent,padding:12}]}>
       <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
-      <View style={s.modeStack}>
-        {Array.from({length:Math.ceil(modes.length/columns)},(_,row)=>
-          <View key={row} style={columns>1?s.modeRow:undefined}>{modes.slice(row*columns,(row+1)*columns)}</View>)}
-      </View>
+      {columns===1?<View style={s.phoneModeStack}>
+        {downloadNote&&(canChoose('computer')||canChoose('pass'))&&<Copy small muted>{downloadNote}</Copy>}
+        {phoneModes.map(mode=><View key={mode} testID={`play-${mode}`}>{modeButton(mode)}</View>)}
+        {phoneModes.length>0&&<Button secondary expanded={modeDetailsExpanded}
+          onPress={()=>setModeDetailsExpanded(value=>!value)}>{copyText('About these modes')}</Button>}
+        {modeDetailsExpanded&&phoneModes.length>0&&<Card>
+          {phoneModes.map(mode=><View key={mode} style={s.modeDescription}>
+            <Title small>{modes[mode].title}</Title>
+            <Copy muted>{modes[mode].description}</Copy>
+          </View>)}
+        </Card>}
+      </View>:<View style={s.modeStack}>
+        {Array.from({length:Math.ceil(wideModes.length/columns)},(_,row)=>
+          <View key={row} style={s.modeRow}>{wideModes.slice(row*columns,(row+1)*columns).map(mode=>
+            <Card key={mode} testID={`play-${mode}`} style={s.modeCard}>
+              <Title small>{modes[mode].title}</Title>
+              <Copy muted>{modes[mode].description}</Copy>
+              {downloadNote&&(mode==='computer'||mode==='pass')&&<Copy small muted>{downloadNote}</Copy>}
+              <View style={s.modeAction}>{modeButton(mode)}</View>
+            </Card>)}</View>)}
+      </View>}
     </View>
     {game.renderer_type!=='html'&&<GameLeaderboard gameId={game.id}/>}
     {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
@@ -679,4 +693,4 @@ export function LocalMatches() {
   </>;
 }
 
-const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},gameCardTitle:{fontSize:21,lineHeight:26,fontWeight:'800',letterSpacing:-0.5},favoriteButton:{width:48,height:48,flexShrink:0,borderRadius:24,alignItems:'center',justifyContent:'center'},modeStack:{gap:18},modeRow:{flexDirection:'row',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10},modeAction:{marginTop:'auto'}});
+const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},gameCardTitle:{fontSize:21,lineHeight:26,fontWeight:'800',letterSpacing:-0.5},favoriteButton:{width:48,height:48,flexShrink:0,borderRadius:24,alignItems:'center',justifyContent:'center'},modeStack:{gap:18},phoneModeStack:{gap:8},modeDescription:{gap:4},modeRow:{flexDirection:'row',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10},modeAction:{marginTop:'auto'}});
