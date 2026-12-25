@@ -1,5 +1,6 @@
 import {closestTarget, dragTarget, hitSecondaryPiece, pieceContains, pieceGeometry, pieceHitOrder, secondaryPieceGeometry, targetGeometry} from './interactions';
 import {dragPosition} from './dragPosition';
+import {pieceActions} from './validation';
 import type {GameSpec, Point, Scene} from './types';
 
 export type BoardRect = Point & {width:number;height:number};
@@ -23,7 +24,7 @@ export function boardInputGeometry(spec:GameSpec,scene:Scene,order:ReadonlyMap<s
       ?`M ${corner(-rx,0)} A ${rx} ${ry} ${piece.rotation??0} 1 0 ${corner(rx,0)} A ${rx} ${ry} ${piece.rotation??0} 1 0 ${corner(-rx,0)} Z`
       :`M ${corner(-rx,-ry)} L ${corner(rx,-ry)} L ${corner(rx,ry)} L ${corner(-rx,ry)} Z`;
     return [piece.id,{...geometry,pressPath,
-      directTouchGrid:spec.piece_types[piece.type].touch_grid_drop_direct===true,
+      directTouchGrid:spec.piece_types[piece.type].touch_grid_drop_direct===true&&pieceActions(piece).includes('move'),
       targets:targets.filter(target=>piece.move_targets?.includes(target.id))}];
   }));
   return {pieces,targets,hits:pieceHitOrder(scene,order).map(piece=>pieceGeometry(spec,piece)),secondaryHits:secondaryPieceGeometry(spec,scene)};
@@ -65,7 +66,7 @@ export function projectPiece(canvas:Projection,at:Point,grab:Point,piece:InputPi
   const lifted=dragPosition(at,grab,{width:piece.size.width*scaleX,height:piece.size.height*scaleY},canvas,touch);
   const point=scenePoint(canvas,lifted);
   const finger=touch&&(released||piece.directTouchGrid)?scenePoint(canvas,at):undefined;
-  const target=dragTarget(piece.targets,point,16/scale,finger,piece.directTouchGrid);
+  const target=dragTarget(piece.targets,point,16/scale,finger,piece.directTouchGrid,released);
   const center=target?.center??point;
   return {target,x:center.x-piece.center.x,y:center.y-piece.center.y};
 }

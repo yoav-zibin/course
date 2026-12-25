@@ -143,6 +143,36 @@ test('touch release uses the finger only inside one eligible grid cell after a l
     {id:'free-target',board:'free',position:{x:destination.center.x,y:destination.center.y}}]};
   const freeSource={...moving,move_targets:['upper','free-target']};
   assert.equal(hitDragTarget(free,freeTarget,freeSource,upper,0,destination.center,true)?.id,'upper');
+
+  // An eligible non-grid target also makes the direct hit ambiguous.
+  const mixed={...freeSource,move_targets:['destination','upper','free-target']};
+  const mixedScene={...freeTarget,pieces:[mixed]};
+  const mixedNative=boardInputGeometry(free,mixedScene,new Map()).pieces.source;
+  const missed={...mixed,move_targets:['destination','free-target']};
+  const missedScene={...freeTarget,pieces:[missed]};
+  const missedNative=boardInputGeometry(free,missedScene,new Map()).pieces.source;
+  const miss={x:-100,y:-100};
+  for(const released of [false,true]){
+    assert.equal(hitDragTarget(free,mixedScene,mixed,upper,0,destination.center,true,released)?.id,'upper');
+    assert.equal(projectPiece(canvas,inside,grab,mixedNative,true,released).target?.id,'upper');
+    // The existing release fallback still checks only grid targets.
+    const fallback=released?'destination':undefined;
+    assert.equal(hitDragTarget(free,missedScene,missed,miss,0,destination.center,true,released)?.id,fallback);
+    assert.equal(projectPiece(canvas,inside,grab,missedNative,true,released).target?.id,fallback);
+  }
+
+  const inactive={...token,hidden:true};
+  const inactiveScene={...gridScene,pieces:[inactive]};
+  const inactiveNative=boardInputGeometry(opted,inactiveScene,new Map()).pieces.source;
+  const stockInactive=boardInputGeometry(grid,inactiveScene,new Map()).pieces.source;
+  assert.equal(inactiveNative.directTouchGrid,false);
+  assert.equal(validEvent(inactiveScene,drop),false);
+  for(const released of [false,true]){
+    assert.equal(hitDragTarget(opted,inactiveScene,inactive,miss,0,destination.center,true,released)?.id,
+      released?'destination':undefined);
+    assert.deepEqual(projectPiece(canvas,inside,grab,inactiveNative,true,released),
+      projectPiece(canvas,inside,grab,stockInactive,true,released));
+  }
 });
 
 

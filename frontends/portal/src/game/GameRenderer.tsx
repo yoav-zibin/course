@@ -667,9 +667,9 @@ function Renderer({spec, identity, message, presentationHistory, onMove, onError
     const {scale,scaleX,scaleY}=projectCanvas(c.width,c.height,c.view,c.fill);
     const lifted=dragPosition(at,g.grab,{width:size.width*scaleX,height:size.height*scaleY},c,g.touch);
     const point=actions.current.boardPoint(lifted,false),scene=sceneRef.current;
-    const directFirst=spec.piece_types[piece.type].touch_grid_drop_direct===true;
+    const directFirst=spec.piece_types[piece.type].touch_grid_drop_direct===true&&pieceActions(piece).includes('move');
     const finger=g.touch&&(released||directFirst)?actions.current.boardPoint(at,false):undefined;
-    const target=hitDragTarget(spec,scene,piece,point,16/scale,finger,directFirst);
+    const target=hitDragTarget(spec,scene,piece,point,16/scale,finger,directFirst,released);
     return {id:piece.id,at:target?position(spec,target):point,target:target?.id};
   }
   const hitVisibleTarget=(scene:Scene,point:Point,piece?:Piece)=>
