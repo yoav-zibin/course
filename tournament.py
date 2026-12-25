@@ -669,7 +669,7 @@ def history(store, code, tier: Tier, cursor):
     query = (collection.where(filter=FieldFilter("code", "==", code))
              .where(filter=FieldFilter("status", "in", ["awarded", "cancelled"]))
              .order_by("start", direction="DESCENDING").order_by("__name__", direction="DESCENDING")
-             .select(["tier", "status", "start", "entrants", "winner"]).limit(page_size + 1))
+             .select(["id", "tier", "status", "start", "entrants", "winner"]).limit(page_size + 1))
     if after := decode_cursor(scope, cursor):
         timestamp, doc_id = after.split("|")
         query = query.start_after({"start": dt.datetime.fromisoformat(timestamp),
@@ -683,7 +683,7 @@ def history(store, code, tier: Tier, cursor):
             continue
         entrants = row.get("entrants", ())
         winner = next((public_name(entry["name"]) for entry in entrants if entry["id"] == row.get("winner")), None)
-        items.append({"id": document.id, "start": row["start"], "status": row["status"], "champion": winner})
+        items.append({"id": row["id"], "start": row["start"], "status": row["status"], "champion": winner})
     next_cursor = None
     if len(documents) > page_size:
         last = documents[page_size - 1]
