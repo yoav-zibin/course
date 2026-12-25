@@ -518,7 +518,8 @@ class BuildTeam:
             first, end, groups = section
             plan = {**self.plan, "mechanics": self.plan["mechanics"][first:end]}
             max_cases = (checks.MAX_CASES - 12) // groups
-        presentation = draft.get("declarative_ui") if additions else None
+        trusted_revision = self.revision and self.revision.get("delegated")
+        presentation = draft.get("declarative_ui") if additions or trusted_revision else None
         uncertainties = []
         replacing = []
         if rebuild:
@@ -665,12 +666,12 @@ class BuildTeam:
             instructions += ("\nAn earlier tester could not complete the suite. Review the untrusted "
                              "diagnostic independently. Try a different path or strategy with the same rules.")
             context["earlier_diagnostic"] = previous_gap
+        if presentation:
+            context["presentation"] = {k: v for k, v in presentation.items() if k != "assets"}
+            instructions += agent_text("team/ui-evidence")
         if additions:
             instructions += agent_text("team/supplemental")
             context.update(existing_cases=previous, review=additions)
-            if presentation:
-                context["presentation"] = {k: v for k, v in presentation.items() if k != "assets"}
-                instructions += agent_text("team/ui-evidence")
             if rebuild:
                 instructions += agent_text("team/invalid-paths")
                 context["invalid_paths"] = replacing

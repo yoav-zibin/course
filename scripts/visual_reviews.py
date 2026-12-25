@@ -184,15 +184,26 @@ def verify(queue, workflow, runs, workspace, api):
         # runs cannot certify full coverage. Honor legacy dispatches that
         # were already submitted before the monitor switched to schedules.
         token = check.get("token")
-        run = next((r for r in runs if token and r["event"] == "workflow_dispatch"
-                    and r["display_title"] == "Visual verification " + token), None)
-        if not run and check.get("run"):
-            tracked = check["run"]
-            run = api(f"actions/runs/{tracked['id']}/attempts/{tracked['attempt']}")
-        if not run:
-            run = next((r for r in runs if r["event"] == "schedule"
-                        and r["conclusion"] != "cancelled" and r["run_attempt"] == 1
-                        and datetime.fromisoformat(r["created_at"]).timestamp() >= check["started"]), None)
+        tracked = check.get("run")
+        if tracked:
+            run = next((r for r in runs if r["id"] == tracked["id"]
+                        and r["run_attempt"] == tracked["attempt"]), None)
+            if run is None:
+                run = api(f"actions/runs/{tracked['id']}/attempts/{tracked['attempt']}")
+        else:
+            run = next((r for r in runs if token and r["event"] == "workflow_dispatch"
+                        and r["display_title"] == "Visual verification " + token), None)
+            if run is None:
+                for candidate in runs:
+                    if (candidate["event"] != "schedule"
+                            or datetime.fromisoformat(candidate["created_at"]).timestamp() < check["started"]):
+                        continue
+                    # Only the first attempt ran the entire scheduled audit together.
+                    if candidate["run_attempt"] > 1:
+                        candidate = api(f"actions/runs/{candidate['id']}/attempts/1")
+                    if candidate["conclusion"] != "cancelled":
+                        run = candidate
+                        break
     if not run:
         if workflow == GATE and time.time() - check["started"] > 3 * 3600:
             queue.pop("check")

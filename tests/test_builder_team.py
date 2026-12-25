@@ -800,6 +800,44 @@ def test_trusted_rules_revision_still_requires_independent_review_and_preserves_
     assert build.authorized is None
 
 
+def test_trusted_revision_tester_can_correct_a_board_path_before_locking_cases(monkeypatch):
+    mechanics = ["Confirm a legal action on the revised board"]
+    draft = {"declarative_ui": {"ui_code": "revised renderer", "assets": {"icon": "fixture"}}}
+    implicit = {"script": "play the server move"}
+    explicit = {"script": "play the move using explicit board events"}
+    runs = []
+
+    def verify(inputs, checklist, cases, *, ui=False):
+        assert checklist == mechanics
+        runs.append((ui, cases[0]))
+        if ui and cases == [implicit]:
+            return {"ok": False, "case": 1, "error": "This move requires explicit UI events."}
+        return {"ok": True, "evidence": []}
+
+    def respond(instructions, prompt, **options):
+        assert json.loads(prompt)["presentation"] == {"ui_code": "revised renderer"}
+        assert team.agent_text("team/ui-evidence") in instructions
+        advance = options["advance"]
+        detail, schema = advance(json.dumps({"cases": [implicit], "defect": ""}))
+        assert "requires explicit UI events" in detail
+        assert schema is team.FIX_CASE
+        _, schema = advance(json.dumps({"replacement": explicit, "defect": ""}))
+        assert schema is team.SUITE
+        assert advance(json.dumps({"cases": [], "defect": ""})) is None
+        return "{}"
+
+    monkeypatch.setattr(team.checks, "verify", verify)
+    build = host(respond)
+    build.revision = {"delegated": True, "changed_fields": ["declarative_ui"]}
+    build.lock({"mechanics": mechanics})
+
+    build.validate(draft)
+    build.validate(draft, ui=True)
+
+    assert build.cases == [explicit]
+    assert runs == [(False, implicit), (True, implicit), (False, explicit), (True, explicit)]
+
+
 def test_revision_shows_changed_artwork_even_outside_sampled_frames():
     svg = {"media_type": "image/svg+xml", "uri": "data:image/svg+xml;base64,PHN2Zy8+"}
     png = {"media_type": "image/png", "uri": "data:image/png;base64,iVBORw0KGgo="}

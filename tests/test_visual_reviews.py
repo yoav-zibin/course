@@ -97,6 +97,28 @@ def test_waits_for_next_full_audit_and_tracks_its_attempt(review, tmp_path, monk
     assert "check" not in q and not q["history"]
 
 
+@pytest.mark.parametrize("workflow", ["site-visual.yml", "chat-visual.yml"])
+@pytest.mark.parametrize("first_result,rerun_result", [("success", None), ("failure", "success")])
+def test_scheduled_verification_uses_full_attempt_even_when_rerun_is_listed(
+        review, tmp_path, monkeypatch, workflow, first_result, rerun_result):
+    q = pending(review)
+    monkeypatch.setattr(review, "includes", lambda *args: True)
+    first = run(2, result=first_result, created_at="1970-01-01T00:00:10Z")
+    rerun = run(2, result=rerun_result, created_at=first["created_at"], run_attempt=2)
+    api = Mock(return_value=first)
+
+    review.verify(q, workflow, [rerun], tmp_path, api)
+
+    api.assert_called_once_with("actions/runs/2/attempts/1")
+    assert q["last_check"]["run"] == review.record(first)
+    assert q["last_check"]["result"] == first_result
+    assert "check" not in q
+    if first_result == "success":
+        assert len(q["history"]) == 1 and not q["open"]
+    else:
+        assert q["open"][-1] == review.record(first) and not q["history"]
+
+
 @pytest.mark.parametrize("ready,new_failure,ancestor,closed", [
     (True, False, True, True), (False, False, True, False),
     (True, True, True, False), (True, False, False, False)])
