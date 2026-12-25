@@ -1,5 +1,6 @@
 """Player screenshots and diagnostic bundles remain private, durable and bounded."""
 
+import asyncio
 import base64
 import copy
 import datetime as dt
@@ -12,7 +13,13 @@ from types import SimpleNamespace
 import pytest
 from starlette.requests import ClientDisconnect, Request
 
-from game_platform.bug_reports import MAX_REPORT_BYTES, REPORTS_PER_DAY, prepare_report_limits, report_diagnostics
+from game_platform.bug_reports import (
+    MAX_REPORT_BYTES,
+    REPORTS_PER_DAY,
+    _ReportArrivals,
+    prepare_report_limits,
+    report_diagnostics,
+)
 from game_platform.json_file_store import JsonFileStore
 from game_platform.query_store import QueryStore
 from game_platform.service import ConflictError, TooManyRequestsError
@@ -628,3 +635,37 @@ def test_personal_feedback_pages_keep_group_order_and_scope(api, store):
     assert [r["id"] for r in second["items"]] == ["c", "a"]
     assert second["next_cursor"] is None
     assert len(api.ok("GET", path, as_user=owner)["items"]) == 4
+
+
+def test_report_arrival_waiters_wake_together_and_release_finished_polls(monkeypatch):
+    arrivals = _ReportArrivals()
+
+    async def finish_without_arrival():
+        cursor = (await arrivals.poll(Request({"type": "http"}), ""))["cursor"]
+        request = Request({"type": "http"})
+        with monkeypatch.context() as patch:
+            patch.setattr("game_platform.bug_reports.ARRIVAL_WAIT_SECONDS", 0)
+            assert await arrivals.poll(request, cursor) == {"cursor": cursor, "reconcile": False, "ids": []}
+        assert request.state.long_poll_wait_ms >= 0
+        cancelled = asyncio.create_task(arrivals.poll(Request({"type": "http"}), cursor))
+        await asyncio.sleep(0)  # Register the waiter before cancelling it.
+        cancelled.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await cancelled
+        return cursor
+
+    async def submit_while_waiting(cursor):
+        requests = [Request({"type": "http"}) for _ in range(2)]
+        polls = [asyncio.create_task(arrivals.poll(request, cursor)) for request in requests]
+        await asyncio.sleep(0)
+        assert all(not task.done() for task in polls)
+        await asyncio.to_thread(arrivals.wake, "new-report")
+        first, second = await asyncio.wait_for(asyncio.gather(*polls), timeout=2)
+        assert first == second
+        assert first["cursor"] != cursor and not first["reconcile"]
+        assert first["ids"] == ["new-report"]
+        assert all(request.state.long_poll_wait_ms > 0 for request in requests)
+
+    cursor = asyncio.run(finish_without_arrival())
+    # This write also verifies that wake() never schedules work on the closed loop.
+    asyncio.run(submit_while_waiting(cursor))

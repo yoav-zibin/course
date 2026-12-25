@@ -17,7 +17,7 @@ import uuid
 from collections import deque
 from dataclasses import replace
 from pathlib import Path
-from threading import Condition
+from threading import Lock
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request
@@ -32,6 +32,7 @@ from game_platform.paging import decode_cursor, encode_cursor, page_size
 
 
 UPLOAD_TIMEOUT_SECONDS = 15
+ARRIVAL_WAIT_SECONDS = 15
 MAX_REPORT_BYTES = 760_000
 MAX_SCREENSHOT_CHARS = 500_000
 MAX_DIAGNOSTIC_BYTES = 100_000
@@ -756,21 +757,55 @@ def report_diagnostics(report):
     return _recent_diagnostics(clean_diagnostics(value))
 
 
+class _ReportArrivals:
+    """Wake local polls after commit. The durable list covers restarts and buffer rollover."""
+
+    def __init__(self) -> None:
+        self.arrivals: deque[tuple[int, str]] = deque(maxlen=256)
+        self.lock = Lock()
+        self.waiters: dict[asyncio.Event, asyncio.AbstractEventLoop] = {}
+        self.instance = uuid.uuid4().hex
+        self.sequence = 0
+
+    def wake(self, identifier: str) -> None:
+        with self.lock:
+            self.sequence += 1
+            self.arrivals.append((self.sequence, identifier))
+            # Report writes finish on worker threads. Wake each poll on its own loop.
+            for event, loop in self.waiters.items():
+                loop.call_soon_threadsafe(event.set)
+            self.waiters.clear()
+
+    async def poll(self, request: Request, cursor: str):
+        event = None
+        with self.lock:
+            if cursor == f"{self.instance}/{self.sequence}":
+                event = asyncio.Event()
+                self.waiters[event] = asyncio.get_running_loop()
+        if event is not None:
+            waiting = time.monotonic()
+            try:
+                async with asyncio.timeout(ARRIVAL_WAIT_SECONDS):
+                    await event.wait()
+            except TimeoutError:
+                pass
+            finally:
+                with self.lock:
+                    self.waiters.pop(event, None)
+                request.state.long_poll_wait_ms = (time.monotonic() - waiting) * 1000
+        with self.lock:
+            prefix, _, number = cursor.partition("/")
+            after = int(number) if prefix == self.instance and number.isascii() and number.isdigit() else -1
+            return {
+                "cursor": f"{self.instance}/{self.sequence}",
+                "reconcile": not self.sequence - len(self.arrivals) <= after <= self.sequence,
+                "ids": [identifier for index, identifier in self.arrivals if index > after],
+            }
+
+
 def make_router(platform_dependency, automation_dependency, caller_dependency):
     router = APIRouter()
-    # Fast wakeups carry identifiers only. The durable report list covers restarts,
-    # a rolled-over buffer, and a submission interrupted after the store commits.
-    arrivals = deque(maxlen=256)
-    arrival_condition = Condition()
-    instance = uuid.uuid4().hex
-    sequence = 0
-
-    def wake(identifier):
-        nonlocal sequence
-        with arrival_condition:
-            sequence += 1
-            arrivals.append((sequence, identifier))
-            arrival_condition.notify_all()
+    arrivals = _ReportArrivals()
 
     @router.post("/bug-reports", status_code=201)
     async def submit_report(request: Request, platform=Depends(platform_dependency), caller_id=Depends(caller_dependency)):
@@ -859,7 +894,7 @@ def make_router(platform_dependency, automation_dependency, caller_dependency):
                         name: created[name] for name in ("id", "status", "created_at")
                     })
                 result = {"id": row["id"], "status": row["status"], "created_at": now}
-            wake(row["id"])
+            arrivals.wake(row["id"])
             return result
 
         return await run_in_threadpool(save)
@@ -911,7 +946,7 @@ def make_router(platform_dependency, automation_dependency, caller_dependency):
                                                         changed_by="reporter", now=utc_now())
         if row is None:
             raise HTTPException(404, "Feedback not found")
-        wake(identifier)
+        arrivals.wake(identifier)
         return {"state": "deleted"}
 
     @router.get("/me/feedback/{identifier}/events")
@@ -942,7 +977,7 @@ def make_router(platform_dependency, automation_dependency, caller_dependency):
                     changed_by="reporter", now=utc_now())
             if row is None:
                 raise HTTPException(404, "Feedback not found")
-            wake(identifier)
+            arrivals.wake(identifier)
             return {"status": "accepted"}
 
         return await run_in_threadpool(save)
@@ -1008,7 +1043,7 @@ def make_router(platform_dependency, automation_dependency, caller_dependency):
             changed_by="portal-approver:" + user.id, now=now)
         if updated is None:
             raise HTTPException(409, "This proposal is no longer pending")
-        wake(identifier)
+        arrivals.wake(identifier)
         return {"decision": choice.decision}
 
     private = APIRouter(include_in_schema=False,
@@ -1093,16 +1128,8 @@ def make_router(platform_dependency, automation_dependency, caller_dependency):
         return {"accepted": True}
 
     @private.get("/admin/report-arrivals")
-    def report_arrivals(request: Request, cursor: str = Query(default="", max_length=100)):
-        with arrival_condition:
-            if cursor == f"{instance}/{sequence}":
-                waiting = time.monotonic()
-                arrival_condition.wait(timeout=15)
-                request.state.long_poll_wait_ms = (time.monotonic() - waiting) * 1000
-            prefix, _, number = cursor.partition("/")
-            after = int(number) if prefix == instance and number.isascii() and number.isdigit() else -1
-            return {"cursor": f"{instance}/{sequence}", "reconcile": not sequence - len(arrivals) <= after <= sequence,
-                    "ids": [identifier for index, identifier in arrivals if index > after]}
+    async def report_arrivals(request: Request, cursor: str = Query(default="", max_length=100)):
+        return await arrivals.poll(request, cursor)
 
     @private.get("/admin/bug-reports")
     def list_reports(status: Literal["open", "handling", "escalated", "handled", "deleted", "all"] = "open", limit: int = Query(default=50, ge=1, le=100),
