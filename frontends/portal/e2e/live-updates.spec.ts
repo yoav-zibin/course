@@ -4,7 +4,8 @@ import {createGame,createUser,expectPaintedMarks,expectTurnName,loginAs,uniqueNa
 test('the visitor Join button stays at its original position as a six-seat lobby fills',async({baseURL,page,request,hasTouch})=>{
   if (!baseURL || !['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw new Error('Disposable server required');
   await page.setViewportSize({width:390,height:844});
-  const game_id=await createGame(request,uniqueName('Growing lobby'),[6],['multiplayer']);
+  // Keep the existing two-seat fixture examples valid while opening a six-seat lobby.
+  const game_id=await createGame(request,uniqueName('Growing lobby'),[2,6],['multiplayer']);
   const host=await createUser(request,'Lobby host');
   const visitor=await createUser(request,'Lobby visitor');
   const headers=(user:typeof host)=>({'X-User-Id':user.id,'X-User-Password':user.password});
