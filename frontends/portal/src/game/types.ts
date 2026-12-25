@@ -14,6 +14,8 @@ export type PieceType = {
   asset?: string; back_asset?: string; action_outline?: 'rect' | 'ellipse' | 'none';
   /** Dim explicit tap-only buttons while the renderer denies play. */
   board_button?: boolean;
+  /** Prefer a unique direct eligible grid hit for touch drag previews and drops. */
+  touch_grid_drop_direct?: boolean;
 };
 export type Motion = {
   move_ms?: number; roll_ms?: number; roll_settle_ms?: number; turn_pause_ms?: number;

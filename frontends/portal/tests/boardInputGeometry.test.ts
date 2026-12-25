@@ -4,7 +4,8 @@ import {boardHit,boardInputGeometry,projectCanvas,projectPiece,scenePoint,tapCho
 import type {GameSpec,Scene} from '../src/game/types';
 
 import {pieceGrabOffset} from '../src/game/dragPosition';
-import {piecePickup} from '../src/game/interactions';
+import {hitDragTarget,piecePickup,validEvent} from '../src/game/interactions';
+import {validateSpec} from '../src/game/validation';
 
 const spec:GameSpec={
   format:'buildplay-ui',version:1,viewport:{width:200,height:200},
@@ -108,6 +109,40 @@ test('touch release uses the finger only inside one eligible grid cell after a l
     new Map()).pieces.source;
   assert.equal(projectPiece(canvas,inside,grab,expanded,true).target?.id,'upper');
   assert.equal(projectPiece(canvas,inside,grab,expanded,true,true).target?.id,'upper');
+  const opted:GameSpec={...grid,piece_types:{token:{...grid.piece_types.token,touch_grid_drop_direct:true}}};
+  assert.equal(validateSpec(opted).piece_types.token.touch_grid_drop_direct,true);
+  const malformed={...opted,piece_types:{token:{...opted.piece_types.token,touch_grid_drop_direct:'true'}}};
+  assert.throws(()=>validateSpec(malformed));
+  const moving={...token,move_targets:['destination','upper']};
+  const optedScene={...gridScene,pieces:[moving]};
+  const optedGeometry=boardInputGeometry(opted,optedScene,new Map());
+  const direct=optedGeometry.pieces.source;
+  assert.equal(projectPiece(canvas,inside,grab,direct,true).target?.id,'destination');
+  assert.equal(projectPiece(canvas,inside,grab,direct,true,true).target?.id,'destination');
+  assert.deepEqual(projectPiece(canvas,inside,grab,direct,false,true),
+    projectPiece(canvas,inside,grab,expanded,false,true));
+  assert.equal(boardHit(optedGeometry,destination.center,'source',true).target?.id,'destination');
+  const drop={type:'drop' as const,id:'source',piece_id:'source',target_id:'destination'};
+  assert.equal(validEvent(optedScene,drop),true);
+  assert.equal(validEvent(optedScene,{...drop,target_id:'unbound'}),false);
+
+  const upper=resolved.targets.find(target=>target.id==='upper')!.center;
+  // The web responder uses the same precedence over already projected points.
+  assert.equal(hitDragTarget(opted,optedScene,moving,upper,0,destination.center,true)?.id,'destination');
+  assert.equal(hitDragTarget(grid,optedScene,moving,upper,0,destination.center,false)?.id,'upper');
+  assert.equal(hitDragTarget(opted,optedScene,moving,upper,0,scenePoint(canvas,outside),true)?.id,'upper');
+  assert.equal(hitDragTarget(opted,optedScene,moving,upper,0,scenePoint(canvas,unbound),true)?.id,'upper');
+
+  const overlapping={...optedScene,targets:[...gridScene.targets!,
+    {id:'overlap',board:'board',position:{cell:'35'}}]};
+  const overlapSource={...moving,move_targets:[...moving.move_targets,'overlap']};
+  assert.equal(hitDragTarget(opted,overlapping,overlapSource,upper,0,destination.center,true)?.id,'upper');
+
+  const free:GameSpec={...opted,boards:[...opted.boards,{id:'free',kind:'free',width:576,height:669}]};
+  const freeTarget={...optedScene,targets:[...gridScene.targets!,
+    {id:'free-target',board:'free',position:{x:destination.center.x,y:destination.center.y}}]};
+  const freeSource={...moving,move_targets:['upper','free-target']};
+  assert.equal(hitDragTarget(free,freeTarget,freeSource,upper,0,destination.center,true)?.id,'upper');
 });
 
 

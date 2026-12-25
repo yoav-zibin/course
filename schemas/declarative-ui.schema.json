@@ -517,6 +517,10 @@
           "type": "boolean",
           "description": "Opt a piece type styled as a board button into disabled dimming. Applies to pieces with only an explicitly declared tap action and uses the existing renderer input gate. Does not grant actions or affect layout."
         },
+        "touch_grid_drop_direct": {
+          "type": "boolean",
+          "description": "Prefer a unique unpadded eligible grid target directly under a touch drag. Otherwise use the usual lifted artwork and release fallback."
+        },
         "font_size": {
           "type": "number",
           "exclusiveMinimum": 0,

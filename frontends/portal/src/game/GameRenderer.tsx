@@ -10,7 +10,7 @@ import Svg, { Circle, Defs, Ellipse, Image as SvgImage, Line, Polygon, Polyline,
 import G from './SceneGroup';
 import type { Board, Control, GameSpec, Json, Motion, Piece, PieceAction, PieceType, Point, PresentationResult, Scene, StateMessage, Target, UIEvent } from './types';
 import { assetURI, boardCell, cameraLimits, contentBounds, pieceActions, position, validateSpec } from './validation';
-import { animateUpdate, canMove, historyChanges, piecePickup, hitTarget, hitTouchGridTarget, implicitPieceTap, pieceName, pieceSize, presentationSteps, targetBox, targetShape, validNumber, controlEnabled, eventAllowed, localOnlyControl, maySubmitMove } from './interactions';
+import { animateUpdate, canMove, historyChanges, piecePickup, hitTarget, hitDragTarget, implicitPieceTap, pieceName, pieceSize, presentationSteps, targetBox, targetShape, validNumber, controlEnabled, eventAllowed, localOnlyControl, maySubmitMove } from './interactions';
 import { AutoAdvanceController } from './autoAdvance';
 import { sceneFontFamily } from './fonts';
 import { runPreparedPresentation } from './runtime';
@@ -667,8 +667,9 @@ function Renderer({spec, identity, message, presentationHistory, onMove, onError
     const {scale,scaleX,scaleY}=projectCanvas(c.width,c.height,c.view,c.fill);
     const lifted=dragPosition(at,g.grab,{width:size.width*scaleX,height:size.height*scaleY},c,g.touch);
     const point=actions.current.boardPoint(lifted,false),scene=sceneRef.current;
-    const target=hitTarget(spec,scene,point,piece,16/scale)
-      ?? (released&&g.touch?hitTouchGridTarget(spec,scene,actions.current.boardPoint(at,false),piece):undefined);
+    const directFirst=spec.piece_types[piece.type].touch_grid_drop_direct===true;
+    const finger=g.touch&&(released||directFirst)?actions.current.boardPoint(at,false):undefined;
+    const target=hitDragTarget(spec,scene,piece,point,16/scale,finger,directFirst);
     return {id:piece.id,at:target?position(spec,target):point,target:target?.id};
   }
   const hitVisibleTarget=(scene:Scene,point:Point,piece?:Piece)=>
@@ -776,8 +777,7 @@ function Renderer({spec, identity, message, presentationHistory, onMove, onError
       if(g.moved){
         const held=current.current;
         const released=at.x>=0&&at.x<=held.width&&at.y>=0&&at.y<=held.height;
-        // The lifted artwork gets first choice. When it misses, a touch
-        // directly inside one eligible grid cell can complete the drop.
+        // Resolve release using the same touch priority as the drag preview.
         const target=released&&piece?.move_targets?.length?projectDrag(at,g,piece,true).target:undefined;
         if(target&&piece)actions.current.dispatch({type:'drop',id:piece.id,piece_id:piece.id,target_id:target});
         setDrag(null);
