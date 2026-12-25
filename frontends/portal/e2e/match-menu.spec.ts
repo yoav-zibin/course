@@ -553,7 +553,11 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
     expect(tabletChat.y).toBeCloseTo(tabletBoard.y,0);
     expect(tabletChat.width).toBeLessThan(tabletBoard.width);
     await expect(composer).toBeInViewport({ratio:1});
-    await composer.fill('Playing with chat open');
+    await expect(composer).toHaveValue('Playing with chat open');
+    await bar.getByRole('button',{name:'Close',exact:true}).click();
+    await expect(chat).toHaveCount(0);
+    await openChat();
+    await expect(composer).toHaveValue('Playing with chat open');
     const sent=page.waitForResponse(response=>new URL(response.url()).pathname===thread&&response.request().method()==='POST');
     await send.click();
     const receipt=await sent;

@@ -124,7 +124,11 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
   const [agent,setAgent]=useState<{scope:string;discovery:boolean;room?:string}|null>(null);
   const [activeRoom,setActiveRoom]=useState('');
   const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
-  useEffect(()=>{setAgent(null);setActiveRoom('');setCall(null);setIncomingCall(null);},[chatScope]);
+  const [chatDrafts,setChatDrafts]=useState<{scope:string;rooms:Record<string,string>}>();
+  useEffect(()=>{
+    setAgent(null);setActiveRoom('');setCall(null);setIncomingCall(null);
+    setChatDrafts(previous=>previous?.scope===chatScope?previous:undefined);
+  },[chatScope]);
   // OAuth callbacks and magic links hand the session back on the web: a
   // buildplay-auth postMessage to this window, or the stored response the
   // handoff page leaves in shared device storage before returning to the portal.
@@ -866,14 +870,28 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
       if(next.notificationId&&notificationScope.current===next.owner)await p.actions.readNotification(next.notificationId);
     });
   };
-  const chatView=screen==='chats'&&Chats&&<Chats key={shareSession} fill={fullChats} onRoomChange={recordChatRoom} onPageBack={goBack} menu={fullChats&&width<CHAT_SPLIT_WIDTH?{onVisibilityChange:onThreadHeader,open:onOpenMatchMenu,onForward:goForward,expanded:matchMenuOpen,count:menuBadgeCount(p)}:undefined} shared={shared?.items} removeShared={removeShared} revealSharedDraft={revealSharedDraft} readable={destinationVisible} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
+  const updateChatDraft=(roomId:string,change:React.SetStateAction<string>)=>{
+    setChatDrafts(previous=>{
+      if(notificationScope.current!==chatScope)return previous;
+      const rooms=previous?.scope===chatScope?previous.rooms:{};
+      const current=rooms[roomId]??'';
+      const draft=typeof change==='function'?change(current):change;
+      if(draft===current)return previous;
+      const next={...rooms};
+      if(draft)next[roomId]=draft;
+      else delete next[roomId];
+      return {scope:chatScope,rooms:next};
+    });
+  };
+  const drafts=chatDrafts?.scope===chatScope?chatDrafts.rooms:undefined;
+  const chatView=screen==='chats'&&Chats&&<Chats key={shareSession} roomDrafts={drafts} updateDraft={updateChatDraft} fill={fullChats} onRoomChange={recordChatRoom} onPageBack={goBack} menu={fullChats&&width<CHAT_SPLIT_WIDTH?{onVisibilityChange:onThreadHeader,open:onOpenMatchMenu,onForward:goForward,expanded:matchMenuOpen,count:menuBadgeCount(p)}:undefined} shared={shared?.items} removeShared={removeShared} revealSharedDraft={revealSharedDraft} readable={destinationVisible} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
   const boardMatch=p.selectedMatch;
   const activePlayers=boardMatch?.players.filter(player=>player.kind==='human'&&player.active!==false&&player.user_id)??[];
   const ownsSeat=activePlayers.some(player=>player.user_id===p.account?.id||player.user_id===p.account?.canonical_user_id);
   const matchMembers=p.account&&(ownsSeat||boardMatch?.tournament_id)&&boardMatch&&!isSinglePlayerMatch(boardMatch)
     ? [...new Set(activePlayers.map(player=>player.user_id!))].sort() : [];
   // iOS can present the match chat once the notification inbox has dismissed.
-  const matchChat=matchChatOpen&&Chats&&(!matchChatRoom||!inbox&&!inboxPresented) ? (actions:React.ReactNode,compact:boolean)=><Chats key={JSON.stringify(matchChatRoom??matchMembers)} fill
+  const matchChat=matchChatOpen&&Chats&&(!matchChatRoom||!inbox&&!inboxPresented) ? (actions:React.ReactNode,compact:boolean)=><Chats key={JSON.stringify(matchChatRoom??matchMembers)} fill roomDrafts={drafts} updateDraft={updateChatDraft}
     matchNavigation={{close:closeMatchChat,actions,room:matchChatRoom,compact,fullscreen:matchChatFullscreen,toggleFullscreen:toggleMatchChatFullscreen}} readable={destinationVisible} initialRoom={matchChatRoom??''} friend="" friendCode=""
     matchReactionId={!matchChatRoom&&boardMatch?.status==='ongoing'?boardMatch.id:undefined}
     initialMembers={!matchChatRoom&&matchMembers.length>=2&&matchMembers.length<=8?JSON.stringify(matchMembers):undefined}

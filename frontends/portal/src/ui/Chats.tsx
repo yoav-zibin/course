@@ -787,7 +787,7 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
   </View>;
 }
 
-export function Chats({onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0,fill=false,menu,matchNavigation}:ShareProps & {onRoomChange?:(id:string)=>void;onPageBack?:()=>boolean;fill?:boolean;initialMembers?:string;readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>;menu?:ChatMenu;matchNavigation?:MatchChatNavigation}){
+export function Chats({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0,fill=false,menu,matchNavigation}:ShareProps & {roomDrafts?:Record<string,string>;updateDraft:(roomId:string,change:React.SetStateAction<string>)=>void;onRoomChange?:(id:string)=>void;onPageBack?:()=>boolean;fill?:boolean;initialMembers?:string;readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>;menu?:ChatMenu;matchNavigation?:MatchChatNavigation}){
   const {p,openAccount}=useApp();
   if(!p.account){
     const signIn=<>
@@ -797,7 +797,7 @@ export function Chats({onRoomChange,onPageBack,matchReactionId,initialMembers,sh
     return matchNavigation ? <><MatchChatBar navigation={matchNavigation}/><View style={s.panel}>{signIn}</View></>
       : <PageContent page="chats">{signIn}</PageContent>;
   }
-  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame,fill,menu,matchNavigation}}/>;
+  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame,fill,menu,matchNavigation}}/>;
 }
 export function Calls({onCall,onMessage,readable}:{onCall:(call:Call)=>void;onMessage:(room:string)=>void;readable:boolean}){
   const {p,openAccount}=useApp();
@@ -986,7 +986,7 @@ function CallList({onCall,onMessage,readable}:Parameters<typeof Calls>[0]){
     </PageContent>
   </PagedScrollView>;
 }
-function Inbox({onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0,fill=false,menu,matchNavigation}:Parameters<typeof Chats>[0]){
+function Inbox({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0,fill=false,menu,matchNavigation}:Parameters<typeof Chats>[0]){
   const {p,run,navigate}=useApp(),scope=JSON.stringify([p.baseUrl,p.account!.id]);
   const me=p.account!.canonical_user_id||p.account!.id;
   const {width}=useWindowDimensions();
@@ -1011,18 +1011,6 @@ function Inbox({onRoomChange,onPageBack,matchReactionId,initialMembers,shared,re
   const changeMute=async(target:Room,muted:boolean)=>{
     const updated=await api('PUT','/messenger/rooms/'+target.id+'/mute?muted='+String(muted));
     inbox.acceptSummary(updated);
-  };
-  const [roomDrafts,setRoomDrafts]=useState<Record<string,string>>({});
-  const updateDraft=(roomId:string,change:React.SetStateAction<string>)=>{
-    setRoomDrafts(previous=>{
-      const current=previous[roomId]??'';
-      const draft=typeof change==='function'?change(current):change;
-      if(draft===current)return previous;
-      if(draft)return {...previous,[roomId]:draft};
-      const remaining={...previous};
-      delete remaining[roomId];
-      return remaining;
-    });
   };
   const rename=async(target:Room,title:string,expectedTitle:string)=>{
     const updated=await api('PATCH','/messenger/rooms/'+target.id+'/info',{title,expected_title:expectedTitle});
@@ -1190,7 +1178,7 @@ function Inbox({onRoomChange,onPageBack,matchReactionId,initialMembers,shared,re
     </Dialog>}
     {activeRoom?<Thread key={activeRoom.id} onPreview={setConfirmed} matchReactionId={activeRoom.id===matchRoom.current?matchReactionId:undefined} muted={inbox.page.summaries?.[activeRoom.id]?.muted??false}
       setMuted={muted=>changeMute(activeRoom,muted)} rename={(title,expected)=>rename(activeRoom,title,expected)} room={currentRoom(activeRoom)}
-      draft={roomDrafts[activeRoom.id]??''} setDraft={value=>updateDraft(activeRoom.id,value)}
+      draft={roomDrafts?.[activeRoom.id]??''} setDraft={value=>updateDraft(activeRoom.id,value)}
       {...{shared,removeShared,revealSharedDraft,endedCalls,me,scope,onCall,openInvite,pickGame,readable,fill,menu,matchNavigation}} back={()=>{setRoom(null);onRoomChange?.('');}} onPageBack={onPageBack} onPeople={()=>setCompose(true)}/>:
      wide&&<View style={[s.panel,s.empty]}><Title small>{copyText('Choose a conversation')}</Title><Copy muted>{copyText('Messages, calls, and shared games appear here.')}</Copy></View>}
   </View>;
