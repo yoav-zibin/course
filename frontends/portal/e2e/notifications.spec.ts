@@ -134,30 +134,35 @@ test('notification cards use the chat activity timestamp format',async({page,req
   }
 });
 
-test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL})=>{
-  await page.setViewportSize({width:820,height:1024});
-  await stubAccountCatalog(page.context());
-  await fakeWebPush(page,{stubPermission:false});
-  const user=await createUser(request,uniqueName('Blocked notifications'));
-  const session=await page.context().newCDPSession(page);
-  const {targetInfo:{browserContextId}}=await session.send('Target.getTargetInfo');
-  expect(browserContextId).toBeTruthy();
-  const permission={permission:{name:'notifications'},origin:new URL(baseURL!).origin,browserContextId};
-  await session.send('Browser.setPermission',{...permission,setting:'denied'});
-  await loginAs(page,user);
-  await page.goto('/portal').then(()=>waitForAccountCatalog(page));
-  await selectDrawerItem(page,'account');
-  const blocked=page.getByText('Notifications are blocked. Allow them in your browser or device settings.',{exact:true});
-  const enable=page.getByRole('button',{name:'Enable on this device',exact:true});
-  await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
-  await expect(blocked).toBeVisible();
-  await expect(enable).toHaveCount(0);
+test.describe('Browser notification permission',()=>{
+  // Headless Shell has no platform notification service, so its getter always reports denied.
+  test.use({channel:'chromium'});
 
-  await session.send('Browser.setPermission',{...permission,setting:'prompt'});
-  await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('default');
-  await expect(blocked).toHaveCount(0);
-  await expect(enable).toBeVisible();
-  await expect(enable).toBeEnabled();
+  test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL})=>{
+    await page.setViewportSize({width:820,height:1024});
+    await stubAccountCatalog(page.context());
+    await fakeWebPush(page,{stubPermission:false});
+    const user=await createUser(request,uniqueName('Blocked notifications'));
+    const session=await page.context().newCDPSession(page);
+    const {targetInfo:{browserContextId}}=await session.send('Target.getTargetInfo');
+    expect(browserContextId).toBeTruthy();
+    const permission={permission:{name:'notifications'},origin:new URL(baseURL!).origin,browserContextId};
+    await session.send('Browser.setPermission',{...permission,setting:'denied'});
+    await loginAs(page,user);
+    await page.goto('/portal').then(()=>waitForAccountCatalog(page));
+    await selectDrawerItem(page,'account');
+    const blocked=page.getByText('Notifications are blocked. Allow them in your browser or device settings.',{exact:true});
+    const enable=page.getByRole('button',{name:'Enable on this device',exact:true});
+    await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
+    await expect(blocked).toBeVisible();
+    await expect(enable).toHaveCount(0);
+
+    await session.send('Browser.resetPermissions',{browserContextId});
+    await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('default');
+    await expect(blocked).toHaveCount(0);
+    await expect(enable).toBeVisible();
+    await expect(enable).toBeEnabled();
+  });
 });
 
 test('a current account still sees a failed notification enrollment',async({page,request})=>{

@@ -204,7 +204,7 @@ jobs:
       - run: node --test tests/web/*.test.cjs
         if: matrix.shard == 1
       - run: bash scripts/prepare-browser-apt.sh
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --with-deps chromium
       - name: Check the builder's isolated renderer with the web bundle
         if: matrix.shard == 1
         run: PYTHONPATH=.. python tests/web/check_builder_preview.py
