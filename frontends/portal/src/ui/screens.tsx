@@ -363,7 +363,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
         : mode==='community'
         ? await p.actions.matchCommunity(game.id,players)
         : online
-        ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:players,bet_per_player:stake,...(timing?{timing}:{})})
+        ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:players,bet_per_player:stake,...(timing?{timing}:{turn_seconds:null})})
         : await p.actions.startPractice(game.id,{humans:computer?1:players,computers:computer?players-1:0,computerDifficulty,names,humanSeat:computer?Math.floor(Math.random()*players):0});
       setOnlineSetup(false);
       setPassSetup(false);
