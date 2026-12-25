@@ -2353,6 +2353,33 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     assert len(api.client.get(chat, headers=headers).json()["items"]) == 1
 
 
+def test_tournament_history_pages_by_start_and_keeps_prize_details_private(store):
+    import datetime as dt
+
+    api = api_for(store)
+    start = dt.datetime(2026, 12, 25, 17, tzinfo=dt.UTC)
+    code = "tournament-history"
+    with store.atomic():
+        for index in range(14):
+            identity = f"{index:032x}"
+            store.raw_put(store.ref("tournaments", identity), {
+                "id": identity, "code": code, "tier": "regular", "status": "awarded",
+                "start": start + dt.timedelta(days=index // 2), "winner": "winner-id",
+                "entrants": [{"id": "winner-id", "name": "Winner"}], "card": "private-prize",
+            })
+        store.raw_put(store.ref("tournaments", "current"), {
+            "code": code, "tier": "regular", "status": "playing", "start": start + dt.timedelta(days=10),
+        })
+    path = f"/tournaments/{code}/history"
+    page = api.ok("GET", path, params={"tier": "regular"})
+    assert [item["id"] for item in page["items"]] == [f"{i:032x}" for i in range(13, 1, -1)]
+    assert all(set(item) == {"id", "status", "start", "champion"} for item in page["items"])
+    assert page["items"][0]["champion"] == "Winner"
+    older = api.ok("GET", path, params={"tier": "regular", "cursor": page["next_cursor"]})
+    assert [item["id"] for item in older["items"]] == [f"{i:032x}" for i in (1, 0)]
+    assert older["next_cursor"] is None
+
+
 def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatch):
     import datetime as dt
     from typing import cast

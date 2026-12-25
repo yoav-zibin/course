@@ -687,7 +687,8 @@ def history(store, code, tier: Tier, cursor):
     next_cursor = None
     if len(documents) > page_size:
         last = documents[page_size - 1]
-        next_cursor = encode_cursor(scope, last.get("start").isoformat() + "|" + last.id)
+        last_row = last.to_dict() or {}
+        next_cursor = encode_cursor(scope, last_row["start"].isoformat() + "|" + last.id)
     return {"items": items, "next_cursor": next_cursor}
 
 
