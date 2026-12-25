@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+from typing import cast
 from unittest.mock import Mock
 
 import pytest
@@ -110,7 +111,7 @@ def test_scheduled_verification_uses_full_attempt_even_when_rerun_is_listed(
     review.verify(q, workflow, [rerun], tmp_path, api)
 
     api.assert_called_once_with("actions/runs/2/attempts/1")
-    last_check = q.get("last_check")
+    last_check = cast(object, q.get("last_check"))
     assert isinstance(last_check, dict)
     assert last_check.get("run") == review.record(first)
     assert last_check.get("result") == first_result
