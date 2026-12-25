@@ -1,4 +1,5 @@
 import type {Match, MatchKind} from '../core/types';
+import {copyText} from '../platform/i18n';
 
 export function matchKind(match: Match): MatchKind {
   if (match.match_kind === 'computer' || match.match_kind === 'pass_and_play' || match.match_kind === 'multiplayer') return match.match_kind;
@@ -8,6 +9,16 @@ export function matchKind(match: Match): MatchKind {
 }
 
 export function isSinglePlayerMatch(match: Match): boolean { return matchKind(match) !== 'multiplayer'; }
+
+export function practiceMatchLabel(match: Match): string | undefined {
+  const kind = matchKind(match);
+  if (kind === 'computer') return copyText('Against computers');
+  if (kind !== 'pass_and_play') return undefined;
+  const [player] = match.players;
+  const solo = match.players.length === 1 && player?.kind === 'human' && !player.vacant
+    && (match.target_player_count == null || match.target_player_count === 1);
+  return solo ? copyText('Single player') : copyText('Pass and play');
+}
 
 export function singlePlayerMatches(cloud: Match[], device: Match[]): Match[] {
   const matches = new Map<string, Match>();

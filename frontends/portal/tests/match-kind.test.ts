@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Match} from '../src/core/types';
-import {isSinglePlayerMatch, matchKind, matchSection, multiplayerMatches, singlePlayerMatches} from '../src/ui/match-kind';
+import {isSinglePlayerMatch, matchKind, matchSection, multiplayerMatches, practiceMatchLabel, singlePlayerMatches} from '../src/ui/match-kind';
 
 const match = (id: string, fields: Partial<Match> = {}): Match => ({id, game_id:'g', game_version:1, owner_user_id:'alice', status:'ongoing', players:[], turn_of_player_indices:[0], move_count:0, created_at:'2026-11-20T00:00:00Z', ...fields});
 
@@ -19,6 +19,20 @@ test('single-player list combines devices and cloud without duplicate or stale b
   assert.equal(result.length, 2);
   assert.equal(result.find(value => value.id === 'same'), device);
   assert.equal(result.some(value => value.id === 'public'), false);
+});
+
+test('practice captions distinguish true solo from shared and computer rosters', () => {
+  const human = {id:'a', user_id:'alice', kind:'human' as const, player_index:0};
+  const partner = {...human, id:'b', user_id:null, player_index:1};
+  const solo = match('solo', {match_kind:'pass_and_play', players:[human]});
+  assert.equal(practiceMatchLabel(solo), 'Single player');
+  assert.equal(practiceMatchLabel({...solo, match_kind:undefined, localMode:'pass'}), 'Single player');
+  assert.equal(practiceMatchLabel({...solo, players:[human, {...partner, vacant:true}]}), 'Pass and play');
+  assert.equal(practiceMatchLabel({...solo, players:[human, partner]}), 'Pass and play');
+  assert.equal(practiceMatchLabel({...solo, target_player_count:2}), 'Pass and play');
+  assert.equal(practiceMatchLabel({...solo, players:[]}), 'Pass and play');
+  assert.equal(practiceMatchLabel({...solo, match_kind:'computer'}), 'Against computers');
+  assert.equal(practiceMatchLabel({...solo, match_kind:'multiplayer', localMode:'pass'}), undefined);
 });
 
 test('one multiplayer card per ID keeps the latest state even across overlapping pages', () => {
