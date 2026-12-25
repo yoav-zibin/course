@@ -458,7 +458,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     {passSetup&&passAllowed&&!solo&&<PassAndPlayDialog key={players} players={players}
       displayName={p.profile?.display_name||p.account?.display_name} onClose={()=>setPassSetup(false)}
       onStart={names=>start('pass',undefined,names)}/>}
-    {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}
+    {onlineSetup&&!solo&&<Dialog visible avoidKeyboard title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}
       footer={pinInviteActions?<View style={{gap:8,paddingEnd:Platform.OS==='web'?8:0}}>{inviteActions}</View>:undefined}>
       <Copy>{stake===0?t('ui.stakes.free','Free match'):stake===1?copyText('1 token per person'):copyText('{v0} tokens per person',{v0:stake})}
         {' · '}{timing?.turn_seconds?copyText('{v0} seconds per turn',{v0:timing.turn_seconds}):speed?copyText('Speed match'):copyText('No clock')}</Copy>
