@@ -279,7 +279,7 @@ def main() -> None:
         agent_usage = None
         if config.firestore.enabled:
             budget_store = QueryStore(client, namespace=config.firestore.namespace) if ram_client is not None else store
-            agent_usage = AgentUsage(budget_store)
+            agent_usage = AgentUsage(budget_store, feedback_settings=config.bug_reports)
         app = create_app(
             platform,
             debug_tools=config.debug_tools,

@@ -6,7 +6,9 @@ import time
 import uuid
 from zoneinfo import ZoneInfo
 
+from game_platform.bug_reports import can_review_feedback, feedback_account_details
 from game_platform.build_policy import BuildError
+from game_platform.config import BugReportConfig
 from game_platform.paging import decode_cursor, encode_cursor
 from game_platform.query_store import retry_transaction
 
@@ -26,6 +28,30 @@ UNAVAILABLE = "The website agent is temporarily unavailable. Please try again la
 
 def month_at(now):
     return datetime.fromtimestamp(now, ET).strftime("%Y-%m")
+
+
+def alert_account_text(account):
+    def single_line(value):
+        return " ".join(str(value).split())
+
+    lines = [f"Display name: {single_line(account['display_name'])}"]
+    if account["user_code"]:
+        lines.append(f"User code: {single_line(account['user_code'])}")
+    if account["email"]:
+        lines.append(f"Account email: {single_line(account['email'])}")
+    registered = datetime.fromisoformat(account["created_at"]).astimezone(ET)
+    lines.append(f"Joined: {registered:%Y-%m-%d %Z}")
+    lines.append("Linked sign-in methods:")
+    for login in account["logins"]:
+        fields = [login[key] for key in ("display_name", "login", "username", "phone") if login.get(key)]
+        fields.extend(login.get("emails", ()))
+        label = single_line(login["kind"])
+        if fields:
+            label += " · " + ", ".join(dict.fromkeys(single_line(field) for field in fields))
+        lines.append(f"- {label}")
+    if not account["logins"]:
+        lines.append("- Guest account")
+    return "\n".join(lines) + "\n\n"
 
 
 def rates(inputs):
@@ -84,8 +110,9 @@ class Reservation:
 
 
 class AgentUsage:
-    def __init__(self, store):
+    def __init__(self, store, feedback_settings=None):
         self.store = store
+        self.feedback_settings = feedback_settings if feedback_settings is not None else BugReportConfig()
 
     def context(self, user_id, feature, reference, activity):
         return UsageContext(self, user_id, feature, reference, activity)
@@ -119,8 +146,11 @@ class AgentUsage:
 
     def require_codex_budget(self, user_id):
         def check():
+            user = self.active_account(user_id)
+            if can_review_feedback(user, self.feedback_settings):
+                return
             now = time.time()
-            _, _, available = self.account_budget(self.active_account(user_id), month_at(now))
+            _, _, available = self.account_budget(user, month_at(now))
             if available <= 0:
                 raise BudgetExceeded(now)
 
@@ -142,7 +172,8 @@ class AgentUsage:
             month = month_at(now)
             month_ref, months, available = self.account_budget(user, month)
             totals = months[0]
-            max_tokens = min(max_output, (available - fixed) // output_rate)
+            exempt = can_review_feedback(user, self.feedback_settings)
+            max_tokens = max_output if exempt else min(max_output, (available - fixed) // output_rate)
             if max_tokens < MIN_OUTPUT:
                 raise BudgetExceeded(now)
             reserved = fixed + max_tokens * output_rate
@@ -152,7 +183,7 @@ class AgentUsage:
                 "id": call_id, "user_id": user.id, "account_month": month_ref.id,
                 "month": month, "started_at": now, "feature": context.feature,
                 "activity": context.activity, "reference": context.reference, "model": model,
-                "reserved_nanodollars": reserved, "state": "reserved",
+                "reserved_nanodollars": reserved, "state": "reserved", "budget_exempt": exempt,
             })
             return Reservation(month_ref, call_ref, max_tokens)
 
@@ -198,7 +229,8 @@ class AgentUsage:
         # Settle the original reservation, then check the surviving account's
         # combined spending and alert history in the same transaction.
         user = self.resolve_account(call["user_id"])
-        if not user or user.deletion_started_at:
+        if (not user or user.deletion_started_at or call.get("budget_exempt")
+                or can_review_feedback(user, self.feedback_settings)):
             return
         month = call["month"]
         ref, months, _ = self.account_budget(user, month)
@@ -208,6 +240,7 @@ class AgentUsage:
             self.store.raw_put(ref, {**totals, "alert_pending": True, "alert": {
                 "spent_nanodollars": spent, "feature": call["feature"],
                 "activity": call["activity"], "reference": call["reference"],
+                "account_details": alert_account_text(feedback_account_details(user)),
             }})
 
     def inspect(self, user_id, month, limit, cursor):
@@ -226,12 +259,28 @@ class AgentUsage:
 
     def send_alerts(self, sender, recipient):
         for doc in self.store._query(MONTHS, [("alert_pending", "==", True)], limit=50):
-            row = doc.to_dict()
+            def pending_account():
+                row = self.store.raw_get(doc.reference)
+                if not row or not row.get("alert_pending"):
+                    return None
+                user = self.resolve_account(row["user_id"])
+                if not user or user.deletion_started_at or can_review_feedback(user, self.feedback_settings):
+                    self.store.raw_put(doc.reference, {**row, "alert_pending": False})
+                    return None
+                return row
+
+            row = retry_transaction(self.store, pending_account)
+            if row is None:
+                continue
             alert = row["alert"]
             user, month = row["user_id"], row["month"]
+            # Keep the exact payload of alerts already queued by older releases.
+            account = alert.get("account_details")
+            details = f"Estimated API spend at standard rates.\n\n{account}" if account else ""
             sender.send_message(
                 recipient, "BuildPlay user passed $10 in monthly agent usage",
                 f"Account {user} used ${alert['spent_nanodollars'] / DOLLAR:.2f} in {month} ET.\n"
+                f"{details}"
                 f"Activity: {alert['feature']} / {alert['activity']}\n"
                 f"Reference: {alert['reference']}\n"
                 f"Review usage on the admin listener at /admin/agent-usage/{user}?month={month}\n",

@@ -3,6 +3,7 @@ from datetime import datetime
 import json
 import time
 from unittest.mock import Mock
+from uuid import UUID
 
 from fastapi.testclient import TestClient
 import httpx
@@ -10,7 +11,9 @@ import pytest
 
 from game_platform import agent_usage, feedback_agent_model, game_builder_responses, senders
 from game_platform.api import create_app
+from game_platform.config import BugReportConfig
 from game_platform.game_builder_codex import MODEL
+from game_platform.models import LinkedAccount
 from game_platform.outbound_mail import Outbox, QueueError
 from game_platform.query_store import QueryStore
 from game_platform.report_build import ReportBuild
@@ -91,6 +94,14 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     platform, user, ledger = account()
     month = agent_usage.month_at(time.time())
     store = platform._store
+    owner = store.get_user(user)
+    store.put_user(replace(owner, linked_accounts=(
+        LinkedAccount(kind="email", identifier="player@example.test", linked_at=owner.created_at),
+        LinkedAccount(kind="phone", identifier="+15550100123", linked_at=owner.created_at),
+        LinkedAccount(kind="github", identifier="private-subject", linked_at=owner.created_at,
+                      provider_profile={"login": "player-github", "token": "private-token"}),
+        LinkedAccount(kind="apple", identifier="private-apple", linked_at=owner.created_at),
+    )))
     month_ref = store.ref(agent_usage.MONTHS, f"{user}/{month}")
     store.raw_put(month_ref, {"user_id": user, "month": month, "spent_nanodollars": agent_usage.ALERT - 10_000,
                              "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0})
@@ -106,6 +117,7 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     with pytest.raises(senders.SenderError):
         ledger.send_alerts(mail, "owner@example.test")
     assert store.raw_get(month_ref)["alert_pending"] is True
+    store.put_user(replace(store.get_user(user), display_name="Renamed after alert"))
 
     refreshed = ledger.context(user, "personal_agent", "request-2", "chat")
     booking = ledger.reserve(refreshed, MODEL, 0, 100, web_search=False)
@@ -121,7 +133,50 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     payload = json.loads(job["payload"])
     assert user in payload["text"] and "report-1" in payload["text"]
     assert "request-2" not in payload["text"]
+    for detail in ("Display name: Player", "player@example.test", "+15550100123", "player-github", "- apple"):
+        assert detail in payload["text"]
+    assert "private-" not in payload["text"] and "Renamed after alert" not in payload["text"]
     assert job["dedupe"] == f"agent-usage/{month_ref.id}"
+
+
+@pytest.mark.parametrize("owner_pin", [False, True])
+def test_trusted_accounts_keep_accounting_without_budget_or_alerts(owner_pin):
+    platform, user_id, ledger = account()
+    store = platform._store
+    user = store.get_user(user_id)
+    if owner_pin:
+        google = LinkedAccount(kind="google", identifier="owner-subject", linked_at=user.created_at)
+        store.put_user(replace(user, linked_accounts=(google,)))
+        ledger = agent_usage.AgentUsage(store, feedback_settings=BugReportConfig(feedback_owner_id=UUID(user_id)))
+    else:
+        store.put_user(replace(user, trusted_reporter=True))
+
+    month = agent_usage.month_at(time.time())
+    month_ref = store.ref(agent_usage.MONTHS, f"{user_id}/{month}")
+    store.raw_put(month_ref, {"user_id": user_id, "month": month, "spent_nanodollars": agent_usage.CAP,
+                             "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0})
+    context = ledger.context(user_id, "feedback", "report-1", "trusted review")
+    ledger.require_codex_budget(user_id)
+    booking = ledger.reserve(context, MODEL, 1_000, 24_000, web_search=True)
+    assert booking.max_output_tokens == 24_000
+    ledger.settle(booking, response={"id": "resp", "usage": {"input_tokens": 1_000, "output_tokens": 100}})
+    summary = ledger.inspect(user_id, month, 50, None)
+    assert summary["summary"]["spent_nanodollars"] == agent_usage.CAP + 3_000_000
+    assert "alert" not in summary["summary"] and summary["items"][0]["budget_exempt"] is True
+
+
+def test_alert_pending_when_account_becomes_trusted_is_suppressed():
+    platform, user, ledger = account()
+    store = platform._store
+    month = agent_usage.month_at(time.time())
+    month_ref = store.ref(agent_usage.MONTHS, f"{user}/{month}")
+    store.raw_put(month_ref, {"user_id": user, "month": month, "alert_pending": True,
+                             "alert": {"spent_nanodollars": agent_usage.ALERT + 1}})
+    store.put_user(replace(store.get_user(user), trusted_reporter=True))
+    mail = Mock()
+    ledger.send_alerts(mail, "owner@example.test")
+    mail.send_message.assert_not_called()
+    assert store.raw_get(month_ref)["alert_pending"] is False
 
 
 @pytest.mark.parametrize("already_alerted", [False, True])

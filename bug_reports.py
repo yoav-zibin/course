@@ -434,6 +434,10 @@ def approval_requester(platform, identifier):
         user = platform.get_user(identifier)
     except NotFoundError:
         return None
+    return feedback_account_details(user)
+
+
+def feedback_account_details(user):
     logins = []
     for account in user.linked_accounts:
         profile = account.provider_profile
