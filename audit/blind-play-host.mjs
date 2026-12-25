@@ -7,7 +7,7 @@ import {appendFile, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promi
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createInterface} from 'node:readline';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {isDeepStrictEqual} from 'node:util';
 import {
@@ -163,7 +163,7 @@ async function drag(page, touch, from, to) {
   }
 }
 
-async function perform(session, command) {
+export async function perform(session, command) {
   const {page, touch} = session;
   if (command.action === 'tap') {
     await (touch ? page.touchscreen.tap(command.x, command.y) : page.mouse.click(command.x, command.y));
@@ -174,11 +174,14 @@ async function perform(session, command) {
   } else if (touch) {
     const {width, height} = page.viewportSize();
     const from = {x: command.x, y: command.y};
-    session.scrollPoint = from;
-    await drag(page, touch, from, {
+    const to = {
       x: Math.min(width - 1, Math.max(0, from.x - command.deltaX)),
       y: Math.min(height - 1, Math.max(0, from.y - command.deltaY)),
-    });
+    };
+    // A stationary touch sequence can activate the control under the finger.
+    if (from.x === to.x && from.y === to.y) return;
+    session.scrollPoint = from;
+    await drag(page, touch, from, to);
     await waitForScrollLayout(page, from);
   } else {
     await page.mouse.move(command.x, command.y);
@@ -544,11 +547,13 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  // Only the trusted launcher sees failures on stderr. Reviewer protocol
-  // errors remain generic and never include Playwright/network diagnostics.
-  process.stderr.write((error instanceof UnsupportedSetup || error instanceof DisposableStartupError
-    ? error.message : `Blind Portal host could not complete ${starting}.`) + '\n');
-  if (diagnostics) process.stderr.write(`${error.stack || error}\n`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  main().catch(error => {
+    // Only the trusted launcher sees failures on stderr. Reviewer protocol
+    // errors remain generic and never include Playwright/network diagnostics.
+    process.stderr.write((error instanceof UnsupportedSetup || error instanceof DisposableStartupError
+      ? error.message : `Blind Portal host could not complete ${starting}.`) + '\n');
+    if (diagnostics) process.stderr.write(`${error.stack || error}\n`);
+    process.exitCode = 1;
+  });
+}

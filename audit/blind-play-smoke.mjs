@@ -6,8 +6,25 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createInterface} from 'node:readline';
 import {setTimeout as delay} from 'node:timers/promises';
+import {perform} from './blind-play-host.mjs';
 
 const [catalog, output] = process.argv.slice(2);
+
+async function testStationaryMobileScroll() {
+  const touchEvents = [];
+  const session = {
+    page: {viewportSize: () => ({width: 390, height: 667}), evaluate: async () => 'stable'},
+    touch: {send: async (_method, event) => { touchEvents.push(event.type); }},
+  };
+  for (const command of [
+    {x: 195, y: 333, deltaX: 0, deltaY: 0},
+    {x: 0, y: 666, deltaX: 80, deltaY: -80},
+  ]) {
+    await perform(session, {action: 'scroll', ...command});
+    assert.deepEqual(touchEvents, [], 'A scroll with no travel must not send a tap');
+    assert.equal(session.scrollPoint, undefined);
+  }
+}
 
 async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog, waitForTurn = false} = {}) {
   const name = rosterCatalog ? 'mobile-scroll-roster' : scrollOnly ? 'mobile-scroll' : mode;
@@ -218,6 +235,8 @@ async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog, waitFo
     throw error;
   }
 }
+
+await testStationaryMobileScroll();
 
 const [boardFixture] = JSON.parse(await readFile(catalog, 'utf8'));
 const rosterCatalog = path.join(output, 'roster-catalog.json');
