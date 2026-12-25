@@ -2386,7 +2386,8 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
         api.ok("POST", path + "/enter", as_user=uid, json=body)
     current = api.ok("GET", path, params={"tier": "regular"})
     edition = current["id"]
-    assert current["can_enter"] and current["start"] == "2026-12-25T17:00:00Z"
+    assert current["can_enter"]
+    assert dt.datetime.fromisoformat(current["start"]) == dt.datetime(2026, 12, 25, 17, 0, tzinfo=dt.UTC)
     assert current["winner_tokens"] == 1000 and current["runner_up_tokens"] == 100
     ref = store.ref("tournaments", edition)
     now = dt.datetime(2026, 12, 25, 16, 0, tzinfo=dt.UTC)
