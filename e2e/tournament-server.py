@@ -48,12 +48,12 @@ def serve():
     class TimeChange(BaseModel):
         now: dt.datetime
 
-    now = dt.datetime(2026, 12, 15, 15, 30, tzinfo=dt.UTC)
+    now: dt.datetime = dt.datetime(2026, 12, 15, 15, 30, tzinfo=dt.UTC)
     store = QueryStore.initialize(firestore.Client(project="demo-game-platform"),
                                   namespace="tournament_e2e_" + uuid.uuid4().hex)
     push = RecordedPush()
     platform = ScalablePlatform(store=store, clock=lambda: now, push_notifier=push)
-    platform._wake_after = lambda _: None
+    platform._wake_after = lambda delay=0.1: None
     platform._ensure_bundled_game(4)
     game = store.get_game("bundled-tictactoe")
     assert game is not None and game.game_code is not None

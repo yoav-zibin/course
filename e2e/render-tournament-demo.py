@@ -43,7 +43,7 @@ def render(manifest: Path, output: Path) -> None:
             png = clips / f"{index:03}.png"
             canvas.save(png)
             timeline.extend((f"file {png.name}", f"duration {frame['seconds']}"))
-        timeline.append(f"file {png.name}")
+        timeline.append(f"file {len(frames):03}.png")
         (clips / "timeline.txt").write_text("\n".join(timeline) + "\n")
         subprocess.run([
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "1",
