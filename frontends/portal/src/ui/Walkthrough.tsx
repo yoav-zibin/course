@@ -44,10 +44,10 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
   onBeginPlay?: () => void;
 }) {
   const {width,height} = useWindowDimensions();
-  // Keep the caption and controls in view on large landscape displays.
-  // Short landscape screens still need the full scrollable board.
-  const dockNavigation = viewportHeight > 0 && (width < height || viewportHeight >= 600);
-  const [bodyHeight, setBodyHeight] = useState(0);
+  // In a short viewport the wrapped footer can consume the space the fixed
+  // board and caption share. Use the page's normal scrolling layout there.
+  const dockNavigation = viewportHeight >= (width < height ? 440 : 600);
+  const [boardHeight, setBoardHeight] = useState(0);
   const [captionHeight, setCaptionHeight] = useState(16);
   const {p} = useApp();
   const t = (key: string, fallback: string, params: Record<string, unknown> = {}) => text(p, key, fallback, params);
@@ -124,8 +124,7 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
   const board = message
     ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
         <GameRenderer identity={game} spec={game.declarative_ui} movePulse={game.match_display?.move_pulse} message={message} showToolbar={false} suppressAutoAdvance
-          frameHeight={dockNavigation && bodyHeight > 0
-            ? Math.max(96, bodyHeight - (range ? 0 : captionHeight)) : undefined}
+          frameHeight={dockNavigation && boardHeight > 0 ? boardHeight : undefined}
           contextKey={`walkthrough:${game.id}:${game.version}`}
           onScene={(_scene, applied) => {
             paint.current.move = applied.move_count ?? null;
@@ -185,18 +184,22 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
     </Row>
     {error ? <Notice error>{error}</Notice> : null}
     {dockNavigation
-      ? <ScrollView testID="walkthrough-body-scroll" nestedScrollEnabled
-          onLayout={event => setBodyHeight(Math.floor(event.nativeEvent.layout.height))}
-          style={{flex: 1,minHeight: 0}}>
-          {board}
-          {/* The board shrinks when a caption replaces the playback controls.
-              Paint the spacing too, so the previous SVG cannot show through above the text. */}
-          {!range && <View style={{backgroundColor: colors.background, paddingTop: 16,
-                ...(caption ? {} : {height: captionHeight})}}
-              onLayout={caption ? event => setCaptionHeight(Math.ceil(event.nativeEvent.layout.height)) : undefined}>
-            {caption}
-          </View>}
-        </ScrollView>
+      ? <View testID="walkthrough-body" style={{flex: 1, minHeight: 0}}>
+          <View style={{flex: 1, minHeight: 0, overflow: 'hidden'}}
+              onLayout={event => setBoardHeight(Math.floor(event.nativeEvent.layout.height))}>
+            {board}
+          </View>
+          {/* The caption sizes alongside the board in this layout pass. A long
+              explanation can scroll here while the board and footer stay visible. */}
+          {!range && (caption
+            ? <ScrollView testID="walkthrough-caption-scroll" nestedScrollEnabled
+                style={{flexGrow: 0, flexShrink: 1, maxHeight: '45%', backgroundColor: colors.background}}
+                contentContainerStyle={{paddingTop: 16, backgroundColor: colors.background}}
+                onLayout={event => setCaptionHeight(Math.ceil(event.nativeEvent.layout.height))}>
+                {caption}
+              </ScrollView>
+            : <View style={{height: captionHeight, maxHeight: '45%', backgroundColor: colors.background}}/>)}
+        </View>
       : board}
     <Card testID="walkthrough-navigation">
       {!dockNavigation && (settlingLastStep

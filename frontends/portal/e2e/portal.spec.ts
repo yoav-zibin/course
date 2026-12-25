@@ -601,17 +601,36 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   const created=await game(request,uniqueName('Walkthrough playback'));
   // Three silent replies separate the opening from the winning move.
   const moves=[4,0,2,6,3,7,5];
-  const captions=['Take the center.','Claim a corner.','Threaten the diagonal.',null,null,null,'Complete the middle row to win.'];
-  created.walkthrough={steps:[{text:'Make a line of three.'},...moves.map((cell,index)=>({move:{cell},text:captions[index]}))]};
+  const opening='Make a straight line of three of your marks. X goes first.';
+  const captions=['Take the center. Four winning lines pass through this square, so it is a strong opening move.','Claim a corner.','Threaten the diagonal.',null,null,null,'Complete the middle row to win.'];
+  created.walkthrough={steps:[{text:opening},...moves.map((cell,index)=>({move:{cell},text:captions[index]}))]};
   await page.route(url=>url.pathname===`/games/${created.id}`||url.pathname===`/games/${created.id}/versions/${created.version}`,route=>route.fulfill({json:created}));
   const walkthrough=page.getByTestId('game-detail-walkthrough');
   await page.goto(`/portal#game=${created.id}`).then(()=>expect(walkthrough).toBeInViewport({ratio:1}));
+  const firstCaptionFrames=await page.evaluateHandle(captions=>{
+    const samples:Record<string,{bottom:number;visibleBottom:number}>={};
+    let frame:number;
+    const observe=()=>{
+      const caption=document.querySelector('[data-testid="walkthrough-text"]');
+      const text=caption?.textContent;
+      const scroller=caption?.closest('[data-testid="walkthrough-caption-scroll"]');
+      if(caption&&text&&captions.includes(text)&&scroller&&!(text in samples)){
+        const range=document.createRange();
+        range.selectNodeContents(caption);
+        const {height,bottom}=range.getBoundingClientRect();
+        if(height>0) samples[text]={bottom,visibleBottom:Math.min(scroller.getBoundingClientRect().bottom,innerHeight)};
+      }
+      frame=requestAnimationFrame(observe);
+    };
+    frame=requestAnimationFrame(observe);
+    return {finish:()=>{cancelAnimationFrame(frame);return samples;}};
+  },[opening,captions[0]!]);
   const stage=page.getByTestId('walkthrough-stage');
   const painted=(count:number)=>expectPaintedMarks(page,count,stage);
   await walkthrough.click()
     .then(()=>expect(stage.locator('svg').first()).toBeVisible());
   const next=page.getByTestId('walkthrough-next'),caption=page.getByTestId('walkthrough-text');
-  const body=page.getByTestId('walkthrough-body-scroll'),footer=page.getByTestId('walkthrough-navigation');
+  const body=page.getByTestId('walkthrough-body'),footer=page.getByTestId('walkthrough-navigation');
   await expect(next).toBeInViewport();
   await expect(body).toBeVisible();
   const bodyBounds=await body.boundingBox(),footerBounds=await footer.boundingBox();
@@ -623,13 +642,23 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   const skip=page.getByTestId('walkthrough-skip-explanation');
   // Enter autoplay at half speed to leave time to pause on the third mark.
   const speeds=[2,0.5,1];
-  await expect(caption).toHaveText('Make a line of three.');
+  await expect(caption).toHaveText(opening);
   await next.click().then(()=>painted(0));
   for(const [index,text] of captions.slice(0,3).entries()){
     // Caption first, on the pre-move position; Next plays its move.
     await expect(caption).toHaveText(text!);
     await expect(caption).toBeInViewport({ratio:1});
     await expect.poll(()=>body.evaluate(node=>node.scrollHeight-node.clientHeight)).toBeLessThanOrEqual(1);
+    if(index===0){
+      // Inspect the first frame of each caption, before a later layout can
+      // make a clipped line look correct.
+      const samples=await firstCaptionFrames.evaluate(probe=>probe.finish());
+      await firstCaptionFrames.dispose();
+      for(const expected of [opening,text!]){
+        expect(samples[expected]).toBeDefined();
+        expect(samples[expected]!.bottom).toBeLessThanOrEqual(samples[expected]!.visibleBottom+1);
+      }
+    }
     await page.screenshot({path:info.outputPath(`walkthrough-caption-${index+1}.png`)});
     if(index===2){
       // Pause before the gallery captures the click. Otherwise the next
@@ -712,6 +741,13 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   await expect(page.getByTestId('walkthrough-position')).toHaveText('Step 11 of 12');
   expect(await skipTransition.evaluate(probe=>probe.finish())).toEqual([]);
   await skipTransition.dispose();
+  await page.setViewportSize({width:320,height:420});
+  await expect(body).toHaveCount(0);
+  await expect(stage.locator('svg').first()).toBeVisible();
+  await caption.scrollIntoViewIfNeeded();
+  await expect(caption).toBeInViewport({ratio:1});
+  await next.scrollIntoViewIfNeeded();
+  await expect(next).toBeInViewport({ratio:1});
   await page.setViewportSize({width:900,height:600});
   await expect(body).toHaveCount(0);
   await footer.scrollIntoViewIfNeeded();
@@ -724,7 +760,7 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
   await expect(caption).toHaveText('Match finished');
   await expect(caption).toBeInViewport({ratio:1});
   await replay.click().then(()=>painted(0));
-  await expect(caption).toHaveText('Make a line of three.');
+  await expect(caption).toHaveText(opening);
   await expect(page.getByTestId('walkthrough-back')).toBeDisabled();
   await page.screenshot({path:info.outputPath('walkthrough-restarted.png')});
   // Follow the chapter skips on replay, including the silent replies.
