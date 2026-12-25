@@ -35,7 +35,7 @@ def test_calendar_month_and_shared_reservations(monkeypatch):
     assert isinstance(store, QueryStore)
     feb = store.ref(agent_usage.MONTHS, f"{user}/2027-02")
     store.raw_put(feb, {
-        "user_id": user, "month": "2027-02", "spent_nanodollars": 19_900_000_000,
+        "user_id": user, "month": "2027-02", "spent_nanodollars": agent_usage.CAP - 100_000_000,
         "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0,
     })
     build = ledger.context(user, "game_build", "report-1", "review")
@@ -49,7 +49,7 @@ def test_calendar_month_and_shared_reservations(monkeypatch):
         ledger.reserve(personal, MODEL, 1, 100, web_search=False)
     ledger.settle(first, response={"id": "one", "usage": {"input_tokens": 1_000, "output_tokens": 9_750}})
     ledger.settle(first, response={"id": "one", "usage": {"input_tokens": 1_000, "output_tokens": 9_750}})
-    assert store.raw_get(feb)["spent_nanodollars"] == 19_999_500_000
+    assert store.raw_get(feb)["spent_nanodollars"] == agent_usage.CAP - 500_000
     retained = ledger.reserve(personal, MODEL, 1, 100, web_search=False)
     ledger.settle(retained)  # A lost response might still be billed.
     with pytest.raises(agent_usage.BudgetExceeded):
@@ -111,7 +111,9 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     )))
     month_ref = store.ref(agent_usage.MONTHS, f"{user}/{month}")
     store.raw_put(month_ref, {"user_id": user, "month": month, "spent_nanodollars": agent_usage.ALERT - 10_000,
-                             "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0})
+                             "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0,
+                             "alert": {"spent_nanodollars": 10 * agent_usage.DOLLAR + 1},
+                             "alert_pending": False})
     context = ledger.context(user, "feedback", "report-1", "review")
     for expect_alert in (False, True, True):
         booking = ledger.reserve(context, MODEL, 0, 100, web_search=False)
@@ -147,7 +149,8 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     for detail in ("Display name: Player", "player@example.test", "+15550100123", "player-github", "- apple"):
         assert detail in payload["text"]
     assert "private-" not in payload["text"] and "Renamed after alert" not in payload["text"]
-    assert job["dedupe"] == f"agent-usage/{month_ref.id}"
+    assert payload["subject"] == "BuildPlay user passed $20 in monthly agent usage"
+    assert job["dedupe"] == f"agent-usage/20/{month_ref.id}"
 
 
 @pytest.mark.parametrize("owner_pin", [False, True])
@@ -186,7 +189,8 @@ def test_alert_pending_when_account_becomes_trusted_is_suppressed():
     month = agent_usage.month_at(time.time())
     month_ref = store.ref(agent_usage.MONTHS, f"{user}/{month}")
     store.raw_put(month_ref, {"user_id": user, "month": month, "alert_pending": True,
-                             "alert": {"spent_nanodollars": agent_usage.ALERT + 1}})
+                             "alert": {"threshold_nanodollars": agent_usage.ALERT,
+                                       "spent_nanodollars": agent_usage.ALERT + 1}})
     account_record = store.get_user(user)
     assert account_record is not None
     store.put_user(replace(account_record, trusted_reporter=True))
@@ -213,7 +217,7 @@ def test_alert_counts_a_response_settled_after_account_merge(already_alerted):
     survivor_spent = agent_usage.ALERT + 10_000 if already_alerted else agent_usage.ALERT // 2
     store.raw_put(booking.month_ref, {**store.raw_get(booking.month_ref), "spent_nanodollars": source_spent})
     original_alert = {"spent_nanodollars": survivor_spent, "reference": "earlier-report",
-                      "feature": "feedback", "activity": "review"}
+                      "threshold_nanodollars": agent_usage.ALERT, "feature": "feedback", "activity": "review"}
     store.raw_put(survivor_ref, {
         "user_id": survivor.id, "month": month, "spent_nanodollars": survivor_spent,
         "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0,

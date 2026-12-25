@@ -825,7 +825,7 @@ def process(state, config, job):
         try:
             saved = investigate(state, config, job, row, evidence, api)
         except agent.MonthlyBudgetExceeded:
-            message = ("This request would exceed your $20 monthly agent budget. "
+            message = ("This request would exceed your monthly agent budget. "
                        "Your budget resets at midnight ET on the first of next month.")
             saved = {"result": disposition(message, state="pending_user", next_steps=message),
                      "expected": row["updated_at"], "status": row["status"]}

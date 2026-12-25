@@ -178,7 +178,7 @@ def invoke(repo, prompt, contract, *, thread_file=None, run=None, images=(), sec
                     if params["turn"]["status"] != "completed" or len(answer.encode()) > 128_000:
                         error = json.dumps(params["turn"].get("error"))
                         if model_connection and ("buildplay_monthly_budget" in error or
-                                                 "would exceed your $20 monthly agent budget" in error):
+                                                 ("would exceed your $" in error and "monthly agent budget" in error)):
                             raise MonthlyBudgetExceeded()
                         raise ReviewTurnIncomplete("Incomplete review")
                     try:

@@ -16,8 +16,8 @@ from game_platform.query_store import retry_transaction
 LOG = logging.getLogger(__name__)
 ET = ZoneInfo("America/New_York")
 DOLLAR = 1_000_000_000  # Nanodollars.
-ALERT = 10 * DOLLAR
-CAP = 20 * DOLLAR
+ALERT = 20 * DOLLAR
+CAP = 40 * DOLLAR
 SEARCH_FEE = 10_000_000
 MAX_INPUT = 922_000
 MIN_OUTPUT = 16
@@ -88,7 +88,7 @@ class BudgetExceeded(BuildError):
         year, month = divmod(current.year * 12 + current.month, 12)
         reset = current.replace(year=year, month=month + 1, day=1)
         super().__init__(
-            f"This request would exceed your $20 monthly agent budget. Your budget resets "
+            f"This request would exceed your ${CAP // DOLLAR} monthly agent budget. Your budget resets "
             f"on {reset:%B 1} at midnight ET."
         )
 
@@ -236,8 +236,9 @@ class AgentUsage:
         ref, months, _ = self.account_budget(user, month)
         totals = months[0]
         spent = sum(row.get("spent_nanodollars", 0) for row in months)
-        if spent > ALERT and not any("alert" in row for row in months):
+        if spent > ALERT and not any(row.get("alert", {}).get("threshold_nanodollars") == ALERT for row in months):
             self.store.raw_put(ref, {**totals, "alert_pending": True, "alert": {
+                "threshold_nanodollars": ALERT,
                 "spent_nanodollars": spent, "feature": call["feature"],
                 "activity": call["activity"], "reference": call["reference"],
                 "account_details": alert_account_text(feedback_account_details(user)),
@@ -264,7 +265,8 @@ class AgentUsage:
                 if not row or not row.get("alert_pending"):
                     return None
                 user = self.resolve_account(row["user_id"])
-                if not user or user.deletion_started_at or can_review_feedback(user, self.feedback_settings):
+                if (row["alert"].get("threshold_nanodollars") != ALERT or not user
+                        or user.deletion_started_at or can_review_feedback(user, self.feedback_settings)):
                     self.store.raw_put(doc.reference, {**row, "alert_pending": False})
                     return None
                 return row
@@ -274,17 +276,14 @@ class AgentUsage:
                 continue
             alert = row["alert"]
             user, month = row["user_id"], row["month"]
-            # Keep the exact payload of alerts already queued by older releases.
-            account = alert.get("account_details")
-            details = f"Estimated API spend at standard rates.\n\n{account}" if account else ""
             sender.send_message(
-                recipient, "BuildPlay user passed $10 in monthly agent usage",
+                recipient, f"BuildPlay user passed ${ALERT // DOLLAR} in monthly agent usage",
                 f"Account {user} used ${alert['spent_nanodollars'] / DOLLAR:.2f} in {month} ET.\n"
-                f"{details}"
+                f"Estimated API spend at standard rates.\n\n{alert['account_details']}"
                 f"Activity: {alert['feature']} / {alert['activity']}\n"
                 f"Reference: {alert['reference']}\n"
                 f"Review usage on the admin listener at /admin/agent-usage/{user}?month={month}\n",
-                dedupe=f"agent-usage/{doc.id}",
+                dedupe=f"agent-usage/{ALERT // DOLLAR}/{doc.id}",
             )
 
             def mark_sent():
