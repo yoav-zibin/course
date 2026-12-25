@@ -142,3 +142,37 @@ def test_review_reports_action_limit_and_accepts_only_captured_citations(monkeyp
 def test_review_rejects_invalid_action_limit(limit):
     with pytest.raises(ValueError, match="action limit between 800 and 1600"):
         player_playtest.PlayerControls(lambda _: pytest.fail("unexpected tool dispatch"), "computer", action_limit=limit)
+
+
+def test_long_online_review_keeps_wait_on_fixed_seat_and_counts_captured_view(monkeypatch):
+    commands = []
+    action_usage = {}
+
+    def browser(command):
+        commands.append(command)
+        return observation()
+
+    def run(user, instructions, prompt, **options):
+        assert json.loads(prompt) == {"mode": "multiplayer", "players": 3}
+        assert not options["web_search"] and options["security_review"]
+        assert options["player_review_seconds"] == 1800
+        tools = {tool["name"] for tool in options["tools"]}
+        assert "wait_for_turn" in tools and "switch_seat" not in tools
+        call = options["call_tool"]
+        assert call("observe", {}).info["observation"] == 1
+        assert call("wait_for_turn", {}).info["observation"] == 2
+        assessment = report()
+        assessment["grades"]["feedback"]["observations"] = [2]
+        return json.dumps(assessment)
+
+    monkeypatch.setattr(player_playtest, "run_codex", run)
+    result = player_playtest.review_lane(
+        "unprivileged-test-runner", browser, mode="multiplayer", players=3,
+        instructions="Fixed reviewer rubric", review_seconds=1800, action_limit=1600,
+        wait_for_turn=True, record_action_usage=action_usage.update,
+    )
+    assert result.observations == 2
+    assert commands == [{"action": "observe"}, {"action": "wait_for_turn"}]
+    assert action_usage == {
+        "review_action_limit": 1600, "actions_dispatched": 2, "action_limit_reached": False,
+    }
