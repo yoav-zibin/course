@@ -467,7 +467,8 @@ def test_admin_custom_push_targets_one_enabled_account_and_uses_its_inbox() -> N
     payload = {"user_id": alice, "title": "Ready to play? ♟", "body": "Come back for a round.",
                "url": "/community/tic-tac-toe/2"}
 
-    assert api.request("POST", path, as_user=alice, json=payload).status_code == 401
+    player_headers = {"X-User-Id": alice, "X-User-Password": api.passwords_by_user_id[alice]}
+    assert api.client.post(path, headers=player_headers, json=payload).status_code == 401
     assert api.builder.post(path, json=payload).status_code == 401
     assert api.local.post(path, json=payload).status_code == 404
     _subscribe_ok(api, alice, "https://push.example.com/s/alice")
