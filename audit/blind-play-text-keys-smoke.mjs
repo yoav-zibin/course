@@ -1,11 +1,46 @@
 // CI-only native browser fixture. Route fulfils every document without external IO.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {gameTextKey, installGameTextKeys, pressGameTextKey} from './blind-play-text-keys.mjs';
+import {gameTextKey, installGameTextKeys, onlineTextKeyAuthority, pressGameTextKey} from './blind-play-text-keys.mjs';
 
 const origin = 'http://127.0.0.1:33001';
 const binding = 'syntheticGameTextKeys';
 const match = 'exact-match';
+const accounts = new Map([[1, 'starter']]);
+const authority = onlineTextKeyAuthority([1, 2], accounts);
+const starter = {user_id: 'starter', player_index: 1, kind: 'human', active: true};
+const guest = {user_id: 'guest', player_index: 0, kind: 'human', active: true};
+const waiting = {id: match, owner_user_id: 'starter', target_player_count: 2, status: 'waiting_for_players',
+  players: [starter], move_count: 0, turn_of_player_indices: null};
+assert.equal(authority.allows(match, 1), false);
+authority.observe(waiting, match, 1, 1);
+assert.equal(authority.allows(match, 1), false);
+accounts.set(2, 'guest');
+const opened = {...waiting, players: [guest, starter], status: 'ongoing', turn_of_player_indices: [0]};
+authority.observe(opened, match, 2, 2);
+assert(authority.allows(match, 2));
+assert.equal(authority.allows(match, 1), false);
+const handoff = {...opened, move_count: 1, turn_of_player_indices: [1]};
+authority.observe(handoff, match, 2, 3);
+assert(authority.allows(match, 1));
+assert.equal(authority.allows(match, 2), false);
+assert.equal(authority.allows('other-match', 1), false);
+assert.equal(authority.allows(match, 3), false);
+authority.observe({...opened, id: 'other-match'}, match, 2, 4);
+authority.observe({...opened, id: 'other-match'}, 'other-match', 2, 4);
+authority.observe({...opened, move_count: 2}, match, 3, 4);
+authority.observe(opened, match, 2, 2);
+assert(authority.allows(match, 1));
+assert.equal(authority.allows(match, 2), false);
+authority.observe({...handoff, players: [guest, {...starter, active: false}]}, match, 2, 5);
+assert.equal(authority.allows(match, 1), false);
+assert.equal(authority.allows(match, 2), false);
+authority.observe(handoff, match, 2, 6);
+assert(authority.allows(match, 1));
+authority.observe({...handoff, owner_user_id: 'guest'}, match, 2, 7);
+assert.equal(authority.allows(match, 1), false);
+authority.observe({...handoff, status: 'over'}, match, 2, 8);
+assert.equal(authority.allows(match, 1), false);
 const markup = `<input id="unrelated">
   <section data-testid="game-stage">
     <input id="game" type="text" autocomplete="on">

@@ -2,6 +2,39 @@
 export const TEXT_KEY_PROFILE = 'game-text-keys-v1';
 export const gameTextKey = key => typeof key === 'string' && ((key.length === 1 && /^[A-Z]$/.test(key)) || key === 'Backspace');
 
+// Match data comes only from the host's accepted, pinned-room response watcher.
+// Synthetic account IDs stay in the host and need not equal game slot indices.
+export function onlineTextKeyAuthority(allowedSeats, accounts) {
+  let latest;
+  return {
+    observe(match, room, participant, sequence) {
+      if (match.id !== room || !allowedSeats.includes(participant) ||
+          !accounts.has(participant) ||
+          (latest && (room !== latest.room || sequence < latest.sequence || match.move_count < latest.moves))) return;
+      const active = new Set();
+      const roster = new Map(match.players.map(player => [player.user_id, player]));
+      const indices = new Set(match.players.map(player => player.player_index));
+      if (match.owner_user_id === accounts.get(1) && match.target_player_count === allowedSeats.length &&
+          match.status === 'ongoing' && match.players.length === allowedSeats.length &&
+          roster.size === allowedSeats.length && indices.size === allowedSeats.length &&
+          allowedSeats.every(seat => accounts.has(seat) && roster.has(accounts.get(seat))) &&
+          roster.has(accounts.get(participant)) &&
+          match.players.every(player => player.kind === 'human' && player.active === true && !player.vacant &&
+            Number.isInteger(player.player_index) && player.player_index >= 0 && player.player_index < allowedSeats.length) &&
+          Array.isArray(match.turn_of_player_indices) &&
+          match.turn_of_player_indices.every(index => indices.has(index))) {
+        for (const seat of allowedSeats) {
+          if (match.turn_of_player_indices.includes(roster.get(accounts.get(seat)).player_index)) active.add(seat);
+        }
+      }
+      latest = {room, sequence, moves: match.move_count, active};
+    },
+    allows(room, seat) {
+      return Boolean(latest && latest.room === room && latest.active.has(seat));
+    },
+  };
+}
+
 // Playwright installs this before app scripts in every document, including
 // frames. A navigation or focus change cannot carry a one-use grant across.
 export function installGameTextKeys(binding) {

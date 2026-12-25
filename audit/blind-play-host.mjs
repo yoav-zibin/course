@@ -13,7 +13,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {
   observePage, recheckTerminalObservation, recheckWalkthroughObservation, visibleWalkthroughEnd, waitForScrollLayout,
 } from './blind-play-observation.mjs';
-import {gameTextKey, installGameTextKeys, pressGameTextKey, TEXT_KEY_PROFILE} from './blind-play-text-keys.mjs';
+import {gameTextKey, installGameTextKeys, onlineTextKeyAuthority, pressGameTextKey, TEXT_KEY_PROFILE} from './blind-play-text-keys.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -197,6 +197,8 @@ async function run({browser, origin, setup, game, record, evidence}) {
   const observedMatches = new Map();
   const textKeyBinding = setup.text_key_profile && "blindTextKeys_" + randomUUID();
   const entitledTextMatches = new Map();
+  const textKeyAccounts = new Map();
+  const onlineTextKeys = textKeyBinding && setup.mode === 'multiplayer' ? onlineTextKeyAuthority(allowed, textKeyAccounts) : null;
   const verifiedFinishes = new Set();
   const savedMoves = new Set();
   const uiMilestones = new Set();
@@ -238,7 +240,9 @@ async function run({browser, origin, setup, game, record, evidence}) {
         lobby = {id: match.id, code: match.invite_code};
       }
       if (setup.mode === 'multiplayer' && match.id !== lobby?.id) return;
-      if (textKeyBinding && match.status === 'ongoing' && match.players.length === setup.players) {
+      if (onlineTextKeys) {
+        onlineTextKeys.observe(match, lobby?.id, participant, actionNumber);
+      } else if (textKeyBinding && match.status === 'ongoing' && match.players.length === setup.players) {
         const matches = entitledTextMatches.get(participant) ?? new Set();
         matches.add(match.id);
         entitledTextMatches.set(participant, matches);
@@ -371,6 +375,10 @@ async function run({browser, origin, setup, game, record, evidence}) {
     });
     if (!response.ok) fail();
     const user = await response.json();
+    if (onlineTextKeys) {
+      if (!gameId(user.id)) fail();
+      textKeyAccounts.set(participant, user.id);
+    }
     const context = await browser.newContext({
       viewport: {width, height}, hasTouch: mobile, isMobile: mobile,
       locale: 'en-US', deviceScaleFactor: 1, serviceWorkers: 'block', acceptDownloads: false,
@@ -493,8 +501,9 @@ async function run({browser, origin, setup, game, record, evidence}) {
           const {page, textKeyPage} = session;
           const match = await displayedMatch(page);
           const route = new URL(page.url());
+          const entitled = onlineTextKeys ? onlineTextKeys.allows(match, seat) : entitledTextMatches.get(seat)?.has(match);
           if ((route.pathname !== '/portal' && !/^\/match\/[a-z]{4,32}$/.test(route.pathname)) ||
-              !entitledTextMatches.get(seat)?.has(match) || observedMatches.get(match)?.status !== 'ongoing' ||
+              !entitled || observedMatches.get(match)?.status !== 'ongoing' ||
               !textKeyPage || !await pressGameTextKey(page, textKeyBinding, input.key, {...textKeyPage, match})) fail();
           await record({kind: 'gesture', seat, sequence, input, text_key_profile: TEXT_KEY_PROFILE});
         } else {
