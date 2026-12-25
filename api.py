@@ -2396,6 +2396,18 @@ def tournament_status(
     return tournament.preview(store, game, game_code, tier, caller_id)
 
 
+@router.get("/tournaments/{game_code}/history")
+def tournament_history(game_code: str, platform: Platform, response: Response,
+                       tier: tournament.Tier = "gift_card", cursor: str | None = None):
+    if not re.fullmatch(GAME_CODE_PATTERN, game_code) or len(game_code) > MAX_GAME_CODE_LENGTH:
+        raise HTTPException(404, "Tournament not found")
+    response.headers["Cache-Control"] = "public, max-age=30"
+    try:
+        return tournament.history(_tournament_store(platform), game_code, tier, cursor)
+    except ValueError as error:
+        raise HTTPException(400, "Invalid tournament history cursor") from error
+
+
 @router.post("/tournaments/{game_code}/enter")
 def tournament_enter(game_code: str, body: tournament.EntryRequest, platform: Platform, caller_id: CallerId):
     _tournament_store(platform)

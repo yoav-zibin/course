@@ -1,9 +1,9 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {View} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import {copyText} from '../platform/i18n';
 import {shareInvite} from '../platform/share';
 import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/links';
-import {Button, Card, Copy, Notice, Row, Title} from './components';
+import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp} from './context';
 
 type BracketGame = {code:string; result:string|null; winner?:string|null; ready_by?:string; checked_in?:boolean};
@@ -13,6 +13,8 @@ type Timing = {
 };
 type Pair = {players:string[]; winner:string|null; yours:boolean; bye?:boolean; games:BracketGame[]};
 type Day = {start:string; pairs:Pair[]};
+type HistoryEntry = {id:string;start:string;status:'awarded'|'cancelled';champion:string|null};
+type HistoryPage = {items:HistoryEntry[];next_cursor:string|null};
 type Tournament = {
   id?:string; name:string; status:string; capacity:number; minimum:number; entry_tokens:number;
   tier?:TournamentTier; tier_name?:string|null; can_enter?:boolean; gift_card_usd?:number|null;
@@ -45,6 +47,94 @@ function duration(seconds:number) {
   return seconds % 60 === 0
     ? copyText('{v0} min',{v0:seconds/60})
     : copyText('{v0} sec',{v0:seconds});
+}
+
+function TournamentHistory({code,tier,edition}:{code:string;tier:TournamentTier;edition?:string}) {
+  const {p,openTournament}=useApp();
+  const [history,setHistory]=useState<HistoryPage|null>(null);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState(false);
+  const load=async()=>{
+    setLoading(true);
+    setError(false);
+    try{
+      const query=new URLSearchParams({tier});
+      if(history?.next_cursor)query.set('cursor',history.next_cursor);
+      const page:HistoryPage=await p.actions.request('GET',`/tournaments/${code}/history?${query}`,undefined,'inline');
+      setHistory({items:[...(history?.items??[]),...page.items],next_cursor:page.next_cursor});
+    }catch{setError(true);}
+    finally{setLoading(false);}
+  };
+  if(!openTournament)return null;
+  const open=(id?:string)=>openTournament(code,tier,id);
+  return <Card testID="tournament-history" style={{gap:10}}>
+    <Row>
+      <Title small>{copyText('Previous tournaments')}</Title>
+      {edition&&<Button compact secondary onPress={()=>open()}>{copyText('Current tournament')}</Button>}
+    </Row>
+    {history?.items.map(item=><Row key={item.id} style={{justifyContent:'space-between'}}>
+      <View style={{flex:1}}>
+        <Copy>{new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric'}).format(new Date(item.start))}</Copy>
+        {item.champion&&<Copy muted small>{copyText('Winner: {v0}',{v0:item.champion})}</Copy>}
+        {item.status==='cancelled'&&<Copy muted small>{copyText('Tournament cancelled')}</Copy>}
+      </View>
+      {item.id===edition?<Copy muted small>{copyText('Viewing this bracket')}</Copy>:
+        <Button compact secondary onPress={()=>open(item.id)}>{copyText('View bracket')}</Button>}
+    </Row>)}
+    {history&&!history.items.length&&!history.next_cursor&&<Copy muted>{copyText('No previous tournaments yet.')}</Copy>}
+    {error&&<Notice error>{copyText('Could not load previous tournaments.')}</Notice>}
+    {(!history||history.next_cursor)&&<Row>
+      <Button compact secondary disabled={loading||!p.network} onPress={()=>void load()}>
+        {loading?copyText('Loading…'):error?copyText('Try again'):history?copyText('Show older tournaments'):copyText('Show previous tournaments')}
+      </Button>
+    </Row>}
+  </Card>;
+}
+
+function fullBracket(rounds:Day[]):Day[] {
+  const days=[...rounds];
+  while(days.length&&days[days.length-1].pairs.length>1){
+    const previous=days[days.length-1].pairs;
+    const pairs:Pair[]=[];
+    for(let index=0;index+1<previous.length;index+=2){
+      const players=previous.slice(index,index+2).map((pair,slot)=>pair.winner||
+        copyText('Winner of pairing {v0}',{v0:index+slot+1}));
+      pairs.push({players, winner:null,yours:false,games:[]});
+    }
+    if(!pairs.length)break;
+    days.push({start:'',pairs});
+  }
+  return days;
+}
+
+function BracketTree({rounds,children}:{rounds:Day[];children:(pair:Pair)=>React.ReactNode}) {
+  const days=fullBracket(rounds);
+  const maxGames=Math.max(0,...rounds.flatMap(day=>day.pairs.map(pair=>pair.games.length)));
+  const height=136+maxGames*76;
+  const connectorWidth=24;
+  return <ScrollView horizontal testID="tournament-tree" style={{flexGrow:0}} contentContainerStyle={{paddingBottom:12}}>
+    {days.map((day,round)=>{
+      const pitch=height*(2**round);
+      const connects=round<days.length-1;
+      return <View key={round} testID={`tournament-round-${round+1}`} style={{width:260+(connects?connectorWidth:0)}}>
+        <View style={{height:68,gap:4}}>
+          <Title small>{round===days.length-1?copyText('Final'):copyText('Round {v0}',{v0:round+1})}</Title>
+          {day.start&&<Copy muted small>{startTime(day.start)}</Copy>}
+        </View>
+        {day.pairs.map((pair,index)=><View key={index} style={{height:pitch,justifyContent:'center',paddingRight:connects?connectorWidth:0}}>
+          {connects&&<View pointerEvents="none" style={{position:'absolute',right:0,top:index%2?0:'50%',width:connectorWidth,height:pitch/2}}>
+            <View style={{position:'absolute',width:connectorWidth/2,right:connectorWidth/2,top:index%2?'100%':0,borderTopWidth:1,borderColor:colors.border}}/>
+            <View style={{position:'absolute',height:'100%',right:connectorWidth/2,borderRightWidth:1,borderColor:colors.border}}/>
+            {index%2===0&&<View style={{position:'absolute',width:connectorWidth/2,right:0,top:'100%',borderTopWidth:1,borderColor:colors.border}}/>}
+          </View>}
+          <Card style={{gap:6,minHeight:100,padding:12,justifyContent:'center'}}>
+            <Copy small muted>{copyText('Pairing {v0}',{v0:index+1})}</Copy>
+            {children(pair)}
+          </Card>
+        </View>)}
+      </View>;
+    })}
+  </ScrollView>;
 }
 
 export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
@@ -157,6 +247,20 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     cancelling:'Tournament cancelled. Refunds in progress.',cancelled:'Tournament cancelled'};
   const finished:Record<string,string>={win:'Finished',draw:'Draw',timed_out:'Time expired',
     player_left:'Resigned',missing:'Match unavailable',no_show:'Missed check-in'};
+  const showPair=(pair:Pair)=><>
+    <Copy>{pair.players.join(' vs. ')}{pair.yours?' · '+copyText('Your pairing'):''}</Copy>
+    {!pair.games.length&&<Copy muted>{pair.bye?copyText('Advances with a bye'):copyText('Scheduled')}</Copy>}
+    {pair.games.map((game,i)=><Row key={game.code}>
+      {game.ready_by?<Copy muted small>{copyText('Check in by {v0}',{v0:startTime(game.ready_by)})}</Copy>:
+        <Copy muted small>{game.winner?copyText('Winner: {v0}',{v0:game.winner}):
+          copyText(game.result?(finished[game.result]??game.result):'In progress')}</Copy>}
+      {game.ready_by&&pair.yours&&!game.checked_in&&row?.status==='playing'&&
+        <Button compact disabled={checkingIn||!p.network} onPress={()=>void ready(game)}>{copyText('I’m ready')}</Button>}
+      {(!game.ready_by||game.checked_in)&&game.result!=='missing'&&game.result!=='no_show'&&
+        <Button compact secondary onPress={()=>watch(game.code)}>
+          {copyText(!game.result&&pair.yours?'Open match':i?'Watch replay':'Watch match')}</Button>}
+    </Row>)}
+  </>;
   return <View testID="tournament-page" style={{gap:12}}>
     <Card style={{gap:8}}>
       <Title>{tierName(tier,row?.tier_name)}</Title>
@@ -189,6 +293,19 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
               <Button secondary disabled={joining} onPress={()=>setConfirm(false)}>{copyText('Cancel')}</Button></Row></>:
             <Row><Button onPress={()=>setConfirm(true)}>{copyText('Enter for {v0} tokens',{v0:row.entry_tokens})}</Button></Row>)}
     </Card>
+    <TournamentHistory key={`${target.id}:${tier}`} code={target.id} tier={tier} edition={target.edition}/>
+    {!!row?.rounds?.length&&<Row><Title small>{copyText('Bracket')}</Title>
+      {row.entered&&<Button compact secondary onPress={()=>setOwnBracket(value=>!value)}>
+        {copyText(ownBracket?'Show full bracket':'Show my pairings')}</Button>}</Row>}
+    {row?.rounds?.length?ownBracket?row.rounds.map((day,index)=>{
+      const pairs=day.pairs.filter(pair=>pair.yours);
+      if(!pairs.length)return null;
+      return <Card key={index} style={{gap:10}}>
+        <Title small>{day.pairs.length===1?copyText('Final'):copyText('Round {v0}',{v0:index+1})}</Title>
+        <Copy muted>{startTime(day.start)}</Copy>
+        {pairs.map((pair,position)=><View key={position} style={{gap:4}}>{showPair(pair)}</View>)}
+      </Card>;
+    }):<BracketTree rounds={row.rounds}>{showPair}</BracketTree>:null}
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
       <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>
@@ -208,30 +325,5 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
         :copyText('After an integrity review, BuildPlay sends the prize to the winner in a private chat. Suspicious results may delay delivery.')}</Copy>
       {row?.rules&&<Copy>{row.rules}</Copy>}
     </Card>
-    {Boolean(row?.rounds?.length)&&<Row><Title small>{copyText('Bracket')}</Title>
-      {row?.entered&&<Button compact secondary onPress={()=>setOwnBracket(value=>!value)}>
-        {copyText(ownBracket?'Show all pairings':'Show my pairings')}</Button>}</Row>}
-    {row?.rounds?.map((day,index)=>{
-      const pairs=ownBracket?day.pairs.filter(pair=>pair.yours):day.pairs;
-      if(!pairs.length)return null;
-      return <Card key={index} style={{gap:10}}>
-        <Title small>{day.pairs.length===1?copyText('Final'):copyText('Round {v0}',{v0:index+1})}</Title>
-        <Copy muted>{startTime(day.start)}</Copy>
-        {pairs.map(pair=><View key={pair.players.join('|')+day.pairs.indexOf(pair)} style={{gap:4}}>
-          <Copy>{pair.players.join(' vs. ')}{pair.yours?' · '+copyText('Your pairing'):''}</Copy>
-          {!pair.games.length&&<Copy muted>{pair.bye?copyText('Advances with a bye'):copyText('Scheduled')}</Copy>}
-          {pair.games.map((game,i)=><Row key={game.code}>
-            {game.ready_by?<Copy muted>{copyText('Check in by {v0}',{v0:startTime(game.ready_by)})}</Copy>:
-              <Copy muted>{game.winner?copyText('Winner: {v0}',{v0:game.winner}):
-                copyText(game.result?(finished[game.result]??game.result):'In progress')}</Copy>}
-            {game.ready_by&&pair.yours&&!game.checked_in&&row.status==='playing'&&
-              <Button compact disabled={checkingIn||!p.network} onPress={()=>void ready(game)}>{copyText('I’m ready')}</Button>}
-            {(!game.ready_by||game.checked_in)&&game.result!=='missing'&&game.result!=='no_show'&&
-              <Button compact secondary onPress={()=>watch(game.code)}>
-                {copyText(!game.result&&pair.yours?'Open match':i?'Watch replay':'Watch match')}</Button>}
-          </Row>)}
-        </View>)}
-      </Card>;
-    })}
   </View>;
 }

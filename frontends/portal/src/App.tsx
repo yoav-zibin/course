@@ -777,7 +777,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
     onAccount={()=>{setPublicPage(null);setAccount(true);}}/>:null;
   const accountVisible=loginRequired?p.ready:!!account||!!p.pendingLink;
   const AccountDialog=(accountVisible||account!==null)?(require('./ui/AccountDialog') as typeof import('./ui/AccountDialog')).AccountDialog:null;
-  const context:AppContext={p,openTournament:(code,tier)=>void receiveLink(new URL(tournamentPath(code,undefined,tier),routeBase).href),
+  const context:AppContext={p,openTournament:(code,tier,edition)=>void receiveLink(new URL(tournamentPath(code,edition,tier),routeBase).href),
     openAgent:p.personalAgent&&p.account&&!p.selectedMatch?.tournament_id?room=>setAgent({scope:chatScope,discovery:false,room}):undefined,openPlayerUrl,notificationDelivery,notify:setNotice,notifyStatus,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch,scrollContentTo:y=>content.current?.scrollTo({x:0,y:Math.max(0,y),animated:false})};
   const loginDialogs=<>
       {AccountDialog&&<AccountDialog visible={accountVisible} required={loginRequired}

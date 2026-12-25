@@ -1,6 +1,5 @@
 import {expect,test,type APIRequestContext,type Page} from '@playwright/test';
-import {mkdir,writeFile} from 'node:fs/promises';
-import {expectPaintedMarks,loginAs,selectDrawerItem} from './helpers';
+import {loginAs,selectDrawerItem} from './helpers';
 
 type Account = {id:string;display_name:string;password:string};
 type Pair = {players:string[];bye:boolean;winner:string|null;games:{code:string;checked_in?:boolean}[]};
@@ -9,7 +8,6 @@ type Bracket = {id:string;start:string;status:string;can_enter:boolean;entrant_c
 type Push = {recipient:string;tag:string;body:string};
 type Match = {id:string;status:string;move_count:number;players:{user_id:string;player_index:number}[];
   outcome?:{kind:string;winner_indices:number[]}};
-type Frame = {file:string;time:string;title:string;subtitle:string;seconds:number};
 
 async function read<T>(request:APIRequestContext,path:string,account?:Account):Promise<T> {
   const response=await request.get(path,{headers:account?
@@ -18,11 +16,7 @@ async function read<T>(request:APIRequestContext,path:string,account?:Account):P
   return response.json();
 }
 
-test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',async({browser,baseURL,request},info)=>{
-  const demo=process.env.TOURNAMENT_DEMO==='1';
-  const frames:Frame[]=[];
-  const demoDirectory=info.outputPath('tournament-demo');
-  if(demo)await mkdir(demoDirectory,{recursive:true});
+test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',async({browser,baseURL,request})=>{
   const fixture=await read<{accounts:Account[];code:string;game_id:string;now:string}>(request,'/__tournament/fixture');
   let now=fixture.now;
   const {accounts,code}=fixture;
@@ -32,7 +26,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
   const contexts=await Promise.all(accounts.map(async account=>{
     const context=await browser.newContext({
       baseURL,viewport:{width:620,height:900},timezoneId:'America/New_York',locale:'en-US',reducedMotion:'reduce',
-      serviceWorkers:'block',recordVideo:demo?{dir:info.outputPath('recordings'),size:{width:620,height:900}}:undefined,
+      serviceWorkers:'block',
     });
     const page=await context.newPage();
     await page.clock.setFixedTime(new Date(now));
@@ -42,15 +36,6 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
   }));
   const pageFor=(name:string)=>pages.get(name)!;
   const accountFor=(name:string)=>accounts.find(account=>account.display_name===name)!;
-  const localTime=()=>new Intl.DateTimeFormat('en-US',{
-    timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short',
-  }).format(new Date(now));
-  const capture=async(name:string,title:string,subtitle='',seconds=4)=>{
-    if(!demo)return;
-    const file=`screen-${String(frames.length+1).padStart(3,'0')}.png`;
-    await pageFor(name).screenshot({path:`${demoDirectory}/${file}`,animations:'disabled'});
-    frames.push({file,time:localTime(),title,subtitle:`${name}’s view${subtitle?'  /  '+subtitle:''}`,seconds});
-  };
   const advance=async(iso:string)=>{
     const response=await request.post('/__tournament/clock',{data:{now:iso}});
     expect(response.ok(),await response.text()).toBeTruthy();
@@ -58,6 +43,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await Promise.all(Array.from(pages.values(),page=>page.clock.setFixedTime(new Date(now))));
   };
   const bracket=(name?:string)=>read<Bracket>(request,`/tournaments/${code}?${query()}`,name?accountFor(name):undefined);
+  const spectatorContext=await browser.newContext({baseURL,timezoneId:'America/New_York',locale:'en-US'});
+  const spectator=await spectatorContext.newPage();
   const showBracket=async(name:string)=>{
     const page=pageFor(name);
     await page.goto(`/tournament/${code}?${query()}`);
@@ -72,7 +59,6 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       await page.goto(`/game/${fixture.game_id}`);
       await page.getByTestId('play-regular-tournament').getByRole('button',{name:'Regular tournament'}).click();
       await expect(entry).toBeVisible();
-      await capture(name,'Enter the Regular tournament','300 tokens per player',5);
     }else await showBracket(name);
     await entry.click();
     await card.getByRole('button',{name:'Confirm entry',exact:true}).click();
@@ -94,9 +80,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await advance(`2026-12-${day}T16:00:00Z`);
     const delivered=(await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith(tag));
     expect(delivered.map(push=>push.recipient).sort()).toEqual(names.map(name=>accountFor(name).id).sort());
-    for(const [index,name] of names.entries()){
+    for(const name of names){
       const notice=await showNotification(name,body);
-      if(index===0||day===15)await capture(name,'Clock advances to 11:00 a.m. EST','One-hour reminder',5);
       await notice.click();
       await expect(pageFor(name).getByTestId('tournament-page')).toBeVisible();
       await expect(pageFor(name).getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
@@ -106,27 +91,23 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect((await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith(tag))).toHaveLength(names.length);
   };
 
-  const checkIn=async(pair:Pair,title:string)=>{
+  const checkIn=async(pair:Pair)=>{
     const code=pair.games[0].code;
     const [a,b]=pair.players;
     for(const name of [a,b]){
       await showBracket(name);
       const ready=pageFor(name).getByRole('button',{name:'I’m ready',exact:true});
       await expect(ready).toBeVisible();
-      if(demo)await ready.scrollIntoViewIfNeeded();
     }
     const preview=await read<{match:Match}>(request,`/invites/${code}`);
     const matchPath=`/matches/${preview.match.id}`;
     expect(preview.match.status).toBe('waiting_for_players');
-    await capture(a,`${title} opens at noon EST`,'Both players must check in',5);
 
     await pageFor(a).getByRole('button',{name:'I’m ready',exact:true}).click();
     await expect(pageFor(a)).toHaveURL(new RegExp(`/match/${code}$`));
     await advance(now);
     expect((await read<Match>(request,matchPath)).status).toBe('waiting_for_players');
     await expect(pageFor(a).getByText('Waiting for players',{exact:true})).toBeVisible();
-    await capture(a,'First player checked in','The board is still waiting',4);
-    await capture(b,'Second player checks in','The match clock is still stopped',4);
     await pageFor(b).getByRole('button',{name:'I’m ready',exact:true}).click();
     await expect(pageFor(b)).toHaveURL(new RegExp(`/match/${code}$`));
     await advance(now);
@@ -137,21 +118,18 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     for(const name of names){
       await pageFor(name).reload();
       await expect(pageFor(name).getByTestId('game-stage')).toBeVisible();
-      await capture(name,'Both players ready','The board and turn clock start',4);
     }
     await expect(pageFor(names[0]).getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
-    return {matchPath,names,title};
+    return {matchPath,names};
   };
 
-  const play=async({matchPath,names,title}:Awaited<ReturnType<typeof checkIn>>)=>{
+  const play=async({matchPath,names}:Awaited<ReturnType<typeof checkIn>>)=>{
     for(const [index,cell] of [1,4,2,5,3].entries()){
       const mover=names[index%2];
       const page=pageFor(mover);
       const move=page.waitForResponse(response=>new URL(response.url()).pathname===matchPath+'/moves'&&response.ok());
       await page.getByRole('button',{name:`Cell ${cell}`,exact:true}).click();
       await move;
-      if(demo)await expectPaintedMarks(page,index+1);
-      await capture(mover,`${title} · Move ${index+1}`,`${mover} plays cell ${cell}`,3);
     }
     const result=await read<Match>(request,matchPath);
     expect(result.status).toBe('over');
@@ -159,7 +137,6 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect(result.outcome).toEqual({kind:'win',winner_indices:[0]});
     for(const name of names){
       await expect(pageFor(name).getByTestId('finished-match')).toBeVisible();
-      await capture(name,`${names[0]} wins ${title.toLowerCase()}`,'Completed board',5);
     }
     return {winner:names[0],loser:names[1]};
   };
@@ -183,11 +160,9 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await expect((await showBracket(ava)).getByText('You’re entered.',{exact:true})).toBeVisible();
     await expect(card.getByRole('button',{name:'Leave tournament',exact:true})).toHaveCount(0);
     expect(new Date(scheduled.start).toISOString()).toBe('2026-12-15T17:00:00.000Z');
-    await capture(dee,'Four players schedule the tournament','Registration stays open until noon',5);
     await advance('2026-12-15T15:45:00Z');
     await enter(eli);
     expect((await bracket()).entrant_count).toBe(5);
-    await capture(eli,'Fifth player joins before 11:00 a.m.','The start time stays the same',5);
 
     await atEleven(15,[ava,ben,cam,dee,eli],'-reminder',/tournament starts within an hour/i);
     await advance('2026-12-15T17:00:00Z');
@@ -201,10 +176,20 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       const card=await showBracket(name);
       await expect(card.getByText('Advances with a bye').first()).toBeVisible();
       await expect(card.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
-      if(demo)await card.getByText(`${name} · Your pairing`,{exact:true}).scrollIntoViewIfNeeded();
-      await capture(name,'Round 1 opens at noon EST',`${name} advances with a bye`,4);
     }
-    const first=await play(await checkIn(playIn[0],'Opening match'));
+    await spectator.clock.setFixedTime(new Date(now));
+    await spectator.goto(`/tournament/${code}?${query()}`);
+    const tree=spectator.getByTestId('tournament-tree');
+    await expect(tree.getByTestId('tournament-round-1').getByText(playIn[0].players.join(' vs. '),{exact:true})).toBeVisible();
+    await expect(tree.getByTestId('tournament-round-2').getByText(/Winner of pairing 4/)).toBeVisible();
+    await expect(tree.getByTestId('tournament-round-3').getByText('Final',{exact:true})).toBeVisible();
+    await expect(tree.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
+    await expect(tree.getByRole('button',{name:'Watch match',exact:true})).toHaveCount(0);
+    const openingMatch=await checkIn(playIn[0]);
+    await spectator.reload();
+    await tree.getByRole('button',{name:'Watch match',exact:true}).click();
+    await expect(spectator.getByTestId('game-stage')).toBeVisible();
+    const first=await play(openingMatch);
     await advance('2026-12-15T17:00:10Z');
 
     const semifinalists=[first.winner,...byes.map(pair=>pair.players[0])];
@@ -213,7 +198,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const semifinals=(await bracket()).rounds[1].pairs;
     expect(semifinals).toHaveLength(2);
     const semifinalMatches=[];
-    for(const [index,pair] of semifinals.entries())semifinalMatches.push(await checkIn(pair,`Semifinal ${index+1}`));
+    for(const pair of semifinals)semifinalMatches.push(await checkIn(pair));
     const finalists=[];
     for(const match of semifinalMatches)finalists.push((await play(match)).winner);
     await advance('2026-12-16T17:00:10Z');
@@ -222,7 +207,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await advance('2026-12-17T17:00:00Z');
     const final=(await bracket()).rounds[2].pairs;
     expect(final).toHaveLength(1);
-    const {winner,loser}=await play(await checkIn(final[0],'Final'));
+    const {winner,loser}=await play(await checkIn(final[0]));
     const before=await Promise.all(accounts.map(account=>balance(account.display_name)));
     await advance('2026-12-17T17:00:10Z');
     const awarded=await bracket();
@@ -234,14 +219,23 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect(await Promise.all(accounts.map(account=>balance(account.display_name)))).toEqual(after);
 
     await showNotification(winner,/won .* tournament and received 1500 tokens/);
-    await capture(winner,'Winner receives 1,500 tokens','5 entrants × 300 tokens',7);
     await showNotification(loser,/placed second .* tournament and received 150 tokens/);
-    await capture(loser,'Second place receives 150 tokens','10% bonus',7);
     const standings=await showBracket(winner);
     await expect(standings.getByText(/Tournament complete/)).toBeVisible();
-    await capture(winner,'Final standings','One opening match, two semifinals, one final',7);
+
+    await spectator.clock.setFixedTime(new Date(now));
+    await spectator.goto(`/tournament/${code}?tier=regular`);
+    await expect(spectator.getByText(/Registration open/)).toBeVisible();
+    const history=spectator.getByTestId('tournament-history');
+    await history.getByRole('button',{name:'Show previous tournaments',exact:true}).click();
+    await expect(history.getByText(`Winner: ${winner}`,{exact:true})).toBeVisible();
+    await history.getByRole('button',{name:'View bracket',exact:true}).click();
+    await expect(spectator).toHaveURL(new RegExp(`[?&]edition=${edition}(?:&|$)`));
+    const archivedFinal=tree.getByTestId('tournament-round-3');
+    await expect(archivedFinal.getByText(final[0].players.join(' vs. '),{exact:true})).toBeVisible();
+    await archivedFinal.getByRole('button',{name:'Watch match',exact:true}).click();
+    await expect(spectator.getByTestId('finished-match')).toBeVisible();
   }finally{
-    await Promise.all(contexts.map(context=>context.close()));
-    if(demo)await writeFile(`${demoDirectory}/frames.json`,JSON.stringify(frames,null,2));
+    await Promise.all([...contexts,spectatorContext].map(context=>context.close()));
   }
 });

@@ -14,12 +14,14 @@ from typing import Literal
 
 from cryptography.fernet import Fernet, InvalidToken
 from fastapi import HTTPException
+from google.cloud.firestore_v1.base_query import FieldFilter
 from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator
 
 from game_platform import app_content, i18n, observability
 from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
 from game_platform.match_timing import MatchTiming
 from game_platform.models import Match, PHONE_IDENTIFIER, Seat, UserNotification
+from game_platform.paging import decode_cursor, encode_cursor
 from game_platform.push import PushMessage
 from game_platform.query_store import retry_transaction
 
@@ -658,6 +660,35 @@ def find(store, game_code, edition=None, tier: Tier = "gift_card"):
         if edition is not None or tier != "regular" or row["status"] not in ("awarded", "cancelled"):
             return row
     return None
+
+
+def history(store, code, tier: Tier, cursor):
+    scope = [store.namespace, "tournament-history", code, tier]
+    collection = store.collection("tournaments")
+    page_size = 12
+    query = (collection.where(filter=FieldFilter("code", "==", code))
+             .where(filter=FieldFilter("status", "in", ["awarded", "cancelled"]))
+             .order_by("start", direction="DESCENDING").order_by("__name__", direction="DESCENDING")
+             .select(["tier", "status", "start", "entrants", "winner"]).limit(page_size + 1))
+    if after := decode_cursor(scope, cursor):
+        timestamp, doc_id = after.split("|")
+        query = query.start_after({"start": dt.datetime.fromisoformat(timestamp),
+                                   "__name__": collection.document(doc_id)})
+    with store._time_firestore():
+        documents = list(query.stream())
+    items = []
+    for document in documents[:page_size]:
+        row = document.to_dict() or {}
+        if row.get("tier", "gift_card") != tier:
+            continue
+        entrants = row.get("entrants", ())
+        winner = next((public_name(entry["name"]) for entry in entrants if entry["id"] == row.get("winner")), None)
+        items.append({"id": document.id, "start": row["start"], "status": row["status"], "champion": winner})
+    next_cursor = None
+    if len(documents) > page_size:
+        last = documents[page_size - 1]
+        next_cursor = encode_cursor(scope, last.get("start").isoformat() + "|" + last.id)
+    return {"items": items, "next_cursor": next_cursor}
 
 
 def terms(row):

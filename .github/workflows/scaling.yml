@@ -4,13 +4,8 @@ on:
     branches: [main, 'codex/performance-check/**']
   pull_request:
   workflow_dispatch:
-    inputs:
-      record_tournament:
-        description: Record the five-player tournament walkthrough
-        type: boolean
-        default: false
 concurrency:
-  group: firestore-ci-${{ github.ref }}-${{ inputs.record_tournament && 'walkthrough' || 'tests' }}
+  group: firestore-ci-${{ github.ref }}-tests
   cancel-in-progress: false
 jobs:
   emulator:
@@ -33,28 +28,13 @@ jobs:
       - run: npm --prefix game_platform/frontends/portal ci
       - run: npm --prefix game_platform run build:portal
       - run: npm install -g firebase-tools@15.34.1
-      - if: ${{ !inputs.record_tournament }}
-        run: firebase emulators:exec --only firestore --project demo-game-platform --config game_platform/firebase.scaling.json 'python -m pytest game_platform/tests/test_query_store.py game_platform/tests/test_write_back_firestore.py game_platform/tests/test_user_match_index.py game_platform/tests/test_account_deletion_worker.py game_platform/tests/test_read_cache.py game_platform/tests/test_catalog_read_cost.py game_platform/tests/test_carousel_cache.py game_platform/tests/test_main_storage.py::test_firestore_in_default_database_needs_deliberate_opt_in game_platform/tests/test_scaling_index_deploy.py game_platform/tests/test_authoring_session_isolation.py game_platform/tests/test_bug_reports.py game_platform/tests/test_bug_report_quotas.py game_platform/tests/test_verified_login_bonus.py game_platform/tests/test_legacy_match_retirement.py game_platform/tests/test_account_deletion_query_emulator.py -q'
+      - run: firebase emulators:exec --only firestore --project demo-game-platform --config game_platform/firebase.scaling.json 'python -m pytest game_platform/tests/test_query_store.py game_platform/tests/test_write_back_firestore.py game_platform/tests/test_user_match_index.py game_platform/tests/test_account_deletion_worker.py game_platform/tests/test_read_cache.py game_platform/tests/test_catalog_read_cost.py game_platform/tests/test_carousel_cache.py game_platform/tests/test_main_storage.py::test_firestore_in_default_database_needs_deliberate_opt_in game_platform/tests/test_scaling_index_deploy.py game_platform/tests/test_authoring_session_isolation.py game_platform/tests/test_bug_reports.py game_platform/tests/test_bug_report_quotas.py game_platform/tests/test_verified_login_bonus.py game_platform/tests/test_legacy_match_retirement.py game_platform/tests/test_account_deletion_query_emulator.py -q'
       - run: npm --prefix game_platform ci
       - run: cd game_platform && npx playwright install --with-deps chromium
       - name: Play the five-player tournament in the Portal
-        env:
-          TOURNAMENT_DEMO: ${{ inputs.record_tournament && '1' || '0' }}
         run: |
           cd game_platform
           firebase emulators:exec --only firestore --project demo-game-platform --config firebase.scaling.json 'npx playwright test -c frontends/portal/playwright.tournament.config.ts'
-      - name: Render the tournament walkthrough
-        if: inputs.record_tournament
-        run: |
-          cd game_platform
-          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          manifest=$(find tournament-results -name frames.json -print -quit)
-          python e2e/render-tournament-demo.py "$manifest" "$RUNNER_TEMP/buildplay-five-player-tournament.mp4"
-      - uses: actions/upload-artifact@v4
-        if: inputs.record_tournament
-        with:
-          name: tournament-walkthrough
-          path: ${{runner.temp}}/buildplay-five-player-tournament.mp4
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -144,6 +144,15 @@ def index_config(namespace):
                     "fields": definition,
                 }
             )
+    indexes.append({
+        "collectionGroup": namespace + "_tournaments",
+        "queryScope": "COLLECTION",
+        "fields": [
+            {"fieldPath": "code", "order": "ASCENDING"},
+            {"fieldPath": "status", "order": "ASCENDING"},
+            {"fieldPath": "start", "order": "DESCENDING"},
+        ],
+    })
     return {"indexes": indexes, "fieldOverrides": overrides}
 
 
