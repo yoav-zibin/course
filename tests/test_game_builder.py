@@ -2135,6 +2135,42 @@ def test_creation_unit_extends_only_wall_time():
     assert creation == ["RuntimeMaxSec=7260" if arg == "RuntimeMaxSec=2700" else arg for arg in original]
 
 
+def test_player_review_gets_extended_deadline_without_an_author_tool(monkeypatch):
+    from game_platform import game_builder_codex as cli
+
+    session = Session.__new__(Session)
+    monkeypatch.setattr(cli, "time", SimpleNamespace(monotonic=lambda: 100))
+    monkeypatch.setattr(session, "initialize", lambda: None)
+    monkeypatch.setattr(session, "request", lambda *_: {
+        "thread": {"id": "thread"}, "model": MODEL, "approvalPolicy": "never",
+        "sandbox": {"type": "readOnly"}, "runtimeWorkspaceRoots": []})
+    deadlines = []
+
+    def turn(thread, number, prompt, schema, effort, tool, search, until, inputs):
+        deadlines.append(until)
+        assert session.security_review and not search
+        assert session.allowed_tools == {"observe"}
+        return "done"
+
+    monkeypatch.setattr(session, "run_turn", turn)
+    options = {"security_review": True, "tools": [{"name": "observe"}]}
+    assert session.run("Rules", "Play", **options) == "done"
+    assert session.run("Rules", "Play", player_review_seconds=1800, **options) == "done"
+    assert deadlines == [1000, 1900]
+    assert "RuntimeMaxSec=2700" in command("test.service")
+
+
+@pytest.mark.parametrize("options", [
+    {"security_review": False}, {"web_search": True}, {"tools": [{"name": "test_game_draft"}]},
+    {"advance": bool}, {"creation_deadline": 2500}, {"timeout_seconds": 2000},
+    {"player_review_seconds": 1801},
+])
+def test_extended_player_budget_requires_a_restricted_review(options):
+    session = Session.__new__(Session)
+    with pytest.raises(ValueError, match="restricted single-turn review"):
+        session.run("Rules", "Play", **({"security_review": True, "player_review_seconds": 1800} | options))
+
+
 @pytest.mark.parametrize(("author", "deadline", "timeout", "expected"), [
     (True, 7300, None, [7300, 7300]),
     (True, 9000, None, [7300, 7300]),

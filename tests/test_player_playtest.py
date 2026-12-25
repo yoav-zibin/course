@@ -60,12 +60,14 @@ def test_only_player_actions_and_observations_pass_the_boundary():
 
 
 @pytest.mark.parametrize("citation", [1, 2])
-def test_review_uses_fresh_restricted_turn_and_requires_real_observation(monkeypatch, citation):
+@pytest.mark.parametrize("budget", [{}, {"review_seconds": 1800}])
+def test_review_uses_fresh_restricted_turn_and_requires_real_observation(monkeypatch, citation, budget):
     def run(user, instructions, prompt, **options):
         assert user == "unprivileged-test-runner"
         assert instructions == "Fixed reviewer rubric"
         assert json.loads(prompt) == {"mode": "multiplayer", "players": 3}
         assert not options["web_search"] and options["security_review"]
+        assert options["player_review_seconds"] == budget.get("review_seconds", 900)
         assert "switch_seat" not in {tool["name"] for tool in options["tools"]}
         options["call_tool"]("observe", {})
         accepted = report()
@@ -75,7 +77,7 @@ def test_review_uses_fresh_restricted_turn_and_requires_real_observation(monkeyp
     def review():
         return player_playtest.review_lane(
             "unprivileged-test-runner", lambda _: observation(), mode="multiplayer",
-            players=3, instructions="Fixed reviewer rubric",
+            players=3, instructions="Fixed reviewer rubric", **budget,
         )
 
     monkeypatch.setattr(player_playtest, "run_codex", run)
@@ -87,6 +89,13 @@ def test_review_uses_fresh_restricted_turn_and_requires_real_observation(monkeyp
     else:
         with pytest.raises(player_playtest.PlaytestError, match="observed Portal evidence"):
             review()
+
+
+@pytest.mark.parametrize("budget", [899, 1801, 1800.0, True])
+def test_invalid_review_budget_is_rejected_before_launch(budget):
+    with pytest.raises(ValueError, match="between 900 and 1800 seconds"):
+        player_playtest.review_lane("reviewer", None, mode="computer", players=2,
+                                    instructions="Fixed reviewer rubric", review_seconds=budget)
 
 
 def test_seat_switch_requires_explicit_multiplayer_assignment():
