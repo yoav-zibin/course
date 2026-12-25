@@ -22,6 +22,7 @@ MAX_IMAGE_BYTES = 1_200_000
 MAX_VISIBLE_TEXT = 12_000
 DEFAULT_ACTION_LIMIT = 800
 MAX_ACTIONS = 1600
+MAX_COMPUTER_ACTIONS = 3200
 MAX_SAME_DEVICE_ACTIONS = 4800
 
 
@@ -163,7 +164,10 @@ class BrowserObservation:
 
 class PlayerControls:
     def __init__(self, browser, mode, *, allow_seat_switch=False, action_limit=DEFAULT_ACTION_LIMIT):
-        ceiling = MAX_SAME_DEVICE_ACTIONS if mode == "pass_and_play" else MAX_ACTIONS
+        ceiling = {
+            "computer": MAX_COMPUTER_ACTIONS,
+            "pass_and_play": MAX_SAME_DEVICE_ACTIONS,
+        }.get(mode, MAX_ACTIONS)
         if type(action_limit) is not int or not DEFAULT_ACTION_LIMIT <= action_limit <= ceiling:
             raise ValueError(f"Choose a player review action limit between {DEFAULT_ACTION_LIMIT} and {ceiling}.")
         self.action_limit = action_limit
@@ -227,7 +231,7 @@ def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_
     schema, validator = REPORT, REPORT_VALIDATOR
     if controls.action_limit > MAX_ACTIONS:
         if review_seconds != MAX_PLAYER_REVIEW_SECONDS:
-            raise ValueError("Extended same-device play requires an explicit 1800-second review budget.")
+            raise ValueError("Extended local play requires an explicit 1800-second review budget.")
         schema = extended_report(controls.action_limit)
         validator = Draft202012Validator(schema)
     try:

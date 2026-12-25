@@ -141,16 +141,17 @@ def test_review_reports_action_limit_and_accepts_only_captured_citations(monkeyp
 @pytest.mark.parametrize("limit", [799, 1601, True])
 def test_review_rejects_invalid_action_limit(limit):
     with pytest.raises(ValueError, match="action limit between 800 and 1600"):
-        player_playtest.PlayerControls(lambda _: pytest.fail("unexpected tool dispatch"), "computer", action_limit=limit)
+        player_playtest.PlayerControls(lambda _: pytest.fail("unexpected tool dispatch"), "multiplayer", action_limit=limit)
 
 
 @pytest.mark.parametrize("mode, seconds, limit", [
-    ("computer", 1800, 1601),
+    ("computer", 900, 1601),
+    ("computer", 1800, 3201),
     ("multiplayer", 1800, 1601),
     ("pass_and_play", 900, 1601),
     ("pass_and_play", 1800, 4801),
 ])
-def test_extended_actions_require_same_device_and_explicit_long_wall_budget(monkeypatch, mode, seconds, limit):
+def test_extended_actions_require_local_play_and_explicit_long_wall_budget(monkeypatch, mode, seconds, limit):
     monkeypatch.setattr(player_playtest, "run_codex", lambda *args, **kw: pytest.fail("unexpected review"))
     with pytest.raises(ValueError, match="action limit between|1800-second"):
         player_playtest.review_lane(
@@ -159,8 +160,9 @@ def test_extended_actions_require_same_device_and_explicit_long_wall_budget(monk
         )
 
 
+@pytest.mark.parametrize("mode, limit", [("computer", 3200), ("pass_and_play", 4800)])
 @pytest.mark.parametrize("citation, valid", [(2000, True), (2001, False)])
-def test_extended_review_accepts_only_actual_high_ordinal_citations(monkeypatch, citation, valid):
+def test_extended_review_accepts_only_actual_high_ordinal_citations(monkeypatch, mode, limit, citation, valid):
     def run(user, instructions, prompt, **options):
         assert options["security_review"] and not options["web_search"]
         for ordinal in range(1, 2001):
@@ -170,8 +172,8 @@ def test_extended_review_accepts_only_actual_high_ordinal_citations(monkeypatch,
         return json.dumps(assessment)
 
     monkeypatch.setattr(player_playtest, "run_codex", run)
-    kwargs = {"mode": "pass_and_play", "players": 4, "instructions": "Fixed reviewer rubric",
-              "review_seconds": 1800, "action_limit": 4800}
+    kwargs = {"mode": mode, "players": 4, "instructions": "Fixed reviewer rubric",
+              "review_seconds": 1800, "action_limit": limit}
     if valid:
         assert player_playtest.review_lane("unprivileged-test-runner", lambda _: observation(),
                                            **kwargs).observations == 2000
@@ -180,10 +182,11 @@ def test_extended_review_accepts_only_actual_high_ordinal_citations(monkeypatch,
             player_playtest.review_lane("unprivileged-test-runner", lambda _: observation(), **kwargs)
 
 
-def test_extended_controls_stop_dispatching_at_4800():
-    controls = player_playtest.PlayerControls(lambda _: observation(), "pass_and_play", action_limit=4800)
+@pytest.mark.parametrize("mode, limit", [("computer", 3200), ("pass_and_play", 4800)])
+def test_extended_controls_stop_dispatching_at_mode_limit(mode, limit):
+    controls = player_playtest.PlayerControls(lambda _: observation(), mode, action_limit=limit)
     assert controls.call("observe", {}).info["observation"] == 1
-    for _ in range(4799):
+    for _ in range(limit - 1):
         assert controls.call("key", {"key": "Tab"}) == {"ok": True}
     assert "action limit" in controls.call("observe", {})["error"]
-    assert controls.actions == 4800 and controls.action_limit_reached is True
+    assert controls.actions == limit and controls.action_limit_reached is True
