@@ -26,7 +26,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
   const fixture=await read<{accounts:Account[];code:string;game_id:string;now:string}>(request,'/__tournament/fixture');
   let now=fixture.now;
   const {accounts,code}=fixture;
-  const path=`/tournament/${code}?tier=regular`;
+  let edition:string|undefined;
+  const query=()=>edition?`tier=regular&edition=${edition}`:'tier=regular';
   const pages=new Map<string,Page>();
   const contexts=await Promise.all(accounts.map(async account=>{
     const context=await browser.newContext({
@@ -56,10 +57,10 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     now=iso;
     await Promise.all(Array.from(pages.values(),page=>page.clock.setFixedTime(new Date(now))));
   };
-  const bracket=(name?:string)=>read<Bracket>(request,`/tournaments/${code}?tier=regular`,name?accountFor(name):undefined);
+  const bracket=(name?:string)=>read<Bracket>(request,`/tournaments/${code}?${query()}`,name?accountFor(name):undefined);
   const showBracket=async(name:string)=>{
     const page=pageFor(name);
-    await page.goto(path);
+    await page.goto(`/tournament/${code}?${query()}`);
     await expect(page.getByTestId('tournament-page')).toBeVisible();
     return page.getByTestId('tournament-page');
   };
@@ -159,6 +160,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     for(const name of [ava,ben,cam,dee])await enter(name,name===ava);
     const scheduled=await bracket();
     expect(scheduled.entrant_count).toBe(4);
+    edition=scheduled.id;
     expect(scheduled.can_enter).toBe(true);
     expect(new Date(scheduled.start).toISOString()).toBe('2026-12-15T17:00:00.000Z');
     await capture(dee,'Four players schedule the tournament','Registration stays open until noon',5);
