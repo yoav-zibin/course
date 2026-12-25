@@ -5,11 +5,23 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
-import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = Path("/usr/share/fonts/truetype/dejavu")
+
+
+def wrap(text: str, font: ImageFont.FreeTypeFont, width: int) -> str:
+    lines = []
+    line = ""
+    for word in text.split():
+        candidate = f"{line} {word}" if line else word
+        if line and font.getlength(candidate) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = candidate
+    return "\n".join([*lines, line])
 
 
 def render(manifest: Path, output: Path) -> None:
@@ -34,10 +46,10 @@ def render(manifest: Path, output: Path) -> None:
             canvas.paste(screenshot, (x, y))
             draw.text((82, 105), "BUILDPLAY  /  TIC-TAC-TOE TOURNAMENT", font=label_font, fill="#c6f432")
             draw.text((82, 210), frame["time"], font=body_font, fill="#a5b8d6")
-            title = "\n".join(textwrap.wrap(frame["title"], 20))
+            title = wrap(frame["title"], title_font, 745)
             draw.multiline_text((82, 300), title, font=title_font, fill="#ffffff", spacing=12)
             bottom = draw.multiline_textbbox((82, 300), title, font=title_font, spacing=12)[3]
-            draw.multiline_text((84, bottom + 46), "\n".join(textwrap.wrap(frame["subtitle"], 39)),
+            draw.multiline_text((84, bottom + 46), wrap(frame["subtitle"], body_font, 745),
                                 font=body_font, fill="#c6d2e2", spacing=12)
             draw.text((84, 900), "Playwright capture · simulated tournament clock", font=body_font, fill="#a5b8d6")
             png = clips / f"{index:03}.png"
