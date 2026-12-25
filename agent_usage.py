@@ -94,10 +94,14 @@ class AgentUsage:
         return [self.store.raw_get(self.store.ref(MONTHS, f"{alias}/{month}")) or {}
                 for alias in user.replaced_user_ids]
 
-    def active_account(self, user_id):
+    def resolve_account(self, user_id):
         user = self.store.get_user(user_id)
         while user and user.replaced_by_user_id:
             user = self.store.get_user(user.replaced_by_user_id)
+        return user
+
+    def active_account(self, user_id):
+        user = self.resolve_account(user_id)
         if not user or user.replaced_by_user_id or user.deletion_started_at:
             raise BuildError("This account can no longer run the website agent.")
         return user
@@ -111,7 +115,7 @@ class AgentUsage:
         months = [totals, *self.previous_accounts(user, month)]
         available = CAP - sum(row.get("spent_nanodollars", 0) + row.get("reserved_nanodollars", 0)
                               for row in months)
-        return month_ref, totals, available
+        return month_ref, months, available
 
     def require_codex_budget(self, user_id):
         def check():
@@ -136,7 +140,8 @@ class AgentUsage:
             user = self.active_account(context.user_id)
             now = time.time()
             month = month_at(now)
-            month_ref, totals, available = self.account_budget(user, month)
+            month_ref, months, available = self.account_budget(user, month)
+            totals = months[0]
             max_tokens = min(max_output, (available - fixed) // output_rate)
             if max_tokens < MIN_OUTPUT:
                 raise BudgetExceeded(now)
@@ -182,19 +187,28 @@ class AgentUsage:
                 totals["spent_nanodollars"] += spent
                 totals["input_tokens"] += usage["input_tokens"]
                 totals["output_tokens"] += usage["output_tokens"]
-                user = self.store.get_user(call["user_id"])
-                previous = self.previous_accounts(user, call["month"]) if user and user.replaced_user_ids else []
-                total_spent = totals["spent_nanodollars"] + sum(row.get("spent_nanodollars", 0) for row in previous)
-                if total_spent > ALERT and not any("alert" in row for row in [totals, *previous]):
-                    totals["alert_pending"] = True
-                    totals["alert"] = {
-                        "spent_nanodollars": total_spent,
-                        "feature": call["feature"], "activity": call["activity"],
-                        "reference": call["reference"],
-                    }
             self.store.raw_put(reservation.month_ref, totals)
+            if usage:
+                self._queue_alert(call)
 
         retry_transaction(self.store, record)
+
+    def _queue_alert(self, call):
+        # A response can arrive after the account that reserved it was merged.
+        # Settle the original reservation, then check the surviving account's
+        # combined spending and alert history in the same transaction.
+        user = self.resolve_account(call["user_id"])
+        if not user or user.deletion_started_at:
+            return
+        month = call["month"]
+        ref, months, _ = self.account_budget(user, month)
+        totals = months[0]
+        spent = sum(row.get("spent_nanodollars", 0) for row in months)
+        if spent > ALERT and not any("alert" in row for row in months):
+            self.store.raw_put(ref, {**totals, "alert_pending": True, "alert": {
+                "spent_nanodollars": spent, "feature": call["feature"],
+                "activity": call["activity"], "reference": call["reference"],
+            }})
 
     def inspect(self, user_id, month, limit, cursor):
         month = month or month_at(time.time())

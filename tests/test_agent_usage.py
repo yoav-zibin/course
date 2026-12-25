@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import datetime
 import json
 import time
@@ -7,9 +8,10 @@ from fastapi.testclient import TestClient
 import httpx
 import pytest
 
-from game_platform import agent_usage, feedback_agent_model, game_builder_responses
+from game_platform import agent_usage, feedback_agent_model, game_builder_responses, senders
 from game_platform.api import create_app
 from game_platform.game_builder_codex import MODEL
+from game_platform.outbound_mail import Outbox, QueueError
 from game_platform.query_store import QueryStore
 from game_platform.report_build import ReportBuild
 from game_platform.scaling_service import ScalablePlatform
@@ -85,7 +87,7 @@ def test_switched_builder_uses_codex_for_accounts_with_budget(monkeypatch):
     assert codex.call_count == 1
 
 
-def test_alert_over_threshold_is_retried_and_deduplicated():
+def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch):
     platform, user, ledger = account()
     month = agent_usage.month_at(time.time())
     store = platform._store
@@ -93,20 +95,73 @@ def test_alert_over_threshold_is_retried_and_deduplicated():
     store.raw_put(month_ref, {"user_id": user, "month": month, "spent_nanodollars": agent_usage.ALERT - 10_000,
                              "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0})
     context = ledger.context(user, "feedback", "report-1", "review")
-    mail = Mock()
     for expect_alert in (False, True, True):
         booking = ledger.reserve(context, MODEL, 0, 100, web_search=False)
         ledger.settle(booking, response={"id": booking.call_ref.id, "usage": {"input_tokens": 0, "output_tokens": 1}})
         assert bool(store.raw_get(month_ref).get("alert_pending")) is expect_alert
-    mail.send_message.side_effect = [OSError("outbox offline"), None]
-    with pytest.raises(OSError):
+    box = Outbox(tmp_path / "mail.sqlite3")
+    enqueue = Mock(side_effect=[QueueError("outbox offline")])
+    monkeypatch.setattr(senders, "OutboundMail", lambda: Mock(enqueue=enqueue))
+    mail = senders.QueuedEmailSender()
+    with pytest.raises(senders.SenderError):
         ledger.send_alerts(mail, "owner@example.test")
+    assert store.raw_get(month_ref)["alert_pending"] is True
+
+    refreshed = ledger.context(user, "personal_agent", "request-2", "chat")
+    booking = ledger.reserve(refreshed, MODEL, 0, 100, web_search=False)
+    ledger.settle(booking, response={"id": booking.call_ref.id, "usage": {"input_tokens": 0, "output_tokens": 1}})
+    enqueue.side_effect = box.enqueue
     ledger.send_alerts(mail, "owner@example.test")
+    assert store.raw_get(month_ref)["alert_pending"] is False
     ledger.send_alerts(mail, "owner@example.test")
-    first, second = mail.send_message.call_args_list
+    first, second = enqueue.call_args_list
     assert first == second
-    assert user in first.args[2] and "report-1" in first.args[2]
-    assert first.kwargs["dedupe"] == f"agent-usage/{month_ref.id}"
+    job = box.claim(time.time())
+    assert job is not None
+    payload = json.loads(job["payload"])
+    assert user in payload["text"] and "report-1" in payload["text"]
+    assert "request-2" not in payload["text"]
+    assert job["dedupe"] == f"agent-usage/{month_ref.id}"
+
+
+@pytest.mark.parametrize("already_alerted", [False, True])
+def test_alert_counts_a_response_settled_after_account_merge(already_alerted):
+    platform, source_id, ledger = account()
+    survivor = platform.create_user(display_name="Surviving player")
+    store = platform._store
+    assert isinstance(store, QueryStore)
+    source = store.get_user(source_id)
+    assert source is not None
+    context = ledger.context(source_id, "feedback", "report-in-flight", "review")
+    booking = ledger.reserve(context, MODEL, 0, 100, web_search=False)
+    month = store.raw_get(booking.month_ref)["month"]
+    survivor_ref = store.ref(agent_usage.MONTHS, f"{survivor.id}/{month}")
+    source_spent = agent_usage.ALERT if already_alerted else agent_usage.ALERT // 2
+    survivor_spent = agent_usage.ALERT + 10_000 if already_alerted else agent_usage.ALERT // 2
+    store.raw_put(booking.month_ref, {**store.raw_get(booking.month_ref), "spent_nanodollars": source_spent})
+    original_alert = {"spent_nanodollars": survivor_spent, "reference": "earlier-report",
+                      "feature": "feedback", "activity": "review"}
+    store.raw_put(survivor_ref, {
+        "user_id": survivor.id, "month": month, "spent_nanodollars": survivor_spent,
+        "reserved_nanodollars": 0, "input_tokens": 0, "output_tokens": 0,
+        **({"alert": original_alert, "alert_pending": False} if already_alerted else {}),
+    })
+    with store.atomic():
+        store.put_user(replace(source, replaced_by_user_id=survivor.id))
+        store.put_user(replace(survivor, replaced_user_ids=(source_id,)))
+
+    ledger.settle(booking, response={"id": booking.call_ref.id, "usage": {"input_tokens": 0, "output_tokens": 1}})
+
+    source_month = store.raw_get(booking.month_ref)
+    assert source_month["reserved_nanodollars"] == 0
+    assert source_month["spent_nanodollars"] == source_spent + 10_000
+    assert "alert" not in source_month
+    survivor_month = store.raw_get(survivor_ref)
+    assert survivor_month["alert_pending"] is not already_alerted
+    assert survivor_month["alert"] == (original_alert if already_alerted else {
+        "spent_nanodollars": agent_usage.ALERT + 10_000,
+        "reference": "report-in-flight", "feature": "feedback", "activity": "review",
+    })
 
 
 def test_responses_counts_and_settles_each_tool_round(monkeypatch):
