@@ -721,7 +721,7 @@ def test_platform_reviewer_gets_only_bounded_file_and_no_session(worker, tmp_pat
     call = Mock(return_value=worker.disposition("No change required."))
     monkeypatch.setattr(worker, "conversation_turn", call)
     def review(value):
-        return worker.platform_review(tmp_path, {}, {}, row, Mock(), policy, value, True)
+        return worker.platform_review(tmp_path, {}, {"source": "owner_reply"}, row, Mock(), policy, value, True)
     assert review(proposal)["state"] == "pending_owner"
     call.assert_not_called()
     with pytest.raises(ValueError):
@@ -757,7 +757,7 @@ def test_automatic_platform_approval_uses_current_trust(worker, tmp_path, monkey
            "user": {"id": snapshot_id, "is_guest": False},
            "platform_proposal": {"kind": "bug", "major": True, "summary": "Fix the shared renderer."}}
     policy = {"explicitly_authorized": False, "authorization_declined": False, "authorization_pending": True}
-    assert worker.restricted_turn(tmp_path, {}, {}, row, Mock(), policy)["state"] == expected
+    assert worker.restricted_turn(tmp_path, {}, {"source": "submission"}, row, Mock(), policy)["state"] == expected
     if expected == "closed":
         assert review.call_args.kwargs["security_review"] is True
         assert prompt.call_args.kwargs["approved"] is True
