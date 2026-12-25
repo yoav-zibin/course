@@ -186,9 +186,26 @@ export function directTouchGridTarget<T extends ReturnType<typeof targetGeometry
   return hits.length===1?hits[0]:undefined;
 }
 
-export function hitTouchGridTarget(spec:GameSpec,scene:Scene,at:Point,piece:Piece):Target|undefined {
+export function dragTarget<T extends ReturnType<typeof targetGeometry>>(
+  targets:T[], lifted:Point, margin:number, finger:Point|undefined, directFirst:boolean
+):T|undefined {
+  'worklet';
+  if(directFirst&&finger){
+    return directTouchGridTarget(targets,finger)??closestTarget(targets,lifted,margin);
+  }
+  return closestTarget(targets,lifted,margin)??(finger?directTouchGridTarget(targets,finger):undefined);
+}
+
+export function hitDragTarget(spec:GameSpec,scene:Scene,piece:Piece,lifted:Point,margin:number,
+  finger:Point|undefined,directFirst:boolean):Target|undefined {
   const targets=(scene.targets||[]).filter(target=>piece.move_targets?.includes(target.id));
-  const hit=directTouchGridTarget(targets.map(target=>targetGeometry(spec,target)),at);
+  const geometry=targets.map(target=>targetGeometry(spec,target));
+  if(!pieceActions(piece).includes('move')){
+    // Keep the legacy preview path for a piece that became inactive mid-drag.
+    const fallback=finger?directTouchGridTarget(geometry,finger):undefined;
+    return hitTarget(spec,scene,lifted,piece,margin)??targets.find(target=>target.id===fallback?.id);
+  }
+  const hit=dragTarget(geometry,lifted,margin,finger,directFirst);
   return targets.find(target=>target.id===hit?.id);
 }
 
