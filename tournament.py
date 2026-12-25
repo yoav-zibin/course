@@ -565,8 +565,9 @@ def advance(platform, tournament_id):
         queue(platform, tournament_id, now, review=True)
     else:
         start = next_start(day["start"])
-        if start <= now:
-            start = first_start(now + dt.timedelta(microseconds=1))
+        earliest_start = now + (NOTICE if "tier" in row else dt.timedelta(microseconds=1))
+        if start < earliest_start:
+            start = first_start(earliest_start)
         days.append({"start": start, "pairs": pairs_for_round(row)})
         queue(platform, tournament_id, max(now, start - NOTICE) if "tier" in row else start)
     store.raw_put(ref, row)
