@@ -88,7 +88,7 @@ function AppLoginHandoff({session, accountName, onLogin, complete}: {
 }
 
 type HeaderNavigation={agent:()=>void;feedback:(id:string)=>void;games:()=>void;account:()=>void;notifications:()=>void;store:()=>void};
-function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,matchChatFullscreen,toggleMatchChatFullscreen,matchChatRoom,openGroupMatchChat,closeMatchChat,headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,onOpenMatchMenu,onCloseMatchMenu,matchDetailsOpen,onCloseMatchDetails,threadHeader,onThreadHeader,history}: {toolbar:(navigation:PageNavigation)=>React.ReactNode;loginRequired:boolean;localOnly:boolean;openMatchChat:()=>void;matchChatOpen:boolean;matchChatFullscreen:boolean;toggleMatchChatFullscreen:()=>void;matchChatRoom?:string;openGroupMatchChat:(matchId:string,room:string)=>void;closeMatchChat:()=>void;headerNavigation:React.RefObject<HeaderNavigation|null>;p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onOpenMatchMenu:()=>void;onCloseMatchMenu:()=>void;matchDetailsOpen:boolean;onCloseMatchDetails:()=>void;threadHeader:boolean;onThreadHeader:(active:boolean)=>void;history:MatchHistoryController}) {
+function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpen,matchChatFullscreen,toggleMatchChatFullscreen,matchChatRoom,openGroupMatchChat,closeMatchChat,headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,onOpenMatchMenu,onCloseMatchMenu,matchDetailsOpen,onCloseMatchDetails,threadHeader,onThreadHeader,history}: {toolbar:(navigation:PageNavigation)=>React.ReactNode;sessionRequired:boolean;localOnly:boolean;openMatchChat:()=>void;matchChatOpen:boolean;matchChatFullscreen:boolean;toggleMatchChatFullscreen:()=>void;matchChatRoom?:string;openGroupMatchChat:(matchId:string,room:string)=>void;closeMatchChat:()=>void;headerNavigation:React.RefObject<HeaderNavigation|null>;p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onOpenMatchMenu:()=>void;onCloseMatchMenu:()=>void;matchDetailsOpen:boolean;onCloseMatchDetails:()=>void;threadHeader:boolean;onThreadHeader:(active:boolean)=>void;history:MatchHistoryController}) {
   // The signed-in user's theme choice (account setting) restyles the
   // portal: applyTheme swaps the shared palette and rebuilds the shared
   // styles, and the version bump re-renders the tree with them.
@@ -102,6 +102,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
   const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
   const [feedbackId,setFeedbackId]=useState('');
   const [tournament,setTournament]=useState<TournamentLink|null>(null);
+  const loginRequired=sessionRequired&&!tournament&&!p.selectedMatch?.tournament_id;
   // A board link can briefly render the cached Matches list during loading.
   // Only a visit to the list itself should acknowledge those turn labels.
   const [requestedScreen, setScreen] = useState<Screen|'match'>('games');
@@ -248,7 +249,8 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
   };
   const openInvite = async (token: string, fromMatches=false,record=true) => {
     setPendingCommunity(null);
-    setTournament(null);
+    // Keep the public bracket visible while the selected match is loading.
+    if(p.account)setTournament(null);
     const path=matchInvitePath(token)||`/invite/${encodeURIComponent(token)}`;
     if(record&&!fromMatches)pageHistory.write(path);
     closeMatchChat();
@@ -261,6 +263,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
     try {
       const preview=await p.actions.openInvite(token);
       if(epoch!==navigation.current)return;
+      if(preview)setTournament(null);
       if(fromMatches){
         await p.actions.rememberAttribution(path);
         if(epoch!==navigation.current)return;
@@ -734,7 +737,9 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
     },250);
     return ()=>clearTimeout(timer);
   },[p.ready,p.analyticsAvailable,chatScope,localOnly,loginRequired,pageName,pageId]);
-  const contentKey = gameVisible ? `match:${p.selectedMatch!.id}` : screen === 'games' && p.selectedGameId ? `game:${p.selectedGameId}` : screen;
+  const contentKey = gameVisible ? `match:${p.selectedMatch!.id}` : tournament
+    ? tournamentPath(tournament.id,tournament.edition,tournament.tier)
+    : screen === 'games' && p.selectedGameId ? `game:${p.selectedGameId}` : screen;
   // Signing out replaces the scroll surface even if both accounts land
   // on Games. An observer rooted in the old surface never reveals new rows.
   const catalogViewport = useMemo(() => new CatalogViewport(
@@ -955,7 +960,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
   </>;
   return <Context.Provider value={{...context,callGame}}>
     <PlayerInteractions key={JSON.stringify([p.baseUrl,p.account?.id])}>
-    <PageLayout toolbar={toolbar(pageNavigation)} page={page} scrollRef={content} catalog={catalogViewport} overlays={overlays}
+    <PageLayout toolbar={loginRequired?null:toolbar(pageNavigation)} page={page} scrollRef={content} catalog={catalogViewport} overlays={overlays}
       headerHeight={loginRequired||matchFocused||matchChatFullscreen||threadHeader?0:headerHeight}
       matchBoard={boardVisible} matchChat={Boolean(matchChat)}
       callHeight={call?.owner===chatScope?callControlsHeight:0}>
@@ -1077,8 +1082,8 @@ export default function App() {
   });
   const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
   // Embedded previews and the offline native UI fixtures run without a player session.
-  const loginRequired=!embedded&&!localOnly&&!p.account;
-  const toolbar=(navigation:PageNavigation)=>!embedded&&!loginRequired&&!threadHeader&&!matchChatFullscreen&&!dialogCount&&<BugButton toolbarLinks={(reportControls,safeWidth)=><ToolbarLinks safeWidth={safeWidth} inMatch={boardVisible} account={p.account} baseUrl={p.baseUrl} ready={p.ready} unread={p.unreadNotifications}
+  const sessionRequired=!embedded&&!localOnly&&!p.account;
+  const toolbar=(navigation:PageNavigation)=>!embedded&&!threadHeader&&!matchChatFullscreen&&!dialogCount&&<BugButton toolbarLinks={(reportControls,safeWidth)=><ToolbarLinks safeWidth={safeWidth} inMatch={boardVisible} account={p.account} baseUrl={p.baseUrl} ready={p.ready} unread={p.unreadNotifications}
         centered={centerToolbar} turnStatus={centerToolbar?matchStatus:undefined} turnPending={centerToolbar?matchPending:undefined} clock={centerToolbar?turnClock:undefined}
         reportControls={reportControls}
         onAgent={p.personalAgent&&p.account?()=>headerNavigation.current?.agent():undefined}
@@ -1096,12 +1101,12 @@ export default function App() {
     <SafeAreaProvider><PresenceProvider p={p} enabled={!!p.messengerAvailable&&!localOnly} matchId={playingMatch}>
       <ErrorBoundary>
         {embedded?<EmbeddedPreview element={embedded}/>:
-          <PortalApp toolbar={toolbar} loginRequired={loginRequired} localOnly={localOnly} openMatchChat={openMatchChat} matchChatOpen={matchChatOpen} matchChatFullscreen={matchChatFullscreen} toggleMatchChatFullscreen={toggleMatchChatFullscreen} matchChatRoom={matchChatOpen?chatMatch?.room:undefined} openGroupMatchChat={openGroupMatchChat} closeMatchChat={closeMatchChat} headerNavigation={headerNavigation} p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onOpenMatchMenu={toggleMatchMenu} onCloseMatchMenu={()=>setMatchMenuOpen(false)} matchDetailsOpen={matchDetailsOpen} onCloseMatchDetails={()=>setDetailsMatch(null)} threadHeader={threadHeader} onThreadHeader={setThreadHeader} history={{...history,onScene}}/>}
+          <PortalApp toolbar={toolbar} sessionRequired={sessionRequired} localOnly={localOnly} openMatchChat={openMatchChat} matchChatOpen={matchChatOpen} matchChatFullscreen={matchChatFullscreen} toggleMatchChatFullscreen={toggleMatchChatFullscreen} matchChatRoom={matchChatOpen?chatMatch?.room:undefined} openGroupMatchChat={openGroupMatchChat} closeMatchChat={closeMatchChat} headerNavigation={headerNavigation} p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onOpenMatchMenu={toggleMatchMenu} onCloseMatchMenu={()=>setMatchMenuOpen(false)} matchDetailsOpen={matchDetailsOpen} onCloseMatchDetails={()=>setDetailsMatch(null)} threadHeader={threadHeader} onThreadHeader={setThreadHeader} history={{...history,onScene}}/>}
       </ErrorBoundary>
       <BugReporter onFeedback={id=>{
         if(headerNavigation.current)headerNavigation.current.feedback(id);
         else if(Platform.OS==='web')window.location.assign(id ? '/portal#feedback='+encodeURIComponent(id) : '/portal#feedback');
-      }} key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={loginRequired?'login':p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
+      }} key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':sessionRequired?'login':p.selectedGameId?'game':'portal'}/>
     </PresenceProvider></SafeAreaProvider>
   </NativeGestureRoot>;
 }
