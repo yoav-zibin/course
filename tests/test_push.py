@@ -459,6 +459,38 @@ def test_push_test_notifies_the_callers_subscriptions() -> None:
     assert message.url == "/static/portal.html"
 
 
+def test_admin_custom_push_targets_one_enabled_account_and_uses_its_inbox() -> None:
+    api, notifier = _api_with_notifier()
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    _subscribe_ok(api, bob, "https://push.example.com/s/bob")
+    path = "/admin/push/send"
+    payload = {"user_id": alice, "title": "Ready to play? ♟", "body": "Come back for a round.",
+               "url": "/community/tic-tac-toe/2"}
+
+    assert api.request("POST", path, as_user=alice, json=payload).status_code == 401
+    assert api.builder.post(path, json=payload).status_code == 401
+    assert api.local.post(path, json=payload).status_code == 404
+    _subscribe_ok(api, alice, "https://push.example.com/s/alice")
+
+    for url in ("https://other.test/portal", "//other.test/portal", "/admin",
+                "/portal#link-email=token", "/portal?incoming=1", "/auth/app-login#app-login=token"):
+        assert api.local.post(path, json={**payload, "url": url}).status_code == 422, url
+    assert not notifier.messages
+
+    response = api.local.post(path, json=payload)
+    assert response.status_code == 202, response.text
+    (message,) = notifier.messages
+    assert message.subscription.user_id == alice
+    assert (message.title, message.body, message.url) == (payload["title"], payload["body"], payload["url"])
+    assert message.notification_id == response.json()["notification_id"]
+    item, = api.ok("GET", "/users/me/notifications", as_user=alice)["items"]
+    assert (item["id"], item["event"], item["url"]) == (message.notification_id, "announcement", message.url)
+
+    api.ok("PATCH", f"/users/{alice}", as_user=alice, json={"notifications_enabled": False})
+    assert api.local.post(path, json=payload).status_code == 409
+    assert notifier.messages == [message]
+
+
 # Real delivery (WebPushNotifier)
 
 

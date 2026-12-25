@@ -26,6 +26,24 @@ test('notification navigation accepts current server invitations/rematches and r
   for(const raw of ['https://foreign.test/portal#match=m','//foreign.test/i/token','javascript:alert(1)','/admin#match=m','/i/%']) assert.equal(notificationTarget(raw,'https://local.test'),null,raw);
 });
 
+test('notification destinations reuse the app links for community matches, tournament editions and screens', () => {
+  const base = 'https://local.test';
+  const edition = '0123456789abcdef0123456789abcdef';
+  assert.deepEqual(notificationTarget('/community/tic-tac-toe/2', base), {
+    kind: 'community', id: 'tic-tac-toe', playerCount: 2,
+  });
+  assert.deepEqual(notificationTarget(`/tournament/tic-tac-toe?edition=${edition}&tier=regular`, base), {
+    kind: 'tournament', id: 'tic-tac-toe', edition, tier: 'regular',
+  });
+  assert.deepEqual(notificationTarget('/game/tic-tac-toe', base), {kind: 'game', id: 'tic-tac-toe'});
+  assert.deepEqual(notificationTarget('/portal#leaderboard', base), {kind: 'screen', id: 'leaderboard'});
+  assert.deepEqual(notificationTarget('/portal', base), {kind: 'screen', id: 'games'});
+  for (const raw of ['/portal#link-email=token', '/portal#link-oauth=google&ticket=token',
+    '/auth/app-login#app-login=token', '/portal?incoming=1']) {
+    assert.equal(notificationTarget(raw, base), null, raw);
+  }
+});
+
 function browserStorage() {
   const values:Record<string,string>={};
   Object.defineProperties(values,{getItem:{value:(key:string)=>values[key]??null},setItem:{value:(key:string,value:string)=>{values[key]=String(value);}},removeItem:{value:(key:string)=>{delete values[key];}}});

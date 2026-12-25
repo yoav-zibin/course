@@ -145,8 +145,8 @@ test('disposing a same-account UI during registration does not delete the accept
   assert.equal(f.calls.some(call => call.startsWith('DELETE')), false);
 });
 
-test('notification routing accepts account-owned match/invite links and rejects foreign or privileged routes', () => {
-  for (const url of ['/portal#match=one', '/static/portal.html#rematch=original', '/i/invite_token']) {
+test('notification routing accepts account-owned player links and rejects foreign or privileged routes', () => {
+  for (const url of ['/portal#match=one', '/static/portal.html#rematch=original', '/i/invite_token', '/tournament/tic-tac-toe', '/community/tic-tac-toe/2', '/portal#store']) {
     assert.equal(notificationData({user_id: 'alice', url}, 'https://buildplay.fun', 'alice')?.url, `https://buildplay.fun${url}`);
   }
   for (const url of ['https://other.test/portal', 'javascript:alert(1)', '//other.test/portal', '/admin', 'https://user:password@buildplay.fun/portal']) {

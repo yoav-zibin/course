@@ -103,6 +103,8 @@ from game_platform.schemas import (
     MoveCreate,
     MoveOut,
     PhoneStart,
+    CustomPushOut,
+    CustomPushRequest,
     PushConfigOut,
     NativePushSubscribe,
     NotificationsOut,
@@ -3032,6 +3034,16 @@ debug_router = APIRouter(include_in_schema=False)
 
 
 AdminAccess = Depends(_require_admin_automation)
+
+
+@router.post("/admin/push/send", dependencies=[AdminAccess], include_in_schema=False,
+             status_code=HTTPStatus.ACCEPTED)
+def send_custom_push(platform: Platform, body: CustomPushRequest) -> CustomPushOut:
+    """Queue a custom message through the normal inbox and push delivery paths."""
+    notification_id = platform.send_custom_push(
+        user_id=body.user_id, title=body.title, body=body.body, url=body.url,
+    )
+    return CustomPushOut(notification_id=notification_id)
 
 
 def _maintenance_store(platform: Platform):

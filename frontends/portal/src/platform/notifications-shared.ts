@@ -1,3 +1,5 @@
+import {notificationTarget} from '../core/notifications';
+
 export type NotificationPermissionState = 'granted' | 'denied' | 'undetermined' | 'unavailable';
 export interface NotificationStatus {permission: NotificationPermissionState; subscribed: boolean; reason?: string;}
 export interface NotificationData {
@@ -49,12 +51,8 @@ export function notificationData(value: unknown, baseUrl: string, accountId: str
     if (typeof raw[key] === 'string') data[key] = raw[key].slice(0, key === 'body' ? 2000 : 300);
   }
   if (typeof raw.url === 'string') {
-    try {
-      const base = new URL(baseUrl), url = new URL(raw.url, base);
-      if (!['https:', 'http:'].includes(url.protocol) || url.origin !== base.origin || url.username || url.password) return null;
-      if (!['/portal', '/static/portal.html'].includes(url.pathname) && !/^\/i\/[A-Za-z0-9_-]+$/.test(url.pathname) && !/^\/match\/[a-z]+\/?$/.test(url.pathname)) return null;
-      data.url = url.href;
-    } catch {return null;}
+    if (!notificationTarget(raw.url, baseUrl)) return null;
+    data.url = new URL(raw.url, baseUrl).href;
   } else if (data.match_id) data.url = `${new URL(baseUrl).origin}/portal#match=${encodeURIComponent(data.match_id)}`;
   return data;
 }

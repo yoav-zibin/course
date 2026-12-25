@@ -468,12 +468,16 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
   const openNotificationUrl = async (raw: string) => {
     const scope = notificationScope.current, guard = () => {if (scope !== notificationScope.current) throw new AccountScopeChangedError();};
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
-    if(target.kind==='tournament'){await receiveLink(raw);guard();}
-    else if(target.kind==='feedback')openFeedback(target.id);
+    if(target.kind==='feedback')openFeedback(target.id);
     else if (target.kind === 'invite') {await openInvite(target.id); guard();}
     else if(target.kind==='friend'){showScreen('chats');setFriend(target.id);pageHistory.write(portalPath('friend='+encodeURIComponent(target.id)));}
     else if(target.kind==='chat'){await openChatNotification(target.id,raw);guard();}
-    else await openMatch(target.id);
+    else if (target.kind==='match'||target.kind==='rematch') await openMatch(target.id);
+    else {
+      const url = new URL(raw, p.baseUrl);
+      await receiveLink(url.pathname + url.search + url.hash, true);
+      guard();
+    }
   };
   const notificationDelivery = useNotificationDelivery(p, async raw=>{
     await openNotificationUrl(raw);

@@ -7043,6 +7043,31 @@ class GamePlatform:
                 ]
             )
 
+    def send_custom_push(self, *, user_id: str, title: str, body: str, url: str) -> str:
+        """Save an inbox entry and queue a push to one account with delivery enabled."""
+        with self._lock:
+            user = self._require_user(user_id)
+            if user.replaced_by_user_id is not None:
+                raise NotFoundError("user not found")
+            if not user.notifications_enabled:
+                raise ConflictError("notifications are turned off")
+            subscriptions = self._store.list_push_subscriptions(user_id=user_id)
+            if not subscriptions:
+                raise NotFoundError("push subscription not found")
+            entry = UserNotification(
+                id=self._new_notification_id(), event="announcement",
+                title=title, body=body, url=url, created_at=self._clock(),
+            )
+            self._store.put_user(replace(
+                user, notifications=(entry, *user.notifications)[:USER_NOTIFICATION_LIMIT],
+            ))
+            self._push_notifier.enqueue([
+                PushMessage(subscription=subscription, title=title, body=body, url=url,
+                            tag=f"announcement-{entry.id}", notification_id=entry.id)
+                for subscription in subscriptions
+            ])
+            return entry.id
+
     def _notify_match_event(
         self,
         key: str,

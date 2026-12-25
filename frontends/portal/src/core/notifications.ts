@@ -1,3 +1,4 @@
+import {playerLink, type PlayerLink} from './links';
 import type {InAppNotification, Match} from './types';
 
 /** One history per signed-in session. Closing a banner leaves its inbox item
@@ -51,31 +52,16 @@ export function handsTurnToOpponent(before: Match, after: Match, userId: string)
   return after.players.some(player => player.kind === 'human' && player.active !== false && player.user_id && player.user_id !== userId && after.turn_of_player_indices?.includes(player.player_index));
 }
 
-/** Notification links only navigate within this server's player app. */
-export function notificationTarget(raw: string, baseUrl: string): {kind: 'match' | 'invite' | 'rematch' | 'chat' | 'friend' | 'feedback' | 'tournament'; id: string} | null {
+/** Use the player's deep links while keeping notifications scoped to the sending server. */
+export function notificationTarget(raw: string, baseUrl: string): PlayerLink | null {
   try {
     const base = new URL(baseUrl), url = new URL(raw, base);
-    if (url.origin !== base.origin || url.username || url.password) return null;
-    const invitePath = /^\/match\/([a-z]+)\/?$/.exec(url.pathname) || /^\/i\/([^/]+)$/.exec(url.pathname);
-    if (invitePath) return {kind: 'invite', id: decodeURIComponent(invitePath[1])};
-    const tournament = /^\/tournament\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(url.pathname);
-    if (tournament && tournament[1].length<=64) return {kind:'tournament',id:tournament[1]};
-    if (!['/', '/portal', '/static/portal.html', '/static/app/', '/static/app/index.html'].includes(url.pathname)) return null;
+    if (!['https:', 'http:'].includes(url.protocol) || url.origin !== base.origin || url.username || url.password) return null;
     const fragment = new URLSearchParams(url.hash.slice(1));
-    const feedback=fragment.get('feedback');
-    if(feedback&&/^[a-f0-9]{32}$/.test(feedback))return {kind:'feedback',id:feedback};
-    const friend = fragment.get('friend');
-    if (friend && /^[a-zA-Z0-9_-]{1,128}$/.test(friend)) return {kind:'friend',id:friend};
-    const chat=fragment.get('chat');
-    if(chat&&/^[a-f0-9]{64}$/.test(chat))return {kind:'chat',id:chat};
-    const rematch = fragment.get('rematch') || url.searchParams.get('rematch');
-    if (rematch) return {kind: 'rematch', id: rematch};
-    const invite = fragment.get('invite') || url.searchParams.get('invite');
-    const match = fragment.get('match') || url.searchParams.get('match');
-    if (invite) return {kind: 'invite', id: invite};
-    if (match) return {kind: 'match', id: match};
-  } catch { /* Malformed and foreign links remain inert. */ }
-  return null;
+    if (['app-login', 'link-email', 'link-oauth', 'incoming'].some(key => fragment.has(key) || url.searchParams.has(key))) return null;
+    const target = playerLink(url.href, baseUrl);
+    return target?.kind === 'app-login' || target?.kind === 'public' ? null : target;
+  } catch {return null;}
 }
 
 /** Exact message identified by a server-issued private inbox link. */

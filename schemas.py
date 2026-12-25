@@ -2,8 +2,10 @@
 
 import base64
 import datetime as dt
+import json
+import re
 from typing import Annotated, Final, Generic, Literal, TypeVar
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from pydantic import (
     AfterValidator,
@@ -18,6 +20,7 @@ from pydantic import (
 )
 from jsonschema.exceptions import SchemaError
 from game_platform.game_catalog import public_game_aliases, public_game_text
+from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
 from game_platform.game_schemas import compile_game_schemas
 from game_platform.match_timing import MatchTiming
 
@@ -598,6 +601,55 @@ def _check_auth_secret(value: str) -> str:
     if not 16 <= len(_decode_b64url(value, "auth")) <= 64:
         raise ValueError("keys.auth must decode to 16..64 bytes")
     return value
+
+
+class CustomPushRequest(_Request):
+    """An administrator's message to one player's registered devices."""
+
+    user_id: Annotated[str, StringConstraints(min_length=1, max_length=128)]
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+    body: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    url: Annotated[str, StringConstraints(min_length=1, max_length=1024)]
+
+    @field_validator("url")
+    @classmethod
+    def _player_url(cls, value: str) -> str:
+        # Browser URL parsing treats backslashes as slashes and strips some
+        # control characters. Reject these before checking the path.
+        if not value.startswith("/") or value.startswith("//") or re.search(r"[\\\x00-\x20\x7f]", value):
+            raise ValueError("use a relative BuildPlay player URL beginning with one slash")
+        url = urlsplit(value)
+        portal = {"/", "/portal", "/portal/", "/static/portal.html", "/static/welcome.html",
+                  "/static/app/", "/static/app/index.html"}
+        code_page = re.fullmatch(r"/(tournament|community)/([^/]+)(?:/(10|[1-9]))?/?", url.path)
+        code = code_page[2] if code_page else ""
+        is_game_code_page = (
+            code_page is not None and (code_page[1] == "community" or code_page[3] is None)
+            and len(code) <= MAX_GAME_CODE_LENGTH and re.fullmatch(GAME_CODE_PATTERN, code)
+        )
+        is_player_page = re.fullmatch(
+            r"/(?:match/[a-z]+|(?:i|invite|game)/[A-Za-z0-9_-]{1,128}|user/[a-z]{4,})/?",
+            url.path,
+        )
+        if url.path not in portal and not is_player_page and not is_game_code_page:
+            raise ValueError("use a BuildPlay player destination")
+        forbidden = {"app-login", "link-email", "link-oauth", "incoming"}
+        if forbidden.intersection(parse_qs(url.fragment, keep_blank_values=True) |
+                                  parse_qs(url.query, keep_blank_values=True)):
+            raise ValueError("account handoff and incoming share links cannot be sent as notifications")
+        return value
+
+    @model_validator(mode="after")
+    def _payload_size(self) -> "CustomPushRequest":
+        # Leave room for subscription, notification and transport metadata.
+        payload = json.dumps(self.model_dump(), ensure_ascii=False).encode("utf-8")
+        if len(payload) > 2500:
+            raise ValueError("the push message payload is too large")
+        return self
+
+
+class CustomPushOut(BaseModel):
+    notification_id: str
 
 
 class PushSubscriptionKeys(_Request):
