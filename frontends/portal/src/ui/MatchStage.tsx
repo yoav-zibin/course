@@ -236,6 +236,25 @@ export function MatchStage({focused=false,openChat,chat,chatFullscreen=false,clo
       {earlyStart&&<Copy small muted>{copyText("You can start early when enough players have joined.")}</Copy>}
       {earlyStart&&!game?.allowed_player_counts.includes(activePlayers)&&<Copy small muted>{copyText("This game needs")} {game?.allowed_player_counts.filter(count=>count>=2&&(targetPlayers===null||count<=targetPlayers)).sort((a,b)=>a-b).join(', ')} {copyText("players.")}</Copy>}
     </Card>;
+  const canJoin=availableSeat&&!seat&&(Boolean(p.account)||!invitePrompt);
+  const showJoinAboveRoster=canJoin&&!participant&&!awaitingRematch&&!community;
+  const termsAndActions=!singlePlayer&&<Card style={{padding:16}}>
+      <Row>
+        <Copy style={{fontWeight:'700'}}>{!match.bet_per_player?copyText("Free match"):
+          match.bet_per_player===1?copyText('1 token per person'):copyText("{v0} tokens per person",{v0:match.bet_per_player})}</Copy>
+        <View style={{flex:1}}/>
+        {(!!match.bet_per_player||!!match.token_pot)&&<Copy muted>{match.token_pot===1?copyText('1 token in the pot'):`${match.token_pot||0} ${copyText("tokens in the pot")}`}</Copy>}
+      </Row>
+      {over&&match.token_payouts&&seat&&<Copy style={{color:colors.accent}}>{copyText("Your payout:")} {tokenCountLabel(match.token_payouts[String(seat.player_index)]||0)}</Copy>}
+      {waiting&&match.turn_seconds>0&&<Copy small muted>{copyText('{v0} seconds per turn',{v0:match.turn_seconds})}</Copy>}
+      <Row>{canJoin&&<Button icon={<NavigationGlyph kind="check" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network} onPress={()=>p.account?run(()=>p.actions.matchAction('join')):openAccount()}>
+        {awaitingRematch?copyText('Accept rematch'):match.can_accept_opponent_invite?copyText('Accept invitation'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
+        {awaitingRematch&&match.can_respond_to_rematch&&<Button icon={<NavigationGlyph kind="close"/>} secondary disabled={p.loading||!p.network} onPress={()=>run(async()=>{await p.actions.matchAction('decline-rematch');navigate('matches');})}>{copyText('Decline rematch')}</Button>}
+        {waiting&&owner&&!awaitingRematch&&!randomOpponent&&activePlayers>=2&&game?.allowed_player_counts.includes(activePlayers)&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={Boolean(match.cloud_pending)||!p.network} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
+        {!community&&(participant||canLeave)&&<Button icon={<NavigationGlyph kind={multiplayerResign?'flag':'leave'}/>} danger disabled={leaveDisabled} onPress={()=>setConfirm('leave')}>{multiplayerResign?copyText('Resign'):t('ui.match.leave','Leave match')}</Button>}
+        {playAgainButton}
+      </Row>
+    </Card>;
   const details=<View testID="match-details" style={{gap:22}}>
     <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):waitingForOpponents?copyText("Waiting for opponents"):community?communityTurnLabel:yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{moveCountLabel(match.move_count)}{' · '}{playerCountLabel(waiting?activePlayers:match.players.filter(player=>!player.vacant).length)}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):community?copyText('Community match'):randomOpponent?copyText('Random opponent'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
     {participant&&invitation}
@@ -246,6 +265,7 @@ export function MatchStage({focused=false,openChat,chat,chatFullscreen=false,clo
         :copyText('Match saved locally. Connect to save it in the cloud and get an invite link.')}
     </Notice>}
     {singlePlayer&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}</Copy>}
+    {showJoinAboveRoster&&termsAndActions}
     <Row>{match.players.map(player=>{const profile=profileFor(player.user_id??undefined);const label=player.vacant?copyText('Waiting for players'):matchPlayerLabel(player,p);return <Card key={player.player_index} style={{padding:12,flexGrow:1,flexBasis:150,borderColor:turns.includes(player.player_index)?colors.accent:colors.border}}>
       {player.user_id?<PlayerIdentity profile={profile} presence={player.user_id} label={label} size={32} stacked={detailsOpen&&width<400&&label.length>40}/>
         :<CosmeticName>{player.kind==='computer'?'◈ ':''}{label}</CosmeticName>}
@@ -263,23 +283,7 @@ export function MatchStage({focused=false,openChat,chat,chatFullscreen=false,clo
     </Row>}
     {singlePlayer&&<RemoveSavedMatch match={match} onRemoved={()=>navigate('matches')}/>}
     {!singlePlayer&&pending>0&&<Notice>{copyText("Your move is saved and waiting for server confirmation. The board stays paused so another action cannot conflict with it.")}</Notice>}
-    {!singlePlayer&&<Card style={{padding:16}}>
-      <Row>
-        <Copy style={{fontWeight:'700'}}>{!match.bet_per_player?copyText("Free match"):
-          match.bet_per_player===1?copyText('1 token per person'):copyText("{v0} tokens per person",{v0:match.bet_per_player})}</Copy>
-        <View style={{flex:1}}/>
-        {(!!match.bet_per_player||!!match.token_pot)&&<Copy muted>{match.token_pot===1?copyText('1 token in the pot'):`${match.token_pot||0} ${copyText("tokens in the pot")}`}</Copy>}
-      </Row>
-      {over&&match.token_payouts&&seat&&<Copy style={{color:colors.accent}}>{copyText("Your payout:")} {tokenCountLabel(match.token_payouts[String(seat.player_index)]||0)}</Copy>}
-      {waiting&&match.turn_seconds>0&&<Copy small muted>{copyText('{v0} seconds per turn',{v0:match.turn_seconds})}</Copy>}
-      <Row>{availableSeat&&!seat&&(p.account||!invitePrompt)&&<Button icon={<NavigationGlyph kind="check" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network} onPress={()=>p.account?run(()=>p.actions.matchAction('join')):openAccount()}>
-        {awaitingRematch?copyText('Accept rematch'):match.can_accept_opponent_invite?copyText('Accept invitation'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
-        {awaitingRematch&&match.can_respond_to_rematch&&<Button icon={<NavigationGlyph kind="close"/>} secondary disabled={p.loading||!p.network} onPress={()=>run(async()=>{await p.actions.matchAction('decline-rematch');navigate('matches');})}>{copyText('Decline rematch')}</Button>}
-        {waiting&&owner&&!awaitingRematch&&!randomOpponent&&activePlayers>=2&&game?.allowed_player_counts.includes(activePlayers)&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={Boolean(match.cloud_pending)||!p.network} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
-        {!community&&(participant||canLeave)&&<Button icon={<NavigationGlyph kind={multiplayerResign?'flag':'leave'}/>} danger disabled={leaveDisabled} onPress={()=>setConfirm('leave')}>{multiplayerResign?copyText('Resign'):t('ui.match.leave','Leave match')}</Button>}
-        {playAgainButton}
-      </Row>
-    </Card>}
+    {!showJoinAboveRoster&&termsAndActions}
     {!participant&&invitation}
     {waiting&&!singlePlayer&&!randomOpponent&&!awaitingRematch&&owner&&code&&inviteUrl&&
       <PreviousOpponents key={sharingScope} match={match}/>}
