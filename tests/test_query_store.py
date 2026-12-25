@@ -1095,10 +1095,13 @@ def test_speed_match_deadline_job_ends_the_match_without_a_read(store):
 @pytest.mark.parametrize("mode", ["expire-check-in", "start-and-expire-bank"])
 def test_friend_match_configured_clock_is_durable(store, mode):
     import datetime as dt
+    from typing import cast
+
+    from fastapi import FastAPI
 
     now = dt.datetime(2026, 1, 1, tzinfo=dt.UTC)
     api = api_for(store)
-    platform = api.client.app.state.platform
+    platform = cast(FastAPI, api.client.app).state.platform
     platform._clock = lambda: now
     alice = api.new_user("alice", tokens=10)
     bob = api.new_user("bob", tokens=10)

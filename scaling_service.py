@@ -744,9 +744,11 @@ class ScalablePlatform(GamePlatform):
             lambda: request_rematch(caller_id=caller_id, match_id=match_id)
         )
 
-    def ready_match(self, *, caller_id: str, match_id: str):
+    def ready_match(self, *, caller_id: str, match_id: str) -> Match:
         ready = super().ready_match
-        return self._retry_transaction(lambda: ready(caller_id=caller_id, match_id=match_id))
+        saved = self._retry_transaction(lambda: ready(caller_id=caller_id, match_id=match_id))
+        assert saved is not None
+        return saved
 
     def join_match(self, **kwargs):
         join_match = super().join_match
