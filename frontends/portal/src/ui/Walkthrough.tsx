@@ -108,6 +108,15 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
   // Seeking updates the script index before the renderer reaches that
   // position. In particular, Skip still lets a move already in motion finish.
   const positionReady = current !== null && paintedMove === current.moveCount && !animating;
+  const settlingLastStep = Boolean(current?.isLast && !positionReady);
+  // Reserve the final footer's progress and undocked caption space while
+  // the board settles, so Begin play stays in the same wrapped position.
+  const hiddenFooterText = settlingLastStep ? {
+    'aria-hidden': true,
+    accessibilityElementsHidden: true,
+    importantForAccessibility: 'no-hide-descendants' as const,
+    style: {opacity: 0},
+  } : undefined;
   const message = current
     ? walkthroughMessage(players, current,
         gameTexts(game)?.strings || game.declarative_ui?.strings || {}, getLocale(), getDirection())
@@ -128,9 +137,9 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
           onError={(failure, stage) => { setError(failure.message); reportGameFailure(failure, stage); }}/>
       </View>
     : <Copy muted>{t('ui.state.loading', 'Loading…')}</Copy>;
-  const caption = !range && (!current || positionReady) && <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">
-    {finished ? t('ui.match.finished', 'Match finished') : current ? current.text : t('ui.state.loading', 'Loading…')}
-  </Copy>;
+  const captionText = finished ? t('ui.match.finished', 'Match finished') : current ? current.text : t('ui.state.loading', 'Loading…');
+  const caption = !range && (!current || positionReady) &&
+    <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">{captionText}</Copy>;
   const navigationControls = range && current
     ? <WalkthroughRemote key={range.start} {...range} index={current.index}
         moveCount={current.moveCount} totalMoves={current.totalMoves}
@@ -145,9 +154,11 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
           onPress={() => stepBy(-1)}>
           {t('ui.walkthrough.back', '← Back')}
         </Button>
-        <Copy small muted testID="walkthrough-position">
-          {current && positionReady ? t('ui.walkthrough.step', 'Step {n} of {total}', {n: current.index + 1, total: current.total}) : ''}
-        </Copy>
+        <View {...hiddenFooterText}>
+          <Copy small muted testID={settlingLastStep ? undefined : 'walkthrough-position'}>
+            {current && (positionReady || settlingLastStep) ? t('ui.walkthrough.step', 'Step {n} of {total}', {n: current.index + 1, total: current.total}) : ''}
+          </Copy>
+        </View>
         <View style={{flex: 1}}/>
         {current?.isLast ? <>
           <Button compact secondary testID="walkthrough-replay" disabled={busy || !positionReady}
@@ -188,7 +199,9 @@ export function Walkthrough({game, data, viewportHeight, onExit, onBeginPlay}: {
         </ScrollView>
       : board}
     <Card testID="walkthrough-navigation">
-      {!dockNavigation && caption}
+      {!dockNavigation && (settlingLastStep
+        ? <View {...hiddenFooterText}><Copy>{captionText}</Copy></View>
+        : caption)}
       {navigationControls}
     </Card>
   </View>;
