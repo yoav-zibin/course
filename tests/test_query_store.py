@@ -1092,6 +1092,53 @@ def test_speed_match_deadline_job_ends_the_match_without_a_read(store):
     assert pending_job is None
 
 
+@pytest.mark.parametrize("mode", ["expire-check-in", "start-and-expire-bank"])
+def test_friend_match_configured_clock_is_durable(store, mode):
+    import datetime as dt
+
+    now = dt.datetime(2026, 1, 1, tzinfo=dt.UTC)
+    api = api_for(store)
+    platform = api.client.app.state.platform
+    platform._clock = lambda: now
+    alice = api.new_user("alice", tokens=10)
+    bob = api.new_user("bob", tokens=10)
+    game_id = api.new_game(owner=alice, allowed_player_counts=(2,))
+    options = {"ready_seconds": 20, "turn_seconds": 60, "bank_seconds": 5, "delay_seconds": 2}
+    match = api.ok("POST", "/matches", as_user=alice,
+                   json={"game_id": game_id, "bet_per_player": 2, "timing": options})
+    path = f"/matches/{match['id']}"
+    waiting = api.ok("POST", f"{path}/join", as_user=bob)
+    assert waiting["status"] == "waiting_for_players"
+    assert waiting["ready_by"] == "2026-01-01T00:00:20Z"
+    assert waiting["turn_deadline"] is None
+    checked_in = api.ok("POST", f"{path}/ready", as_user=alice)
+    assert checked_in["status"] == "waiting_for_players"
+    assert checked_in["ready_player_indices"] == [1]
+    assert api.request("POST", f"{path}/start", as_user=alice).status_code == 403
+    job_ref = store.ref("jobs", match["id"])
+    if mode == "start-and-expire-bank":
+        now += dt.timedelta(seconds=4)
+        playing = api.ok("POST", f"{path}/ready", as_user=bob)
+        assert playing["status"] == "ongoing" and "ready_by" not in playing
+        assert playing["turn_deadline"] == "2026-01-01T00:00:11Z"
+        assert playing["time_banks_ms"] == [5000, 5000]
+        now += dt.timedelta(seconds=7)
+    else:
+        now += dt.timedelta(seconds=20)
+    assert store.raw_get(job_ref)["due_at"] == now
+
+    restarted = ScalablePlatform(store=QueryStore(store.client, namespace=store.namespace), clock=lambda: now)
+    restarted.run_due_jobs()
+    with store.atomic():
+        finished = store.get_match(match["id"])
+        assert store.raw_get(job_ref) is None
+    assert finished is not None and finished.end_reason == "timed_out"
+    assert finished.outcome == {"kind": "win", "winner_indices": [1]}
+    assert finished.timeouts[0].user_id == bob
+    expected = [4] if mode == "start-and-expire-bank" else [2, 2]
+    assert finished.token_payouts and sorted(finished.token_payouts.values()) == expected
+
+
 def test_seed_resume_is_idempotent_and_budget_is_checked_before_writes(store):
     from game_platform.scaling_tools import seed
 
@@ -2137,6 +2184,7 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     from pydantic import SecretStr
 
     from game_platform import game_builder_responses, observability, tournament
+    from game_platform.match_timing import MatchTiming
     from game_platform.models import LinkedAccount
     from game_platform.store import Store
 
@@ -2172,11 +2220,11 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     assert tournament.load_cards(store, [gift, gift]) == {"added": 1, "available": 1}
     timing = None
     if mode == "increment":
-        timing = tournament.TournamentTiming(bank_seconds=9, increment_seconds=10)
+        timing = MatchTiming(bank_seconds=9, increment_seconds=10)
     if mode == "delay":
-        timing = tournament.TournamentTiming(bank_seconds=9, delay_seconds=10, turn_seconds=None)
+        timing = MatchTiming(bank_seconds=9, delay_seconds=10, turn_seconds=None)
     if mode == "simultaneous":
-        timing = tournament.TournamentTiming(bank_seconds=None)
+        timing = MatchTiming(bank_seconds=None)
     opened = tournament.open_tournament(platform, game, code, tournament.OpenTournament(
         rules="Players agree to compete fairly and play each turn.", timing=timing,
     ))

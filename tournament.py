@@ -13,10 +13,11 @@ from dataclasses import replace
 
 from cryptography.fernet import Fernet, InvalidToken
 from fastapi import HTTPException
-from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator, model_validator
+from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator
 
 from game_platform import observability
 from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
+from game_platform.match_timing import MatchTiming
 from game_platform.models import Match, PHONE_IDENTIFIER, Seat, UserNotification
 from game_platform.query_store import retry_transaction
 
@@ -33,27 +34,9 @@ class PairUnavailable(Exception):
     pass
 
 
-class TournamentTiming(BaseModel):
-    ready_seconds: int = Field(default=300, ge=0, le=86400, strict=True)
-    turn_seconds: int | None = Field(default=60, gt=0, le=86400, strict=True)
-    bank_seconds: int | None = Field(default=600, gt=0, le=86400, strict=True)
-    increment_seconds: int = Field(default=0, ge=0, le=3600, strict=True)
-    delay_seconds: int = Field(default=0, ge=0, le=3600, strict=True)
-
-    @model_validator(mode="after")
-    def validate_clocks(self):
-        if self.turn_seconds is None and self.bank_seconds is None:
-            raise ValueError("Set a turn limit, a time bank, or both")
-        if self.increment_seconds and self.delay_seconds:
-            raise ValueError("Choose increment or delay")
-        if self.bank_seconds is None and (self.increment_seconds or self.delay_seconds):
-            raise ValueError("Extra time requires a time bank")
-        return self
-
-
 class OpenTournament(BaseModel):
     rules: str = Field(min_length=20, max_length=8000)
-    timing: TournamentTiming | None = None
+    timing: MatchTiming | None = None
 
 
 class EntryRequest(BaseModel):
@@ -145,7 +128,7 @@ def open_tournament(platform, game, code, body):
             raise HTTPException(409, "Upload a prize before opening registration")
         card = pool["available"][0]
         store.raw_put(pool_ref, {"available": pool["available"][1:]})
-        timing = body.timing or TournamentTiming.model_validate(old.get("timing", {}))
+        timing = body.timing or MatchTiming.model_validate(old.get("timing", {}))
         tournament_id = uuid.uuid4().hex
         store.raw_put(store.ref("tournaments", tournament_id), {
             "id": tournament_id, "game_id": game.id, "game_version": game.version,
@@ -254,8 +237,8 @@ def start_match(platform, row, pair, index):
         raise PairUnavailable("Merged tournament entries need operator review")
     now = platform.now()
     # Editions already opened retain their published timing.
-    timing = TournamentTiming.model_validate(row["timing"]) if "timing" in row else (
-        TournamentTiming(ready_seconds=0, turn_seconds=TURN_SECONDS, bank_seconds=None)
+    timing = MatchTiming.model_validate(row["timing"]) if "timing" in row else (
+        MatchTiming(ready_seconds=0, turn_seconds=TURN_SECONDS, bank_seconds=None)
     )
     bank = timing.bank_seconds
     match = Match(

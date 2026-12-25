@@ -37,6 +37,7 @@ from game_platform.avatars import user_avatar, STORE_AVATARS, computer_avatar
 from game_platform import core_rewards
 from game_platform.game_codes import GameCodeTaken, InvalidGameCode
 from game_platform.cosmetics import Cosmetic, display_picture, find_cosmetic, merged_cosmetics, public_appearance
+from game_platform.match_timing import MatchTiming
 from game_platform.models import (
     PHONE_IDENTIFIER,
     merge_sharing_consents,
@@ -3161,12 +3162,14 @@ class GamePlatform:
         game_id: str,
         bet_per_player: int = 0,
         turn_seconds: int | None = None,
+        timing: MatchTiming | None = None,
         client_match_id: str | None = None,
         target_player_count: int | None = None,
     ) -> Match:
         """[turn_seconds] makes a speed match (see SPEED_TURN_SECONDS); None is a
         regular match with no time limit."""
         with self._lock:
+            effective_turn = timing.turn_seconds if timing is not None else turn_seconds
             if client_match_id is not None:
                 if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", client_match_id):
                     raise InvalidRequestError("invalid client_match_id")
@@ -3175,8 +3178,8 @@ class GamePlatform:
                 if previous is not None:
                     if previous.matchmaking_elo_floor is not None or (
                             previous.owner_user_id, previous.game_id, previous.bet_per_player,
-                            previous.turn_seconds, previous.target_player_count) != (
-                                caller_id, game_id, bet_per_player, turn_seconds, target_player_count):
+                            previous.turn_seconds, previous.target_player_count, previous.timing) != (
+                                caller_id, game_id, bet_per_player, effective_turn, target_player_count, timing):
                         raise ConflictError("client_match_id is already used by a different match")
                     return previous
             if turn_seconds is not None and (
@@ -3190,7 +3193,7 @@ class GamePlatform:
                 raise NotFoundError("game not found")
             if type(bet_per_player) is not int or not 0 <= bet_per_player <= 1000000:
                 raise InvalidRequestError("invalid token stake")
-            if game.rules.max_players == 1 and (bet_per_player or turn_seconds is not None):
+            if game.rules.max_players == 1 and (bet_per_player or turn_seconds is not None or timing is not None):
                 raise InvalidRequestError("single-player matches have no stakes or server clock")
             if target_player_count is not None and (
                 type(target_player_count) is not int or target_player_count < 2
@@ -3201,7 +3204,8 @@ class GamePlatform:
                 game,
                 caller_id=caller_id,
                 bet_per_player=bet_per_player,
-                turn_seconds=turn_seconds,
+                turn_seconds=effective_turn,
+                timing=timing,
                 client_match_id=client_match_id,
                 target_player_count=target_player_count,
             )
@@ -3342,6 +3346,7 @@ class GamePlatform:
         caller_id: str,
         bet_per_player: int = 0,
         turn_seconds: int | None = None,
+        timing: MatchTiming | None = None,
         client_match_id: str | None = None,
         target_player_count: int | None = None,
         matchmaking_elo_floor: int | None = None,
@@ -3380,6 +3385,7 @@ class GamePlatform:
             updated_at=now,
             bet_per_player=bet_per_player,
             turn_seconds=turn_seconds,
+            timing=timing,
             seed=seed,
             seed_version=seed_version,
         )
@@ -4298,7 +4304,9 @@ class GamePlatform:
         added_by_owner: bool = False, random_opponent: bool = False,
     ) -> Match:
         """Seats [caller_id] in [match]. The caller holds the lock."""
-        if match.tournament_id:
+        if match.tournament_id or match.ready_by is not None or (
+                match.timing is not None and match.status == "ongoing"
+        ):
             raise ForbiddenError("this match is view only")
         if not self._match_is_declarative(match):
             raise NotFoundError("match not found")
@@ -4369,7 +4377,8 @@ class GamePlatform:
             pending_leave=None,
         )
         invite_allocation_id = self._allocation_for_token(match.invite_code)
-        if auto_start:
+        check_in = bool(auto_start and match.timing and match.timing.ready_seconds)
+        if auto_start and not check_in:
             if not game.server_code:
                 raise ConflictError("the match's game has no server code")
             saved = self._begin_match(joined_match, game, joining_user_id=caller_id)
@@ -4380,7 +4389,8 @@ class GamePlatform:
         else:
             if stake:
                 self._deduct_stake(caller_id, stake, match_id=match.id)
-            saved = self._save(replace(joined_match, token_pot=match.token_pot + stake))
+            joined_match = replace(joined_match, token_pot=match.token_pot + stake)
+            saved = self._open_match_check_in(joined_match) if check_in else self._save(joined_match)
         if match.status == "ongoing":
             if (
                 opening_seat is None
@@ -4463,6 +4473,7 @@ class GamePlatform:
     def _check_opponent_invite_lobby(match: Match) -> None:
         if (match.effective_match_kind != "multiplayer" or match.awaiting_rematch_confirmation
                 or match.matchmaking_elo_floor is not None
+                or match.ready_by is not None
                 or match.status != "waiting_for_players" or not match.seat_of(match.owner_user_id)):
             raise ConflictError("previous opponents can only be invited to an open multiplayer lobby")
 
@@ -4522,7 +4533,7 @@ class GamePlatform:
                 raise ConflictError("the match is full")
             if not self._get_game(match.game_id).published:
                 raise ConflictError("this game is no longer published")
-            if match.bet_per_player == 0 and match.turn_seconds is None:
+            if match.bet_per_player == 0 and match.turn_seconds is None and match.timing is None:
                 match = self._join(match, caller_id=player.id, added_by_owner=True)
                 event = "notify.opponent_added"
             else:
@@ -4560,7 +4571,7 @@ class GamePlatform:
                 # Older free rematches could wait in a lobby. Start it in place
                 # when it has no outside players and allows the original roster.
                 can_start_legacy_lobby = (
-                    existing.status == "waiting_for_players" and not stake
+                    existing.status == "waiting_for_players" and not stake and existing.timing is None
                     and set(existing.human_user_ids).issubset(match.human_user_ids)
                     and existing.removed_user_ids.isdisjoint(match.human_user_ids)
                 )
@@ -4608,6 +4619,7 @@ class GamePlatform:
                     created_at=now,
                     updated_at=now,
                     turn_seconds=match.turn_seconds,
+                    timing=match.timing,
                     bet_per_player=stake,
                     token_pot=stake,
                     reserved_for_user_ids=frozenset(players) if stake else frozenset(),
@@ -4618,6 +4630,8 @@ class GamePlatform:
                 rematch = self._assign_match_invite(rematch)
                 self._deduct_stake(caller_id, stake, match_id=rematch.id)
                 self._store.put_match(rematch)
+            elif rematch.timing and rematch.timing.ready_seconds:
+                rematch = self._open_match_check_in(rematch)
             else:
                 rematch = self._begin_match(rematch, game_version)
                 assert rematch is not None
@@ -4628,7 +4642,8 @@ class GamePlatform:
             self._save(replace(match, rematch_match_id=rematch.id))
             requester = self._require_user(caller_id)
             self._notify_match_event(
-                "notify.rematch_request" if stake else "notify.rematch_started", match=rematch,
+                "notify.rematch_request" if rematch.status == "waiting_for_players" else "notify.rematch_started",
+                match=rematch,
                 recipient_ids=[uid for uid in players if uid != caller_id],
                 actor_id=caller_id, actor_name=requester.display_name, tag_suffix="rematch",
             )
@@ -5301,6 +5316,15 @@ class GamePlatform:
         matches take each human's stake as they join (see [_new_match]
         and [_join]) — except matches created before that, which are
         funded here, all at once."""
+        if match.timing is not None:
+            timing = match.timing
+            bank = timing.bank_seconds
+            match = replace(
+                match, ready_by=None, ready_player_indices=frozenset(),
+                time_banks_ms=(bank * 1000,) * len(match.seats) if bank is not None else (),
+                player_turn_starts=(None,) * len(match.seats),
+                increment_seconds=timing.increment_seconds, delay_seconds=timing.delay_seconds,
+            )
         match = self._rekey_seed(match)
         fund_legacy_pot = bool(match.bet_per_player and not match.token_pot)
         joining_stake = match.bet_per_player if joining_user_id is not None else 0
@@ -5627,6 +5651,33 @@ class GamePlatform:
         ]
         return initial_view, move_views
 
+    def _open_match_check_in(self, match: Match) -> Match:
+        assert match.timing is not None and match.timing.ready_seconds > 0
+        deadline = self._clock() + dt.timedelta(seconds=match.timing.ready_seconds)
+        return self._save(replace(match, ready_by=deadline, reserved_for_user_ids=frozenset()))
+
+    def ready_match(self, *, caller_id: str, match_id: str) -> Match:
+        with self._lock:
+            match = self._get_match(match_id)
+            seat = self._get_seat(match, caller_id)
+            if match.timing is not None and match.status == "ongoing":
+                return match
+            if match.ready_by is None:
+                raise ConflictError("the match is not ongoing")
+            ready = match.ready_player_indices | {seat.player_index}
+            if ready == match.ready_player_indices:
+                return match
+            match = replace(match, ready_player_indices=ready)
+            if len(ready) < len(match.seats):
+                return self._save(match)
+            game = self._store.get_game_version(match.game_id, match.game_version)
+            if game is None or not game.server_code:
+                raise ConflictError("the match's game has no server code")
+            started = self._begin_match(match, game)
+            assert started is not None
+            self.record_match_start(user_id=caller_id, match_id=started.id, occurred_at=started.updated_at)
+            return started
+
     def start_match(
         self,
         *,
@@ -5635,7 +5686,7 @@ class GamePlatform:
     ) -> Match:
         with self._lock:
             match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
-            if match.tournament_id:
+            if match.tournament_id or match.ready_by is not None:
                 raise ForbiddenError("this match is view only")
             if match.status != "waiting_for_players":
                 raise ConflictError("the match has already started")
@@ -5657,6 +5708,8 @@ class GamePlatform:
             game = self._store.get_game_version(match.game_id, match.game_version)
             if game is None or not game.server_code:
                 raise ConflictError("the match's game has no server code")
+            if match.timing and match.timing.ready_seconds:
+                return self._open_match_check_in(match)
             # The match starts itself: the game's newMatch decides the
             # state and the first turn.
             started = self._begin_match(match, game)
@@ -5675,7 +5728,7 @@ class GamePlatform:
         owner gets rid of a player who can't, or won't, let the match start."""
         with self._lock:
             match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
-            if match.tournament_id:
+            if match.tournament_id or match.ready_by is not None:
                 raise ForbiddenError("this match is view only")
             if match.status != "waiting_for_players":
                 raise ConflictError("players can only be removed before the match starts")
@@ -5724,7 +5777,7 @@ class GamePlatform:
         decides the complete result; without that handler the match ends
         and the pot is split equally."""
         if match.status == "waiting_for_players":
-            if match.tournament_id:
+            if match.tournament_id or match.ready_by is not None:
                 raise ForbiddenError("this match is view only")
             if match.matchmaking_elo_floor is not None:
                 return self._leave_random_lobby(match, caller_id)
@@ -6466,7 +6519,9 @@ class GamePlatform:
 
     def _check_invite_usable(self, invite: Invite, match: Match, *, caller_id: str | None = None) -> None:
         """Raises unless someone new could take a seat with [invite] now."""
-        if match.tournament_id:
+        if match.tournament_id or match.ready_by is not None or (
+                match.timing is not None and match.status == "ongoing"
+        ):
             raise ConflictError("this match is view only")
         if match.effective_match_kind != "multiplayer" or match.matchmaking_elo_floor is not None:
             raise ConflictError("this match is view only")
@@ -7780,16 +7835,20 @@ class GamePlatform:
                 match, status="over", turn_of_player_indices=None,
                 end_reason="solo_computers_only", token_pot=0,
                 token_payouts=payouts or match.token_payouts, pending_leave=None))
-        deadline = match.turn_deadline
+        check_in = match.ready_by is not None and match.status == "waiting_for_players"
+        deadline = match.ready_by if check_in else match.turn_deadline
         if deadline is None:
             return match
         now = self._clock()
         if now < deadline:
             return match
         turn = match.turn_of_player_indices or frozenset()
-        late = [seat for seat in match.seats
-                if seat.player_index in turn and seat.kind == "human"
-                and (not match.player_turn_starts or match.player_turn_deadline(seat.player_index) == deadline)]
+        if check_in:
+            late = [seat for seat in match.seats if seat.player_index not in match.ready_player_indices]
+        else:
+            late = [seat for seat in match.seats
+                    if seat.player_index in turn and seat.kind == "human"
+                    and (not match.player_turn_starts or match.player_turn_deadline(seat.player_index) == deadline)]
         timeouts = tuple(
             SeatTimeout(player_index=seat.player_index, user_id=seat.user_id, at=deadline)
             for seat in late
@@ -7805,7 +7864,7 @@ class GamePlatform:
         humans = [s for s in updated.seats if s.kind == "human" and s.active]
         late_indices = {seat.player_index for seat in late}
         waiting = [s for s in humans if s.player_index not in late_indices]
-        recipients = waiting or humans
+        recipients = humans if check_in else waiting or humans
         payouts = self._settle_pot(
             updated.token_pot, dict(updated.token_payouts or {}),
             recipients=recipients, match_id=updated.id)
@@ -7824,12 +7883,13 @@ class GamePlatform:
         return saved
 
     def _ended_by_timeout(self, match: Match, late: set[int]) -> Match:
-        if match.tournament_id:
-            waiting = [seat.player_index for seat in match.seats if seat.player_index not in late]
-            outcome = {"kind": "win", "winner_indices": waiting} if len(waiting) == 1 else {"kind": "draw"}
+        if match.tournament_id or match.timing is not None:
+            waiting = [seat.player_index for seat in match.seats if seat.active and seat.player_index not in late]
+            outcome = {"kind": "win", "winner_indices": waiting} if waiting else {"kind": "draw"}
             match = replace(match, outcome=outcome)
         return replace(
-            match, status="over", turn_of_player_indices=None, end_reason="timed_out"
+            match, status="over", turn_of_player_indices=None, end_reason="timed_out",
+            ready_by=None, ready_player_indices=frozenset(),
         )
 
     def _get_owned_match(self, *, caller_id: str, match_id: str) -> Match:

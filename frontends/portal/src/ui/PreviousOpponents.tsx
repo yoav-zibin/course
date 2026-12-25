@@ -35,7 +35,7 @@ export function PreviousOpponents({match}: {match: Match}) {
     return () => {active = false;};
   }, [actions, matchId, p.network, attempt]);
 
-  const autoAccept = !match.bet_per_player && match.turn_seconds == null;
+  const autoAccept = !match.bet_per_player && match.turn_seconds == null && !match.timing;
   const seated = new Set(match.players.map(player => player.user_id));
   const available = opponents.filter(opponent => !seated.has(opponent.user_id));
   const invite = (id: string) => run(async () => {

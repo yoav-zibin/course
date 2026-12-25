@@ -12,6 +12,8 @@ from typing import Any, Final, Literal
 
 from pydantic import JsonValue
 
+from game_platform.match_timing import MatchTiming
+
 MIN_PLAYERS: Final = 1
 MAX_PLAYERS: Final = 10
 PHONE_IDENTIFIER: Final = re.compile(r"\+\d{7,15}(?!\d)")
@@ -736,7 +738,11 @@ class Match:
     # timeout takeover, or a person taking a seat that has the turn. Only set in
     # speed matches.
     turn_started_at: dt.datetime | None = None
-    # Tournament banks hold the balance at the start of each seat's clock.
+    # Variant clock settings for friend matches and their rematches.
+    timing: MatchTiming | None = None
+    ready_by: dt.datetime | None = None
+    ready_player_indices: frozenset[int] = frozenset()
+    # Time banks hold the balance at the start of each seat's clock.
     time_banks_ms: tuple[int, ...] = ()
     player_turn_starts: tuple[dt.datetime | None, ...] = ()
     increment_seconds: int = 0

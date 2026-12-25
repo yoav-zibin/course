@@ -19,6 +19,7 @@ from pydantic import (
 from jsonschema.exceptions import SchemaError
 from game_platform.game_catalog import public_game_aliases, public_game_text
 from game_platform.game_schemas import compile_game_schemas
+from game_platform.match_timing import MatchTiming
 
 from game_platform.models import (
     MAX_PLAYERS,
@@ -991,6 +992,14 @@ class MatchCreate(_Request):
     # A speed match: the seconds each player has to move, 60, 180 or 600. Omit it
     # (or send null) for a regular match with no time limit.
     turn_seconds: int | None = None
+    timing: MatchTiming | None = None
+
+    @model_validator(mode="after")
+    def validate_time_control(self):
+        if self.timing is not None and self.turn_seconds is not None:
+            raise ValueError("Use timing or turn_seconds")
+        return self
+
 
 
 class MoveCreate(_Request):
@@ -1122,6 +1131,9 @@ class MatchOut(BaseModel):
     # seats that ran out of time.
     turn_seconds: int | None = None
     turn_deadline: dt.datetime | None = None
+    timing: MatchTiming | None = Field(default=None, exclude_if=lambda timing: timing is None)
+    ready_by: dt.datetime | None = Field(default=None, exclude_if=lambda deadline: deadline is None)
+    ready_player_indices: list[int] = Field(default_factory=list, exclude_if=lambda indices: not indices)
     time_banks_ms: tuple[int, ...] = Field(default=(), exclude_if=lambda banks: not banks)
     bank_deadlines: list[dt.datetime | None] = Field(default_factory=list, exclude_if=lambda deadlines: not deadlines)
     timeouts: list[SeatTimeoutOut] = []
@@ -1139,6 +1151,9 @@ class MatchOut(BaseModel):
         return cls(
             turn_seconds=match.turn_seconds,
             turn_deadline=match.turn_deadline,
+            timing=match.timing,
+            ready_by=match.ready_by,
+            ready_player_indices=sorted(match.ready_player_indices),
             time_banks_ms=match.time_banks_ms,
             bank_deadlines=[match.bank_deadline(i) for i in range(len(match.time_banks_ms))]
                            if match.status == "ongoing" else [],

@@ -2316,6 +2316,7 @@ def create_match(
         game_id=body.game_id,
         bet_per_player=body.effective_bet_per_player,
         turn_seconds=body.turn_seconds,
+        timing=body.timing,
         client_match_id=body.client_match_id,
         target_player_count=body.target_player_count,
     )
@@ -2584,6 +2585,12 @@ def request_rematch(
 @router.post("/matches/{match_id}/decline-rematch", status_code=HTTPStatus.NO_CONTENT)
 def decline_rematch(platform: Platform, caller_id: CallerId, match_id: str) -> None:
     platform.decline_rematch(caller_id=caller_id, match_id=match_id)
+
+
+@router.post("/matches/{match_id}/ready")
+def ready_match(platform: Platform, caller_id: CallerId, match_id: str) -> MatchOut:
+    match = platform.ready_match(caller_id=caller_id, match_id=match_id)
+    return _match_out(platform, match, caller_id=caller_id)
 
 
 @router.post("/matches/{match_id}/start")

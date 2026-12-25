@@ -1,3 +1,4 @@
+import {SpeedMatchOptions,defaultSpeedOptions,speedTiming} from './SpeedMatchOptions';
 import {TournamentMode} from './Tournament';
 import {playModeVisible} from '../core/presentation';
 import type {ComputerDifficulty} from '../core/computer-difficulty';
@@ -239,6 +240,9 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
   const [favoriteSaving,setFavoriteSaving]=useState(false);
   const [favoriteOverride,setFavoriteOverride]=useState<{scope:string;gameId:string;value:boolean}|null>(null);
   const [stake,setStake]=useState(0),[speed,setSpeed]=useState(0);
+  const [clockOptions,setClockOptions]=useState(defaultSpeedOptions);
+  const [clockHelp,setClockHelp]=useState(false);
+  const timing=speedTiming(speed,clockOptions);
   const [selectedPlayers,setSelectedPlayers]=useState<number|null>(null);
   const [optionsOpen,setOptionsOpen]=useState(false);
   const [onlineSetup,setOnlineSetup]=useState(false);
@@ -345,7 +349,11 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     setStarting(mode);
     if(online)setSetupError('');
     try {
-      if(online&&callGame&&!stake&&!speed){
+      if(online&&timing===undefined){
+        setSetupError(copyText('Set a valid move limit or time bank. Extra time requires a bank.'));
+        return;
+      }
+      if(online&&callGame&&!stake&&!timing){
         await callGame.start(game.id,players);
         setOnlineSetup(false);
         return;
@@ -355,7 +363,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
         : mode==='community'
         ? await p.actions.matchCommunity(game.id,players)
         : online
-        ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:players,bet_per_player:stake,turn_seconds:speed||null})
+        ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:players,bet_per_player:stake,...(timing?{timing}:{})})
         : await p.actions.startPractice(game.id,{humans:computer?1:players,computers:computer?players-1:0,computerDifficulty,names,humanSeat:computer?Math.floor(Math.random()*players):0});
       setOnlineSetup(false);
       setPassSetup(false);
@@ -370,7 +378,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     if(creating.current||!canChoose(mode))return;
     if(mode==='online'){
       setSetupError('');
-      setOptionsOpen(false);setStake(0);setSpeed(0);
+      setOptionsOpen(false);setStake(0);setSpeed(0);setClockOptions(defaultSpeedOptions);setClockHelp(false);
       setOnlineSetup(true);
     }else if(mode==='computer')setComputerSetup(true);
     else if(mode==='pass'&&!solo)setPassSetup(true);
@@ -445,12 +453,13 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
       onStart={names=>start('pass',undefined,names)}/>}
     {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
       <Copy>{stake===0?t('ui.stakes.free','Free match'):stake===1?copyText('1 token per person'):copyText('{v0} tokens per person',{v0:stake})}
-        {' · '}{speed?copyText('{v0} seconds per turn',{v0:speed}):copyText('No clock')}</Copy>
+        {' · '}{timing?.turn_seconds?copyText('{v0} seconds per turn',{v0:timing.turn_seconds}):speed?copyText('Speed match'):copyText('No clock')}</Copy>
       <Row><Button secondary compact expanded={optionsOpen} label={copyText('Match options')}
         onPress={()=>setOptionsOpen(!optionsOpen)}>{copyText('Match options')} {optionsOpen?'▴':'▾'}</Button></Row>
       {optionsOpen&&<>
       <Choices label={t('ui.stakes.entry_per_player','Tokens per person')} value={stake} options={[0,1,5,10,50,100].map(value=>({value,label:value?`${value} ✦`:t('ui.stakes.free','Free')}))} onChange={setStake}/>
-      <Choices label={t('ui.speed.clock','Time per move')} value={speed} options={[{value:0,label:copyText('No clock')},...[60,180,300,600].map(value=>({value,label:`${value/60} min`}))]} onChange={setSpeed}/>
+      <SpeedMatchOptions label={t('ui.speed.clock','Time per move')} speed={speed} onSpeed={setSpeed} options={clockOptions} onChange={setClockOptions}
+        help={clockHelp} onHelp={()=>setClockHelp(value=>!value)}/>
       </>}
       {stake>0&&<Copy small muted>{copyText("Each player contributes tokens when they join.")}</Copy>}
       {setupError&&<Notice error>{setupError}</Notice>}

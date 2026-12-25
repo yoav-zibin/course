@@ -435,7 +435,7 @@ class ScalablePlatform(GamePlatform):
                 match.seats[i].kind == "computer" for i in match.turn_of_player_indices
             )
         )
-        deadline = match.turn_deadline
+        deadline = match.ready_by if match.status == "waiting_for_players" else match.turn_deadline
         ref = self._store.ref("jobs", match.id)
         if computer or deadline:
             row = self._store.raw_get(self._store.ref("matches", match.id))
@@ -664,7 +664,7 @@ class ScalablePlatform(GamePlatform):
                         game = self._store.get_game_version_without_code(
                             match.game_id, match.game_version
                         ) if match else None
-                        if match and game and game.is_declarative and match.status == "ongoing":
+                        if match and game and game.is_declarative and (match.status == "ongoing" or match.ready_by):
                             self._run_computer_moves(match.id)
                     final = self._store.raw_get(doc.reference)
                     if final and final.get("lease") == token:
@@ -743,6 +743,10 @@ class ScalablePlatform(GamePlatform):
         return self._retry_transaction(
             lambda: request_rematch(caller_id=caller_id, match_id=match_id)
         )
+
+    def ready_match(self, *, caller_id: str, match_id: str):
+        ready = super().ready_match
+        return self._retry_transaction(lambda: ready(caller_id=caller_id, match_id=match_id))
 
     def join_match(self, **kwargs):
         join_match = super().join_match
