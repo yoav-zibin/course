@@ -55,8 +55,15 @@ def serve():
     platform = ScalablePlatform(store=store, clock=lambda: now, push_notifier=push)
     platform._wake_after = lambda delay=0.1: None
     platform._ensure_bundled_game(4)
-    game = store.get_game("bundled-tictactoe")
-    assert game is not None and game.game_code is not None
+    bundled = store.get_game("bundled-tictactoe")
+    assert bundled is not None and bundled.import_package is not None
+    # Portal reserves the bundled ID for its offline copy, which has no public code.
+    game_id = "tournament-tictactoe"
+    game = store.add_game_version(replace(
+        bundled, id=game_id, version=1,
+        import_package={**bundled.import_package, "id": game_id, "version": 1},
+    ), assign_code=True)
+    assert game.game_code is not None
     accounts = []
     for name in ("Ava", "Ben", "Cam", "Dee", "Eli"):
         player = platform.create_user(display_name=name, linked_accounts=(

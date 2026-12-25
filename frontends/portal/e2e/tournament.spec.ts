@@ -131,9 +131,10 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const names=running.players.map(seat=>accounts.find(account=>account.id===seat.user_id)!.display_name);
     for(const name of names){
       await pageFor(name).reload();
-      await expect(pageFor(name).getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+      await expect(pageFor(name).getByTestId('game-stage')).toBeVisible();
       await capture(name,'Both players ready','The board and turn clock start',4);
     }
+    await expect(pageFor(names[0]).getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
 
     for(const [index,cell] of [1,4,2,5,3].entries()){
       const mover=names[index%2];
