@@ -112,14 +112,16 @@ def test_opt_in_text_keys_use_the_same_key_tool_and_fixed_view():
 
     ordinary = player_playtest.PlayerControls(browser, "computer")
     ordinary.call("observe", {})
-    assert "error" in ordinary.call("key", {"key": "A"})
-    assert "error" in ordinary.call("key", {"key": "Backspace"})
+    for key in ("A", "Backspace"):
+        rejected = ordinary.call("key", {"key": key})
+        assert isinstance(rejected, dict) and "error" in rejected
     profiled = player_playtest.PlayerControls(browser, "computer",
                                               text_key_profile=player_playtest.TEXT_KEY_PROFILE)
     assert {tool["name"] for tool in ordinary.tools()} == {tool["name"] for tool in profiled.tools()}
     profiled.call("observe", {})
     for key in ("Abort", "AA", "a", "F12", "Control+V"):
-        assert "error" in profiled.call("key", {"key": key})
+        rejected = profiled.call("key", {"key": key})
+        assert isinstance(rejected, dict) and "error" in rejected
     for key in ("A", "Z", "Backspace", "Enter"):
         assert profiled.call("key", {"key": key}) == {"ok": True}
     assert commands[-4:] == [{"action": "key", "key": key} for key in ("A", "Z", "Backspace", "Enter")]
