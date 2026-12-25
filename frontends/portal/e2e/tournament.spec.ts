@@ -31,7 +31,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
   const pages=new Map<string,Page>();
   const contexts=await Promise.all(accounts.map(async account=>{
     const context=await browser.newContext({
-      baseURL,viewport:{width:620,height:900},timezoneId:'America/New_York',locale:'en-US',
+      baseURL,viewport:{width:620,height:900},timezoneId:'America/New_York',locale:'en-US',reducedMotion:'reduce',
       serviceWorkers:'block',recordVideo:demo?{dir:info.outputPath('recordings'),size:{width:620,height:900}}:undefined,
     });
     const page=await context.newPage();
@@ -66,13 +66,15 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
   };
   const enter=async(name:string,fromGame=false)=>{
     const page=pageFor(name);
+    const card=page.getByTestId('tournament-page');
+    const entry=card.getByRole('button',{name:'Enter for 300 tokens',exact:true});
     if(fromGame){
       await page.goto(`/game/${fixture.game_id}`);
       await page.getByTestId('play-regular-tournament').getByRole('button',{name:'Regular tournament'}).click();
+      await expect(entry).toBeVisible();
       await capture(name,'Enter the Regular tournament','300 tokens per player',5);
     }else await showBracket(name);
-    const card=page.getByTestId('tournament-page');
-    await card.getByRole('button',{name:'Enter for 300 tokens',exact:true}).click();
+    await entry.click();
     await card.getByRole('button',{name:'Confirm entry',exact:true}).click();
     await expect(card.getByText('You’re entered.',{exact:true})).toBeVisible();
   };
@@ -109,7 +111,9 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const [a,b]=pair.players;
     for(const name of [a,b]){
       await showBracket(name);
-      await expect(pageFor(name).getByRole('button',{name:'I’m ready',exact:true})).toBeVisible();
+      const ready=pageFor(name).getByRole('button',{name:'I’m ready',exact:true});
+      await expect(ready).toBeVisible();
+      if(demo)await ready.scrollIntoViewIfNeeded();
     }
     const preview=await read<{match:Match}>(request,`/invites/${code}`);
     const matchPath=`/matches/${preview.match.id}`;
@@ -120,6 +124,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await expect(pageFor(a)).toHaveURL(new RegExp(`/match/${code}$`));
     await advance(now);
     expect((await read<Match>(request,matchPath)).status).toBe('waiting_for_players');
+    await expect(pageFor(a).getByText('Waiting for players',{exact:true})).toBeVisible();
     await capture(a,'First player checked in','The board is still waiting',4);
     await capture(b,'Second player checks in','The match clock is still stopped',4);
     await pageFor(b).getByRole('button',{name:'I’m ready',exact:true}).click();
@@ -193,6 +198,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       const card=await showBracket(name);
       await expect(card.getByText('Advances with a bye').first()).toBeVisible();
       await expect(card.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
+      if(demo)await card.getByText(`${name} · Your pairing`,{exact:true}).scrollIntoViewIfNeeded();
       await capture(name,'Round 1 opens at noon EST',`${name} advances with a bye`,4);
     }
     const first=await play(playIn[0],'Opening match');
@@ -226,7 +232,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await capture(winner,'Winner receives 1,500 tokens','5 entrants × 300 tokens',7);
     await showNotification(loser,/placed second .* tournament and received 150 tokens/);
     await capture(loser,'Second place receives 150 tokens','10% bonus',7);
-    await showBracket(winner);
+    const standings=await showBracket(winner);
+    await expect(standings.getByText(/Tournament complete/)).toBeVisible();
     await capture(winner,'Final standings','One opening match, two semifinals, one final',7);
   }finally{
     await Promise.all(contexts.map(context=>context.close()));
