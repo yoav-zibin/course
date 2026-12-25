@@ -267,6 +267,24 @@ def test_manual_verification_followup_can_record_private_progress(worker):
         worker.checked_result({**result, "state": "pending_user"}, True, current_state="pending_verification")
 
 
+def test_live_configuration_followup_can_record_private_progress(worker):
+    result = dict(state="pending", investigation="Confirmed the live configuration.",
+                  next_steps="Exercise the affected live behavior.", changes_summary="",
+                  rationale="The behavior check is still pending.", score=4, message="", commit="")
+
+    assert worker.checked_result(result, True, current_state="pending", scheduled_followup=True) == result
+    with pytest.raises(ValueError, match="message"):
+        worker.checked_result(result, True, current_state="pending")
+    with pytest.raises(ValueError, match="message"):
+        worker.checked_result(result, True, current_state="investigating", scheduled_followup=True)
+    with pytest.raises(ValueError, match="message"):
+        worker.checked_result({**result, "state": "pending_user"}, True,
+                              current_state="pending", scheduled_followup=True)
+    with pytest.raises(ValueError, match="next step"):
+        worker.checked_result({**result, "next_steps": ""}, True,
+                              current_state="pending", scheduled_followup=True)
+
+
 def test_retry_records_only_safe_validation_details(worker, tmp_path, capsys):
     with worker.queue.database(tmp_path) as db:
         worker.queue.enqueue(db, "a" * 32, "one", "followup")

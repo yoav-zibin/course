@@ -266,6 +266,9 @@ RELEASE_VERIFICATION_INSTRUCTIONS = (
     "behavior check, and the next internal action. Use closed with the observed live evidence "
     "after the required checks pass. If the fix also ships in a Git revision, track that revision "
     "and verify the live content or configuration separately. "
+    "On a scheduled follow-up that stays pending with an empty commit, leave the reporter "
+    "message empty when the update only records internal verification progress and the "
+    "reporter has no action to take. "
     "When a qualifying release is available but the required verification environment is "
     "unavailable, record the missing access or equipment and what would make the check "
     "possible. For each blocked check, name the evidence that would show the environment "
@@ -414,7 +417,7 @@ AUDIT_EVIDENCE_INSTRUCTIONS = (
 )
 
 
-def checked_result(result, contactable, *, handled_reply=False, current_state=None):
+def checked_result(result, contactable, *, handled_reply=False, current_state=None, scheduled_followup=False):
     stage = result["state"]
     if stage == "acknowledged":
         if not handled_reply or result["scope"] != "no_change" or any(
@@ -436,7 +439,9 @@ def checked_result(result, contactable, *, handled_reply=False, current_state=No
     if stage in ("closed", "verified") and (score is None or not result["changes_summary"].strip()):
         raise ReviewResultError(CLOSURE_ASSESSMENT_ERROR)
     same_verification_phase = stage == current_state == "pending_verification"
-    if stage != "acknowledged" and contactable and not same_verification_phase and not result["message"].strip():
+    internal_verification_update = scheduled_followup and stage == current_state == "pending" and not result["commit"]
+    message_optional = stage == "acknowledged" or same_verification_phase or internal_verification_update
+    if contactable and not message_optional and not result["message"].strip():
         raise ReviewResultError("Reporter message is required")
     if stage == "pending_owner" and not 5 <= len(result["next_steps"].strip()) <= 500:
         raise ReviewResultError("Approval needs a concise proposal")
@@ -613,7 +618,7 @@ def platform_review(state, config, job, row, api, policy, proposal, resume_game,
             prompt += (" Standing approval covers this exact validated proposal. If more work is needed outside"
                        " this scope, close with the findings and explain the remaining work. Do not request approval.")
         result = checked_result(conversation_turn(repo, prompt, None, row, job, api, False, security_review=True), True,
-                                current_state=row.get("feedback_state"))
+                                current_state=row.get("feedback_state"), scheduled_followup=job["source"] == "followup")
         if result.get("game_id") or result["scope"] == "game_change":
             raise ReviewResultError("Platform review cannot change a game")
         verify_authority(result, {**policy, "preauthorized": False, "explicitly_authorized": approved,
@@ -780,6 +785,7 @@ def trusted_turn(state, config, job, row, evidence, api, policy):
             response, contactable,
             handled_reply=job["source"] == "reply" and (row["status"] == "handled" or row.get("reply_to_handled", False)),
             current_state=row.get("feedback_state"),
+            scheduled_followup=job["source"] == "followup",
         )
         if result.get("game_id") or result["scope"] == "game_change":
             raise ReviewResultError("Game changes require the isolated handoff")
