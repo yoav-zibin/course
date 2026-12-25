@@ -94,7 +94,9 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     platform, user, ledger = account()
     month = agent_usage.month_at(time.time())
     store = platform._store
+    assert isinstance(store, QueryStore)
     owner = store.get_user(user)
+    assert owner is not None
     store.put_user(replace(owner, linked_accounts=(
         LinkedAccount(kind="email", identifier="player@example.test", linked_at=owner.created_at),
         LinkedAccount(kind="phone", identifier="+15550100123", linked_at=owner.created_at),
@@ -117,7 +119,9 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
     with pytest.raises(senders.SenderError):
         ledger.send_alerts(mail, "owner@example.test")
     assert store.raw_get(month_ref)["alert_pending"] is True
-    store.put_user(replace(store.get_user(user), display_name="Renamed after alert"))
+    renamed = store.get_user(user)
+    assert renamed is not None
+    store.put_user(replace(renamed, display_name="Renamed after alert"))
 
     refreshed = ledger.context(user, "personal_agent", "request-2", "chat")
     booking = ledger.reserve(refreshed, MODEL, 0, 100, web_search=False)
@@ -143,7 +147,9 @@ def test_alert_over_threshold_is_retried_and_deduplicated(tmp_path, monkeypatch)
 def test_trusted_accounts_keep_accounting_without_budget_or_alerts(owner_pin):
     platform, user_id, ledger = account()
     store = platform._store
+    assert isinstance(store, QueryStore)
     user = store.get_user(user_id)
+    assert user is not None
     if owner_pin:
         google = LinkedAccount(kind="google", identifier="owner-subject", linked_at=user.created_at)
         store.put_user(replace(user, linked_accounts=(google,)))
@@ -168,11 +174,14 @@ def test_trusted_accounts_keep_accounting_without_budget_or_alerts(owner_pin):
 def test_alert_pending_when_account_becomes_trusted_is_suppressed():
     platform, user, ledger = account()
     store = platform._store
+    assert isinstance(store, QueryStore)
     month = agent_usage.month_at(time.time())
     month_ref = store.ref(agent_usage.MONTHS, f"{user}/{month}")
     store.raw_put(month_ref, {"user_id": user, "month": month, "alert_pending": True,
                              "alert": {"spent_nanodollars": agent_usage.ALERT + 1}})
-    store.put_user(replace(store.get_user(user), trusted_reporter=True))
+    account_record = store.get_user(user)
+    assert account_record is not None
+    store.put_user(replace(account_record, trusted_reporter=True))
     mail = Mock()
     ledger.send_alerts(mail, "owner@example.test")
     mail.send_message.assert_not_called()
@@ -213,10 +222,14 @@ def test_alert_counts_a_response_settled_after_account_merge(already_alerted):
     assert "alert" not in source_month
     survivor_month = store.raw_get(survivor_ref)
     assert survivor_month["alert_pending"] is not already_alerted
-    assert survivor_month["alert"] == (original_alert if already_alerted else {
-        "spent_nanodollars": agent_usage.ALERT + 10_000,
-        "reference": "report-in-flight", "feature": "feedback", "activity": "review",
-    })
+    alert = survivor_month["alert"]
+    if already_alerted:
+        assert alert == original_alert
+    else:
+        assert alert["spent_nanodollars"] == agent_usage.ALERT + 10_000
+        assert alert["reference"] == "report-in-flight"
+        assert (alert["feature"], alert["activity"]) == ("feedback", "review")
+        assert "Display name: Surviving player" in alert["account_details"]
 
 
 def test_responses_counts_and_settles_each_tool_round(monkeypatch):
