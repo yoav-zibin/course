@@ -1,3 +1,4 @@
+import {changeChatDraft} from './chat-drafts';
 import {FocusGlyph} from './FocusGlyph';
 import {focusButtonLabel} from './bugControl';
 import {live} from '../core/live';
@@ -787,7 +788,7 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
   </View>;
 }
 
-export function Chats({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0,fill=false,menu,matchNavigation}:ShareProps & {roomDrafts?:Record<string,string>;updateDraft:(roomId:string,change:React.SetStateAction<string>)=>void;onRoomChange?:(id:string)=>void;onPageBack?:()=>boolean;fill?:boolean;initialMembers?:string;readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>;menu?:ChatMenu;matchNavigation?:MatchChatNavigation}){
+export function Chats({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,initialMembers,shared,removeShared,revealSharedDraft,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0,fill=false,menu,matchNavigation}:ShareProps & {roomDrafts?:Record<string,string>;updateDraft?:(roomId:string,change:React.SetStateAction<string>)=>void;onRoomChange?:(id:string)=>void;onPageBack?:()=>boolean;fill?:boolean;initialMembers?:string;readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>;menu?:ChatMenu;matchNavigation?:MatchChatNavigation}){
   const {p,openAccount}=useApp();
   if(!p.account){
     const signIn=<>
@@ -1007,6 +1008,7 @@ function Inbox({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,i
   },[inbox.page.items,confirmed]);
   const api=p.actions.messengerRequest, acceptChatInvite=p.actions.acceptChatInvite;
   const [options,setOptions]=useState<Room|null>(null);
+  const [standaloneDrafts,setStandaloneDrafts]=useState<Record<string,string>>({});
   const muteAction=usePendingAction();
   const changeMute=async(target:Room,muted:boolean)=>{
     const updated=await api('PUT','/messenger/rooms/'+target.id+'/mute?muted='+String(muted));
@@ -1178,7 +1180,10 @@ function Inbox({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,i
     </Dialog>}
     {activeRoom?<Thread key={activeRoom.id} onPreview={setConfirmed} matchReactionId={activeRoom.id===matchRoom.current?matchReactionId:undefined} muted={inbox.page.summaries?.[activeRoom.id]?.muted??false}
       setMuted={muted=>changeMute(activeRoom,muted)} rename={(title,expected)=>rename(activeRoom,title,expected)} room={currentRoom(activeRoom)}
-      draft={roomDrafts?.[activeRoom.id]??''} setDraft={value=>updateDraft(activeRoom.id,value)}
+      draft={(updateDraft?roomDrafts:standaloneDrafts)?.[activeRoom.id]??''} setDraft={value=>{
+        if(updateDraft)updateDraft(activeRoom.id,value);
+        else setStandaloneDrafts(previous=>changeChatDraft(previous,activeRoom.id,value));
+      }}
       {...{shared,removeShared,revealSharedDraft,endedCalls,me,scope,onCall,openInvite,pickGame,readable,fill,menu,matchNavigation}} back={()=>{setRoom(null);onRoomChange?.('');}} onPageBack={onPageBack} onPeople={()=>setCompose(true)}/>:
      wide&&<View style={[s.panel,s.empty]}><Title small>{copyText('Choose a conversation')}</Title><Copy muted>{copyText('Messages, calls, and shared games appear here.')}</Copy></View>}
   </View>;

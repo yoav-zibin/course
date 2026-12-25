@@ -20,6 +20,7 @@ import {nativeLaunch} from './nativeLaunch';
 import {Button, Card, Copy, Dialog, Notice, Row, Title, applyTheme, colors, pagePadding} from './ui/components';
 import {Context, type AppContext, Screen, text} from './ui/context';
 import {CHAT_BAR_HEIGHT,CHAT_DAY_HEIGHT,CHAT_SPLIT_WIDTH} from './ui/ChatViewport';
+import {changeChatDraft} from './ui/chat-drafts';
 import {PresenceProvider} from './ui/Presence';
 import {PlayerInteractions} from './ui/PlayerInteractions';
 import type {Call} from './ui/CallOverlay';
@@ -874,12 +875,8 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
     setChatDrafts(previous=>{
       if(notificationScope.current!==chatScope)return previous;
       const rooms=previous?.scope===chatScope?previous.rooms:{};
-      const current=rooms[roomId]??'';
-      const draft=typeof change==='function'?change(current):change;
-      if(draft===current)return previous;
-      const next={...rooms};
-      if(draft)next[roomId]=draft;
-      else delete next[roomId];
+      const next=changeChatDraft(rooms,roomId,change);
+      if(next===rooms)return previous;
       return {scope:chatScope,rooms:next};
     });
   };
