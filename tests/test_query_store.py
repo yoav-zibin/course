@@ -2186,7 +2186,7 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     from fastapi import FastAPI
     from pydantic import SecretStr
 
-    from game_platform import game_builder_responses, observability, tournament
+    from game_platform import app_content, game_builder_responses, observability, tournament
     from game_platform.match_timing import MatchTiming
     from game_platform.models import LinkedAccount
     from game_platform.store import Store
@@ -2219,7 +2219,9 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     discovery = api.ok("GET", f"/tournaments/{code}")
     assert discovery["status"] == "closed"
     gift = SecretStr("TEST-TOURNAMENT-PRIZE")
-    assert tournament.load_cards(store, [gift, gift]) == {"added": 1, "available": 1}
+    denomination = 35 if mode == "default" else 20
+    monkeypatch.setattr(app_content, "tournaments", app_content.TournamentSettings(gift_card_usd=denomination))
+    assert tournament.load_cards(store, [gift, gift], denomination) == {"added": 1, "available": 1}
     timing = None
     if mode == "increment":
         timing = MatchTiming(bank_seconds=9, increment_seconds=10)
@@ -2244,6 +2246,7 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     ref = store.ref("tournaments", edition)
     row = store.raw_get(ref)
     assert "operator" not in row
+    assert row["gift_card_usd"] == denomination
     assert row["status"] == "scheduled"
     assert row["start"] == dt.datetime(2026, 7, 5, 17, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
