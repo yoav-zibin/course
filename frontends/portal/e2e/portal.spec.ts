@@ -295,10 +295,17 @@ test('the address bar shares a multiplayer lobby and keeps the same link after p
   await expect(invite).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('shared-lobby-invite-choice.png')});
   await invite.click();
+  const setup=page.getByRole('dialog',{name:'Multiplayer',exact:true});
+  const options=setup.getByRole('button',{name:'Match options',exact:true});
+  const createInvite=setup.getByRole('button',{name:'Create invite',exact:true});
+  await options.click();
+  await setup.getByRole('button',{name:'Time per move: 3 min',exact:true}).click();
+  await expect(createInvite).toBeInViewport({ratio:1});
+  await setup.getByRole('button',{name:'Time per move: No clock',exact:true}).click();
+  await options.click();
   const share=page.getByRole('button',{name:'Share link',exact:true});
   // The pending save has its own held-request journey in network-feedback.
-  await page.getByRole('dialog',{name:'Multiplayer',exact:true}).getByRole('button',{name:'Create invite',exact:true})
-    .click().then(()=>showFully(share));
+  await createInvite.click().then(()=>showFully(share));
   const submitted=await creation,body=submitted.postDataJSON();
   expect(body).toEqual({game_id:created.id,bet_per_player:0,turn_seconds:null,match_kind:'multiplayer',target_player_count:2,num_computer_opponents:0,client_match_id:expect.any(String)});
   expect(body.client_match_id).toBeTruthy();expect(submitted.headers()['idempotency-key']).toBe(body.client_match_id);

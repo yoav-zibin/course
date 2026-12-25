@@ -426,6 +426,11 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
       onExit={()=>setWalkthroughOpen(false)}
       onBeginPlay={()=>{setWalkthroughOpen(false);setBeginPlayFocus(true);}}/>;
   }
+  const pinInviteActions=optionsOpen&&(speed!==0||clockHelp);
+  const inviteActions=<>
+    {setupError&&<Notice error>{setupError}</Notice>}
+    <Button disabled={Boolean(starting)} onPress={()=>start('online')}>{copyText('Create invite')}</Button>
+  </>;
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Row style={{justifyContent:'space-between',alignItems:'flex-start',flexWrap:'nowrap'}}><View style={{flex:1,minWidth:0,gap:8}}><Title>{game.name}</Title><Copy muted>{game.description}</Copy>{game.renderer_type!=='html'&&<GameRating gameId={game.id}/>}{counts.length===1&&<Copy small style={{color:colors.blue}}>{playerCountLabel(counts[0])}</Copy>}</View>{game.renderer_type!=='html'&&<Pressable testID="game-favorite-toggle" accessibilityRole="button" accessibilityLabel={favoriteLabel} accessibilityState={{checked:isFavorite,busy:favoriteSaving,disabled:favoriteSaving}} disabled={favoriteSaving} onPress={toggleFavorite} style={({pressed})=>[s.favoriteButton,pressed&&{opacity:0.7}]}><Copy style={{fontSize:32,lineHeight:38,fontWeight:'700',color:isFavorite?'#ffd43b':'#fff',textShadowColor:'#000',textShadowOffset:{width:0,height:1},textShadowRadius:2}}>{isFavorite?'★':'☆'}</Copy></Pressable>}</Row>
@@ -451,7 +456,8 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     {passSetup&&passAllowed&&!solo&&<PassAndPlayDialog key={players} players={players}
       displayName={p.profile?.display_name||p.account?.display_name} onClose={()=>setPassSetup(false)}
       onStart={names=>start('pass',undefined,names)}/>}
-    {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
+    {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}
+      footer={pinInviteActions?<View style={{gap:8,paddingEnd:Platform.OS==='web'?8:0}}>{inviteActions}</View>:undefined}>
       <Copy>{stake===0?t('ui.stakes.free','Free match'):stake===1?copyText('1 token per person'):copyText('{v0} tokens per person',{v0:stake})}
         {' · '}{timing?.turn_seconds?copyText('{v0} seconds per turn',{v0:timing.turn_seconds}):speed?copyText('Speed match'):copyText('No clock')}</Copy>
       <Row><Button secondary compact expanded={optionsOpen} label={copyText('Match options')}
@@ -462,8 +468,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
         help={clockHelp} onHelp={()=>setClockHelp(value=>!value)}/>
       </>}
       {stake>0&&<Copy small muted>{copyText("Each player contributes tokens when they join.")}</Copy>}
-      {setupError&&<Notice error>{setupError}</Notice>}
-      <Button disabled={Boolean(starting)} onPress={()=>start('online')}>{copyText('Create invite')}</Button>
+      {!pinInviteActions&&inviteActions}
     </Dialog>}
   </>;
 }
