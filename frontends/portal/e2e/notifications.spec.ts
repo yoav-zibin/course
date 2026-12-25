@@ -140,17 +140,21 @@ test('Account offers device enrollment after a browser notification block is cle
   await fakeWebPush(page,{stubPermission:false});
   const user=await createUser(request,uniqueName('Blocked notifications'));
   const session=await page.context().newCDPSession(page);
-  const permission={permission:{name:'notifications'},origin:new URL(baseURL!).origin};
+  const {targetInfo:{browserContextId}}=await session.send('Target.getTargetInfo');
+  expect(browserContextId).toBeTruthy();
+  const permission={permission:{name:'notifications'},origin:new URL(baseURL!).origin,browserContextId};
   await session.send('Browser.setPermission',{...permission,setting:'denied'});
   await loginAs(page,user);
   await page.goto('/portal').then(()=>waitForAccountCatalog(page));
   await selectDrawerItem(page,'account');
   const blocked=page.getByText('Notifications are blocked. Allow them in your browser or device settings.',{exact:true});
   const enable=page.getByRole('button',{name:'Enable on this device',exact:true});
+  await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
   await expect(blocked).toBeVisible();
   await expect(enable).toHaveCount(0);
 
   await session.send('Browser.setPermission',{...permission,setting:'prompt'});
+  await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('default');
   await expect(blocked).toHaveCount(0);
   await expect(enable).toBeVisible();
   await expect(enable).toBeEnabled();
