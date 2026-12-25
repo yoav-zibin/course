@@ -26,7 +26,7 @@ test('Account offers device enrollment after a browser notification block is cle
   await showFully(blocked);
   await expect(enable).toHaveCount(0);
   const blockedScreenshot=info.outputPath('browser-notifications-blocked.png');
-  await page.screenshot({path:blockedScreenshot});
+  await page.screenshot({path:blockedScreenshot,animations:'disabled'});
   await info.attach('Browser notifications blocked',{path:blockedScreenshot,contentType:'image/png'});
 
   await session.send('Browser.resetPermissions',{browserContextId});
@@ -35,6 +35,6 @@ test('Account offers device enrollment after a browser notification block is cle
   await showFully(enable);
   await expect(enable).toBeEnabled();
   const recoveredScreenshot=info.outputPath('browser-notifications-enrollment-available.png');
-  await page.screenshot({path:recoveredScreenshot});
+  await page.screenshot({path:recoveredScreenshot,animations:'disabled'});
   await info.attach('Browser notification enrollment available',{path:recoveredScreenshot,contentType:'image/png'});
 });
