@@ -28,12 +28,17 @@ export function ReviewPressable(props){
   }}/>;
 }
 export function ReviewInput(props){
+  const input=React.useRef(null);
+  const observe=globalThis.reviewInviteScroll&&props.keyboardType==='number-pad'&&!props.ref;
   useLayoutEffect(()=>{
-    const item={keys:[props.accessibilityLabel],fill:props.onChangeText,value:props.value};
+    const item={keys:[props.accessibilityLabel],fill:props.onChangeText,value:props.value,input};
     registry.add(item);
     return ()=>registry.delete(item);
   });
-  return <TextInput {...props}/>;
+  return <TextInput {...props} ref={observe?input:props.ref}/>;
+}
+export function nativeInput(label){
+  return Array.from(registry).find(item=>item.keys.includes(label)&&item.input)?.input.current;
 }
 export const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export function registered(key,value){

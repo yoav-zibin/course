@@ -97,6 +97,9 @@ for name in ['components','Daily','Badges','ContactSelection','AccountDialog','S
         data=data.replace('<Pressable key={index}', '<Pressable testID={`contact-${index}`} key={index}')
     data=re.sub(r'<(/?)Pressable([\s>])',r'<\1ReviewPressable\2',data)
     if name=='screens':
+        invite_dialog="{onlineSetup&&!solo&&<Dialog visible avoidKeyboard"
+        assert data.count(invite_dialog)==1
+        data=data.replace(invite_dialog,invite_dialog+' scrollRef={globalThis.reviewInviteScroll}')
         # A resting horizontal match row can still flash its Android thumb
         # during deletion updates, independently of the outer scroll view.
         carousel='testID={testID} horizontal '

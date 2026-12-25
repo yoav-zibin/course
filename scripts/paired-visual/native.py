@@ -58,13 +58,13 @@ def check_android_focus():
     raise RuntimeError('Unexpected foreground window: '+focus)
 
 
-def screenshot(name):
+def screenshot(name, timeout=None):
     path = shots/(name+'.png')
     path.unlink(missing_ok=True)
     if android:
-        path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
+        path.write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p'],timeout=timeout))
     else:
-        subprocess.run(['xcrun','simctl','io',device,'screenshot',str(path)],check=True)
+        subprocess.run(['xcrun','simctl','io',device,'screenshot',str(path)],check=True,timeout=timeout)
 
 
 def wait_for_android_paint(index, key):
@@ -99,6 +99,34 @@ def request_ios(index):
     temp = request.with_suffix('.tmp')
     temp.write_text(str(index))
     temp.replace(request)
+
+
+def capture_invite_keyboard():
+    # Keep these raw phone diagnostics outside the comparison inventory.
+    diagnostics = shots/'diagnostics'
+    diagnostics.mkdir(exist_ok=True)
+    receipts = {}
+    for ticket in ('invite-keyboard-ready', 'invite-keyboard-bank'):
+        try:
+            if android:
+                subprocess.run(['adb','shell','settings put secure show_ime_with_hard_keyboard 1 && '
+                                f'echo -n {ticket} > {folder}/request.txt && chmod 644 {folder}/request.txt'],
+                               check=True, timeout=10)
+            else:
+                request_ios(ticket)
+            result = wait_for('ticket',ticket,30)
+            receipts[ticket] = result
+            if result.get('failure') or not result.get('keyboard',{}).get('height'):
+                raise RuntimeError(result.get('failure') or 'Software keyboard did not open')
+            screenshot(f'diagnostics/{ticket}', timeout=30)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            receipts[ticket] = {**receipts.get(ticket,{}), 'failure':str(exc)}
+            print(f'::warning::{ticket}: {exc}', flush=True)
+            try:
+                screenshot(f'diagnostics/{ticket}-failure', timeout=15)
+            except (OSError, subprocess.SubprocessError):
+                pass
+    (diagnostics/'invite-keyboard.json').write_text(json.dumps(receipts))
 
 
 def restart_ios():
@@ -345,6 +373,8 @@ finally:
         for elapsed, wait, capture, index in sorted(timings, reverse=True)[:5]:
             print(f'Slow screen {index} {keys[index]}: {elapsed:.1f}s total, '
                   f'{wait:.1f}s waiting, {capture:.1f}s taking screenshots')
+if os.environ['SIZE']=='phone':
+    capture_invite_keyboard()
 blocking=[]
 for error in errors:
     if action_advisory(os.environ['SIZE'], 'android' if android else 'ios', error, keys):

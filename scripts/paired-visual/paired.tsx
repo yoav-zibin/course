@@ -1,9 +1,9 @@
 // Test-only entry point. It never runs inside a distributed build.
 import React,{useEffect,useState} from 'react';
-import {Dimensions,Platform,View,StatusBar} from 'react-native';
+import {Dimensions,Keyboard,Platform,View,StatusBar} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context';
-import {activate,activateMatchCheckboxes,buttonReady,delay,hasDialog,registered,waitForDialogs} from './controls';
+import {activate,activateMatchCheckboxes,buttonReady,delay,hasDialog,nativeInput,registered,waitForDialogs} from './controls';
 import {colors} from './src/ui/components';
 import {createCases} from './pairedCases';
 import {Extra} from './extra';
@@ -14,6 +14,11 @@ import {WELCOME_BACK_SHOWN_KEY} from './src/core/daily';
 import {REACTION_EMOTES} from './src/core/reactions';
 
 const keys=Object.values(groups).flatMap(section=>Object.keys(section));
+const timedInvite=keys.indexOf('platform-edge-stakes+Invite your friends to play+Match options+5 ✦+3 min');
+const inviteKeyboardFields=new Map([
+  ['invite-keyboard-ready','Ready window in seconds'],
+  ['invite-keyboard-bank','Time bank per player in seconds'],
+]);
 const special=['guest','loading','error','offline','ready','claimed','boundary','graphics','boards','invalid','visitors','ranked','unranked'];
 let renderError='';
 class Catch extends React.Component{
@@ -44,9 +49,10 @@ async function connect(show){
   while(true){
     await delay(90);
     const ticket=input.exists?input.textSync():'';
-    if(!/^\d+$/.test(ticket)||ticket===last)continue;
+    const field=inviteKeyboardFields.get(ticket);
+    if((!/^\d+$/.test(ticket)&&!field)||ticket===last)continue;
     last=ticket;
-    const result=await show(Number(ticket));
+    const result=await show(field?timedInvite:Number(ticket),field);
     output.write(JSON.stringify({ticket,...result}));
   }
 }
@@ -69,15 +75,17 @@ export default function Paired(){
         }}>{children}</View>);
       });
     }
-    connect(async index=>{
+    connect(async (index,keyboardField)=>{
       const key=keys[index];
-      let failure='';
+      let failure='',keyboard;
       let walkthroughStep=0;
       renderError='';
       try{
         const [state,...commands]=key.split('+');
         const dismissing=hasDialog();
         await present('reset-'+index,null);
+        const inviteScroll=keyboardField?{current:null}:undefined;
+        globalThis.reviewInviteScroll=inviteScroll;
         // UIKit can keep presenting a dismissed window past the root layout.
         if(dismissing)await delay(380);
         if(['platform-edge-streak','platform-edge-counted'].includes(state))await removeItem(WELCOME_BACK_SHOWN_KEY);
@@ -558,9 +566,30 @@ export default function Paired(){
         if(Platform.OS==='ios')await delay(state.startsWith('build')?2200:
           state.startsWith('platform-chat-')||state.startsWith('profile-')||state.startsWith('calls')||key==='platform-edge-stakes'||state==='guest'||['messages','thread','group','contacts'].includes(state)||
           commands.includes('game-vote-down')||commands.includes('Select all')?1250:200);
+        if(keyboardField){
+          await waitForLayout(()=>!Keyboard.isVisible()&&inviteScroll.current&&nativeInput(keyboardField),
+            'clock input with keyboard closed');
+          const input=nativeInput(keyboardField);
+          const bank=keyboardField===inviteKeyboardFields.get('invite-keyboard-bank');
+          if(bank){
+            inviteScroll.current.scrollToEnd({animated:false});
+            await delay(250);
+          }
+          input.focus();
+          await waitForLayout(()=>input.isFocused()&&Boolean(Keyboard.metrics()?.height),'focused clock input and software keyboard');
+          await delay(350);
+          // Exercise scrolling with the keyboard open while the production
+          // dialog owns the footer and keyboard layout.
+          if(bank){
+            inviteScroll.current.scrollToEnd({animated:false});
+            await delay(250);
+          }
+          keyboard=Keyboard.metrics();
+          if(!input.isFocused()||!keyboard?.height)throw Error('Clock field lost focus or the software keyboard closed');
+        }
       }catch(error){failure=String(error);}
       const {width,height}=Dimensions.get('window');
-      return {key,failure:renderError||failure,renderFailed:!!renderError,width,height,walkthroughStep};
+      return {key,failure:renderError||failure,renderFailed:!!renderError,width,height,walkthroughStep,keyboard};
     });
   },[]);
   return <GestureHandlerRootView style={{flex:1}}>
