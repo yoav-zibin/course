@@ -106,7 +106,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect((await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith(tag))).toHaveLength(names.length);
   };
 
-  const play=async(pair:Pair,title:string)=>{
+  const checkIn=async(pair:Pair,title:string)=>{
     const code=pair.games[0].code;
     const [a,b]=pair.players;
     for(const name of [a,b]){
@@ -140,7 +140,10 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       await capture(name,'Both players ready','The board and turn clock start',4);
     }
     await expect(pageFor(names[0]).getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
+    return {matchPath,names,title};
+  };
 
+  const play=async({matchPath,names,title}:Awaited<ReturnType<typeof checkIn>>)=>{
     for(const [index,cell] of [1,4,2,5,3].entries()){
       const mover=names[index%2];
       const page=pageFor(mover);
@@ -201,7 +204,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       if(demo)await card.getByText(`${name} · Your pairing`,{exact:true}).scrollIntoViewIfNeeded();
       await capture(name,'Round 1 opens at noon EST',`${name} advances with a bye`,4);
     }
-    const first=await play(playIn[0],'Opening match');
+    const first=await play(await checkIn(playIn[0],'Opening match'));
     await advance('2026-12-15T17:00:10Z');
 
     const semifinalists=[first.winner,...byes.map(pair=>pair.players[0])];
@@ -209,15 +212,17 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await advance('2026-12-16T17:00:00Z');
     const semifinals=(await bracket()).rounds[1].pairs;
     expect(semifinals).toHaveLength(2);
+    const semifinalMatches=[];
+    for(const [index,pair] of semifinals.entries())semifinalMatches.push(await checkIn(pair,`Semifinal ${index+1}`));
     const finalists=[];
-    for(const [index,pair] of semifinals.entries())finalists.push((await play(pair,`Semifinal ${index+1}`)).winner);
+    for(const match of semifinalMatches)finalists.push((await play(match)).winner);
     await advance('2026-12-16T17:00:10Z');
 
     await atEleven(17,finalists,'-reminder-3',/next .* round starts within an hour/i);
     await advance('2026-12-17T17:00:00Z');
     const final=(await bracket()).rounds[2].pairs;
     expect(final).toHaveLength(1);
-    const {winner,loser}=await play(final[0],'Final');
+    const {winner,loser}=await play(await checkIn(final[0],'Final'));
     const before=await Promise.all(accounts.map(account=>balance(account.display_name)));
     await advance('2026-12-17T17:00:10Z');
     const awarded=await bracket();
