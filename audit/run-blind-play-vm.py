@@ -14,6 +14,7 @@ DEPOT = Path("/opt/buildplay-game-audit")
 WEB = Path("/opt/game-platform/game_platform/static/app")
 PYTHON = Path("/opt/game-platform/.venv")
 RUNTIME_FILES = (
+    "audit/blind-play-text-keys.mjs",
     "deploy/retain_portal_entry_scripts.py",
     "schemas/declarative-ui.schema.json",
     "static/avatars/manifest.json",

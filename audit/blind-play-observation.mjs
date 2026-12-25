@@ -278,6 +278,7 @@ function bindMetadata(page, {width, height, screenshot, before, after}) {
     text: textMatches ? after.text : '',
     controls: controlsMatch ? after.controls : [],
     milestones: synchronized ? after.position.milestones : null,
+    mainPage: synchronized ? mainPageIdentity(after) : null,
     disputedFinishedMatch: synchronized ? null : after?.position.milestones?.finishedMatch ?? null,
     disputedWalkthroughPage: recoveryPage && sameMainPage(mainPageIdentity(before), recoveryPage)
       ? recoveryPage : null,

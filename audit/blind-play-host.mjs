@@ -1,7 +1,7 @@
 // Trusted host process. The reviewer receives only the JSON-lines interface;
 // neither its setup file nor its private evidence is visible to the reviewer.
 import {spawn} from 'node:child_process';
-import {createHash} from 'node:crypto';
+import {createHash, randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {appendFile, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -13,6 +13,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {
   observePage, recheckTerminalObservation, recheckWalkthroughObservation, visibleWalkthroughEnd, waitForScrollLayout,
 } from './blind-play-observation.mjs';
+import {gameTextKey, installGameTextKeys, pressGameTextKey, TEXT_KEY_PROFILE} from './blind-play-text-keys.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -39,6 +40,8 @@ function setupOf(settings, game) {
   const {mode, players, width = 390, height = 844, mobile = true} = settings;
   const allowed = settings.allowed_seats ?? [1];
   const waitForTurn = settings.wait_for_turn === true;
+  const textKeys = settings.text_key_profile === TEXT_KEY_PROFILE;
+  if (settings.text_key_profile !== undefined && !textKeys) fail();
   const seats = mode === 'multiplayer' ? players : 1;
   if (!modes.has(mode) || !bounded(players, 1, 10) ||
       !game.allowed_player_counts?.includes(players) || (mode !== 'pass_and_play' && players < 2) ||
@@ -52,7 +55,8 @@ function setupOf(settings, game) {
       allowed.some(seat => !bounded(seat, 1, seats))) fail();
   if ((settings.wait_for_turn !== undefined && typeof settings.wait_for_turn !== 'boolean') ||
       (waitForTurn && (mode !== 'multiplayer' || allowed.length !== players))) fail();
-  return {mode, players, width, height, mobile, seats, allowed, ...(waitForTurn ? {wait_for_turn: true} : {})};
+  return {mode, players, width, height, mobile, seats, allowed, ...(waitForTurn ? {wait_for_turn: true} : {}),
+    ...(textKeys ? {text_key_profile: TEXT_KEY_PROFILE} : {})};
 }
 
 function startDisposableServer(catalog, directory) {
@@ -120,7 +124,7 @@ async function validateLoadedGame(origin, game) {
   }
 }
 
-function gesture(command, width, height) {
+function gesture(command, width, height, textKeys) {
   function point(value) {
     if (value === null || typeof value !== 'object' ||
         !bounded(value.x, 0, width - 1) || !bounded(value.y, 0, height - 1)) fail();
@@ -133,7 +137,8 @@ function gesture(command, width, height) {
     if (!bounded(command.deltaX, -1200, 1200) || !bounded(command.deltaY, -1200, 1200)) fail();
     return {action, ...point(command), deltaX: command.deltaX, deltaY: command.deltaY};
   }
-  if (action === 'key' && keys.has(command.key)) return {action, key: command.key};
+  if (action === 'key' && (keys.has(command.key) || (textKeys && gameTextKey(command.key))))
+    return {action, key: command.key};
   fail();
 }
 
@@ -190,6 +195,8 @@ async function run({browser, origin, setup, game, record, evidence}) {
   const {width, height, mobile, seats, allowed, wait_for_turn} = setup;
   const sessions = new Map();
   const observedMatches = new Map();
+  const textKeyBinding = setup.text_key_profile && "blindTextKeys_" + randomUUID();
+  const entitledTextMatches = new Map();
   const verifiedFinishes = new Set();
   const savedMoves = new Set();
   const uiMilestones = new Set();
@@ -231,6 +238,11 @@ async function run({browser, origin, setup, game, record, evidence}) {
         lobby = {id: match.id, code: match.invite_code};
       }
       if (setup.mode === 'multiplayer' && match.id !== lobby?.id) return;
+      if (textKeyBinding && match.status === 'ongoing' && match.players.length === setup.players) {
+        const matches = entitledTextMatches.get(participant) ?? new Set();
+        matches.add(match.id);
+        entitledTextMatches.set(participant, matches);
+      }
       const operation = url.pathname.endsWith('/moves') ? 'move'
         : url.pathname === '/matches' ? 'create'
           : url.pathname.endsWith('/single-player-sync') ? 'sync' : 'join';
@@ -287,7 +299,7 @@ async function run({browser, origin, setup, game, record, evidence}) {
 
   async function saveObservation(observation, delivered = true) {
     const {
-      screenshot, synchronized, milestones: position, disputedFinishedMatch, disputedWalkthroughPage, ...view
+      screenshot, synchronized, milestones: position, disputedFinishedMatch, disputedWalkthroughPage, mainPage, ...view
     } = observation;
     const ordinal = screenshotNumber + 1;
     const image = `frame-${String(ordinal).padStart(5, '0')}.jpg`;
@@ -400,6 +412,7 @@ async function run({browser, origin, setup, game, record, evidence}) {
         Object.defineProperty(navigator, 'onLine', {get: () => true});
       }
     }, origin);
+    if (textKeyBinding) await page.addInitScript(installGameTextKeys, textKeyBinding);
     await page.goto(origin + destination, {waitUntil: 'domcontentloaded'});
     const touch = mobile ? await context.newCDPSession(page) : null;
     sessions.set(participant, {page, touch});
@@ -468,14 +481,26 @@ async function run({browser, origin, setup, game, record, evidence}) {
         session.scrollPoint = undefined;
         if (new URL(page.url()).origin !== origin) fail();
         if (settled) await saveObservation(observation, false);
-        const view = await saveObservation(settled ?? observation);
+        const delivered = settled ?? observation;
+        if (textKeyBinding) session.textKeyPage = delivered.mainPage;
+        const view = await saveObservation(delivered);
         process.stdout.write(JSON.stringify({ok: true, view}) + '\n');
       } else {
         const session = sessions.get(seat);
         if (new URL(session.page.url()).origin !== origin) fail();
-        const input = gesture(command, width, height);
-        await record({kind: 'gesture', seat, sequence, input});
-        await perform(session, input);
+        const input = gesture(command, width, height, Boolean(textKeyBinding));
+        if (input.action === 'key' && gameTextKey(input.key)) {
+          const {page, textKeyPage} = session;
+          const match = await displayedMatch(page);
+          const route = new URL(page.url());
+          if ((route.pathname !== '/portal' && !/^\/match\/[a-z]{4,32}$/.test(route.pathname)) ||
+              !entitledTextMatches.get(seat)?.has(match) || observedMatches.get(match)?.status !== 'ongoing' ||
+              !textKeyPage || !await pressGameTextKey(page, textKeyBinding, input.key, {...textKeyPage, match})) fail();
+          await record({kind: 'gesture', seat, sequence, input, text_key_profile: TEXT_KEY_PROFILE});
+        } else {
+          await record({kind: 'gesture', seat, sequence, input});
+          await perform(session, input);
+        }
         process.stdout.write('{"ok":true}\n');
       }
     } catch (error) {

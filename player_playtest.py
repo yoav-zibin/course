@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 import os
 import selectors
@@ -16,6 +17,8 @@ MODES = ("computer", "pass_and_play", "multiplayer")
 KEYS = ("Enter", "Escape", "Tab", "Shift+Tab", "Space",
         "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
         "PageUp", "PageDown", "Home", "End")
+TEXT_KEY_PROFILE = "game-text-keys-v1"
+TEXT_KEYS = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ("Backspace",)
 MAX_REPLY_BYTES = 2_000_000
 MAX_IMAGE_BYTES = 1_200_000
 MAX_VISIBLE_TEXT = 12_000
@@ -55,6 +58,19 @@ ACTION_SCHEMAS = {
                     record(seat=integer(1, 10))),
 }
 ACTION_VALIDATORS = {name: Draft202012Validator(schema) for name, (_, schema) in ACTION_SCHEMAS.items()}
+TEXT_KEY_ACTION = (
+    "Press a navigation or activation key. In a focused editable live game field, "
+    "you may also press one letter A–Z or Backspace.",
+    record(key={"type": "string", "enum": [*KEYS, *TEXT_KEYS]}),
+)
+TEXT_KEY_VALIDATOR = Draft202012Validator(TEXT_KEY_ACTION[1])
+
+
+def text_key_profile_evidence():
+    definition = json.dumps((TEXT_KEY_PROFILE, TEXT_KEY_ACTION), ensure_ascii=False,
+                            sort_keys=True, separators=(",", ":"))
+    return {"text_key_profile": TEXT_KEY_PROFILE, "text_key_schema_sha256": sha256(definition.encode()).hexdigest()}
+
 
 OBSERVATIONS = {"type": "array", "items": integer(1, MAX_ACTIONS), "maxItems": 12}
 SCORE = record(grade={"anyOf": [integer(1, 5), {"type": "null"}]}, evidence=string(600),
@@ -150,9 +166,12 @@ class BrowserObservation:
 
 
 class PlayerControls:
-    def __init__(self, browser, mode, *, allow_seat_switch=False, wait_for_turn=False):
+    def __init__(self, browser, mode, *, allow_seat_switch=False, wait_for_turn=False, text_key_profile=None):
         if wait_for_turn and (mode != "multiplayer" or allow_seat_switch):
             raise ValueError("Wait for turn requires a fixed online seat.")
+        if text_key_profile not in (None, TEXT_KEY_PROFILE) or (text_key_profile and allow_seat_switch):
+            raise ValueError("Game text keys require the exact opt-in profile and a fixed reviewer view.")
+        self.text_key_profile = text_key_profile
         self.browser = browser
         self.mode = mode
         self.actions = self.observations = 0
@@ -162,11 +181,15 @@ class PlayerControls:
                            and (name != "wait_for_turn" or wait_for_turn))
 
     def tools(self):
-        return [{"type": "function", "name": name, "description": ACTION_SCHEMAS[name][0],
-                 "inputSchema": ACTION_SCHEMAS[name][1]} for name in self.names]
+        actions = ACTION_SCHEMAS if not self.text_key_profile else {**ACTION_SCHEMAS, "key": TEXT_KEY_ACTION}
+        return [{"type": "function", "name": name, "description": actions[name][0],
+                 "inputSchema": actions[name][1]} for name in self.names]
 
     def call(self, name, args):
-        if name not in self.names or not ACTION_VALIDATORS[name].is_valid(args):
+        if name not in self.names:
+            return {"error": "Choose one of the listed Portal actions and its supported arguments."}
+        validator = TEXT_KEY_VALIDATOR if self.text_key_profile and name == "key" else ACTION_VALIDATORS[name]
+        if not validator.is_valid(args):
             return {"error": "Choose one of the listed Portal actions and its supported arguments."}
         if self.actions >= MAX_ACTIONS:
             return {"error": "The action limit was reached. Record any gaps in the review."}
@@ -200,13 +223,14 @@ class PlayerReview:
 
 
 def review_lane(codex_user, browser, *, mode, players, instructions, allow_seat_switch=False,
-                wait_for_turn=False):
+                wait_for_turn=False, text_key_profile=None):
     """Assess one lane. The host independently verifies completed real play."""
     if mode not in MODES or type(players) is not int or not 1 <= players <= 10:
         raise ValueError("Choose a supported playtest mode and roster.")
     if not isinstance(instructions, str) or not instructions.strip():
         raise ValueError("The operator must configure the blind player instructions.")
-    controls = PlayerControls(browser, mode, allow_seat_switch=allow_seat_switch, wait_for_turn=wait_for_turn)
+    controls = PlayerControls(browser, mode, allow_seat_switch=allow_seat_switch, wait_for_turn=wait_for_turn,
+                              text_key_profile=text_key_profile)
     text = run_codex(
         codex_user, instructions, json.dumps({"mode": mode, "players": players}),
         schema=REPORT, tools=controls.tools(), call_tool=controls.call,

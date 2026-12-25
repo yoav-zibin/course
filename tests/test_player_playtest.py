@@ -101,3 +101,29 @@ def test_seat_switch_requires_explicit_multiplayer_assignment():
     assert controls.call("switch_seat", {"seat": 2}) == {"ok": True}
     assert commands[-1] == {"action": "switch_seat", "seat": 2}
     assert "error" in controls.call("tap", {"x": 1, "y": 1})
+
+
+def test_opt_in_text_keys_use_the_same_key_tool_and_fixed_view():
+    commands = []
+
+    def browser(command):
+        commands.append(command)
+        return observation()
+
+    ordinary = player_playtest.PlayerControls(browser, "computer")
+    ordinary.call("observe", {})
+    assert "error" in ordinary.call("key", {"key": "A"})
+    assert "error" in ordinary.call("key", {"key": "Backspace"})
+    profiled = player_playtest.PlayerControls(browser, "computer",
+                                              text_key_profile=player_playtest.TEXT_KEY_PROFILE)
+    assert {tool["name"] for tool in ordinary.tools()} == {tool["name"] for tool in profiled.tools()}
+    profiled.call("observe", {})
+    for key in ("Abort", "AA", "a", "F12", "Control+V"):
+        assert "error" in profiled.call("key", {"key": key})
+    for key in ("A", "Z", "Backspace", "Enter"):
+        assert profiled.call("key", {"key": key}) == {"ok": True}
+    assert commands[-4:] == [{"action": "key", "key": key} for key in ("A", "Z", "Backspace", "Enter")]
+    assert player_playtest.text_key_profile_evidence()["text_key_schema_sha256"]
+    with pytest.raises(ValueError, match="fixed reviewer view"):
+        player_playtest.PlayerControls(browser, "multiplayer", allow_seat_switch=True,
+                                        text_key_profile=player_playtest.TEXT_KEY_PROFILE)
