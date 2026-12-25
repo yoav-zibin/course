@@ -433,6 +433,28 @@ def alert(platform, row, title, body):
     platform._store._local.uow["after"].append(send)
 
 
+def round_reminders(platform, row, ref, round_data, player_ids, now, *, first=False):
+    """Send a round's reminders in bounded transactions before its start."""
+    start = round_data["start"]
+    reminder_at = start - NOTICE
+    if now < reminder_at:
+        queue(platform, row["id"], reminder_at)
+        return
+    noticed = round_data.setdefault("noticed", [])
+    sent = set(noticed)
+    pending = [uid for uid in player_ids if uid not in sent]
+    key = "notify.tournament_reminder" if first else "notify.tournament_round_reminder"
+    tag = "reminder" if first else f"reminder-{len(row['rounds'])}"
+    for uid in pending[:12]:
+        user = platform._opponent_account(uid)
+        if user and user.deletion_requested_at is None:
+            notify_entrant(platform, row, user, key, tag)
+        noticed.append(uid)
+    if pending:
+        platform._store.raw_put(ref, row)
+    queue(platform, row["id"], now if len(pending) > 12 else start)
+
+
 def advance(platform, tournament_id):
     """Process at most one match creation per transaction and persist the next wake."""
     store = platform._store
@@ -444,30 +466,20 @@ def advance(platform, tournament_id):
     if not row or row["status"] not in ("scheduled", "playing"):
         return
     now = platform.now()
-    if row["status"] == "scheduled" and "tier" in row:
-        reminder_at = row["start"] - NOTICE
-        if now < reminder_at:
-            queue(platform, tournament_id, reminder_at)
-            return
-        if now < row["start"]:
-            noticed = set(row["noticed"])
-            entries = [entry for entry in row["entrants"] if entry["id"] not in noticed]
-            for entry in entries[:12]:
-                user = platform._opponent_account(entry["id"])
-                if user and user.deletion_requested_at is None:
-                    notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
-                row["noticed"].append(entry["id"])
-            if entries:
-                store.raw_put(ref, row)
-            queue(platform, tournament_id, now if len(entries) > 12 else row["start"])
-            return
+    if row["status"] == "scheduled" and "tier" in row and now < row["start"]:
+        round_reminders(platform, row, ref, row, [entry["id"] for entry in row["entrants"]], now, first=True)
+        return
     days = row["rounds"]
     if not days:
         days.append({"start": row["start"], "pairs": pairs_for_round(row)})
         row["status"] = "playing"
     day = days[-1]
     if now < day["start"]:
-        queue(platform, tournament_id, day["start"])
+        if "tier" in row and len(days) > 1:
+            players = [uid for pair in day["pairs"] if not pair.get("done") for uid in pair["players"]]
+            round_reminders(platform, row, ref, day, players, now)
+        else:
+            queue(platform, tournament_id, day["start"])
         return
     # Create the day's first games before checking their results.
     pair = next((p for p in day["pairs"] if not p["matches"] and not p.get("done")), None)
@@ -556,7 +568,7 @@ def advance(platform, tournament_id):
         if start <= now:
             start = first_start(now + dt.timedelta(microseconds=1))
         days.append({"start": start, "pairs": pairs_for_round(row)})
-        queue(platform, tournament_id, start)
+        queue(platform, tournament_id, max(now, start - NOTICE) if "tier" in row else start)
     store.raw_put(ref, row)
 
 

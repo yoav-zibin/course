@@ -170,6 +170,7 @@
   "error.push_not_yours": "you can only delete your own push subscriptions",
   "end_reason.finished": "Finished",
   "notify.tournament_title": "Tournament",
+  "notify.tournament_round_reminder": "Your next {game} tournament round starts within an hour. Sign in before the round opens.",
   "notify.tournament_reminder": "Your {game} tournament starts within an hour. Open the bracket to see the start time.",
   "notify.tournament_winner_tokens": "You won the {game} tournament and received {amount} tokens.",
   "notify.tournament_runner_tokens": "You placed second in the {game} tournament and received {amount} tokens.",
