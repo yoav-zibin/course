@@ -1,12 +1,12 @@
 import {expect,test} from '@playwright/test';
 import {stubAccountCatalog,waitForAccountCatalog} from './account-catalog';
-import {createUser,loginAs,selectDrawerItem,uniqueName} from './helpers';
+import {createUser,loginAs,selectDrawerItem,showFully,uniqueName} from './helpers';
 import {fakeWebPush} from './web-push-fixture';
 
 // Headless Shell has no platform notification service, so its getter always reports denied.
 test.use({channel:'chromium'});
 
-test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL})=>{
+test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL},info)=>{
   if (!baseURL || !['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw new Error('Notification acceptance uses only a disposable loopback server.');
   await page.setViewportSize({width:820,height:1024});
   await stubAccountCatalog(page.context());
@@ -23,12 +23,14 @@ test('Account offers device enrollment after a browser notification block is cle
   const blocked=page.getByText('Notifications are blocked. Allow them in your browser or device settings.',{exact:true});
   const enable=page.getByRole('button',{name:'Enable on this device',exact:true});
   await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
-  await expect(blocked).toBeVisible();
+  await showFully(blocked);
   await expect(enable).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('browser-notifications-blocked.png')});
 
   await session.send('Browser.resetPermissions',{browserContextId});
   await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('default');
   await expect(blocked).toHaveCount(0);
-  await expect(enable).toBeVisible();
+  await showFully(enable);
   await expect(enable).toBeEnabled();
+  await page.screenshot({path:info.outputPath('browser-notifications-enrollment-available.png')});
 });
