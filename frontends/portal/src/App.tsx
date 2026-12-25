@@ -414,7 +414,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
     }
     const encoded=encodeURIComponent(id);
     const path=kind==='community'?communityMatchPath(id,target.playerCount)
-      :kind==='tournament'?tournamentPath(id,target.edition)
+      :kind==='tournament'?tournamentPath(id,target.edition,target.tier)
       :kind==='game'?'/game/'+encoded
       :kind==='invite'?matchInvitePath(id)||'/invite/'+encoded
       :kind==='user'?'/user/'+encoded
@@ -773,7 +773,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
     onAccount={()=>{setPublicPage(null);setAccount(true);}}/>:null;
   const accountVisible=loginRequired?p.ready:!!account||!!p.pendingLink;
   const AccountDialog=(accountVisible||account!==null)?(require('./ui/AccountDialog') as typeof import('./ui/AccountDialog')).AccountDialog:null;
-  const context:AppContext={p,openTournament:code=>void receiveLink(new URL(tournamentPath(code),routeBase).href),
+  const context:AppContext={p,openTournament:(code,tier)=>void receiveLink(new URL(tournamentPath(code,undefined,tier),routeBase).href),
     openAgent:p.personalAgent&&p.account&&!p.selectedMatch?.tournament_id?room=>setAgent({scope:chatScope,discovery:false,room}):undefined,openPlayerUrl,notificationDelivery,notify:setNotice,notifyStatus,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch,scrollContentTo:y=>content.current?.scrollTo({x:0,y:Math.max(0,y),animated:false})};
   const loginDialogs=<>
       {AccountDialog&&<AccountDialog visible={accountVisible} required={loginRequired}
@@ -901,7 +901,7 @@ function PortalApp({toolbar,loginRequired,localOnly,openMatchChat,matchChatOpen,
     {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!destinations || !p.ready || loadingInvite || loadingMatchLink ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{loadingInvite?copyText('Loading match invitation…'):copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage focused={Platform.OS==='web'&&matchFocused} openChat={openMatchChat} chat={matchChat} chatFullscreen={Boolean(matchChat)&&matchChatFullscreen} closeChat={closeMatchChat} invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} detailsOpen={matchDetailsOpen} onCloseDetails={onCloseMatchDetails} menuHeader={drawerItems} menuExtras={extras} menuFooter={trustedItems} history={history} onMenuDismissed={menuDismissed}/>
-      : tournament ? <TournamentPage key={tournamentPath(tournament.id,tournament.edition)} target={tournament}
+      : tournament ? <TournamentPage key={tournamentPath(tournament.id,tournament.edition,tournament.tier)} target={tournament}
           watch={code=>void run(()=>openInvite(code))}/>
       : screen==='games' ? p.selectedGameId ? <destinations.GameDetail viewportHeight={Math.max(0,detailViewportHeight-2*detailPadding)} /> : <destinations.Catalog viewport={catalogViewport} onAgent={p.personalAgent&&p.account?()=>setAgent({scope:chatScope,discovery:true}):undefined} />
       : Calls ? <Calls key={chatScope} readable={destinationVisible} onCall={enterCall} onMessage={openConversation}/>

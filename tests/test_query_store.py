@@ -2201,7 +2201,6 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     monkeypatch.setattr(platform, "_tournament_review_key", "test", raising=False)
     monkeypatch.setenv("BUILDPLAY_TOURNAMENT_PRIZE_KEY", Fernet.generate_key().decode())
     monkeypatch.setattr(tournament, "CAPACITY", 2)
-    monkeypatch.setattr(tournament, "DAYS", 1)
     monkeypatch.setattr(game_builder_responses, "run_responses", lambda *a, **kw: '{"findings":[]}')
     guest = api.new_user("guest")
 
@@ -2245,7 +2244,8 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     ref = store.ref("tournaments", edition)
     row = store.raw_get(ref)
     assert "operator" not in row
-    assert row["status"] == "scheduled" and row["start"].hour == 17
+    assert row["status"] == "scheduled"
+    assert row["start"] == dt.datetime(2026, 7, 5, 17, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
     assert not store.raw_get(ref)["rounds"]
 
@@ -2341,3 +2341,105 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     assert gift.get_secret_value() not in api.request("GET", f"/tournaments/{code}").text
     assert tournament.approve(platform, edition) == {"awarded": True}
     assert len(api.client.get(chat, headers=headers).json()["items"]) == 1
+
+
+def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatch):
+    import datetime as dt
+    from typing import cast
+
+    from fastapi import FastAPI
+
+    from game_platform import app_content, game_builder_responses, tournament
+    from game_platform.models import LinkedAccount
+
+    api = api_for(store)
+    platform: ScalablePlatform = cast(FastAPI, api.client.app).state.platform
+    now = dt.datetime(2026, 12, 25, 15, 59, tzinfo=dt.UTC)
+    monkeypatch.setattr(platform, "_clock", lambda: now)
+    monkeypatch.setattr(platform, "_wake_after", lambda _: None)
+    monkeypatch.setattr(platform, "_tournament_review_key", "test", raising=False)
+    monkeypatch.setattr(game_builder_responses, "run_responses", lambda *a, **kw: '{"findings":[]}')
+    monkeypatch.setattr(app_content, "tournaments", app_content.TournamentSettings(entry_tokens=250))
+    monkeypatch.delenv("BUILDPLAY_TOURNAMENT_PRIZE_KEY", raising=False)
+    guest = api.new_user("guest")
+    game = platform.get_game(api.new_game(owner=guest, allowed_player_counts=(2,)))
+    code = game.game_code
+    assert code
+    path = f"/tournaments/{code}"
+    preview = api.ok("GET", path, params={"tier": "regular"})
+    assert preview["can_enter"] and preview["minimum"] == 4 and preview["entry_tokens"] == 250
+
+    entrants = []
+    for index in range(6):
+        user = platform.create_user(display_name=f"Player {index}", linked_accounts=(
+            LinkedAccount(kind="email", identifier=f"player-{index}@example.test", linked_at=now),
+        ))
+        store.put_user(replace(user, token_balance=1000))
+        api.passwords_by_user_id[user.id] = user.password
+        entrants.append(user.id)
+
+    body = {"tier": "regular", "entry_tokens": 250, "accept_rules": True}
+    for uid in entrants[:4]:
+        api.ok("POST", path + "/enter", as_user=uid, json=body)
+    current = api.ok("GET", path, params={"tier": "regular"})
+    edition = current["id"]
+    assert current["can_enter"] and current["start"] == "2026-12-25T17:00:00Z"
+    assert current["winner_tokens"] == 1000 and current["runner_up_tokens"] == 100
+    ref = store.ref("tournaments", edition)
+    now = dt.datetime(2026, 12, 25, 16, 0, tzinfo=dt.UTC)
+    platform.run_due_jobs()
+    assert set(store.raw_get(ref)["noticed"]) == set(entrants[:4])
+    assert not store.raw_get(ref)["rounds"]
+    monkeypatch.setattr(app_content, "tournaments", app_content.TournamentSettings(entry_tokens=400))
+    now += dt.timedelta(minutes=15)
+    api.ok("POST", path + "/enter", as_user=entrants[4], json={**body, "tournament_id": edition})
+    last_entrant = store.get_user(entrants[4])
+    assert last_entrant and last_entrant.token_balance == 750
+    assert f"edition={edition}" in (last_entrant.notifications[0].url or "")
+    current = api.ok("GET", path, params={"edition": edition})
+    assert current["winner_tokens"] == 1250 and current["runner_up_tokens"] == 125
+
+    now = store.raw_get(ref)["start"]
+    late = api.request("POST", path + "/enter", as_user=entrants[5], json=body)
+    assert late.status_code == 409
+    for round_index in range(3):
+        for _ in range(4):
+            platform.run_due_jobs()
+        round_row = store.raw_get(ref)["rounds"][round_index]
+        if round_index == 0:
+            assert sum(len(pair["players"]) == 1 for pair in round_row["pairs"]) == 3
+        matches = []
+        for pair in round_row["pairs"]:
+            if len(pair["players"]) == 1:
+                continue
+            record = pair["matches"][0]
+            for uid in pair["players"]:
+                api.ok("POST", path + "/ready", as_user=uid,
+                       json={"tournament_id": edition, "match_code": record["code"]})
+            matches.append(record["id"])
+        for _ in matches:
+            platform.run_due_jobs()
+        for identity in matches:
+            match = store.get_match(identity)
+            assert match and match.status == "ongoing"
+            caller = match.seats[0].user_id
+            assert caller
+            platform.make_move(caller_id=caller, match_id=identity,
+                               move={"turn_indices": [1]}, expected_move_count=0)
+        now += dt.timedelta(seconds=60)
+        for identity in matches:
+            platform.get_match(identity)
+        platform.run_due_jobs()
+        row = store.raw_get(ref)
+        if round_index < 2:
+            now = row["rounds"][-1]["start"]
+
+    platform.run_due_jobs()
+    awarded = store.raw_get(ref)
+    assert awarded["status"] == "awarded"
+    winner, runner_up = (store.get_user(awarded[key]) for key in ("winner", "runner_up"))
+    assert winner and winner.token_balance == 2000
+    assert runner_up and runner_up.token_balance == 875
+    assert tournament.approve(platform, edition) == {"awarded": True}
+    upcoming = api.ok("GET", path, params={"tier": "regular"})
+    assert upcoming["can_enter"] and "id" not in upcoming and upcoming["entry_tokens"] == 400

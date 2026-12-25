@@ -10,22 +10,27 @@ import re
 import secrets
 import uuid
 from dataclasses import replace
+from typing import Literal
 
 from cryptography.fernet import Fernet, InvalidToken
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator
 
-from game_platform import observability
+from game_platform import app_content, i18n, observability
 from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
 from game_platform.match_timing import MatchTiming
 from game_platform.models import Match, PHONE_IDENTIFIER, Seat, UserNotification
+from game_platform.push import PushMessage
 from game_platform.query_store import retry_transaction
 
 LOG = logging.getLogger(__name__)
 CAPACITY = 64
+REGULAR_MINIMUM = 4
+MAX_ENTRANTS = 256
 ENTRY = 300
 TURN_SECONDS = 60
-DAYS = 6
+NOTICE = dt.timedelta(hours=1)
+Tier = Literal["regular", "gift_card"]
 EST = dt.timezone(dt.timedelta(hours=-5), "EST")
 PRIZE_SENDER = "buildplay-tournament"
 
@@ -40,7 +45,9 @@ class OpenTournament(BaseModel):
 
 
 class EntryRequest(BaseModel):
-    tournament_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    tournament_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
+    tier: Tier = "gift_card"
+    entry_tokens: int | None = Field(default=None, ge=0, le=1_000_000, strict=True)
     accept_rules: StrictBool
 
 
@@ -51,7 +58,7 @@ class ReadyRequest(BaseModel):
 
 class GiftCards(BaseModel):
     cards: list[SecretStr] = Field(min_length=1, max_length=100)
-    amount_usd: int = Field(default=20, ge=20, le=20, strict=True)
+    amount_usd: int = Field(default=20, ge=1, le=2000, strict=True)
 
     @field_validator("cards")
     @classmethod
@@ -63,7 +70,7 @@ class GiftCards(BaseModel):
 
 
 class ResolvePair(BaseModel):
-    pair: int = Field(ge=0, le=31)
+    pair: int = Field(ge=0, lt=MAX_ENTRANTS // 2)
     winner_index: int = Field(ge=0, le=1)
     reason: str = Field(min_length=5, max_length=500)
 
@@ -90,7 +97,7 @@ def day_start(date: dt.date) -> dt.datetime:
 def first_start(now: dt.datetime) -> dt.datetime:
     today = now.astimezone(EST).date()
     start = day_start(today)
-    return start if now < start else day_start(today + dt.timedelta(days=1))
+    return start if now <= start else day_start(today + dt.timedelta(days=1))
 
 
 def next_start(start: dt.datetime) -> dt.datetime:
@@ -107,56 +114,82 @@ def match_winner(match: Match) -> str | None:
     return None
 
 
+def pointer_ref(store, code, tier):
+    return store.ref("tournament_games", code if tier == "gift_card" else code + ":regular")
+
+
+def inventory_ref(store, usd):
+    key = "inventory" if usd == 20 else f"inventory-{usd}"
+    return store.ref("tournament_prizes", key)
+
+
+def eligible(game):
+    return (game.published and game.is_declarative and game.server_code and
+            2 in game.rules.allowed_player_counts and game.rules.supports_match_kind("multiplayer"))
+
+
+def new_edition(game, code, tier, settings, timing):
+    return {
+        "id": uuid.uuid4().hex, "game_id": game.id, "game_version": game.version,
+        "code": code, "name": game.name, "status": "registration", "tier": tier,
+        "entrants": [], "rounds": [], "entry_tokens": settings.entry_tokens,
+        "minimum": REGULAR_MINIMUM if tier == "regular" else CAPACITY,
+        "timing": timing.model_dump(),
+    }
+
+
 def open_tournament(platform, game, code, body):
     store = platform._store
     prize_cipher()
+    settings = app_content.tournaments
 
     def operation():
-        pointer = store.ref("tournament_games", code)
+        pointer = pointer_ref(store, code, "gift_card")
         old = store.raw_get(pointer) or {}
         if current := old.get("id"):
             previous = store.raw_get(store.ref("tournaments", current))
             if previous and previous["status"] not in ("awarded", "cancelled"):
                 raise HTTPException(409, "This game already has a tournament")
-        if not game.published or not game.is_declarative or not game.server_code or (
-            2 not in game.rules.allowed_player_counts or not game.rules.supports_match_kind("multiplayer")
-        ):
+        if not eligible(game):
             raise HTTPException(422, "Tournament games must support two human players")
-        pool_ref = store.ref("tournament_prizes", "inventory")
+        usd = settings.gift_card_usd
+        pool_ref = inventory_ref(store, usd)
         pool = store.raw_get(pool_ref) or {"available": []}
         if not pool["available"]:
-            raise HTTPException(409, "Upload a prize before opening registration")
-        card = pool["available"][0]
+            raise HTTPException(409, "Upload a gift card of the configured amount before opening registration")
+        timing = body.timing or MatchTiming.model_validate(old.get("timing", settings.timing))
+        row = new_edition(game, code, "gift_card", settings, timing)
+        row.update(rules=body.rules, card=pool["available"][0], gift_card_usd=usd)
         store.raw_put(pool_ref, {"available": pool["available"][1:]})
-        timing = body.timing or MatchTiming.model_validate(old.get("timing", {}))
-        tournament_id = uuid.uuid4().hex
-        store.raw_put(store.ref("tournaments", tournament_id), {
-            "id": tournament_id, "game_id": game.id, "game_version": game.version,
-            "code": code, "name": game.name, "status": "registration",
-            "entrants": [], "rounds": [], "rules": body.rules, "card": card,
-            "timing": timing.model_dump(),
-        })
-        store.raw_put(pointer, {"id": tournament_id, "timing": timing.model_dump()})
-        return {"id": tournament_id}
+        store.raw_put(store.ref("tournaments", row["id"]), row)
+        # The override belongs to the game and applies to both tiers.
+        store.raw_put(pointer, {"id": row["id"], **(
+            {"timing": body.timing.model_dump()} if body.timing else
+            {"timing": old["timing"]} if "timing" in old else {}
+        )})
+        return {"id": row["id"]}
 
     return retry_transaction(store, operation)
 
 
-def load_cards(store, cards):
+def load_cards(store, cards, amount_usd=20):
     cipher = prize_cipher()
 
     def operation():
-        pool_ref = store.ref("tournament_prizes", "inventory")
+        pool_ref = inventory_ref(store, amount_usd)
         pool = store.raw_get(pool_ref) or {"available": []}
         available = list(pool["available"])
         added = 0
         for card in cards:
             identity = hashlib.sha256(canonical(card).encode()).hexdigest()
             ref = store.ref("tournament_gift_cards", identity)
-            if store.raw_get(ref) is not None:
+            previous = store.raw_get(ref)
+            if previous is not None:
+                if previous.get("amount_usd", 20) != amount_usd:
+                    raise HTTPException(409, "This gift card is already recorded with a different amount")
                 continue
             encrypted = cipher.encrypt(card.get_secret_value().strip().upper().encode()).decode()
-            store.raw_put(ref, {"encrypted": encrypted})
+            store.raw_put(ref, {"encrypted": encrypted, "amount_usd": amount_usd})
             available.append(identity)
             added += 1
         store.raw_put(pool_ref, {"available": available})
@@ -165,37 +198,92 @@ def load_cards(store, cards):
     return retry_transaction(store, operation)
 
 
-def registration(platform, code, caller, body):
+def registration(platform, code, caller, body, game=None):
     store = platform._store
+    settings = app_content.tournaments
 
     def operation():
-        current = store.raw_get(store.ref("tournament_games", code)) or {}
-        if current.get("id") != body.tournament_id:
+        pointer = pointer_ref(store, code, body.tier)
+        current = store.raw_get(pointer) or {}
+        if body.tournament_id is not None and current.get("id") != body.tournament_id:
             raise HTTPException(409, "Reload the tournament before entering")
-        ref = store.ref("tournaments", current["id"])
-        row = store.raw_get(ref)
+        row = store.raw_get(store.ref("tournaments", current["id"])) if current.get("id") else None
         user = platform._require_user(caller)
         if not signed_in(user):
             raise HTTPException(403, "Sign in with a linked account to enter")
+        if not body.accept_rules:
+            raise HTTPException(422, "Accept the tournament rules to enter")
+        create = body.tier == "regular" and body.tournament_id is None and (
+            row is None or row["status"] in ("awarded", "cancelled"))
+        if create:
+            if game is None or not eligible(game):
+                raise HTTPException(404, "Tournament not available for this game")
+            overrides = store.raw_get(pointer_ref(store, code, "gift_card")) or {}
+            timing = MatchTiming.model_validate(overrides.get("timing", settings.timing))
+            row = new_edition(game, code, "regular", settings, timing)
+        if row is None or row.get("tier", "gift_card") != body.tier or (
+                body.tier == "gift_card" and body.tournament_id is None):
+            raise HTTPException(409, "Reload the tournament before entering")
         identities = {user.id, *user.replaced_user_ids}
         if any(entry["id"] in identities for entry in row["entrants"]):
             return {"entered": True}
-        if row["status"] != "registration":
+        now = platform.now()
+        if not registration_open(row, now):
             raise HTTPException(409, "Registration is closed")
-        if not body.accept_rules:
-            raise HTTPException(422, "Accept the tournament rules to enter")
-        platform._check_can_stake(user.id, ENTRY)
-        platform._record_token_movement(user, -ENTRY, reason="tournament_entry", source=row["id"])
-        store.put_user(replace(user, token_balance=user.token_balance - ENTRY))
-        row["entrants"] = [*row["entrants"], {"id": user.id, "name": user.display_name}]
-        if len(row["entrants"]) == CAPACITY:
-            secrets.SystemRandom().shuffle(row["entrants"])
-            row.update(status="scheduled", start=first_start(platform.now()))
-            queue(platform, row["id"], row["start"])
-        store.raw_put(ref, row)
+        fee = row.get("entry_tokens", ENTRY)
+        if body.entry_tokens is not None and body.entry_tokens != fee:
+            raise HTTPException(409, "The entry fee changed. Reload the tournament before entering.")
+        platform._check_can_stake(user.id, fee)
+        platform._record_token_movement(user, -fee, reason="tournament_entry", source=row["id"])
+        user = replace(user, token_balance=user.token_balance - fee)
+        store.put_user(user)
+        row["entrants"].append({"id": user.id, "name": user.display_name})
+        if row["status"] == "registration" and len(row["entrants"]) >= row.get("minimum", CAPACITY):
+            if "tier" in row:
+                row.update(status="scheduled", start=first_start(now + NOTICE), noticed=[])
+                queue(platform, row["id"], row["start"] - NOTICE)
+            else:
+                secrets.SystemRandom().shuffle(row["entrants"])
+                row.update(status="scheduled", start=first_start(now))
+                queue(platform, row["id"], row["start"])
+        elif row["status"] == "scheduled" and now >= row["start"] - NOTICE:
+            notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
+            row["noticed"].append(user.id)
+        store.raw_put(store.ref("tournaments", row["id"]), row)
+        if create:
+            store.raw_put(pointer, {"id": row["id"]})
         return {"entered": True}
 
     return retry_transaction(store, operation)
+
+
+def registration_open(row, now):
+    if row["status"] == "registration":
+        return len(row["entrants"]) < MAX_ENTRANTS
+    return ("tier" in row and row["status"] == "scheduled" and now < row["start"]
+            and len(row["entrants"]) < MAX_ENTRANTS)
+
+
+def tournament_path(row):
+    path = f"/tournament/{row['code']}?edition={row['id']}"
+    return path + "&tier=regular" if row.get("tier") == "regular" else path
+
+
+def notify_entrant(platform, row, user, key, tag, **params):
+    locale = i18n.normalize_locale(user.locale) or i18n.DEFAULT_LOCALE
+    title = i18n.translate("notify.tournament_title", locale)
+    url = tournament_path(row)
+    notice = UserNotification(id=platform._new_notification_id(), event="tournament",
+                              title=title, body=i18n.translate(key, locale, game=row["name"], **params),
+                              url=url, created_at=platform.now())
+    store = platform._store
+    store.put_user(replace(user, notifications=(notice, *user.notifications)[:100]))
+    if user.notifications_enabled:
+        messages = [PushMessage(subscription=item, title=notice.title, body=notice.body,
+                                url=url, tag=f"tournament-{row['id']}-{tag}", notification_id=notice.id)
+                    for item in store.list_push_subscriptions(user_id=user.id)]
+        if messages:
+            store._local.uow["after"].append(lambda: platform._push_notifier.enqueue(messages))
 
 
 def queue(platform, tournament_id, due, *, review=False):
@@ -217,7 +305,15 @@ def pairs_for_round(row):
     rounds = row["rounds"]
     if not rounds:
         entrants = [entry["id"] for entry in row["entrants"]]
-        return [pairing(a, b) for a, b in zip(entrants[::2], entrants[1::2])]
+        if "tier" not in row:
+            return [pairing(a, b) for a, b in zip(entrants[::2], entrants[1::2])]
+        secrets.SystemRandom().shuffle(entrants)
+        bracket_size = 1 << (len(entrants) - 1).bit_length()
+        bye_count = bracket_size - len(entrants)
+        byes = [{"players": [player], "matches": [], "winner": player, "done": True}
+                for player in entrants[:bye_count]]
+        playing = entrants[bye_count:]
+        return byes + [pairing(a, b) for a, b in zip(playing[::2], playing[1::2])]
     winners = [pair["winner"] for pair in rounds[-1]["pairs"]]
     return [pairing(a, b) for a, b in zip(winners[::2], winners[1::2])]
 
@@ -265,7 +361,7 @@ def start_match(platform, row, pair, index):
     platform._notify_match_event(
         "notify.tournament_check_in", match=match, recipient_ids=match.human_user_ids,
         tag_suffix="tournament-check-in",
-        url=f"/tournament/{row['code']}?edition={row['id']}",
+        url=tournament_path(row),
     )
 
 
@@ -298,7 +394,7 @@ def ready(platform, code, caller, body):
                     (player,) = players
                     checked_in = record.get("ready", [])
                     if player in checked_in:
-                        return view(store, row, caller)
+                        return view(store, row, caller, platform.now())
                     now = platform.now()
                     if (row["status"] != "playing" or record.get("result") or
                             record.get("ready_by", now) <= now):
@@ -307,7 +403,7 @@ def ready(platform, code, caller, body):
                     if len(checked_in) == 2:
                         queue(platform, row["id"], now)
                     store.raw_put(ref, row)
-                    return view(store, row, caller)
+                    return view(store, row, caller, platform.now())
         raise HTTPException(404, "Tournament match not found")
 
     return retry_transaction(store, operation)
@@ -348,6 +444,23 @@ def advance(platform, tournament_id):
     if not row or row["status"] not in ("scheduled", "playing"):
         return
     now = platform.now()
+    if row["status"] == "scheduled" and "tier" in row:
+        reminder_at = row["start"] - NOTICE
+        if now < reminder_at:
+            queue(platform, tournament_id, reminder_at)
+            return
+        if now < row["start"]:
+            noticed = set(row["noticed"])
+            entries = [entry for entry in row["entrants"] if entry["id"] not in noticed]
+            for entry in entries[:12]:
+                user = platform._opponent_account(entry["id"])
+                if user and user.deletion_requested_at is None:
+                    notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
+                row["noticed"].append(entry["id"])
+            if entries:
+                store.raw_put(ref, row)
+            queue(platform, tournament_id, now if len(entries) > 12 else row["start"])
+            return
     days = row["rounds"]
     if not days:
         days.append({"start": row["start"], "pairs": pairs_for_round(row)})
@@ -433,13 +546,15 @@ def advance(platform, tournament_id):
         row["status"] = "paused"
         alert(platform, row, "Tournament pairing needs review",
               "A bracket pairing has no winner. Check the results before advancing it.")
-    elif len(days) == DAYS:
-        row.update(status="review", winner=day["pairs"][0]["winner"])
+    elif len(day["pairs"]) == 1:
+        final = day["pairs"][0]
+        row.update(status="review", winner=final["winner"],
+                   runner_up=next(uid for uid in final["players"] if uid != final["winner"]))
         queue(platform, tournament_id, now, review=True)
     else:
         start = next_start(day["start"])
         if start <= now:
-            start = first_start(now)
+            start = first_start(now + dt.timedelta(microseconds=1))
         days.append({"start": start, "pairs": pairs_for_round(row)})
         queue(platform, tournament_id, start)
     store.raw_put(ref, row)
@@ -474,29 +589,65 @@ def public_name(name):
     return "Player" if PHONE_IDENTIFIER.fullmatch(name) else name
 
 
-def find(store, game_code, edition=None):
+def find(store, game_code, edition=None, tier: Tier = "gift_card"):
     if len(game_code) > MAX_GAME_CODE_LENGTH or not re.fullmatch(GAME_CODE_PATTERN, game_code):
         return None
-    current = store.raw_get(store.ref("tournament_games", game_code)) or {}
-    identity = edition or current.get("id")
+    identity = edition
+    if identity is None:
+        current = store.raw_get(pointer_ref(store, game_code, tier)) or {}
+        identity = current.get("id")
     row = store.raw_get(store.ref("tournaments", identity)) if identity else None
-    return row if row and row["code"] == game_code else None
+    if row and row["code"] == game_code:
+        if edition is not None or tier != "regular" or row["status"] not in ("awarded", "cancelled"):
+            return row
+    return None
 
 
-def view(store, row, caller):
+def terms(row):
+    settings = app_content.tournaments
+    regular = row.get("tier") == "regular"
+    fee = row.get("entry_tokens", settings.entry_tokens if "tier" in row else ENTRY)
+    pot = fee * len(row.get("entrants", ()))
+    return {
+        "tier": "regular" if regular else "gift_card",
+        "tier_name": settings.regular_name if regular else settings.gift_card_name,
+        "capacity": MAX_ENTRANTS if "tier" in row else CAPACITY,
+        "minimum": row.get("minimum", REGULAR_MINIMUM if regular else CAPACITY),
+        "entry_tokens": fee,
+        "gift_card_usd": None if regular else row.get("gift_card_usd", 20),
+        "winner_tokens": pot if regular else None,
+        "runner_up_tokens": pot // 10 if regular else None,
+    }
+
+
+def preview(store, game, code, tier, caller):
+    settings = app_content.tournaments
+    overrides = store.raw_get(pointer_ref(store, code, "gift_card")) or {}
+    timing = MatchTiming.model_validate(overrides.get("timing", settings.timing))
+    user = store.get_user(caller) if caller else None
+    return {"name": game.name, "status": "registration" if tier == "regular" else "closed",
+            **terms({"tier": tier, "gift_card_usd": settings.gift_card_usd}),
+            "timing": timing.model_dump(), "entrant_count": 0, "can_enter": tier == "regular",
+            "registered_account": bool(user and signed_in(user))}
+
+
+def view(store, row, caller, now=None):
     names = {e["id"]: public_name(e["name"]) for e in row["entrants"]}
     user = store.get_user(caller) if caller else None
     known_ids = {user.id, *user.replaced_user_ids} if user else set()
     return {
-        "id": row["id"], "name": row["name"], "status": row["status"], "capacity": CAPACITY,
-        "entry_tokens": ENTRY, "rules": row["rules"], "entered": bool(known_ids.intersection(names)),
+        "id": row["id"], "name": row["name"], "status": row["status"], **terms(row),
+        "rules": row.get("rules"), "entered": bool(known_ids.intersection(names)),
+        "can_enter": registration_open(row, now) if now is not None else False,
         "entrant_count": len(names), "registered_account": bool(user and signed_in(user)),
         "start": row.get("start"), "champion": names.get(row.get("winner")),
+        "runner_up": names.get(row.get("runner_up")),
         "timing": row.get("timing"),
         "rounds": [
             {"start": day["start"],
              "pairs": [{"players": [names[uid] for uid in p["players"]],
                         "winner": names.get(p["winner"]), "yours": bool(known_ids.intersection(p["players"])),
+                        "bye": len(p["players"]) == 1,
                         "games": [{"code": m["code"], "result": m["result"],
                                    "winner": names.get(m.get("winner")),
                                 **({"ready_by": m["ready_by"],
@@ -608,8 +759,30 @@ def prize_room_id(tournament_id: str) -> str:
     return hashlib.sha256(("tournament-prize/" + tournament_id).encode()).hexdigest()
 
 
+def award_tokens(platform, row):
+    store = platform._store
+    recipients = [platform._opponent_account(row[place]) for place in ("winner", "runner_up")]
+    if (any(not user or user.deletion_requested_at is not None or not signed_in(user) for user in recipients)
+            or recipients[0].id == recipients[1].id):
+        row["status"] = "held"
+        message = "The tournament needs two distinct, available accounts for token awards."
+        row.setdefault("review_findings", []).append(message)
+        alert(platform, row, "Tournament prize held", message)
+        return
+    pot = row["entry_tokens"] * len(row["entrants"])
+    for user, place, amount in zip(recipients, ("winner", "runner_up"), (pot, pot // 10)):
+        if platform._award_tokens(user, amount, reason="tournament_prize", source=row["id"] + "/" + place):
+            user = replace(user, token_balance=user.token_balance + amount)
+        key = "notify.tournament_winner_tokens" if place == "winner" else "notify.tournament_runner_tokens"
+        notify_entrant(platform, row, user, key, place, amount=amount)
+    row["status"] = "awarded"
+
+
 def award(platform, row):
-    """Send a private chat event using one reserved prize and one atomic commit."""
+    """Settle the edition once the integrity review clears it."""
+    if row.get("tier") == "regular":
+        award_tokens(platform, row)
+        return
     from game_platform import messenger_feed, messenger_inbox
 
     store = platform._store
@@ -621,8 +794,10 @@ def award(platform, row):
         return
     card = store.raw_get(store.ref("tournament_gift_cards", row["card"]))
     try:
+        if card.get("amount_usd", 20) != row.get("gift_card_usd", 20):
+            raise ValueError("Reserved gift card denomination differs")
         prize_cipher().decrypt(card["encrypted"].encode())
-    except (HTTPException, InvalidToken, TypeError, KeyError):
+    except (HTTPException, InvalidToken, TypeError, KeyError, AttributeError, ValueError):
         row["status"] = "held"
         row.setdefault("review_findings", []).append("Reserved gift card is unavailable.")
         alert(platform, row, "Tournament prize held", "Check access to the reserved gift card.")
@@ -713,13 +888,15 @@ def refund_next(platform, ref, row):
         user = platform._opponent_account(entry["id"])
         if user is not None:
             source = row["id"] + "/" + entry["id"]
-            if platform._award_tokens(user, ENTRY, reason="tournament_refund", source=source):
-                store.put_user(replace(user, token_balance=user.token_balance + ENTRY))
+            fee = row.get("entry_tokens", ENTRY)
+            if platform._award_tokens(user, fee, reason="tournament_refund", source=source):
+                store.put_user(replace(user, token_balance=user.token_balance + fee))
         row["refunded"] = sorted(refunded | {entry["id"]})
         queue(platform, row["id"], platform.now())
     else:
-        pool_ref = store.ref("tournament_prizes", "inventory")
-        pool = store.raw_get(pool_ref) or {"available": []}
-        store.raw_put(pool_ref, {"available": [*pool["available"], row["card"]]})
+        if row.get("card"):
+            pool_ref = inventory_ref(store, row.get("gift_card_usd", 20))
+            pool = store.raw_get(pool_ref) or {"available": []}
+            store.raw_put(pool_ref, {"available": [*pool["available"], row["card"]]})
         row["status"] = "cancelled"
     store.raw_put(ref, row)

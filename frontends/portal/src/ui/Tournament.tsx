@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {View} from 'react-native';
 import {copyText} from '../platform/i18n';
 import {shareInvite} from '../platform/share';
-import {tournamentPath, type TournamentLink} from '../core/links';
+import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/links';
 import {Button, Card, Copy, Notice, Row, Title} from './components';
 import {useApp} from './context';
 
@@ -11,16 +11,27 @@ type Timing = {
   ready_seconds:number; turn_seconds:number|null; bank_seconds:number|null;
   increment_seconds:number; delay_seconds:number;
 };
-type Pair = {players:string[]; winner:string|null; yours:boolean; games:BracketGame[]};
+type Pair = {players:string[]; winner:string|null; yours:boolean; bye?:boolean; games:BracketGame[]};
 type Day = {start:string; pairs:Pair[]};
 type Tournament = {
-  id?:string; name:string; status:string; capacity:number; entry_tokens:number;
+  id?:string; name:string; status:string; capacity:number; minimum:number; entry_tokens:number;
+  tier?:TournamentTier; tier_name?:string|null; can_enter?:boolean; gift_card_usd?:number|null;
+  winner_tokens?:number|null; runner_up_tokens?:number|null; runner_up?:string|null;
   entrant_count?:number; rules?:string; registered_account?:boolean; entered?:boolean;
   start?:string; champion?:string|null; rounds?:Day[]; timing?:Timing|null;
 };
 
-function endpoint(code:string, edition?:string) {
-  return '/tournaments'+tournamentPath(code,edition).slice('/tournament'.length);
+function endpoint(code:string, edition?:string, tier?:TournamentTier) {
+  return '/tournaments'+tournamentPath(code,edition,tier).slice('/tournament'.length);
+}
+
+function tierName(tier?:TournamentTier, name?:string|null) {
+  return name || (tier==='regular'?copyText('Regular tournament'):copyText('Rewarded tournament'));
+}
+
+function prizeSummary(row:Tournament) {
+  if(row.tier==='regular')return copyText('The winner gets the entry pool. Second place gets an extra 10%.');
+  return copyText('The winner gets a ${v0} Amazon gift card.',{v0:row.gift_card_usd??20});
 }
 
 function startTime(value:string) {
@@ -36,22 +47,27 @@ function duration(seconds:number) {
     : copyText('{v0} sec',{v0:seconds});
 }
 
-export function TournamentMode({code}:{code:string}) {
+export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
   const {p,openTournament}=useApp();
-  const [availableCode,setAvailableCode]=useState<string>();
+  const [available,setAvailable]=useState<{code:string;row:Tournament}>();
   useEffect(()=>{
     if(!p.network)return;
     let active=true;
-    void p.actions.request('GET',endpoint(code),undefined,'inline').then((row:Tournament)=>{
-      if(active&&typeof row.status==='string')setAvailableCode(code);
+    const refresh=()=>void p.actions.request('GET',endpoint(code,undefined,tier),undefined,'inline').then((row:Tournament)=>{
+      if(active&&typeof row.status==='string'&&(tier==='gift_card'||row.tier===tier))setAvailable({code,row});
     }).catch(()=>{});
-    return ()=>{active=false;};
-  },[p.actions,p.network,code]);
-  if(availableCode!==code||!openTournament)return null;
-  return <Card testID="play-tournament" style={{gap:8}}>
-    <Title small>{copyText('Tournament')}</Title>
-    <Copy muted>{copyText('64 players · 300 tokens to enter · $20 Amazon gift card')}</Copy>
-    <Row><Button onPress={()=>openTournament(code)}>{copyText('Tournament')}</Button></Row>
+    refresh();
+    const timer=setInterval(refresh,30000);
+    return ()=>{active=false;clearInterval(timer);};
+  },[p.actions,p.network,code,tier]);
+  if(available?.code!==code||!openTournament)return null;
+  const row=available.row;
+  const title=tierName(tier,row.tier_name);
+  return <Card testID={tier==='regular'?'play-regular-tournament':'play-tournament'} style={{gap:8}}>
+    <Title small>{title}</Title>
+    <Copy muted>{copyText('{v0} minimum players · {v1} tokens to enter',{v0:row.minimum??64,v1:row.entry_tokens})}</Copy>
+    <Copy muted>{prizeSummary(row)}</Copy>
+    <Row><Button onPress={()=>openTournament(code,tier)}>{title}</Button></Row>
   </Card>;
 }
 
@@ -63,7 +79,8 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
   const [joining,setJoining]=useState(false);
   const [checkingIn,setCheckingIn]=useState(false);
   const [ownBracket,setOwnBracket]=useState(false);
-  const path=endpoint(target.id,target.edition);
+  const tier=row?.tier??target.tier??'gift_card';
+  const path=endpoint(target.id,target.edition,target.tier);
   useEffect(()=>{
     let active=true;
     const read=()=>void p.actions.request('GET',path,undefined,'inline').then((data:Tournament)=>{
@@ -76,10 +93,12 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     return ()=>{active=false;clearInterval(interval);};
   },[p.actions,path,p.account?.id,p.network]);
   const enter=async()=>{
-    if(!row?.id||joining)return;
+    if(!row||joining)return;
     setJoining(true);
     try{
-      await p.actions.request('POST',endpoint(target.id)+'/enter',{tournament_id:row.id,accept_rules:true},'inline');
+      await p.actions.request('POST',endpoint(target.id)+'/enter',{
+        tournament_id:row.id??null,tier,entry_tokens:row.entry_tokens,accept_rules:true,
+      },'inline');
       setRow(await p.actions.request('GET',path,undefined,'inline'));
       void p.actions.refreshProfile().catch(()=>{});
       setConfirm(false);
@@ -105,38 +124,47 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
   };
   const timing=row?.timing;
   const turnSeconds=timing?timing.turn_seconds:60;
-  const roundNames=['Round of 64','Round of 32','Round of 16','Quarterfinals','Semifinals','Final'];
+  const canEnter=row&&(row.can_enter??row.status==='registration')&&!row.entered;
   const labels:Record<string,string>={closed:'No tournament is open',registration:'Registration open',
-    scheduled:'Registration closed',playing:'Tournament in progress',paused:'Tournament paused for review',
+    scheduled:'Start scheduled',playing:'Tournament in progress',paused:'Tournament paused for review',
     review:'Integrity review in progress',held:'Prize awaiting review',awarded:'Tournament complete',
     cancelling:'Tournament cancelled. Refunds in progress.',cancelled:'Tournament cancelled'};
   const finished:Record<string,string>={win:'Finished',draw:'Draw',timed_out:'Time expired',
     player_left:'Resigned',missing:'Match unavailable',no_show:'Missed check-in'};
   return <View testID="tournament-page" style={{gap:12}}>
     <Card style={{gap:8}}>
-      <Title>{row?copyText('{v0} Tournament',{v0:row.name}):copyText('Tournament')}</Title>
-      <Copy>{copyText('64 places · 300 tokens · $20 Amazon.com Gift Card for the winner')}</Copy>
+      <Title>{tierName(tier,row?.tier_name)}</Title>
+      {row&&<>
+        <Copy>{row.name}</Copy>
+        <Copy>{copyText('{v0} minimum players · {v1} tokens to enter',{v0:row.minimum??64,v1:row.entry_tokens})}</Copy>
+        <Copy>{prizeSummary(row)}</Copy>
+        {row.tier==='regular'&&Boolean(row.entrant_count)&&
+          <Copy>{copyText('First place: {v0} tokens · Second place: {v1} tokens',{
+            v0:row.winner_tokens??0,v1:row.runner_up_tokens??0,
+          })}</Copy>}
+      </>}
       {row&&<Copy accessibilityLiveRegion="polite">{copyText(labels[row.status]??row.status)}
-        {row.entrant_count!=null?' · '+copyText('{v0} of {v1} places filled',{v0:row.entrant_count,v1:row.capacity}):''}</Copy>}
+        {row.entrant_count!=null?' · '+copyText('{v0} entered',{v0:row.entrant_count}):''}</Copy>}
       {row?.start&&<Copy>{copyText('First matches: {v0}',{v0:startTime(row.start)})}</Copy>}
       {row?.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
+      {row?.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
       {row?.entered&&<Copy>{copyText('You’re entered.')}</Copy>}
       {row&&<Row><Button compact secondary onPress={()=>void run(async()=>{
-        const url=new URL(tournamentPath(target.id,row.id),p.baseUrl).href;
+        const url=new URL(tournamentPath(target.id,row.id,tier),p.baseUrl).href;
         if(await shareInvite(url)==='copied')notifyStatus(copyText('Tournament link copied.'));
       })}>{copyText('Share tournament')}</Button></Row>}
       {error&&<Notice error>{error}</Notice>}
-      {row?.status==='registration'&&!row.entered&&!target.edition&&
+      {canEnter&&
         (!row.registered_account?<Row><Button onPress={openAccount}>{copyText('Sign in to enter')}</Button></Row>:
-          confirm?<><Copy>{copyText('By entering, you agree to the tournament rules and spend 300 tokens.')}</Copy>
+          confirm?<><Copy>{copyText('By entering, you agree to the tournament rules and spend {v0} tokens.',{v0:row.entry_tokens})}</Copy>
             <Row><Button disabled={joining||!p.network} onPress={()=>void enter()}>{copyText('Confirm entry')}</Button>
               <Button secondary disabled={joining} onPress={()=>setConfirm(false)}>{copyText('Cancel')}</Button></Row></>:
-            <Row><Button onPress={()=>setConfirm(true)}>{copyText('Enter for 300 tokens')}</Button></Row>)}
+            <Row><Button onPress={()=>setConfirm(true)}>{copyText('Enter for {v0} tokens',{v0:row.entry_tokens})}</Button></Row>)}
     </Card>
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
-      <Copy>{copyText('Sign in with a linked account to enter. Registration closes when all 64 places are filled.')}</Copy>
-      <Copy>{copyText('One knockout round per day for six days. Rounds start at 12:00 p.m. EST (17:00 UTC year-round).')}</Copy>
+      <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>
+      <Copy>{copyText('One knockout round per day at noon EST (17:00 UTC). The number of rounds depends on the final field. Some players may advance with a first-round bye.')}</Copy>
       {timing?.ready_seconds? <Copy>{copyText('Check in within {v0}. The match starts when both players are ready.',{v0:duration(timing.ready_seconds)})}</Copy>:null}
       {turnSeconds!==null&&<Copy>{copyText('{v0} per turn',{v0:duration(turnSeconds)})}</Copy>}
       {timing?.bank_seconds!=null&&<Copy>{copyText('{v0} in the time bank per player',{v0:duration(timing.bank_seconds)})}</Copy>}
@@ -146,7 +174,9 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
       {timing?.ready_seconds? <Copy>{copyText('If one player misses check-in, the other advances. If both miss it, the pairing goes to review.')}</Copy>:null}
       <Copy>{copyText('One entry per person. Play every match to win. Bots, personal agents, outside coaching, alternate accounts, collusion and intentional losses are prohibited.')}</Copy>
       <Copy>{copyText('Anyone can watch. Signed-in spectators can message players subject to their chat settings. Keep messages free of coaching and harassment.')}</Copy>
-      <Copy>{copyText('After an integrity review, BuildPlay sends the prize to the winner in a private chat. Suspicious results may delay delivery.')}</Copy>
+      <Copy>{tier==='regular'
+        ?copyText('BuildPlay credits token prizes after the integrity review.')
+        :copyText('After an integrity review, BuildPlay sends the prize to the winner in a private chat. Suspicious results may delay delivery.')}</Copy>
       {row?.rules&&<Copy>{row.rules}</Copy>}
     </Card>
     {Boolean(row?.rounds?.length)&&<Row><Title small>{copyText('Bracket')}</Title>
@@ -156,11 +186,11 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
       const pairs=ownBracket?day.pairs.filter(pair=>pair.yours):day.pairs;
       if(!pairs.length)return null;
       return <Card key={index} style={{gap:10}}>
-        <Title small>{copyText(roundNames[index])}</Title>
+        <Title small>{day.pairs.length===1?copyText('Final'):copyText('Round {v0}',{v0:index+1})}</Title>
         <Copy muted>{startTime(day.start)}</Copy>
         {pairs.map(pair=><View key={pair.players.join('|')+day.pairs.indexOf(pair)} style={{gap:4}}>
           <Copy>{pair.players.join(' vs. ')}{pair.yours?' · '+copyText('Your pairing'):''}</Copy>
-          {!pair.games.length&&<Copy muted>{copyText('Scheduled')}</Copy>}
+          {!pair.games.length&&<Copy muted>{pair.bye?copyText('Advances with a bye'):copyText('Scheduled')}</Copy>}
           {pair.games.map((game,i)=><Row key={game.code}>
             {game.ready_by?<Copy muted>{copyText('Check in by {v0}',{v0:startTime(game.ready_by)})}</Copy>:
               <Copy muted>{game.winner?copyText('Winner: {v0}',{v0:game.winner}):

@@ -327,8 +327,8 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
   const communityAllowed=game.renderer_type!=='html'&&(solo?passAllowed:onlineAllowed)&&
     playModeVisible(p.presentation,game.game_code,'communityMatch');
   const randomAllowed=onlineAllowed&&!solo&&showRandom;
-  const tournamentAllowed=game.renderer_type!=='html'&&onlineAllowed&&counts.includes(2)&&
-    playModeVisible(p.presentation,game.game_code,'tournament');
+  const tournamentEligible=game.renderer_type!=='html'&&onlineAllowed&&counts.includes(2);
+  const showGiftCardTournament=playModeVisible(p.presentation,game.game_code,'tournament');
   const canChoose=(mode:PlayMode)=>mode==='community'?communityAllowed:mode==='random'?randomAllowed:
     mode==='pass'?passAllowed:!solo&&(mode==='computer'?computerAllowed:onlineAllowed);
   const columns=width>=1160?4:width>=600?2:1;
@@ -406,8 +406,10 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
         <Copy muted>{copyText('Play one shared match with everyone. The first legal move from your seat’s players counts.')}</Copy>
         <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('community')}>{starting==='community'?copyText('Opening match…'):copyText('Community match')}</Button></View>
     </Card>,
-    tournamentAllowed&&game.game_code&&
-      <TournamentMode key="tournament" code={game.game_code}/>,
+    tournamentEligible&&game.game_code&&
+      <TournamentMode key="regular-tournament" code={game.game_code} tier="regular"/>,
+    tournamentEligible&&showGiftCardTournament&&game.game_code&&
+      <TournamentMode key="gift-card-tournament" code={game.game_code} tier="gift_card"/>,
   ].filter(Boolean);
   if(walkthroughOpen){
     const walkthrough=walkthroughOf(game);

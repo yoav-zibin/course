@@ -3,10 +3,15 @@ export type PublicPage = {kind:'public'; id:typeof publicPages[number]; lang?:st
 
 export type CommunityLink = {kind:'community'; id:string; playerCount?:number};
 
-export type TournamentLink = {kind:'tournament'; id:string; edition?:string};
+export type TournamentTier = 'regular' | 'gift_card';
+export type TournamentLink = {kind:'tournament'; id:string; edition?:string; tier?:TournamentTier};
 
-export function tournamentPath(code: string, edition?: string) {
-  return '/tournament/' + encodeURIComponent(code) + (edition ? '?edition=' + encodeURIComponent(edition) : '');
+export function tournamentPath(code: string, edition?: string, tier?:TournamentTier) {
+  const query = new URLSearchParams();
+  if(edition)query.set('edition',edition);
+  if(tier==='regular')query.set('tier',tier);
+  const suffix=query.toString();
+  return '/tournament/' + encodeURIComponent(code) + (suffix?'?'+suffix:'');
 }
 
 export type PlayerLink = PublicPage | CommunityLink | TournamentLink | {kind: 'match'; id: string}
@@ -47,7 +52,9 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   const tournament = /^\/tournament\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(path);
   if (tournament && tournament[1].length <= 64) {
     const edition = url.searchParams.get('edition');
-    return {kind:'tournament', id:tournament[1], edition:edition && /^[a-f0-9]{32}$/.test(edition) ? edition : undefined};
+    const tier=url.searchParams.get('tier');
+    return {kind:'tournament',id:tournament[1],edition:edition&&/^[a-f0-9]{32}$/.test(edition)?edition:undefined,
+      ...(tier==='regular'?{tier}:{})};
   }
   const game = /^\/game\/([A-Za-z0-9_-]{1,128})\/?$/.exec(path);
   if (game) return {kind: 'game', id: game[1]};

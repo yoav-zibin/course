@@ -2375,25 +2375,30 @@ def _tournament_store(platform: GamePlatform) -> QueryStore:
 
 
 @router.get("/tournaments/{game_code}")
-def tournament_status(game_code: str, platform: Platform, caller_id: OptionalCallerId,
-                      response: Response, edition: Annotated[str | None, Query(pattern=r"^[a-f0-9]{32}$")] = None):
+def tournament_status(
+    game_code: str, platform: Platform, caller_id: OptionalCallerId, response: Response,
+    edition: Annotated[str | None, Query(pattern=r"^[a-f0-9]{32}$")] = None,
+    tier: tournament.Tier = "gift_card",
+):
     response.headers["Cache-Control"] = "private, no-store"
     store = _tournament_store(platform)
-    row = tournament.find(store, game_code, edition)
+    row = tournament.find(store, game_code, edition, tier)
     if row:
-        return tournament.view(store, row, caller_id)
+        return tournament.view(store, row, caller_id, platform.now())
     if edition:
         raise HTTPException(404, "Tournament not found")
     game, _ = _community_game(platform, game_code, 2)
-    return {"name": game.name, "status": "closed", "capacity": tournament.CAPACITY,
-            "entry_tokens": tournament.ENTRY}
+    game = platform.get_game(game.id)
+    if not tournament.eligible(game):
+        raise HTTPException(404, "Tournament not available for this game")
+    return tournament.preview(store, game, game_code, tier, caller_id)
 
 
 @router.post("/tournaments/{game_code}/enter")
 def tournament_enter(game_code: str, body: tournament.EntryRequest, platform: Platform, caller_id: CallerId):
     _tournament_store(platform)
-    _community_game(platform, game_code, 2)
-    return tournament.registration(platform, game_code, caller_id, body)
+    game, _ = _community_game(platform, game_code, 2)
+    return tournament.registration(platform, game_code, caller_id, body, platform.get_game(game.id))
 
 
 @router.post("/tournaments/{game_code}/ready")
@@ -2411,7 +2416,7 @@ def tournament_upload_cards(body: tournament.GiftCards, platform: Platform, requ
         values[0].encode(), ("Bearer " + expected).encode()
     ):
         raise HTTPException(401, "Tournament inventory credentials required")
-    return tournament.load_cards(_tournament_store(platform), body.cards)
+    return tournament.load_cards(_tournament_store(platform), body.cards, body.amount_usd)
 
 
 @router.post("/admin/tournaments/games/{game_code}", status_code=201, include_in_schema=False)

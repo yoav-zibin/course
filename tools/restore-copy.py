@@ -7,7 +7,7 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-DIGEST = "1eb4c14b17a085fb16efa789d907342e8076fff4fb853b503e96cd6ce93ea9d6"
+DIGEST = "121c39d0bcb71c5a090f81cf279731d0bf3c5aa9d07f55e08e2dd9a34f33f461"
 URL = "https://buildplay.fun/v2/offline-copy/" + DIGEST
 
 

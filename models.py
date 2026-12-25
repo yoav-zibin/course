@@ -31,7 +31,7 @@ TokenMovementReason = Literal[
     "match_payout", "account_merged", "account_deleted", "cosmetic_purchase",
     "mission_reward", "streak_freeze", "streak_revive",
     "match_win", "challenge_reward", "streak_bonus", "store_purchase",
-    "daily_seed_prize", "pass_reward", "tournament_entry", "tournament_refund",
+    "daily_seed_prize", "pass_reward", "tournament_entry", "tournament_refund", "tournament_prize",
 ]
 
 

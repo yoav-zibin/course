@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from game_platform import i18n
 from game_platform.game_catalog import game_categories, COMPUTED_CATEGORIES
 from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
+from game_platform.match_timing import MatchTiming
 
 logger = logging.getLogger(__name__)
 MENU = ("games", "build", "matches", "chats", "calls", "daily-seed", "streak", "leaderboard",
@@ -81,7 +82,17 @@ class Portal(BaseModel):
         return values
 
 
+class TournamentSettings(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+    entry_tokens: int = Field(default=300, ge=0, le=1_000_000)
+    gift_card_usd: int = Field(default=20, ge=1, le=2000)
+    regular_name: str | None = Field(default=None, min_length=1, max_length=80)
+    gift_card_name: str | None = Field(default=None, min_length=1, max_length=80)
+    timing: MatchTiming = Field(default_factory=MatchTiming)
+
+
 portal = Portal()
+tournaments = TournamentSettings()
 
 
 def sources_for(category):
@@ -102,12 +113,14 @@ class Content:
             self.apply(doc)
 
     def apply(self, doc, store=None):
-        global portal
+        global portal, tournaments
         if doc.id in self.versions and self.versions[doc.id] == doc.update_time:
             return
         data = doc.to_dict()
         if doc.id == "portal":
             portal = Portal.model_validate(data)
+        elif doc.id == "tournaments":
+            tournaments = TournamentSettings.model_validate(data)
         elif doc.id == "avatars":
             from game_platform import avatars
             avatars.configure(data["items"], self.images)
