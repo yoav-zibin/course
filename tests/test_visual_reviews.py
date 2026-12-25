@@ -17,7 +17,7 @@ def review():
     return module
 
 
-def run(i, event="schedule", result="failure", **extra):
+def run(i, event="schedule", result: str | None = "failure", **extra):
     return dict(id=i, head_sha="a"*40, run_attempt=1, event=event, conclusion=result,
                 status="completed" if result else "in_progress", display_title="trial") | extra
 
@@ -232,7 +232,8 @@ def test_worker_report_requires_pushed_clean_checkout(review, monkeypatch):
             review.accept_result(q, bad, None)
         assert "check" not in q
     review.accept_result(q, result, None)
-    assert q["check"]["ready"] and not q["history"]
+    check = q.get("check")
+    assert isinstance(check, dict) and check["ready"] and not q["history"]
 
 
 def test_timeout_preserves_work_and_resumes_one_worker_per_tick(review, tmp_path, monkeypatch):
