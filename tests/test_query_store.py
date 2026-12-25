@@ -2126,7 +2126,7 @@ def test_private_media_survives_migration_and_new_worker(store, tmp_path):
 
 
 @pytest.mark.parametrize("mode", ["default", "increment", "delay", "simultaneous", "one-no-show", "both-no-show"])
-def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mode):
+def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mode, caplog):
     """Use a two-place edition to exercise the entire paid flow in one round."""
     import datetime as dt
 
@@ -2178,7 +2178,7 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     if mode == "simultaneous":
         timing = tournament.TournamentTiming(bank_seconds=None)
     opened = tournament.open_tournament(platform, game, code, tournament.OpenTournament(
-        alert_user_id=a.id, rules="Players agree to compete fairly and play each turn.", timing=timing,
+        rules="Players agree to compete fairly and play each turn.", timing=timing,
     ))
     assert opened
     edition = opened["id"]
@@ -2193,6 +2193,7 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
         assert account and account.token_balance == 100
     ref = store.ref("tournaments", edition)
     row = store.raw_get(ref)
+    assert "operator" not in row
     assert row["status"] == "scheduled" and row["start"].hour == 17
     platform.run_due_jobs()
     assert not store.raw_get(ref)["rounds"]
@@ -2232,9 +2233,17 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
         if mode == "one-no-show":
             assert finished["winner"] == winner.id
             assert tournament.match_winner(store.get_match(match.id)) == winner.id
+            platform.run_due_jobs()
+            assert store.raw_get(ref)["status"] == "held"
+            expected_alert = "Tournament prize held"
         else:
             assert not finished["winner"]
             assert store.raw_get(ref)["status"] == "paused"
+            expected_alert = "Tournament pairing needs review"
+        alerts = [record for record in caplog.records
+                  if getattr(record, "_event", None) == "tournament_needs_attention"]
+        assert len(alerts) == 1 and alerts[0].getMessage().startswith(expected_alert)
+        assert getattr(alerts[0], "_fields")["tournament_id"] == edition
         return
 
     api.ok("POST", path, as_user=other.id, json=ready)

@@ -15,6 +15,7 @@ from cryptography.fernet import Fernet, InvalidToken
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator, model_validator
 
+from game_platform import observability
 from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
 from game_platform.models import Match, PHONE_IDENTIFIER, Seat, UserNotification
 from game_platform.query_store import retry_transaction
@@ -52,7 +53,6 @@ class TournamentTiming(BaseModel):
 
 class OpenTournament(BaseModel):
     rules: str = Field(min_length=20, max_length=8000)
-    alert_user_id: str = Field(min_length=1, max_length=128)
     timing: TournamentTiming | None = None
 
 
@@ -139,9 +139,6 @@ def open_tournament(platform, game, code, body):
             2 not in game.rules.allowed_player_counts or not game.rules.supports_match_kind("multiplayer")
         ):
             raise HTTPException(422, "Tournament games must support two human players")
-        operator = platform._require_user(body.alert_user_id)
-        if not signed_in(operator):
-            raise HTTPException(422, "Choose a signed-in operator account")
         pool_ref = store.ref("tournament_prizes", "inventory")
         pool = store.raw_get(pool_ref) or {"available": []}
         if not pool["available"]:
@@ -154,7 +151,7 @@ def open_tournament(platform, game, code, body):
             "id": tournament_id, "game_id": game.id, "game_version": game.version,
             "code": code, "name": game.name, "status": "registration",
             "entrants": [], "rounds": [], "rules": body.rules, "card": card,
-            "operator": operator.id, "timing": timing.model_dump(),
+            "timing": timing.model_dump(),
         })
         store.raw_put(pointer, {"id": tournament_id, "timing": timing.model_dump()})
         return {"id": tournament_id}
@@ -345,15 +342,16 @@ def close_check_in(platform, match, record):
 
 
 def alert(platform, row, title, body):
-    store = platform._store
-    user = platform._opponent_account(row["operator"])
-    if not user:
-        return
-    path = f"/tournament/{row['code']}?edition={row['id']}"
-    entry = UserNotification(id=platform._new_notification_id(), event="tournament",
-                             title=title, body=body, url=path, created_at=platform.now())
-    store.put_user(replace(user, notifications=(entry, *user.notifications)[:100]))
-    LOG.warning("Tournament %s: %s", row["id"], title)
+    tournament_id, game_code = row["id"], row.get("code")
+
+    def send():
+        observability.log_event(
+            "tournament_needs_attention", f"{title}: {body}",
+            level=logging.WARNING, log=LOG,
+            tournament_id=tournament_id, game_code=game_code,
+        )
+
+    platform._store._local.uow["after"].append(send)
 
 
 def advance(platform, tournament_id):
