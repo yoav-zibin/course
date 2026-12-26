@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Key = Annotated[str, StringConstraints(min_length=1, max_length=80)]
 Keys = Annotated[list[Key], Field(max_length=80)]
@@ -57,15 +57,32 @@ class FeedbackMessage(DisplayOptions):
     parameters: Keys = Field(default_factory=list)
 
 
+MoveEquality = Annotated[dict[Key, Key | bool | int], Field(min_length=1, max_length=8)]
+
+
+def move_alternative_text(value: str) -> str:
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+        raise ValueError("move alternative text must contain Unicode scalar values")
+    return value
+
+
+AlternativeText = Annotated[str, StringConstraints(min_length=1, max_length=80), AfterValidator(move_alternative_text)]
+AlternativeInteger = Annotated[int, Field(ge=-(2**53 - 1), le=2**53 - 1)]
+MoveAlternative = Annotated[dict[AlternativeText, AlternativeText | bool | AlternativeInteger],
+                            Field(min_length=1, max_length=8)]
+
+
 class LocalProjectionFeedback(DisplayOptions):
     """Opt in to gameUI.localTurnFeedback for a covered local human handoff.
 
+    when_move is one scalar conjunction or two to four alternative conjunctions.
+    Matching multiple alternatives still authorizes just one optional receipt.
     Paths select scalar fields from the outgoing player's before/after views.
     $actor and $next select the bound seat index. $move:<key> selects a
     nonnegative integer from the accepted move for use as an array index.
     """
 
-    when_move: dict[Key, Key | bool | int] = Field(min_length=1, max_length=8)
+    when_move: MoveEquality | Annotated[list[MoveAlternative], Field(min_length=2, max_length=4)]
     before: dict[Key, Path] = Field(default_factory=dict, max_length=8)
     after: dict[Key, Path] = Field(min_length=1, max_length=8)
 
