@@ -653,7 +653,11 @@ test('a private match can be deleted from its details while the match is ongoing
   const gameId=await createGame(request,uniqueName('Private match menu'));
   await loginAs(page,owner);
   const pass=await openPlayOption(page,gameId,'pass');
+  await showFully(page.getByTestId('game-leaderboard'));
+  await page.screenshot({path:info.outputPath('private-match-game-leaderboard.png')});
+  await showFully(pass);
   await pass.click();
+  await capturePassAndPlaySetup(page,info.outputPath('private-match-pass-setup.png'));
   await confirmPassAndPlay(page);
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   const matchId=await currentMatchId(page);
@@ -670,6 +674,8 @@ test('a private match can be deleted from its details while the match is ongoing
   await remove.click();
   const confirm=page.getByRole('dialog',{name:'Delete this match?',exact:true});
   await expect(confirm).toBeVisible();
+  await expect(confirm.getByRole('button',{name:'Delete',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('private-match-delete-confirmation.png')});
   await confirm.getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(remove).toBeVisible();
   await expect(page.getByTestId('game-stage')).toBeVisible();

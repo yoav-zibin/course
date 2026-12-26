@@ -498,8 +498,11 @@ test('match menu opens inbox and account while the bug form opens from the heade
   const start=page.getByRole('button',{name:'Pass and play',exact:true});
   await page.goto('/portal#local').then(()=>expect(start).toBeInViewport({ratio:1}));
   await start.click();
+  await capturePassAndPlaySetup(page,info.outputPath('header-match-menu-pass-setup.png'));
   await confirmPassAndPlay(page);
   const firstCell=page.getByRole('button',{name:'Cell 1',exact:true});
+  await expect(firstCell).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('header-match-menu-opening-board.png')});
   const mark=page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true});
   // The cell disappears before the replacement mark finishes scaling in.
   await firstCell.click().then(async()=>{

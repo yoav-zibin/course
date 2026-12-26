@@ -1,4 +1,4 @@
-import {confirmPassAndPlay,showFully,selectDrawerItem,checkDrawer,ensureMatchMenuOpen,ensureMatchMenuClosed,ensureMatchDetailsOpen,ensureMatchDetailsClosed,createUser,loginAs,uniqueName,chooseComputerDifficulty} from './helpers';
+import {capturePassAndPlaySetup,confirmPassAndPlay,showFully,selectDrawerItem,checkDrawer,ensureMatchMenuOpen,ensureMatchMenuClosed,ensureMatchDetailsOpen,ensureMatchDetailsClosed,createUser,loginAs,uniqueName,chooseComputerDifficulty} from './helpers';
 import {test,expect,type Page} from '@playwright/test';
 
 const cloudByPage=new WeakMap<Page,Map<string,any>>();
@@ -312,7 +312,7 @@ test('phone game details keep the rules and all play modes reachable',async({pag
   await page.screenshot({path:info.outputPath('phone-game-community-and-leaderboard.png')});
 });
 
-test('clicking a scene action submits edits made in browser text fields',async({page})=>{
+test('clicking a scene action submits edits made in browser text fields',async({page},info)=>{
   const game={
     ...fixture,
     server_code:fixture.server_code.replace('m.go!==true','m.first!=="alpha"||m.second!=="beta"'),
@@ -335,12 +335,18 @@ test('clicking a scene action submits edits made in browser text fields',async({
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:game}));
   await page.goto('/portal#game=practice-seat-fixture').then(()=>page.getByTestId('play-pass').waitFor());
   const pass=page.getByTestId('play-pass').getByRole('button');
+  await showFully(page.getByTestId('game-leaderboard'));
+  await page.screenshot({path:info.outputPath('scene-input-game-leaderboard.png')});
   await showFully(pass);
   await pass.click();
+  await capturePassAndPlaySetup(page,info.outputPath('scene-input-pass-setup.png'));
   await confirmPassAndPlay(page);
   await expect(page).toHaveURL(/#match=local-/);
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
-  await page.getByRole('button',{name:'I’m ready',exact:true}).click();
+  const ready=page.getByRole('button',{name:'I’m ready',exact:true});
+  await expect(ready).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('scene-input-opening-handoff.png')});
+  await ready.click();
   for(const [name,value] of [['First answer','alpha'],['Second answer','beta']] as const){
     const input=page.getByRole('textbox',{name});
     await input.fill(value);
@@ -354,8 +360,12 @@ test('clicking a scene action submits edits made in browser text fields',async({
   }
   const send=page.getByRole('button',{name:'Send answers'});
   await expect(send).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('scene-input-filled.png')});
   await send.click();
   await expect.poll(async()=> (await savedMatch(page,id))?.move_count).toBe(1);
+  await expect(page.getByRole('heading',{name:'Player 2 should hold the device',exact:true})).toBeInViewport({ratio:1});
+  await expect(ready).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('scene-input-next-player-handoff.png')});
   await selectDrawerItem(page,'matches');
   await expect(page).toHaveURL(/#matches$/);
   const card=page.getByTestId(`match-card-${id}`);
