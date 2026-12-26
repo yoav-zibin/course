@@ -1,3 +1,4 @@
+import {GameServices} from './GameServices';
 import {Progressive} from './PagedScrollView';
 import {PlayerIdentity} from './PlayerIdentity';
 import React, {useEffect, useState} from 'react';
@@ -60,6 +61,7 @@ export function Leaderboard() {
       ]}
       onChange={value => setScope(value)}
     />
+    {scope === 'global' && <GameServices view="leaderboard"/>}
     <Copy small muted>{copyText('Most wins rank first. Fewer losses break a tie.')}</Copy>
     <Button compact secondary expanded={showDetails} onPress={() => setShowDetails(value => !value)}>
       {copyText('How the leaderboard works')}

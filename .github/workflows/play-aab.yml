@@ -23,6 +23,7 @@ on:
       - 'tests/test_play_bundle.py'
 
 env:
+  BUILDPLAY_PLAY_GAMES_CONFIG: ${{ vars.BUILDPLAY_PLAY_GAMES_CONFIG }}
   PLAY_SOURCE: ${{ inputs.frozen_dec23 && 'ee125daf65e632d4abc1f22855ebe3eb769e1593' || github.sha }}
 
 concurrency:

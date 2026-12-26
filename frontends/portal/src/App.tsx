@@ -1,3 +1,4 @@
+import {useGameProgressSync} from './ui/GameServices';
 import {TournamentPage} from './ui/Tournament';
 import {TournamentReminder,usePersonalTournaments} from './ui/PersonalTournaments';
 import {useDestinations,EmbeddedPreview} from './ui/destinations';
@@ -1014,6 +1015,7 @@ export default function App() {
   const headerNavigation=useRef<HeaderNavigation|null>(null);
   const {width}=useWindowDimensions();
   const [localOnly]=useState(readLocalUiTest);
+  useGameProgressSync(p, localOnly);
   useEffect(()=>{
     if(localOnly||!p.ready||!p.network||!p.baseUrl)return;
     let active=true;

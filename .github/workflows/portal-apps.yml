@@ -443,6 +443,7 @@ jobs:
     timeout-minutes: 50
     env:
       IOS_PORTAL_BUNDLE_ID: ${{ vars.IOS_PORTAL_BUNDLE_ID }}
+      BUILDPLAY_GAME_CENTER_ENABLED: ${{ vars.BUILDPLAY_GAME_CENTER_ENABLED }}
       IOS_GOOGLE_CLIENT_ID: ${{ vars.IOS_GOOGLE_CLIENT_ID }}
       EXPO_PUBLIC_API_URL: https://buildplay.fun
       EXPO_PUBLIC_EAS_PROJECT_ID: ${{ vars.EXPO_PROJECT_ID }}

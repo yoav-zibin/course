@@ -1,3 +1,4 @@
+import {GameServices} from './GameServices';
 import {requirement, reward} from './achievementLabels';
 import React, {useState} from 'react';
 import {Pressable, View} from 'react-native';
@@ -56,6 +57,7 @@ export function Badges({data, update}:{data:RecordData; update:(data:RecordData)
     <Title small>{copyText('{count} of {total} badges earned',{count:earned,total:badges.length})}</Title>
     <Meter percent={100*earned/Math.max(1,badges.length)}/>
     <Copy small muted>{copyText('Your badges never expire. Choose up to three for your public profile.')}</Copy>
+    <GameServices view="achievements"/>
     <Showcase ids={pins}/>
     {closest && <Pressable accessibilityRole="button" onPress={()=>select(closest.id)}
       style={{backgroundColor:colors.raised,padding:12,borderRadius:12,gap:6}}>

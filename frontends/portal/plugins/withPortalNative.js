@@ -36,6 +36,23 @@ module.exports = function withPortalNative(config) {
   config = withAndroidManifest(config, config => {
     const application = config.modResults.manifest.application?.[0];
     if (application) {
+      const playGames = config.extra?.playGames;
+      if (playGames) {
+        application['meta-data'] = (application['meta-data'] || [])
+          .filter(entry => entry.$['android:name'] !== 'com.google.android.gms.games.APP_ID');
+        application['meta-data'].push({$: {
+          'android:name': 'com.google.android.gms.games.APP_ID',
+          'android:value': `@string/buildplay_play_games_app_id`,
+        }});
+      } else {
+        // The SDK's startup provider requires a configured Play Games project.
+        application.provider ||= [];
+        application.provider.push({$: {
+          'android:name': 'com.google.android.gms.games.provider.PlayGamesInitProvider',
+          'tools:node': 'remove',
+        }});
+        config.modResults.manifest.$['xmlns:tools'] ||= 'http://schemas.android.com/tools';
+      }
       application.$['android:allowBackup'] = 'false';
       application.$['android:fullBackupContent'] = '@xml/portal_backup_rules';
       application.$['android:dataExtractionRules'] = '@xml/portal_data_extraction_rules';
@@ -50,7 +67,15 @@ module.exports = function withPortalNative(config) {
     return config;
   });
   config = withDangerousMod(config, ['android', async config => {
-    const directory = path.join(config.modRequest.platformProjectRoot, 'app/src/main/res/xml');
+    const resources = path.join(config.modRequest.platformProjectRoot, 'app/src/main/res');
+    const playGames = config.extra?.playGames;
+    if (playGames) {
+      const values = path.join(resources, 'values');
+      fs.mkdirSync(values, {recursive: true});
+      fs.writeFileSync(path.join(values, 'buildplay_play_games.xml'),
+        `<resources><string name="buildplay_play_games_app_id" translatable="false">${playGames.appId}</string></resources>\n`);
+    }
+    const directory = path.join(resources, 'xml');
     fs.mkdirSync(directory, { recursive: true });
     fs.writeFileSync(path.join(directory, 'portal_backup_rules.xml'),
       '<?xml version="1.0" encoding="utf-8"?>\n<full-backup-content><exclude domain="sharedpref" path="." /></full-backup-content>\n');
