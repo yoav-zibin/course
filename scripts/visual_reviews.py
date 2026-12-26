@@ -47,6 +47,9 @@ def url(run):
 
 
 def gate_result(api, run, *, include_advisories=False):
+    # A failed release can stop before creating the visual gate job.
+    if run.get("post_release") and run["conclusion"] != "success":
+        return "failure"
     jobs = api(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs", per_page=100)
     if run.get("post_release") and any(
         job["conclusion"] in ("failure", "timed_out", "cancelled") or any(

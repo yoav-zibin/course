@@ -197,14 +197,24 @@ def test_queued_rerun_does_not_hide_unseen_deployed_failure(review, tmp_path):
     title = "VM screenshots " + deployed
     first = run(7, "workflow_dispatch", display_title=title)
     latest, = review.release_runs([dict(first, run_attempt=2, status="queued", conclusion=None)])
-    api = Mock(side_effect=[first, {"jobs": [{"name": "Visual expectations", "conclusion": "failure"}]}])
+    api = Mock(return_value=first)
     q = queue()
     review.discover(q, review.GATE, [latest], tmp_path, api)
     assert q["open"] == [{"id": 7, "attempt": 1, "sha": deployed, "result": "failure"}]
-    assert [call.args[0] for call in api.call_args_list] == [
-        "actions/runs/7/attempts/1", "actions/runs/7/attempts/1/jobs"]
+    api.assert_called_once_with("actions/runs/7/attempts/1")
     api.reset_mock()
     review.discover(q, review.GATE, [latest], tmp_path, api)
+    api.assert_not_called()
+
+
+def test_release_startup_failure_reaches_review_without_visual_jobs(review, tmp_path):
+    q = queue()
+    failed = run(7, "workflow_dispatch", "startup_failure", post_release=True)
+    api = Mock(side_effect=AssertionError("Workflow failure needs no job lookup"))
+
+    review.discover(q, review.GATE, [failed], tmp_path, api)
+    review.discover(q, review.GATE, [failed], tmp_path, api)
+    assert q["open"] == [review.record(failed)]
     api.assert_not_called()
 
 

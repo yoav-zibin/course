@@ -24,6 +24,12 @@ ET = ZoneInfo("America/New_York")
 WEB = "https://buildplay.fun"
 ASC = "https://api.appstoreconnect.apple.com/v1/"
 PLAY = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/fun.buildplay"
+PLAY_UPLOAD_JOB = "Upload BuildPlay to Play internal testing"
+PLAY_PUBLISH_STEP = "Publish internal testing release"
+PLAY_PRODUCTION_BLOCK = (
+    "Play publication failed: Production has pending review/publication changes; "
+    "finish them in Play Console before retrying."
+)
 PORTAL_INPUTS = (
     "frontends/portal", ".github/workflows/portal-apps.yml",
     "tests/fixtures/declarative/svg-grid.json", "tests/performance",
@@ -129,7 +135,7 @@ def job(run, name):
 
 
 def play_upload_jobs(run):
-    name = "Upload BuildPlay to Play internal testing"
+    name = PLAY_UPLOAD_JOB
     if run["run_attempt"] == 1:
         if run["conclusion"] == "success":
             upload = job(run, name)
@@ -152,7 +158,7 @@ def latest_play_upload(runs):
     for run in runs:
         for upload in play_upload_jobs(run):
             if upload["conclusion"] != "success" or not any(
-                    step["name"] == "Publish internal testing release" and step["conclusion"] == "success"
+                    step["name"] == PLAY_PUBLISH_STEP and step["conclusion"] == "success"
                     for step in upload["steps"]):
                 continue
             # The publisher exits successfully if newer inputs supersede it
@@ -287,6 +293,32 @@ def report(label, check):
     return current
 
 
+def play_production_blocked(run):
+    """Recognize a store hold only when it accounts for the entire failed attempt."""
+    try:
+        jobs = github(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs", per_page=100)
+        if jobs["total_count"] != len(jobs["jobs"]):
+            return False
+        unsuccessful = [job for job in jobs["jobs"] if job["conclusion"] not in ("success", "skipped")]
+        if len(unsuccessful) != 1:
+            return False
+        upload, = unsuccessful
+        failed_steps = [step["name"] for step in upload["steps"] if step["conclusion"] == "failure"]
+        if (upload["name"] != PLAY_UPLOAD_JOB or upload["conclusion"] != "failure"
+                or failed_steps != [PLAY_PUBLISH_STEP]):
+            return False
+        log = command("gh", "api", "--allow-escape-sequences",
+                      f"repos/{REPO}/actions/jobs/{upload['id']}/logs")
+        return any(
+            re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z", stamp)
+            and message == PLAY_PRODUCTION_BLOCK
+            for stamp, _, message in (line.partition(" ") for line in log.splitlines())
+        )
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        # Evidence can be unavailable. Keep handing off failures in that case.
+        return False
+
+
 def repair(problems, workspace, state):
     if not problems:
         return
@@ -369,6 +401,12 @@ def main():
                 # Screenshot failures belong to the persistent queue. Keep
                 # ordinary CI failures eligible for the general repair worker.
                 problems[key] = f"{label} is {status}: {current['html_url']}."
+                if (workflow == "play-aab.yml" and args.repair and status == "failure"
+                        and not (args.state / "attempted" / key).exists()
+                        and play_production_blocked(current)):
+                    print(f"Play internal publication blocked by pending production changes: {current['html_url']}",
+                          flush=True)
+                    del problems[key]
                 if workflow == "ci.yml" and args.repair and current["status"] == "completed":
                     jobs = github(f"actions/runs/{current['id']}/jobs", per_page=100)["jobs"]
                     failed = [j["name"] for j in jobs if j["conclusion"] in ("failure", "timed_out")]

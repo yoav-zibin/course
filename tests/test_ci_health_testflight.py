@@ -76,6 +76,35 @@ def test_portal_run_stays_current_for_browser_only_changes(monitor, tmp_path, mo
     assert monitor.latest_run([run], mixed, monitor.PORTAL_INPUTS) is None
 
 
+@pytest.mark.parametrize("case,blocked", [
+    ("production hold", True),
+    ("upload error", False),
+    ("additional failed job", False),
+    ("incomplete jobs", False),
+    ("missing log", False),
+])
+def test_play_production_hold_requires_unambiguous_attempt_evidence(monitor, monkeypatch, case, blocked):
+    upload = {
+        "id": 55, "name": monitor.PLAY_UPLOAD_JOB, "conclusion": "failure",
+        "steps": [{"name": monitor.PLAY_PUBLISH_STEP, "conclusion": "failure"}],
+    }
+    jobs = [{"name": "BuildPlay Android (Play AAB)", "conclusion": "success"}, upload]
+    if case == "additional failed job":
+        jobs.append({"name": "Shared portal checks for Play", "conclusion": "failure"})
+    api = Mock(return_value={"total_count": len(jobs) + (case == "incomplete jobs"), "jobs": jobs})
+    message = "Play publication failed: HTTP 503" if case == "upload error" else monitor.PLAY_PRODUCTION_BLOCK
+    log = Mock(return_value=f"2026-12-25T23:46:06.3310739Z {message}\n")
+    if case == "missing log":
+        log.side_effect = subprocess.CalledProcessError(1, ["gh"])
+    monkeypatch.setattr(monitor, "github", api)
+    monkeypatch.setattr(monitor, "command", log)
+
+    assert monitor.play_production_blocked({"id": 42, "run_attempt": 2}) is blocked
+    api.assert_called_once_with("actions/runs/42/attempts/2/jobs", per_page=100)
+    if case in ("additional failed job", "incomplete jobs"):
+        log.assert_not_called()
+
+
 @pytest.mark.parametrize("publication_status", ["committed", "already_committed"])
 def test_play_live_verification_uses_latest_run_that_published(monitor, monkeypatch, publication_status):
     artifact_only, skipped, superseded, published = [
