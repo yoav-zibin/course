@@ -212,10 +212,16 @@ test('a rejected local move shows feedback without filing a game report',async({
   await page.getByTestId('play-computer').getByRole('button',{name:'Play against the computer',exact:true}).click();
   await chooseComputerDifficulty(page);
   const stage=page.getByTestId('game-stage');
-  await stage.getByRole('button',{name:'Advance',exact:true}).click();
+  const advance=stage.getByRole('button',{name:'Advance',exact:true});
+  await expect(advance).toBeEnabled();
+  await expect(advance).toBeInViewport({ratio:1});
+  await expect(stage.getByText('Painted move 0',{exact:true})).toBeInViewport({ratio:1});
+  await expect(stage.getByText('Wrong player',{exact:true})).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('before-rejected-local-move.png')});
+  await advance.click();
   await expect(stage.getByText('Wrong player',{exact:true})).toBeVisible();
   await expect(page.getByText('Wrong player',{exact:true})).toHaveCount(1);
-  await expect(stage.getByRole('button',{name:'Advance',exact:true})).toBeEnabled();
+  await expect(advance).toBeEnabled();
   await expect(stage.getByText('Painted move 0',{exact:true})).toBeInViewport({ratio:1});
   await expect(stage.getByText('Wrong player',{exact:true})).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('rejected-local-move.png')});
@@ -251,6 +257,8 @@ test('game details show a shared player count and align play actions',async({pag
     const bottoms=await cards.getByRole('button').evaluateAll(buttons=>buttons.map(button=>button.getBoundingClientRect().bottom));
     return Math.max(...bottoms)-Math.min(...bottoms);
   }).toBeLessThanOrEqual(1);
+  await showFully(page.getByTestId('game-leaderboard'));
+  await page.screenshot({path:info.outputPath('shared-count-game-leaderboard.png')});
   await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true}).click();
   const multiplayer=page.getByRole('dialog',{name:'Multiplayer',exact:true});
   await expect(multiplayer.getByRole('button',{name:/^Players: /})).toHaveCount(0);
@@ -258,8 +266,11 @@ test('game details show a shared player count and align play actions',async({pag
   await multiplayer.getByRole('button',{name:'Match options',exact:true}).click();
   await expect(multiplayer.getByRole('button',{name:/^(?:Entry per player|Tokens per person): /}).first()).toBeVisible();
   await expect(multiplayer.getByRole('button',{name:/^Time per move: /}).first()).toBeVisible();
+  const invite=multiplayer.getByRole('button',{name:'Create invite',exact:true});
+  await expect(invite).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('shared-count-multiplayer-options.png')});
   const request=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/matches');
-  await multiplayer.getByRole('button',{name:'Create invite',exact:true}).click()
+  await invite.click()
     .then(()=>expect(page.getByTestId('match-code')).toHaveText('abcd'));
   expect((await request).postDataJSON()).toMatchObject({game_id:fixture.id,match_kind:'multiplayer',target_player_count:4});
   await expect(page.getByTestId('match-details')).toContainText('0 moves · 1 player · Multiplayer');
