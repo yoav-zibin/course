@@ -26,10 +26,10 @@ export function playerText(source: string): string {
 }
 // Explicitly authored interface copy only. Game text and account names enter
 // through parameters and are never used as translation keys.
-export function copyText(source: string, params: Record<string, any> = {}): string {
+export function copyText(source: string, params: Record<string, any> = {}, fallback = source): string {
   const override=Object.hasOwn(interfaceCopy,source)?interfaceCopy[source]:undefined;
-  const value = typeof override==='string' ? override : locale === 'en' ? source :
-    offlineText.copy[source]?.[locale] ?? source;
+  const localized = locale === 'en' ? undefined : offlineText.copy[source]?.[locale];
+  const value = typeof override==='string' ? override : localized ?? fallback;
   return playerText(value.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(params, name) ? String(params[name]) : match));
 }
 export function playerCountLabel(count: number | string): string {

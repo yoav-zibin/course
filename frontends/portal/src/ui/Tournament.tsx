@@ -41,7 +41,8 @@ export function tierName(tier?:TournamentTier, name?:string|null) {
 }
 
 function prizeSummary(row:Tournament) {
-  if(row.tier==='regular')return copyText('The winner gets the entry pool. Second place gets an extra 10%.');
+  if(row.tier==='regular')return copyText('The winner gets the entry pool. Second place gets an extra 10%.', {},
+    'First place wins the full entry pool. Second place gets a separate prize equal to 10% of the pool, rounded down.');
   return copyText('The winner gets a ${v0} Amazon gift card.',{v0:row.gift_card_usd??20});
 }
 
