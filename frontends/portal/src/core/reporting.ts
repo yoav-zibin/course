@@ -4,7 +4,9 @@ const {classifyHttpFailure, ignoreAutomaticError, safeGameFailureStage, safeHttp
   invitationConflictAction, safeRequestId} = require('../../../../static/shared/bug-report-outbox.js');
 export {invitationConflictAction, safeRequestId};
 export type GameFailureStage='presentation_evaluation'|'scene_preparation'|'move_handling';
-type HttpFailure={method:string;status:number;operation:string;signInStep?:string;requestId?:string};
+export type InviteAcceptResponseClass='empty'|'unreadable'|'malformed'|'incomplete'|'unrecognized';
+type HttpFailure={method:string;status:number;operation:string;signInStep?:string;requestId?:string;
+  inviteAcceptResponseClass?:InviteAcceptResponseClass};
 type Transport=(url:string,options:RequestInit)=>Promise<unknown>;
 type AutomaticContext={
   submit:(body:BugReportBody,telemetry:(issue:{kind:string;message:string})=>void)=>Promise<unknown>;
@@ -24,7 +26,7 @@ export function createReporter(base:string,passwords:()=>Iterable<string>,transp
       message=redactDiagnostic(message).slice(0,500);
       const context=automatic.context?.();
       const gameFailureStage=context?.platform==='web'?safeGameFailureStage(kind,stage):undefined;
-      const key=JSON.stringify([kind,message,httpFailure?.operation,httpFailure?.signInStep,gameFailureStage]);if(sent.has(key)||sent.size>=5)return;sent.add(key);
+      const key=JSON.stringify([kind,message,httpFailure?.operation,httpFailure?.signInStep,httpFailure?.inviteAcceptResponseClass,gameFailureStage]);if(sent.has(key)||sent.size>=5)return;sent.add(key);
       const request=transport;
       const telemetry=({kind,message}:{kind:string;message:string})=>{
         void Promise.resolve().then(()=>request(base+'/client-errors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,message,page:'/portal'}),keepalive:true})).catch(()=>{});
@@ -173,15 +175,15 @@ export function reportHttpError(method:string,url:string,status:number,response?
   recordHttpFailure(message,failure);
 }
 
-export function reportInvitationConflict(action:string, requestId?:string) {
-  const failure:HttpFailure=safeHttpFailure({method:'POST',status:409,operation:action,requestId});
+export function reportInvitationConflict(action:string, requestId?:string, inviteAcceptResponseClass?:InviteAcceptResponseClass) {
+  const failure:HttpFailure=safeHttpFailure({method:'POST',status:409,operation:action,requestId,inviteAcceptResponseClass});
   recordHttpFailure('HTTP 409 POST',failure);
 }
 
 function recordHttpFailure(message:string,failure:HttpFailure) {
   if(!report&&startupHttpErrors.size<5){
     const safeMessage=redactDiagnostic(message);
-    startupHttpErrors.set(JSON.stringify([safeMessage,failure.operation,failure.signInStep]),{message:safeMessage,failure});
+    startupHttpErrors.set(JSON.stringify([safeMessage,failure.operation,failure.signInStep,failure.inviteAcceptResponseClass]),{message:safeMessage,failure});
   }
   reportClientIssue('http_error',message,failure);
 }

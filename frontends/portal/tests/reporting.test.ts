@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {configureReporter,createReporter,reportBrowserError,reportHttpError} from '../src/core/reporting';
-import {ApiError,PortalApi} from '../src/core/api';
+import {ApiError,InvitationStateConflict,PortalApi} from '../src/core/api';
 import type {BugReportBody} from '../src/core/bug-report-outbox';
 import {diagnosticSnapshot} from '../src/core/diagnostics';
 import {observeHttpResponses} from '../src/platform/http-diagnostics';
@@ -293,37 +293,51 @@ test('only a confirmed match reaction cooldown is excluded from automatic report
   }
 });
 
-test('invitation POST conflicts are reported once after parsing, with safe action and correlation fields',async()=>{
+test('invite acceptance preserves known messages and reports only safe response categories',async()=>{
   const reports:BugReportBody[]=[];
   configureReporter(createReporter('',()=>[],async()=>{}, {submit:async body=>{reports.push(body);}}));
   try {
     const origin='https://example.test';
     const accept='/invites/private-invite-proof/accept';
-    const opponent='/matches/lobby/invite-opponent';
     let body=JSON.stringify({code:'invite_expired',detail:'Ce lien d’invitation a expiré.'});
     let requestId='0123456789abcdef';
+    let unreadable=false;
     const api=new PortalApi(origin,()=> 'fr',observeHttpResponses(async input=>{
       const response=new Response(body,{status:409,headers:{'X-Request-Id':requestId}});
       Object.defineProperty(response,'url',{value:String(input)});
+      if(unreadable)await response.text();
       return response;
     }));
     reportHttpError('POST','/invites/[redacted]',409,undefined,'invites');
-    await assert.rejects(api.request('POST',accept),error=>error instanceof ApiError&&
+    await assert.rejects(api.request('POST',accept),error=>error instanceof InvitationStateConflict&&
       error.code==='invite_expired'&&error.message==='Ce lien d’invitation a expiré.');
     body=JSON.stringify({code:'insufficient_tokens',detail:'Un joueur n’a pas assez de jetons.'});
-    await assert.rejects(api.request('POST',accept),error=>error instanceof ApiError&&
+    await assert.rejects(api.request('POST',accept),error=>error instanceof InvitationStateConflict&&
       error.code==='insufficient_tokens'&&error.message==='Un joueur n’a pas assez de jetons.');
     assert.equal(reports.length,0);
 
     body=JSON.stringify({code:'private-unknown-code',detail:'private-response-body private-invite-proof'});
     await assert.rejects(api.request('POST',accept),/Something went wrong/);
     await assert.rejects(api.request('POST',accept),ApiError);
-    body='invalid JSON with private-response-body';
     requestId='private-header-value';
-    await assert.rejects(api.request('POST',opponent),ApiError);
+    body='invalid JSON with private-response-body';
+    await assert.rejects(api.request('POST',accept),/Something went wrong/);
+    for(const incomplete of ['null','[]','{}','{"code":"invite_expired","detail":" "}','{"detail":"private-response-body"}']){
+      body=incomplete;
+      await assert.rejects(api.request('POST',accept),/Something went wrong/);
+    }
+    for(const empty of ['', ' \n ']){
+      body=empty;
+      await assert.rejects(api.request('POST',accept),/Something went wrong/);
+    }
+    body='private-response-body';
+    unreadable=true;
+    await assert.rejects(api.request('POST',accept),/Something went wrong/);
     assert.deepEqual(reports.map(report=>(report.diagnostics.automatic_error as {httpFailure:unknown}).httpFailure),[
-      {method:'POST',status:409,operation:'invite_accept',requestId:'0123456789abcdef'},
-      {method:'POST',status:409,operation:'invite_opponent'},
+      {method:'POST',status:409,operation:'invite_accept',inviteAcceptResponseClass:'unrecognized',requestId:'0123456789abcdef'},
+      ...['malformed','incomplete','empty','unreadable'].map(inviteAcceptResponseClass=>({
+        method:'POST',status:409,operation:'invite_accept',inviteAcceptResponseClass,
+      })),
     ]);
     assert.doesNotMatch(JSON.stringify(reports),/private-invite-proof|private-response-body|private-unknown-code|private-header-value/);
   } finally {configureReporter(()=>{});}

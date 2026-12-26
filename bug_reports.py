@@ -44,6 +44,8 @@ _GAME_FAILURE_STAGES = frozenset({"presentation_evaluation", "scene_preparation"
 # with the route categories in static/shared/bug-report-outbox.js.
 _FORBIDDEN_WRITE = re.compile(r"HTTP 403 (?:POST|PUT|PATCH|DELETE)")
 _INVITATION_OPERATIONS = frozenset({"invite_accept", "invite_revoke", "invite_create", "invite_opponent"})
+# Keep in sync with the shared outbox's invite acceptance response classes.
+_INVITE_ACCEPT_RESPONSE_CLASSES = frozenset({"empty", "unreadable", "malformed", "incomplete", "unrecognized"})
 _HTTP_OPERATIONS = frozenset({
     "service_health", "platform_startup", "localization", "game_catalog", "game_cover",
     "notifications", "sign_in", "matches", "invites", "messaging", "store",
@@ -302,6 +304,10 @@ def prepare_report_limits(previous_by_key, row):
         if error.get("kind") == "http_error" and message == "HTTP 409 POST" and isinstance(operation, str):
             if operation in _INVITATION_OPERATIONS:
                 stable.append(operation)
+                response_class = error.get("inviteAcceptResponseClass")
+                if (operation == "invite_accept" and error.get("status") == 409 and error.get("method") == "POST"
+                        and isinstance(response_class, str) and response_class in _INVITE_ACCEPT_RESPONSE_CLASSES):
+                    stable.append(response_class)
         if (error.get("kind") == "http_error" and isinstance(message, str) and _FORBIDDEN_WRITE.fullmatch(message)
                 and isinstance(operation, str) and operation in _HTTP_OPERATIONS and operation != "unknown"):
             stable.append(operation)
@@ -729,6 +735,7 @@ def report_diagnostics(report):
         operation = error.get("operation")
         step = error.pop("signInStep", None)
         request_id = error.pop("requestId", None)
+        response_class = error.pop("inviteAcceptResponseClass", None)
         if error.get("kind") == "http_error":
             invitation = (isinstance(operation, str) and operation in _INVITATION_OPERATIONS
                           and error.get("status") == 409 and error.get("method") == "POST")
@@ -742,6 +749,9 @@ def report_diagnostics(report):
                 error["signInStep"] = step
             if (sign_in or invitation) and isinstance(request_id, str) and _REQUEST_ID.fullmatch(request_id):
                 error["requestId"] = request_id
+            if (invitation and operation == "invite_accept" and isinstance(response_class, str)
+                    and response_class in _INVITE_ACCEPT_RESPONSE_CLASSES):
+                error["inviteAcceptResponseClass"] = response_class
         value = {**value, "automatic_error": error}
     return _recent_diagnostics(clean_diagnostics(value))
 

@@ -52,6 +52,28 @@ test('automatic HTTP evidence survives compaction with empty or incomplete reque
   }
 });
 
+test('automatic invite acceptance evidence keeps only an allowlisted response class', async () => {
+  const {outbox} = fixture();
+  for (const [operation, status, responseClass, expected] of [
+    ['invite_accept', 409, 'malformed', 'malformed'],
+    ['invite_accept', 409, 'https://example.test/invites/private-code', undefined],
+    ['invite_accept', 409, {detail: 'private-body'}, undefined],
+    ['invite_accept', 403, 'malformed', undefined],
+    ['invite_revoke', 409, 'malformed', undefined],
+  ]) {
+    const sent = await outbox.submit('account', {automatic: true, diagnostics: {
+      automatic_error: {
+        kind: 'http_error', message: 'HTTP 409 POST',
+        httpFailure: {method: 'POST', status, operation, inviteAcceptResponseClass: responseClass,
+          requestId: '0123456789abcdef', detail: 'private-body'},
+      },
+    }}, async report => report, {ask: async () => true, current: () => true});
+    assert.equal(sent.diagnostics.automatic_error.inviteAcceptResponseClass, expected);
+    assert.equal(sent.diagnostics.automatic_error.requestId, status === 409 ? '0123456789abcdef' : undefined);
+    assert.doesNotMatch(JSON.stringify(sent), /example\.test|private-code|private-body/);
+  }
+});
+
 test('full storage sends an online bug report directly with its submission key', async () => {
   const {outbox, entries, isLocked} = fixture({writeError: quotaError()});
   let sends = 0;

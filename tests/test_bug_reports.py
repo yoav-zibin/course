@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import pytest
 from starlette.requests import ClientDisconnect, Request
 
-from game_platform.bug_reports import MAX_REPORT_BYTES, REPORTS_PER_DAY, report_diagnostics
+from game_platform.bug_reports import MAX_REPORT_BYTES, REPORTS_PER_DAY, prepare_report_limits, report_diagnostics
 from game_platform.json_file_store import JsonFileStore
 from game_platform.query_store import QueryStore
 from game_platform.service import ConflictError, TooManyRequestsError
@@ -90,6 +90,44 @@ def test_invitation_conflict_diagnostics_validate_action_and_request_id(status, 
     }})
     error = report_diagnostics(report)["automatic_error"]
     assert (error["operation"], error.get("requestId")) == expected
+
+
+@pytest.mark.parametrize(("kind", "method", "status", "operation", "response_class", "expected"), [
+    *[("http_error", "POST", 409, "invite_accept", value, value)
+      for value in ("empty", "unreadable", "malformed", "incomplete", "unrecognized")],
+    ("http_error", "POST", 409, "invite_accept", "https://example.test/invites/private-code", None),
+    ("http_error", "POST", 409, "invite_accept", {"detail": "private-body"}, None),
+    ("http_error", "POST", 409, "invite_accept", None, None),
+    ("http_error", "POST", 409, "invite_revoke", "malformed", None),
+    ("http_error", "POST", 403, "invite_accept", "malformed", None),
+    ("http_error", "GET", 409, "invite_accept", "malformed", None),
+    ("unexpected_error", "POST", 409, "invite_accept", "malformed", None),
+])
+def test_invite_accept_response_class_is_allowlisted(kind, method, status, operation, response_class, expected):
+    report = SimpleNamespace(automatic=True, diagnostics={"automatic_error": {
+        "kind": kind, "method": method, "status": status, "operation": operation,
+        "inviteAcceptResponseClass": response_class,
+    }})
+    error = report_diagnostics(report)["automatic_error"]
+    if expected is None:
+        assert "inviteAcceptResponseClass" not in error
+    else:
+        assert error["inviteAcceptResponseClass"] == expected
+
+
+def test_invite_accept_deduplication_distinguishes_categories_and_ignores_request_id():
+    def conflict(response_class, request_id):
+        return row(automatic=True, text="Automatic client error (http_error): HTTP 409 POST",
+                   diagnostics={"automatic_error": {
+                       "kind": "http_error", "method": "POST", "status": 409, "message": "HTTP 409 POST",
+                       "operation": "invite_accept", "inviteAcceptResponseClass": response_class,
+                       "requestId": request_id,
+                   }})
+
+    quotas = prepare_report_limits({"client": None}, conflict("empty", "0123456789abcdef"))
+    assert quotas is not None
+    assert prepare_report_limits(quotas, conflict("empty", "fedcba9876543210")) is None
+    assert prepare_report_limits(quotas, conflict("malformed", "fedcba9876543210")) is not None
 
 
 def test_interrupted_upload_is_logged_as_client_cancellation(monkeypatch, caplog):

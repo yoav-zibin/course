@@ -83,6 +83,7 @@
     [/^\/matches\/[^/]+\/invite-opponent\/?$/, "invite_opponent"],
   ];
   const invitationLabels = new Set(invitationActions.map(([, label]) => label));
+  const inviteAcceptResponseClasses = new Set(["empty", "unreadable", "malformed", "incomplete", "unrecognized"]);
   const operationLabels = new Set(["sign_in", ...operations.map(([, label]) => label), ...invitationLabels]);
   function invitationConflictAction(method, pathname, status) {
     if (status === 409 && method.toUpperCase() === "POST") {
@@ -100,6 +101,8 @@
       failure.operation === "sign_in" && signInStepLabels.has(failure.signInStep) ? failure.signInStep : undefined;
     const invitation = failure.status === 409 && failure.method === "POST" && invitationLabels.has(failure.operation);
     const requestId = (signInStep || invitation) && safeRequestId(failure.requestId);
+    const inviteAcceptResponseClass = invitation && failure.operation === "invite_accept" &&
+      inviteAcceptResponseClasses.has(failure.inviteAcceptResponseClass) ? failure.inviteAcceptResponseClass : undefined;
     return {
       method: httpMethods.has(failure.method) ? failure.method : "UNKNOWN",
       status: failure.status,
@@ -107,6 +110,7 @@
         (!invitationLabels.has(failure.operation) || invitation) ? failure.operation : "unknown",
       ...(signInStep ? {signInStep} : {}),
       ...(requestId ? {requestId} : {}),
+      ...(inviteAcceptResponseClass ? {inviteAcceptResponseClass} : {}),
     };
   }
   function classifyHttpFailure(method, path, status, signInMetadata) {
