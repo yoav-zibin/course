@@ -28,7 +28,7 @@ import {DailySeedBanner} from './DailySeed';
 import {MatchReactions} from './MatchReactions';
 import {TurnClock} from './TurnClock';
 import {GameInstructions} from './GameInstructions';
-import {isSinglePlayerMatch, matchKind} from './match-kind';
+import {isSinglePlayerMatch, isUnmatchedRandomOpening, matchKind, waitingForRandomOpponents} from './match-kind';
 import {RemoveSavedMatch} from './RemoveSavedMatch';
 import type {MatchHistoryController} from './matchHistory';
 import {matchGameName,matchHandoffNotice} from './match-game';
@@ -134,10 +134,11 @@ export function MatchStage({focused=false,openChat,chat,chatFullscreen=false,clo
   const waitingActions=<Row>{computerPractice&&<Button disabled={p.loading||!game?.server_code||!targetPlayers} onPress={()=>chooseComputerDifficulty('practice')}>{copyText('Play against the computer')}</Button>}
     <Button secondary onPress={()=>{onCloseMenu();navigate('games');}}>{copyText('Play another game')}</Button></Row>;
   const availableSeat=!match.tournament_id&&!singlePlayer&&!randomOpponent&&waiting&&(awaitingRematch?Boolean(match.can_respond_to_rematch):targetPlayers!==null&&activePlayers<targetPlayers);
-  const multiplayerResign=!singlePlayer&&match.status==='ongoing';
-  const canLeave=over?Boolean(p.account&&match.players.some(player=>player.kind==='human'&&player.user_id===p.account?.id)):participant&&!checkingIn&&(waiting||Boolean(game?.allows_leave_mid_match));
+  const unmatchedOpening=isUnmatchedRandomOpening(match);
+  const multiplayerResign=!singlePlayer&&match.status==='ongoing'&&!unmatchedOpening;
+  const canLeave=over?Boolean(p.account&&match.players.some(player=>player.kind==='human'&&player.user_id===p.account?.id)):participant&&!checkingIn&&(waiting||unmatchedOpening||Boolean(game?.allows_leave_mid_match));
   const turns=match.turn_of_player_indices||[];
-  const waitingForOpponents=match.matchmaking_paused||match.players.some(player=>player.vacant&&turns.includes(player.player_index));
+  const waitingForOpponents=waitingForRandomOpponents(match);
   const yourTurn=participant&&!match.matchmaking_paused&&Boolean(seat&&turns.includes(seat.player_index));
   const hasMultiplayerTurn=!singlePlayer&&match.status==='ongoing'&&yourTurn;
   const communityTurnLabel=yourTurn?copyText('Your turn'):seat?copyText('Waiting for another player'):copyText('Log in to play');

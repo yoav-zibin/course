@@ -9,6 +9,17 @@ export function matchKind(match: Match): MatchKind {
 
 export function isSinglePlayerMatch(match: Match): boolean { return matchKind(match) !== 'multiplayer'; }
 
+export function waitingForRandomOpponents(match: Match, turns = match.turn_of_player_indices): boolean {
+  return match.status === 'ongoing' && (Boolean(match.matchmaking_paused)
+    || match.players.some(player => player.vacant && turns?.includes(player.player_index)));
+}
+
+export function isUnmatchedRandomOpening(match: Match): boolean {
+  return match.status === 'ongoing' && Boolean(match.random_opponent)
+    && match.players.some(player => player.vacant)
+    && match.players.filter(player => player.kind === 'human' && player.user_id && player.active !== false).length === 1;
+}
+
 export function singlePlayerMatches(cloud: Match[], device: Match[]): Match[] {
   const matches = new Map<string, Match>();
   for (const match of [...cloud, ...device]) if (isSinglePlayerMatch(match)) matches.set(match.id, match);

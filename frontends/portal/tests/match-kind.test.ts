@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Match} from '../src/core/types';
-import {isSinglePlayerMatch, matchKind, matchSection, multiplayerMatches, singlePlayerMatches} from '../src/ui/match-kind';
+import {isSinglePlayerMatch, isUnmatchedRandomOpening, matchKind, matchSection, multiplayerMatches, singlePlayerMatches, waitingForRandomOpponents} from '../src/ui/match-kind';
 
 const match = (id: string, fields: Partial<Match> = {}): Match => ({id, game_id:'g', game_version:1, owner_user_id:'alice', status:'ongoing', players:[], turn_of_player_indices:[0], move_count:0, created_at:'2026-11-20T00:00:00Z', ...fields});
 
@@ -44,4 +44,24 @@ test('only an active player gets Your turn, including when both players can move
   const simultaneous = match('both', {players:[seat], turn_of_player_indices:[0,1]});
   assert.equal(matchSection(simultaneous, 'alice'), 'your-turn');
   assert.equal(matchSection({...simultaneous, players:[{...seat, active:false}]}, 'alice'), 'opponent-turn');
+});
+
+const opener = {id:'a', user_id:'alice', kind:'human' as const, player_index:0};
+const vacancy = {id:'b', user_id:null, kind:'human' as const, player_index:1, vacant:true};
+
+test('a random opening can still be left while only the opener is seated', () => {
+  const opening = match('random', {random_opponent:true, players:[opener, vacancy]});
+  assert.equal(isUnmatchedRandomOpening(opening), true);
+  const opponent = {...vacancy, user_id:'bob', vacant:false};
+  assert.equal(isUnmatchedRandomOpening({...opening, players:[opener, opponent]}), false);
+  assert.equal(isUnmatchedRandomOpening({...opening, players:[opener, opponent, {...vacancy, id:'c', player_index:2}]}), false);
+  assert.equal(isUnmatchedRandomOpening({...opening, status:'over'}), false);
+});
+
+test('random matchmaking shows a wait during a vacant turn or a paused opening', () => {
+  const opening = match('random', {random_opponent:true, players:[opener, vacancy], turn_of_player_indices:[1]});
+  assert.equal(waitingForRandomOpponents(opening), true);
+  assert.equal(waitingForRandomOpponents(opening, [0]), false);
+  assert.equal(waitingForRandomOpponents({...opening, matchmaking_paused:true}, [0, 1]), true);
+  assert.equal(waitingForRandomOpponents({...opening, players:[opener, {...vacancy, user_id:'bob', vacant:false}]}), false);
 });

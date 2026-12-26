@@ -28,7 +28,7 @@ import {matchGameName} from './match-game';
 import {AgentTeaser} from './PersonalAgent';
 import {GameSearch} from './GameSearch';
 import {CatalogCovers, CoversContext, GameCover} from './GameCover';
-import {matchKind, matchRow, matchSection, multiplayerMatches, singlePlayerMatches, type MatchSection} from './match-kind';
+import {matchKind, matchRow, matchSection, multiplayerMatches, singlePlayerMatches, waitingForRandomOpponents, type MatchSection} from './match-kind';
 import {breakdownByKind, bulkIdentity, eligibleBulkTargets, matchBulkEligible, type BulkTarget} from './match-bulk-delete';
 import {readLocalUiTest} from '../platform/legacy';
 import {RemoveSavedMatch} from './RemoveSavedMatch';
@@ -513,7 +513,7 @@ function MatchCard({match,local=false,carousel=false,turnLabels}: {match: Match;
   const seat=match.players.find(player=>player.user_id===identity);
   const section=matchSection(match,identity),turn=section==='your-turn';
   const status=section!=='finished'&&seat?.active===false?copyText('Left'):
-    match.matchmaking_paused||match.players.some(player=>player.vacant&&match.turn_of_player_indices?.includes(player.player_index))
+    waitingForRandomOpponents(match)
     ?copyText('Waiting for opponents'):local&&section==='opponent-turn'?copyText("Ongoing"):sectionTitle(section);
   const opponents=match.players.filter(player=>!player.vacant&&player.user_id!==identity).map(player=>player.name||p.profiles[player.user_id||'']?.display_name||(player.kind==='computer'?copyText('Computer {v0}',{v0:player.player_index+1}):copyText('Player {v0}',{v0:player.player_index+1})));
   const title=opponents.length?copyText('{v0} against {v1}',{v0:name,v1:opponents.join(', ')}):name;
