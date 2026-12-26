@@ -79,7 +79,8 @@ def serve():
         game = Game(
             id=package["id"], version=1, name=package["name"], description=package["description"],
             code="", server_code=package["server_code"], game_schemas=package["game_schemas"],
-            rules=GameRules(tuple(package["allowed_player_counts"]), False, False),
+            rules=GameRules(allowed_player_counts=tuple(package["allowed_player_counts"]),
+                            allows_leave_mid_match=False, allows_join_mid_match=False),
             all_state_public=True, import_package={**package, "version": 1},
             created_at=now, updated_at=now,
         )

@@ -2,7 +2,7 @@ import {expect,test,type Page} from '@playwright/test';
 import {loginAs,selectDrawerItem} from './helpers';
 
 type Identity={id:string;display_name:string;email:string};
-type Auth={user_id:string;password:string;is_verified:boolean;linked_accounts:{kind:string}[]};
+type Auth={user_id:string;display_name:string;password:string;is_verified:boolean;linked_accounts:{kind:string}[]};
 type Pair={players:string[];bye:boolean;winner:string|null;
   games:{code:string;ready_by?:string;checked_in?:boolean;result?:string}[]};
 type Bracket={id:string;start:string;status:string;entrant_count:number;entry_tokens:number;
@@ -64,10 +64,13 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
     expect(start.ok(),`Send login email for player ${index+1}`).toBeTruthy();
     const {verification_id}=await start.json();
     const {code:otp}=await read<{code:string}>('/__tournament/email/'+identity.email);
-    const finish=await request.post('/auth/email/verify',{data:{verification_id,code:otp}});
+    const finish=await request.post('/auth/email/verify',{
+      data:{verification_id,code:otp,display_name:identity.display_name},
+    });
     expect(finish.ok(),`Verify login email for player ${index+1}`).toBeTruthy();
     const auth:Auth=await finish.json();
     expect(auth.user_id).toBe(identity.id);
+    expect(auth.display_name).toBe(identity.display_name);
     expect(auth.is_verified).toBe(true);
     expect(auth.linked_accounts.map(account=>account.kind)).toContain('email');
     sessions.set(identity.display_name,{'X-User-Id':auth.user_id,'X-User-Password':auth.password});
@@ -136,7 +139,7 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
         }
         for(const pair of pairs){
           const game=pair.games[0];
-          expect(game.ready_by).toBe(plus(start,300));
+          expect(new Date(game.ready_by!).toISOString()).toBe(plus(start,300));
           const matchId=(await read<{match:Match}>('/invites/'+game.code)).match.id;
           const path='/matches/'+matchId;
           // Put the clock-expiration case last so no other play-in misses check-in.
@@ -196,7 +199,7 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
         const updated=await bracket();
         for(const pair of updated.rounds[day].pairs) expect(pair.winner).toBeTruthy();
         if(day<3){
-          expect(updated.rounds[day+1].start).toBe(plus(start,86400));
+          expect(new Date(updated.rounds[day+1].start).toISOString()).toBe(plus(start,86400));
           start=updated.rounds[day+1].start;
         }
       });
