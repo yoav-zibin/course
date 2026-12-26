@@ -245,7 +245,8 @@ def ios_frame(index, result):
                 print('Waiting for the ranked daily result to paint',index,flush=True)
                 image.close()
                 continue
-            result['failure']=result.get('failure') or 'Ranked daily result not painted'
+            image.close()
+            raise MissingComparisonFrame('Ranked daily result not painted')
         if not ios_store_ready(keys[index], image):
             if attempt < 3:
                 print('Waiting for equipped items panel state',index,flush=True)
@@ -385,8 +386,7 @@ try:
                 if incomplete_ios(index,result):
                     result['failure']=result.get('failure') or 'Empty or stale client area'
             except MissingComparisonFrame as exc:
-                # Restarting this screen cannot recover a timed-out predecessor.
-                # Fail the comparison and retain the remaining independent views.
+                # Keep the failure and continue with independent checkpoints.
                 result['failure']='. '.join(filter(None, [result.get('failure'), str(exc)]))
                 break
             # A React exception is evidence of a broken screen. Keep the
