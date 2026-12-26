@@ -98,14 +98,15 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     return notice;
   };
 
-  const atEleven=async(day:number,names:string[],tag:string,body:RegExp)=>{
+  const atEleven=async(day:number,names:string[]|(()=>Promise<string[]>),tag:string,body:RegExp)=>{
     await advance(`2026-12-${day}T15:59:00Z`);
     const before=await read<Push[]>(request,'/__tournament/push');
     expect(before.filter(push=>push.tag.endsWith(tag))).toHaveLength(0);
     await advance(`2026-12-${day}T16:00:00Z`);
+    const notified=typeof names==='function'?await names():names;
     const delivered=(await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith(tag));
-    expect(delivered.map(push=>push.recipient).sort()).toEqual(names.map(name=>accountFor(name).id).sort());
-    for(const name of names){
+    expect(delivered.map(push=>push.recipient).sort()).toEqual(notified.map(name=>accountFor(name).id).sort());
+    for(const name of notified){
       const notice=await showNotification(name,body);
       await notice.click();
       await expect(pageFor(name).getByTestId('tournament-page')).toBeVisible();
@@ -113,7 +114,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     }
     // Pumping the same tick again must not send the reminder twice.
     await advance(`2026-12-${day}T16:00:00Z`);
-    expect((await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith(tag))).toHaveLength(names.length);
+    expect((await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith(tag))).toHaveLength(notified.length);
   };
 
   const checkIn=async(pair:Pair)=>{
@@ -207,6 +208,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const scheduledEntry=entries.getByText('Start scheduled · 4 entered',{exact:true});
     await expect(scheduledEntry).toBeVisible();
     await expect(entries.getByText(/^First matches: Dec 15, 2026/)).toBeVisible();
+    await expect(entries.getByText(/More players can still join.*one hour before the tournament starts/)).toBeVisible();
     await expect(entries.getByTestId('tournament-countdown')).toHaveText(/^Starts in \d{2}:\d{2}:\d{2}$/);
     await capture(pageFor(ava),'scheduled-matches',scheduledEntry);
     const leaveMatches=entries.getByRole('button',{name:'Leave tournament and refund 300 tokens',exact:true});
@@ -228,32 +230,46 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const confirmation=await showNotification(ava,/has reached its minimum/i);
     await expect(confirmation.getByTestId('tournament-countdown')).toHaveText('Starts in 01:15:00');
 
-    await atEleven(15,[ava,ben,cam,dee,eli],'-reminder',/tournament starts within an hour/i);
-    await pageFor(ava).goto('/portal');
-    const reminder=pageFor(ava).getByTestId('tournament-reminder');
+    await atEleven(15,async()=>(await bracket()).rounds[0].pairs.filter(pair=>!pair.bye).flatMap(pair=>pair.players),
+      '-reminder',/tournament starts within an hour/i);
+    const locked=await bracket();
+    expect(locked.can_enter).toBe(false);
+    const lockedOpening=locked.rounds[0].pairs;
+    expect(lockedOpening.every(pair=>!pair.games.length)).toBe(true);
+    const byes=lockedOpening.filter(pair=>pair.bye);
+    expect(byes).toHaveLength(3);
+    const starter=lockedOpening.find(pair=>!pair.bye)!.players[0];
+    const byeCard=await showBracket(byes[0].players[0]);
+    const byeAtLock=byeCard.getByTestId('tournament-summary');
+    await expect(byeAtLock.getByText('You skip the first round and play your first match in Round 2.')).toBeVisible();
+    await expect(byeAtLock.getByTestId('tournament-countdown')).toHaveCount(0);
+    const starterPage=pageFor(starter);
+    const firstRound=await showBracket(starter);
+    await expect(firstRound.getByText('You’re playing in Round 1.')).toBeVisible();
+    await starterPage.goto('/portal');
+    const reminder=starterPage.getByTestId('tournament-reminder');
     await expect(reminder).toHaveCount(0);
     await advance('2026-12-15T16:58:00Z');
     await expect(reminder.getByText('Your tournament starts soon',{exact:true})).toBeVisible();
     const goToTournament=reminder.getByRole('button',{name:'Go to tournament',exact:true});
-    await capture(pageFor(ava),'starts-soon',goToTournament);
+    await capture(starterPage,'starts-soon',goToTournament);
     await goToTournament.click();
-    const tournamentPage=pageFor(ava).getByTestId('tournament-page');
+    const tournamentPage=starterPage.getByTestId('tournament-page');
     await expect(tournamentPage).toBeVisible();
     await expect(reminder).toBeVisible();
     const countdown=tournamentPage.getByTestId('tournament-summary').getByTestId('tournament-countdown');
     await expect(countdown).toHaveText('Starts in 00:02:00');
     await expect(reminder.getByTestId('tournament-countdown')).toHaveText('Starts in 00:02:00');
-    await pageFor(ava).clock.setFixedTime(new Date('2026-12-15T16:59:50Z'));
+    await starterPage.clock.setFixedTime(new Date('2026-12-15T16:59:50Z'));
     await expect(countdown).toHaveText('Starts in 00:00:10');
-    await pageFor(ava).clock.setFixedTime(new Date('2026-12-15T16:59:51Z'));
+    await starterPage.clock.setFixedTime(new Date('2026-12-15T16:59:51Z'));
     await expect(countdown).toHaveText('Starts in 00:00:09');
     await advance('2026-12-15T17:00:00Z');
-    await showBracket(ava);
+    await showBracket(starter);
     await expect(countdown).toHaveCount(0);
     const opening=(await bracket()).rounds[0].pairs;
-    const byes=opening.filter(pair=>pair.bye);
+    expect(opening.map(pair=>pair.players)).toEqual(lockedOpening.map(pair=>pair.players));
     const playIn=opening.filter(pair=>!pair.bye);
-    expect(byes).toHaveLength(3);
     expect(playIn).toHaveLength(1);
     const entrant=playIn[0].players[0];
     const entrantBracket=await showBracket(entrant);

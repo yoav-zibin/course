@@ -322,11 +322,7 @@ def registration(platform, code, caller, body, game=None):
             row["confirmation_pending"] = [entry["id"] for entry in row["entrants"]]
             queue(platform, row["id"], now)
         elif row["status"] == "scheduled":
-            user = notify_confirmation(platform, row, user)
-            if now >= row["start"] - NOTICE:
-                notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder",
-                               starts_at=row["start"])
-                row.setdefault("noticed", []).append(user.id)
+            notify_confirmation(platform, row, user)
         store.raw_put(store.ref("tournaments", row["id"]), row)
         if create:
             store.raw_put(pointer, {"id": row["id"]})
@@ -384,7 +380,8 @@ def registration_open(row, now):
         return False
     if row["status"] == "registration":
         return True
-    return "tier" in row and row["status"] == "scheduled" and now < row["start"]
+    return ("tier" in row and row["status"] == "scheduled" and not row["rounds"]
+            and now < row["start"] - NOTICE)
 
 
 def tournament_path(row):
@@ -617,12 +614,21 @@ def advance(platform, tournament_id):
         store.raw_put(ref, row)
         queue(platform, row["id"], now)
         return
-    if row["status"] == "scheduled" and "tier" in row and now < row["start"]:
-        round_reminders(platform, row, ref, row, [entry["id"] for entry in row["entrants"]], now, first=True)
-        return
     days = row["rounds"]
-    if not days:
-        days.append({"start": row["start"], "pairs": pairs_for_round(row)})
+    if row["status"] == "scheduled":
+        start = row["start"]
+        lock_at = start - NOTICE if "tier" in row else start
+        if now < lock_at:
+            queue(platform, tournament_id, lock_at)
+            return
+        if not days:
+            days.append({"start": start, "pairs": pairs_for_round(row)})
+            if now < start:
+                store.raw_put(ref, row)
+        if now < start:
+            players = [uid for pair in days[0]["pairs"] if not pair.get("done") for uid in pair["players"]]
+            round_reminders(platform, row, ref, row, players, now, first=True)
+            return
         row["status"] = "playing"
     day = days[-1]
     if now < day["start"]:
@@ -936,10 +942,12 @@ def personal_view(store, row, known_ids, now):
                     current = game
                     upcoming = day["start"]
                 matches.append(game)
+    if status == "scheduled" and first_round_bye:
+        upcoming = None
     return {
         "id": row["id"], "code": row["code"], "name": row["name"], "status": status, **terms(row),
         "entrant_count": len(names), "start": row.get("start"), "next_start": upcoming,
-        "first_round_bye": first_round_bye,
+        "first_round_bye": first_round_bye, "first_round_finalized": bool(row["rounds"]),
         "champion": names.get(row.get("winner")), "runner_up": names.get(row.get("runner_up")),
         "withdrawal_entry_id": withdrawal_entry_id(row, now, entries),
         "past": status in PAST_STATUSES or eliminated, "current_match": current, "matches": matches,

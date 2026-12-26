@@ -6,7 +6,7 @@ import {copyText} from '../platform/i18n';
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp, type Portal} from './context';
-import {checkInTournamentMatch, tierName, tournamentEndpoint, tournamentStatus, TournamentWithdrawalDialog} from './Tournament';
+import {checkInTournamentMatch, FirstRoundNotice, tierName, tournamentEndpoint, tournamentStatus, TournamentWithdrawalDialog} from './Tournament';
 import {startTime, TournamentStart} from './TournamentStart';
 import {foreground} from './useLiveUpdates';
 
@@ -20,7 +20,7 @@ type PersonalTournament = {
   entrant_count:number; minimum:number; entry_tokens:number; winner_tokens?:number;
   runner_up_tokens?:number; gift_card_usd?:number; start:string|null; next_start:string|null;
   champion?:string; runner_up?:string; withdrawal_entry_id?:string|null;
-  first_round_bye?:boolean; current_match:TournamentMatch|null; matches:TournamentMatch[];
+  first_round_bye?:boolean; first_round_finalized?:boolean; current_match:TournamentMatch|null; matches:TournamentMatch[];
 };
 type TournamentPage = {active:PersonalTournament[]; items:PersonalTournament[]; next_cursor:string|null};
 const endpoint='/v2/users/me/tournaments';
@@ -216,7 +216,8 @@ function TournamentCard({row,past,onOpenMatch,onLeave,leaving,data}:{row:Persona
   return <Card testID={`my-tournament-${row.id}`} style={{gap:8}}>
     <Title small>{row.name} · {tierName(row.tier,row.tier_name)}</Title>
     <Copy>{tournamentStatus(row.status)} · {copyText('{v0} entered',{v0:row.entrant_count})}</Copy>
-    {!past&&row.first_round_bye&&<Copy>{copyText('You skip the first round and play your first match in Round 2.')}</Copy>}
+    {!past&&<FirstRoundNotice finalized={row.first_round_finalized} bye={row.first_round_bye}
+      scheduled={row.status==='scheduled'}/>}
     {past&&row.start?<Copy>{copyText('First matches: {v0}',{v0:formatActivityTimestamp(row.start,p.locale)})}</Copy>
       :start?<TournamentStart startsAt={start} locale={p.locale} counting={row.status==='scheduled'||row.status==='playing'} label={roundStart?'Round starts {v0}':'First matches: {v0}'}/>
       :row.status==='registration'&&<Copy>{copyText('Starts after at least {v0} players enter',{v0:row.minimum})}</Copy>}

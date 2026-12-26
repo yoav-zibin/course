@@ -101,13 +101,15 @@ export function NotificationItem({item,onOpen,tournaments}: {
   const {pending:opening,perform}=usePendingAction();
   const [error,setError]=useState('');
   const actionLabel=item.event==='match_over'?copyText('Open match'):'';
-  // An inbox entry saved before timestamps were added can still count down
-  // to the first round of its own scheduled edition.
-  const target=!item.tournament_starts_at&&item.event==='tournament'?notificationTarget(item.url,p.baseUrl):null;
-  const upcoming=target?.kind==='tournament'&&target.edition?
-    tournaments.find(row=>row.id===target.edition&&row.status==='scheduled')?.start:undefined;
-  const startsAt=item.tournament_starts_at??upcoming;
-  const countdown=useTournamentCountdown(startsAt,p.locale);
+  const target=item.event==='tournament'?notificationTarget(item.url,p.baseUrl):null;
+  const tournament=target?.kind==='tournament'&&target.edition?
+    tournaments.find(row=>row.id===target.edition):undefined;
+  // Older notices use the edition's opening time. A player with a confirmed
+  // bye has no match at that time.
+  const startsAt=item.tournament_starts_at??(tournament?.status==='scheduled'?tournament.start:undefined);
+  const openingBye=tournament?.first_round_bye&&startsAt&&tournament.start&&
+    Date.parse(startsAt)===Date.parse(tournament.start);
+  const countdown=useTournamentCountdown(openingBye?undefined:startsAt,p.locale);
   const start=countdown&&startsAt?startTime(startsAt):'';
   const accessibilityLabel=[item.title+'.',item.body,start,countdown,actionLabel].filter(Boolean).join(' ');
   return <Pressable accessibilityRole="button" accessibilityLabel={playerText(accessibilityLabel)} accessibilityState={{disabled:opening,busy:opening}} disabled={opening} testID={`notification-${item.id}`}

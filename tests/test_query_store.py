@@ -2584,12 +2584,11 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
         inbox = api.ok("GET", "/users/me/notifications", as_user=user_id)["items"]
         notice = next(item for item in inbox if item["id"] == confirmations[0].id)
         assert dt.datetime.fromisoformat(notice["tournament_starts_at"]) == confirmations[0].tournament_starts_at
-    now = dt.datetime(2026, 12, 25, 16, 0, tzinfo=dt.UTC)
+    now = dt.datetime(2026, 12, 25, 15, 59, 59, tzinfo=dt.UTC)
     platform.run_due_jobs()
-    assert set(store.raw_get(ref)["noticed"]) == set(entrants[:4])
+    assert not store.raw_get(ref)["noticed"]
     assert not store.raw_get(ref)["rounds"]
     monkeypatch.setattr(app_content, "tournaments", app_content.TournamentSettings(entry_tokens=400))
-    now += dt.timedelta(minutes=15)
     api.ok("POST", path + "/enter", as_user=entrants[4], json={**body, "tournament_id": edition})
     last_entrant = store.get_user(entrants[4])
     assert last_entrant and last_entrant.token_balance == 750
@@ -2611,9 +2610,26 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
     assert store.get_user(first).token_balance == 750
 
-    now = store.raw_get(ref)["start"]
+    now += dt.timedelta(seconds=1)
+    assert not status(first)["can_enter"]
     late = api.request("POST", path + "/enter", as_user=entrants[5], json=body)
     assert late.status_code == 409
+    assert store.get_user(entrants[5]).token_balance == 1000
+    platform.run_due_jobs()
+    locked = store.raw_get(ref)
+    opening = locked["rounds"][0]
+    assert locked["status"] == "scheduled"
+    assert all(not pair["matches"] for pair in opening["pairs"])
+    round_one_players = {uid for pair in opening["pairs"] if not pair.get("done") for uid in pair["players"]}
+    assert len(round_one_players) == 2
+    assert set(locked["noticed"]) == round_one_players
+    for uid in entrants[:5]:
+        item = personal(uid)[0]
+        assert item["first_round_finalized"]
+        assert item["first_round_bye"] == (uid not in round_one_players)
+        assert bool(item["next_start"]) == (uid in round_one_players)
+
+    now = locked["start"]
     assert status(first)["withdrawal_entry_id"] is None
     assert personal(first)[0]["withdrawal_entry_id"] is None
     assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
@@ -2622,6 +2638,7 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
             platform.run_due_jobs()
         round_row = store.raw_get(ref)["rounds"][round_index]
         if round_index == 0:
+            assert [pair["players"] for pair in round_row["pairs"]] == [pair["players"] for pair in opening["pairs"]]
             assert sum(len(pair["players"]) == 1 for pair in round_row["pairs"]) == 3
         matches = []
         for pair in round_row["pairs"]:

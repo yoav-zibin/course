@@ -224,6 +224,15 @@ export function TournamentWithdrawalDialog({tournament,online,onStay,onLeave}:{
   </Dialog>;
 }
 
+export function FirstRoundNotice({finalized,bye,scheduled}:{
+  finalized?:boolean;bye?:boolean;scheduled:boolean;
+}) {
+  if(bye)return <Copy>{copyText('You skip the first round and play your first match in Round 2.')}</Copy>;
+  if(!scheduled)return null;
+  return <Copy>{copyText(finalized?'You’re playing in Round 1.':
+    'More players can still join, which may change whether you play in Round 1. You’ll find out when registration closes one hour before the tournament starts.')}</Copy>;
+}
+
 export function TournamentPage({target,watch,onChange}:{target:TournamentLink;watch:(code:string)=>void;onChange:()=>void}) {
   const {p,openAccount,run,notifyStatus}=useApp();
   const [row,setRow]=useState<Tournament>();
@@ -349,7 +358,8 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       </>}
       {row&&<Copy accessibilityLiveRegion="polite">{tournamentStatus(row.status)}
         {row.entrant_count!=null?' · '+copyText('{v0} entered',{v0:row.entrant_count}):''}</Copy>}
-      {firstRoundBye&&<Copy>{copyText('You skip the first round and play your first match in Round 2.')}</Copy>}
+      {row?.entered&&<FirstRoundNotice finalized={Boolean(row.rounds?.length)} bye={firstRoundBye}
+        scheduled={row.status==='scheduled'}/>}
       {summaryStart&&<TournamentStart startsAt={summaryStart} locale={p.locale}
         counting={row?.status==='scheduled'||row?.status==='playing'} label={upcomingRound?'Round starts {v0}':'First matches: {v0}'}/>}
       {row?.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
@@ -381,13 +391,13 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       if(!pairs.length)return null;
       return <Card key={index} style={{gap:10}}>
         <Title small>{day.pairs.length===1?copyText('Final'):copyText('Round {v0}',{v0:index+1})}</Title>
-        {pairs.some(pair=>!pair.bye)&&<TournamentStart startsAt={day.start} locale={p.locale} counting={row.status==='playing'} muted/>}
+        {pairs.some(pair=>!pair.bye)&&<TournamentStart startsAt={day.start} locale={p.locale} counting={row.status==='scheduled'||row.status==='playing'} muted/>}
         {pairs.map((pair,position)=><View key={position} style={{gap:4}}>{showPair(pair)}</View>)}
       </Card>;
-    }):<BracketTree rounds={row.rounds} counting={row.status==='playing'}>{showPair}</BracketTree>:null}
+    }):<BracketTree rounds={row.rounds} counting={row.status==='scheduled'||row.status==='playing'}>{showPair}</BracketTree>:null}
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
-      <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>
+      <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until one hour before the tournament starts, while places remain.')}</Copy>
       <Copy>{copyText('You can withdraw for a refund until the tournament reaches its minimum. Once it is scheduled, your entry is locked.')}</Copy>
       <Copy>{copyText('One knockout round per day at noon EST (17:00 UTC). The number of rounds depends on the final field. Some players may advance with a first-round bye.')}</Copy>
       {timing?.ready_seconds? <Copy>{copyText('Check in within {v0}. The match starts when both players are ready.',{v0:duration(timing.ready_seconds)})}</Copy>:null}
