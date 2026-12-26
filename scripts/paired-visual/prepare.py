@@ -409,8 +409,11 @@ path.write_text(data.replace(entry, '''<View key={board.date+entry.user_id}
 # Observe layout of the actual error notice, not completion of the mock API.
 path=portal/'src/ui/components.tsx'
 notice='<View role={role} style={[styles.notice,'
+notice_text='<Copy style={[{flex: 1}, error && {color: colors.error}]}>{children}</Copy>'
 data=path.read_text()
-assert data.count(notice)==1
+assert data.count(notice)==data.count(notice_text)==1
+data=data.replace(notice_text,notice_text.replace('<Copy ','''<Copy
+    testID={globalThis.reviewInviteScroll&&error?'review-invite-error':undefined} '''))
 path.write_text(data.replace(notice,'''<View onLayout={event=>{
     const {width,height}=event.nativeEvent.layout;
     if(error && width>0 && height>0)globalThis.reviewNotice=message;

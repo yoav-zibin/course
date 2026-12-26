@@ -55,12 +55,23 @@ final class ChatTests: XCTestCase {
             XCTAssertEqual(XCTWaiter.wait(for: [edited], timeout: 5), .completed, "Clock value did not change")
             XCTAssertTrue(keyboard.exists, "Software keyboard closed while editing")
         }
+        XCTAssertEqual(app.textFields["Ready window in seconds"].firstMatch.value as? String, "3001")
         let create = require(app.buttons["Create invite"].firstMatch)
         XCTAssertLessThanOrEqual(create.frame.maxY, keyboard.frame.minY, "Create invite overlaps the keyboard")
         saveInviteCapture("edited")
         XCTAssertTrue(keyboard.exists, "Software keyboard closed before Create invite")
-        tap(create)
-        require(element("Not enough tokens to create a match."))
+        XCTAssertTrue(create.isHittable, "Create invite is covered or offscreen")
+        create.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let notice = app.staticTexts["review-invite-error"].firstMatch
+        let expected = "Not enough tokens to create a match."
+        let visible = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == YES AND label == %@", expected),
+                                                  object: notice)
+        let result = XCTWaiter.wait(for: [visible], timeout: 30)
+        if result != .completed {
+            saveInviteCapture("submit-failure")
+            XCTFail("Expected invite error after tapping Create invite. Notice: \(notice.exists ? notice.label : "missing")")
+            return
+        }
         saveInviteCapture("submit")
     }
 

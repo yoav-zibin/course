@@ -15,9 +15,11 @@ import {REACTION_EMOTES} from './src/core/reactions';
 
 const keys=Object.values(groups).flatMap(section=>Object.keys(section));
 const timedInvite=keys.indexOf('platform-edge-stakes+Invite your friends to play+Match options+5 ✦+3 min');
+const inviteReady={label:'Ready window in seconds',edited:'3001'};
+const inviteBank={label:'Time bank per player in seconds',edited:'6001'};
 const inviteKeyboardFields=new Map([
-  ['invite-keyboard-ready',{label:'Ready window in seconds',edited:'3001'}],
-  ['invite-keyboard-bank',{label:'Time bank per player in seconds',edited:'6001'}],
+  ['invite-keyboard-ready',inviteReady],
+  ['invite-keyboard-bank',inviteBank],
 ]);
 const special=['guest','loading','error','offline','ready','claimed','boundary','graphics','boards','invalid','visitors','ranked','unranked'];
 let renderError='';
@@ -34,6 +36,27 @@ async function waitForLayout(ready,description){
     await delay(100);
   }
   throw Error('Missing '+description+' layout');
+}
+async function focusInviteClock(label){
+  const scroll=globalThis.reviewInviteScroll?.current;
+  const input=nativeInput(label);
+  const bank=label===inviteBank.label;
+  if(!scroll||!input)throw Error('Missing invite clock input or scroll view');
+  if(bank){
+    scroll.scrollToEnd({animated:false});
+    await delay(250);
+  }
+  input.focus();
+  await waitForLayout(()=>input.isFocused()&&Boolean(Keyboard.metrics()?.height),
+    'focused clock input and software keyboard');
+  await delay(350);
+  if(bank){
+    scroll.scrollToEnd({animated:false});
+    await delay(250);
+  }
+  const keyboard=Keyboard.metrics();
+  if(!input.isFocused()||!keyboard?.height)throw Error('Clock field lost focus or the software keyboard closed');
+  return keyboard;
 }
 async function connect(show){
   if(Platform.OS==='web'){
@@ -57,8 +80,24 @@ async function connect(show){
       try{
         await waitForLayout(()=>registered(label,edited)&&nativeInput(label)?.isFocused()&&
           Boolean(Keyboard.metrics()?.height),'edited clock value with the software keyboard open');
+        if(ticket==='invite-keyboard-bank-edited'&&!registered(inviteReady.label,inviteReady.edited)){
+          throw Error('Ready window edit was lost when switching clock fields');
+        }
       }catch(error){failure=String(error);}
       output.write(JSON.stringify({ticket,failure,value:failure?null:edited,keyboard:Keyboard.metrics()}));
+      continue;
+    }
+    if(Platform.OS==='android'&&ticket==='invite-keyboard-bank'){
+      // Keep the same modal window and IME session while changing fields.
+      const editingReady=last==='invite-keyboard-ready-edited'&&registered(inviteReady.label,inviteReady.edited)&&
+        nativeInput(inviteReady.label)?.isFocused()&&Keyboard.isVisible();
+      last=ticket;
+      let failure='',keyboard;
+      try{
+        if(!editingReady)throw Error('Ready window must be edited with the keyboard open before switching fields');
+        keyboard=await focusInviteClock(inviteBank.label);
+      }catch(error){failure=String(error);}
+      output.write(JSON.stringify({ticket,failure,width,height,keyboard}));
       continue;
     }
     if(ticket==='invite-keyboard-submit'&&last==='invite-keyboard-bank-edited'){
@@ -591,23 +630,7 @@ export default function Paired(){
         if(keyboardField){
           await waitForLayout(()=>!Keyboard.isVisible()&&inviteScroll.current&&nativeInput(keyboardField),
             'clock input with keyboard closed');
-          const input=nativeInput(keyboardField);
-          const bank=keyboardField===inviteKeyboardFields.get('invite-keyboard-bank')?.label;
-          if(bank){
-            inviteScroll.current.scrollToEnd({animated:false});
-            await delay(250);
-          }
-          input.focus();
-          await waitForLayout(()=>input.isFocused()&&Boolean(Keyboard.metrics()?.height),'focused clock input and software keyboard');
-          await delay(350);
-          // Exercise scrolling with the keyboard open while the production
-          // dialog owns the footer and keyboard layout.
-          if(bank){
-            inviteScroll.current.scrollToEnd({animated:false});
-            await delay(250);
-          }
-          keyboard=Keyboard.metrics();
-          if(!input.isFocused()||!keyboard?.height)throw Error('Clock field lost focus or the software keyboard closed');
+          keyboard=await focusInviteClock(keyboardField);
         }
       }catch(error){failure=String(error);}
       const {width,height}=Dimensions.get('window');

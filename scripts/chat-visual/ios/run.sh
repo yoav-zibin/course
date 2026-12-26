@@ -72,15 +72,16 @@ import sys
 proofs, diagnostics = map(Path, sys.argv[1:3])
 tests = json.loads((proofs/'manifest.json').read_text())
 expected = {'invite-keyboard-edited', 'invite-keyboard-submit'}
+diagnostic_stages = expected | {'invite-keyboard-submit-failure'}
 saved = set()
 for test in tests:
     for item in test['attachments']:
         name = item.get('suggestedHumanReadableName', '')
-        for stage in expected:
+        for stage in diagnostic_stages:
             if name.startswith(stage+'_') or name == stage+'.png':
                 shutil.copyfile(proofs/item['exportedFileName'], diagnostics/(stage+'.png'))
                 saved.add(stage)
-if sys.argv[3] == '0' and saved != expected:
+if sys.argv[3] == '0' and not expected <= saved:
     sys.exit('Missing invite interaction captures: '+str(sorted(expected - saved)))
 PY
   exit "$status"
