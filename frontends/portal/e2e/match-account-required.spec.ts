@@ -1,7 +1,7 @@
-import {confirmPassAndPlay,createGame,uniqueName} from './helpers';
+import {confirmPassAndPlay,createGame,showFully,uniqueName} from './helpers';
 import {test,expect} from '@playwright/test';
 
-test('a game deep link requires login and resumes at the requested game',async({page,request,baseURL})=>{
+test('a game deep link requires login and resumes at the requested game',async({page,request,baseURL},info)=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Account checks require a disposable loopback server.');
   const gameName=uniqueName('Account-required game');
   const game=await createGame(request,gameName);
@@ -30,6 +30,11 @@ test('a game deep link requires login and resumes at the requested game',async({
     .then(()=>expect(destination).toBeVisible());
   await expect(login).toBeHidden();
   await expect(page).toHaveURL(new RegExp(`/game/${game}$`));
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await showFully(leaderboard);
+  await expect(leaderboard.getByText('No ranked players yet.',{exact:true})).toBeInViewport({ratio:1});
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('resumed-game-community-and-leaderboard.png')});
   const pass=page.getByTestId('play-pass').getByRole('button');
   await pass.scrollIntoViewIfNeeded();
   await expect(pass).toBeInViewport({ratio:1});
