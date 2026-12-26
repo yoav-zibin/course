@@ -71,6 +71,26 @@ def test_random_opponents_use_game_player_count_and_elo(api: Api) -> None:
     assert find(dave)["id"] != match_id
 
 
+def test_testers_use_separate_random_matchmaking_and_private_match_links(api: Api) -> None:
+    player = api.new_user("Player")
+    game = api.new_game(owner=player, allowed_player_counts=(2, 3))
+    testers = [api.platform.review_player(key) for key in ("muse1", "codex40")]
+    for tester in testers:
+        api.passwords_by_user_id[tester.id] = tester.password
+
+    def find(user_id):
+        return api.ok("POST", "/matches/random-opponent", as_user=user_id,
+                      json={"game_id": game, "target_player_count": 3})
+
+    waiting = find(testers[0].id)
+    assert find(player)["id"] != waiting["id"]
+    assert find(testers[1].id)["id"] == waiting["id"]
+    path = f"/matches/{waiting['id']}"
+    assert api.request("GET", path, as_user=player).status_code == 404
+    assert api.request("GET", f"/invites/{waiting['invite_code']}").status_code == 404
+    assert api.ok("GET", path, as_user=testers[0].id)["id"] == waiting["id"]
+
+
 def test_random_opener_claims_the_first_turn_chosen_by_the_game(api: Api) -> None:
     alice, bob = [api.new_user(name) for name in ("Alice", "Bob")]
     server_code = ECHO_SERVER_CODE.replace(

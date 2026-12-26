@@ -998,6 +998,13 @@ def preview(store, game, code, tier, caller):
             "registered_account": bool(user and signed_in(user))}
 
 
+def can_view_edition(store, row, caller):
+    if "live_review_ids" not in row:
+        return True
+    user = store.get_user(caller) if caller else None
+    return bool(user and (user.is_tester or eligible_entrant(row, user)))
+
+
 def view(store, row, caller, now=None):
     names = {e["id"]: public_name(e["name"]) for e in row["entrants"]}
     user = store.get_user(caller) if caller else None

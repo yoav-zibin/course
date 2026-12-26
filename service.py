@@ -1351,6 +1351,12 @@ class GamePlatform:
                     continue
         return users
 
+    def can_view_profile(self, user: User, caller_id: str | None) -> bool:
+        if not user.is_tester or user.id == caller_id:
+            return True
+        caller = self._store.get_user(caller_id) if caller_id else None
+        return bool(caller and caller.is_tester)
+
     def authenticate(self, *, user_id: str | None, password: str | None) -> User:
         """Checks the caller's credentials. The error doesn't say which part was wrong,
         so it can't be used to find out which user ids exist.
@@ -3293,7 +3299,8 @@ class GamePlatform:
             if opening is not None:
                 return opening
             elo_floor = self._matchmaking_elo_floor(user, game_id)
-            lobby = self._store.get_random_lobby(game_id, target_player_count, elo_floor, caller_id=user.id)
+            lobby = self._store.get_random_lobby(
+                game_id, target_player_count, elo_floor, caller_id=user.id, tester=user.is_tester)
             if lobby is not None:
                 if lobby.random_join_seat is not None:
                     # Keep the original rating bracket once play has begun.
@@ -3304,6 +3311,7 @@ class GamePlatform:
                 for user_id in lobby.human_user_ids:
                     player = self._opponent_account(user_id)
                     if (player is not None and player.id == user_id
+                            and player.is_tester == user.is_tester
                             and self._matchmaking_elo_floor(player, game_id) == elo_floor):
                         eligible.append(user_id)
                 if not eligible:
@@ -3315,7 +3323,7 @@ class GamePlatform:
                         return lobby
                     return self._join(lobby, caller_id=user.id, random_opponent=True)
             return self._new_match(game, caller_id=user.id, target_player_count=target_player_count,
-                                   matchmaking_elo_floor=elo_floor)
+                                   matchmaking_elo_floor=elo_floor, tester_matchmaking=user.is_tester)
 
     @staticmethod
     def _matchmaking_elo_floor(user: User, game_id: str) -> int:
@@ -3349,6 +3357,7 @@ class GamePlatform:
         client_match_id: str | None = None,
         target_player_count: int | None = None,
         matchmaking_elo_floor: int | None = None,
+        tester_matchmaking: bool = False,
     ) -> Match:
         """Stores a new waiting match of [game] owned (and first seated) by [caller_id].
         The caller holds the lock and has checked the game."""
@@ -3369,6 +3378,7 @@ class GamePlatform:
             match_kind=kind,
             target_player_count=target_player_count,
             matchmaking_elo_floor=matchmaking_elo_floor,
+            tester_matchmaking=tester_matchmaking,
             game_version=game.version,
             status="waiting_for_players",
             seats=_waiting_seats(
@@ -3420,6 +3430,7 @@ class GamePlatform:
             match = self._get_match(match_id)
             if match.community_match:
                 return match
+            self._check_test_match_viewer(match, caller_id)
             if ensure_invite:
                 match = self._ensure_match_invite(match)
             if caller_id is not None:
@@ -3509,6 +3520,14 @@ class GamePlatform:
         if match.effective_match_kind != "multiplayer" and caller_id != match.owner_user_id:
             raise NotFoundError("match not found")
 
+    def _check_test_match_viewer(self, match: Match, caller_id: str | None) -> None:
+        players = set(match.human_user_ids) | {match.owner_user_id}
+        if caller_id in players or match.community_match:
+            return
+        if any((user := self._store.get_user(uid)) and not self.can_view_profile(user, caller_id)
+               for uid in filter(None, players)):
+            raise NotFoundError("match not found")
+
     def _check_client_match_not_deleted(self, match_id: str) -> None:
         if getattr(self._store, "scalable", False):
             if self._store.client_match_id_was_deleted(match_id):
@@ -3545,11 +3564,16 @@ class GamePlatform:
             key=lambda game: game.id,
         )
 
+    def _public_daily_seed_results(self, day: str):
+        results = self._store.list_daily_seed_results(day)
+        return [result for result in results
+                if not ((user := self._store.get_user(result.user_id)) and user.is_tester)]
+
     def _finalize_daily_seed_day(self, record: DailySeedDay) -> DailySeedDay:
         if record.finalized:
             return record
         entries = daily_seed.rank_results(
-            self._store.list_daily_seed_results(record.date), prizes=True
+            self._public_daily_seed_results(record.date), prizes=True
         )
         for entry in entries:
             if entry.prize_tokens:
@@ -3647,7 +3671,7 @@ class GamePlatform:
         rank = None
         participants = record.participants
         if result is not None or participants is None:
-            results = self._store.list_daily_seed_results(record.date)
+            results = self._public_daily_seed_results(record.date)
             participants = len(results)
             for entry in daily_seed.rank_results(results, prizes=False):
                 if entry.result.user_id == user_id:
@@ -3763,7 +3787,7 @@ class GamePlatform:
             )
             entries = []
             for entry in daily_seed.rank_results(
-                self._store.list_daily_seed_results(target), prizes=False
+                self._public_daily_seed_results(target), prizes=False
             ):
                 user = self._store.get_user(entry.result.user_id)
                 entries.append(
@@ -3856,7 +3880,8 @@ class GamePlatform:
             recorded_at=self._clock(),
         )
         self._store.put_daily_seed_result(result)
-        if day.participants is not None:
+        user = self._store.get_user(attempt.user_id)
+        if day.participants is not None and not (user and user.is_tester):
             quick = result.recorded_at - attempt.created_at <= dt.timedelta(minutes=5)
             self._store.put_daily_seed_day(replace(
                 day, participants=day.participants + 1,
@@ -4230,6 +4255,7 @@ class GamePlatform:
         """
         with self._lock:
             match = self._get_match(match_id)
+            self._check_test_match_viewer(match, caller_id)
             game = self._store.get_game_version(match.game_id, match.game_version)
             if game is None or not game.is_declarative:
                 raise NotFoundError("game version not found")
@@ -4494,7 +4520,8 @@ class GamePlatform:
             users = {}
             for user_id in sorted(owner.previous_opponent_ids | owner.friend_ids):
                 user = self._opponent_account(user_id)
-                if user is None or owner.has_block_with(user) or excluded.intersection((user.id, *user.replaced_user_ids)):
+                if (user is None or (user.is_tester and not owner.is_tester)
+                        or owner.has_block_with(user) or excluded.intersection((user.id, *user.replaced_user_ids))):
                     continue
                 users[user.id] = user
             return [
@@ -6343,6 +6370,10 @@ class GamePlatform:
         match = self._store.get_match(invite.match_id)
         if match is None:
             return None
+        try:
+            self._check_test_match_viewer(match, None)
+        except NotFoundError:
+            return None
         return invite, match
 
     def match_link_preview(self, token: str) -> MatchLinkPreview | None:
@@ -6404,6 +6435,8 @@ class GamePlatform:
         with self._lock:
             invite = self._get_invite(token)
             match = self._get_match(invite.match_id)
+            if not caller_id or invite.recipient_user_id != caller_id:
+                self._check_test_match_viewer(match, caller_id)
             invite = self._store.get_invite(token) or invite  # A clock timeout can update the expiry.
             if caller_id is not None:
                 self._attribute_recruitment(self._resolve_replaced(self._require_user(caller_id)), match=match, visitor_id=visitor_id)
@@ -8001,7 +8034,8 @@ class GamePlatform:
                 user, game_ratings={**user.game_ratings, match.game_id: rating},
                 game_rated_counts={**user.game_rated_counts, match.game_id: count},
             ))
-            board = engagement.ranked(board, user.id, rating, count)
+            if not user.is_tester:
+                board = engagement.ranked(board, user.id, rating, count)
         self._store.put_leaderboard(match.game_id, board)
 
     # ---- Daily missions and streaks (engagement.py) ----
@@ -8026,14 +8060,15 @@ class GamePlatform:
             user.daily, today, events, pays=pays and bool(user.linked_accounts),
             seconds=now.hour * 3600 + now.minute * 60 + now.second,
             friend_ids=user.friend_ids.intersection(opponents) - {user_id})
-        if state["points"] != before["points"]:
+        if not user.is_tester and state["points"] != before["points"]:
             board = self._week_board(state["week"])
             self._store.put_leaderboard(board, engagement.ranked_week(
                 self._store.get_leaderboard(board), user.id, state["points"], state["seconds"]))
         # The account remembers today's games, so each counts the player once a
         # day without reading the game's document on every move.
         if new_game:
-            self._record_weekly_player(game_id, user.id, today)
+            if not user.is_tester:
+                self._record_weekly_player(game_id, user.id, today)
             state["played"] = [*state.get("played", []), game_id][-200:]
         if state == user.daily and not earned:
             return
@@ -8130,7 +8165,7 @@ class GamePlatform:
         hidden = caller.blocked_user_ids if caller is not None else frozenset()
 
         def visible(user):
-            return (user is not None and user.replaced_by_user_id is None
+            return (user is not None and not user.is_tester and user.replaced_by_user_id is None
                     and user.deletion_started_at is None and user.id not in hidden)
 
         def shown(rank, user, points):
@@ -8221,12 +8256,13 @@ class GamePlatform:
         hidden = caller.blocked_user_ids if caller is not None else frozenset()
         entries, you_rank, rank = [], None, 0
         for row in self._store.get_leaderboard(game_id):
-            if len(entries) >= engagement.LEADERBOARD_SHOWN and you_rank is not None:
+            if len(entries) >= engagement.LEADERBOARD_SHOWN and (caller is None or you_rank is not None):
                 break
             if row["user_id"] in hidden:
                 continue
             user = self._store.get_user(row["user_id"])
-            if user is None or user.replaced_by_user_id is not None or user.deletion_started_at is not None:
+            if (user is None or user.is_tester or user.replaced_by_user_id is not None
+                    or user.deletion_started_at is not None):
                 continue
             rank += 1
             you = caller is not None and user.id == caller.id
@@ -8235,8 +8271,6 @@ class GamePlatform:
             if len(entries) < engagement.LEADERBOARD_SHOWN:
                 entries.append({"rank": rank, "display_name": user.display_name, **public_appearance(user),
                                 "rating": row["rating"], "matches": row["matches"], "you": you})
-            elif caller is None:
-                break
         mine = None
         if caller is not None:
             mine = {"rank": you_rank, "rating": caller.game_ratings.get(game_id),
@@ -8423,8 +8457,11 @@ class GamePlatform:
 
     def leaderboard(self, *, scope: str = "global", caller_id: str | None = None) -> dict[str, Any]:
         """Rank from player statistics and filter friends by the caller's relationships."""
+        from game_platform.review_accounts import STARTING_TOKENS
+
         with self._lock:
-            stats = self._store.list_player_stats(limit=100)
+            # Existing tester stats may sort ahead of public players.
+            stats = self._store.list_player_stats(limit=100 + len(STARTING_TOKENS))
             caller = None
             friend_ids: set[str] = set()
             if scope == "friends":
@@ -8439,6 +8476,8 @@ class GamePlatform:
             rows = []
             for row in stats:
                 user = self._store.get_user(row.user_id)
+                if user is not None and user.is_tester:
+                    continue
                 if caller is not None and row.user_id not in friend_ids and (
                     user is None or user.invited_by_user_id != caller.id
                 ):
@@ -8451,6 +8490,8 @@ class GamePlatform:
                     "matches_played": row.matches_played,
                     "tokens_earned": row.tokens_earned,
                 })
+                if len(rows) == 100:
+                    break
             rows.sort(key=lambda r: (-r["wins"], r["losses"], r["user_id"]))
             return {"scope": scope, "entries": rows[:100]}
 

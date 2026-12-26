@@ -1065,7 +1065,7 @@ def list_users(
         raise InvalidRequestError("at most 200 user ids per request")
     return [
         UserOut.of(user, own=caller_id is not None and caller_id == user.id)
-        for user in platform.get_users(wanted)
+        for user in platform.get_users(wanted) if platform.can_view_profile(user, caller_id)
     ]
 
 
@@ -1074,6 +1074,8 @@ def get_user(platform: Platform, user_id: str, caller_id: OptionalCallerId, resp
              activity: bool = False) -> UserActivityOut | UserOut:
     """Any BuildPlay account can request a public profile with live activity."""
     user = platform.get_user(user_id)
+    if not platform.can_view_profile(user, caller_id):
+        raise NotFoundError("user not found")
     result = UserOut.of(user, own=caller_id == user.id)
     if not activity:
         return result
@@ -2398,7 +2400,7 @@ def tournament_status(
     response.headers["Cache-Control"] = "private, no-store"
     store = _tournament_store(platform)
     row = tournament.find(store, game_code, edition, tier)
-    if row:
+    if row and tournament.can_view_edition(store, row, caller_id):
         return tournament.view(store, row, caller_id, platform.now())
     if edition:
         raise HTTPException(404, "Tournament not found")

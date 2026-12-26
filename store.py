@@ -182,7 +182,7 @@ class Store(Protocol):
 
     def get_community_match(self, game_id: str, player_count: int) -> Match | None: ...
 
-    def get_random_lobby(self, game_id: str, player_count: int, elo_floor: int, *, caller_id: str) -> Match | None: ...
+    def get_random_lobby(self, game_id: str, player_count: int, elo_floor: int, *, caller_id: str, tester: bool = False) -> Match | None: ...
     def get_random_opening_for_user(self, user_id: str, game_id: str, player_count: int) -> Match | None: ...
 
     def list_matches_involving(self, user_id: str) -> list[Match]:
@@ -751,8 +751,8 @@ class InMemoryStore:
         return self._player_stats.get(user_id)
 
     def list_player_stats(self, *, limit: int = 100) -> list[PlayerStats]:
-        if not 1 <= limit <= 100:
-            raise ValueError("player stats limit must be between 1 and 100")
+        if limit < 1:
+            raise ValueError("player stats limit must be positive")
         return sorted(
             self._player_stats.values(),
             key=lambda stats: (-stats.wins, stats.losses, stats.user_id),
@@ -1033,12 +1033,14 @@ class InMemoryStore:
                      if match.community_match and match.game_id == game_id
                      and match.target_player_count == player_count), None)
 
-    def get_random_lobby(self, game_id: str, player_count: int, elo_floor: int, *, caller_id: str) -> Match | None:
+    def get_random_lobby(self, game_id: str, player_count: int, elo_floor: int, *, caller_id: str, tester: bool = False) -> Match | None:
         return next((match for match in self._matches.values()
                      if (match.status == "waiting_for_players"
                          or (match.random_join_seat is not None and match.seat_of(caller_id) is None))
                      and (match.game_id, match.target_player_count, match.matchmaking_elo_floor)
-                     == (game_id, player_count, elo_floor)), None)
+                     == (game_id, player_count, elo_floor)
+                     and match.tester_matchmaking == tester
+                     and (tester or not ((owner := self.get_user(match.owner_user_id)) and owner.is_tester))), None)
 
     def get_random_opening_for_user(self, user_id: str, game_id: str, player_count: int) -> Match | None:
         return next((match for match in self.list_matches_involving(user_id)

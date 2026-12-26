@@ -2443,6 +2443,7 @@ def test_live_review_edition_is_link_only_and_scoped_to_the_selected_players(sto
     path = f"/tournaments/{code}"
     params = {"tier": "regular", "edition": edition}
     body = {"tier": "regular", "accept_rules": True}
+    assert api.request("GET", path, params=params).status_code == 404
     assert not api.ok("GET", path, params=params, as_user=players[-1].id)["can_enter"]
     assert api.request("POST", path + "/enter", as_user=players[-1].id,
                        json={**body, "tournament_id": edition}).status_code == 403

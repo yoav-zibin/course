@@ -403,6 +403,11 @@ class User:
         ):
             object.__setattr__(self, "display_name", "Player")
 
+    @property
+    def is_tester(self) -> bool:
+        # The server-issued review identity marks existing and future testers.
+        return any(account.kind == "review" for account in self.linked_accounts)
+
     def has_random_history(self, other: "User") -> bool:
         def met_randomly(owner, peer):
             ids = (peer.id, *peer.replaced_user_ids)
@@ -785,6 +790,7 @@ class Match:
     target_player_count: int | None = None
     # Lower rating bound used to match players in a random-opponent lobby.
     matchmaking_elo_floor: int | None = None
+    tester_matchmaking: bool = False
     # Community seats belong to a stable bucket of accounts, with no roster or host.
     community_match: bool = False
     tournament_id: str | None = None

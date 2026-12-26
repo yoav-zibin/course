@@ -398,6 +398,24 @@ def test_verified_results_rank_streak_and_board():
     assert again["ranked"] is False
 
 
+def test_tester_daily_challenge_result_is_private_and_does_not_take_a_prize():
+    platform, store, clock = make_platform()
+    game = add_game(store, "race")
+    tester = platform.review_player("playstore")
+    player = platform.create_user(display_name="Player")
+    start_and_play(platform, game, tester, human_adds=[3, 3, 2])
+    start_and_play(platform, game, player, human_adds=[1, 1, 1, 1, 1])
+
+    own_result = platform.daily_seed_today(caller_id=tester.id)
+    assert own_result["result"]["kind"] == "win"
+    assert own_result["result"]["rank"] is None
+    assert own_result["participants"] == 1
+    clock.advance(days=1)
+    entry, = platform.daily_seed_leaderboard(caller_id=player.id, day="yesterday")["entries"]
+    assert (entry["user_id"], entry["rank"], entry["prize_tokens"]) == (player.id, 1, 30)
+    assert store.get_daily_seed_result("2026-06-15", tester.id).prize_tokens == 0
+
+
 def test_tampered_save_syncs_but_is_rejected():
     platform, store, _clock = make_platform()
     game = add_game(store, "race")

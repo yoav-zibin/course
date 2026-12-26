@@ -580,6 +580,38 @@ def test_rankings_use_the_visible_avatar_and_do_not_expose_the_original_picture(
     assert api.ok("GET", f"/users/{player}", as_user=player)["original_picture_url"] == user.picture_url
 
 
+def test_legacy_tester_rows_do_not_take_public_leaderboard_places():
+    from game_platform import engagement
+
+    api = Api()
+    player = api.new_user("Player")
+    tester = api.platform.review_player("codex40")
+    store = api.platform._store
+    user = store.get_user(player)
+    store.put_user(replace(user, friend_ids=frozenset({tester.id})))
+    game = api.new_game(owner=player)
+    store.put_player_stats(PlayerStats(user_id=tester.id, wins=100))
+    store.put_player_stats(PlayerStats(user_id=player, wins=1))
+    store.put_leaderboard(game, [
+        {"user_id": tester.id, "rating": 1700, "matches": 10},
+        {"user_id": player, "rating": 1400, "matches": 5},
+    ])
+    week = engagement.week_of(api.platform._utc_today())
+    store.put_leaderboard("weekly:" + week, [
+        {"user_id": tester.id, "points": 50}, {"user_id": player, "points": 5},
+    ])
+
+    for scope in ("global", "friends"):
+        board = api.ok("GET", "/leaderboard", as_user=player, params={"scope": scope})
+        assert [row["user_id"] for row in board["entries"]] == [player]
+    board = api.ok("GET", f"/games/{game}/leaderboard", as_user=player)
+    assert board["you"]["rank"] == 1
+    assert [row["display_name"] for row in board["entries"]] == ["Player"]
+    week_board = api.ok("GET", "/leaderboards/weekly", as_user=player)
+    for scope in ("everyone", "friends"):
+        assert [(row["display_name"], row["rank"]) for row in week_board[scope]] == [("Player", 1)]
+
+
 def test_badges_are_earned_before_claim_and_only_earned_badges_can_be_featured():
     api = Api()
     alice, bob = api.new_user("alice"), api.new_user("bob")

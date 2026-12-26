@@ -1446,7 +1446,7 @@ class QueryStore:
                 # A single document per bracket serializes lobby creation
                 # across server processes, even when there is no lobby yet.
                 slot = self._random_lobby_ref(
-                    match.game_id, match.target_player_count, match.matchmaking_elo_floor)
+                    match.game_id, match.target_player_count, match.matchmaking_elo_floor, match.tester_matchmaking)
                 self.raw_put(slot, {"match_id": match.id})
             if not old and match.community_match:
                 # The service reads this slot before creating a round, fencing concurrent starts.
@@ -1522,11 +1522,12 @@ class QueryStore:
         slot = self.raw_get(self._community_match_ref(game_id, player_count))
         return self.get_match(slot["match_id"]) if slot else None
 
-    def _random_lobby_ref(self, game_id, player_count, elo_floor):
-        return self.ref("matchmaking", json.dumps(["random", game_id, player_count, elo_floor]))
+    def _random_lobby_ref(self, game_id, player_count, elo_floor, tester=False):
+        pool = "random-tester" if tester else "random"
+        return self.ref("matchmaking", json.dumps([pool, game_id, player_count, elo_floor]))
 
-    def _random_ready_prefix(self, game_id, player_count, elo_floor):
-        return "ready-" + self._random_lobby_ref(game_id, player_count, elo_floor).id + "-"
+    def _random_ready_prefix(self, game_id, player_count, elo_floor, tester=False):
+        return "ready-" + self._random_lobby_ref(game_id, player_count, elo_floor, tester).id + "-"
 
     def _random_opening_user_ref(self, user_id, game_id, player_count):
         return self.ref("matchmaking", json.dumps(["opening", user_id, game_id, player_count]))
@@ -1536,7 +1537,8 @@ class QueryStore:
         was_ready = before is not None and before.random_join_seat is not None
         is_ready = after is not None and after.random_join_seat is not None
         if was_ready != is_ready:
-            prefix = self._random_ready_prefix(match.game_id, match.target_player_count, match.matchmaking_elo_floor)
+            prefix = self._random_ready_prefix(
+                match.game_id, match.target_player_count, match.matchmaking_elo_floor, match.tester_matchmaking)
             # Bracket and opening time sort in the document ID. The ready
             # queue needs no additional Firestore index.
             opened = match.created_at.astimezone(dt.UTC).strftime("%Y%m%d%H%M%S%f")
@@ -1560,8 +1562,15 @@ class QueryStore:
                 return match
         return None
 
-    def get_random_lobby(self, game_id, player_count, elo_floor, *, caller_id):
-        prefix = self._random_ready_prefix(game_id, player_count, elo_floor)
+    def get_random_lobby(self, game_id, player_count, elo_floor, *, caller_id, tester=False):
+        def in_pool(match):
+            if match.tester_matchmaking != tester:
+                return False
+            # Legacy review matches were queued with public matches.
+            owner = self.get_user(match.owner_user_id)
+            return tester or owner is None or not owner.is_tester
+
+        prefix = self._random_ready_prefix(game_id, player_count, elo_floor, tester)
         after = prefix
         while rows := self._query("matchmaking", limit=1, after=after):
             row = rows[0]
@@ -1571,17 +1580,17 @@ class QueryStore:
             if match is None or match.random_join_seat is None:
                 # Account and game cleanup can delete a match independently of this queue.
                 self.raw_put(row.reference, None)
-            elif match.seat_of(caller_id) is None:
+            elif match.seat_of(caller_id) is None and in_pool(match):
                 return match
             after = row.id
-        slot = self.raw_get(self._random_lobby_ref(game_id, player_count, elo_floor))
+        slot = self.raw_get(self._random_lobby_ref(game_id, player_count, elo_floor, tester))
         if slot is None:
             return None
         # The most recent lobby may have started or been deleted.
         match = self._get("matches", slot["match_id"], detail=False)
         if (match is not None and match.status == "waiting_for_players"
                 and (match.game_id, match.target_player_count, match.matchmaking_elo_floor)
-                == (game_id, player_count, elo_floor)):
+                == (game_id, player_count, elo_floor) and in_pool(match)):
             return match
         return None
 
@@ -1867,8 +1876,8 @@ class QueryStore:
         return self._get("player_stats", user_id)
 
     def list_player_stats(self, *, limit=100):
-        if not 1 <= limit <= 100:
-            raise ValueError("player stats limit must be between 1 and 100")
+        if limit < 1:
+            raise ValueError("player stats limit must be positive")
         rows = self._list("player_stats")
         return sorted(rows, key=lambda s: (-s.wins, s.losses, s.user_id))[:limit]
 

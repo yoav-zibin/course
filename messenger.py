@@ -177,7 +177,8 @@ def contact_matches(platform, owner, identifiers):
                 user = platform._opponent_account(verified["owner"])
                 if user and not any(a.kind == "google" and a.identifier == verified["subject"] for a in user.linked_accounts):
                     user = None
-        if user and not user.deletion_started_at and user.id != owner.id and not owner.has_block_with(user):
+        if (user and not user.deletion_started_at and user.id != owner.id
+                and (owner.is_tester or not user.is_tester) and not owner.has_block_with(user)):
             found[value] = {"id": user.id, "name": user.display_name, "identifier": value, **public_appearance(user)}
     return list(found.values())
 
@@ -742,7 +743,8 @@ def install(app):
         people = {}
         for uid in user.blocked_user_ids | user.previous_opponent_ids | user.friend_ids:
             person = platform._opponent_account(uid)
-            if not person or person.id == caller_id or person.id in people:
+            if (not person or (person.is_tester and not user.is_tester)
+                    or person.id == caller_id or person.id in people):
                 continue
             aliases = {person.id, *person.replaced_user_ids}
             people[person.id] = {

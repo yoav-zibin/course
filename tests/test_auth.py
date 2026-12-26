@@ -988,6 +988,7 @@ def test_review_aliases_have_separate_wallets_and_never_link(monkeypatch):
         assert response["is_verified"] and response["user_id"] == seeded.id
         assert response["password"] == seeded.password
         assert address not in str(response)
+        assert seeded.is_tester
         assert seeded.token_balance == seeded.free_tokens_granted == expected[key]
         assert platform.claim_daily_login(caller_id=seeded.id).token_balance == expected[key]
         assert not platform.daily_panel(caller_id=seeded.id)["daily_grant"]["can_claim"]
@@ -1006,6 +1007,15 @@ def test_review_aliases_have_separate_wallets_and_never_link(monkeypatch):
         else:
             assert guest["id"] != seeded.id and guest["linked_accounts"] == []
     assert len({user.id for user in logins}) == len(expected)
+    assert not same_name_guest.is_tester
+    result = api.ok("GET", "/users", params={"ids": ",".join([same_name_guest.id, *(u.id for u in logins)])})
+    assert [user["id"] for user in result] == [same_name_guest.id]
+    seeded = logins[0]
+    assert api.request("GET", f"/users/{seeded.id}").status_code == 404
+    response = api.client.get(f"/users/{seeded.id}", headers={
+        "X-User-Id": seeded.id, "X-User-Password": seeded.password,
+    })
+    assert response.status_code == 200
     assert same_name_guest.id not in {user.id for user in logins}
     movements = platform._store.list_token_movements(limit=100)
     assert sorted((m.user_id, m.amount) for m in movements) == sorted(
