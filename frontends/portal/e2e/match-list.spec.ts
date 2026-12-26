@@ -1,6 +1,6 @@
 import {confirmPassAndPlay,expectPaintedMarks,showFully,selectDrawerItem,currentMatchId,ensureMatchMenuOpen,ensureMatchDetailsOpen,ensureMatchDetailsClosed,createGame,createUser,loginAs,uniqueName,chooseComputerDifficulty} from './helpers';
 import {test,expect,type APIRequestContext,type Locator,type Page} from '@playwright/test';
-import {stubAccountCatalog,waitForAccountCatalog} from './account-catalog';
+import {stubAccountCatalog} from './account-catalog';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 async function profile(request:APIRequestContext,user:any){const response=await request.get(`/users/${user.id}`,{headers:headers(user)});expect(response.ok(),await response.text()).toBeTruthy();return response.json();}
@@ -39,7 +39,7 @@ test('the phone tournament reminder confirms check-in before the list refreshes'
     return route.fulfill({json:{id:tournament.id,status:'playing'}});
   });
   try{
-    await page.goto('/portal').then(()=>waitForAccountCatalog(page));
+    await page.goto('/portal');
     const reminder=page.getByTestId('tournament-reminder');
     const checkIn=reminder.getByRole('button',{name:'Check in',exact:true});
     await expect(checkIn).toBeInViewport({ratio:1});
