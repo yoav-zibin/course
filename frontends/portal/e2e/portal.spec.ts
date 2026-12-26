@@ -1058,7 +1058,7 @@ for(const savedLayout of ['hamburger','left'])test(`navigation stays directly ac
   }
 });
 
-test('a full legacy browser cache is evicted automatically while durable saves and new offline play survive',async({page,request,context})=>{
+test('a full legacy browser cache is evicted automatically while durable saves and new offline play survive',async({page,request,context},info)=>{
   const created=await game(request,uniqueName('Quota recovery game'));
   await page.addInitScript(()=>{
     const write=Storage.prototype.setItem;
@@ -1110,12 +1110,16 @@ test('a full legacy browser cache is evicted automatically while durable saves a
   const pass=page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true});
   // Scrolling straight to Pass and play hides the offline notice on phones.
   await showFully(page.getByText(/Offline · pending saves: 0\./));
+  await page.screenshot({path:info.outputPath('legacy-quota-recovered-offline.png')});
+  await showFully(page.getByTestId('game-leaderboard'));
+  await page.screenshot({path:info.outputPath('legacy-quota-game-leaderboard.png')});
   await pass.scrollIntoViewIfNeeded();
   await expect(pass).toBeInViewport({ratio:1});
   const first=page.getByRole('button',{name:'Cell 1',exact:true});
   const next=page.getByRole('button',{name:'Cell 2',exact:true});
   const mark=page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true});
   await pass.click();
+  await capturePassAndPlaySetup(page,info.outputPath('legacy-quota-pass-setup.png'));
   await confirmPassAndPlay(page).then(()=>expect(first).toBeEnabled());
   await expect(first).toBeInViewport({ratio:1});
   await first.click().then(()=>expectPaintedMarks(page,1));
@@ -1128,6 +1132,7 @@ test('a full legacy browser cache is evicted automatically while durable saves a
   await expect(mark).toBeInViewport({ratio:1});
   await expect(next).toBeInViewport({ratio:1});
   await expect(page.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('legacy-quota-offline-move-restored.png')});
   await expect(page.getByText(/Could not save downloaded data|Saved data needs attention/)).toHaveCount(0);
 });
 

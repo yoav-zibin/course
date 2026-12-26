@@ -998,6 +998,13 @@ test('revoke personal agent sharing from Account and reopen chat without consent
   await revoke.click();
   await expect(prompt).toHaveCount(0);
   await page.screenshot({path:info.outputPath('sharing-revoked.png')});
+  if(narrow){
+    const account=page.getByRole('dialog',{name:'Account menu',exact:true});
+    const enableDevice=account.getByRole('button',{name:'Enable on this device',exact:true});
+    await showFully(enableDevice);
+    await expect(account.getByText('Show message previews',{exact:true})).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('sharing-revoked-notification-controls.png')});
+  }
   await button('Close dialog').click();
   await enter.click();
   await expect(button('Allow and continue')).toBeInViewport({ratio:1});

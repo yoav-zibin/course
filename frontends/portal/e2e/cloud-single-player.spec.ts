@@ -133,7 +133,7 @@ for(const source of ['bundled','downloaded'])test(`pass-and-play keeps offline t
   }finally{await other.close();}
 });
 
-test('a spectator can watch a cloud-saved computer match via its share button',async({page,request,browser,isMobile,hasTouch})=>{
+test('a spectator can watch a cloud-saved computer match via its share button',async({page,request,browser,isMobile,hasTouch},info)=>{
   const owner=await createUser(request,uniqueName('Cloud computer owner'));
   await loginAs(page,owner);await page.goto('/portal#local');
   // Give the computer the first move with a repeatable practice seed.
@@ -144,7 +144,8 @@ test('a spectator can watch a cloud-saved computer match via its share button',a
   const start=page.getByRole('button',{name:'Practice with a computer',exact:true});
   await start.click();
   const difficulty=page.getByRole('dialog',{name:'Computer difficulty',exact:true});
-  for(const name of ['Easy','Medium','Hard'])await expect(difficulty.getByRole('button',{name,exact:true})).toBeVisible();
+  for(const name of ['Easy','Medium','Hard'])await expect(difficulty.getByRole('button',{name,exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('cloud-computer-difficulty.png')});
   await difficulty.getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(page).toHaveURL(/#local$/);
   await expect(mark).toHaveCount(0);
@@ -189,6 +190,7 @@ test('a spectator can watch a cloud-saved computer match via its share button',a
     await expect(sharedMark).toBeInViewport({ratio:1});
     await expect(spectator.getByTestId('game-stage')).toBeVisible();
     await expect(spectator.getByTestId('game-stage').locator('[role="button"][aria-disabled="false"]')).toHaveCount(0);
+    await spectator.screenshot({path:info.outputPath('cloud-computer-spectator-board.png')});
   }finally{await spectator.close();}
   await expect(page.getByRole('status').filter({hasText:'Invite link copied.'})).toHaveCount(0,{timeout:8000});
 });
