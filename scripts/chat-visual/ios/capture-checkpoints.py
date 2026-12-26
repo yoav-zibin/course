@@ -27,11 +27,14 @@ def capture(simulator: str, folder: pathlib.Path, stage: str) -> None:
     # Publish only a complete frame. XCTest keeps the verified UI visible
     # until the PNG arrives or the capture fails.
     pending = folder / f"{prefix}-pending.png"
+    # In 51971855086 simctl reported selecting the display only near the
+    # original deadline. Keep the single request alive through that delay.
+    timeout = 135 if stage == "08-long" else 90
     try:
         subprocess.run(
             ["xcrun", "simctl", "io", simulator, "screenshot", str(pending)],
             check=True,
-            timeout=90,
+            timeout=timeout,
         )
         pending.replace(folder / f"{prefix}.png")
     except (OSError, subprocess.SubprocessError) as error:
