@@ -8,6 +8,7 @@ import type {Account,AttentionCounts} from '../core/types';
 import {recordDiagnosticEvent} from '../core/diagnostics';
 import {copyText,unreadMessageLabel} from '../platform/i18n';
 import {colors} from './components';
+import {BoardInputPending} from './LoadingSpinner';
 
 import {AgentMark} from './AgentMark';
 import {NavigationGlyph} from './NavigationGlyph';
@@ -37,7 +38,7 @@ function AccountActions({account,baseUrl,unread,ready,onAccount,onNotifications,
   })}</>;
 }
 export function ToolbarLinks({safeWidth,inMatch,onAgent,onMatchChat,matchChatOpen,onMatchDetails,onGames,navigation,centered,turnStatus,turnPending,clock,reportControls,...actions}:Actions&{
-  safeWidth:number;inMatch:boolean;onAgent?:()=>void;onMatchChat?:()=>void;matchChatOpen?:boolean;onMatchDetails?:()=>void;onGames:()=>void;navigation:PageNavigation;centered:boolean;turnStatus?:string;turnPending?:React.ReactNode;clock?:React.ReactNode;reportControls:React.ReactNode;
+  safeWidth:number;inMatch:boolean;onAgent?:()=>void;onMatchChat?:()=>void;matchChatOpen?:boolean;onMatchDetails?:()=>void;onGames:()=>void;navigation:PageNavigation;centered:boolean;turnStatus?:string;turnPending?:boolean;clock?:React.ReactNode;reportControls:React.ReactNode;
 }){
   const {onBack,canGoBack,onForward}=navigation;
   const tight=safeWidth<(onAgent?380:336);
@@ -84,7 +85,7 @@ export function ToolbarLinks({safeWidth,inMatch,onAgent,onMatchChat,matchChatOpe
     {centered&&<View pointerEvents="box-none" style={s.centerNavigation}>{historyButtons}</View>}
     {centered?<View pointerEvents="box-none" style={s.toolbarCenter}>
       {brand}
-      {turnStatus&&<View style={s.turnStatusLine}>{turnPending}{Platform.OS==='web'
+      {turnStatus&&<View style={s.turnStatusLine}>{turnPending&&<BoardInputPending/>}{Platform.OS==='web'
         ? <span data-testid="history-status" aria-live="polite" title={turnStatus} dir="auto"
             style={{...s.turnStatus,lineHeight:'13px',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{turnStatus}</span>
         : <Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={2} style={s.turnStatus}>{turnStatus}</Text>}</View>}

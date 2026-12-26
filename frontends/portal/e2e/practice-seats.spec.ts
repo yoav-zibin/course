@@ -373,6 +373,7 @@ test('computer batch playback keeps the full host queue outside the twelve-entry
     viewFor(s,id){return {...s,private_for:id};},computerMove(){return {go:true};}
   };`,declarative_ui:{...fixture.declarative_ui,motion:{move_ms:120},ui_code:`const gameUI={reduce(message){const m=message.type==='ui_event'?message.state_changed:message;return {scene:{pieces:[{id:'token',type:'token',board:'board',position:{x:40+(m.view.n%8)*40,y:140},aria_label:'Batch token',actions:[]}],labels:[{id:'step',x:10,y:30,text:'Accepted step '+m.view.n},{id:'history',x:10,y:65,text:'Reducer history '+m.presentation_history.length}],controls:m.acting_for_player_index===0?[{id:'advance',kind:'button',label:'Advance'}]:[]},...(message.type==='ui_event'?{make_move:{go:true}}:{})};}};`}};
   await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:390,height:844});
   await randomSeat(page,0);
   await page.route(url=>/^\/games\/practice-batch(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:batch}));
   await page.clock.install();
@@ -412,6 +413,9 @@ test('computer batch playback keeps the full host queue outside the twelve-entry
   await expect(page.getByTestId('history-status')).toHaveText(/Current turn ·/);
   await expect(page.getByTestId('history-status')).not.toContainText('Computer');
   await expect(pending).toHaveAccessibleName('Loading game board');
+  await expect(pending).toHaveText('Loading game board');
+  await expect(pending).toBeInViewport({ratio:1});
+  await expect(finalBoard).toBeInViewport({ratio:1});
   const position=await advance.boundingBox();
   if(!position)throw new Error('Expected the pending action to retain its touch target');
   await page.mouse.click(position.x+position.width/2,position.y+position.height/2);

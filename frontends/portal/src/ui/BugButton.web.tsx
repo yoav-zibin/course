@@ -1,4 +1,4 @@
-import {LoadingSpinner} from './LoadingSpinner';
+import {BoardInputPending,LoadingSpinner} from './LoadingSpinner';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BugGlyph} from './BugGlyph';
@@ -22,6 +22,19 @@ export function BugButton({toolbarLinks,onMenuPress,menuLabel,menuCount=0,menuEx
   const {timedRow,statusText,threeLines,lineCount}=matchDockStatus(controlWidth,split,{
     matchClock,matchStatus,compactTurnNames,
   });
+  const clockedPending=Boolean(matchPending&&matchClock);
+  const stackedPending=Boolean(matchPending&&!matchClock);
+  const compactPending=split?(controlWidth<350||Boolean(matchClock)):controlWidth<820;
+  const statusLine:React.CSSProperties={display:'flex',alignItems:'center',justifyContent:'flex-end',gap:4};
+  const statusStyle:React.CSSProperties={
+    fontSize:timedRow||threeLines?12:14,fontWeight:600,lineHeight:timedRow?'13px':threeLines?'14px':'18px',
+    wordBreak:timedRow?'break-all':'normal',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:lineCount,
+    WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere',
+  };
+  const actorStatus=(pending=false,clocked=false)=><span data-testid="history-status" aria-live="polite"
+    title={matchStatus} aria-label={matchStatus} dir="auto" style={pending
+      ? {...statusStyle,fontSize:12,lineHeight:'13px',WebkitLineClamp:clocked?1:2,minWidth:0}
+      : statusStyle}>{statusText}</span>;
   const point=bugControlOrigin(screen.width,screen.height,insets,size,screen);
   const buttons=docked&&history?historyButtons(history):[];
   useEffect(()=>{
@@ -44,7 +57,19 @@ export function BugButton({toolbarLinks,onMenuPress,menuLabel,menuCount=0,menuEx
     {buttons.map((control,index)=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} aria-busy={control.busy} disabled={control.disabled}
       onClick={()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();}} style={{...buttonStyle,...(split?{position:'absolute' as const,top:45,left:index*44}:{}),opacity:control.disabled?.35:1,cursor:control.disabled?'default':'pointer'}}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</button>)}
     {(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:'center',...(split?{position:'absolute',left:44*buttons.length,right:0,top:47}:{}),minWidth:0,marginInline:6,textAlign:'right'}}>
-      {matchStatus&&<div style={{display:'flex',alignItems:'center',justifyContent:'flex-end',gap:4}}>{matchPending}<span data-testid="history-status" aria-live="polite" title={matchStatus} aria-label={matchStatus} dir="auto" style={{fontSize:timedRow||threeLines?12:14,fontWeight:600,lineHeight:timedRow?'13px':threeLines?'14px':'18px',wordBreak:timedRow?'break-all':'normal',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:lineCount,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{statusText}</span></div>}
+      {matchStatus&&<div style={clockedPending?{position:'relative'}:undefined}>
+        {clockedPending&&
+          // Keep the original pending row's footprint so the clock stays put.
+          <div aria-hidden="true" style={{...statusLine,visibility:'hidden'}}>
+            <LoadingSpinner decorative/><span dir="auto" style={statusStyle}>{statusText}</span>
+          </div>}
+        <div style={clockedPending?{...statusLine,position:'absolute',inset:0}
+          :stackedPending?{display:'flex',flexDirection:'column',alignItems:'flex-end'}:statusLine}>
+          {clockedPending&&<BoardInputPending compact={compactPending}/>}
+          {actorStatus(matchPending,clockedPending)}
+          {stackedPending&&<BoardInputPending compact={compactPending}/>}
+        </div>
+      </div>}
       {matchClock}
     </div>}
     {toolbarLinks(reportControls,screen.width-insets.left-insets.right)}

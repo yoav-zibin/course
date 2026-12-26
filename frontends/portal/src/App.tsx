@@ -1,5 +1,4 @@
 import {TournamentPage} from './ui/Tournament';
-import {LoadingSpinner} from './ui/LoadingSpinner';
 import {useDestinations,EmbeddedPreview} from './ui/destinations';
 import {live} from './core/live';
 import {foreground, useLiveUpdates} from './ui/useLiveUpdates';
@@ -1080,7 +1079,6 @@ export default function App() {
     !showTurn?copyText('Saved locally · waiting to sync'):
     waitingForOpponents?copyText('Waiting for opponents'):
     turnNames?(waitingForPlayer?copyText('Waiting for {v0}',{v0:turnNames}):`${copyText('Current turn')} · ${turnNames}`):copyText('Waiting for a move');
-  const matchPending=boardInputPending?<LoadingSpinner testID="board-input-pending" label={copyText('Loading game board')}/>:undefined;
   const centerToolbar=boardVisible&&width>=1160&&!matchMenuOpen;
   const turnClock=p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
           <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined;
@@ -1100,7 +1098,7 @@ export default function App() {
   // Embedded previews and the offline native UI fixtures run without a player session.
   const sessionRequired=!embedded&&!localOnly&&!p.account;
   const toolbar=(navigation:PageNavigation)=>!embedded&&!threadHeader&&!matchChatFullscreen&&!dialogCount&&<BugButton toolbarLinks={(reportControls,safeWidth)=><ToolbarLinks safeWidth={safeWidth} inMatch={boardVisible} account={p.account} baseUrl={p.baseUrl} ready={p.ready} unread={p.unreadNotifications}
-        centered={centerToolbar} turnStatus={centerToolbar?matchStatus:undefined} turnPending={centerToolbar?matchPending:undefined} clock={centerToolbar?turnClock:undefined}
+        centered={centerToolbar} turnStatus={centerToolbar?matchStatus:undefined} turnPending={centerToolbar&&boardInputPending} clock={centerToolbar?turnClock:undefined}
         reportControls={reportControls}
         onAgent={p.personalAgent&&p.account?()=>headerNavigation.current?.agent():undefined}
         onMatchDetails={boardVisible?()=>{history.stopPlayback();setDetailsMatch(matchKey);}:undefined}
@@ -1109,7 +1107,7 @@ export default function App() {
         onAccount={()=>headerNavigation.current?.account()} onNotifications={()=>headerNavigation.current?.notifications()} onStore={()=>headerNavigation.current?.store()}/>} menuLabel={copyText(boardVisible?'Match menu':'Menu')} onMenuPress={p.ready?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen} menuCount={menuBadgeCount(p)}
         focused={matchFocused} matchStatus={boardVisible&&!centerToolbar?matchStatus:undefined}
         compactTurnNames={showTurn&&!waitingForOpponents?turnNames:undefined}
-        matchPending={boardVisible&&!centerToolbar?matchPending:undefined}
+        matchPending={boardVisible&&!centerToolbar&&boardInputPending}
         matchClock={centerToolbar?undefined:turnClock}
         onToggleFocus={boardVisible?()=>{if(matchChatOpen)closeMatchChat();toggleMatchFocus();}:undefined}
         history={boardVisible?{...history.controls,onHint:hintReady&&!matchMenuOpen?history.controls.onHint:undefined,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>;

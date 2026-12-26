@@ -1,4 +1,4 @@
-import {LoadingSpinner} from './LoadingSpinner';
+import {BoardInputPending,LoadingSpinner} from './LoadingSpinner';
 import React,{useMemo} from 'react';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
 import Animated,{useAnimatedStyle,useSharedValue} from 'react-native-reanimated';
@@ -21,6 +21,13 @@ export function BugButton({toolbarLinks,onMenuPress,menuLabel,menuCount=0,menuEx
   const {timedRow,statusText,threeLines,lineCount}=matchDockStatus(controlWidth,split,{
     matchClock,matchStatus,compactTurnNames,
   });
+  const clockedPending=Boolean(matchPending&&matchClock);
+  const stackedPending=Boolean(matchPending&&!matchClock);
+  const compactPending=split?(controlWidth<350||Boolean(matchClock)):controlWidth<820;
+  const statusStyle=[styles.historyStatus,threeLines&&{fontSize:12,lineHeight:14},timedRow&&{fontSize:12,lineHeight:13}];
+  const actorStatus=(pending=false,clocked=false)=><Text testID="history-status" accessibilityLabel={matchStatus}
+    accessibilityLiveRegion="polite" numberOfLines={pending?(clocked?1:2):lineCount}
+    adjustsFontSizeToFit={timedRow} minimumFontScale={0.9} style={[statusStyle,pending&&styles.pendingActor]}>{statusText}</Text>;
   const point=bugControlOrigin(width,height,insets,size);
   const buttons=docked&&history?historyButtons(history):[];
   const reportSlots=grouped?2:1;
@@ -43,7 +50,20 @@ export function BugButton({toolbarLinks,onMenuPress,menuLabel,menuCount=0,menuEx
     {buttons.map((control,index)=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
       onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),split&&{position:'absolute',left:index*slotWidth,top:45},control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
     {(matchStatus||matchClock)&&<View pointerEvents="none" style={[styles.historySummary,split&&{position:'absolute',left:44*buttons.length,right:0,top:47}]}>
-      {matchStatus&&<View style={styles.statusLine}>{matchPending}<Text testID="history-status" accessibilityLabel={matchStatus} accessibilityLiveRegion="polite" numberOfLines={lineCount} adjustsFontSizeToFit={timedRow} minimumFontScale={0.9} style={[styles.historyStatus,threeLines&&{fontSize:12,lineHeight:14},timedRow&&{fontSize:12,lineHeight:13}]}>{statusText}</Text></View>}
+      {matchStatus&&<View style={[styles.statusWrapper,clockedPending&&styles.clockedStatus]}>
+        {clockedPending&&
+          // Keep the original pending row's footprint so the clock stays put.
+          <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+            style={[styles.statusLine,styles.clockedSizer]}>
+            <LoadingSpinner decorative/>
+            <Text numberOfLines={lineCount} adjustsFontSizeToFit={timedRow} minimumFontScale={0.9} style={statusStyle}>{statusText}</Text>
+          </View>}
+        <View style={[styles.statusLine,clockedPending&&StyleSheet.absoluteFill,stackedPending&&styles.pendingStatus]}>
+          {clockedPending&&<BoardInputPending compact={compactPending}/>}
+          {actorStatus(matchPending,clockedPending)}
+          {stackedPending&&<BoardInputPending compact={compactPending}/>}
+        </View>
+      </View>}
       {matchClock}
     </View>}
     {toolbarLinks(reportControls,width-insets.left-insets.right)}
@@ -53,6 +73,11 @@ const styles=StyleSheet.create({position:{position:'absolute',flexDirection:'row
   button:{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',borderRadius:7},disabled:{opacity:.35},
   historySummary:{flex:1,minWidth:0,alignSelf:'center',alignItems:'flex-end',marginHorizontal:8},
   statusLine:{flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:4,maxWidth:'100%'},
+  statusWrapper:{alignItems:'flex-end',maxWidth:'100%'},
+  clockedStatus:{alignSelf:'stretch'},
+  clockedSizer:{opacity:0},
+  pendingStatus:{flexDirection:'column',alignItems:'flex-end',gap:0},
+  pendingActor:{fontSize:12,lineHeight:13},
   historyStatus:{maxWidth:'100%',flexShrink:1,fontSize:14,fontWeight:'600',textAlign:'right',color:'#d7e0ed'}});
 
 function FullscreenControls({frame,travel,children}:{
