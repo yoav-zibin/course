@@ -87,6 +87,29 @@ class LocalProjectionFeedback(DisplayOptions):
     after: dict[Key, Path] = Field(min_length=1, max_length=8)
 
 
+def branch_path_segment(value: str) -> str:
+    if (value.startswith("$") and value not in ("$actor", "$next")
+            and not (value.startswith("$move:") and len(value) > len("$move:"))):
+        raise ValueError("branch paths require a recognized reference and a nonempty move key")
+    return value
+
+
+BranchPathSegment = Annotated[AlternativeText, AfterValidator(branch_path_segment)]
+BranchPath = Annotated[list[BranchPathSegment], Field(min_length=1, max_length=8)]
+
+
+class MoveProjectionBranch(DisplayOptions):
+    when_move: MoveAlternative
+    before: dict[AlternativeText, BranchPath] = Field(default_factory=dict, max_length=8)
+    after: dict[AlternativeText, BranchPath] = Field(min_length=1, max_length=8)
+
+
+class BranchedLocalProjectionFeedback(DisplayOptions):
+    """Use one branch's paths only if its accepted-move conjunction matches uniquely."""
+
+    branches: Annotated[list[MoveProjectionBranch], Field(min_length=2, max_length=4)]
+
+
 class MatchDisplay(DisplayOptions):
     """Presentation options with no effect on rules, legal moves or saved state."""
 
@@ -123,7 +146,7 @@ class MatchDisplay(DisplayOptions):
     turn_pause_ms: int | None = Field(default=None, ge=0, le=3000)
     move_pulse: MovePulse | None = None
     turn_feedback: list[FeedbackMessage] = Field(default_factory=list, max_length=20)
-    local_projection_feedback: LocalProjectionFeedback | None = None
+    local_projection_feedback: LocalProjectionFeedback | BranchedLocalProjectionFeedback | None = None
     feedback_strings: dict[Key, dict[Key, Annotated[str, StringConstraints(max_length=240)]]] = Field(
         default_factory=dict, max_length=16)
 
