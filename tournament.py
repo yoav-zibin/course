@@ -18,7 +18,7 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator
 
 from game_platform import app_content, i18n, observability
-from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
+from game_platform.game_codes import is_valid_game_code
 from game_platform.match_timing import MatchTiming
 from game_platform.models import Match, PHONE_IDENTIFIER, Seat, UserNotification
 from game_platform.paging import decode_cursor, encode_cursor
@@ -675,7 +675,7 @@ def public_name(name):
 
 
 def find(store, game_code, edition=None, tier: Tier = "gift_card"):
-    if len(game_code) > MAX_GAME_CODE_LENGTH or not re.fullmatch(GAME_CODE_PATTERN, game_code):
+    if not is_valid_game_code(game_code):
         return None
     identity = edition
     if identity is None:

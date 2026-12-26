@@ -36,7 +36,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StrictBool, TypeAdapter
 
 from game_platform.invariants import InvariantRequest, InvariantReport, check_invariants
-from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
+from game_platform.game_codes import is_valid_game_code
 from game_platform import i18n, match_board_preview, observability, portal_analytics, ratings, refresh_versions
 from game_platform.resource_events import limit_hit
 from game_platform.request_limits import GameValidationRate, RequestLimits
@@ -2355,7 +2355,7 @@ def match_community(platform: Platform, caller_id: CallerId, body: CommunityMatc
 
 
 def _community_game(platform: GamePlatform, game_code: str, player_count: int | None):
-    if len(game_code) > MAX_GAME_CODE_LENGTH or not re.fullmatch(GAME_CODE_PATTERN, game_code):
+    if not is_valid_game_code(game_code):
         raise NotFoundError("game not found")
     return platform.community_game(game_code, player_count)
 
@@ -2399,7 +2399,7 @@ def tournament_status(
 @router.get("/tournaments/{game_code}/history")
 def tournament_history(game_code: str, platform: Platform, response: Response,
                        tier: tournament.Tier = "gift_card", cursor: str | None = None):
-    if not re.fullmatch(GAME_CODE_PATTERN, game_code) or len(game_code) > MAX_GAME_CODE_LENGTH:
+    if not is_valid_game_code(game_code):
         raise HTTPException(404, "Tournament not found")
     response.headers["Cache-Control"] = "public, max-age=30"
     try:

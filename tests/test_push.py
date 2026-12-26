@@ -474,6 +474,7 @@ def test_admin_custom_push_targets_one_enabled_account_and_uses_its_inbox() -> N
     _subscribe_ok(api, alice, "https://push.example.com/s/alice")
 
     for url in ("https://other.test/portal", "//other.test/portal", "/admin",
+                "/community/tic--tac-toe/2", "/tournament/" + "a" * 65,
                 "/portal#link-email=token", "/portal?incoming=1", "/auth/app-login#app-login=token"):
         assert api.local.post(path, json={**payload, "url": url}).status_code == 422, url
     assert not notifier.messages

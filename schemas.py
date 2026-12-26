@@ -20,7 +20,7 @@ from pydantic import (
 )
 from jsonschema.exceptions import SchemaError
 from game_platform.game_catalog import public_game_aliases, public_game_text
-from game_platform.game_codes import GAME_CODE_PATTERN, MAX_GAME_CODE_LENGTH
+from game_platform.game_codes import is_valid_game_code
 from game_platform.game_schemas import compile_game_schemas
 from game_platform.match_timing import MatchTiming
 
@@ -622,10 +622,9 @@ class CustomPushRequest(_Request):
         portal = {"/", "/portal", "/portal/", "/static/portal.html", "/static/welcome.html",
                   "/static/app/", "/static/app/index.html"}
         code_page = re.fullmatch(r"/(tournament|community)/([^/]+)(?:/(10|[1-9]))?/?", url.path)
-        code = code_page[2] if code_page else ""
         is_game_code_page = (
             code_page is not None and (code_page[1] == "community" or code_page[3] is None)
-            and len(code) <= MAX_GAME_CODE_LENGTH and re.fullmatch(GAME_CODE_PATTERN, code)
+            and is_valid_game_code(code_page[2])
         )
         is_player_page = re.fullmatch(
             r"/(?:match/[a-z]+|(?:i|invite|game)/[A-Za-z0-9_-]{1,128}|user/[a-z]{4,})/?",
