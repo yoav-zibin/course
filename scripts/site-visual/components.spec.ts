@@ -715,6 +715,20 @@ test('bulk confirmation distinguishes closing a hosted lobby from leaving a gues
     await page.screenshot({path:info.outputPath(`selected-${id}-lobby.png`)});
   }
   const dialog=page.getByRole('dialog',{name:'Delete matches?',exact:true});
+  const categoryDelete=button('Delete all in category');
+  await showFully(categoryDelete);
+  await categoryDelete.click().then(()=>dialog.waitFor());
+  await expect(dialog.getByText('Delete all matches in this category, including matches you haven’t loaded? This cannot be undone.',{exact:true})).toBeInViewport({ratio:1});
+  await expect(dialog.getByText('Waiting lobbies you own close for everyone and refund any tokens.',{exact:true})).toBeInViewport({ratio:1});
+  await expect(dialog.getByText('Your seats in other waiting lobbies will become available to other players.',{exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('waiting-category-confirmation.png')});
+  await dialog.getByRole('button',{name:'Close dialog'}).click();
+  await button('Clear').click();
+  for(const id of ['hosted','joined']){
+    const checkbox=page.getByTestId('match-card-'+id).getByRole('checkbox',{name:'Select match',exact:true});
+    await checkbox.click();
+    await expect(checkbox).toBeChecked();
+  }
   await button('Delete selected (2)').click().then(()=>dialog.waitFor());
   await expect(dialog.getByText('Waiting lobbies you own close for everyone and refund any tokens.',{exact:true})).toBeInViewport({ratio:1});
   await expect(dialog.getByText('Your seats in other waiting lobbies will become available to other players.',{exact:true})).toBeInViewport({ratio:1});
@@ -733,7 +747,7 @@ test('mixed match history distinguishes section selection from all matches',asyn
   const button=(name:string)=>page.getByRole('button',{name,exact:true});
   await button('Select').click();
   const all=button('Select all');
-  await expect(all).toHaveCount(3);
+  await expect(all).toHaveCount(2);
   const computer=page.getByTestId('computer-local-matches');
   const section=computer.getByRole('button',{name:'Select all'});
   const localCheck=computer.getByRole('checkbox',{name:'Select match',exact:true});
@@ -750,11 +764,12 @@ test('mixed match history distinguishes section selection from all matches',asyn
   }
   await showFully(section);
   await section.click();
-  await showFully(button('Delete selected (1)'));
+  await showFully(button('Delete all in category'));
+  await expect(button('Delete all in category')).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('computer-section-selected.png')});
   await showSelections(1);
-  await showFully(all.first());
-  await all.first().click();
+  await multiplayerCheck.click();
+  await showFully(button('Delete selected (2)'));
   await expect(button('Delete selected (2)')).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('all-sections-selected.png')});
   await showSelections(2);
@@ -810,6 +825,11 @@ for(const mode of ['welcome','result','result-pending','bulk','remove','free','r
       await button('Select all').click();
       await expect(checkbox).toBeChecked();
       await expect(checkbox).toBeInViewport({ratio:1});
+      await expect(button('Delete all in category')).toBeEnabled();
+      await button('Clear').click();
+      await expect(checkbox).not.toBeChecked();
+      await checkbox.click();
+      await expect(checkbox).toBeChecked();
       const remove=button('Delete selected (1)');
       await expect(remove).toBeInViewport({ratio:1});
       await page.screenshot({path:info.outputPath('one-match-selected.png')});

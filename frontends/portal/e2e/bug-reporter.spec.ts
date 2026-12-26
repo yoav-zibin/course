@@ -52,7 +52,11 @@ test('the report composer and send button stay visible below the preview on a sh
   await loginAs(page,await createUser(request,uniqueName('Report player')));
   await page.setViewportSize({width:390,height:420});
   await stubAccountCatalog(page.context());
-  await page.goto('/portal').then(()=>waitForAccountCatalog(page));
+  await page.goto('/portal');
+  // At this height the catalog defers mounting the row beneath the challenge.
+  await page.getByRole('heading',{name:/^new games$/i}).scrollIntoViewIfNeeded();
+  await waitForAccountCatalog(page);
+  await page.getByTestId('page-title').scrollIntoViewIfNeeded();
   const dialog=page.getByRole('dialog',{name:'Report a bug or feature request',exact:true});
   const preview=dialog.getByTestId('bug-report-scroll');
   const atEnd=()=>expect.poll(()=>preview.evaluate(node=>node.scrollTop>0&&node.scrollHeight-node.clientHeight-node.scrollTop<=2)).toBe(true);

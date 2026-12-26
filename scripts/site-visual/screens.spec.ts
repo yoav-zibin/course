@@ -450,20 +450,25 @@ test('select matches in each state and check the batch confirmation before cance
   await expect(page.getByText('Result unavailable',{exact:true})).toHaveCount(0);
   const boxes=page.getByRole('checkbox',{name:'Select match'});
   await expect(boxes).toHaveCount(3);
-  // Global plus the three populated sections. Opponent’s turn is empty.
-  await expect(button('Select all')).toHaveCount(4);
-  for(const match of matches){
-    const row=page.getByTestId('match-card-'+match.id);
-    await row.scrollIntoViewIfNeeded();
-    await expect(row).toBeInViewport({ratio:1});
-    const box=row.getByRole('checkbox',{name:'Select match'});
-    await box.click();
-    await expect(box).toBeChecked();
-    await page.screenshot({path:info.outputPath(`selected-${match.status}.png`)});
+  // Only the three populated sections have category selection.
+  await expect(button('Select all')).toHaveCount(3);
+  async function selectLoadedMatches(capture:boolean){
+    for(const match of matches){
+      const row=page.getByTestId('match-card-'+match.id);
+      await row.scrollIntoViewIfNeeded();
+      await expect(row).toBeInViewport({ratio:1});
+      const box=row.getByRole('checkbox',{name:'Select match'});
+      await box.click();
+      await expect(box).toBeChecked();
+      if(capture){
+        await page.screenshot({path:info.outputPath(`selected-${match.status}.png`)});
+      }
+    }
   }
+  await selectLoadedMatches(true);
   await button('Clear').click();
   await expect(button('Delete selected (0)')).toBeDisabled();
-  await button('Select all').first().click();
+  await selectLoadedMatches(false);
   await button('Delete selected (3)').click();
   await expect(page.getByText('Only the matches loaded on this screen are included.')).toBeInViewport();
   await page.getByRole('dialog').getByRole('button',{name:'Close dialog'}).click();
@@ -472,7 +477,7 @@ test('select matches in each state and check the batch confirmation before cance
   await button('Cancel').click();
   await expect(button('Delete all')).toHaveCount(0);
   await button('Select').click();
-  await button('Select all').first().click();
+  await selectLoadedMatches(false);
   await button('Delete selected (3)').click();
   await expect(button('Delete 3 matches')).toBeEnabled();
   await expect(button('Delete 3 matches')).toBeInViewport({ratio:1});
@@ -591,14 +596,17 @@ test('avatar picker loads distinct artwork, saves a choice and shows it after re
       await page.screenshot({path:info.outputPath('avatar-load-error.png')});
     }else{
       if(i===1){
-        await expect(choice(1)).toHaveAccessibleName('Retry');
+        await expect(choice(1)).toHaveAccessibleName('Fox natural party hat happy');
+        await expect(choice(1)).toBeEnabled();
+        await expect(choice(1).locator('img')).toHaveCount(0);
         await expect(picker.locator('img')).toHaveCount(images.length-1);
         await picker.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(node=>(node as HTMLImageElement).decode())));
         await showFully(picker);
         await expect(choice(1)).toBeInViewport({ratio:1});
         await page.screenshot({path:info.outputPath('avatar-image-retry.png')});
-        await choice(1).click();
-        await expect(choice(0)).toHaveAccessibleName('Current picture');
+        const reloaded=page.waitForResponse(response=>new URL(response.url()).pathname===images[1]&&response.ok());
+        await choice(1).click().then(()=>reloaded);
+        await expect(choice(0)).toHaveAttribute('aria-pressed','true');
       }
       await expect(picker.locator('img')).toHaveCount(images.length);
       const decoded=await picker.locator('img').evaluateAll(async nodes=>{
@@ -607,14 +615,14 @@ test('avatar picker loads distinct artwork, saves a choice and shows it after re
         return images.map(image=>image.currentSrc);
       });
       expect(new Set(decoded).size).toBe(images.length);
-      await expect(choice(i===1?0:1)).toHaveAccessibleName('Current picture');
+      await expect(choice(i===1?0:1)).toHaveAttribute('aria-pressed','true');
       await showFully(picker);
       await expect(picker).toBeInViewport({ratio:1});
       if(i===1){
         await page.screenshot({path:info.outputPath('avatar-before-selection.png')});
         await choice(1).click().then(()=>expectPortrait(images[1]));
       }
-      await expect(choice(1)).toHaveAccessibleName('Current picture');
+      await expect(choice(1)).toHaveAttribute('aria-pressed','true');
       await expectPortrait(images[1]);
       // Guard against duplicated account sections after the grid updates.
       await showFully(picker);
@@ -630,7 +638,7 @@ test('avatar picker loads distinct artwork, saves a choice and shows it after re
         // the links at the bottom of Account need their own viewport.
         await showFully(rules);
         await expect(rules).toBeInViewport({ratio:1});
-        await expect(choice(1)).toHaveAccessibleName('Current picture');
+        await expect(choice(1)).toHaveAttribute('aria-pressed','true');
         await page.screenshot({path:info.outputPath('account-links-after-restore.png')});
         await portrait.click();
         await expect(portrait).toHaveAttribute('aria-expanded','false');

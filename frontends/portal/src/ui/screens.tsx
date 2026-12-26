@@ -752,7 +752,10 @@ export function Matches({readable=false,onOpenCode,tournaments}:{
         <Title small>{categoryTitle(confirmedCategory)}</Title>
         <Copy>{copyText('Delete all matches in this category, including matches you haven’t loaded? This cannot be undone.')}</Copy>
         {confirmedCategory==='finished'&&<Copy small muted>{copyText('Finished multiplayer matches are removed from your list. Other players can still see them.')}</Copy>}
-        {confirmedCategory==='waiting'&&<Copy small muted>{copyText('Waiting lobbies you own close for everyone and refund any tokens.')}</Copy>}
+        {confirmedCategory==='waiting'&&<>
+          <Copy small muted>{copyText('Waiting lobbies you own close for everyone and refund any tokens.')}</Copy>
+          <Copy small muted>{copyText('Your seats in other waiting lobbies will become available to other players.')}</Copy>
+        </>}
         {(confirmedCategory==='your-turn'||confirmedCategory==='opponent-turn')&&<Copy small muted>{copyText('You’ll leave ongoing matches without a stake. Matches with a stake require individual confirmation.')}</Copy>}
         <Button danger disabled={!p.network} onPress={executeBulk}>{copyText('Delete all in category')}</Button>
       </>:single?<>

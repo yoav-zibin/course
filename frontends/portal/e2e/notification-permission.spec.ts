@@ -8,7 +8,6 @@ test.use({channel:'chromium'});
 
 test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL},info)=>{
   if (!baseURL || !['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw new Error('Notification acceptance uses only a disposable loopback server.');
-  await page.setViewportSize({width:412,height:915});
   await stubAccountCatalog(page.context());
   await fakeWebPush(page,{stubPermission:false});
   const user=await createUser(request,uniqueName('Blocked notifications'));
@@ -26,6 +25,7 @@ test('Account offers device enrollment after a browser notification block is cle
   await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
   await expect(accountPush).toBeChecked();
   await showFully(blocked);
+  await expect(blocked).toBeInViewport({ratio:1});
   await expect(enable).toHaveCount(0);
   const blockedScreenshot=info.outputPath('browser-notifications-blocked.png');
   await page.screenshot({path:blockedScreenshot,animations:'disabled'});
@@ -35,6 +35,7 @@ test('Account offers device enrollment after a browser notification block is cle
   await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('default');
   await expect(blocked).toHaveCount(0);
   await showFully(enable);
+  await expect(enable).toBeInViewport({ratio:1});
   await expect(enable).toBeEnabled();
   const recoveredScreenshot=info.outputPath('browser-notifications-enrollment-available.png');
   await page.screenshot({path:recoveredScreenshot,animations:'disabled'});

@@ -308,7 +308,7 @@ test('a group chat notification opens over its latest ongoing match',async({page
   await page.screenshot({path:info.outputPath('group-chat-after-match-ended.png')});
 });
 
-test('a finished match notification shows the recipient result and opens the board',async({page,request})=>{
+test('a finished match notification shows the recipient result and opens the board',async({page,request},info)=>{
   const host=await createUser(request,uniqueName('Finished notification host'));
   const guest=await createUser(request,uniqueName('Finished notification guest'));
   const match=await createMatch(request,host,await createGame(request,uniqueName('Finished notification')));
@@ -319,7 +319,8 @@ test('a finished match notification shows the recipient result and opens the boa
 
   await page.setViewportSize({width:390,height:844});
   await loginAs(page,host);
-  await page.goto('/portal');
+  await stubAccountCatalog(page.context());
+  await page.goto('/portal').then(()=>waitForAccountCatalog(page));
   await selectDrawerItem(page,'notifications');
   const card=page.getByTestId('notification-'+entry.id);
   await expect(card.getByText('You lost',{exact:true})).toBeVisible();
@@ -327,10 +328,13 @@ test('a finished match notification shows the recipient result and opens the boa
   await action.scrollIntoViewIfNeeded();
   await expect(action).toBeInViewport({ratio:1});
   await expect(card).toHaveAccessibleName(/You lost Open match$/);
+  await page.screenshot({path:info.outputPath('finished-match-notification.png')});
   await action.click();
   await expect(page).toHaveURL(new RegExp(`/match/${match.invite_code}$`));
   await expect(page.getByRole('dialog',{name:'Notifications',exact:true})).toBeHidden();
-  await expect(page.getByTestId('finished-board-outcome')).toBeVisible();
+  await expectPaintedMarks(page,5);
+  await expect(page.getByTestId('finished-board-outcome')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('finished-match-from-notification.png')});
 });
 
 test('visiting a match clears its updates, including a later turn on the open board',async({page,request},info)=>{
