@@ -2558,15 +2558,15 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     platform.run_due_jobs()
     awarded = store.raw_get(ref)
     assert awarded["status"] == "awarded"
-    personal = api.ok("GET", personal_path + "?history=true", as_user=first)
-    assert personal["active"] == []
-    archived, = personal["items"]
+    history = api.ok("GET", personal_path + "?history=true", as_user=first)
+    assert history["active"] == []
+    archived, = history["items"]
     assert archived["id"] == edition and archived["matches"]
     assert all(match["status"] == "over" for match in archived["matches"])
     assert "entrants" not in archived and "card" not in archived
     while not tournament.backfill_memberships(store):
         pass
-    assert api.ok("GET", personal_path + "?history=true", as_user=first) == personal
+    assert api.ok("GET", personal_path + "?history=true", as_user=first) == history
     winner, runner_up = (store.get_user(awarded[key]) for key in ("winner", "runner_up"))
     assert winner and winner.token_balance == 2000
     assert runner_up and runner_up.token_balance == 875

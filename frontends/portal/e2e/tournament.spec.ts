@@ -193,6 +193,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await selectDrawerItem(pageFor(ava),'matches');
     const scheduledEntry=entries.getByText('Start scheduled · 4 entered',{exact:true});
     await expect(scheduledEntry).toBeVisible();
+    // The tournament card can arrive before the ordinary match index.
+    await expect(pageFor(ava).getByText('Loading…',{exact:true})).toBeHidden();
     await capture(pageFor(ava),'scheduled-matches',scheduledEntry);
     const leaveMatches=entries.getByRole('button',{name:'Leave tournament and refund 300 tokens',exact:true});
     await expect(leaveMatches).toHaveCount(0);
