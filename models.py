@@ -32,6 +32,7 @@ TokenMovementReason = Literal[
     "mission_reward", "streak_freeze", "streak_revive",
     "match_win", "challenge_reward", "streak_bonus", "store_purchase",
     "daily_seed_prize", "pass_reward", "tournament_entry", "tournament_refund", "tournament_prize",
+    "admin_grant",
 ]
 
 

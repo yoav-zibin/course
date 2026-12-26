@@ -149,23 +149,25 @@ function BracketTree({rounds,children}:{rounds:Day[];children:(pair:Pair)=>React
 
 export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
   const {p,openTournament}=useApp();
-  const [available,setAvailable]=useState<{code:string;row:Tournament}>();
+  const scope=JSON.stringify([p.baseUrl,p.account?.id,p.accountGeneration,code,tier]);
+  const [available,setAvailable]=useState<{scope:string;row:Tournament}>();
   useEffect(()=>{
     if(!p.network)return;
     let active=true;
     const refresh=()=>void p.actions.request('GET',tournamentEndpoint(code,undefined,tier),undefined,'inline').then((row:Tournament)=>{
-      if(active&&typeof row.status==='string'&&(tier==='gift_card'||row.tier===tier))setAvailable({code,row});
+      if(active&&typeof row.status==='string'&&(tier==='gift_card'||row.tier===tier))setAvailable({scope,row});
     }).catch(()=>{});
     refresh();
     const timer=setInterval(refresh,30000);
     return ()=>{active=false;clearInterval(timer);};
-  },[p.actions,p.network,code,tier]);
-  if(available?.code!==code||!openTournament)return null;
+  },[p.actions,p.network,code,tier,scope]);
+  if(available?.scope!==scope||!openTournament)return null;
   const row=available.row;
   const title=tierName(tier,row.tier_name);
   return <Card testID={tier==='regular'?'play-regular-tournament':'play-tournament'} style={{gap:8}}>
     <Title small>{title}</Title>
-    <Copy muted>{copyText('{v0} minimum players · {v1} tokens to enter',{v0:row.minimum??64,v1:row.entry_tokens})}</Copy>
+    {row.entered?<Copy>{copyText('You’re entered.')}</Copy>:
+      <Copy muted>{copyText('{v0} minimum players · {v1} tokens to enter',{v0:row.minimum??64,v1:row.entry_tokens})}</Copy>}
     <Copy muted>{prizeSummary(row)}</Copy>
     <Row><Button onPress={()=>openTournament(code,tier)}>{title}</Button></Row>
   </Card>;

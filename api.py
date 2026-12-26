@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Annotated, Final, Literal, cast
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
-from game_platform import tournament
-from game_platform.query_store import QueryStore
+from game_platform import core_rewards, tournament
+from game_platform.query_store import QueryStore, retry_transaction
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -3101,6 +3101,33 @@ def maintenance_health(platform: Platform):
         raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Query storage is unavailable.")
     return {"mode": "check-config", "storage": "ok", "namespace": store.namespace,
             "write_mode": "ram-first" if getattr(store.client, "ram_first", False) else "synchronous"}
+
+
+class TokenGrant(BaseModel):
+    amount: int = Field(gt=0, le=1_000_000, strict=True)
+    reference: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")
+
+
+@router.post("/admin/users/{user_id}/token-grants", dependencies=[AdminAccess], include_in_schema=False)
+def grant_tokens(platform: Platform, user_id: str, body: TokenGrant):
+    store = _maintenance_store(platform)
+
+    def operation():
+        user = platform._require_user(user_id)
+        if user.replaced_by_user_id:
+            raise HTTPException(HTTPStatus.CONFLICT, "This account was merged.")
+        entry_id = core_rewards.ledger_entry_id(user.id, "admin_grant", body.reference)
+        previous = store.get_token_movement(entry_id)
+        if previous is not None:
+            if previous.amount != body.amount:
+                raise HTTPException(HTTPStatus.CONFLICT, "This reference already has a different amount.")
+            return {"credited": False, "token_balance": user.token_balance}
+        platform._record_token_movement(user, body.amount, reason="admin_grant", source=body.reference)
+        user = replace(user, token_balance=user.token_balance + body.amount, updated_at=platform.now())
+        store.put_user(user)
+        return {"credited": True, "token_balance": user.token_balance}
+
+    return retry_transaction(store, operation)
 
 
 @router.delete("/admin/maintenance/game-versions/{game_id}/{version}",

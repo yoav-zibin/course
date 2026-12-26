@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(
 from google.cloud import firestore
 from game_platform.query_store import QueryStore
 from game_platform.service import ConflictError
-from game_platform.tests.helpers import Api
+from game_platform.tests.helpers import Api, local_client
 from game_platform.scaling_service import ScalablePlatform
 
 
@@ -25,6 +25,29 @@ def api_for(store):
         store=store, computer_move_delay_seconds=0
     )
     return api
+
+
+def test_admin_token_grant_is_private_and_idempotent(store):
+    api = api_for(store)
+    user = api.new_user("Player")
+    initial_balance = store.get_user(user).token_balance
+    path = f"/admin/users/{user}/token-grants"
+    grant = {"amount": 500, "reference": "support-case-1"}
+    with local_client(api.client.app, admin=False) as unprivileged:
+        assert unprivileged.post(path, json=grant).status_code == 401
+    with local_client(api.client.app) as admin:
+        assert admin.post(path, json=grant).json() == {
+            "credited": True, "token_balance": initial_balance + 500,
+        }
+        assert admin.post(path, json=grant).json() == {
+            "credited": False, "token_balance": initial_balance + 500,
+        }
+        assert admin.post(path, json={**grant, "amount": 600}).status_code == 409
+    store.flush_token_movements()
+    movement, = (entry for entry in store.list_token_movements() if entry.reason == "admin_grant")
+    assert (movement.user_id, movement.reason, movement.amount, movement.balance_before) == (
+        user, "admin_grant", 500, initial_balance,
+    )
 
 
 def test_game_attribution_cleanup_preserves_real_firestore_content_and_typed_backup(store, tmp_path):
