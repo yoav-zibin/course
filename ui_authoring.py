@@ -588,7 +588,7 @@ def opening_policy_progress(store, submission, body, progress, *, target_revisio
             prior = store.raw_get(claim_ref)
             if prior != claim:
                 return fresh
-            if fresh is None or time.time() >= claim["expires_at"]:
+            if row is None or fresh is None or time.time() >= claim["expires_at"]:
                 store.raw_put(claim_ref, {**claim, "status": "discarded"})
                 return fresh
             if policy is not None:
