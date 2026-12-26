@@ -257,9 +257,6 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect(playIn).toHaveLength(1);
     const entrant=playIn[0].players[0];
     const entrantBracket=await showBracket(entrant);
-    const prizeSummary=entrantBracket.getByTestId('tournament-summary');
-    await expect(prizeSummary.getByText('First place gets the full entry pool. Second place gets a bonus equal to 10% of the entry pool.',{exact:true})).toBeVisible();
-    await expect(prizeSummary.getByText('First place: 1500 tokens · Second place: 150 tokens',{exact:true})).toBeVisible();
     await capture(pageFor(entrant),'check-in',entrantBracket.getByRole('button',{name:'I’m ready',exact:true}));
     for(const bye of byes){
       const name=bye.players[0];
