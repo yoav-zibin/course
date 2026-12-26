@@ -2258,6 +2258,8 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     rewarded, = personal["active"]
     assert (rewarded["id"], rewarded["tier"], rewarded["gift_card_usd"]) == (edition, "gift_card", denomination)
     assert "card" not in rewarded
+    assert rewarded["withdrawal_entry_id"] is None
+    assert api.ok("GET", f"/tournaments/{code}", as_user=a.id)["withdrawal_entry_id"] is None
     assert row["status"] == "scheduled"
     assert row["start"] == dt.datetime(2026, 7, 5, 17, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
@@ -2396,7 +2398,7 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     import datetime as dt
     from typing import cast
 
-    from fastapi import FastAPI
+    from fastapi import FastAPI, HTTPException
 
     from game_platform import app_content, game_builder_responses, tournament
     from game_platform.models import LinkedAccount
@@ -2468,19 +2470,24 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     edition = current["id"]
     assert current["can_enter"]
     personal_path = "/v2/users/me/tournaments"
-    assert [item["id"] for item in api.ok("GET", personal_path, as_user=first)["active"]] == [edition]
-    assert api.ok("GET", personal_path, as_user=entrants[5])["active"] == []
-    assert status(first)["withdrawal_entry_id"] == scheduled_leave["entry_id"]
-    unscheduled = api.ok("POST", path + "/leave", as_user=first, json=scheduled_leave)
-    assert unscheduled["status"] == "registration" and unscheduled["start"] is None
-    assert store.raw_get(store.ref("jobs", "tournament:" + edition)) is None
-    assert store.get_user(first).token_balance == 1000
-    assert api.ok("GET", personal_path, as_user=first)["active"] == []
-    api.ok("POST", path + "/enter", as_user=first, json={**body, "tournament_id": edition})
+    def personal(uid):
+        return api.ok("GET", personal_path, as_user=uid)["active"]
+
+    ref = store.ref("tournaments", edition)
+    start_job = store.ref("jobs", "tournament:" + edition)
+    scheduled_job = store.raw_get(start_job)
+    assert [item["id"] for item in personal(first)] == [edition]
+    assert personal(entrants[5]) == []
+    assert status(first)["withdrawal_entry_id"] is personal(first)[0]["withdrawal_entry_id"] is None
+    assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
     assert store.get_user(first).token_balance == 750
+    with pytest.raises(HTTPException, match="A scheduled tournament cannot be cancelled") as error:
+        tournament.cancel(platform, edition)
+    assert error.value.status_code == 409
+    assert store.raw_get(start_job) == scheduled_job
+    assert status(first)["status"] == "scheduled"
     assert dt.datetime.fromisoformat(current["start"]) == dt.datetime(2026, 12, 25, 17, 0, tzinfo=dt.UTC)
     assert current["winner_tokens"] == 1000 and current["runner_up_tokens"] == 100
-    ref = store.ref("tournaments", edition)
     now = dt.datetime(2026, 12, 25, 16, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
     assert set(store.raw_get(ref)["noticed"]) == set(entrants[:4])
@@ -2494,13 +2501,28 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     current = api.ok("GET", path, params={"edition": edition})
     assert current["winner_tokens"] == 1250 and current["runner_up_tokens"] == 125
 
+    assert status(first)["withdrawal_entry_id"] == personal(first)[0]["withdrawal_entry_id"] == scheduled_leave["entry_id"]
+    extra = entrants[4]
+    extra_leave = {"tournament_id": edition, "entry_id": status(extra)["withdrawal_entry_id"]}
+    assert extra_leave["entry_id"] == personal(extra)[0]["withdrawal_entry_id"]
+    start_job_before_leave = store.raw_get(start_job)
+    left = api.ok("POST", path + "/leave", as_user=extra, json=extra_leave)
+    assert not left["entered"] and left["status"] == "scheduled"
+    assert left["start"] == current["start"] and left["entrant_count"] == 4
+    assert store.raw_get(start_job) == start_job_before_leave
+    assert store.get_user(extra).token_balance == 1000
+    assert personal(extra) == []
+    assert status(first)["withdrawal_entry_id"] is personal(first)[0]["withdrawal_entry_id"] is None
+    assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
+    assert store.get_user(first).token_balance == 750
+    api.ok("POST", path + "/enter", as_user=extra, json={**body, "tournament_id": edition})
+
     now = store.raw_get(ref)["start"]
     late = api.request("POST", path + "/enter", as_user=entrants[5], json=body)
     assert late.status_code == 409
     assert status(first)["withdrawal_entry_id"] is None
-    assert api.request("POST", path + "/leave", as_user=first, json={
-        "tournament_id": edition, "entry_id": store.raw_get(ref)["entrants"][-2]["entry_id"],
-    }).status_code == 409
+    assert personal(first)[0]["withdrawal_entry_id"] is None
+    assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
     for round_index in range(3):
         for _ in range(4):
             platform.run_due_jobs()

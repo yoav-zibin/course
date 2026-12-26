@@ -270,10 +270,15 @@ def entry_source(row, entry):
     return row["id"] + "/" + entry.get("entry_id", entry["id"])
 
 
-def withdrawal_open(row, now):
-    return row["status"] == "registration" or (
-        row["status"] == "scheduled" and now < row["start"]
-    )
+def withdrawal_entry_id(row, now, entries):
+    if not entries or now is None:
+        return None
+    if row["status"] == "registration" and row.get("start") is None:
+        return entries[0].get("entry_id", row["id"])
+    if (row["status"] == "scheduled" and now < row["start"]
+            and len(row["entrants"]) - len(entries) >= row.get("minimum", CAPACITY)):
+        return entries[0].get("entry_id", row["id"])
+    return None
 
 
 def leave(platform, code, caller, body):
@@ -289,9 +294,10 @@ def leave(platform, code, caller, body):
         entries = [entry for entry in row["entrants"] if entry["id"] in known_ids]
         if not entries:
             return view(store, row, caller, platform.now())
-        if not withdrawal_open(row, platform.now()):
+        allowed_entry = withdrawal_entry_id(row, platform.now(), entries)
+        if allowed_entry is None:
             raise HTTPException(409, "You can no longer leave this tournament")
-        if entries[0].get("entry_id", row["id"]) != body.entry_id:
+        if allowed_entry != body.entry_id:
             raise HTTPException(409, "Reload the tournament before leaving")
         fee = row.get("entry_tokens", ENTRY)
         for entry in entries:
@@ -300,11 +306,6 @@ def leave(platform, code, caller, body):
         if fee:
             store.put_user(user)
         row["entrants"] = [entry for entry in row["entrants"] if entry["id"] not in known_ids]
-        if row["status"] == "scheduled" and len(row["entrants"]) < row.get("minimum", CAPACITY):
-            row["status"] = "registration"
-            row.pop("start")
-            row.pop("noticed", None)
-            store.raw_put(store.ref("jobs", "tournament:" + row["id"]), None)
         store.raw_put(ref, row)
         return view(store, row, caller, platform.now())
 
@@ -806,7 +807,7 @@ def user_editions(store, known_ids):
 
 def personal_view(store, row, known_ids, now):
     names = {e["id"]: public_name(e["name"]) for e in row["entrants"]}
-    entry = next(e for e in row["entrants"] if e["id"] in known_ids)
+    entries = [entry for entry in row["entrants"] if entry["id"] in known_ids]
     status = row["status"]
     upcoming = row.get("start") if status == "scheduled" else None
     current = None
@@ -841,7 +842,7 @@ def personal_view(store, row, known_ids, now):
         "id": row["id"], "code": row["code"], "name": row["name"], "status": status, **terms(row),
         "entrant_count": len(names), "start": row.get("start"), "next_start": upcoming,
         "champion": names.get(row.get("winner")), "runner_up": names.get(row.get("runner_up")),
-        "withdrawal_entry_id": entry.get("entry_id", row["id"]) if withdrawal_open(row, now) else None,
+        "withdrawal_entry_id": withdrawal_entry_id(row, now, entries),
         "past": status in PAST_STATUSES or eliminated, "current_match": current, "matches": matches,
     }
 
@@ -901,11 +902,11 @@ def view(store, row, caller, now=None):
     names = {e["id"]: public_name(e["name"]) for e in row["entrants"]}
     user = store.get_user(caller) if caller else None
     known_ids = {user.id, *user.replaced_user_ids} if user else set()
-    entry = next((entry for entry in row["entrants"] if entry["id"] in known_ids), None)
+    entries = [entry for entry in row["entrants"] if entry["id"] in known_ids]
     return {
         "id": row["id"], "name": row["name"], "status": row["status"], **terms(row),
-        "rules": row.get("rules"), "entered": entry is not None,
-        "withdrawal_entry_id": entry.get("entry_id", row["id"]) if entry and now is not None and withdrawal_open(row, now) else None,
+        "rules": row.get("rules"), "entered": bool(entries),
+        "withdrawal_entry_id": withdrawal_entry_id(row, now, entries),
         "can_enter": registration_open(row, now) if now is not None else False,
         "entrant_count": len(names), "registered_account": bool(user and signed_in(user)),
         "start": row.get("start"), "champion": names.get(row.get("winner")),
@@ -1139,6 +1140,8 @@ def cancel(platform, tournament_id):
         row = store.raw_get(ref)
         if not row or row["status"] == "awarded":
             raise HTTPException(409, "This tournament cannot be cancelled")
+        if row["status"] not in ("cancelling", "cancelled") and row.get("start") is not None:
+            raise HTTPException(409, "A scheduled tournament cannot be cancelled")
         if row["status"] != "cancelled":
             row["status"] = "cancelling"
             store.raw_put(ref, row)
