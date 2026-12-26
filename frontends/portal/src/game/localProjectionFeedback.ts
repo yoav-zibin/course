@@ -20,7 +20,28 @@ function fields(value: unknown): [string, unknown][] | undefined {
   return entries;
 }
 
+function alternativeText(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= 160 &&
+    !/[\uD800-\uDFFF]/u.test(value) && Array.from(value).length <= 80;
+}
+
+function matchesAlternatives(alternatives: unknown[], move: unknown): boolean {
+  if (alternatives.length < 2 || alternatives.length > 4) return false;
+  let matched = false;
+  for (const alternative of alternatives) {
+    if (!alternative || typeof alternative !== 'object' || Array.isArray(alternative)) return false;
+    const prototype = Object.getPrototypeOf(alternative);
+    if (prototype !== Object.prototype && prototype !== null) return false;
+    const entries = Object.entries(alternative);
+    if (!entries.length || entries.length > 8 || entries.some(([key, value]) =>
+      !alternativeText(key) || !(alternativeText(value) || typeof value === 'boolean' || Number.isSafeInteger(value)))) return false;
+    matched ||= entries.every(([key, value]) => own(move, key) === value);
+  }
+  return matched;
+}
+
 export function permitsProjectionFeedback(config: LocalProjectionFeedback, move: unknown): boolean {
+  if (Array.isArray(config.when_move)) return matchesAlternatives(config.when_move, move);
   const when = fields(config.when_move);
   return !!when?.length && when.every(([key, value]) => value !== null && scalar(value) && own(move, key) === value);
 }

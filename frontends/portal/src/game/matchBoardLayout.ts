@@ -8,8 +8,9 @@ type GridMoveIdentity = {
   from_row: Path; from_column: Path; to_row: Path; to_column: Path;
 };
 export type MovePulse = {piece_types: string[]; boards: string[]; duration_ms: number};
+type MoveEquality = Record<string, string | boolean | number>;
 export type LocalProjectionFeedback = {
-  when_move: Record<string, string | boolean | number>;
+  when_move: MoveEquality | MoveEquality[];
   before?: Record<string, Path>;
   after: Record<string, Path>;
 };
