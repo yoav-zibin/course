@@ -207,7 +207,20 @@ export async function setLocale(value: string, onCached?:()=>void, persist=true,
   onCached?.();
   if(background)await background;
   if (!current()) return false;
-  if (!localOnly) try { const response = await fetch(`${base}/i18n/bundle/${encodeURIComponent(value)}`); if (response.ok && current()) { const data = await response.json(); if (!current()) return false; adopt(data); await cacheSet(key, { data }); } } catch { /* cached catalogs and supplied English fallbacks remain usable */ }
+  if (!localOnly) try {
+    const etag=saved?.data && typeof saved.etag==='string' ? saved.etag : undefined;
+    // A normal browser cache hit can expose a validated 304 as a 200 with
+    // the cached body. Use our validator to skip parsing and applying it twice.
+    const response=await fetch(`${base}/i18n/bundle/${encodeURIComponent(value)}`,etag
+      ? {cache:'no-store',headers:{'If-None-Match':etag}}
+      : undefined);
+    if(response.ok && current()) {
+      const data=await response.json();
+      if(!current())return false;
+      adopt(data);
+      await cacheSet(key,{data,etag:response.headers.get('etag')??undefined});
+    }
+  } catch { /* cached catalogs and supplied English fallbacks remain usable */ }
   return current();
 }
 // Refresh just the interface when the app resumes. Keep downloaded game text.

@@ -191,3 +191,39 @@ test('locale list keeps cached choices after persistent 504 and refreshes listen
     await configureI18n('','en',true);
   }
 });
+
+
+test('restoring a validated locale bundle applies cached copy exactly once',async()=>{
+  const original=globalThis.fetch;
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  const saved=new Map<string,string>();
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:(key:string)=>saved.get(key)??null,setItem:(key:string,value:string)=>saved.set(key,value),
+  }});
+  let validated=false, notifications=0;
+  const stop=subscribeI18n(()=>{notifications++;});
+  globalThis.fetch=async(input,options)=>{
+    if(String(input).endsWith('/locales'))return new Response(null,{status:503});
+    if(new Headers(options?.headers).get('If-None-Match')==='"fixture"'){
+      validated=true;
+      return new Response(null,{status:304});
+    }
+    return new Response(JSON.stringify({catalog:{messages:{'test.cached':'Cached copy'}}}),{
+      headers:{ETag:'"fixture"'},
+    });
+  };
+  try{
+    await configureI18n('https://locale.test','en');
+    notifications=0;
+    await configureI18n('https://locale.test','en');
+    assert.equal(validated,true);
+    assert.equal(t('test.cached'),'Cached copy');
+    assert.equal(notifications,1);
+  }finally{
+    stop();
+    globalThis.fetch=original;
+    if(previous)Object.defineProperty(globalThis,'localStorage',previous);
+    else Reflect.deleteProperty(globalThis,'localStorage');
+    await configureI18n('','en',true);
+  }
+});
