@@ -1,6 +1,6 @@
 import React from 'react';
 import {expect, jest, test} from '@jest/globals';
-import {act, fireEvent, render, screen, waitFor} from '@testing-library/react-native';
+import {act, cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react-native';
 import {Button, Choices, Field} from '../../src/ui/components';
 import {CosmeticName} from '../../src/ui/CosmeticName';
 import {LoadingSpinner} from '../../src/ui/LoadingSpinner';
@@ -87,7 +87,11 @@ test.each(['game', 'account'] as const)('computer setup closes when the selected
     expect(startPractice).toHaveBeenCalledTimes(1);
     expect(startPractice).toHaveBeenCalledWith(gameId, expect.objectContaining({computerDifficulty: 'hard'}));
   } finally {
-    Object.assign(globalThis, {requestIdleCallback, cancelIdleCallback});
+    try {
+      await cleanup();
+    } finally {
+      Object.assign(globalThis, {requestIdleCallback, cancelIdleCallback});
+    }
   }
 });
 
