@@ -20,6 +20,7 @@ LOGGER = logging.getLogger(__name__)
 CHECK_SECONDS = 300
 THRESHOLD = Decimal("0.8")
 ALERT_SUBJECT = "BuildPlay API credits at 80% used"
+REPORT_SUBJECT = "BuildPlay two-week API credit report"
 ET = ZoneInfo("America/New_York")
 BILLING = "https://platform.openai.com/settings/organization/billing/credit-grants"
 COSTS = "https://api.openai.com/v1/organization/costs"
@@ -168,11 +169,11 @@ class CreditMonitor:
             pending.replace(sent)
 
     def check(self, sender, recipient, now):
-        # Retry a saved threshold alert even if revised costs or a grant
-        # expiration have since changed the estimate.
-        for pending in self.directory.glob("openai-credit-alert-*.pending"):
-            pending_key = pending.stem.removeprefix("openai-credit-")
-            self.send_once(sender, recipient, pending_key, ALERT_SUBJECT, None)
+        # Retry queued mail independently of the next costs lookup.
+        for kind, subject in (("alert", ALERT_SUBJECT), ("report", REPORT_SUBJECT)):
+            for pending in self.directory.glob(f"openai-credit-{kind}-*.pending"):
+                pending_key = pending.stem.removeprefix("openai-credit-")
+                self.send_once(sender, recipient, pending_key, subject, None)
         window = self.window(now)
         alert_key = f"alert-{window}"
         report_key = f"report-{self.report_at}"
@@ -201,7 +202,7 @@ class CreditMonitor:
                     body += f" BuildPlay accounted for ${project:,.2f}."
                 body = (f"From {format_date(self.report_start)} to {format_date(self.report_at)}.\n"
                         f"{body}\n\nConfirm available promotional credits at {BILLING}.")
-                self.send_once(sender, recipient, report_key, "BuildPlay two-week API credit report", body)
+                self.send_once(sender, recipient, report_key, REPORT_SUBJECT, body)
 
     def run(self, stopped, sender, recipient):
         while not stopped.is_set():

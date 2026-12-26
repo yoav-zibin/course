@@ -4,7 +4,7 @@ from unittest.mock import Mock
 import httpx
 import pytest
 
-from game_platform import game_builder_responses, game_builder_team, openai_credit_monitor
+from game_platform import game_builder_responses, game_builder_team, openai_credit_monitor, senders
 from game_platform.senders import LogSender, SenderError
 
 
@@ -178,6 +178,42 @@ def test_missing_costs_key_preserves_the_last_routing_decision(tmp_path):
     assert monitor.use_api()
     monitor.switch_to_codex()
     assert not monitor.use_api()
+
+
+def test_credit_report_retries_frozen_mail_when_costs_are_unavailable(tmp_path, monkeypatch):
+    monitor = openai_credit_monitor.CreditMonitor(tmp_path, {
+        "balance_observed_at": "2026-12-20T00:00:00Z",
+        "available_grants": [{"expires_at": "2027-01-10T00:00:00Z", "available_usd": 500}],
+        "report_start": "2026-12-24T00:00:00Z",
+        "report_at": "2027-01-07T00:00:00Z",
+    })
+    outbox = Mock()
+    outbox.enqueue.return_value = {"status": "failed"}
+    monkeypatch.setattr(senders, "OutboundMail", lambda: outbox)
+    sender = senders.QueuedEmailSender()
+    costs = Mock(return_value=(Decimal(25), Decimal(0)))
+    monkeypatch.setattr(openai_credit_monitor, "costs", costs)
+    read_key = Mock(return_value="fake")
+    monkeypatch.setattr(openai_credit_monitor, "read_private_file", read_key)
+    recipient = "owner@example.test"
+    key = f"report-{monitor.report_at}"
+
+    with pytest.raises(SenderError):
+        monitor.check(sender, recipient, monitor.report_at)
+    original = outbox.enqueue.call_args
+    assert original.kwargs["key"] == f"openai-credit/{key}"
+    assert "$25.00" in original.args[1]["text"]
+    assert not monitor.sent(key)
+
+    read_key.side_effect = FileNotFoundError
+    outbox.enqueue.return_value = {"status": "queued"}
+    with pytest.raises(FileNotFoundError):
+        monitor.check(sender, recipient, monitor.report_at + 300)
+    with pytest.raises(FileNotFoundError):
+        monitor.check(sender, recipient, monitor.report_at + 600)
+
+    assert outbox.enqueue.call_args_list == [original, original]
+    assert monitor.sent(key)
 
 
 def test_credit_monitor_accepts_the_default_email_sender(tmp_path):
