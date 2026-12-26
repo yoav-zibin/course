@@ -120,6 +120,12 @@ function isMatchNotFound(error: unknown): boolean {
   return error instanceof ApiError && error.status === 404;
 }
 
+type LocalTurnFeedbackReceipt = {
+  matchId: string; gameId: string; gameVersion: number; moveCount: number; revision: number;
+  actor: number; actorId: string; nextSeat: number; nextPlayerId: string;
+  selection: number; generation: number; feedback: TurnFeedback;
+};
+
 export class PortalStore {
   constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number, timeoutMs?: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string, attribution?: MatchAttribution) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = saveCurrentAccount) {}
   private state = initial();
@@ -130,7 +136,7 @@ export class PortalStore {
   private matchIndexRevision = 0;
   private randomOpponentRequest?: {scope: string; id: string};
   private selection = 0;
-  private localTurnFeedback: {matchId: string; moveCount: number; selection: number; generation: number; feedback: TurnFeedback} | null = null;
+  private localTurnFeedback: LocalTurnFeedbackReceipt | null = null;
   private replaySelection = 0;
   private localOnly = false;
   private accountSelectionWrites: Promise<void> = Promise.resolve();
@@ -291,9 +297,13 @@ export class PortalStore {
     return {...match, ...(local || {}), players, ...(local ? {...(cloud?.invite_code ? {invite_code:cloud.invite_code} : {}), match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
       pending: this.data.queues[match.id]?.length || 0, conflict: this.data.conflicts[match.id] || this.unknownOnlineMoves.get(match.id) || null};
   }
-  private publishData(data: AccountData) {
+  private publishData(data: AccountData, feedbackCommit?: LocalMatch) {
+    const receipt = this.localTurnFeedback;
+    const previous = receipt ? (feedbackCommit ?? this.data.local[receipt.matchId]) : undefined;
     data=this.repository.deviceTurns(this.identity())?.display(data)??data;
-    this.mergeVolatile(data);this.data = data; const selected = this.state.selectedMatch;
+    this.mergeVolatile(data);
+    if (receipt) this.discardReplacedLocalTurnFeedback(data.local[receipt.matchId], previous);
+    this.data = data; const selected = this.state.selectedMatch;
     const retired = selected && (removedSavedMatch(data,selected.id) || deletedMatch(data,selected.id)), hidden = hiddenMatchIds(data);
     // Another tab can retire the selected device branch. Do not retain its
     // old board, but preserve any newer navigation to an unrelated match.
@@ -356,7 +366,10 @@ export class PortalStore {
       if(!durableBranch)value=preserve(this.data.responses[path],value);
       const persisted=saved.data.responses[path];this.mergeVolatile(saved.data);
       this.data.responses=saved.data.responses;this.data.responseRecency=saved.data.responseRecency;this.data.cacheClock=saved.data.cacheClock;
-      this.data.local=(this.repository.deviceTurns(id)?.display(saved.data)??saved.data).local;
+      const local = (this.repository.deviceTurns(id)?.display(saved.data)??saved.data).local;
+      const receipt = this.localTurnFeedback;
+      if (receipt) this.discardReplacedLocalTurnFeedback(local[receipt.matchId], this.data.local[receipt.matchId]);
+      this.data.local=local;
       if (matchId && this.data.local[matchId]) this.patch({localMatches:Object.values(this.data.local).map(match => this.decorate(match) as LocalMatch)});
       this.rememberVolatile(path,value,persisted);
     } catch(error) {guard();value=preserve(this.data.responses[path],value);this.rememberVolatile(path,value,this.data.responses[path]);reportCacheFailure('download',error);}
@@ -1763,6 +1776,7 @@ export class PortalStore {
     const gameLink=!this.state.account&&this.requestedLink?.kind==='game'?this.requestedLink:null;
     const matchLink=!this.state.account&&this.requestedLink?.kind==='match'?this.requestedLink:null;
     this.api.clearRefreshCache();
+    this.localTurnFeedback = null;
     const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.deliveredChatNotifications.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const current=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();intentGuard?.();};
     await this.writeSelection(id,current).catch(()=>{});current();
@@ -1847,6 +1861,7 @@ export class PortalStore {
     const accounts = this.state.accounts.filter(a => a.id !== id);
     if(id!==this.state.account?.id){const guard=this.capture();await saveAccounts(accounts,this.state.baseUrl);guard();this.patch({accounts});return;}
     this.api.clearRefreshCache();
+    this.localTurnFeedback = null;
     const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.deliveredChatNotifications.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const guard=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();};
     const warning=()=>{guard();this.patch({storageError:'Device storage could not be updated. This session was logged out; saved credentials may remain on this device.'});};
@@ -2546,21 +2561,54 @@ export class PortalStore {
       dailySeed: {date: start.date, ranked: start.ranked},
     });
   }
+  private matchesLocalTurnFeedback(receipt: LocalTurnFeedbackReceipt, local: LocalMatch | undefined): local is LocalMatch {
+    if (!local || local.id !== receipt.matchId || local.game_id !== receipt.gameId || local.game_version !== receipt.gameVersion ||
+        local.localMode !== 'pass' || local.status !== 'ongoing' || !local.awaitingHandoff ||
+        local.move_count !== receipt.moveCount || localRevision(local) !== receipt.revision ||
+        local.last_move_player_index !== receipt.actor || local.turn_of_player_indices?.length !== 1 ||
+        local.turn_of_player_indices[0] !== receipt.nextSeat ||
+        this.state.selectedMatch?.id !== receipt.matchId || this.state.replayIndex !== null ||
+        receipt.selection !== this.selection || receipt.generation !== this.generation) return false;
+    const move = local.moves?.at(-1);
+    const actor = local.players.find(player => player.player_index === receipt.actor);
+    const next = local.players.find(player => player.player_index === receipt.nextSeat);
+    return move?.move_number === receipt.moveCount && move.player_index === receipt.actor &&
+      move.next_turn_player_indices?.length === 1 && move.next_turn_player_indices[0] === receipt.nextSeat &&
+      actor?.id === receipt.actorId && actor.kind === 'human' && actor.active !== false &&
+      next?.id === receipt.nextPlayerId && next.kind === 'human' && next.active !== false;
+  }
+  private discardReplacedLocalTurnFeedback(local: LocalMatch | undefined, previous: LocalMatch | undefined) {
+    const receipt = this.localTurnFeedback;
+    if (!receipt) return;
+    // A storage acknowledgement may replace object identities without replacing the committed move.
+    if (!previous || !this.matchesLocalTurnFeedback(receipt, local) ||
+        !equal(previous.logicState, local.logicState) ||
+        !equal(previous.moves?.at(-1)?.move, local.moves?.at(-1)?.move)) {
+      this.localTurnFeedback = null;
+    }
+  }
   private currentLocalTurnFeedback() {
     const receipt = this.localTurnFeedback;
-    const match = this.state.selectedMatch;
-    if (!receipt || !match?.awaitingHandoff || this.state.replayIndex !== null ||
-        receipt.selection !== this.selection || receipt.generation !== this.generation ||
-        receipt.matchId !== match.id || receipt.moveCount !== match.move_count) return null;
     const game = this.state.game;
-    return turnFeedbackText(game?.match_display, receipt.feedback, getLocale(),
-      gameTexts(game)?.strings ?? game?.declarative_ui?.strings);
+    if (!receipt || !this.state.selectedMatch?.awaitingHandoff || game?.id !== receipt.gameId ||
+        game.version !== receipt.gameVersion ||
+        !this.matchesLocalTurnFeedback(receipt, this.data.local[receipt.matchId])) return null;
+    return turnFeedbackText(game.match_display, receipt.feedback, getLocale(),
+      gameTexts(game)?.strings ?? game.declarative_ui?.strings);
   }
   private keepLocalTurnFeedback(next: LocalMatch, selection: number, feedback: TurnFeedback | null) {
     if (selection !== this.selection || this.state.selectedMatch?.id !== next.id) return;
-    this.localTurnFeedback = next.awaitingHandoff && feedback
-      ? {matchId: next.id, moveCount: next.move_count, selection, generation: this.generation, feedback}
-      : null;
+    this.localTurnFeedback = null;
+    const actor = next.last_move_player_index;
+    const nextSeat = next.turn_of_player_indices?.[0];
+    if (!feedback || actor == null || nextSeat == null || actor === nextSeat) return;
+    const actorId = next.players.find(player => player.player_index === actor)?.id;
+    const nextPlayerId = next.players.find(player => player.player_index === nextSeat)?.id;
+    if (!actorId || !nextPlayerId || actorId === nextPlayerId) return;
+    const receipt = {matchId: next.id, gameId: next.game_id, gameVersion: next.game_version,
+      moveCount: next.move_count, revision: localRevision(next), actor, actorId, nextSeat, nextPlayerId,
+      selection, generation: this.generation, feedback};
+    if (this.matchesLocalTurnFeedback(receipt, next)) this.localTurnFeedback = receipt;
   }
   private dismissLocalTurnFeedback() {
     if (!this.currentLocalTurnFeedback()) return;
@@ -2619,7 +2667,7 @@ export class PortalStore {
       computer_moves:next.move_count-original.move_count-1,
       next_actors:next.turn_of_player_indices,
     };
-    const feedback = next.awaitingHandoff && next.last_move_player_index === actor
+    const feedback = next.awaitingHandoff && next.move_count === original.move_count + 1 && next.last_move_player_index === actor
       ? readTurnFeedback(game.match_display, result.local_turn_feedback) : null;
     return {next,human,computer,turnTrace,feedback};
   }
@@ -2698,7 +2746,7 @@ export class PortalStore {
       journal.stage(deviceTurn(requestId(),original,next));
       this.keepLocalTurnFeedback(next, selection, feedback);
       this.observePracticeTurn(next);
-      this.publishData(this.data);
+      this.publishData(this.data, next);
       recordDiagnosticEvent('local_move_timing',{...turnTrace,in_memory:true,wait_for_store_ms:0,read_ms:0,
         human_rules_and_view_ms:Math.round(human-started),computer_ms:Math.round(computer-human),
         save_ms:0,publish_ms:Math.round(performance.now()-computer)});
@@ -2752,7 +2800,7 @@ export class PortalStore {
       guard();
       const saved=performance.now();
       this.keepLocalTurnFeedback(committed, selection, feedback);
-      this.observePracticeTurn(committed);this.publishData(data);
+      this.observePracticeTurn(committed);this.publishData(data, committed);
       recordDiagnosticEvent('local_move_timing',{...turnTrace,wait_for_store_ms:Math.round(acquired-queued),read_ms:Math.round(read-started+reread-acquired),
         human_rules_and_view_ms:Math.round(human-read),computer_ms:Math.round(computer-human),save_ms:Math.round(saved-saving),
         publish_ms:Math.round(performance.now()-saved)});

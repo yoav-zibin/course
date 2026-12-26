@@ -1076,17 +1076,28 @@ test('the outgoing seat can read its own turn feedback before showing the pass s
   };
   const restore = mockedFetch(url => url.pathname.startsWith('/games/private-turn-feedback') ? fixture : undefined);
   const runtime = testRuntime();
-  const feedback = {kind:'selection', item:'blue'};
+  const feedback = {kind:'selection', item:'private receipt marker'};
   const store = new PortalStore(async (...args) => {
     const result = await runtime(...args);
     return args[1] === 'applyMove' ? {...result,local_turn_feedback:feedback} : result;
   });
   try {
     await store.bootstrap('https://local.test');
-    await store.actions.startPractice(fixture.id, {humans:2, computers:0});
+    const match = await store.actions.startPractice(fixture.id, {humans:2, computers:0});
+    const repo = new AccountRepository('https://local.test');
+    assert.equal(store.actions.localTurnFeedback(), null);
     await store.actions.revealLocal();
     await store.actions.submitMove({cell:0});
-    assert.equal(store.actions.localTurnFeedback(), 'You selected blue.');
+    assert.equal(store.actions.localTurnFeedback(), 'You selected private receipt marker.');
+    await store.actions.refresh();
+    await repo.mutate('visitor', data => {
+      const local = data.local[match.id];
+      local.synced_local_revision = local.local_revision;
+      local.cloud_pending = false;
+    });
+    await (store as any).reloadData();
+    assert.equal(store.actions.localTurnFeedback(), 'You selected private receipt marker.');
+    assert.doesNotMatch(JSON.stringify((await repo.read('visitor')).local[match.id]), /private receipt marker/);
     assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
     assert.equal(store.actions.presentationMessage().local_play_mode, 'pass');
     await store.actions.revealLocal();
@@ -1104,6 +1115,47 @@ test('the outgoing seat can read its own turn feedback before showing the pass s
     await store.actions.revealLocal();
     assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, false);
     assert.equal(store.actions.presentationMessage().acting_for_player_index, 1);
+
+    await store.actions.submitMove({cell:1});
+    assert.equal(store.actions.localTurnFeedback(), 'You selected private receipt marker.');
+    await store.actions.refresh();
+    await repo.mutate('visitor', data => {
+      const local = data.local[match.id];
+      local.players = local.players.map(player => player.player_index === 1 ? {...player, active:false} : player);
+    });
+    await (store as any).reloadData();
+    assert.equal(store.actions.localTurnFeedback(), null);
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
+    await repo.mutate('visitor', data => {
+      const local = data.local[match.id];
+      local.players = local.players.map(player => player.player_index === 1 ? {...player, active:true} : player);
+    });
+    await (store as any).reloadData();
+    assert.equal(store.actions.localTurnFeedback(), null);
+    await store.actions.revealLocal();
+
+    await store.actions.submitMove({cell:2});
+    assert.equal(store.actions.localTurnFeedback(), 'You selected private receipt marker.');
+    await store.actions.refresh();
+    await repo.mutate('visitor', data => {
+      const local = data.local[match.id];
+      local.synced_local_revision = local.local_revision;
+      local.cloud_pending = false;
+    });
+    const saved = (await repo.read('visitor')).local[match.id];
+    const state = {...saved.state, board:[0,1,-1,0,-1,-1,-1,-1,-1]};
+    const replacement = {...saved, state, logicState:state, moves:saved.moves.map((move,index) =>
+      index === saved.moves.length-1 ? {...move,new_state:state,move:{cell:3}} : move)};
+    await (store as any).cache('/matches/'+match.id, {
+      ...replacement, cloud_revision:(saved.cloud_revision ?? 0)+1, single_player_state:replacement,
+    });
+    await (store as any).reloadData();
+    assert.equal(store.getSnapshot().selectedMatch!.id, match.id);
+    assert.equal(store.getSnapshot().selectedMatch!.move_count, saved.move_count);
+    assert.equal(store.getSnapshot().selectedMatch!.state.board[3], 0);
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
+    assert.equal(store.actions.localTurnFeedback(), null);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
   } finally { restore(); }
 });
 
