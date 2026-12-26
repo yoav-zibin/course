@@ -13,6 +13,48 @@ async function frameCard(row:Locator){
 
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Match-list checks require a disposable loopback server.');});
 
+test('the phone tournament reminder confirms check-in before the list refreshes',async({page,request})=>{
+  await page.setViewportSize({width:393,height:852});
+  const player=await createUser(request,uniqueName('Tournament player'));
+  await loginAs(page,player);
+  const start=new Date().toISOString();
+  const match={id:'tournament-match',code:'pairing',round:1,start,players:[player.display_name,'Opponent'],
+    status:'waiting_for_players',result:null,ready_by:new Date(Date.now()+300_000).toISOString()};
+  const tournament={id:'test-edition',code:'test-game',name:'Test tournament',tier:'regular',status:'playing',
+    entrant_count:10,minimum:10,entry_tokens:0,start,next_start:start,current_match:match,matches:[match]};
+  let checkedIn=false;
+  let releaseRefresh!:()=>void;
+  const refreshGate=new Promise<void>(resolve=>{releaseRefresh=resolve;});
+  await page.route('**/storage/capabilities',route=>route.fulfill({json:{personal_tournaments:true}}));
+  await page.route(url=>url.pathname==='/v2/users/me/tournaments',async route=>{
+    if(checkedIn)await refreshGate;
+    return route.fulfill({json:{active:[{...tournament,current_match:{...match,checked_in:checkedIn}}],
+      items:[],next_cursor:null}});
+  });
+  const path='/tournaments/test-game/ready';
+  await page.route(url=>url.pathname===path,route=>{
+    checkedIn=true;
+    return route.fulfill({json:{id:tournament.id,status:'playing'}});
+  });
+  try{
+    await page.goto('/portal');
+    const reminder=page.getByTestId('tournament-reminder');
+    const checkIn=reminder.getByRole('button',{name:'Check in',exact:true});
+    await expect(checkIn).toBeInViewport({ratio:1});
+    const [response]=await Promise.all([
+      page.waitForResponse(response=>new URL(response.url()).pathname===path),
+      checkIn.click(),
+    ]);
+    expect(response.request().method()).toBe('POST');
+    expect(response.request().postDataJSON()).toEqual({tournament_id:tournament.id,match_code:match.code});
+    await expect(reminder.getByText('Waiting for your opponent',{exact:true})).toBeVisible();
+    await expect(reminder.getByRole('button',{name:'Open match',exact:true})).toBeEnabled();
+    await expect(page.getByTestId('tournament-page')).toHaveCount(0);
+  }finally{
+    releaseRefresh();
+  }
+});
+
 test('list Leave previews settlement before confirmation and finished Delete preserves the opponent match',async({page,request,browser,baseURL},info)=>{
   test.setTimeout(60000);
   const host={id:`paid-${info.project.name}-${info.retry}-alice`,password:'paid-match-test-wallet'},guest={id:`paid-${info.project.name}-${info.retry}-bob`,password:'paid-match-test-wallet'};
