@@ -82,17 +82,19 @@ def test_testers_use_separate_random_matchmaking_and_private_match_links(api: Ap
         return api.ok("POST", "/matches/random-opponent", as_user=user_id,
                       json={"game_id": game, "target_player_count": 3})
 
-    waiting = find(testers[0].id)
-    assert find(player)["id"] != waiting["id"]
-    assert find(testers[1].id)["id"] == waiting["id"]
-    path = f"/matches/{waiting['id']}"
+    opening = find(testers[0].id)
+    path = f"/matches/{opening['id']}"
+    api.ok("POST", path + "/moves", as_user=testers[0].id,
+           json={"move": {"turn_indices": [1]}, "expected_move_count": 0})
+    assert find(player)["id"] != opening["id"]
+    assert find(testers[1].id)["id"] == opening["id"]
     assert api.request("GET", path, as_user=player).status_code == 404
-    assert api.request("GET", f"/invites/{waiting['invite_code']}").status_code == 404
-    assert api.ok("GET", path, as_user=testers[0].id)["id"] == waiting["id"]
+    assert api.request("GET", f"/invites/{opening['invite_code']}").status_code == 404
+    assert api.ok("GET", path, as_user=testers[0].id)["id"] == opening["id"]
     assert api.request("POST", "/v2/live-ticket", as_user=player,
-                       json={"match_id": waiting["id"]}).status_code == 404
+                       json={"match_id": opening["id"]}).status_code == 404
     assert api.ok("POST", "/v2/live-ticket", as_user=testers[0].id,
-                  json={"match_id": waiting["id"]})["token"]
+                  json={"match_id": opening["id"]})["token"]
 
 
 def test_random_opener_claims_the_first_turn_chosen_by_the_game(api: Api) -> None:
