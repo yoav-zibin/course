@@ -264,6 +264,8 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       {game.ready_by?<Copy muted small>{copyText('Check in by {v0}',{v0:startTime(game.ready_by)})}</Copy>:
         <Copy muted small>{game.winner?copyText('Winner: {v0}',{v0:game.winner}):
           copyText(game.result?(finished[game.result]??game.result):'In progress')}</Copy>}
+      {game.winner&&game.result&&game.result!=='win'&&finished[game.result]&&
+        <Copy muted small>{copyText(finished[game.result])}</Copy>}
       {game.ready_by&&pair.yours&&!game.checked_in&&row?.status==='playing'&&
         <Button compact disabled={checkingIn||!p.network} onPress={()=>void ready(game)}>{copyText('I’m ready')}</Button>}
       {(!game.ready_by||game.checked_in)&&game.result!=='missing'&&game.result!=='no_show'&&

@@ -1,6 +1,7 @@
 """Disposable Portal server backed by a real Firestore emulator and a manual clock."""
 
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import re
@@ -33,7 +34,8 @@ def serve():
 
     from game_platform import game_builder_responses
     from game_platform.api import create_app
-    from game_platform.models import LinkedAccount
+    from game_platform.config import AuthConfig, EmailAuthConfig
+    from game_platform.models import Game, GameRules, LinkedAccount
     from game_platform.push import LogPushNotifier
     from game_platform.query_store import QueryStore
     from game_platform.scaling_service import ScalablePlatform
@@ -48,6 +50,12 @@ def serve():
     class TimeChange(BaseModel):
         now: dt.datetime
 
+    class TestInbox:
+        codes = {}
+
+        def send_login_code(self, recipient, code):
+            self.codes[recipient] = code
+
     now: dt.datetime = dt.datetime(2026, 12, 15, 15, 30, tzinfo=dt.UTC)
     store = QueryStore.initialize(firestore.Client(project="demo-game-platform"),
                                   namespace="tournament_e2e_" + uuid.uuid4().hex)
@@ -59,23 +67,57 @@ def serve():
     assert bundled is not None and bundled.import_package is not None
     # Portal reserves the bundled ID for its offline copy, which has no public code.
     game_id = "tournament-tictactoe"
-    game = store.add_game_version(replace(
+    game = replace(
         bundled, id=game_id, version=1,
         import_package={**bundled.import_package, "id": game_id, "version": 1},
-    ), assign_code=True)
+    )
+    if package_file := os.environ.get("TOURNAMENT_REVIEW_PACKAGE"):
+        package = json.loads(Path(package_file).read_text())
+        if not (package["published"] and package["public_rules_state"] and package["declarative_ui"]
+                and 2 in package["allowed_player_counts"] and package["server_code"]):
+            raise ValueError("Review game must be a published public-state two-player game")
+        game = Game(
+            id=package["id"], version=1, name=package["name"], description=package["description"],
+            code="", server_code=package["server_code"], game_schemas=package["game_schemas"],
+            rules=GameRules(tuple(package["allowed_player_counts"]), False, False),
+            all_state_public=True, import_package={**package, "version": 1},
+            created_at=now, updated_at=now,
+        )
+    game = store.add_game_version(game, assign_code=True)
     assert game.game_code is not None
     accounts = []
-    for name in ("Ava", "Ben", "Cam", "Dee", "Eli"):
+    review = os.environ.get("TOURNAMENT_REVIEW", "")
+    first = 11 if review == "disc" else 1
+    identities = ((f"Codex Test Reviewer {i}", f"codex{i}@example.test") for i in range(first, first+10)) if review else (
+        (name, f"{name.lower()}@example.test") for name in ("Ava", "Ben", "Cam", "Dee", "Eli")
+    )
+    for name, email in identities:
         player = platform.create_user(display_name=name, linked_accounts=(
-            LinkedAccount(kind="email", identifier=f"{name.lower()}@example.test", linked_at=now),
+            LinkedAccount(kind="email", identifier=email, linked_at=now),
         ))
         store.put_user(replace(player, token_balance=1000, notifications_enabled=True,
                                verified_login_bonus_granted=True))
         platform.subscribe_push(caller_id=player.id, endpoint=f"https://push.example.test/{player.id}",
                                 p256dh="a" * 87, auth="b" * 22, expiration_time=None)
-        accounts.append({"id": player.id, "display_name": name, "password": player.password})
+        accounts.append({"id": player.id, "display_name": name, **(
+            {"email": email} if review else {"password": player.password}
+        )})
 
-    app = create_app(platform, game_builder_api_key="disposable-tournament-test")
+    inbox = TestInbox()
+    app = create_app(platform, game_builder_api_key="disposable-tournament-test",
+                     auth_config=AuthConfig(email=EmailAuthConfig(provider="resend")),
+                     email_sender=inbox)
+
+    @app.get("/__tournament/email/{recipient}")
+    def email_code(recipient: str):
+        return {"code": inbox.codes.pop(recipient)}
+
+    @app.get("/__tournament/ledger")
+    def ledger():
+        store.flush_token_movements()
+        return [{"id": entry.id, "user_id": entry.user_id, "amount": entry.amount,
+                 "reason": entry.reason, "source": entry.source}
+                for entry in store.list_token_movements() if entry.reason.startswith("tournament_")]
 
     @app.get("/__tournament/fixture")
     def fixture():

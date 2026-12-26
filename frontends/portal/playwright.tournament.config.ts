@@ -6,9 +6,9 @@ const script=path.resolve(__dirname,'../../e2e/tournament-server.py');
 
 export default defineConfig({
   testDir:'./e2e',
-  testMatch:'tournament.spec.ts',
+  testMatch:process.env.TOURNAMENT_REVIEW?'tournament-review.spec.ts':'tournament.spec.ts',
   outputDir:path.resolve(__dirname,'../../tournament-results'),
-  timeout:180000,
+  timeout:process.env.TOURNAMENT_REVIEW?480000:180000,
   workers:1,
   retries:0,
   reporter:[['list'],['html',{open:'never',outputFolder:'tournament-report'}]],
