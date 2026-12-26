@@ -250,8 +250,13 @@ function sameMainPage(first, second) {
 
 function bindMetadata(page, {width, height, screenshot, before, after}) {
   const preceding = previousFrames.get(page);
-  const prior = preceding?.screenshot.equals(screenshot) ? preceding : {screenshot};
-  const sameFrame = before && after && samePosition(before, after) && (!prior.sample || samePosition(prior.sample, after));
+  const stable = before && after && samePosition(before, after);
+  // A reload can paint identical pixels while replacing the document and
+  // its controls. A stable capture of the new document starts a new binding.
+  const newDocument = stable && preceding?.sample &&
+    preceding.sample.position.frames[0].documentEpoch !== after.position.frames[0].documentEpoch;
+  const prior = !newDocument && preceding?.screenshot.equals(screenshot) ? preceding : {screenshot};
+  const sameFrame = stable && (!prior.sample || samePosition(prior.sample, after));
   function corroborate(key) {
     const seen = prior[key];
     const matches = Boolean(sameFrame && isDeepStrictEqual(before[key], after[key]) &&

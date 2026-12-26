@@ -765,6 +765,33 @@ def test_automatic_platform_approval_uses_current_trust(worker, tmp_path, monkey
         review.assert_not_called()
 
 
+@pytest.mark.parametrize("reported_commit", ["", "f" * 40])
+def test_automatic_proposal_keeps_published_fix_when_reviewer_requests_more_approval(
+    worker, tmp_path, monkeypatch, reported_commit,
+):
+    repo = tmp_path / "course"
+    repo.mkdir()
+    monkeypatch.setattr(worker.agent, "checkout", lambda *_: nullcontext(repo))
+    outcome = worker.disposition("Found an unrelated issue.", state="pending_owner",
+                                 next_steps="Approve a separate renderer change.")
+    outcome.update(scope="substantial", commit=reported_commit)
+    monkeypatch.setattr(worker, "conversation_turn", Mock(return_value=outcome))
+    verify = Mock()
+    monkeypatch.setattr(worker, "verify_publication", verify)
+    row = {"id": "a" * 32, "status": "handling", "feedback_state": "pending_verification",
+           "commit": "f" * 40, "automatic": True, "reporter_user_id": "reporter", "trusted_reporter": True,
+           "user": {"id": "reporter", "is_guest": False},
+           "platform_proposal": {"kind": "bug", "major": True, "summary": "Fix the shared renderer."}}
+    policy = dict.fromkeys(("authorization_declined", "authorization_pending", "explicitly_authorized"), False)
+    api = Mock()
+    result = worker.restricted_turn(tmp_path, {}, {"source": "followup"}, row, api, policy)
+
+    assert result["state"] == "pending_verification"
+    assert result["commit"] == row["commit"]
+    assert "Verify the published fix" in result["next_steps"]
+    verify.assert_called_once_with(repo, result, api)
+
+
 @pytest.mark.parametrize(("stage", "message", "expected"), [
     ("failed", "Build validation found a settlement issue.", "closed"),
     ("failed", "Could you retry the build?", "closed"),

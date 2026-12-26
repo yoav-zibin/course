@@ -31,6 +31,23 @@ try {
   assert.equal(other.controls[0].label, 'Act as seat two');
   assert.equal((await observe()).controls[0].label, 'Act as seat one');
 
+  const reloaded = await reviewerPage('Placeholder');
+  const reloadUrl = 'http://127.0.0.1/observation-reload';
+  let reloadLabel = 'Original action';
+  await reloaded.route(reloadUrl, route => route.fulfill({
+    contentType: 'text/html',
+    body: `<p>Your turn</p><button aria-label="${reloadLabel}">Act</button>`,
+  }));
+  await reloaded.goto(reloadUrl);
+  const originalDocument = await observePage(reloaded);
+  assert.equal(originalDocument.controls[0].label, 'Original action');
+  reloadLabel = 'Action after reload';
+  await reloaded.reload();
+  const replacementDocument = await observePage(reloaded);
+  assert(replacementDocument.screenshot.equals(originalDocument.screenshot));
+  assert.equal(replacementDocument.synchronized, true);
+  assert.equal(replacementDocument.controls[0].label, 'Action after reload');
+
   // Paint the old board, then deliberately advance the same page's DOM before
   // the post-screenshot sample. Keep that real old screenshot in the result.
   first.screenshot = async options => {

@@ -616,20 +616,27 @@ def platform_review(state, config, job, row, api, policy, proposal, resume_game,
             prompt += agent.agent_text("feedback/delegated")
         if automatic_approval:
             prompt += (" Standing approval covers this exact validated proposal. If more work is needed outside"
-                       " this scope, close with the findings and explain the remaining work. Do not request approval.")
+                       " this scope, explain the remaining work without requesting approval. Keep any published"
+                       " fix pending verification until its live checks pass.")
         result = checked_result(conversation_turn(repo, prompt, None, row, job, api, False, security_review=True), True,
                                 current_state=row.get("feedback_state"), scheduled_followup=job["source"] == "followup")
         if result.get("game_id") or result["scope"] == "game_change":
             raise ReviewResultError("Platform review cannot change a game")
         verify_authority(result, {**policy, "preauthorized": False, "explicitly_authorized": approved,
                                   "authorization_pending": policy["authorization_pending"] and not automatic_approval})
-        verify_publication(repo, result, api)
         if delegated and result["state"] == "pending_owner":
             raise ReviewResultError("Delegated platform review requested an owner decision")
         if automatic_approval and result["state"] == "pending_owner":
-            result = {**disposition("Review found work outside the approved proposal."),
-                      "investigation": result["investigation"], "rationale": result["rationale"],
-                      "next_steps": result["next_steps"]}
+            published = result["commit"] or (commit if row.get("feedback_state") == "pending_verification" else "")
+            if published:
+                result.update(state="pending_verification", commit=published,
+                              next_steps="Verify the published fix on the affected clients. "
+                                         "Remaining work outside the approved proposal: " + result["next_steps"])
+            else:
+                result = {**disposition("Review found work outside the approved proposal."),
+                          "investigation": result["investigation"], "rationale": result["rationale"],
+                          "next_steps": result["next_steps"]}
+        verify_publication(repo, result, api)
         result.update(platform_proposal=proposal, resume_game=resume_game)
         return result
 
