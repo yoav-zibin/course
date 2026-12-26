@@ -1152,10 +1152,33 @@ test('the outgoing seat can read its own turn feedback before showing the pass s
     await (store as any).reloadData();
     assert.equal(store.getSnapshot().selectedMatch!.id, match.id);
     assert.equal(store.getSnapshot().selectedMatch!.move_count, saved.move_count);
+    assert.equal((await repo.read('visitor')).local[match.id].local_revision, 1);
     assert.equal(store.getSnapshot().selectedMatch!.state.board[3], 0);
     assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
     assert.equal(store.actions.localTurnFeedback(), null);
     assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
+
+    await store.actions.revealLocal();
+    await store.actions.practiceMove({cell:2}, {waitForSave:true});
+    assert.equal(store.actions.localTurnFeedback(), 'You selected private receipt marker.');
+    const beforeReplacement = (await repo.read('visitor')).local[match.id];
+    assert.deepEqual(beforeReplacement.moves.at(-1)?.move, {cell:2});
+    await repo.mutate('visitor', data => {
+      const local = data.local[match.id];
+      const state = {...local.state, board:[0,1,-1,0,1,-1,-1,-1,-1]};
+      data.local[match.id] = {...local, state, logicState:state, moves:local.moves.map((move,index) =>
+        index === local.moves.length-1 ? {...move,new_state:state,move:{cell:4}} : move)};
+    });
+    await (store as any).reloadData();
+    const afterReplacement = store.getSnapshot().localMatches.find(local => local.id === match.id)!;
+    assert.equal(afterReplacement.id, beforeReplacement.id);
+    assert.equal(afterReplacement.move_count, beforeReplacement.move_count);
+    assert.equal(afterReplacement.local_revision, beforeReplacement.local_revision);
+    assert.deepEqual(afterReplacement.moves.at(-1)?.move, {cell:4});
+    assert.equal(afterReplacement.state.board[2], -1);
+    assert.equal(afterReplacement.state.board[4], 1);
+    assert.equal(afterReplacement.awaitingHandoff, true);
+    assert.equal(store.actions.localTurnFeedback(), null);
   } finally { restore(); }
 });
 
