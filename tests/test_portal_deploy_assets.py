@@ -61,6 +61,23 @@ def test_private_portal_maps_match_the_tested_release(tmp_path):
         verified_bundle(archive, private_maps, revision)
 
 
+def test_public_portal_bundle_rejects_an_embedded_source_map(tmp_path):
+    revision, bundle = "a" * 40, "b" * 32
+    archive, private_maps, script_file, _, package = portal_map_fixture(
+        tmp_path, revision, bundle, "startup.ts",
+    )
+    javascript = script_file.read_bytes() + b" /*# sourceMappingURL=data:application/json,%7B%7D */\n"
+    script_file.write_bytes(javascript)
+    manifest_file = private_maps / "manifest.json"
+    manifest = json.loads(manifest_file.read_text())
+    manifest["files"][0]["sha256"] = hashlib.sha256(javascript).hexdigest()
+    manifest_file.write_text(json.dumps(manifest))
+    package()
+
+    with pytest.raises(ValueError, match="public Portal script references a source map"):
+        verified_bundle(archive, private_maps, revision)
+
+
 def test_source_map_archive_keeps_the_release_for_a_previous_bundle(tmp_path):
     old_revision, old_bundle = "a" * 40, "b" * 32
     new_revision, new_bundle = "c" * 40, "d" * 32

@@ -17,7 +17,7 @@ const build=spawnSync(process.execPath,[path.join(app,'node_modules/expo/bin/cli
 if(build.status!==0)process.exit(build.status||1);
 for(const file of walk(out).filter(file=>file.endsWith('.js'))){
   const source=readFileSync(file,'utf8');
-  const publicSource=source.replace(/^[\t ]*\/\/[#@][\t ]*sourceMappingURL=[^\r\n]*/gm,'');
+  const publicSource=source.replace(/^[\t ]*\/\/[#@][\t ]*sourceMappingURL=[^\r\n]*|\/\*[#@][\t ]*sourceMappingURL=[^\r\n]*?\*\/(?=[\t ]*\r?$)/gm,'');
   if(source!==publicSource)writeFileSync(file,publicSource);
 }
 const readMap=file=>JSON.parse(readFileSync(file+'.map','utf8'));

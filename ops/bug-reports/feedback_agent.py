@@ -201,7 +201,7 @@ def invoke(repo, prompt, contract, *, thread_file=None, run=None, images=(), sec
                     if not isinstance(result, dict) or set(result) != set(contract["required"]):
                         raise ValueError("Incomplete agent result")
                     return result
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, UnicodeDecodeError):
             raise ReviewTransportJSONError("Invalid JSON in the Codex transport") from None
         except CodexTimeout as exc:
             raise ReviewCodexTimeout(stage) from exc

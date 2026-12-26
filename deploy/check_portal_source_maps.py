@@ -28,6 +28,9 @@ import time
 PRIVATE_ARCHIVE = Path("/opt/game-platform/release-state/portal-source-maps")
 ARCHIVED_RELEASE = re.compile(r"[a-f0-9]{32}-[a-f0-9]{40}")
 RETENTION_SECONDS = 7 * 24 * 60 * 60
+SOURCE_MAP_DIRECTIVE = re.compile(
+    rb"(?m)^[\t ]*//[#@][\t ]*sourceMappingURL=|/\*[#@][\t ]*sourceMappingURL=[^\r\n]*?\*/(?=[\t ]*\r?$)"
+)
 
 
 def verified_bundle(artifact, maps, revision):
@@ -52,7 +55,7 @@ def verified_bundle(artifact, maps, revision):
             if not re.fullmatch(r"_expo/static/js/web/[\w.-]+\.js", relative):
                 raise ValueError("Unexpected Portal script path")
             source = web.extractfile("app/" + relative).read()
-            if re.search(rb"(?m)^[\t ]*//[#@][\t ]*sourceMappingURL=", source):
+            if SOURCE_MAP_DIRECTIVE.search(source):
                 raise ValueError("A public Portal script references a source map")
             if hashlib.sha256(source).hexdigest() != file["sha256"]:
                 raise ValueError("The rebuilt script differs from the tested artifact")
