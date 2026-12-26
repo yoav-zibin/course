@@ -12,7 +12,7 @@ jobs:
   lifecycle:
     if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - name: Check out fixture
         id: fixture-source
@@ -31,6 +31,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/paired-review-fixture"
           python3 -B -m unittest discover -s scripts/ci-fixtures/paired-review -p 'test_paired_review.py' -v 2>&1 |
             tee "$RUNNER_TEMP/paired-review-fixture/generic.log"
+
+      - name: Run synthetic component checks
+        if: ${{ !cancelled() && steps.fixture-source.outcome == 'success' }}
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-review-fixture"
+          python3 -B -m unittest discover -s scripts/ci-fixtures/paired-review/components -p 'test_*.py' -v 2>&1 |
+            tee "$RUNNER_TEMP/paired-review-fixture/components.log"
 
       - name: Run disposable systemd lease check
         if: ${{ !cancelled() && steps.fixture-source.outcome == 'success' }}

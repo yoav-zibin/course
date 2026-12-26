@@ -1,0 +1,43 @@
+"""Inert source fixture parsed for sandbox settings. It is never executed."""
+
+
+def main():
+    mounts = [
+        ("host", "/fixture-sandbox/repo"),
+        ("renderer", "/fixture-sandbox/repo/static/app"),
+        ("python", "/fixture-sandbox/python"),
+        ("node", "/fixture-sandbox/node"),
+        ("browsers", "/fixture-sandbox/browsers"),
+        ("inputs", "/fixture-sandbox/input"),
+    ]
+    command = [
+        "--slice=paired-fixture-audits.slice",
+        "--property=Type=exec",
+        "--property=PrivateNetwork=yes",
+        "--property=PrivateIPC=yes",
+        "--property=PrivateDevices=yes",
+        "--property=ProtectSystem=strict",
+        "--property=ProtectHome=yes",
+        "--property=ProtectKernelTunables=yes",
+        "--property=ProtectKernelModules=yes",
+        "--property=ProtectControlGroups=yes",
+        "--property=NoNewPrivileges=yes",
+        "--property=TemporaryFileSystem=/fixture-support:ro /tmp:size=512M,mode=1777 /dev/shm:size=64M,mode=1777",
+        "--property=InaccessiblePaths=-/fixture-private",
+        "--property=RuntimeMaxSec=10800",
+        "--property=MemoryMax=1536M",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=192",
+        "--property=Nice=15",
+        "--property=IOSchedulingClass=idle",
+        "--setenv=HOME=/tmp",
+        "--setenv=FIXTURE_PYTHON=/fixture-sandbox/python/bin/python",
+        "--setenv=NODE_PATH=/fixture-sandbox/node",
+        "--setenv=NODE_OPTIONS=",
+        "--setenv=FIXTURE_BROWSERS_PATH=/fixture-sandbox/browsers",
+        "/fixture-runtime/node",
+        "/fixture-sandbox/repo/fixture-host.js",
+        "/fixture-sandbox/input/setup.json",
+        "/fixture-sandbox/output/receipt",
+    ]
+    return mounts, command
