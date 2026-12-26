@@ -979,7 +979,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
     <PlayerInteractions key={JSON.stringify([p.baseUrl,p.account?.id])}>
     <PageLayout toolbar={loginRequired?null:toolbar(pageNavigation)} page={page} scrollRef={content} catalog={catalogViewport} overlays={overlays}
       headerHeight={loginRequired||matchFocused||matchChatFullscreen||threadHeader?0:headerHeight}
-      topBanner={!loginRequired&&<TournamentReminder rows={personalTournaments.active} tournament={tournament}
+      topBanner={!loginRequired&&<TournamentReminder data={personalTournaments}
         selected={p.selectedMatch} onHeight={setTournamentBannerHeight} openTournament={(code,tier,id)=>context.openTournament?.(code,tier,id)}
         openMatch={code=>void run(()=>openInvite(code))} openMatches={()=>navigate('matches')}/>}
       matchBoard={boardVisible} matchChat={Boolean(matchChat)}

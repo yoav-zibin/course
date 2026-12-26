@@ -1,12 +1,12 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AppState, Platform, View} from 'react-native';
 import {live} from '../core/live';
-import type {TournamentLink,TournamentTier} from '../core/links';
+import type {TournamentTier} from '../core/links';
 import {copyText} from '../platform/i18n';
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp, type Portal} from './context';
-import {startTime, tierName, tournamentEndpoint, tournamentStatus} from './Tournament';
+import {checkInTournamentMatch, startTime, tierName, tournamentEndpoint, tournamentStatus} from './Tournament';
 import {foreground} from './useLiveUpdates';
 
 type TournamentMatch = {
@@ -33,8 +33,11 @@ export function usePersonalTournaments(p:Portal, history:boolean, localOnly:bool
   const [revision,setRevision]=useState(0);
   const [loadingMore,setLoadingMore]=useState(false);
   const moreRequest=useRef<object|null>(null);
+  const refreshVersion=useRef(0);
+  const [checkIn,setCheckIn]=useState<{scope:string; matchId:string; error?:string}>();
+  const checkInRequest=useRef<typeof checkIn>(undefined);
   const scope=JSON.stringify([p.baseUrl,p.account?.id,p.accountGeneration]);
-  const refresh=useCallback(()=>setRevision(value=>value+1),[]);
+  const refresh=useCallback(()=>setRevision(++refreshVersion.current),[]);
   useEffect(()=>{
     if(!p.ready||!p.account||!p.personalTournaments||localOnly||!p.network)return;
     let active=true;
@@ -42,9 +45,9 @@ export function usePersonalTournaments(p:Portal, history:boolean, localOnly:bool
       if(!foreground())return;
       try{
         const page:TournamentPage=await p.actions.request('GET',endpoint+(history?'?history=true':''),undefined,'inline');
-        if(active){setSnapshot({scope,page,history});setError(undefined);}
+        if(active&&refreshVersion.current===revision){setSnapshot({scope,page,history});setError(undefined);}
       }catch(reason){
-        if(active)setError({scope,message:reason instanceof Error?reason.message:String(reason)});
+        if(active&&refreshVersion.current===revision)setError({scope,message:reason instanceof Error?reason.message:String(reason)});
       }
     },10000,0,250);
     let stop=poll();
@@ -67,6 +70,34 @@ export function usePersonalTournaments(p:Portal, history:boolean, localOnly:bool
   const shownPast=history&&snapshot?.history?page.items:[];
   const lastPage=older?.scope===scope?older:undefined;
   const next=lastPage?lastPage.next:history&&snapshot?.history?page.next_cursor:null;
+  const checkInMatch=async(row:PersonalTournament)=>{
+    const match=row.current_match;
+    if(!p.network||checkInRequest.current?.scope===scope||
+      match?.status!=='waiting_for_players'||match.checked_in)return;
+    const request={scope,matchId:match.id};
+    checkInRequest.current=request;
+    setCheckIn(request);
+    let error:string|undefined;
+    try{
+      await checkInTournamentMatch(p.actions.request,row.code,row.id,match.code);
+      if(checkInRequest.current===request){
+        setSnapshot(current=>current?.scope===scope?{
+          ...current,page:{...current.page,active:current.page.active.map(tournament=>
+            tournament.current_match?.id===match.id?{
+              ...tournament,current_match:{...tournament.current_match,checked_in:true},
+            }:tournament)},
+        }:current);
+      }
+    }catch(reason){
+      error=reason instanceof Error?reason.message:String(reason);
+    }finally{
+      if(checkInRequest.current===request){
+        checkInRequest.current=undefined;
+        setCheckIn(error?{...request,error}:undefined);
+        refresh();
+      }
+    }
+  };
   const loadMore=async()=>{
     if(!next||moreRequest.current||!p.network)return;
     const request={};
@@ -86,7 +117,8 @@ export function usePersonalTournaments(p:Portal, history:boolean, localOnly:bool
   };
   const past=[...new Map([...(lastPage?.items??[]),...shownPast].map(row=>[row.id,row])).values()];
   past.sort((a,b)=>(b.start??'').localeCompare(a.start??'')||b.id.localeCompare(a.id));
-  return {available:snapshot?.scope===scope,active:page.active,past,next,loadMore,loadingMore,refresh,error:error?.scope===scope?error.message:''};
+  return {available:snapshot?.scope===scope,active:page.active,past,next,loadMore,loadingMore,refresh,
+    error:error?.scope===scope?error.message:'',checkInMatch,checkIn:checkIn?.scope===scope?checkIn:undefined};
 }
 
 export type PersonalTournaments = ReturnType<typeof usePersonalTournaments>;
@@ -102,12 +134,13 @@ function countdown(ms:number) {
   return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
 }
 
-export function TournamentReminder({rows,selected,tournament,openTournament,openMatch,openMatches,onHeight}:{
-  rows:PersonalTournament[]; selected?:{id:string;status:string}|null;
-  tournament?:TournamentLink|null;
+export function TournamentReminder({data,selected,openTournament,openMatch,openMatches,onHeight}:{
+  data:PersonalTournaments; selected?:{id:string;status:string}|null;
   openTournament:(code:string,tier:TournamentTier,id:string)=>void;
   openMatch:(code:string)=>void; openMatches:()=>void; onHeight:(height:number)=>void;
 }) {
+  const {p}=useApp();
+  const rows=data.active;
   const [now,setNow]=useState(Date.now);
   const needsClock=rows.some(row=>row.next_start||row.current_match);
   useEffect(()=>{
@@ -120,8 +153,6 @@ export function TournamentReminder({rows,selected,tournament,openTournament,open
     const match=row.current_match;
     if(match&&selected?.id===match.id&&selected.status==='over')return false;
     if(match?.status==='ongoing')return true;
-    if(match&&!match.checked_in&&tournament?.id===row.code&&(tournament.tier??'gift_card')===row.tier
-      &&(!tournament.edition||tournament.edition===row.id))return false;
     if(match)return now<timestamp(match.ready_by);
     return timestamp(row.next_start)-now<=startsSoonMs;
   }).sort((a,b)=>Number(!a.current_match)-Number(!b.current_match)||
@@ -131,6 +162,8 @@ export function TournamentReminder({rows,selected,tournament,openTournament,open
   useEffect(()=>{if(!visible)onHeight(0);},[visible,onHeight]);
   if(!row)return null;
   const match=row.current_match;
+  const canCheckIn=match?.status==='waiting_for_players'&&!match.checked_in;
+  const checkIn=data.checkIn?.matchId===match?.id?data.checkIn:undefined;
   const startsIn=timestamp(row.next_start)-now;
   const label=match?.status==='ongoing'?'Your tournament match is live':
     match?.checked_in?'Waiting for your opponent':match?'Check in for your tournament match':
@@ -140,16 +173,21 @@ export function TournamentReminder({rows,selected,tournament,openTournament,open
     borderColor:colors.accent,paddingHorizontal:16,paddingVertical:8}}>
     <Row style={{width:'100%',maxWidth:1200,alignSelf:'center'}}>
       <View style={{flex:1,minWidth:160}}>
-        <Copy style={{fontWeight:'800'}}>{copyText(label)}</Copy>
+        <Copy accessibilityLiveRegion="polite" style={{fontWeight:'800'}}>{copyText(label)}</Copy>
         <Copy small>{row.name} · {tierName(row.tier,row.tier_name)}
           {!match&&startsIn>0?' · '+countdown(startsIn):''}</Copy>
       </View>
-      <Button compact onPress={()=>match?.status==='ongoing'||match?.checked_in
-        ?openMatch(match.code):openTournament(row.code,row.tier,row.id)}>
-        {copyText(match?.status==='ongoing'||match?.checked_in?'Open match':'Go to tournament')}
+      <Button compact disabled={canCheckIn&&(!p.network||Boolean(data.checkIn&&!data.checkIn.error))}
+        busy={Boolean(canCheckIn&&checkIn&&!checkIn.error)} onPress={()=>{
+          if(canCheckIn)return data.checkInMatch(row);
+          if(match?.status==='ongoing'||match?.checked_in)return openMatch(match.code);
+          openTournament(row.code,row.tier,row.id);
+        }}>
+        {copyText(canCheckIn?'Check in':match?'Open match':'Go to tournament')}
       </Button>
       {reminders.length>1&&<Button compact secondary onPress={openMatches}>{copyText('Matches')}</Button>}
     </Row>
+    {canCheckIn&&checkIn?.error&&<Notice error>{checkIn.error}</Notice>}
   </View>;
 }
 
@@ -168,11 +206,14 @@ function TournamentMatchRow({match,onOpen}:{match:TournamentMatch;onOpen?:(code:
   </Row>;
 }
 
-function TournamentCard({row,past,onOpenMatch,onLeave,leaving}:{row:PersonalTournament;past?:boolean;
+function TournamentCard({row,past,onOpenMatch,onLeave,leaving,data}:{row:PersonalTournament;past?:boolean;
+  data?:PersonalTournaments;
   onOpenMatch:(code:string)=>void;onLeave?:()=>void;leaving?:boolean}) {
   const {p,openTournament}=useApp();
   const open=()=>openTournament?.(row.code,row.tier,row.id);
   const current=row.current_match;
+  const canCheckIn=current?.status==='waiting_for_players'&&!current.checked_in;
+  const checkIn=data?.checkIn?.matchId===current?.id?data?.checkIn:undefined;
   const matches=past?row.matches:[];
   return <Card testID={`my-tournament-${row.id}`} style={{gap:8}}>
     <Title small>{row.name} · {tierName(row.tier,row.tier_name)}</Title>
@@ -186,11 +227,16 @@ function TournamentCard({row,past,onOpenMatch,onLeave,leaving}:{row:PersonalTour
       :<Copy small muted>{copyText('The winner gets a ${v0} Amazon gift card.',{v0:row.gift_card_usd??20})}</Copy>}
     {row.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
     {row.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
-    {current&&<Copy>{current.players.join(' vs. ')} · {current.status==='ongoing'?copyText('In progress'):
+    {current&&<Copy>{current.players.join(' vs. ')} · {current.status==='ongoing'?copyText('In progress'):current.checked_in?
+      copyText('Waiting for your opponent'):
       current.ready_by?copyText('Check in by {v0}',{v0:startTime(current.ready_by)}):copyText('Waiting for players')}</Copy>}
+    {canCheckIn&&checkIn?.error&&<Notice error>{checkIn.error}</Notice>}
     <Row>
-      {current&&<Button compact onPress={()=>current.status==='ongoing'||current.checked_in?onOpenMatch(current.code):open()}>
-        {copyText(current.status==='ongoing'||current.checked_in?'Open match':'Check in')}</Button>}
+      {current&&(!canCheckIn||data)&&<Button compact
+        disabled={canCheckIn&&(!p.network||Boolean(data?.checkIn&&!data.checkIn.error))}
+        busy={Boolean(canCheckIn&&checkIn&&!checkIn.error)}
+        onPress={()=>canCheckIn?data?.checkInMatch(row):onOpenMatch(current.code)}>
+        {copyText(canCheckIn?'Check in':'Open match')}</Button>}
       <Button compact secondary={!!current||past} onPress={open}>{copyText('Tournament details')}</Button>
       {onLeave&&<Button compact secondary disabled={!p.network||leaving} onPress={onLeave}>
         {copyText('Leave tournament and refund {v0} tokens',{v0:row.entry_tokens})}
@@ -237,7 +283,7 @@ export function ActiveTournaments({data,onOpenMatch}:{data:PersonalTournaments;o
   return <View testID="active-tournaments" style={{gap:12}}>
     {!!rows.length&&<Title small>{copyText('Your tournaments')}</Title>}
     {(error||data.error)&&<Notice error>{error||data.error}</Notice>}
-    {rows.map(row=><TournamentCard key={row.id} row={row} onOpenMatch={onOpenMatch}
+    {rows.map(row=><TournamentCard key={row.id} row={row} data={data} onOpenMatch={onOpenMatch}
       leaving={leaving!==null} onLeave={row.withdrawal_entry_id?()=>leave(row):undefined}/>)}
   </View>;
 }

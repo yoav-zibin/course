@@ -150,17 +150,27 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
             const page=pageFor(name);
             const firstCheckIn=played===0&&index===0;
             if(firstCheckIn){
+              await page.setViewportSize({width:393,height:852});
               await page.goto('/portal');
               const reminder=page.getByTestId('tournament-reminder');
-              await expect(reminder.getByText('Check in for your tournament match',{exact:true})).toBeVisible();
-              await reminder.getByRole('button',{name:'Go to tournament',exact:true}).click();
-              await expect(reminder).toHaveCount(0);
-            }else await open(name);
-            const card=page.getByTestId('tournament-page');
-            const ready=card.getByRole('button',{name:'I’m ready',exact:true});
-            await expect(ready).toBeVisible();
-            if(firstCheckIn) await capture(page,'check-in');
-            await ready.click();
+              const checkIn=reminder.getByRole('button',{name:'Check in',exact:true});
+              await expect(checkIn).toBeInViewport({ratio:1});
+              await capture(page,'check-in');
+              const [response]=await Promise.all([
+                page.waitForResponse(response=>response.request().method()==='POST'&&
+                  new URL(response.url()).pathname===`/tournaments/${code}/ready`),
+                checkIn.click(),
+              ]);
+              expect(response.ok()).toBeTruthy();
+              await expect(reminder.getByText('Waiting for your opponent',{exact:true})).toBeVisible();
+              await expect(page.getByTestId('tournament-page')).toHaveCount(0);
+              const personal=await read<Bracket>(url().replace('/tournament/','/tournaments/'),sessions.get(name));
+              expect(personal.rounds[day].pairs.flatMap(pair=>pair.games).find(match=>match.code===game.code)?.checked_in).toBe(true);
+              await reminder.getByRole('button',{name:'Open match',exact:true}).click();
+            }else{
+              const card=await open(name);
+              await card.getByRole('button',{name:'I’m ready',exact:true}).click();
+            }
             await expect(page).toHaveURL(new RegExp('/match/'+game.code+'$'));
             await at(now);
             expect((await read<Match>(path)).status).toBe(index===0?'waiting_for_players':'ongoing');

@@ -28,6 +28,13 @@ export function tournamentEndpoint(code:string, edition?:string, tier?:Tournamen
   return '/tournaments'+tournamentPath(code,edition,tier).slice('/tournament'.length);
 }
 
+export function checkInTournamentMatch(request:ReturnType<typeof useApp>['p']['actions']['request'],
+  code:string, edition:string, matchCode:string):Promise<Tournament> {
+  return request('POST',tournamentEndpoint(code)+'/ready',{
+    tournament_id:edition,match_code:matchCode,
+  },'inline');
+}
+
 export function tierName(tier?:TournamentTier, name?:string|null) {
   return name || (tier==='regular'?copyText('Regular tournament'):copyText('Rewarded tournament'));
 }
@@ -240,9 +247,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
     if(!row?.id||checkingIn)return;
     setCheckingIn(true);
     try{
-      const view=await p.actions.request('POST',tournamentEndpoint(target.id)+'/ready',{
-        tournament_id:row.id,match_code:game.code,
-      },'inline');
+      const view=await checkInTournamentMatch(p.actions.request,target.id,row.id,game.code);
       setRow(view);
       setError('');
       onChange();
