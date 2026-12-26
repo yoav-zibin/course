@@ -644,6 +644,32 @@ def resolve(platform, tournament_id, body):
     return retry_transaction(store, operation)
 
 
+def anonymize_entries(row, account_ids):
+    """Remove account links and display names while keeping bracket results."""
+    aliases = {
+        entry["id"]: "deleted-" + uuid.uuid4().hex
+        for entry in row.get("entrants", ())
+        if entry["id"] in account_ids
+    }
+    if not aliases:
+        return None
+    entries = [
+        {"id": entry["id"], "name": "Player"} if entry["id"] in aliases else entry
+        for entry in row["entrants"]
+    ]
+
+    def replace_ids(value):
+        if isinstance(value, str):
+            return aliases.get(value, value)
+        if isinstance(value, list):
+            return [replace_ids(item) for item in value]
+        if isinstance(value, dict):
+            return {aliases.get(key, key): replace_ids(item) for key, item in value.items()}
+        return value
+
+    return replace_ids({**row, "entrants": entries})
+
+
 def public_name(name):
     return "Player" if PHONE_IDENTIFIER.fullmatch(name) else name
 

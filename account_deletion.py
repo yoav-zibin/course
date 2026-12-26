@@ -316,6 +316,17 @@ def _query_step(platform, ref, revoked=None):
             if not finished:
                 store.raw_put(ref, job)
                 return True
+        tournaments = job.get("tournaments", {})
+        if not tournaments.get("complete"):
+            from game_platform.tournament import anonymize_entries
+
+            docs = store._query("tournaments", limit=8, after=tournaments.get("last_id"))
+            for doc in docs:
+                if anonymized := anonymize_entries(doc.to_dict(), accounts):
+                    store.raw_put(doc.reference, anonymized)
+            progress = {"last_id": docs[-1].id} if docs else {"complete": True}
+            store.raw_put(ref, {**job, "tournaments": progress})
+            return True
         # Aliases must disappear before the survivor; otherwise an old password
         # could resolve back to its emptied alias after the survivor vanished.
         final_index = job.get("final_index", 0)

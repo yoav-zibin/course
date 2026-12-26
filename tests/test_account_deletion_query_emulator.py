@@ -87,3 +87,53 @@ def test_resumed_purge_physically_removes_large_move_subcollection(store):
         assert cold.get_game(game) is not None
     finally:
         cold.close()
+
+
+def test_account_deletion_anonymizes_tournament_history(store):
+    from game_platform import tournament
+
+    api = Api(store=store)
+    api.platform._clock = lambda: NOW
+    target, alias, other = [api.new_user(name) for name in ("Erase", "Erase alias", "Keep")]
+    store.put_user(replace(store.get_user(target), replaced_user_ids=(alias,)))
+    store.put_user(replace(store.get_user(alias), replaced_by_user_id=target))
+    for number in range(9):
+        store.raw_put(store.ref("tournaments", f"earlier-{number}"), {"entrants": []})
+    code = "tic-tac-toe"
+    edition = "f" * 32
+    ref = store.ref("tournaments", edition)
+    store.raw_put(ref, {
+        "id": edition, "code": code, "name": "Tic-tac-toe", "tier": "regular",
+        "status": "awarded", "start": NOW, "winner": alias, "runner_up": other,
+        "entrants": [{"id": target, "name": "Erase", "entry_id": "private-entry"},
+                     {"id": alias, "name": "Erase alias", "entry_id": "private-alias-entry"},
+                     {"id": other, "name": "Keep", "entry_id": "keep-entry"}],
+        "rounds": [{"start": NOW, "pairs": [
+            {"players": [target, other], "winner": other, "matches": []},
+            {"players": [alias, other], "winner": alias, "matches": [
+                {"code": "finished-match", "players": [alias, other], "winner": alias,
+                 "ready": [alias, other], "result": "win"}]},
+        ]}],
+    })
+    api.ok("POST", "/users/me/deletion-request", as_user=target, json={"confirmed": True})
+    due = NOW + dt.timedelta(hours=24)
+    for _ in range(100):
+        result = run_due_account_deletions(api.platform, now=due, max_steps=3)
+        if not result["more_work_may_remain"]:
+            break
+    else:
+        pytest.fail("Account deletion did not finish")
+
+    row = ref.get().to_dict()
+    assert store.get_user(target) is None
+    assert store.get_user(alias) is None
+    assert store.get_user(other) is not None
+    assert all(value not in repr(row) for value in
+               (target, alias, "Erase", "private-entry", "private-alias-entry"))
+    assert row["entrants"][2] == {"id": other, "name": "Keep", "entry_id": "keep-entry"}
+    assert len({entry["id"] for entry in row["entrants"]}) == 3
+    bracket = tournament.view(store, row, None)
+    assert bracket["champion"] == "Player"
+    assert bracket["runner_up"] == "Keep"
+    assert bracket["rounds"][0]["pairs"][1]["games"][0]["winner"] == "Player"
+    assert tournament.history(store, code, "regular", None)["items"][0]["champion"] == "Player"
