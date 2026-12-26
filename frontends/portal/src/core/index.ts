@@ -44,8 +44,16 @@ import bundledDifficulty from './bundled-tictactoe-difficulty.json';
 import { browserLogin } from '../platform/browser-login';
 import { rememberUrlAttribution, newAccountAttribution, appLoginAttribution, forgetMatchAttribution, purgePersonalAttribution,type MatchAttribution } from './attribution';
 import type {PhoneContact} from '../platform/contact-book';
-import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCategory, Match, LocalMatch, MatchRow, MatchCursors, ListKind, PortalState, PracticeOptions } from './types';
+import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCategory, Match, LocalMatch, MatchRow, MatchCursors, MatchRowCounts, ListKind, PortalState, PracticeOptions } from './types';
 export * from './types';
+
+type MatchRowPage = {items:Match[];next_cursor:string|null;total?:number;non_tournament_total?:number};
+function matchRowCounts(rows:Record<string,MatchRowPage>):MatchRowCounts {
+  return Object.fromEntries(Object.entries(rows).flatMap(([section,{total,non_tournament_total}])=>
+    typeof total==='number' && Number.isSafeInteger(total) && total>=0 &&
+    typeof non_tournament_total==='number' && Number.isSafeInteger(non_tournament_total) &&
+    non_tournament_total>=0 && non_tournament_total<=total ? [[section,{total,nonTournamentTotal:non_tournament_total}] as const] : []));
+}
 export { t } from '../platform/i18n';
 
 const queuedMoveMessage = 'Action saved on this device. It will sync after reconnecting.';
@@ -700,8 +708,11 @@ export class PortalStore {
           cursor = page.cursor;
           if (!page.more) break;
         }
+        const counts=this.matchRows && (cursor!==saved.stamp || !this.state.matchRowCounts)
+          ? matchRowCounts(await this.request('GET','/v2/match-rows?limit=1')) : this.state.matchRowCounts;
+        guard();
         if (cursor===saved.stamp) {
-          this.patch({cursors:{...this.state.cursors,myMatches:saved.older??null}});
+          this.patch({matchRowCounts:counts,cursors:{...this.state.cursors,myMatches:saved.older??null}});
           return [];
         }
         await this.repository.mutate(this.identity(), data => {
@@ -713,12 +724,12 @@ export class PortalStore {
         await this.saveMatchIndex([...all.values()]);guard();
         const older = this.data.responses['/messenger/match-index']?.older ?? null;
         await this.cache('/messenger/match-index',{stamp:cursor,older,rows:saved.rows});guard();
-        this.patch({cursors:{...this.state.cursors,myMatches:older}});
+        this.patch({matchRowCounts:counts,cursors:{...this.state.cursors,myMatches:older}});
         return [...changed.values()];
       }
       const checkpoint = await this.request('GET','/messenger/match-changes');guard();
       const owner=this.identity(),ids=[...cachedMatchIds(this.data)];
-      const rows:Record<string,{items:Match[];next_cursor:string|null}>|undefined=this.matchRows
+      const rows:Record<string,MatchRowPage>|undefined=this.matchRows
         ? await this.request('GET','/v2/match-rows?limit=3') : undefined;
       const page=rows?{items:Object.values(rows).flatMap(row=>row.items),next_cursor:null}
         :await this.request('GET','/v2/matches?limit=50');guard();
@@ -739,7 +750,7 @@ export class PortalStore {
       }
       await this.saveMatchIndex([...all.values()]);guard();
       await this.cache('/messenger/match-index',{stamp:checkpoint.latest,older:page.next_cursor,rows:matchCursors});guard();
-      this.patch({matchCursors,cursors:{...this.state.cursors,myMatches:page.next_cursor}});
+      this.patch({matchCursors,matchRowCounts:rows&&matchRowCounts(rows),cursors:{...this.state.cursors,myMatches:page.next_cursor}});
       return [...changed.values()];
     }
     return this.fullMatchIndex(guard);
@@ -768,7 +779,7 @@ export class PortalStore {
       if(revision!==this.matchIndexRevision)return;
       if(checkpoint)await this.cache('/messenger/match-index',{...checkpoint,rows:matchCursors});
       guard();
-      this.patch({matchCursors});
+      this.patch({matchCursors,matchRowCounts:{...this.state.matchRowCounts,...matchRowCounts({[section]:page})}});
     }).finally(()=>this.rowRequests.delete(key));
     this.rowRequests.set(key,load);
     return load;
@@ -1814,7 +1825,7 @@ export class PortalStore {
     const pendingGame = this.requestedLink === gameLink ? gameLink : null;
     const pendingMatch = !!matchLink&&this.requestedLink===matchLink&&target.invite_match_id===matchLink.id;
     this.data = emptyAccountData();
-    this.patch({ ...initial(), ready, baseUrl, accounts, authConfig, account, accountGeneration: transition, locale, storageError, presentation, missingMatchWarning:undefined,
+    this.patch({ ...initial(), ready, baseUrl, accounts, authConfig, account, accountGeneration: transition, locale, storageError, presentation, missingMatchWarning:undefined, matchRowCounts:undefined,
       network: !this.localOnly && isOnline(), selectedGameId: pendingGame?.id ?? null, selectedGameLoading: !!pendingGame,
       matchLinkLoading: pendingMatch, browserRecoveryFailed: switching ? undefined : this.state.browserRecoveryFailed });
     this.backUpCurrentLogin(account, switching);
@@ -1895,7 +1906,7 @@ export class PortalStore {
     // Follow any older selection write; it must not resurrect another login.
     await this.writeSelection('visitor',guard).catch(warning);guard();const { ready, baseUrl, authConfig, locale,storageError,presentation } = this.state;
     this.unknownOnlineMoves.clear(); this.sendingMoves.clear(); this.deletingMatches.clear();
-    this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts,authConfig, authConfigReady:true, locale,storageError, presentation, browserRecoveryFailed:undefined, missingMatchWarning:undefined, network: !this.localOnly && isOnline() }); await this.reloadData();guard();this.patch(cachedCarousels(this.data.responses, false));await this.refresh();guard();
+    this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts,authConfig, authConfigReady:true, locale,storageError, presentation, browserRecoveryFailed:undefined, missingMatchWarning:undefined, matchRowCounts:undefined, network: !this.localOnly && isOnline() }); await this.reloadData();guard();this.patch(cachedCarousels(this.data.responses, false));await this.refresh();guard();
   }
   private async attribution(): Promise<MatchAttribution> {if(this.bootstrapPromise&&!this.state.ready)await this.bootstrapPromise;return newAccountAttribution(this.state.accounts);}
   private async signupAttribution():Promise<MatchAttribution> {

@@ -722,8 +722,11 @@ export function Matches({readable=false,onOpenCode,tournaments}:{
     ) : <>
       {multiplayer.length>0?sections.filter(section=>groups[section].length).map(section=>{
         const matches=groups[section];
+        const totals=p.network?p.matchRowCounts?.[section]:undefined;
+        const total=totals?(tournaments.available?totals.nonTournamentTotal:totals.total)
+          :p.matchCursors?.[section]||p.cursors.myMatches?undefined:matches.length;
         return <View key={section} style={{gap:12}}>
-          <Row><Title small>{sectionTitle(section)} · {matches.length}{p.matchCursors?.[section]?'+':''}</Title>
+          <Row><Title small>{sectionTitle(section)}{total===undefined?'':` · ${total}`}</Title>
             <SelectSection matches={matches} section={section}/>
           </Row>
           <MatchCarousel section={section} matches={matches} turnLabels={section==='your-turn'?turnLabels:undefined} testID={`multiplayer-${section}-carousel`}/>

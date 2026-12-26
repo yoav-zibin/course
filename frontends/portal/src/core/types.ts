@@ -26,6 +26,7 @@ export interface AccountData { chatDrafts?:ChatDraft[]; version: 1; responses: R
 export interface InAppNotification { id: string; event: string; title: string; body: string; url: string; created_at: string; read_at: string | null; match_id?: string | null }
 export type MatchRow = 'your-turn'|'opponent-turn'|'waiting'|'finished'|'pass_and_play'|'computer';
 export type MatchCursors = Partial<Record<MatchRow,string|null>>;
+export type MatchRowCounts = Partial<Record<MatchRow,{total:number;nonTournamentTotal:number}>>;
 export type ListKind = 'games' | 'myMatches' | 'savedGames';
 export type CategoryCarousel = `category-${string}`;
 export type GameCarousel = 'recentGames' | 'popularGames' | CategoryCarousel;
@@ -46,6 +47,7 @@ export interface SavedAddressBook {
 export type AttentionCounts = {matches: number; feedback: number; approvals?: number; chats?: number; calls?: number; streak?: number};
 export interface LinkDecision {merge_ticket: string; display_name: string; token_balance: number}
 export interface PortalState {
+  matchRowCounts?: MatchRowCounts;
   browserRecoveryFailed?: boolean;
   missingMatchWarning?: {id: string; message: string};
   liveUpdates?: boolean;

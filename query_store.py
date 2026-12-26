@@ -1303,6 +1303,8 @@ class QueryStore:
                 data["list_rows"] = {uid: user_entity_index.match_row(record, uid) for uid in data.get("visible_to", ())}
                 date = record.updated_at if record.status == "over" and record.effective_match_kind == "multiplayer" else record.created_at
                 data["list_date"] = date.isoformat()
+                data["list_game_version"] = record.game_version
+                data["list_tournament"] = record.tournament_id is not None
                 self._journal_match(identity, old, data)
             self._update_counts(kind, identity, old, data)
             self.raw_put(ref, data)
@@ -1636,20 +1638,19 @@ class QueryStore:
                 if len(entry) == 3 or entry[3] == category]
 
     def match_rows(self, user_id, section, cursor, limit):
-        """Page each carousel independently. Only hydrate this page's match IDs."""
+        """Count eligible indexed matches; hydrate only the requested cards."""
         index = user_entity_index.INDEXES["matches"]
         user, root = user_entity_index.load(self, "matches", user_id)
         rows = {}
         legacy = []
         for doc_id, entry in user_entity_index.metadata(self, user, index, root):
-            if len(entry) == 3:
+            if len(entry) < 7:
                 legacy.append(self.collection("matches").document(doc_id))
             else:
-                identity, _, _, group, date = entry
+                identity, _, game_id, group, date, version, tournament = entry
                 if not section or group == section:
-                    rows.setdefault(group, []).append((date, identity))
-        # Older memberships lack a kind and turn. Read those in batches without
-        # expanding portable saves. A normal match write upgrades its entry.
+                    rows.setdefault(group, []).append((date, identity, game_id, version, tournament))
+
         def legacy_rows(keys):
             refs = [self.collection("matches").document(k[-1]) for k in keys]
             headers = self._prefetch_refs(refs)
@@ -1659,24 +1660,35 @@ class QueryStore:
                 if data is None or user_id not in user_entity_index.owners(index, data):
                     continue
                 match = ADAPTERS["matches"].validate_json(data["json"])
+                if match.effective_match_kind != "multiplayer" and match.owner_user_id != user_id:
+                    continue
                 group = user_entity_index.match_row(match, user_id)
                 date = match.updated_at if group == "finished" else match.created_at
-                result[k] = (group, date.isoformat(), match.id)
+                result[k] = (group, date.isoformat(), match.id, match.game_id,
+                             match.game_version, match.tournament_id is not None)
             return result
 
         for start in range(0, len(legacy), 50):
             keys = [("legacy-match", user_id, ref.id) for ref in legacy[start:start + 50]]
             for entry in self._cache.get_or_fetch_many(keys, legacy_rows).values():
-                if entry:
-                    group, date, mid = entry
-                    rows.setdefault(group, []).append((date, mid))
+                if entry and (not section or entry[0] == section):
+                    group, *row = entry
+                    rows.setdefault(group, []).append(tuple(row))
+        versions = {(game_id, version) for entries in rows.values() for _, _, game_id, version, _ in entries}
+        version_refs = {key: self.ref("game_versions", f"{key[0]}@{key[1]}") for key in versions}
+        headers = self._prefetch_refs(version_refs.values())
+        eligible = {key for key, ref in version_refs.items()
+                    if (header := headers.get(("doc", ref.path))) and not header.get("tombstone")
+                    and self._cached_game_metadata("game_versions", header)[1].is_declarative}
         pages = {}
         for group in ([section] if section else rows):
             scope = [self.namespace, "match-rows", user_id, group]
             after = decode_cursor(scope, cursor)
-            keys = sorted(((date + "|" + mid, mid) for date, mid in rows.get(group, ())), reverse=True)
+            keys = sorted(((date + "|" + mid, mid, tournament)
+                           for date, mid, game_id, version, tournament in rows.get(group, ())
+                           if (game_id, version) in eligible), reverse=True)
             window = list(islice((entry for entry in keys if not after or entry[0] < after), limit + 1))
-            refs = [self.ref("matches", mid) for _, mid in window[:limit]]
+            refs = [self.ref("matches", mid) for _, mid, _ in window[:limit]]
             fetched = self._prefetch_refs(refs)
             items = []
             for ref in refs:
@@ -1686,7 +1698,8 @@ class QueryStore:
                 match = self._decode("matches", data, ref, detail=False, summary=True)
                 if match and user_entity_index.match_row(match, user_id) == group:
                     items.append(match)
-            pages[group] = Page(items, encode_cursor(scope, window[limit-1][0]) if len(window) > limit else None)
+            pages[group] = (Page(items, encode_cursor(scope, window[limit-1][0]) if len(window) > limit else None),
+                            len(keys), sum(not tournament for _, _, tournament in keys))
         return pages
 
     def list_visible_matches_involving(self, user_id: str) -> list[Match]:

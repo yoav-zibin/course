@@ -97,15 +97,49 @@ def test_match_rows_are_independent_scoped_and_compact(monkeypatch):
         path = "/v2/match-rows"
         first = api.ok("GET", path, as_user=owner, params={"limit": "2"})
         assert first["opponent-turn"]["items"][0]["id"] == started
+        assert first["opponent-turn"]["total"] == 1
         assert api.ok("GET", path, as_user=other)["your-turn"]["items"][0]["id"] == started
         params = {"limit": "2", "section": "waiting", "cursor": first["waiting"]["next_cursor"]}
         second = api.ok("GET", path, as_user=owner, params=params)
         assert list(second) == ["waiting"]
         assert second["waiting"]["next_cursor"] is None
+        assert first["waiting"]["total"] == second["waiting"]["total"] == 4
         shown = first["waiting"]["items"] + second["waiting"]["items"]
         assert len(shown) == 4 and {m["id"] for m in shown} == waiting
         assert all(not {"state", "moves", "single_player_state"} & m.keys() for m in shown)
         assert api.request("GET", path, as_user=other, params=params).status_code == 400
         assert api.request("GET", path, as_user=owner, params={**params, "section": "finished"}).status_code == 400
+    finally:
+        store.close()
+
+
+def test_finished_match_totals_include_legacy_memberships_and_respect_visibility():
+    store = query_store("finished_row_counts")
+    api = Api(store=store)
+    try:
+        owner, peer = api.new_user("Owner"), api.new_user("Peer")
+        game = api.new_game(owner=owner, allowed_player_counts=(2,))
+        finished = [api.new_match(owner=owner, game_id=game, joiners=[peer]) for _ in range(6)]
+        for offset, match_id in enumerate(finished):
+            match = store.get_match(match_id)
+            store.put_match(replace(match, status="over", turn_of_player_indices=None,
+                                    tournament_id="fixture-tournament" if offset == 0 else None))
+        user_ref = store.ref("users", peer)
+        user = store.raw_get(user_ref)
+        entries = user["match_ids"]["entries"]
+        entries[finished[0]] = entries[finished[0]][:5]
+        entries[finished[1]] = entries[finished[1]][:3]
+        store.raw_put(user_ref, user)
+
+        path = "/v2/match-rows"
+        first = api.ok("GET", path, as_user=peer, params={"section": "finished", "limit": "3"})["finished"]
+        assert len(first["items"]) == 3 and first["next_cursor"]
+        assert (first["total"], first["non_tournament_total"]) == (6, 5)
+        store.put_match(replace(store.get_match(finished[-1]), hidden_for_user_ids=frozenset({peer})))
+        second = api.ok("GET", path, as_user=peer, params={"section": "finished", "limit": "3",
+                                                         "cursor": first["next_cursor"]})["finished"]
+        assert (second["total"], second["non_tournament_total"]) == (5, 4)
+        assert all(item["id"] != finished[-1] for item in second["items"])
+        assert api.ok("GET", path, as_user=owner)["finished"]["total"] == 6
     finally:
         store.close()

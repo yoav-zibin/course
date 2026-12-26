@@ -89,7 +89,10 @@ test('the 10-second check follows the live cursor without replaying three matche
   let phase='initial';
   const f=fixture({matches:{alice:[]},respond:({url,version})=>{
     if(url.pathname==='/storage/capabilities')return {pagination:true,messenger_delta:true,match_rows:true,live_updates:true};
-    if(url.pathname==='/v2/match-rows')return {'your-turn':{items:previous.map(summary),next_cursor:null}};
+    if(url.pathname==='/v2/match-rows')return phase==='initial'
+      ? {'your-turn':{items:previous.map(summary),next_cursor:null,total:3,non_tournament_total:3}}
+      : {'your-turn':{items:[summary(updated[1])],next_cursor:'more',total:2,non_tournament_total:2},
+        finished:{items:[summary(updated[0])],next_cursor:null,total:1,non_tournament_total:1}};
     if(url.pathname==='/messenger/match-changes'){
       if(!url.searchParams.has('after'))return {latest:10};
       const after=Number(url.searchParams.get('after'));
@@ -132,6 +135,8 @@ test('the 10-second check follows the live cursor without replaying three matche
     assert.deepEqual(notifications.map(row=>row.id),['turn-one','turn-three']);
     const rows=(items:Match[])=>items.map(row=>[row.id,row.status,row.move_count]).sort();
     assert.deepEqual(rows(myMatches),rows(updated));
+    assert.deepEqual(store.getSnapshot().matchRowCounts,{'your-turn':{total:2,nonTournamentTotal:2},
+      finished:{total:1,nonTournamentTotal:1}});
     let flickered=false;
     cleanup.push(store.subscribe(()=>{
       const state=store.getSnapshot();

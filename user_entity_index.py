@@ -115,6 +115,8 @@ def _value(kind, index, data, user_id):
     entry = [identity, data.get("status"), data.get("game_id")]
     if kind == "matches" and user_id in data.get("list_rows", {}):
         entry.extend([data["list_rows"][user_id], data["list_date"]])
+        if "list_game_version" in data:
+            entry.extend([data["list_game_version"], data["list_tournament"]])
     return entry
 
 
@@ -133,7 +135,9 @@ def update(store, kind, doc_key, before, after):
     if old_users == new_users and (
         kind not in ("matches", "bug_reports") or not new_users or
         kind == "matches" and
-        all(before.get(field) == after.get(field) for field in ("status", "game_id", "list_rows", "list_date"))
+        all(before.get(field) == after.get(field) for field in (
+            "status", "game_id", "list_rows", "list_date", "list_game_version", "list_tournament"
+        ))
     ):
         return
     for user_id in sorted(old_users | new_users):
