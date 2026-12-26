@@ -12,6 +12,8 @@ import { ApiError } from '../src/core/api';
 import { REACTION_COOLDOWN_MS } from '../src/core/reactions';
 import { matchOutcome } from '../src/core/results';
 import { presentationSteps } from '../src/game/interactions';
+import { permitsProjectionFeedback } from '../src/game/localProjectionFeedback';
+import type { LocalProjectionFeedback } from '../src/game/matchBoardLayout';
 
 function browserStorage(signedInGuest = false) {
   const values: Record<string,string> = {};
@@ -1196,7 +1198,7 @@ test('opted-in private feedback receives selected outgoing-player values and exp
     declarative_ui:{...bundled.declarative_ui,ui_code:ui},
     match_display:{
       local_projection_feedback:{
-        when_move:{cell:0},
+        when_move:[{cell:0},{cell:2},{cell:0}],
         before:{card:['grids','$next','$move:cell']}, after:{card:['grids','$next','$move:cell']},
       },
       turn_feedback:[{string_key:'learned',when:{kind:'projection'},parameters:['item']}],
@@ -1337,9 +1339,42 @@ test('opted-in private feedback receives selected outgoing-player values and exp
     projectionError = true;
     await acceptedWithoutFeedback();
     assert.equal(calls.length, 4);
+
+    projectionError = false;
+    await newPrivateTurn();
+    await store.actions.submitMove({cell:2});
+    assert.equal(calls.length, 5);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1))), {actor:0,next:1,before:{card:null},after:{card:'outgoing-only'}});
+    assert.equal(store.actions.localTurnFeedback(), 'You learned outgoing-only-receipt.');
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
   } finally {
     release();
     restore();
+  }
+});
+
+test('projection feedback move selectors require a complete bounded scalar match', () => {
+  const allows = (when: unknown, move: unknown) =>
+    permitsProjectionFeedback({when_move:when as LocalProjectionFeedback['when_move'],after:{}},move);
+  const move = {kind:'first',exact:true};
+  assert.equal(allows({kind:'first',exact:true},move),true);
+  assert.equal(allows({kind:'first',exact:1},move),false);
+  assert.equal(allows([{kind:'first',exact:true},{kind:'second'}],move),true);
+  assert.equal(allows([{kind:'first',exact:true},{kind:'second'}],{kind:'first',exact:false}),false);
+  assert.equal(allows([{kind:'first'},{kind:'second'}],Object.create(move)),false);
+  const boundary = '🙂'.repeat(80);
+  const oversized = boundary + '🙂';
+  assert.equal(allows([{[boundary]:boundary},{kind:'second'}],{[boundary]:boundary}),true);
+  assert.equal(allows([{kind:'first',limit:Number.MAX_SAFE_INTEGER},{kind:'second'}],
+    {kind:'first',limit:Number.MAX_SAFE_INTEGER}),true);
+  assert.equal(allows([{kind:'first',exact:true},{kind:'second'}],{kind:'first',exact:1}),false);
+  const invalid = ['', 1.5, Number.MAX_SAFE_INTEGER + 1, oversized, '\uD800'];
+  for (const value of invalid) assert.equal(allows([{kind:'first'},{late:value}],move),false);
+  for (const when of [[],[{kind:'first'}],Array.from({length:5},()=>({kind:'first'})),
+    [{kind:'first'},{}],[{kind:'first'},{kind:null}],[{kind:'first'},{kind:{value:'second'}}],
+    [{kind:'first'},{[oversized]:true}], [{kind:'first'},{'':true}],
+    [{kind:'first'},{['\uD800']:true}], [{kind:'first'},Object.create({late:true})]]) {
+    assert.equal(allows(when,move),false);
   }
 });
 
