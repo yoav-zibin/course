@@ -161,6 +161,24 @@ def ranked_result_visible(image):
     return sum(g > 180 and g > r and g > 2*b for r,g,b in area.getdata()) > 1500
 
 
+def catalog_challenge_visible(image):
+    # Favorites can already be painted while the Daily Challenge still
+    # displays Loading. Require the wide, filled Play today's challenge
+    # button in the action row above Favorites. That row wraps on iPhone.
+    scale = {1179: 3, 1640: 2, 2752: 2}.get(image.width, 1)
+    top, bottom = (495, 575) if image.width // scale == 393 else (425, 495)
+    area = image.crop((0, top*scale, 340*scale, bottom*scale)).convert('RGB')
+    area = area.resize((340, bottom-top), Image.Resampling.NEAREST)
+    rows = 0
+    for y in range(area.height):
+        row = area.crop((0, y, area.width, y+1))
+        filled = sum(g > 180 and g > r and g > 2*b for r,g,b in row.getdata())
+        rows = rows + 1 if filled >= 80 else 0
+        if rows >= 8:
+            return True
+    return False
+
+
 def equipped_item_visible(image):
     # The Store can register "Hide equipped items" and report layout
     # while UIKit still shows the collapsed panel. Look for the small
