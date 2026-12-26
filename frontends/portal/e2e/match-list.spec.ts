@@ -165,13 +165,14 @@ test('list Leave frees a waiting guest seat while preserving the host lobby',asy
 
 test('local carousels are newest first, show opponent labels and disappear independently when emptied',async({page,request},info)=>{
   test.setTimeout(60000);
-  await loginAs(page,await createUser(request,uniqueName('Single-player list owner')));
+  const owner=await createUser(request,uniqueName('Single-player list owner'));
+  await loginAs(page,owner);
   // Both carousels are also absent during boot and while the list is loading.
   const emptyList=page.getByText('Choose a game to start your first match, or enter an invite code above.',{exact:true});
   await page.goto('/portal#matches').then(()=>expect(emptyList).toBeInViewport());
   await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
   await expect(page.getByTestId('computer-local-matches')).toHaveCount(0);await expect(page.getByTestId('pass-local-matches')).toHaveCount(0);
-  async function start(computer:boolean){
+  async function start(computer:boolean,checkpoint?:string){
     const startButton=page.getByRole('button',{name:computer?'Practice with a computer':'Pass and play',exact:true});
     // Capture the single-player page after its starter controls have loaded.
     await page.goto('/portal#local').then(()=>expect(startButton).toBeVisible());
@@ -184,9 +185,15 @@ test('local carousels are newest first, show opponent labels and disappear indep
     else await confirmPassAndPlay(page);
     await expect(page).toHaveURL(/\/match\/[a-z]+$/);
     await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveAttribute('aria-disabled','false');
+    if(checkpoint){
+      await expect(page.getByTestId('game-stage').locator('svg').first()).toBeInViewport({ratio:1});
+      await expectPaintedMarks(page,0);
+      await page.screenshot({path:info.outputPath(checkpoint)});
+    }
     return await currentMatchId(page);
   }
-  const oldComputer=await start(true),newComputer=await start(true),oldPass=await start(false),newPass=await start(false);
+  const oldComputer=await start(true,'local-computer-opening.png'),newComputer=await start(true);
+  const oldPass=await start(false),newPass=await start(false);
   const marks=page.getByTestId('game-stage').getByRole('img',{name:/^[XO]$/});
   for(const [index,cell] of [1,4,2,5,3].entries()){
     const target=page.getByRole('button',{name:`Cell ${cell}`,exact:true});
@@ -197,6 +204,13 @@ test('local carousels are newest first, show opponent labels and disappear indep
       await expect(marks).toHaveCount(index+1);
     });
   }
+  const actions=page.getByTestId('finished-board-actions');
+  const boardResult=actions.getByTestId('finished-board-outcome');
+  await expect(boardResult).toHaveText('Winner: '+owner.display_name);
+  await expect(boardResult).toBeInViewport({ratio:1});
+  await expect(actions.getByRole('button',{name:'Play again',exact:true})).toBeInViewport({ratio:1});
+  await expect(actions.getByRole('button',{name:'Share match',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('local-pass-and-play-winner.png')});
   await ensureMatchDetailsOpen(page);
   const outcome=page.getByTestId('match-outcome');
   await expect(outcome).toContainText('won');

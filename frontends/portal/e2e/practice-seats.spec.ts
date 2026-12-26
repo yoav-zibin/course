@@ -528,7 +528,7 @@ test('pass-and-play replay keeps each private hand attributed to its frame viewe
       ? expect(page.getByTestId('game-vote-card')).toBeInViewport({ratio:1})
       : expect(ready).toBeInViewport({ratio:1}));
   }
-  await expect(page.getByTestId('finished-board-outcome')).toHaveText('Player 4 won');
+  await expect(page.getByTestId('finished-board-outcome')).toHaveText('Winner: Player 4');
   await page.screenshot({path:info.outputPath('private-finish.png')});
   await ensureMatchDetailsOpen(page);
   await expect(page.getByTestId('match-outcome')).toHaveText('Player 4 won');await reloadMatch(page,id,4);

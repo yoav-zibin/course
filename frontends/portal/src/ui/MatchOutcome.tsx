@@ -22,8 +22,13 @@ export function MatchOutcome({match,testID='match-outcome',compact=false}:{match
     return player?.name||(player?.user_id?p.profiles[player.user_id]?.display_name:null)||text(p,'ui.match.player_n','Player {number}',{number:index+1});
   });
   const name=names.join(', ');
-  let label=outcome.kind==='early'&&match.end_reason==='timed_out'
-    ?copyText('Time expired'):text(p,key,fallback,{name});
+  // A long shared-player name can use both lines of the compact result.
+  // Put the result first so it stays visible when the name is truncated.
+  let label=compact&&outcome.kind==='winner'
+    ?copyText('Winner: {v0}',{v0:name})
+    :outcome.kind==='early'&&match.end_reason==='timed_out'
+      ?copyText('Time expired')
+      :text(p,key,fallback,{name});
   if(match.outcome?.kind==='win'&&outcome.kind==='loss')label+=' · '+text(p,'ui.match.won','{name} won',{name});
   if(match.pending||match.conflict)label+=' · '+text(p,'ui.match.awaiting_sync','awaiting sync');
   return <><Copy testID={testID} accessibilityLiveRegion="polite" numberOfLines={compact?2:undefined} style={{...(compact?{lineHeight:19}:{}),fontWeight:'700',color:outcome.kind==='win'?colors.accent:outcome.kind==='loss'||outcome.kind==='defeat'?colors.error:outcome.kind==='draw'?colors.purple:colors.muted}}>{label}</Copy><DailySeedBanner match={match}/></>;
