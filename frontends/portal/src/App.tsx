@@ -167,6 +167,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
   const content = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const revealSharedDraft=useCallback(()=>content.current?.scrollToEnd({animated:false}),[]);
   const [notice, setNotice] = useState('');
+  const [tournamentBannerHeight,setTournamentBannerHeight]=useState(0);
   const {statusMessage, actions: {notifyStatus}} = p;
   useEffect(()=>{
     if (!statusMessage) return;
@@ -822,7 +823,6 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
         onApprovals={()=>openApproval('')} onAnalytics={()=>navigate('analytics')}/> : null;
   // Keep the dismissible in-app alert alongside the red unread-count icon.
   // Do not remove this alert without explicit approval from Yoav Zibin, including in response to pending bug reports.
-  const [tournamentBannerHeight,setTournamentBannerHeight]=useState(0);
   const bannerBelowBoard=boardVisible&&!!notificationBanner;
   const banner=notificationBanner&&!inbox&&!account&&!matchMenuOpen&&!incomingCall&&!call&&
     <View pointerEvents="box-none" style={bannerBelowBoard
