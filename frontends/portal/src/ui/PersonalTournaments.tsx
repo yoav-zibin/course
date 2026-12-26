@@ -6,7 +6,7 @@ import {copyText} from '../platform/i18n';
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp, type Portal} from './context';
-import {checkInTournamentMatch, startTime, tierName, tournamentEndpoint, tournamentStatus} from './Tournament';
+import {checkInTournamentMatch, startTime, tierName, tournamentEndpoint, tournamentStatus, TournamentWithdrawalDialog} from './Tournament';
 import {foreground} from './useLiveUpdates';
 
 type TournamentMatch = {
@@ -256,6 +256,7 @@ export function ActiveTournaments({data,onOpenMatch}:{data:PersonalTournaments;o
   const [error,setError]=useState('');
   const pending=useRef<string|null>(null);
   const [leaving,setLeaving]=useState<string|null>(null);
+  const [withdrawal,setWithdrawal]=useState<{id:string;entry:string}>();
   const [left,setLeft]=useState<{id:string;entry:string}>();
   const leave=async(row:PersonalTournament)=>{
     if(pending.current||!row.withdrawal_entry_id)return;
@@ -279,12 +280,18 @@ export function ActiveTournaments({data,onOpenMatch}:{data:PersonalTournaments;o
   };
   const rows=data.active.filter(row=>!left||row.id!==left.id||row.withdrawal_entry_id!==left.entry).sort((a,b)=>
     tournamentPriority(a)-tournamentPriority(b)||(timestamp(a.next_start)-timestamp(b.next_start))||a.name.localeCompare(b.name));
+  const confirmed=withdrawal&&rows.find(row=>row.id===withdrawal.id&&row.withdrawal_entry_id===withdrawal.entry);
   if(!rows.length&&!error&&!data.error)return null;
   return <View testID="active-tournaments" style={{gap:12}}>
     {!!rows.length&&<Title small>{copyText('Your tournaments')}</Title>}
     {(error||data.error)&&<Notice error>{error||data.error}</Notice>}
-    {rows.map(row=><TournamentCard key={row.id} row={row} data={data} onOpenMatch={onOpenMatch}
-      leaving={leaving!==null} onLeave={row.withdrawal_entry_id?()=>leave(row):undefined}/>)}
+    {rows.map(row=>{
+      const entry=row.withdrawal_entry_id;
+      return <TournamentCard key={row.id} row={row} data={data} onOpenMatch={onOpenMatch}
+        leaving={leaving!==null} onLeave={entry?()=>setWithdrawal({id:row.id,entry}):undefined}/>;
+    })}
+    <TournamentWithdrawalDialog tournament={confirmed} online={p.network} onStay={()=>setWithdrawal(undefined)}
+      onLeave={()=>{setWithdrawal(undefined);if(confirmed)void leave(confirmed);}}/>
   </View>;
 }
 

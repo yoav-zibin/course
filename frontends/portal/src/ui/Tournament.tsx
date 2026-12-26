@@ -4,7 +4,7 @@ import {copyText} from '../platform/i18n';
 import {shareInvite} from '../platform/share';
 import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/links';
 import {formatActivityTimestamp} from './activity-timestamp';
-import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
+import {Button, Card, colors, Copy, Dialog, Notice, Row, Title} from './components';
 import {useApp} from './context';
 
 type BracketGame = {code:string; result:string|null; winner?:string|null; ready_by?:string; checked_in?:boolean};
@@ -180,6 +180,20 @@ export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
   </Card>;
 }
 
+export function TournamentWithdrawalDialog({tournament,online,onStay,onLeave}:{
+  tournament?:{name:string;entry_tokens:number};online:boolean;onStay:()=>void;onLeave:()=>void;
+}) {
+  return <Dialog compact visible={!!tournament} title={copyText('Leave this tournament?')} onClose={onStay}>
+    {tournament&&<>
+      <Copy>{copyText('Leaving {v0} will refund {v1} tokens.',{v0:tournament.name,v1:tournament.entry_tokens})}</Copy>
+      <Row>
+        <Button secondary onPress={onStay}>{copyText('Stay in tournament')}</Button>
+        <Button danger disabled={!online} onPress={onLeave}>{copyText('Leave tournament')}</Button>
+      </Row>
+    </>}
+  </Dialog>;
+}
+
 export function TournamentPage({target,watch,onChange}:{target:TournamentLink;watch:(code:string)=>void;onChange:()=>void}) {
   const {p,openAccount,run,notifyStatus}=useApp();
   const [row,setRow]=useState<Tournament>();
@@ -187,6 +201,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
   const [confirm,setConfirm]=useState(false);
   const [joining,setJoining]=useState(false);
   const [leaving,setLeaving]=useState(false);
+  const [withdrawalEntry,setWithdrawalEntry]=useState<string>();
   const withdrawal=useRef({pending:false});
   const [checkingIn,setCheckingIn]=useState(false);
   const [ownBracket,setOwnBracket]=useState<boolean>();
@@ -299,7 +314,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       {row?.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
       {row?.entered&&<Copy>{copyText('You’re entered.')}</Copy>}
       {row&&<Row>{row.withdrawal_entry_id&&<Button compact secondary disabled={leaving||!p.network}
-        onPress={()=>void leave()}>{copyText('Leave tournament')}</Button>}
+        onPress={()=>setWithdrawalEntry(row.withdrawal_entry_id??undefined)}>{copyText('Leave tournament')}</Button>}
       <Button compact secondary onPress={()=>void run(async()=>{
         const url=new URL(tournamentPath(target.id,row.id,tier),p.baseUrl).href;
         if(await shareInvite(url)==='copied')notifyStatus(copyText('Tournament link copied.'));
@@ -312,6 +327,9 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
               <Button secondary disabled={joining} onPress={()=>setConfirm(false)}>{copyText('Cancel')}</Button></Row></>:
             <Row><Button onPress={()=>setConfirm(true)}>{copyText('Enter for {v0} tokens',{v0:row.entry_tokens})}</Button></Row>)}
     </Card>
+    <TournamentWithdrawalDialog tournament={withdrawalEntry&&row?.withdrawal_entry_id===withdrawalEntry?row:undefined}
+      online={p.network} onStay={()=>setWithdrawalEntry(undefined)}
+      onLeave={()=>{setWithdrawalEntry(undefined);void leave();}}/>
     {!!row?.rounds?.length&&<Row><Title small>{copyText('Bracket')}</Title>
       {row.entered&&<Button compact secondary onPress={()=>setOwnBracket(!showOwnBracket)}>
         {copyText(showOwnBracket?'Show full bracket':'Show my pairings')}</Button>}</Row>}
