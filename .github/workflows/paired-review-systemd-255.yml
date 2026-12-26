@@ -60,3 +60,71 @@ jobs:
           path: ${{ runner.temp }}/paired-review-fixture/*.log
           retention-days: 7
           if-no-files-found: warn
+
+  real-launch-fence:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out synthetic launch-fence fixture
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: scripts/ci-fixtures/paired-review/real-fence
+          sparse-checkout-cone-mode: false
+
+      - name: Run real disposable systemd launch-fence proof
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-review-fence"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT \
+            timeout --signal=TERM --kill-after=5s 115s \
+            python3 -IB scripts/ci-fixtures/paired-review/real-fence/fixture.py 2>&1 |
+            tee "$RUNNER_TEMP/paired-review-fence/real-launch-fence.log"
+          python3 -IB - "$RUNNER_TEMP/paired-review-fence/real-launch-fence.log" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          evidence = json.loads(Path(sys.argv[1]).read_text())
+          positive, waiting, held = evidence["observations"]
+          assert positive["transition"] == "positive-fenced"
+          assert positive["live_descendant_observed"] is True
+          allowed_drains = {"same-cgroup-kernel-empty", "captured-cgroup-unlinked"}
+          assert positive["host_drain"] in allowed_drains
+          assert positive["operator_drain"] in allowed_drains
+          for role in ("host", "operator"):
+              receipt = positive[f"{role}_receipt"]
+              assert positive[f"{role}_completion"] == [
+                  receipt["number"], receipt["path"], receipt["unit"], "done"
+              ]
+              assert positive[f"{role}_binding"]["unit"] == receipt["unit"]
+          host = positive["host_binding"]
+          operator = positive["operator_binding"]
+          assert host["unit"] != operator["unit"]
+          assert host["invocation"] != operator["invocation"]
+          assert (host["device"], host["inode"]) != (operator["device"], operator["inode"])
+          assert waiting == {
+              "transition": "late-held-before-worker",
+              "job_pending": True,
+              "worker_observed": False,
+          }
+          assert held["transition"] == "late-held-after-worker-drain"
+          assert held["drain"] in allowed_drains
+          assert held["accepted_receipt"] is False
+          assert held["duplicate_output_refused"] is True
+          assert held["worker_binding"]["unit"] not in {host["unit"], operator["unit"]}
+          print("Expected real launch-fence transitions verified")
+          PY
+
+      - name: Retain synthetic launch-fence log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-review-real-launch-fence-logs
+          path: ${{ runner.temp }}/paired-review-fence/real-launch-fence.log
+          retention-days: 7
+          if-no-files-found: warn
