@@ -166,7 +166,7 @@ class Manager:
                 and gate == (f"{stem}-gate.service" if asynchronous else None), "Unexpected synthetic launch shape")
         props = {
             "Type": ("s", "oneshot" if gate_worker else "exec"), "PrivateNetwork": ("b", True),
-            "ProtectHome": ("b", True), "ProtectControlGroups": ("b", True),
+            "ProtectHome": ("s", "yes"), "ProtectControlGroups": ("b", True),
             "NoNewPrivileges": ("b", True), "Restart": ("s", "no"), "KillMode": ("s", "control-group"),
             "ProtectSystem": ("s", "strict"), "ReadWritePaths": ("as", (root,)),
             "RuntimeMaxUSec": ("t", 40_000_000), "TimeoutStartUSec": ("t", 22_000_000),
