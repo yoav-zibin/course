@@ -3,6 +3,7 @@ import {ScrollView, View} from 'react-native';
 import {copyText} from '../platform/i18n';
 import {shareInvite} from '../platform/share';
 import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/links';
+import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp} from './context';
 
@@ -83,7 +84,7 @@ function TournamentHistory({code,tier,edition}:{code:string;tier:TournamentTier;
     </Row>
     {history?.items.map(item=><Row key={item.id} style={{justifyContent:'space-between'}}>
       <View style={{flex:1}}>
-        <Copy>{new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric'}).format(new Date(item.start))}</Copy>
+        <Copy>{formatActivityTimestamp(item.start,p.locale)}</Copy>
         {item.champion&&<Copy muted small>{copyText('Winner: {v0}',{v0:item.champion})}</Copy>}
         {item.status==='cancelled'&&<Copy muted small>{copyText('Tournament cancelled')}</Copy>}
       </View>

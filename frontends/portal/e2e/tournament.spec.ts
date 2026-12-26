@@ -243,6 +243,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await selectDrawerItem(pageFor(winner),'matches');
     const past=pageFor(winner).getByTestId('past-tournaments');
     await expect(past.getByText('Tournament complete · 5 entered',{exact:true})).toBeVisible();
+    await expect(past.getByText('First matches: Tuesday',{exact:true})).toBeVisible();
+    await expect(past.getByText(/Round 3 · 12:00 PM · Winner:/)).toBeVisible();
     await expect(past.getByRole('button',{name:'Watch match',exact:true}).first()).toBeVisible();
     await expect(pageFor(winner).getByTestId('tournament-reminder')).toHaveCount(0);
     await spectator.goto(`/tournament/${code}?tier=regular`);
@@ -250,6 +252,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const history=spectator.getByTestId('tournament-history');
     await history.getByRole('button',{name:'Show previous tournaments',exact:true}).click();
     await expect(history.getByText(`Winner: ${winner}`,{exact:true})).toBeVisible();
+    await expect(history.getByText('Tuesday',{exact:true})).toBeVisible();
     await history.getByRole('button',{name:'View bracket',exact:true}).click();
     await expect(spectator).toHaveURL(new RegExp(`[?&]edition=${edition}(?:&|$)`));
     const archivedFinal=tree.getByTestId('tournament-round-3');

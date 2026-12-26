@@ -3,6 +3,7 @@ import {AppState, Platform, View} from 'react-native';
 import {live} from '../core/live';
 import type {TournamentTier} from '../core/links';
 import {copyText} from '../platform/i18n';
+import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp, type Portal} from './context';
 import {startTime, tierName, tournamentEndpoint, tournamentStatus} from './Tournament';
@@ -150,13 +151,14 @@ export function TournamentReminder({rows,selected,openTournament,openMatch,openM
 }
 
 function TournamentMatchRow({match,onOpen}:{match:TournamentMatch;onOpen?:(code:string)=>void}) {
+  const {p}=useApp();
   const status=match.winner?copyText('Winner: {v0}',{v0:match.winner}):
     copyText(match.result?(matchResults[match.result]??match.result):match.status==='over'?'Finished':match.status==='ongoing'?'In progress':
       match.status==='waiting_for_players'?'Waiting for players':'Match unavailable');
   return <Row>
     <View style={{flex:1,minWidth:160}}>
       <Copy>{match.players.join(' vs. ')}</Copy>
-      <Copy small muted>{copyText('Round {v0}',{v0:match.round})} · {startTime(match.start)} · {status}</Copy>
+      <Copy small muted>{copyText('Round {v0}',{v0:match.round})} · {formatActivityTimestamp(match.start,p.locale)} · {status}</Copy>
     </View>
     {onOpen&&match.status!=='unavailable'&&match.result!=='missing'&&match.result!=='no_show'&&
       <Button compact secondary onPress={()=>onOpen(match.code)}>{copyText('Watch match')}</Button>}
@@ -173,7 +175,7 @@ function TournamentCard({row,past,onOpenMatch,onLeave,leaving}:{row:PersonalTour
     <Title small>{row.name} · {tierName(row.tier,row.tier_name)}</Title>
     <Copy>{tournamentStatus(row.status)} · {copyText('{v0} entered',{v0:row.entrant_count})}</Copy>
     {row.next_start&&row.status==='playing'?<Copy>{copyText('Round starts {v0}',{v0:startTime(row.next_start)})}</Copy>
-      :row.start?<Copy>{copyText('First matches: {v0}',{v0:startTime(row.start)})}</Copy>
+      :row.start?<Copy>{copyText('First matches: {v0}',{v0:past?formatActivityTimestamp(row.start,p.locale):startTime(row.start)})}</Copy>
       :row.status==='registration'&&<Copy>{copyText('Starts after at least {v0} players enter',{v0:row.minimum})}</Copy>}
     {row.tier==='regular'
       ?<Copy small muted>{copyText('First place: {v0} tokens · Second place: {v1} tokens',
