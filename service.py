@@ -3522,7 +3522,7 @@ class GamePlatform:
 
     def _check_test_match_viewer(self, match: Match, caller_id: str | None) -> None:
         players = set(match.human_user_ids) | {match.owner_user_id}
-        if caller_id in players or match.community_match:
+        if caller_id in players or match.community_match or match.tournament_id:
             return
         if any((user := self._store.get_user(uid)) and not self.can_view_profile(user, caller_id)
                for uid in filter(None, players)):

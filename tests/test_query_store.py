@@ -2417,62 +2417,70 @@ def test_tournament_history_pages_by_start_and_keeps_prize_details_private(store
     assert older["next_cursor"] is None
 
 
-def test_live_review_edition_is_link_only_and_scoped_to_the_selected_players(store):
-    import uuid
+def test_review_accounts_can_enter_the_regular_bracket_and_legacy_entries_are_preserved(store, monkeypatch):
+    import datetime as dt
     from typing import cast
 
     from fastapi import FastAPI
 
     from game_platform import tournament
     from game_platform.models import LinkedAccount
+    from game_platform.tournament_migration import LEGACY_RULES, normalize_review_editions
 
     api = api_for(store)
     platform: ScalablePlatform = cast(FastAPI, api.client.app).state.platform
+    now = dt.datetime(2026, 12, 25, 15, tzinfo=dt.UTC)
+    monkeypatch.setattr(platform, "_clock", lambda: now)
+    monkeypatch.setattr(platform, "_wake_after", lambda _: None)
     owner = api.new_user("guest")
     game = platform.get_game(api.new_game(owner=owner, allowed_player_counts=(2,)))
     code = game.game_code
     assert code
-    players = [platform.review_player(f"codex{number}") for number in range(17, 22)]
-    for player in players:
-        api.passwords_by_user_id[player.id] = player.password
-    cohort = [player.id for player in players[:4]]
-    edition = uuid.uuid4().hex
-    setup = tournament.OpenLiveReview(edition=edition, players=cohort)
-    assert tournament.open_live_review(platform, game, code, setup) == {"id": edition}
-    assert tournament.open_live_review(platform, game, code, setup) == {"id": edition}
-    path = f"/tournaments/{code}"
-    params = {"tier": "regular", "edition": edition}
-    body = {"tier": "regular", "accept_rules": True}
-    assert api.request("GET", path, params=params).status_code == 404
-    assert not api.ok("GET", path, params=params, as_user=players[-1].id)["can_enter"]
-    assert api.request("POST", path + "/enter", as_user=players[-1].id,
-                       json={**body, "tournament_id": edition}).status_code == 403
-    assert api.request("POST", path + "/enter", as_user=players[0].id, json=body).status_code == 403
-    for user_id in cohort:
-        api.ok("POST", path + "/enter", as_user=user_id, json={**body, "tournament_id": edition})
-    public = api.ok("GET", path, params={"tier": "regular"})
-    view = api.ok("GET", path, params=params, as_user=cohort[0])
-    assert public["entrant_count"] == 0 and "id" not in public
-    assert view["capacity"] == view["minimum"] == view["entrant_count"] == 4
-    assert view["status"] == "scheduled" and not view["can_enter"]
-    personal = api.ok("GET", "/v2/users/me/tournaments", as_user=cohort[0])
-    assert [item["id"] for item in personal["active"]] == [edition]
 
-    participant = platform.create_user(display_name="Participant", linked_accounts=(
-        LinkedAccount(kind="email", identifier="participant@example.test", linked_at=platform.now()),
-    ))
-    store.put_user(replace(participant, token_balance=1000))
-    api.passwords_by_user_id[participant.id] = participant.password
-    api.ok("POST", path + "/enter", as_user=participant.id, json=body)
-    original = api.ok("GET", path, params={"tier": "regular"}, as_user=participant.id)
-    adopt = tournament.OpenLiveReview(
-        edition=original["id"], players=[participant.id, *cohort[:3]], adopt_registration=True,
-    )
-    assert tournament.open_live_review(platform, game, code, adopt) == {"id": original["id"]}
-    current = api.ok("GET", path, params={"tier": "regular"}, as_user=participant.id)
-    assert current["entered"] and current["entrant_count"] == 1
-    assert current["withdrawal_entry_id"] == original["withdrawal_entry_id"]
+    def linked_player(name):
+        player = platform.create_user(display_name=name, linked_accounts=(
+            LinkedAccount(kind="email", identifier=f"{name}@example.test", linked_at=now),
+        ))
+        store.put_user(replace(player, token_balance=1000))
+        return player
+
+    reviewers = [platform.review_player(f"codex{number}") for number in range(17, 20)]
+    participant, newcomer = linked_player("participant"), linked_player("newcomer")
+    for player in [*reviewers, participant, newcomer]:
+        api.passwords_by_user_id[player.id] = player.password
+
+    path = f"/tournaments/{code}"
+    params = {"tier": "regular"}
+    body = {"tier": "regular", "accept_rules": True}
+    assert api.ok("GET", path, params=params, as_user=reviewers[0].id)["registered_account"]
+    assert not api.ok("GET", path, as_user=reviewers[0].id)["registered_account"]
+    assert api.request("POST", path + "/enter", as_user=reviewers[0].id,
+                       json={"accept_rules": True}).status_code == 403
+    for player in [participant, *reviewers]:
+        api.ok("POST", path + "/enter", as_user=player.id, json=body)
+    original = api.ok("GET", path, params=params)
+    edition = original["id"]
+    ref = store.ref("tournaments", edition)
+    pointer = tournament.pointer_ref(store, code, "regular")
+    row = store.raw_get(ref)
+    with store.atomic():
+        store.raw_put(ref, {**row, "minimum": 10, "rules": LEGACY_RULES,
+                            "live_review_ids": [entry["id"] for entry in row["entrants"]]})
+        store.raw_put(pointer, None)
+    normalize_review_editions(store)
+    normalize_review_editions(store)
+    converted = store.raw_get(ref)
+    assert converted == row
+    assert (store.raw_get(pointer) or {})["id"] == edition
     assert store.get_user(participant.id).token_balance == 700
+    assert api.ok("GET", path, params=params) == original
+
+    api.ok("POST", path + "/enter", as_user=newcomer.id, json={**body, "tournament_id": edition})
+    updated = api.ok("GET", path, params=params)
+    assert updated["entrant_count"] == 5 and updated["start"] == original["start"]
+    assert updated["capacity"] == tournament.MAX_ENTRANTS
+    personal = api.ok("GET", "/v2/users/me/tournaments", as_user=reviewers[0].id)
+    assert [item["id"] for item in personal["active"]] == [edition]
 
 
 def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatch):

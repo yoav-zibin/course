@@ -372,6 +372,13 @@ def main() -> None:
             store.ensure_game_codes()
         except Exception:
             logger.exception("Could not backfill game codes")
+        if config.firestore.enabled:
+            from game_platform.tournament_migration import normalize_review_editions
+
+            try:
+                normalize_review_editions(store)
+            except Exception:
+                logger.exception("Could not normalize previous tournament editions")
         # Only provision after the new process owns the database writer.
         if args.slot_port or config.server.public_base_url.rstrip("/") == "https://buildplay.fun":
             for store_key in STARTING_TOKENS:

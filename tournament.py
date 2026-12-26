@@ -47,12 +47,6 @@ class OpenTournament(BaseModel):
     timing: MatchTiming | None = None
 
 
-class OpenLiveReview(BaseModel):
-    edition: str = Field(pattern=r"^[a-f0-9]{32}$")
-    players: list[str] = Field(min_length=4, max_length=10)
-    adopt_registration: bool = False
-
-
 class EntryRequest(BaseModel):
     tournament_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
     tier: Tier = "gift_card"
@@ -89,22 +83,12 @@ class ResolvePair(BaseModel):
     reason: str = Field(min_length=5, max_length=500)
 
 
-def signed_in(user) -> bool:
-    return any(account.kind != "review" for account in user.linked_accounts)
-
-
-def codex_reviewer(user) -> bool:
+def signed_in(user, tier: Tier = "gift_card") -> bool:
     from game_platform.review_accounts import CODEX_KEYS
 
-    return any(account.kind == "review" and account.identifier in CODEX_KEYS
+    return any(account.kind != "review" or
+               (tier == "regular" and account.identifier in CODEX_KEYS)
                for account in user.linked_accounts)
-
-
-def eligible_entrant(row, user) -> bool:
-    if row and "live_review_ids" in row:
-        return ((signed_in(user) or codex_reviewer(user)) and
-                bool({user.id, *user.replaced_user_ids}.intersection(row["live_review_ids"])))
-    return signed_in(user)
 
 
 def canonical(card: SecretStr) -> str:
@@ -164,48 +148,6 @@ def new_edition(game, code, tier, settings, timing):
         "minimum": REGULAR_MINIMUM if tier == "regular" else CAPACITY,
         "timing": timing.model_dump(),
     }
-
-
-def open_live_review(platform, game, code, body):
-    """Create a link-only edition or reserve an open registration for its cohort."""
-    store = platform._store
-    cohort = sorted(set(body.players))
-    if len(cohort) not in (4, 10) or len(cohort) != len(body.players):
-        raise HTTPException(422, "Select exactly four or ten distinct review players")
-
-    def operation():
-        ref = store.ref("tournaments", body.edition)
-        prior = store.raw_get(ref)
-        if prior is not None:
-            if prior["code"] == code and prior.get("live_review_ids") == cohort:
-                return {"id": body.edition}
-            current = store.raw_get(pointer_ref(store, code, "regular")) or {}
-            if (not body.adopt_registration or current.get("id") != body.edition
-                    or prior["code"] != code or prior.get("tier") != "regular" or prior["status"] != "registration"
-                    or prior.get("start") is not None or prior["rounds"]
-                    or "live_review_ids" in prior or len(prior["entrants"]) != 1
-                    or not entrant_ids(prior).issubset(cohort)):
-                raise HTTPException(409, "Only the current registration with one invited entrant can be reserved")
-        elif body.adopt_registration:
-            raise HTTPException(404, "The registration being reserved was not found")
-        if not eligible(game):
-            raise HTTPException(422, "Tournament games must support two human players")
-        users = [store.get_user(uid) for uid in cohort]
-        if any(not user or user.deletion_requested_at or user.replaced_by_user_id or
-               not (signed_in(user) or codex_reviewer(user)) for user in users):
-            raise HTTPException(422, "Select active Codex reviewers or the linked participant")
-        if sum(codex_reviewer(user) for user in users if user is not None) < len(cohort) - 1:
-            raise HTTPException(422, "A review edition supports one linked participant")
-        settings = app_content.tournaments
-        overrides = store.raw_get(pointer_ref(store, code, "gift_card")) or {}
-        timing = MatchTiming.model_validate(overrides.get("timing", settings.timing))
-        row = prior if prior is not None else new_edition(game, code, "regular", settings, timing)
-        row.update(id=body.edition, minimum=len(cohort), live_review_ids=cohort,
-                   rules="Live quality review with designated Codex test players and invited participants.")
-        store.raw_put(ref, row)
-        return {"id": body.edition}
-
-    return retry_transaction(store, operation)
 
 
 def open_tournament(platform, game, code, body):
@@ -275,15 +217,12 @@ def registration(platform, code, caller, body, game=None):
     def operation():
         pointer = pointer_ref(store, code, body.tier)
         current = store.raw_get(pointer) or {}
-        edition = body.tournament_id or current.get("id")
-        row = store.raw_get(store.ref("tournaments", edition)) if edition else None
-        live_review = (body.tier == "regular" and row and row["code"] == code and "live_review_ids" in row)
-        if body.tournament_id is not None and current.get("id") != edition and not live_review:
+        edition = current.get("id")
+        if body.tournament_id is not None and edition != body.tournament_id:
             raise HTTPException(409, "Reload the tournament before entering")
+        row = store.raw_get(store.ref("tournaments", edition)) if edition else None
         user = platform._require_user(caller)
-        if not eligible_entrant(row, user):
-            if live_review:
-                raise HTTPException(403, "This tournament is limited to invited review players")
+        if not signed_in(user, body.tier):
             raise HTTPException(403, "Sign in with a linked account to enter")
         if not body.accept_rules:
             raise HTTPException(422, "Accept the tournament rules to enter")
@@ -375,8 +314,7 @@ def leave(platform, code, caller, body):
 
 
 def registration_open(row, now):
-    capacity = row["minimum"] if "live_review_ids" in row else MAX_ENTRANTS
-    if len(row["entrants"]) >= capacity:
+    if len(row["entrants"]) >= MAX_ENTRANTS:
         return False
     if row["status"] == "registration":
         return True
@@ -806,7 +744,7 @@ def history(store, code, tier: Tier, cursor):
     query = (collection.where(filter=FieldFilter("code", "==", code))
              .where(filter=FieldFilter("status", "in", ["awarded", "cancelled"]))
              .order_by("start", direction="DESCENDING").order_by("__name__", direction="DESCENDING")
-             .select(["id", "tier", "status", "start", "entrants", "winner", "live_review_ids"]).limit(page_size + 1))
+             .select(["id", "tier", "status", "start", "entrants", "winner"]).limit(page_size + 1))
     if after := decode_cursor(scope, cursor):
         timestamp, doc_id = after.split("|")
         query = query.start_after({"start": dt.datetime.fromisoformat(timestamp),
@@ -816,7 +754,7 @@ def history(store, code, tier: Tier, cursor):
     items = []
     for document in documents[:page_size]:
         row = document.to_dict() or {}
-        if "live_review_ids" in row or row.get("tier", "gift_card") != tier:
+        if row.get("tier", "gift_card") != tier:
             continue
         entrants = row.get("entrants", ())
         winner = next((public_name(entry["name"]) for entry in entrants if entry["id"] == row.get("winner")), None)
@@ -959,9 +897,9 @@ def personal_tournaments(store, user, now, history, cursor):
     after = decode_cursor(scope, cursor)
     known_ids = {user.id, *user.replaced_user_ids}
     active, past = [], []
-    if signed_in(user) or codex_reviewer(user):
+    if signed_in(user, "regular"):
         for row in user_editions(store, known_ids):
-            if not eligible_entrant(row, user):
+            if not signed_in(user, row.get("tier", "gift_card")):
                 continue
             if not history and row["status"] in PAST_STATUSES:
                 continue
@@ -986,10 +924,8 @@ def terms(row):
     pot = fee * len(row.get("entrants", ()))
     return {
         "tier": "regular" if regular else "gift_card",
-        "tier_name": ("Live QA tournament" if "live_review_ids" in row else
-                      settings.regular_name if regular else settings.gift_card_name),
-        "capacity": (row["minimum"] if "live_review_ids" in row else
-                     MAX_ENTRANTS if "tier" in row else CAPACITY),
+        "tier_name": settings.regular_name if regular else settings.gift_card_name,
+        "capacity": MAX_ENTRANTS if "tier" in row else CAPACITY,
         "minimum": row.get("minimum", REGULAR_MINIMUM if regular else CAPACITY),
         "entry_tokens": fee,
         "gift_card_usd": None if regular else row.get("gift_card_usd", 20),
@@ -1006,14 +942,7 @@ def preview(store, game, code, tier, caller):
     return {"name": game.name, "status": "registration" if tier == "regular" else "closed",
             **terms({"tier": tier, "gift_card_usd": settings.gift_card_usd}),
             "timing": timing.model_dump(), "entrant_count": 0, "can_enter": tier == "regular",
-            "registered_account": bool(user and signed_in(user))}
-
-
-def can_view_edition(store, row, caller):
-    if "live_review_ids" not in row:
-        return True
-    user = store.get_user(caller) if caller else None
-    return bool(user and (user.is_tester or eligible_entrant(row, user)))
+            "registered_account": bool(user and signed_in(user, tier))}
 
 
 def view(store, row, caller, now=None):
@@ -1025,9 +954,8 @@ def view(store, row, caller, now=None):
         "id": row["id"], "name": row["name"], "status": row["status"], **terms(row),
         "rules": row.get("rules"), "entered": bool(entries),
         "withdrawal_entry_id": withdrawal_entry_id(row, now, entries),
-        "can_enter": (now is not None and registration_open(row, now) and
-                      ("live_review_ids" not in row or user is None or eligible_entrant(row, user))),
-        "entrant_count": len(names), "registered_account": bool(user and eligible_entrant(row, user)),
+        "can_enter": now is not None and registration_open(row, now),
+        "entrant_count": len(names), "registered_account": bool(user and signed_in(user, row.get("tier", "gift_card"))),
         "start": row.get("start"), "champion": names.get(row.get("winner")),
         "runner_up": names.get(row.get("runner_up")),
         "timing": row.get("timing"),
@@ -1150,7 +1078,7 @@ def prize_room_id(tournament_id: str) -> str:
 def award_tokens(platform, row):
     store = platform._store
     recipients = [platform._opponent_account(row[place]) for place in ("winner", "runner_up")]
-    if (any(not user or user.deletion_requested_at is not None or not eligible_entrant(row, user) for user in recipients)
+    if (any(not user or user.deletion_requested_at is not None or not signed_in(user, "regular") for user in recipients)
             or recipients[0].id == recipients[1].id):
         row["status"] = "held"
         message = "The tournament needs two distinct, available accounts for token awards."

@@ -2400,7 +2400,7 @@ def tournament_status(
     response.headers["Cache-Control"] = "private, no-store"
     store = _tournament_store(platform)
     row = tournament.find(store, game_code, edition, tier)
-    if row and tournament.can_view_edition(store, row, caller_id):
+    if row:
         return tournament.view(store, row, caller_id, platform.now())
     if edition:
         raise HTTPException(404, "Tournament not found")
@@ -2469,15 +2469,6 @@ def tournament_inspect(tournament_id: str, platform: Platform, admin: AdminAutom
     if not row:
         raise HTTPException(404, "Tournament not found")
     return {key: value for key, value in row.items() if key != "card"}
-
-
-@router.post("/admin/tournaments/games/{game_code}/live-review", status_code=201, include_in_schema=False)
-def tournament_open_live_review(
-    game_code: str, body: tournament.OpenLiveReview, platform: Platform, admin: AdminAutomation
-):
-    _tournament_store(platform)
-    game, _ = _community_game(platform, game_code, 2)
-    return tournament.open_live_review(platform, platform.get_game(game.id), game_code, body)
 
 
 @router.post("/admin/tournaments/{tournament_id}/resolve", include_in_schema=False)
