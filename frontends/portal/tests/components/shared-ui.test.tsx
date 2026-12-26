@@ -54,7 +54,9 @@ test.each(['game', 'account'] as const)('computer setup closes when the selected
   const {requestIdleCallback, cancelIdleCallback} = globalThis;
   Object.assign(globalThis, {requestIdleCallback: () => 1, cancelIdleCallback: () => {}});
   try {
-    const startPractice = jest.fn(async () => ({id: 'new-match'}));
+    const startPractice = jest.fn<
+      (...args: Parameters<AppContext['p']['actions']['startPractice']>) => Promise<{id: string}>
+    >(async () => ({id: 'new-match'}));
     const detail = (gameId: string, accountId: string) => {
       const game = {id: gameId, name: 'Tic-tac-toe', description: '', version: 1,
         allowed_player_counts: [2], supported_match_kinds: ['computer'], renderer_type: 'declarative'};
