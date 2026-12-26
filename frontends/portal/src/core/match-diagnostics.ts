@@ -37,7 +37,10 @@ export function createMatchDiagnostics(storage: Storage, now = Date.now) {
       while (dirty) {
         dirty = false;
         current = current.filter(fresh);
-        if (scope && current.length) await storage.setItem(KEY, JSON.stringify({scope, entries: current})).catch(() => {});
+        // A relaunch without a match should leave the last match available for
+        // a report after another restart.
+        const entries = current.length ? current : previous.filter(fresh);
+        if (scope && entries.length) await storage.setItem(KEY, JSON.stringify({scope, entries})).catch(() => {});
         else await storage.removeItem(KEY).catch(() => {});
       }
     } finally { writing = false; }

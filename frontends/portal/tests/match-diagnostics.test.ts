@@ -58,6 +58,27 @@ test('scope changes discard prior data and reject delayed old-owner callbacks', 
   assert.equal(await storage.getItem(), null);
 });
 
+test('keeps the last match through an idle relaunch and clears it on logout', async () => {
+  const storage = memoryStorage();
+  const first = createMatchDiagnostics(storage, () => 1000);
+  await first.setScope(ALICE);
+  await first.record(ALICE, 'match_enter');
+  await first.record(ALICE, 'chat_open');
+
+  const idle = createMatchDiagnostics(storage, () => 2000);
+  await idle.setScope(ALICE);
+  const reporting = createMatchDiagnostics(storage, () => 3000);
+  await reporting.setScope(ALICE);
+  assert.deepEqual(reporting.previousRun(ALICE), [
+    {at: 1000, kind: 'match_enter'}, {at: 1000, kind: 'chat_open'},
+  ]);
+
+  await reporting.setScope(null);
+  const afterLogout = createMatchDiagnostics(storage, () => 4000);
+  await afterLogout.setScope(ALICE);
+  assert.deepEqual(afterLogout.previousRun(ALICE), []);
+});
+
 test('keeps a bounded allowlisted history, without classifying normal background and resume as a hang', async () => {
   const storage = memoryStorage();
   const recorder = createMatchDiagnostics(storage, () => 1000);
