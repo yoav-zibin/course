@@ -523,7 +523,7 @@ final class ChatTests: XCTestCase {
         if standalone {
             // Even querying Close during image loading blocked XCTest in
             // 51263070950. Wait for the fitted image before querying chrome.
-            let photo = standaloneMarker("chat-photo-ready", settle: 90, timeout: 180)
+            let photo = waitForMarkerAfterSettle("chat-photo-ready", settle: 90, timeout: 180)
             let close = require(element("Close dialog"))
             XCTAssertGreaterThanOrEqual(photo.frame.minY, close.frame.maxY)
         } else {
@@ -561,8 +561,8 @@ final class ChatTests: XCTestCase {
     // Spend part of the existing deadline without requesting snapshots.
     // These markers persist until the next gesture, so require the live
     // identifier afterwards even if the transition usually finishes early.
-    private func standaloneMarker(_ identifier: String, settle: TimeInterval,
-                                  timeout: TimeInterval) -> XCUIElement {
+    private func waitForMarkerAfterSettle(_ identifier: String, settle: TimeInterval,
+                                          timeout: TimeInterval) -> XCUIElement {
         print("Waiting for \(identifier) with \(settle)s before the first snapshot")
         Thread.sleep(forTimeInterval: settle)
         let marker = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
@@ -573,7 +573,12 @@ final class ChatTests: XCTestCase {
         tap(element("chat-open-video", in: transcript))
         let ended: XCUIElement
         if standalone {
-            ended = standaloneMarker("chat-video-ended", settle: 105, timeout: 180)
+            ended = waitForMarkerAfterSettle("chat-video-ended", settle: 105, timeout: 180)
+        } else if profile == "ipad" {
+            // In 51930800689 the first snapshot during AVKit startup
+            // stalled until about a minute after the tap. Leave the player
+            // alone during that interval and still require the native end event.
+            ended = waitForMarkerAfterSettle("chat-video-ended", settle: 60, timeout: 90)
         } else {
             Thread.sleep(forTimeInterval: 3)
             ended = require(element("chat-video-ended"), timeout: 90)
@@ -676,7 +681,7 @@ final class ChatTests: XCTestCase {
             pressCenter("chat-emoji-closed")
         }
         let emoji = standalone
-            ? standaloneMarker("chat-emoji-open", settle: 65, timeout: 90)
+            ? waitForMarkerAfterSettle("chat-emoji-open", settle: 65, timeout: 90)
             : require(element("chat-emoji-open"), timeout: 30)
         let dog = require(element("🐶"))
         if standalone { XCTAssertGreaterThanOrEqual(emoji.frame.minY, dog.frame.maxY) }
