@@ -49,6 +49,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
   const spectator=await spectatorContext.newPage();
   const capture=async(page:Page,checkpoint:string,anchor:Locator)=>{
     const original=page.viewportSize()!;
+    const loading=page.getByText(/^(Loading|Loading games)…$/);
     const sizes=[
       {name:'phone',width:393,height:852},
       {name:'tablet',width:820,height:1180},
@@ -57,6 +58,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     try {
       for(const {name,width,height} of sizes){
         await page.setViewportSize({width,height});
+        // A tournament control can be ready while Matches or the catalog still loads.
+        await expect(loading).toHaveCount(0);
         await anchor.scrollIntoViewIfNeeded();
         await page.screenshot({
           path:testInfo.outputPath('screenshots',name,checkpoint+'.png'),
@@ -193,8 +196,6 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await selectDrawerItem(pageFor(ava),'matches');
     const scheduledEntry=entries.getByText('Start scheduled · 4 entered',{exact:true});
     await expect(scheduledEntry).toBeVisible();
-    // The tournament card can arrive before the ordinary match index.
-    await expect(pageFor(ava).getByText('Loading…',{exact:true})).toBeHidden();
     await capture(pageFor(ava),'scheduled-matches',scheduledEntry);
     const leaveMatches=entries.getByRole('button',{name:'Leave tournament and refund 300 tokens',exact:true});
     await expect(leaveMatches).toHaveCount(0);
