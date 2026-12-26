@@ -7068,6 +7068,24 @@ class GamePlatform:
             ])
             return entry.id
 
+    @staticmethod
+    def _match_over_notification_key(match: Match, user_id: str) -> str:
+        outcome = match.outcome or {}
+        kind = outcome.get("kind")
+        seat = match.seat_of(user_id)
+        if seat is not None:
+            if kind == "win":
+                winners = outcome.get("winner_indices")
+                if isinstance(winners, list) and winners:
+                    return "ui.match.you_won" if seat.player_index in winners else "ui.match.you_lost"
+            elif kind == "loss":
+                return "ui.match.you_lost"
+        if kind == "draw":
+            return "ui.match.draw"
+        if kind == "finished":
+            return "end_reason.finished"
+        return "notify.match_over"
+
     def _notify_match_event(
         self,
         key: str,
@@ -7105,10 +7123,11 @@ class GamePlatform:
                     name = i18n.translate("ui.match.computer_name", locale, number=number)
                 else:
                     name = i18n.translate("notify.opponent", locale)
+            body_key = self._match_over_notification_key(match, user_id) if key == "notify.match_over" else key
             entry = UserNotification(
                 id=self._new_notification_id(), event=key.removeprefix("notify."),
                 title=game_name,
-                body=i18n.translate(key, locale, game=game_name, name=name),
+                body=i18n.translate(body_key, locale, game=game_name, name=name),
                 url=target_url, created_at=self._clock(),
                 match_id=match.id,
             )

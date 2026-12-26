@@ -125,10 +125,16 @@ def test_server_game_list_ships_no_view_and_detail_keeps_views(api: Api) -> None
     detail = api.ok("GET", f"/matches/{match_id}", as_user=alice)
     assert detail["state"] == {"count": 0, "your_secret": f"secret-of-{alice}"}
 
-@pytest.mark.parametrize("kind", ["win", "draw"])
-def test_game_reports_outcome_with_no_tokens_or_public_winner(api: Api, kind: str) -> None:
+@pytest.mark.parametrize(("winner", "body"), [
+    ("playerId", "You lost"),
+    ("next", "You won"),
+    (None, "Draw"),
+])
+def test_game_reports_outcome_with_no_tokens_or_public_winner(
+    api: Api, winner: str | None, body: str,
+) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
-    outcome = '{kind: "win", winner_ids: [playerId]}' if kind == "win" else '{kind: "draw"}'
+    outcome = f'{{kind: "win", winner_ids: [{winner}]}}' if winner else '{kind: "draw"}'
     code = COUNTER_GAME.replace(
         "if (over) result.payouts = {[playerId]: ctx.pot};",
         f"if (over) result.outcome = {outcome};",
@@ -140,13 +146,19 @@ def test_game_reports_outcome_with_no_tokens_or_public_winner(api: Api, kind: st
         mover = next(player["user_id"] for player in match["players"] if player["player_index"] == seat)
         match = api.ok("POST", f"/matches/{match_id}/moves", as_user=mover, json={"move": {"add": 3}})
 
-    expected = {"kind": "win", "winner_indices": [seat]} if kind == "win" else {"kind": "draw"}
+    expected = {"kind": "draw"}
+    if winner:
+        winner_index = seat if winner == "playerId" else 1 - seat
+        expected = {"kind": "win", "winner_indices": [winner_index]}
     assert match["status"] == "over"
     assert match["token_pot"] == 0
     assert match["outcome"] == expected
     assert "winner" not in match["state"]
     assert _listed(api, match_id, as_user=bob)["outcome"] == expected
     assert api.ok("GET", f"/matches/{match_id}", as_user=bob)["outcome"] == expected
+    recipient = bob if mover == alice else alice
+    entry, = api.ok("GET", "/users/me/notifications", as_user=recipient)["items"]
+    assert (entry["event"], entry["match_id"], entry["body"]) == ("match_over", match_id, body)
 
 
 def test_match_list_never_runs_view_for(api: Api) -> None:
