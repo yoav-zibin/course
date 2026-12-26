@@ -14,6 +14,15 @@ export function confirmPassAndPlay(page: Page) {
     .getByRole('button',{name:'Start match',exact:true}).click();
 }
 
+export async function capturePassAndPlaySetup(page: Page, path: string) {
+  const setup=page.getByRole('dialog',{name:'Pass and play',exact:true});
+  await expect(setup.getByRole('textbox',{name:'Player 2',exact:true})).toBeFocused();
+  const start=setup.getByRole('button',{name:'Start match',exact:true});
+  await showFully(start);
+  await expect(start).toBeEnabled();
+  await page.screenshot({path});
+}
+
 // A change to a page.route fixture never reaches the server's write path.
 // Send its wakeup through the browser socket and let the app reread the route.
 export async function mockLiveChange(page:Page, topic:'build'|'chat') {

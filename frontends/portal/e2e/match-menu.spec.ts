@@ -1,4 +1,4 @@
-import {confirmPassAndPlay,expectTurnName,expectPaintedMarks,showFully,stubEmptyInbox} from './helpers';
+import {capturePassAndPlaySetup,confirmPassAndPlay,expectTurnName,expectPaintedMarks,showFully,stubEmptyInbox} from './helpers';
 import {currentMatchId,createGame,createUser,loginAs,submitGameFixture,uniqueName} from './helpers';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,10 +52,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await page.screenshot({path:info.outputPath(`menu-game-community-and-leaderboard-${width}.png`)});
   await showFully(pass);
   await pass.click();
-  const setup=page.getByRole('dialog',{name:'Pass and play',exact:true});
-  await expect(setup.getByRole('textbox',{name:'Player 2',exact:true})).toBeFocused();
-  await expect(setup.getByRole('button',{name:'Start match',exact:true})).toBeInViewport({ratio:1});
-  await page.screenshot({path:info.outputPath(`menu-pass-setup-${width}.png`)});
+  await capturePassAndPlaySetup(page,info.outputPath(`menu-pass-setup-${width}.png`));
   await confirmPassAndPlay(page);
   const menu=page.getByTestId('match-menu-button'),group=page.getByTestId('match-floating-controls');
   const title=page.getByRole('heading',{name:game.name,exact:true});
@@ -355,6 +352,7 @@ test('floating history remote hides unavailable actions, seeks frames and return
   await page.evaluate(()=>{Math.random=()=>0.125;});
   try{
     await start.click();
+    await capturePassAndPlaySetup(page,info.outputPath('history-pass-and-play-setup.png'));
     await confirmPassAndPlay(page)
       .then(()=>expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible());
   }finally{
@@ -364,6 +362,9 @@ test('floating history remote hides unavailable actions, seeks frames and return
   for(const id of historyIds)await expect(page.getByTestId(id)).toHaveCount(0);
   const hint=page.getByTestId('history-hint'),proceed=page.getByTestId('hint-proceed');
   await expect(hint).toHaveAccessibleName('Suggest a move');
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveAttribute('aria-disabled','false');
+  await expect(page.getByTestId('board-input-pending')).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('history-opening-board.png')});
   await hint.click();
   await expect(page.getByText('See what the computer would play?')).toBeVisible();
   await expectPaintedMarks(page,0);
@@ -394,6 +395,7 @@ test('floating history remote hides unavailable actions, seeks frames and return
   await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(1);
   await page.getByTestId('history-next').click().then(()=>expectPaintedMarks(page,2));
   await expect(page.getByText('Move 2 of 3',{exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath('history-replay-second-move.png')});
   await page.getByTestId('history-previous').click().then(()=>expectPaintedMarks(page,1));
   await expect(page.getByText('Move 1 of 3',{exact:true})).toBeVisible();
   await page.getByTestId('history-end').click().then(()=>expectPaintedMarks(page,3));
@@ -402,6 +404,7 @@ test('floating history remote hides unavailable actions, seeks frames and return
   const nextMove=page.getByRole('button',{name:'Cell 3',exact:true});
   await nextMove.click().then(()=>expectPaintedMarks(page,4));await expect(nextMove).toHaveCount(0);
   await expect(page.getByTestId('history-play')).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('live-before-playback.png')});
   await page.getByTestId('history-start').click().then(()=>expectPaintedMarks(page,0));
   await page.getByTestId('history-play').click();await expect(page.getByTestId('history-play')).toHaveAccessibleName('Pause history');
   await page.getByTestId('history-play').click();await expect(page.getByTestId('history-play')).toHaveAccessibleName('Play history');

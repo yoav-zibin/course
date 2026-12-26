@@ -1,6 +1,6 @@
 import {stubDailyChallenge} from './daily-challenge';
 import {stubAccountCatalog,stubCatalogRows,waitForAccountCatalog} from './account-catalog';
-import {confirmPassAndPlay,expectTurnName,expectPaintedMarks,showFully,selectDrawerItem,checkDrawer,currentMatchId,ensureMatchMenuOpen,matchDetailsDialog,ensureMatchDetailsOpen,ensureMatchDetailsClosed,createGame,createUser,createUserWithFixedAvatar,loginAs,E2E_ADMIN_HEADERS,uniqueName,chooseComputerDifficulty} from './helpers';
+import {capturePassAndPlaySetup,confirmPassAndPlay,expectTurnName,expectPaintedMarks,showFully,selectDrawerItem,checkDrawer,currentMatchId,ensureMatchMenuOpen,matchDetailsDialog,ensureMatchDetailsOpen,ensureMatchDetailsClosed,createGame,createUser,createUserWithFixedAvatar,loginAs,E2E_ADMIN_HEADERS,uniqueName,chooseComputerDifficulty} from './helpers';
 import {test,expect,Page,APIRequestContext,type Locator} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -270,6 +270,7 @@ test('empty fitted board space does not scroll or pan and retains real piece tap
   await start.scrollIntoViewIfNeeded();
   await expect(start).toBeInViewport({ratio:1});
   await start.click();
+  await capturePassAndPlaySetup(page,info.outputPath('short-landscape-start-action.png'));
   await confirmPassAndPlay(page);
   const board=page.getByLabel('Game board. Use pieces and highlighted destinations.');
   const cell=page.getByRole('button',{name:'Cell 9',exact:true});await expect(cell).toBeInViewport();
@@ -1209,7 +1210,11 @@ test('a genuinely finished local draw stays translated offline in detail and mat
   const start=page.getByRole('button',{name:'Pass and play',exact:true});
   await page.goto('/portal#local').then(()=>expect(start).toBeEnabled());
   await start.click();
-  await confirmPassAndPlay(page).then(()=>expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled());
+  await capturePassAndPlaySetup(page,info.outputPath('draw-pass-and-play-setup.png'));
+  await confirmPassAndPlay(page);
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveAttribute('aria-disabled','false');
+  await expect(page.getByTestId('board-input-pending')).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('draw-opening-board.png')});
   const moves=[1,2,3,5,4,6,8,7,9];
   for(const [index,cell] of moves.entries()){
     const target=page.getByRole('button',{name:`Cell ${cell}`,exact:true});
@@ -1248,6 +1253,7 @@ test('a genuinely finished local draw stays translated offline in detail and mat
     await expect(page.getByRole('button',{name,exact:true})).toBeInViewport({ratio:1});
   }
   await expect(page.getByTestId('finished-board-outcome')).toHaveText('Empate');
+  await expect(page.getByTestId('finished-board-outcome')).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('offline-spanish-finish.png')});
   await ensureMatchDetailsOpen(page);
   const outcome=page.getByTestId('match-outcome');
@@ -1263,11 +1269,13 @@ test('a genuinely finished local draw stays translated offline in detail and mat
   await showFully(details.getByRole('button',{name:sharedCopy['How to play'].es,exact:true}));
   await page.screenshot({path:info.outputPath('offline-spanish-match-actions.png')});
   await page.goto('/portal#local');
-  await expect(outcome).toHaveText('Empate');
-  const remove=page.getByTestId('pass-local-matches').getByRole('button',{name:'Eliminar',exact:true});
+  const matches=page.getByTestId('pass-local-matches');
+  await expect(matches.getByTestId('match-outcome')).toHaveText('Empate');
+  const remove=matches.getByRole('button',{name:'Eliminar',exact:true});
   await remove.scrollIntoViewIfNeeded();
   await expect(remove).toBeInViewport({ratio:1});
   await expect(remove).toBeDisabled();
+  await page.screenshot({path:info.outputPath('offline-spanish-draw-match-list.png')});
 });
 
 test('short invitation starts the match after guest sign-in and lets the guest move first',async({page,request},info)=>{
