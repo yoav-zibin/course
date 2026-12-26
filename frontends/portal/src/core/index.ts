@@ -1,6 +1,7 @@
 import {COMPUTER_MOVE_BUDGET_MS, type ComputerDifficulty} from './computer-difficulty';
 import {presentation} from './presentation';
 import {readTurnFeedback, turnFeedbackText, type TurnFeedback} from '../game/matchBoardLayout';
+import {localFeedbackInput, permitsProjectionFeedback, readLocalProjectionFeedback, type LocalFeedbackInput} from '../game/localProjectionFeedback';
 import {requiresPassAndPlayHandoff, usesPublicRulesState} from './public-game-state';
 import {matchPlayerLabel, onlinePlayerIndex} from './player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './account-scope';
@@ -126,8 +127,11 @@ type LocalTurnFeedbackReceipt = {
   selection: number; generation: number; feedback: TurnFeedback;
 };
 
+const LOCAL_PROJECTION_FEEDBACK_DEADLINE_MS = 300;
+
 export class PortalStore {
-  constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number, timeoutMs?: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string, attribution?: MatchAttribution) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = saveCurrentAccount) {}
+  constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number, timeoutMs?: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string, attribution?: MatchAttribution) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = saveCurrentAccount,
+    private projectionFeedbackExecutor: (code: string, input: LocalFeedbackInput) => Promise<unknown> = async (...args) => (await import('../game/runtime')).runLocalProjectionFeedback(...args)) {}
   private state = initial();
   private listeners = new Set<() => void>();
   private data = emptyAccountData();
@@ -2648,28 +2652,86 @@ export class PortalStore {
       accept:()=>{check();return this.practiceMove(move,{waitForSave:false});},
     };
   }
-  private async applyPracticeTurn(original:LocalMatch,game:Game,move:any) {
+  private async projectPracticeFeedback(game: Game, original: LocalMatch, next: LocalMatch, actor: number, move: unknown,
+      isCurrent: () => boolean) {
+    const display = game.match_display;
+    const config = display?.local_projection_feedback;
+    const code = game.declarative_ui?.ui_code;
+    const nextSeat = next.turn_of_player_indices?.[0];
+    const outgoing = original.players[actor];
+    const incoming = nextSeat === undefined ? undefined : next.players[nextSeat];
+    if (!display || !config || typeof code !== 'string' || !permitsProjectionFeedback(config, move) ||
+        original.localMode !== 'pass' || original.status !== 'ongoing' || original.awaitingHandoff ||
+        original.turn_of_player_indices?.length !== 1 || next.turn_of_player_indices?.length !== 1 ||
+        nextSeat === undefined || nextSeat === actor || !next.awaitingHandoff ||
+        outgoing?.player_index !== actor || outgoing.kind !== 'human' || outgoing.active === false ||
+        incoming?.player_index !== nextSeat || incoming.kind !== 'human' || incoming.active === false ||
+        outgoing.id === incoming.id || !isCurrent()) return null;
+    const deadline = performance.now() + LOCAL_PROJECTION_FEEDBACK_DEADLINE_MS;
+    let expired = false;
+    const mayContinue = () => !expired && performance.now() < deadline && isCurrent();
+    const project = async () => {
+      try {
+        // The ordinary saved post-move view belongs to the next viewer.
+        const before = await this.callGame(game, 'viewFor', [original.logicState, outgoing.id], original);
+        if (!mayContinue()) return null;
+        const after = await this.callGame(game, 'viewFor', [next.logicState, outgoing.id], next);
+        if (!mayContinue()) return null;
+        const input = localFeedbackInput(config, move, actor, nextSeat, before, after);
+        if (!input || !mayContinue()) return null;
+        const result = await this.projectionFeedbackExecutor(code, input);
+        return mayContinue() ? readLocalProjectionFeedback(display, result) : null;
+      } catch {
+        // Optional feedback must never block play or log private values.
+        return null;
+      }
+    };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<null>(resolve => {
+      timer = setTimeout(() => { expired = true; resolve(null); }, LOCAL_PROJECTION_FEEDBACK_DEADLINE_MS);
+    });
+    try {
+      return await Promise.race([timeout, project()]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  private sameProjectionFeedbackBase(before: LocalMatch, current: LocalMatch) {
+    return current.game_id === before.game_id && current.game_version === before.game_version &&
+      current.localMode === before.localMode && current.practiceSeed === before.practiceSeed &&
+      current.created_at === before.created_at && equal(current.players, before.players) &&
+      equal(current.turn_of_player_indices, before.turn_of_player_indices) &&
+      equal(current.moves?.at(-1)?.move, before.moves?.at(-1)?.move);
+  }
+  private async applyPracticeTurn(original:LocalMatch,game:Game,move:any,isCurrent:()=>boolean) {
     // The game runtime returns fresh state. Only new frames are appended so a
     // turn can reuse the in-memory history without copying every previous board.
     const next={...original};
     const actor=next.localMode==='pass'?next.turn_of_player_indices?.find(i=>next.players[i].kind==='human'):localHumanSeat(next);
     if(actor===undefined||!next.turn_of_player_indices?.includes(actor))throw new Error('It is not your turn');
+    const privatePass = original.localMode === 'pass' && requiresPassAndPlayHandoff(game);
+    const projection = privatePass ? game.match_display?.local_projection_feedback : undefined;
+    // Use the same accepted input for rules, history and the optional feedback selector.
+    const useProjection = !!projection && permitsProjectionFeedback(projection, move);
+    if (useProjection) move = JSON.parse(JSON.stringify(move));
     const result = await this.callGame(game, 'applyMove', [next.logicState, next.players[actor].id, move], next);
     await this.practiceResult(game, next, result, true, actor);
     next.moves[next.moves.length-1].move=move;
     const human=performance.now();
     await this.practiceComputers(game,next);
     const computer=performance.now();
-    next.awaitingHandoff=requiresPassAndPlayHandoff(game)&&next.localMode==='pass'&&next.status==='ongoing'&&next.turn_of_player_indices?.[0]!==actor;
+    next.awaitingHandoff=privatePass&&next.status==='ongoing'&&next.turn_of_player_indices?.[0]!==actor;
     next.local_revision=localRevision(original)+1;next.cloud_pending=true;
     const turnTrace={
       move_number:original.move_count+1,actor,
       computer_moves:next.move_count-original.move_count-1,
       next_actors:next.turn_of_player_indices,
     };
-    const feedback = next.awaitingHandoff && next.move_count === original.move_count + 1 && next.last_move_player_index === actor
-      ? readTurnFeedback(game.match_display, result.local_turn_feedback) : null;
-    return {next,human,computer,turnTrace,feedback};
+    const handoff = next.awaitingHandoff && next.move_count === original.move_count + 1 && next.last_move_player_index === actor;
+    const feedback = !handoff ? null : useProjection
+      ? await this.projectPracticeFeedback(game, original, next, actor, move, isCurrent)
+      : readTurnFeedback(game.match_display, result.local_turn_feedback);
+    return {next,human,computer,turnTrace,feedback,projectedFeedback: useProjection && !!feedback};
   }
   private observePracticeTurn(next:LocalMatch) {
     if(next.localMode==='computer')this.observations.set(next.id,(next.moves||[]).slice(-(LOCAL_COMPUTER_MOVE_LIMIT+1)).map(move=>({
@@ -2711,7 +2773,9 @@ export class PortalStore {
     if(!this.data.local[selected.id]&&(!selected.localMode||!await this.recoverOpenLocalMatch(selected.id)))return;
     if(this.state.replayIndex!==null||this.awaitingLocalHandoff(this.data.local[selected.id]))throw new Error('Return to the live board and confirm the next player is ready');
     const guard=this.capture(),owner=this.identity(),repository=this.repository;
-    const selection=this.selection;
+    const selection=this.selection, generation=this.generation;
+    const feedbackIsCurrent=()=>this.selection===selection && this.generation===generation &&
+      this.state.selectedMatch?.id===selected.id && this.state.replayIndex===null;
     const started=performance.now(),packagePath=`/games/${selected.game_id}/versions/${selected.game_version}`;
     const {game_id:gameId,game_version:version}=selected;
     const retained=this.exactPackage(gameId,version),displayed=this.state.game;
@@ -2730,21 +2794,22 @@ export class PortalStore {
       // Its rules are safe to run, but its localized presentation stays in memory.
       const game=packageToSave ?? (isValidDownloadedGame(displayed,gameId,version) ? displayed : undefined);
       if(!game?.server_code)throw new Error('Download this game once before playing offline');
-      const result=await this.applyPracticeTurn(original,game,move);guard();
+      const result=await this.applyPracticeTurn(original,game,move,feedbackIsCurrent);guard();
       return {...result,original,packageToSave};
     };
     const journal=repository.deviceTurns(owner);
     if(journal){
       const data=journal.display(this.data);
       if(boardChanged(data))throw new Error('Local match changed. Refresh before moving.');
-      const {next,original,human,computer,turnTrace,feedback}=await apply(data);
+      const {next,original,human,computer,turnTrace,feedback,projectedFeedback}=await apply(data);
       const current=journal.display(this.data).local[next.id];
       if(selection!==this.selection||this.state.replayIndex!==null||!current||current.status!=='ongoing'||this.awaitingLocalHandoff(current)||
         current.move_count!==original.move_count||
         localRevision(current)!==localRevision(original)||!equal(current.logicState,original.logicState))
         throw new Error('Local match changed. Refresh before moving.');
       journal.stage(deviceTurn(requestId(),original,next));
-      this.keepLocalTurnFeedback(next, selection, feedback);
+      this.keepLocalTurnFeedback(next, selection,
+        projectedFeedback && !this.sameProjectionFeedbackBase(original, current) ? null : feedback);
       this.observePracticeTurn(next);
       this.publishData(this.data, next);
       recordDiagnosticEvent('local_move_timing',{...turnTrace,in_memory:true,wait_for_store_ms:0,read_ms:0,
@@ -2767,7 +2832,7 @@ export class PortalStore {
       refreshChangedBoard(initial);
       return;
     }
-    const {next,original,packageToSave,human,computer,turnTrace,feedback} = await apply(initial);
+    const {next,original,packageToSave,human,computer,turnTrace,feedback,projectedFeedback} = await apply(initial);
     const addedMoves = next.moves.slice(original.moves?.length ?? 0);
     const queued = performance.now();
     await repository.lock(owner, async () => {
@@ -2799,7 +2864,8 @@ export class PortalStore {
       await repository.write(owner, data);
       guard();
       const saved=performance.now();
-      this.keepLocalTurnFeedback(committed, selection, feedback);
+      this.keepLocalTurnFeedback(committed, selection,
+        projectedFeedback && !this.sameProjectionFeedbackBase(original, current) ? null : feedback);
       this.observePracticeTurn(committed);this.publishData(data, committed);
       recordDiagnosticEvent('local_move_timing',{...turnTrace,wait_for_store_ms:Math.round(acquired-queued),read_ms:Math.round(read-started+reread-acquired),
         human_rules_and_view_ms:Math.round(human-read),computer_ms:Math.round(computer-human),save_ms:Math.round(saved-saving),

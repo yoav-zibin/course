@@ -8,6 +8,11 @@ type GridMoveIdentity = {
   from_row: Path; from_column: Path; to_row: Path; to_column: Path;
 };
 export type MovePulse = {piece_types: string[]; boards: string[]; duration_ms: number};
+export type LocalProjectionFeedback = {
+  when_move: Record<string, string | boolean | number>;
+  before?: Record<string, Path>;
+  after: Record<string, Path>;
+};
 export type MatchDisplay = {
   compact_landscape?: boolean;
   fixed_frame?: boolean;
@@ -37,6 +42,7 @@ export type MatchDisplay = {
   turn_pause_ms?: number;
   move_pulse?: MovePulse;
   turn_feedback?: {string_key: string; when?: Record<string, string | boolean | number>; parameters?: string[]}[];
+  local_projection_feedback?: LocalProjectionFeedback | null;
   feedback_strings?: Record<string, Record<string, string>>;
 };
 

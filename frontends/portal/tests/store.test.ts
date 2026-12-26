@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { PortalStore } from '../src/core';
-import { rulesSource } from '../src/game/runtimeSource';
+import { localFeedbackSource, presentationSource, rulesSource } from '../src/game/runtimeSource';
 import { AccountRepository } from '../src/core/repository';
 import { redactedArchive } from '../src/core/redaction';
 import { setLocale, localizeGame, gameTexts, getDirection, t } from '../src/platform/i18n';
@@ -1180,6 +1180,177 @@ test('the outgoing seat can read its own turn feedback before showing the pass s
     assert.equal(afterReplacement.awaitingHandoff, true);
     assert.equal(store.actions.localTurnFeedback(), null);
   } finally { restore(); }
+});
+
+test('opted-in private feedback receives selected outgoing-player values and expires on branch changes', {timeout:5000}, async () => {
+  browserStorage(true);
+  const bundled = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
+  const ui = `const gameUI = {
+    reduce() { return {scene:{}}; },
+    localTurnFeedback({before, after}) {
+      if (before.card === null && after.card) return {kind:'projection', item:after.card + '-receipt'};
+      return null;
+    }
+  };`;
+  const fixture = {...bundled, id:'private-projection-feedback', all_state_public:false,
+    declarative_ui:{...bundled.declarative_ui,ui_code:ui},
+    match_display:{
+      local_projection_feedback:{
+        when_move:{cell:0},
+        before:{card:['grids','$next','$move:cell']}, after:{card:['grids','$next','$move:cell']},
+      },
+      turn_feedback:[{string_key:'learned',when:{kind:'projection'},parameters:['item']}],
+      feedback_strings:{en:{learned:'You learned {item}.'}},
+    },
+  };
+  const online = {id:'online-projection',game_id:fixture.id,game_version:fixture.version,
+    match_kind:'multiplayer',status:'ongoing',players:[
+      {id:'visitor',user_id:'visitor',kind:'human',player_index:0},
+      {id:'guest',user_id:'guest',kind:'human',player_index:1},
+    ],state:{board:Array(9).fill(-1)},turn_of_player_indices:[0],move_count:0,
+    created_at:'2026-01-01T00:00:00Z'};
+  const uploads: string[] = [], onlinePosts: unknown[] = [];
+  const restore = mockedFetch((url, init) => {
+    if (url.pathname.startsWith('/games/private-projection-feedback')) return fixture;
+    if (url.pathname === '/matches/single-player-sync') uploads.push(String(init.body));
+    if (url.pathname === '/matches/online-projection') return online;
+    if (url.pathname === '/matches/online-projection/moves' && init.method === 'POST') {
+      onlinePosts.push(JSON.parse(String(init.body)));
+      return {...online,move_count:1,turn_of_player_indices:[1]};
+    }
+  });
+  const execute = testRuntime();
+  const calls: unknown[] = [];
+  let pause: Promise<void> | undefined, pauseBefore: Promise<void> | undefined, entered: (() => void) | undefined;
+  let projectionError = false, outgoingViews = 0;
+  let release = () => {};
+  const store = new PortalStore(async (...args) => {
+    const result = await execute(...args);
+    if (args[1] === 'applyMove' && (args[2][2] as {cell:number}).cell === 1) {
+      return {...result,local_turn_feedback:{kind:'projection',item:'legacy'}};
+    }
+    if (args[1] !== 'viewFor') return result;
+    const players = (args[3] as {players: {id: string}[]}).players;
+    const seat = players.findIndex(player => player.id === args[2][1]);
+    const board = result.board as number[];
+    if (seat === 0) {
+      outgoingViews++;
+      if (board.every(piece => piece === -1)) await pauseBefore;
+    }
+    const grids = [0,1].map(grid => board.map(piece =>
+      piece >= 0 && seat === piece && grid !== seat ? 'outgoing-only' : null));
+    return {...result,grids,ignored:'not-selected-for-feedback'};
+  }, undefined, undefined, async (code, input) => {
+    calls.push(input);
+    entered?.();
+    if (projectionError) throw new Error('Optional projection fixture fault');
+    await pause;
+    return JSON.parse(vm.runInNewContext(localFeedbackSource(code, input), {}, {timeout:100}));
+  });
+  try {
+    await store.bootstrap('https://local.test');
+    const match = await store.actions.startPractice(fixture.id, {humans:2,computers:0});
+    assert.equal(store.actions.localTurnFeedback(), null);
+    assert.deepEqual(calls, []);
+    await store.actions.revealLocal();
+    await assert.rejects(store.actions.submitMove({cell:0, projection_feedback:true}), /Illegal move/);
+    assert.deepEqual(calls, []);
+    await store.actions.submitMove({cell:0});
+    assert.deepEqual(JSON.parse(JSON.stringify(calls)), [{actor:0,next:1,before:{card:null},after:{card:'outgoing-only'}}]);
+    assert.equal(store.actions.localTurnFeedback(), 'You learned outgoing-only-receipt.');
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
+    assert.doesNotMatch(JSON.stringify(store.actions.presentationMessage()), /outgoing-only/);
+    await store.actions.refresh();
+    assert.ok(uploads.some(body => JSON.parse(body).match.move_count === 1));
+    assert.ok(uploads.every(body => !body.includes('outgoing-only')));
+    const local = (await new AccountRepository('https://local.test').read('visitor')).local[match.id];
+    assert.doesNotMatch(JSON.stringify(local), /outgoing-only/);
+    assert.equal(store.actions.localTurnFeedback(), 'You learned outgoing-only-receipt.');
+    await store.actions.revealLocal();
+    assert.equal(store.actions.localTurnFeedback(), 'You learned outgoing-only-receipt.');
+    store.actions.dismissLocalTurnFeedback();
+    await store.actions.revealLocal();
+    assert.equal(store.actions.localTurnFeedback(), null);
+    await store.actions.replay(1);
+    assert.equal(store.actions.localTurnFeedback(), null);
+    assert.doesNotMatch(JSON.stringify(store.actions.presentationMessage()), /outgoing-only/);
+    await store.actions.replay(null);
+    await store.actions.submitMove({cell:1});
+    assert.equal(calls.length, 1);
+    assert.equal(store.actions.localTurnFeedback(), 'You learned legacy.');
+
+    const fresh = await store.actions.startPractice(fixture.id, {humans:2,computers:0});
+    await store.actions.revealLocal();
+    pause = new Promise<void>(resolve => { release = resolve; });
+    const waiting = new Promise<void>(resolve => { entered = resolve; });
+    const submitting = store.actions.submitMove({cell:0});
+    await Promise.race([waiting, submitting.then(() => { throw new Error('Feedback was not invoked'); })]);
+    store.actions.clearMatch();
+    release();
+    await submitting;
+    assert.equal(store.actions.localTurnFeedback(), null);
+    assert.equal((await new AccountRepository('https://local.test').read('visitor')).local[fresh.id].move_count, 0);
+
+    await store.actions.selectMatch(online.id);
+    await store.actions.submitMove({cell:0});
+    assert.deepEqual(onlinePosts, [{move:{cell:0},expected_move_count:0}]);
+    assert.equal(calls.length, 2);
+    assert.equal(store.actions.localTurnFeedback(), null);
+
+    const newPrivateTurn = async () => {
+      await store.actions.startPractice(fixture.id, {humans:2,computers:0});
+      await store.actions.revealLocal();
+    };
+    const acceptedWithoutFeedback = async () => {
+      // Await the ordinary commit while the optional worker is still unresolved.
+      await store.actions.submitMove({cell:0});
+      const match = store.getSnapshot().selectedMatch!;
+      assert.equal(match.move_count, 1);
+      assert.equal(match.awaitingHandoff, true);
+      assert.equal(store.actions.localTurnFeedback(), null);
+    };
+
+    entered = undefined;
+    pause = undefined;
+    await newPrivateTurn();
+    const outgoingBeforeDeadline = outgoingViews;
+    pauseBefore = new Promise<void>(resolve => { release = resolve; });
+    await acceptedWithoutFeedback();
+    assert.equal(outgoingViews, outgoingBeforeDeadline + 1);
+    assert.equal(calls.length, 2);
+    release();
+    pauseBefore = undefined;
+    await new Promise<void>(resolve => setImmediate(resolve));
+    assert.equal(outgoingViews, outgoingBeforeDeadline + 1);
+    assert.equal(calls.length, 2);
+
+    await newPrivateTurn();
+    pause = new Promise<void>(resolve => { release = resolve; });
+    await acceptedWithoutFeedback();
+    assert.equal(calls.length, 3);
+    release();
+    pause = undefined;
+    await new Promise<void>(resolve => setImmediate(resolve));
+    assert.equal(store.actions.localTurnFeedback(), null);
+
+    await newPrivateTurn();
+    projectionError = true;
+    await acceptedWithoutFeedback();
+    assert.equal(calls.length, 4);
+  } finally {
+    release();
+    restore();
+  }
+});
+
+test('projection feedback uses a bounded scalar result and never runs in ordinary presentation', () => {
+  const input = {actor:0,next:1,before:{item:null},after:{item:'private'}};
+  const run = (source: string) => JSON.parse(vm.runInNewContext(source, {}, {timeout:100}));
+  const ui = `const gameUI={reduce(){return {scene:{}}},localTurnFeedback(){return {nested:{value:'private'}}}};`;
+  assert.deepEqual(run(presentationSource(ui,{type:'state_changed',view:{}},null)), {scene:{}});
+  assert.equal(run(localFeedbackSource(ui,input)), null);
+  assert.equal(run(localFeedbackSource(ui.replace("{nested:{value:'private'}}","{item:'s'.repeat(81)}"),input)), null);
+  assert.throws(() => run(localFeedbackSource(ui.replace("return {nested:{value:'private'}}","throw new Error('fixture failure')"),input)), /fixture failure/);
 });
 
 for (const [gameId, visibility] of [

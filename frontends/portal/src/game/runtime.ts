@@ -1,5 +1,6 @@
 import { evaluate } from './executor';
-import { decodeResult, presentationSource, rulesSource } from './runtimeSource';
+import { decodeResult, localFeedbackSource, presentationSource, rulesSource } from './runtimeSource';
+import type { LocalFeedbackInput } from './localProjectionFeedback';
 import { preparePresentationResponse } from './preparePresentationResponse';
 import { InvalidLocalMoveError } from './invalidLocalMove';
 import type { GameFailureStage } from '../core/reporting';
@@ -7,6 +8,11 @@ import type { GameSpec, Json, PresentationResult } from './types';
 
 export async function runPresentation(code: string, message: unknown, localState: Json = null): Promise<PresentationResult> {
   return decodeResult(await evaluate(presentationSource(code, message, localState)));
+}
+
+export async function runLocalProjectionFeedback(code: string, input: LocalFeedbackInput): Promise<unknown> {
+  const text = await evaluate(localFeedbackSource(code, input), 150);
+  return text.length <= 4096 ? JSON.parse(text) : null;
 }
 
 export async function runPreparedPresentation(spec: GameSpec, message: unknown, localState: Json, isCurrent: () => boolean,

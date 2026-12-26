@@ -57,6 +57,19 @@ class FeedbackMessage(DisplayOptions):
     parameters: Keys = Field(default_factory=list)
 
 
+class LocalProjectionFeedback(DisplayOptions):
+    """Opt in to gameUI.localTurnFeedback for a covered local human handoff.
+
+    Paths select scalar fields from the outgoing player's before/after views.
+    $actor and $next select the bound seat index. $move:<key> selects a
+    nonnegative integer from the accepted move for use as an array index.
+    """
+
+    when_move: dict[Key, Key | bool | int] = Field(min_length=1, max_length=8)
+    before: dict[Key, Path] = Field(default_factory=dict, max_length=8)
+    after: dict[Key, Path] = Field(min_length=1, max_length=8)
+
+
 class MatchDisplay(DisplayOptions):
     """Presentation options with no effect on rules, legal moves or saved state."""
 
@@ -93,6 +106,7 @@ class MatchDisplay(DisplayOptions):
     turn_pause_ms: int | None = Field(default=None, ge=0, le=3000)
     move_pulse: MovePulse | None = None
     turn_feedback: list[FeedbackMessage] = Field(default_factory=list, max_length=20)
+    local_projection_feedback: LocalProjectionFeedback | None = None
     feedback_strings: dict[Key, dict[Key, Annotated[str, StringConstraints(max_length=240)]]] = Field(
         default_factory=dict, max_length=16)
 
