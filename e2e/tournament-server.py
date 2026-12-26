@@ -51,10 +51,11 @@ def serve():
         now: dt.datetime
 
     class TestInbox:
-        codes = {}
+        def __init__(self):
+            self.codes: dict[str, str] = {}
 
-        def send_login_code(self, recipient, code):
-            self.codes[recipient] = code
+        def send_login_code(self, destination: str, code: str) -> None:
+            self.codes[destination] = code
 
     now: dt.datetime = dt.datetime(2026, 12, 15, 15, 30, tzinfo=dt.UTC)
     store = QueryStore.initialize(firestore.Client(project="demo-game-platform"),

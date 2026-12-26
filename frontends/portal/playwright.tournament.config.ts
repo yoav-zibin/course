@@ -11,7 +11,7 @@ export default defineConfig({
   timeout:process.env.TOURNAMENT_REVIEW?480000:180000,
   workers:1,
   retries:0,
-  reporter:[['list'],['html',{open:'never',outputFolder:'tournament-report'}]],
+  reporter:[['list'],['html',{open:'never',outputFolder:path.resolve(__dirname,'../../tournament-report')}]],
   use:{
     ...devices['Desktop Chrome'],baseURL:server,serviceWorkers:'block',trace:'retain-on-failure',
     actionTimeout:12000,navigationTimeout:15000,
