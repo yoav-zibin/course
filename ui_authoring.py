@@ -23,6 +23,19 @@ OPENING_POLICY_MOVES = 200
 OPENING_POLICY_SEARCH_SECONDS = 1.5
 OPENING_POLICY_WORKER_TIMEOUT = 3
 OPENING_POLICY_CLAIM_SECONDS = 5
+RESTART_SEED_CANDIDATES = 6
+RESTART_SEED_PLIES = 200
+RESTART_SEED_SECONDS = 1.5
+RESTART_SEED_CLAIM_SECONDS = 5
+
+
+def authoring_seed(index, attempt):
+    return 903 + index + 1009 * attempt
+
+
+def next_seed_ordinal(progress):
+    # Legacy progress used the public attempt number as the seed ordinal.
+    return progress.get("seed_ordinal", progress["attempt"]) + 1
 
 
 class ReplayBatch:
@@ -129,9 +142,10 @@ class Play:
             self.replay.record({"kind": kind, "scenario": self.progress["index"],
                                 "attempt": self.progress["attempt"], **fields})
 
-    def start(self):
+    def start(self, *, seed_ordinal=None, seed_selection=None):
         self.progress.pop("retry_policy", None)
         self.progress.pop("initial_win_policy", None)
+        self.progress.pop("restart_seed_selection", None)
         item = self.current
         human = item.get("human_player_index")
         players = [
@@ -139,7 +153,17 @@ class Play:
              "display_name": f"Seat {i + 1}", "max_loss": 0, "picture_url": ""}
             for i in range(item["num_players"])
         ]
-        seed = 903 + self.progress["index"] + 1009 * self.progress["attempt"]
+        attempt = self.progress["attempt"]
+        if seed_ordinal is None:
+            seed_ordinal = attempt
+        evidence = {}
+        if seed_ordinal != attempt:
+            evidence["seed_ordinal"] = seed_ordinal
+        else:
+            self.progress.pop("seed_ordinal", None)
+        if seed_selection:
+            evidence["restart_seed_selection"] = seed_selection
+        seed = authoring_seed(self.progress["index"], seed_ordinal)
         ctx = {"players": players, "move_count": 0, "pot": 0}
         result = self.logic.call("newMatch", ctx=ctx, seed=seed)
         if result["turn"] is None:
@@ -147,8 +171,9 @@ class Play:
         self.check_turn(result, -1)
         self.progress.update(ctx=ctx, seed=seed, result=result, locals=[None] * len(players),
                              failure=None, action_count=0)
+        self.progress.update(evidence)
         self.record("start", seed=seed, players=players, pot=ctx["pot"],
-                    configuration=item, goal=scenario_goal(item))
+                    configuration=item, goal=scenario_goal(item), **evidence)
         self.prepare_turn()
 
     def seat(self):
@@ -163,7 +188,7 @@ class Play:
         if failure:
             raise ValueError(failure["error"])
 
-    def apply_move(self, seat, move):
+    def move_result(self, seat, move):
         p = self.progress
         ctx = p["ctx"]
         seed = (p["seed"] + ctx["move_count"]) % 2**32
@@ -172,6 +197,13 @@ class Play:
             ctx=ctx, seed=seed,
         )
         self.check_turn(result, ctx["move_count"])
+        return result
+
+    def apply_move(self, seat, move):
+        p = self.progress
+        ctx = p["ctx"]
+        result = self.move_result(seat, move)
+        seed = (p["seed"] + ctx["move_count"]) % 2**32
         self.record("move", seat=seat, ply=ctx["move_count"], seed=seed, move=move,
                     source="computer" if ctx["players"][seat]["kind"] == "computer" else "ui")
         p["result"] = result
@@ -244,6 +276,8 @@ class Play:
             p["completed"].append({"scenario": p["index"], "moves": p["ctx"]["move_count"],
                                    "outcome": outcome or None})
             p.update(index=p["index"] + 1, attempt=0)
+            p.pop("seed_ordinal", None)
+            p.pop("restart_seed_selection", None)
             if p["index"] < len(self.plan):
                 self.start()
             return True
@@ -259,6 +293,8 @@ class Play:
             return {"status": "complete", "completed": p["completed"], "revision": p["revision"]}
         failure = p.get("failure")
         return {
+            **({"restart_seed_selection": p["restart_seed_selection"]}
+               if "restart_seed_selection" in p else {}),
             "status": "restart_required" if failure else "playing",
             "revision": p["revision"], "scenario": p["index"], "scenario_count": len(self.plan),
             "completed": p["completed"], "configuration": self.current,
@@ -502,27 +538,126 @@ def _long_retry_policy(store, ref, body, revision):
     if (prior["revision"] != revision or not prior.get("failure") or prior["ctx"]["move_count"] < 80
             or scenarios(body)[prior["index"]].get("winner") is None):
         return None
-    return _policy_worker(body, prior["index"], prior["attempt"] + 1)
+    return _policy_worker(body, prior["index"], next_seed_ordinal(prior))
 
 
-def _policy_worker(body, index, attempt, *, opening=None):
+def _closed_boolean_move_field(schema):
+    """Recognize a complete two-payload move domain."""
+    if not isinstance(schema, dict) or not isinstance(schema.get("properties"), dict):
+        return None
+    properties = schema["properties"]
+    if len(properties) != 1:
+        return None
+    field = next(iter(properties))
+    if schema == {"type": "object", "properties": {field: {"type": "boolean"}},
+                  "required": [field], "additionalProperties": False}:
+        return field
+    return None
+
+
+def _sole_action_restart_offset(body, index, attempt):
+    field = _closed_boolean_move_field(body.unit_tests["move_schema"])
+    if field is None:
+        return None
+    deadline = time.monotonic() + RESTART_SEED_SECONDS
+    plies = 0
+    for offset in range(RESTART_SEED_CANDIDATES):
+        progress = {"index": index, "attempt": attempt, "completed": []}
+        runner = Play(body, progress)
+        if runner.current["mode"] != "pass_and_play" or runner.current.get("winner") is None:
+            return None
+        runner.start(seed_ordinal=attempt + offset)
+        while progress["index"] == index and not progress["failure"]:
+            if plies >= RESTART_SEED_PLIES or time.monotonic() >= deadline:
+                return None
+            plies += 1
+            seat = runner.seat()
+            legal = []
+            for value in (False, True):
+                move = {field: value}
+                try:
+                    runner.move_result(seat, move)
+                except InvalidMoveError:
+                    continue
+                legal.append(move)
+            if len(legal) != 1:
+                # A strategic branch at any explored position declines the search.
+                return None
+            frame = {"scene": progress["scene"], "local_state": progress["locals"][seat]}
+            path = scene_event(runner.ui, progress["message"], frame, legal[0],
+                               budget=12, depth=1, return_path=True)
+            if len(path) != 1 or path[0]["type"] != "tap":
+                return None
+            runner.events(path)
+        if progress["index"] != index:
+            return offset
+        if progress["result"]["turn"] is not None:
+            return None
+    return None
+
+
+def _claim_restart_seed(store, ref, submission, body, revision, target_revision):
+    """Give one request per failed revision permission to start a scout."""
+    if (revision is None or not body.game_id or not target_revision
+            or target_revision != submission.get("target_revision")
+            or _closed_boolean_move_field(body.unit_tests["move_schema"]) is None):
+        return None
+    claim_ref = ref.collection("restart_seed").document(str(revision))
+    with store.atomic():
+        row = store.raw_get(ref)
+        if not row or row.get("complete") or row.get("game_id"):
+            return None
+        prior = json.loads(traces._read_chunks(store, ref, row["chunks"]))
+        if (prior["revision"] != revision or prior.get("target_revision") != target_revision
+                or not prior.get("failure") or prior["result"]["turn"] is not None
+                or not _opening_policy_target_matches(store, body.game_id, target_revision)):
+            return None
+        index = prior["index"]
+        config = scenarios(body)[index]
+        goal = scenario_goal(config)
+        if config["mode"] != "pass_and_play" or goal["type"] != "win":
+            return None
+        outcome = prior["result"].get("outcome") or {}
+        target = prior["ctx"]["players"][goal["player_index"]]["id"]
+        if outcome.get("kind") == "win" and target in outcome["winner_ids"]:
+            return None
+        claim = store.raw_get(claim_ref)
+        if claim is not None:
+            # A duplicate can still perform a regular restart. It cannot launch
+            # a second scout, even if the original request has already exited.
+            return claim_ref, claim, False
+        claim = {"inputs_hash": submission["inputs_hash"], "target_revision": target_revision,
+                 "failed_revision": revision, "scenario": index, "failed_attempt": prior["attempt"],
+                 "next_seed_ordinal": next_seed_ordinal(prior), "status": "pending",
+                 "expires_at": time.time() + RESTART_SEED_CLAIM_SECONDS}
+        store.raw_put(claim_ref, claim)
+        return claim_ref, claim, True
+
+
+def _policy_worker(body, index, attempt, *, opening=None, restart_seed=False):
     from game_platform.game_builder_worker import environment
 
     data = {"body": {key: getattr(body, key) for key in (
         "server_code", "unit_tests", "allowed_player_counts", "all_state_public", "declarative_ui")},
             "index": index, "attempt": attempt}
-    if opening is not None:
+    bounded = opening is not None or restart_seed
+    if bounded:
         data["body"]["supported_match_kinds"] = body.supported_match_kinds
+    if opening is not None:
         data["opening"] = opening
-    flag = "--initial-win-policy" if opening is not None else "--retry-policy"
+    flag, key, limit = "--retry-policy", "retry_policy", 6
+    if restart_seed:
+        flag, key, limit = "--sole-action-restart-seed", "offset", RESTART_SEED_CANDIDATES
+    elif opening is not None:
+        flag = "--initial-win-policy"
     try:
         result = subprocess.run([sys.executable, "-m", "game_platform.ui_authoring", flag],
                                 input=json.dumps(data).encode(), env=environment(),
-                                timeout=OPENING_POLICY_WORKER_TIMEOUT if opening is not None else 25,
+                                timeout=OPENING_POLICY_WORKER_TIMEOUT if bounded else 25,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True)
         answer = json.loads(result.stdout)
-        policy = answer.get("retry_policy") if isinstance(answer, dict) else None
-        if type(policy) is int and 0 <= policy < 6:
+        policy = answer.get(key) if isinstance(answer, dict) else None
+        if type(policy) is int and 0 <= policy < limit:
             return policy
     except (OSError, ValueError, subprocess.SubprocessError):
         pass
@@ -605,8 +740,17 @@ def play(store, submission, body, payload, *, target_revision=None):
     ref = progress_ref(store, submission["id"])
     events = [event.model_dump(exclude_none=True) for event in payload.events]
     policy = None
+    restart_claim = None
+    offset = None
     if submission.get("defer_publication") and payload.restart and not events:
-        policy = _long_retry_policy(store, ref, body, payload.revision)
+        restart_claim = _claim_restart_seed(store, ref, submission, body, payload.revision, target_revision)
+        if restart_claim is None:
+            policy = _long_retry_policy(store, ref, body, payload.revision)
+        elif restart_claim[2]:
+            _, claim, _ = restart_claim
+            offset = _policy_worker(body, claim["scenario"], claim["next_seed_ordinal"], restart_seed=True)
+            if not offset:
+                policy = _long_retry_policy(store, ref, body, payload.revision)
     with store.atomic():
         row = store.raw_get(ref)
         replay_info = row.get("replay") if row else None
@@ -637,8 +781,25 @@ def play(store, submission, body, payload, *, target_revision=None):
             if payload.restart:
                 if events:
                     raise ValueError("Send restart without events")
+                seed_ordinal = next_seed_ordinal(progress)
+                seed_selection = None
+                if restart_claim is not None:
+                    claim_ref, claim, acquired = restart_claim
+                    binding = (submission["inputs_hash"], progress.get("target_revision"), progress["revision"],
+                               progress["index"], progress["attempt"], seed_ordinal)
+                    if (claim["status"] == "pending" and store.raw_get(claim_ref) == claim
+                            and binding == (claim["inputs_hash"], claim["target_revision"], claim["failed_revision"],
+                                            claim["scenario"], claim["failed_attempt"], claim["next_seed_ordinal"])):
+                        if (acquired and offset and time.time() < claim["expires_at"]
+                                and _opening_policy_target_matches(store, body.game_id, target_revision)):
+                            seed_ordinal += offset
+                            seed_selection = {"reason": "sole_legal_action_assigned_win", "offset": offset,
+                                              "failed_revision": progress["revision"], "scenario": progress["index"],
+                                              "failed_attempt": progress["attempt"], "seed_ordinal": seed_ordinal}
+                        store.raw_put(claim_ref, {**claim, "status": "selected" if seed_selection else "stock",
+                                                  "seed_ordinal": seed_ordinal})
                 progress["attempt"] += 1
-                runner.start()
+                runner.start(seed_ordinal=seed_ordinal, seed_selection=seed_selection)
                 if policy is not None:
                     progress["retry_policy"] = policy
             else:
@@ -658,14 +819,22 @@ def play(store, submission, body, payload, *, target_revision=None):
     return progress, response
 
 
-if __name__ == "__main__" and sys.argv[1:] in (["--retry-policy"], ["--initial-win-policy"]):
+def _run_policy_worker(flag):
     from types import SimpleNamespace
     from game_platform.game_builder_worker import restrict
 
-    opening = sys.argv[1] == "--initial-win-policy"
-    restrict(cpu_seconds=2 if opening else 15)
+    opening = flag == "--initial-win-policy"
+    restart_seed = flag == "--sole-action-restart-seed"
+    restrict(cpu_seconds=2 if opening or restart_seed else 15)
     request = json.load(sys.stdin)
     candidate = SimpleNamespace(**request["body"])
+    if restart_seed:
+        try:
+            offset = _sole_action_restart_offset(candidate, request["index"], request["attempt"])
+        except (ValueError, GameLogicError, InvalidMoveError):
+            offset = None
+        print(json.dumps({"offset": offset}))
+        return
     search = Play(candidate, {"index": request["index"], "attempt": request["attempt"]})
     if opening and (search.current != request["opening"]["configuration"]
                     or request["attempt"] != 0 or search.current["mode"] != "pass_and_play"
@@ -677,3 +846,9 @@ if __name__ == "__main__" and sys.argv[1:] in (["--retry-policy"], ["--initial-w
     if opening and search.progress["seed"] != request["opening"]["seed"]:
         raise ValueError("Invalid opening policy seed")
     print(json.dumps(winning_continuation(search, policy_only=True, opening=opening)))
+
+
+if __name__ == "__main__" and sys.argv[1:] in (
+    ["--retry-policy"], ["--initial-win-policy"], ["--sole-action-restart-seed"],
+):
+    _run_policy_worker(sys.argv[1])
