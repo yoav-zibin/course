@@ -591,10 +591,12 @@ test('browser Back from a local match restores its game detail screen and play c
   };
   const created=await game(request,uniqueName('History game'));
   const start=page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true});
+  const first=page.getByRole('button',{name:'Cell 1',exact:true});
   await page.goto(`/game/${created.id}`).then(()=>expect(start).toBeEnabled());
   await start.click();
-  await confirmPassAndPlay(page).then(()=>expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible());
+  await confirmPassAndPlay(page).then(()=>expect(first).toBeInViewport({ratio:1}));
   await expect(page).toHaveURL(/\/match\/[a-z]+$/);const matchUrl=page.url();
+  await page.screenshot({path:info.outputPath('opening-history-board.png')});
   await page.goBack().then(()=>page.getByRole('heading',{name:created.name,exact:true}).waitFor());
   await expect(page).toHaveURL(new RegExp(`/game/${created.id}$`));await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
   await expect(page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true})).toBeVisible();
@@ -602,9 +604,11 @@ test('browser Back from a local match restores its game detail screen and play c
   await pass.scrollIntoViewIfNeeded();
   await expect(pass).toBeInViewport({ratio:1});
   await expect(pass).toBeEnabled();
+  await page.screenshot({path:info.outputPath('history-restored-pass-and-play.png')});
+  await showFully(page.getByTestId('game-leaderboard'));
+  await page.screenshot({path:info.outputPath('history-restored-game-leaderboard.png')});
   await page.goto('/portal').then(showRecent);
   await expect(page.getByTestId('game-stage')).toHaveCount(0);
-  const first=page.getByRole('button',{name:'Cell 1',exact:true});
   await page.goto(matchUrl).then(()=>first.waitFor());
   await expect(first).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('reloaded-history-board.png')});
