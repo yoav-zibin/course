@@ -128,3 +128,68 @@ jobs:
           path: ${{ runner.temp }}/paired-review-fence/real-launch-fence.log
           retention-days: 7
           if-no-files-found: warn
+
+  combined-lease-fence:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out synthetic lease and launch-fence fixtures
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: scripts/ci-fixtures/paired-review
+          sparse-checkout-cone-mode: false
+
+      - name: Run combined inert lease and launch-fence proof
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-review-combined"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT \
+            timeout --signal=TERM --kill-after=5s 130s \
+            python3 -IB scripts/ci-fixtures/paired-review/combined/fixture.py 2>&1 |
+            tee "$RUNNER_TEMP/paired-review-combined/combined.log"
+          python3 -IB - "$RUNNER_TEMP/paired-review-combined/combined.log" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          positive, delayed = json.loads(Path(sys.argv[1]).read_text())["observations"]
+          assert positive["case"] == "positive" and positive["result"]["decision"] == "released"
+          assert delayed["case"] == "delayed" and delayed["result"]["decision"] == "held"
+          assert positive["result"]["guardian_killed"] is True
+          assert delayed["result"]["guardian_killed"] is True
+          assert delayed["result"]["accepted_late_receipt"] is False
+          assert delayed["result"]["duplicate_output_refused"] is True
+          positive_samples = positive["lock_samples"]
+          assert [row["transition"] for row in positive_samples[1:]] == [
+              "guardian-dead-both-scopes-live", "host-descendant-live",
+              "operator-live-after-host-drain", "both-scopes-fenced-before-cleanup",
+              "exact-cleanup-released-both",
+          ]
+          delayed_samples = delayed["lock_samples"]
+          assert [row["transition"] for row in delayed_samples[1:]] == [
+              "guardian-dead-job-pending-no-worker", "late-worker-actually-running",
+              "late-and-operator-drained-still-held", "held-after-exact-worker-fixture-teardown",
+          ]
+          for row in positive_samples[:-1] + delayed_samples:
+              assert row["anchor_active"] and row["store_count"] == 2
+              assert {item["result"] for item in row["challenger"].values()} == {"blocked"}
+          released = positive_samples[-1]
+          assert released["store_count"] == 0
+          assert {item["result"] for item in released["challenger"].values()} == {"acquired"}
+          assert positive["anchor_invocation"] != delayed["anchor_invocation"]
+          print("Expected combined real admission transitions verified")
+          PY
+
+      - name: Retain combined fixture log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-review-combined-lease-fence-logs
+          path: ${{ runner.temp }}/paired-review-combined/combined.log
+          retention-days: 7
+          if-no-files-found: warn
