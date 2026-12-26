@@ -153,10 +153,11 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const initialBalance=await balance(ava);
     await enter(ava,true);
     expect(await balance(ava)).toBe(initialBalance-300);
-    const card=pageFor(ava).getByTestId('tournament-page');
-    await card.getByRole('button',{name:'Leave tournament',exact:true}).click();
-    await expect(card.getByText('Registration open · 0 entered',{exact:true})).toBeVisible();
-    await expect(card.getByText('You’re entered.',{exact:true})).toHaveCount(0);
+    await selectDrawerItem(pageFor(ava),'matches');
+    const entries=pageFor(ava).getByTestId('active-tournaments');
+    await expect(entries.getByText(/Regular tournament/)).toBeVisible();
+    await entries.getByRole('button',{name:'Leave tournament and refund 300 tokens',exact:true}).click();
+    await expect(entries).toHaveCount(0);
     expect(await balance(ava)).toBe(initialBalance);
     for(const name of [ava,ben,cam,dee])await enter(name);
     const scheduled=await bracket();
@@ -164,13 +165,21 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     edition=scheduled.id;
     expect(scheduled.can_enter).toBe(true);
     await expect((await showBracket(ava)).getByText('You’re entered.',{exact:true})).toBeVisible();
-    await expect(card.getByRole('button',{name:'Leave tournament',exact:true})).toHaveCount(0);
+    await expect(pageFor(ava).getByRole('button',{name:'Leave tournament',exact:true})).toBeVisible();
     expect(new Date(scheduled.start).toISOString()).toBe('2026-12-15T17:00:00.000Z');
     await advance('2026-12-15T15:45:00Z');
     await enter(eli);
     expect((await bracket()).entrant_count).toBe(5);
 
     await atEleven(15,[ava,ben,cam,dee,eli],'-reminder',/tournament starts within an hour/i);
+    await pageFor(ava).goto('/portal');
+    const reminder=pageFor(ava).getByTestId('tournament-reminder');
+    await expect(reminder).toHaveCount(0);
+    await advance('2026-12-15T16:58:00Z');
+    await expect(reminder.getByText('Your tournament starts soon',{exact:true})).toBeVisible();
+    await reminder.getByRole('button',{name:'Go to tournament',exact:true}).click();
+    await expect(pageFor(ava).getByTestId('tournament-page')).toBeVisible();
+    await expect(reminder).toBeVisible();
     await advance('2026-12-15T17:00:00Z');
     const opening=(await bracket()).rounds[0].pairs;
     const byes=opening.filter(pair=>pair.bye);
@@ -230,6 +239,11 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await expect(standings.getByText(/Tournament complete/)).toBeVisible();
 
     await spectator.clock.setFixedTime(new Date(now));
+    await selectDrawerItem(pageFor(winner),'matches');
+    const past=pageFor(winner).getByTestId('past-tournaments');
+    await expect(past.getByText('Tournament complete · 5 entered',{exact:true})).toBeVisible();
+    await expect(past.getByRole('button',{name:'Watch match',exact:true}).first()).toBeVisible();
+    await expect(pageFor(winner).getByTestId('tournament-reminder')).toHaveCount(0);
     await spectator.goto(`/tournament/${code}?tier=regular`);
     await expect(spectator.getByText(/Registration open/)).toBeVisible();
     const history=spectator.getByTestId('tournament-history');

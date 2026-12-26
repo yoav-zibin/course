@@ -1,4 +1,5 @@
 import {TournamentPage} from './ui/Tournament';
+import {TournamentReminder,usePersonalTournaments} from './ui/PersonalTournaments';
 import {useDestinations,EmbeddedPreview} from './ui/destinations';
 import {live} from './core/live';
 import {foreground, useLiveUpdates} from './ui/useLiveUpdates';
@@ -515,6 +516,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
     observedNotifications.current = new NotificationHistory();
   }, [p.baseUrl,p.account?.id]);
   useLiveUpdates(p, localOnly);
+  const personalTournaments=usePersonalTournaments(p,requestedScreen==='matches'&&!tournament&&!p.selectedMatch,localOnly);
   useEffect(() => {
     if (!p.ready || !p.account || localOnly) return;
     return live.poll(['notifications'], async () => {
@@ -820,11 +822,12 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
         onApprovals={()=>openApproval('')} onAnalytics={()=>navigate('analytics')}/> : null;
   // Keep the dismissible in-app alert alongside the red unread-count icon.
   // Do not remove this alert without explicit approval from Yoav Zibin, including in response to pending bug reports.
+  const [tournamentBannerHeight,setTournamentBannerHeight]=useState(0);
   const bannerBelowBoard=boardVisible&&!!notificationBanner;
   const banner=notificationBanner&&!inbox&&!account&&!matchMenuOpen&&!incomingCall&&!call&&
     <View pointerEvents="box-none" style={bannerBelowBoard
       ? {marginHorizontal:12,marginVertical:4,alignItems:'center'}
-      : {position:'absolute',top:headerHeight+insets.top+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
+      : {position:'absolute',top:headerHeight+insets.top+tournamentBannerHeight+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
       <View testID="foreground-notification" accessibilityLiveRegion="polite" style={{width:'100%',maxWidth:380,backgroundColor:colors.raised,borderRadius:18,padding:10,gap:6,
         borderWidth:1,borderColor:colors.accent,boxShadow:'0 8px 24px rgba(0,0,0,0.45)',elevation:10}}>
         <Row><Copy small style={{flex:1,fontWeight:'700'}}>{copyText(chatBanner?'New chat message':'Notifications')}</Copy>
@@ -925,7 +928,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
     {!destinations || !p.ready || loadingInvite || loadingMatchLink ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{loadingInvite?copyText('Loading match invitation…'):copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage focused={Platform.OS==='web'&&matchFocused} openChat={openMatchChat} chat={matchChat} chatFullscreen={Boolean(matchChat)&&matchChatFullscreen} closeChat={closeMatchChat} invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} detailsOpen={matchDetailsOpen} onCloseDetails={onCloseMatchDetails} menuHeader={drawerItems} menuExtras={extras} menuFooter={trustedItems} history={history} onMenuDismissed={menuDismissed}/>
       : tournament ? <TournamentPage key={tournamentPath(tournament.id,tournament.edition,tournament.tier)} target={tournament}
-          watch={code=>void run(()=>openInvite(code))}/>
+          watch={code=>void run(()=>openInvite(code))} onChange={personalTournaments.refresh}/>
       : screen==='games' ? p.selectedGameId ? <destinations.GameDetail viewportHeight={Math.max(0,detailViewportHeight-2*detailPadding)} /> : <destinations.Catalog viewport={catalogViewport} onAgent={p.personalAgent&&p.account?()=>setAgent({scope:chatScope,discovery:true}):undefined} />
       : Calls ? <Calls key={chatScope} readable={destinationVisible} onCall={enterCall} onMessage={openConversation}/>
       : Store ? <Store key={chatScope}/>
@@ -937,7 +940,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
       : Leaderboard ? <Leaderboard/>
       : Record ? <Record/>
       : screen==='chats' ? chatView
-      : screen==='matches' ? <destinations.Matches readable={destinationVisible&&requestedScreen==='matches'} onOpenCode={code=>openInvite(code,true)}/>
+      : screen==='matches' ? <destinations.Matches tournaments={personalTournaments} readable={destinationVisible&&requestedScreen==='matches'} onOpenCode={code=>openInvite(code,true)}/>
       : <destinations.LocalMatches />}
   </>;
   const readyToPlay=Boolean(call&&call.participants>=2);
@@ -976,6 +979,9 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
     <PlayerInteractions key={JSON.stringify([p.baseUrl,p.account?.id])}>
     <PageLayout toolbar={loginRequired?null:toolbar(pageNavigation)} page={page} scrollRef={content} catalog={catalogViewport} overlays={overlays}
       headerHeight={loginRequired||matchFocused||matchChatFullscreen||threadHeader?0:headerHeight}
+      topBanner={!loginRequired&&<TournamentReminder rows={personalTournaments.active}
+        selected={p.selectedMatch} onHeight={setTournamentBannerHeight} openTournament={(code,tier,id)=>context.openTournament?.(code,tier,id)}
+        openMatch={code=>void run(()=>openInvite(code))} openMatches={()=>navigate('matches')}/>}
       matchBoard={boardVisible} matchChat={Boolean(matchChat)}
       callHeight={call?.owner===chatScope?callControlsHeight:0}>
       {loginRequired ? (!p.ready&&<View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>)

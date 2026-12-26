@@ -23,11 +23,11 @@ type Tournament = {
   start?:string; champion?:string|null; rounds?:Day[]; timing?:Timing|null;
 };
 
-function endpoint(code:string, edition?:string, tier?:TournamentTier) {
+export function tournamentEndpoint(code:string, edition?:string, tier?:TournamentTier) {
   return '/tournaments'+tournamentPath(code,edition,tier).slice('/tournament'.length);
 }
 
-function tierName(tier?:TournamentTier, name?:string|null) {
+export function tierName(tier?:TournamentTier, name?:string|null) {
   return name || (tier==='regular'?copyText('Regular tournament'):copyText('Rewarded tournament'));
 }
 
@@ -36,11 +36,20 @@ function prizeSummary(row:Tournament) {
   return copyText('The winner gets a ${v0} Amazon gift card.',{v0:row.gift_card_usd??20});
 }
 
-function startTime(value:string) {
+export function startTime(value:string) {
   return new Intl.DateTimeFormat(undefined,{
-    month:'short',day:'numeric',hour:'numeric',
+    year:'numeric',month:'short',day:'numeric',hour:'numeric',
     minute:'2-digit',timeZoneName:'short',
   }).format(new Date(value));
+}
+
+const labels:Record<string,string>={closed:'No tournament is open',registration:'Registration open',
+    scheduled:'Start scheduled',playing:'Tournament in progress',paused:'Tournament paused for review',
+    review:'Integrity review in progress',held:'Prize awaiting review',awarded:'Tournament complete',
+    cancelling:'Tournament cancelled. Refunds in progress.',cancelled:'Tournament cancelled'};
+
+export function tournamentStatus(status:string) {
+  return copyText(labels[status]??status);
 }
 
 function duration(seconds:number) {
@@ -143,7 +152,7 @@ export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
   useEffect(()=>{
     if(!p.network)return;
     let active=true;
-    const refresh=()=>void p.actions.request('GET',endpoint(code,undefined,tier),undefined,'inline').then((row:Tournament)=>{
+    const refresh=()=>void p.actions.request('GET',tournamentEndpoint(code,undefined,tier),undefined,'inline').then((row:Tournament)=>{
       if(active&&typeof row.status==='string'&&(tier==='gift_card'||row.tier===tier))setAvailable({code,row});
     }).catch(()=>{});
     refresh();
@@ -161,7 +170,7 @@ export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
   </Card>;
 }
 
-export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code:string)=>void}) {
+export function TournamentPage({target,watch,onChange}:{target:TournamentLink;watch:(code:string)=>void;onChange:()=>void}) {
   const {p,openAccount,run,notifyStatus}=useApp();
   const [row,setRow]=useState<Tournament>();
   const [error,setError]=useState('');
@@ -170,9 +179,9 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
   const [leaving,setLeaving]=useState(false);
   const withdrawal=useRef({pending:false});
   const [checkingIn,setCheckingIn]=useState(false);
-  const [ownBracket,setOwnBracket]=useState(false);
+  const [ownBracket,setOwnBracket]=useState<boolean>();
   const tier=row?.tier??target.tier??'gift_card';
-  const path=endpoint(target.id,target.edition,target.tier);
+  const path=tournamentEndpoint(target.id,target.edition,target.tier);
   useEffect(()=>{
     let active=true;
     const read=()=>{
@@ -192,12 +201,13 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     if(!row||joining)return;
     setJoining(true);
     try{
-      await p.actions.request('POST',endpoint(target.id)+'/enter',{
+      await p.actions.request('POST',tournamentEndpoint(target.id)+'/enter',{
         tournament_id:row.id??null,tier,entry_tokens:row.entry_tokens,accept_rules:true,
       },'inline');
       setRow(await p.actions.request('GET',path,undefined,'inline'));
       void p.actions.refreshProfile().catch(()=>{});
       setConfirm(false);
+      onChange();
     }catch(reason){
       setError(reason instanceof Error?reason.message:String(reason));
     }finally{setJoining(false);}
@@ -207,12 +217,13 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     withdrawal.current={pending:true};
     setLeaving(true);
     try{
-      const updated:Tournament=await p.actions.request('POST',endpoint(target.id)+'/leave',{
+      const updated:Tournament=await p.actions.request('POST',tournamentEndpoint(target.id)+'/leave',{
         tournament_id:row.id,entry_id:row.withdrawal_entry_id,
       },'inline');
       setRow(updated);
       setError('');
       setConfirm(false);
+      onChange();
       void p.actions.refreshProfile().catch(()=>{});
       notifyStatus(copyText('You left the tournament. Your entry fee was refunded.'));
     }catch(reason){
@@ -226,11 +237,12 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     if(!row?.id||checkingIn)return;
     setCheckingIn(true);
     try{
-      const view=await p.actions.request('POST',endpoint(target.id)+'/ready',{
+      const view=await p.actions.request('POST',tournamentEndpoint(target.id)+'/ready',{
         tournament_id:row.id,match_code:game.code,
       },'inline');
       setRow(view);
       setError('');
+      onChange();
       watch(game.code);
     }catch(reason){
       setError(reason instanceof Error?reason.message:String(reason));
@@ -238,13 +250,10 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
       setCheckingIn(false);
     }
   };
+  const showOwnBracket=ownBracket??Boolean(row?.entered);
   const timing=row?.timing;
   const turnSeconds=timing?timing.turn_seconds:60;
   const canEnter=row&&(row.can_enter??row.status==='registration')&&!row.entered;
-  const labels:Record<string,string>={closed:'No tournament is open',registration:'Registration open',
-    scheduled:'Start scheduled',playing:'Tournament in progress',paused:'Tournament paused for review',
-    review:'Integrity review in progress',held:'Prize awaiting review',awarded:'Tournament complete',
-    cancelling:'Tournament cancelled. Refunds in progress.',cancelled:'Tournament cancelled'};
   const finished:Record<string,string>={win:'Finished',draw:'Draw',timed_out:'Time expired',
     player_left:'Resigned',missing:'Match unavailable',no_show:'Missed check-in'};
   const showPair=(pair:Pair)=><>
@@ -273,7 +282,7 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
             v0:row.winner_tokens??0,v1:row.runner_up_tokens??0,
           })}</Copy>}
       </>}
-      {row&&<Copy accessibilityLiveRegion="polite">{copyText(labels[row.status]??row.status)}
+      {row&&<Copy accessibilityLiveRegion="polite">{tournamentStatus(row.status)}
         {row.entrant_count!=null?' · '+copyText('{v0} entered',{v0:row.entrant_count}):''}</Copy>}
       {row?.start&&<Copy>{copyText('First matches: {v0}',{v0:startTime(row.start)})}</Copy>}
       {row?.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
@@ -293,11 +302,11 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
               <Button secondary disabled={joining} onPress={()=>setConfirm(false)}>{copyText('Cancel')}</Button></Row></>:
             <Row><Button onPress={()=>setConfirm(true)}>{copyText('Enter for {v0} tokens',{v0:row.entry_tokens})}</Button></Row>)}
     </Card>
-    <TournamentHistory key={`${target.id}:${tier}`} code={target.id} tier={tier} edition={target.edition}/>
     {!!row?.rounds?.length&&<Row><Title small>{copyText('Bracket')}</Title>
-      {row.entered&&<Button compact secondary onPress={()=>setOwnBracket(value=>!value)}>
-        {copyText(ownBracket?'Show full bracket':'Show my pairings')}</Button>}</Row>}
-    {row?.rounds?.length?ownBracket?row.rounds.map((day,index)=>{
+      {row.entered&&<Button compact secondary onPress={()=>setOwnBracket(!showOwnBracket)}>
+        {copyText(showOwnBracket?'Show full bracket':'Show my pairings')}</Button>}</Row>}
+    {row?.rounds?.length?showOwnBracket?[...row.rounds].reverse().map((day,position)=>{
+      const index=row.rounds!.length-1-position;
       const pairs=day.pairs.filter(pair=>pair.yours);
       if(!pairs.length)return null;
       return <Card key={index} style={{gap:10}}>
@@ -309,7 +318,7 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
       <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>
-      <Copy>{copyText('You can leave and get your entry fee back before the minimum number of players is reached.')}</Copy>
+      <Copy>{copyText('You can leave and get your entry fee back until the tournament starts.')}</Copy>
       <Copy>{copyText('One knockout round per day at noon EST (17:00 UTC). The number of rounds depends on the final field. Some players may advance with a first-round bye.')}</Copy>
       {timing?.ready_seconds? <Copy>{copyText('Check in within {v0}. The match starts when both players are ready.',{v0:duration(timing.ready_seconds)})}</Copy>:null}
       {turnSeconds!==null&&<Copy>{copyText('{v0} per turn',{v0:duration(turnSeconds)})}</Copy>}
@@ -325,5 +334,6 @@ export function TournamentPage({target,watch}:{target:TournamentLink;watch:(code
         :copyText('After an integrity review, BuildPlay sends the prize to the winner in a private chat. Suspicious results may delay delivery.')}</Copy>
       {row?.rules&&<Copy>{row.rules}</Copy>}
     </Card>
+    <TournamentHistory key={`${target.id}:${tier}`} code={target.id} tier={tier} edition={target.edition}/>
   </View>;
 }

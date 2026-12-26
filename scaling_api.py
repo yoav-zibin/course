@@ -47,6 +47,7 @@ def install(app):
             "live_updates": True,
             "messenger_delta": enabled,
             "match_rows": enabled,
+            "personal_tournaments": enabled,
             "personal_agent": app.state.personal_agent,
             "portal_analytics": True,
             "saved_contacts": enabled,

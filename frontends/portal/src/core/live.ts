@@ -1,6 +1,6 @@
 // One foreground connection for the Portal. Frames are hints only. Every
 // subscriber rereads its own authorized resource using the normal HTTP path.
-type Topic = 'board' | 'matches' | 'notifications' | 'chat' | 'build' | 'approvals' | 'presence' | 'calls';
+type Topic = 'board' | 'matches' | 'notifications' | 'chat' | 'build' | 'approvals' | 'presence' | 'calls' | 'tournaments';
 type Listener = (changed: Set<string> | null) => void;
 type Timer = ReturnType<typeof setTimeout>;
 // A new multiplayer lobby is selected before its durable creation reaches

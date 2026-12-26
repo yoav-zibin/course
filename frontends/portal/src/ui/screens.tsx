@@ -1,5 +1,6 @@
 import {SpeedMatchOptions,defaultSpeedOptions,speedTiming} from './SpeedMatchOptions';
 import {TournamentMode} from './Tournament';
+import {ActiveTournaments,PastTournaments,type PersonalTournaments} from './PersonalTournaments';
 import {playModeVisible} from '../core/presentation';
 import type {ComputerDifficulty} from '../core/computer-difficulty';
 import {ComputerDifficultyDialog} from './ComputerDifficulty';
@@ -645,7 +646,9 @@ function deletionResult(deleted:number, failures:number) {
   return deleted===1?copyText('Deleted 1 match.'):copyText('Deleted {v0} matches.',{v0:deleted});
 }
 
-export function Matches({readable=false,onOpenCode}:{readable?:boolean;onOpenCode:(code:string)=>Promise<void>}) {
+export function Matches({readable=false,onOpenCode,tournaments}:{
+  readable?:boolean;onOpenCode:(code:string)=>Promise<void>;tournaments:PersonalTournaments;
+}) {
   const {p,run,openAccount,navigate}=useApp(),t=useText();
   const [selecting,setSelecting]=useState(false);
   const [selected,setSelected]=useState<ReadonlySet<string>>(new Set());
@@ -690,15 +693,19 @@ export function Matches({readable=false,onOpenCode}:{readable?:boolean;onOpenCod
       ?p.actions.deleteMatchCategory(confirmation)
       :p.actions.deleteSelectedMatches(confirmation));
   };
-  const multiplayer=multiplayerMatches(p.myMatches);
+  const multiplayer=multiplayerMatches(p.myMatches).filter(match=>!tournaments.available||!match.tournament_id);
+  const openTournamentMatch=(code:string)=>void run(()=>onOpenCode(code));
   const loadingMatches=!!p.account&&p.network&&!p.matchIndexReady;
   const groups:Record<MatchSection,Match[]>={'your-turn':[],'opponent-turn':[],finished:[],waiting:[]};
   for(const match of multiplayer)groups[matchSection(match,cloudIdentity)].push(match);
   const turnLabels=useReadVisibleTurns(p,readable&&groups['your-turn'].length>0);
-  const sections:MatchSection[]=['your-turn','opponent-turn','finished'];
-  if(groups.waiting.length)sections.push('waiting');
+  const sections:MatchSection[]=['your-turn','opponent-turn','waiting','finished'];
   return <MatchSelectionContext.Provider value={selection}>
-    {!selecting&&<MatchCodeEntry onOpen={onOpenCode}/>}
+    {!selecting&&<>
+      <ActiveTournaments key={JSON.stringify([p.baseUrl,p.account?.id,p.accountGeneration])}
+        data={tournaments} onOpenMatch={openTournamentMatch}/>
+      <MatchCodeEntry onOpen={onOpenCode}/>
+    </>}
     {p.account&&(selecting||eligible.length>0||moreMatches||deletion?.running)&&(selecting
       ?<Row><Button secondary compact disabled={!category&&!selected.size} onPress={clearSelection}>{copyText('Clear')}</Button><Button secondary compact danger disabled={(!category&&!selectedTargets.length)||!p.network} onPress={()=>setBulkConfirm(category??selectedTargets)}>{category?copyText('Delete all in category'):copyText('Delete selected ({v0})',{v0:selectedTargets.length})}</Button><Button secondary compact onPress={exitSelecting}>{copyText('Cancel')}</Button></Row>
       :<Row><Button secondary compact disabled={(!eligible.length&&!moreMatches)||deletion?.running} onPress={()=>{p.actions.dismissMatchDeletion();setSelecting(true);}}>{copyText('Select')}</Button></Row>)}
@@ -718,7 +725,7 @@ export function Matches({readable=false,onOpenCode}:{readable?:boolean;onOpenCod
           </Row>
           <MatchCarousel section={section} matches={matches} turnLabels={section==='your-turn'?turnLabels:undefined} testID={`multiplayer-${section}-carousel`}/>
         </View>;
-      }):p.account&&!p.cursors.myMatches&&!moreMatches&&!singlePlayerMatches(p.myMatches,p.localMatches).length?<Card>
+      }):p.account&&!tournaments.active.length&&!tournaments.past.length&&!p.cursors.myMatches&&!moreMatches&&!singlePlayerMatches(p.myMatches,p.localMatches).length?<Card>
         <Copy muted>{copyText('Choose a game to start your first match, or enter an invite code above.')}</Copy>
         <Row><Button compact onPress={()=>navigate('games')}>{t('ui.portal.nav_games','Games')}</Button></Row>
       </Card>:null}
@@ -731,6 +738,7 @@ export function Matches({readable=false,onOpenCode}:{readable?:boolean;onOpenCod
       return empty&&p.matchCursors?.[section]&&<PageBoundary key={section+p.matchCursors[section]} load={()=>run(()=>p.actions.loadMatchRow(section))}/>;
     })}
     {!loadingMatches&&p.cursors.myMatches&&<Button secondary onPress={()=>run(()=>p.actions.loadMore('myMatches'))}>{copyText("Load more matches")}</Button>}
+    {!selecting&&<PastTournaments data={tournaments} onOpenMatch={openTournamentMatch}/>}
     <Dialog visible={!!confirmation} onClose={()=>setBulkConfirm(null)}
       title={leaving?copyText('Leave this match?'):single?copyText('Delete this match?'):copyText('Delete matches?')}>
       {!p.network&&<Copy muted>{copyText('Offline')}</Copy>}

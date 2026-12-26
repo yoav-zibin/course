@@ -2254,6 +2254,10 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     row = store.raw_get(ref)
     assert "operator" not in row
     assert row["gift_card_usd"] == denomination
+    personal = api.ok("GET", "/v2/users/me/tournaments", as_user=a.id)
+    rewarded, = personal["active"]
+    assert (rewarded["id"], rewarded["tier"], rewarded["gift_card_usd"]) == (edition, "gift_card", denomination)
+    assert "card" not in rewarded
     assert row["status"] == "scheduled"
     assert row["start"] == dt.datetime(2026, 7, 5, 17, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
@@ -2349,6 +2353,9 @@ def test_tournament_entry_clock_bracket_and_private_prize(store, monkeypatch, mo
     assert gift.get_secret_value() in response.json()["items"][0]["text"]
     assert gift.get_secret_value() not in api.client.get("/messenger/inbox", headers=headers).text
     assert gift.get_secret_value() not in api.request("GET", f"/tournaments/{code}").text
+    archive = api.request("GET", "/v2/users/me/tournaments?history=true", as_user=winner.id)
+    assert archive.status_code == 200 and archive.json()["items"][0]["id"] == edition
+    assert gift.get_secret_value() not in archive.text
     assert tournament.approve(platform, edition) == {"awarded": True}
     assert len(api.client.get(chat, headers=headers).json()["items"]) == 1
 
@@ -2460,8 +2467,16 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     current = api.ok("GET", path, params={"tier": "regular"})
     edition = current["id"]
     assert current["can_enter"]
-    assert status(first)["withdrawal_entry_id"] is None
-    assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
+    personal_path = "/v2/users/me/tournaments"
+    assert [item["id"] for item in api.ok("GET", personal_path, as_user=first)["active"]] == [edition]
+    assert api.ok("GET", personal_path, as_user=entrants[5])["active"] == []
+    assert status(first)["withdrawal_entry_id"] == scheduled_leave["entry_id"]
+    unscheduled = api.ok("POST", path + "/leave", as_user=first, json=scheduled_leave)
+    assert unscheduled["status"] == "registration" and unscheduled["start"] is None
+    assert store.raw_get(store.ref("jobs", "tournament:" + edition)) is None
+    assert store.get_user(first).token_balance == 1000
+    assert api.ok("GET", personal_path, as_user=first)["active"] == []
+    api.ok("POST", path + "/enter", as_user=first, json={**body, "tournament_id": edition})
     assert store.get_user(first).token_balance == 750
     assert dt.datetime.fromisoformat(current["start"]) == dt.datetime(2026, 12, 25, 17, 0, tzinfo=dt.UTC)
     assert current["winner_tokens"] == 1000 and current["runner_up_tokens"] == 100
@@ -2482,6 +2497,10 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     now = store.raw_get(ref)["start"]
     late = api.request("POST", path + "/enter", as_user=entrants[5], json=body)
     assert late.status_code == 409
+    assert status(first)["withdrawal_entry_id"] is None
+    assert api.request("POST", path + "/leave", as_user=first, json={
+        "tournament_id": edition, "entry_id": store.raw_get(ref)["entrants"][-2]["entry_id"],
+    }).status_code == 409
     for round_index in range(3):
         for _ in range(4):
             platform.run_due_jobs()
@@ -2517,6 +2536,15 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     platform.run_due_jobs()
     awarded = store.raw_get(ref)
     assert awarded["status"] == "awarded"
+    personal = api.ok("GET", personal_path + "?history=true", as_user=first)
+    assert personal["active"] == []
+    archived, = personal["items"]
+    assert archived["id"] == edition and archived["matches"]
+    assert all(match["status"] == "over" for match in archived["matches"])
+    assert "entrants" not in archived and "card" not in archived
+    while not tournament.backfill_memberships(store):
+        pass
+    assert api.ok("GET", personal_path + "?history=true", as_user=first) == personal
     winner, runner_up = (store.get_user(awarded[key]) for key in ("winner", "runner_up"))
     assert winner and winner.token_balance == 2000
     assert runner_up and runner_up.token_balance == 875

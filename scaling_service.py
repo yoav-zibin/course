@@ -487,6 +487,8 @@ class ScalablePlatform(GamePlatform):
                 break
             try:
                 self.run_due_jobs()
+                if not tournament.backfill_memberships(self._store):
+                    self._wake_after(0.1)
                 self.run_token_ledger()
                 self.run_outbox()
                 receipts_enabled = hasattr(self._delivery, "run_receipts") and getattr(

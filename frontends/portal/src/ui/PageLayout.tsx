@@ -18,6 +18,7 @@ type Props = {
   page: Page | null;
   children: ReactNode;
   overlays: ReactNode;
+  topBanner?: ReactNode;
   callHeight: number;
   matchBoard?: boolean;
   matchChat?: boolean;
@@ -28,16 +29,17 @@ type Props = {
 // The toolbar positions itself in window coordinates, outside the safe area.
 // Detail views keep their own controls. Chats and Calls scroll their lists
 // independently of a conversation or call details beside them.
-export function PageLayout({toolbar,headerHeight,page,children,overlays,callHeight,matchBoard,matchChat,scrollRef,catalog}: Props) {
+export function PageLayout({toolbar,headerHeight,page,children,overlays,topBanner,callHeight,matchBoard,matchChat,scrollRef,catalog}: Props) {
   const games = page === 'games';
   const clearance = headerHeight > 0 && <View style={{height:headerHeight}}/>;
   return <>
     <SafeAreaView style={{flex:1,backgroundColor:colors.background,direction:getDirection()}}>
       <StatusBar barStyle="light-content"/>
-      {page !== 'chats' && clearance}
+      {page !== 'chats' && <>{clearance}{topBanner}</>}
       <View style={[styles.frame,{marginBottom:Platform.OS==='web'?0:callHeight}]}>
         {page === 'chats' ? <ChatViewport callHeight={callHeight}>
           {clearance}
+          {topBanner}
           <View style={[styles.list,styles.column]}>{children}</View>
         </ChatViewport> : matchBoard ? <ChatViewport callHeight={matchChat?callHeight:0} keyboardEnabled={matchChat} topOffset={headerHeight}>
           {children}

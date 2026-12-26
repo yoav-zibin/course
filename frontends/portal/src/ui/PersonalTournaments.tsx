@@ -1,0 +1,254 @@
+import React, {useCallback, useEffect, useRef, useState} from 'react';
+import {AppState, Platform, View} from 'react-native';
+import {live} from '../core/live';
+import type {TournamentTier} from '../core/links';
+import {copyText} from '../platform/i18n';
+import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
+import {useApp, type Portal} from './context';
+import {startTime, tierName, tournamentEndpoint, tournamentStatus} from './Tournament';
+import {foreground} from './useLiveUpdates';
+
+type TournamentMatch = {
+  id:string; code:string; round:number; start:string; players:string[];
+  status:'waiting_for_players'|'ongoing'|'over'|'unavailable';
+  result:string|null; winner?:string|null; ready_by?:string|null; checked_in?:boolean;
+};
+type PersonalTournament = {
+  id:string; code:string; name:string; status:string; tier:TournamentTier; tier_name?:string;
+  entrant_count:number; minimum:number; entry_tokens:number; winner_tokens?:number;
+  runner_up_tokens?:number; gift_card_usd?:number; start:string|null; next_start:string|null;
+  champion?:string; runner_up?:string; withdrawal_entry_id?:string|null;
+  current_match:TournamentMatch|null; matches:TournamentMatch[];
+};
+type TournamentPage = {active:PersonalTournament[]; items:PersonalTournament[]; next_cursor:string|null};
+const endpoint='/v2/users/me/tournaments';
+const emptyPage:TournamentPage={active:[],items:[],next_cursor:null};
+const startsSoonMs=120_000;
+
+export function usePersonalTournaments(p:Portal, history:boolean, localOnly:boolean) {
+  const [snapshot,setSnapshot]=useState<{scope:string; page:TournamentPage; history:boolean}>();
+  const [older,setOlder]=useState<{scope:string; items:PersonalTournament[]; next:string|null}>();
+  const [error,setError]=useState<{scope:string; message:string}>();
+  const [revision,setRevision]=useState(0);
+  const [loadingMore,setLoadingMore]=useState(false);
+  const moreRequest=useRef<object|null>(null);
+  const scope=JSON.stringify([p.baseUrl,p.account?.id,p.accountGeneration]);
+  const refresh=useCallback(()=>setRevision(value=>value+1),[]);
+  useEffect(()=>{
+    if(!p.ready||!p.account||!p.personalTournaments||localOnly||!p.network)return;
+    let active=true;
+    const poll=()=>live.poll(['tournaments','matches'],async()=>{
+      if(!foreground())return;
+      try{
+        const page:TournamentPage=await p.actions.request('GET',endpoint+(history?'?history=true':''),undefined,'inline');
+        if(active){setSnapshot({scope,page,history});setError(undefined);}
+      }catch(reason){
+        if(active)setError({scope,message:reason instanceof Error?reason.message:String(reason)});
+      }
+    },10000,0,250);
+    let stop=poll();
+    const resume=()=>{if(foreground()){stop();stop=poll();}};
+    const subscription=AppState.addEventListener('change',resume);
+    if(Platform.OS==='web')document.addEventListener('visibilitychange',resume);
+    return ()=>{
+      active=false;
+      stop();
+      subscription.remove();
+      if(Platform.OS==='web')document.removeEventListener('visibilitychange',resume);
+    };
+  },[p.ready,p.account?.id,p.personalTournaments,p.network,p.actions,scope,history,localOnly,revision]);
+  useEffect(()=>{
+    setOlder(undefined);
+    setLoadingMore(false);
+    moreRequest.current=null;
+  },[scope,history]);
+  const page=snapshot?.scope===scope?snapshot.page:emptyPage;
+  const shownPast=history&&snapshot?.history?page.items:[];
+  const lastPage=older?.scope===scope?older:undefined;
+  const next=lastPage?lastPage.next:history&&snapshot?.history?page.next_cursor:null;
+  const loadMore=async()=>{
+    if(!next||moreRequest.current||!p.network)return;
+    const request={};
+    moreRequest.current=request;
+    setLoadingMore(true);
+    try{
+      const data:TournamentPage=await p.actions.request('GET',endpoint+'?history=true&cursor='+encodeURIComponent(next),undefined,'inline');
+      if(moreRequest.current===request){
+        setOlder({scope,items:[...(lastPage?.items??[]),...data.items],next:data.next_cursor});
+        setError(undefined);
+      }
+    }catch(reason){
+      if(moreRequest.current===request)setError({scope,message:reason instanceof Error?reason.message:String(reason)});
+    }finally{
+      if(moreRequest.current===request){moreRequest.current=null;setLoadingMore(false);}
+    }
+  };
+  const past=[...new Map([...(lastPage?.items??[]),...shownPast].map(row=>[row.id,row])).values()];
+  past.sort((a,b)=>(b.start??'').localeCompare(a.start??'')||b.id.localeCompare(a.id));
+  return {available:snapshot?.scope===scope,active:page.active,past,next,loadMore,loadingMore,refresh,error:error?.scope===scope?error.message:''};
+}
+
+export type PersonalTournaments = ReturnType<typeof usePersonalTournaments>;
+
+const matchResults:Record<string,string>={
+  win:'Finished', finished:'Finished', draw:'Draw', timed_out:'Time expired',
+  player_left:'Resigned', missing:'Match unavailable', no_show:'Missed check-in',
+};
+
+function timestamp(iso?:string|null) {return iso?Date.parse(iso):Infinity;}
+function countdown(ms:number) {
+  const seconds=Math.max(0,Math.ceil(ms/1000));
+  return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+}
+
+export function TournamentReminder({rows,selected,openTournament,openMatch,openMatches,onHeight}:{
+  rows:PersonalTournament[]; selected?:{id:string;status:string}|null;
+  openTournament:(code:string,tier:TournamentTier,id:string)=>void;
+  openMatch:(code:string)=>void; openMatches:()=>void; onHeight:(height:number)=>void;
+}) {
+  const [now,setNow]=useState(Date.now);
+  const needsClock=rows.some(row=>row.next_start||row.current_match);
+  useEffect(()=>{
+    if(!needsClock)return;
+    setNow(Date.now());
+    const timer=setInterval(()=>{if(foreground())setNow(Date.now());},1000);
+    return ()=>clearInterval(timer);
+  },[needsClock]);
+  const reminders=rows.filter(row=>{
+    const match=row.current_match;
+    if(match&&selected?.id===match.id&&selected.status==='over')return false;
+    if(match?.status==='ongoing')return true;
+    if(match)return now<timestamp(match.ready_by);
+    return timestamp(row.next_start)-now<=startsSoonMs;
+  }).sort((a,b)=>Number(!a.current_match)-Number(!b.current_match)||
+    timestamp(a.current_match?.ready_by??a.next_start)-timestamp(b.current_match?.ready_by??b.next_start));
+  const row=reminders[0];
+  const visible=Boolean(row);
+  useEffect(()=>{if(!visible)onHeight(0);},[visible,onHeight]);
+  if(!row)return null;
+  const match=row.current_match;
+  const startsIn=timestamp(row.next_start)-now;
+  const label=match?.status==='ongoing'?'Your tournament match is live':
+    match?.checked_in?'Waiting for your opponent':match?'Check in for your tournament match':
+      row.status==='playing'?(startsIn>0?'Your next tournament round starts soon':'Your next tournament round is starting'):
+      startsIn>0?'Your tournament starts soon':'Your tournament is starting';
+  return <View testID="tournament-reminder" onLayout={event=>onHeight(event.nativeEvent.layout.height)} style={{backgroundColor:colors.raised,borderBottomWidth:2,
+    borderColor:colors.accent,paddingHorizontal:16,paddingVertical:8}}>
+    <Row style={{width:'100%',maxWidth:1200,alignSelf:'center'}}>
+      <View style={{flex:1,minWidth:160}}>
+        <Copy style={{fontWeight:'800'}}>{copyText(label)}</Copy>
+        <Copy small>{row.name} · {tierName(row.tier,row.tier_name)}
+          {!match&&startsIn>0?' · '+countdown(startsIn):''}</Copy>
+      </View>
+      <Button compact onPress={()=>match?.status==='ongoing'||match?.checked_in
+        ?openMatch(match.code):openTournament(row.code,row.tier,row.id)}>
+        {copyText(match?.status==='ongoing'||match?.checked_in?'Open match':match?'Check in':'Go to tournament')}
+      </Button>
+      {reminders.length>1&&<Button compact secondary onPress={openMatches}>{copyText('Matches')}</Button>}
+    </Row>
+  </View>;
+}
+
+function TournamentMatchRow({match,onOpen}:{match:TournamentMatch;onOpen?:(code:string)=>void}) {
+  const status=match.winner?copyText('Winner: {v0}',{v0:match.winner}):
+    copyText(match.result?(matchResults[match.result]??match.result):match.status==='over'?'Finished':match.status==='ongoing'?'In progress':
+      match.status==='waiting_for_players'?'Waiting for players':'Match unavailable');
+  return <Row>
+    <View style={{flex:1,minWidth:160}}>
+      <Copy>{match.players.join(' vs. ')}</Copy>
+      <Copy small muted>{copyText('Round {v0}',{v0:match.round})} · {startTime(match.start)} · {status}</Copy>
+    </View>
+    {onOpen&&match.status!=='unavailable'&&match.result!=='missing'&&match.result!=='no_show'&&
+      <Button compact secondary onPress={()=>onOpen(match.code)}>{copyText('Watch match')}</Button>}
+  </Row>;
+}
+
+function TournamentCard({row,past,onOpenMatch,onLeave,leaving}:{row:PersonalTournament;past?:boolean;
+  onOpenMatch:(code:string)=>void;onLeave?:()=>void;leaving?:boolean}) {
+  const {p,openTournament}=useApp();
+  const open=()=>openTournament?.(row.code,row.tier,row.id);
+  const current=row.current_match;
+  const matches=past?row.matches:[];
+  return <Card testID={`my-tournament-${row.id}`} style={{gap:8}}>
+    <Title small>{row.name} · {tierName(row.tier,row.tier_name)}</Title>
+    <Copy>{tournamentStatus(row.status)} · {copyText('{v0} entered',{v0:row.entrant_count})}</Copy>
+    {row.next_start&&row.status==='playing'?<Copy>{copyText('Round starts {v0}',{v0:startTime(row.next_start)})}</Copy>
+      :row.start?<Copy>{copyText('First matches: {v0}',{v0:startTime(row.start)})}</Copy>
+      :row.status==='registration'&&<Copy>{copyText('Starts after at least {v0} players enter',{v0:row.minimum})}</Copy>}
+    {row.tier==='regular'
+      ?<Copy small muted>{copyText('First place: {v0} tokens · Second place: {v1} tokens',
+          {v0:row.winner_tokens??0,v1:row.runner_up_tokens??0})}</Copy>
+      :<Copy small muted>{copyText('The winner gets a ${v0} Amazon gift card.',{v0:row.gift_card_usd??20})}</Copy>}
+    {row.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
+    {row.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
+    {current&&<Copy>{current.players.join(' vs. ')} · {current.status==='ongoing'?copyText('In progress'):
+      current.ready_by?copyText('Check in by {v0}',{v0:startTime(current.ready_by)}):copyText('Waiting for players')}</Copy>}
+    <Row>
+      {current&&<Button compact onPress={()=>current.status==='ongoing'||current.checked_in?onOpenMatch(current.code):open()}>
+        {copyText(current.status==='ongoing'||current.checked_in?'Open match':'Check in')}</Button>}
+      <Button compact secondary={!!current||past} onPress={open}>{copyText('Tournament details')}</Button>
+      {onLeave&&<Button compact secondary disabled={!p.network||leaving} onPress={onLeave}>
+        {copyText('Leave tournament and refund {v0} tokens',{v0:row.entry_tokens})}
+      </Button>}
+    </Row>
+    {[...matches].reverse().map(match=><TournamentMatchRow key={match.id} match={match} onOpen={onOpenMatch}/>)}
+  </Card>;
+}
+
+function tournamentPriority(row:PersonalTournament) {
+  return row.current_match?.status==='waiting_for_players'&&!row.current_match.checked_in?0:
+    row.current_match?1:row.next_start?2:row.withdrawal_entry_id?3:4;
+}
+
+export function ActiveTournaments({data,onOpenMatch}:{data:PersonalTournaments;onOpenMatch:(code:string)=>void}) {
+  const {p,notifyStatus}=useApp();
+  const [error,setError]=useState('');
+  const pending=useRef<string|null>(null);
+  const [leaving,setLeaving]=useState<string|null>(null);
+  const [left,setLeft]=useState<{id:string;entry:string}>();
+  const leave=async(row:PersonalTournament)=>{
+    if(pending.current||!row.withdrawal_entry_id)return;
+    pending.current=row.id;
+    setLeaving(row.id);
+    setError('');
+    try{
+      await p.actions.request('POST',tournamentEndpoint(row.code)+'/leave',{
+        tournament_id:row.id,entry_id:row.withdrawal_entry_id,
+      },'inline');
+      setLeft({id:row.id,entry:row.withdrawal_entry_id});
+      notifyStatus(copyText('You left the tournament. Your entry fee was refunded.'));
+      void p.actions.refreshProfile().catch(()=>{});
+    }catch(reason){
+      setError(reason instanceof Error?reason.message:String(reason));
+    }finally{
+      pending.current=null;
+      setLeaving(null);
+      data.refresh();
+    }
+  };
+  const rows=data.active.filter(row=>!left||row.id!==left.id||row.withdrawal_entry_id!==left.entry).sort((a,b)=>
+    tournamentPriority(a)-tournamentPriority(b)||(timestamp(a.next_start)-timestamp(b.next_start))||a.name.localeCompare(b.name));
+  if(!rows.length&&!error&&!data.error)return null;
+  return <View testID="active-tournaments" style={{gap:12}}>
+    {!!rows.length&&<Title small>{copyText('Your tournaments')}</Title>}
+    {(error||data.error)&&<Notice error>{error||data.error}</Notice>}
+    {rows.map(row=><TournamentCard key={row.id} row={row} onOpenMatch={onOpenMatch}
+      leaving={leaving!==null} onLeave={row.withdrawal_entry_id?()=>leave(row):undefined}/>)}
+  </View>;
+}
+
+export function PastTournaments({data,onOpenMatch}:{data:PersonalTournaments;onOpenMatch:(code:string)=>void}) {
+  const finished=data.active.flatMap(row=>row.matches.filter(match=>match.status==='over')
+    .map(match=>({row,match}))).sort((a,b)=>b.match.start.localeCompare(a.match.start)||b.match.round-a.match.round);
+  if(!finished.length&&!data.past.length&&!data.next)return null;
+  return <View testID="past-tournaments" style={{gap:12}}>
+    <Title small>{copyText('Past tournaments and tournament matches')}</Title>
+    {finished.map(({row,match})=><Card key={match.id} style={{gap:8}}>
+      <Title small>{row.name} · {tierName(row.tier,row.tier_name)}</Title>
+      <TournamentMatchRow match={match} onOpen={onOpenMatch}/>
+    </Card>)}
+    {data.past.map(row=><TournamentCard key={row.id} row={row} past onOpenMatch={onOpenMatch}/>)}
+    {data.next&&<Button secondary disabled={data.loadingMore} onPress={()=>void data.loadMore()}>
+      {copyText(data.loadingMore?'Loading…':'Show older tournaments')}</Button>}
+  </View>;
+}

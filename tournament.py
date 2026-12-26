@@ -17,7 +17,7 @@ from fastapi import HTTPException
 from google.cloud.firestore_v1.base_query import FieldFilter
 from pydantic import BaseModel, Field, SecretStr, StrictBool, field_validator
 
-from game_platform import app_content, i18n, observability
+from game_platform import app_content, i18n, live_updates, observability
 from game_platform.game_codes import is_valid_game_code
 from game_platform.match_timing import MatchTiming
 from game_platform.models import Match, PHONE_IDENTIFIER, Seat, UserNotification
@@ -32,6 +32,7 @@ MAX_ENTRANTS = 256
 ENTRY = 300
 TURN_SECONDS = 60
 NOTICE = dt.timedelta(hours=1)
+PAST_STATUSES = {"review", "held", "awarded", "cancelling", "cancelled"}
 Tier = Literal["regular", "gift_card"]
 EST = dt.timezone(dt.timedelta(hours=-5), "EST")
 PRIZE_SENDER = "buildplay-tournament"
@@ -256,7 +257,7 @@ def registration(platform, code, caller, body, game=None):
                 queue(platform, row["id"], row["start"])
         elif row["status"] == "scheduled" and now >= row["start"] - NOTICE:
             notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
-            row["noticed"].append(user.id)
+            row.setdefault("noticed", []).append(user.id)
         store.raw_put(store.ref("tournaments", row["id"]), row)
         if create:
             store.raw_put(pointer, {"id": row["id"]})
@@ -269,8 +270,10 @@ def entry_source(row, entry):
     return row["id"] + "/" + entry.get("entry_id", entry["id"])
 
 
-def withdrawal_open(row):
-    return row["status"] == "registration" and len(row["entrants"]) < row.get("minimum", CAPACITY)
+def withdrawal_open(row, now):
+    return row["status"] == "registration" or (
+        row["status"] == "scheduled" and now < row["start"]
+    )
 
 
 def leave(platform, code, caller, body):
@@ -286,7 +289,7 @@ def leave(platform, code, caller, body):
         entries = [entry for entry in row["entrants"] if entry["id"] in known_ids]
         if not entries:
             return view(store, row, caller, platform.now())
-        if not withdrawal_open(row):
+        if not withdrawal_open(row, platform.now()):
             raise HTTPException(409, "You can no longer leave this tournament")
         if entries[0].get("entry_id", row["id"]) != body.entry_id:
             raise HTTPException(409, "Reload the tournament before leaving")
@@ -297,6 +300,11 @@ def leave(platform, code, caller, body):
         if fee:
             store.put_user(user)
         row["entrants"] = [entry for entry in row["entrants"] if entry["id"] not in known_ids]
+        if row["status"] == "scheduled" and len(row["entrants"]) < row.get("minimum", CAPACITY):
+            row["status"] = "registration"
+            row.pop("start")
+            row.pop("noticed", None)
+            store.raw_put(store.ref("jobs", "tournament:" + row["id"]), None)
         store.raw_put(ref, row)
         return view(store, row, caller, platform.now())
 
@@ -718,6 +726,149 @@ def history(store, code, tier: Tier, cursor):
     return {"items": items, "next_cursor": next_cursor}
 
 
+def entrant_ids(row):
+    return {entry["id"] for entry in (row or {}).get("entrants", ())
+            if not entry["id"].startswith("deleted-")}
+
+
+def membership_collection(store, user_id):
+    return store.ref("users", user_id).collection("tournament_memberships")
+
+
+def update_memberships(store, ref, before, after):
+    old, new = entrant_ids(before), entrant_ids(after)
+    for user_id in sorted(old ^ new):
+        membership = membership_collection(store, user_id).document(ref.id)
+        store.raw_put(membership, {"entered": True} if user_id in new else None)
+    for user_id in old | new:
+        live_updates.changed(store, ("user", user_id), "tournaments")
+
+
+def membership_progress(store):
+    return store.ref("meta", "tournament-memberships-v1")
+
+
+def backfill_memberships(store):
+    """Index one existing edition per transaction, without changing its bracket."""
+    progress_ref = membership_progress(store)
+    if (store.raw_get(progress_ref) or {}).get("complete"):
+        return True
+
+    def step():
+        progress = store.raw_get(progress_ref) or {}
+        if progress.get("complete"):
+            return True
+        docs = store._query("tournaments", limit=1, after=progress.get("after"))
+        if not docs:
+            store.raw_put(progress_ref, {"complete": True})
+            return True
+        document = docs[0]
+        for user_id in sorted(entrant_ids(document.to_dict())):
+            store.raw_put(membership_collection(store, user_id).document(document.id), {"entered": True})
+        store.raw_put(progress_ref, {"after": document.id})
+        return False
+
+    return retry_transaction(store, step)
+
+
+def user_editions(store, known_ids):
+    if not (store.raw_get(membership_progress(store)) or {}).get("complete"):
+        # Serve existing entries while the worker builds the membership index.
+        after = None
+        while True:
+            documents = store._query("tournaments", limit=50, after=after)
+            for document in documents:
+                row = document.to_dict()
+                if known_ids & entrant_ids(row):
+                    yield row
+            if len(documents) < 50:
+                return
+            after = documents[-1].id
+
+    editions = set()
+    for user_id in sorted(known_ids):
+        collection = membership_collection(store, user_id)
+        query = collection.order_by("__name__").limit(50)
+        page = query
+        while True:
+            with store._time_firestore():
+                documents = list(page.stream())
+            editions.update(doc.id for doc in documents)
+            if len(documents) < 50:
+                break
+            page = query.start_after({"__name__": documents[-1].reference})
+    collection = store.collection("tournaments")
+    for document_id in editions:
+        row = store.raw_get(collection.document(document_id))
+        if known_ids & entrant_ids(row):
+            yield row
+
+
+def personal_view(store, row, known_ids, now):
+    names = {e["id"]: public_name(e["name"]) for e in row["entrants"]}
+    entry = next(e for e in row["entrants"] if e["id"] in known_ids)
+    status = row["status"]
+    upcoming = row.get("start") if status == "scheduled" else None
+    current = None
+    matches = []
+    eliminated = False
+    for number, day in enumerate(row["rounds"], 1):
+        for pair in day["pairs"]:
+            if not known_ids.intersection(pair["players"]):
+                continue
+            eliminated = bool(pair.get("done") and pair["winner"] not in known_ids)
+            if status == "playing" and not pair.get("done") and not pair["matches"]:
+                upcoming = day["start"]
+            for record in pair["matches"]:
+                result = record["result"]
+                match = store.get_match(record["id"]) if not result else None
+                if match is not None and match.status == "over":
+                    result = "no_show" if match.state is None else "finished"
+                game = {
+                    "id": record["id"], "code": record["code"], "round": number,
+                    "start": day["start"], "players": [names[uid] for uid in record["players"]],
+                    "result": result, "winner": names.get(record.get("winner")),
+                    "status": match.status if match else "over" if result else "unavailable",
+                }
+                if match is not None and match.status == "waiting_for_players":
+                    game.update(ready_by=record.get("ready_by"),
+                                checked_in=bool(known_ids.intersection(record.get("ready", ()))))
+                if status == "playing" and game["status"] in ("waiting_for_players", "ongoing"):
+                    current = game
+                    upcoming = day["start"]
+                matches.append(game)
+    return {
+        "id": row["id"], "code": row["code"], "name": row["name"], "status": status, **terms(row),
+        "entrant_count": len(names), "start": row.get("start"), "next_start": upcoming,
+        "champion": names.get(row.get("winner")), "runner_up": names.get(row.get("runner_up")),
+        "withdrawal_entry_id": entry.get("entry_id", row["id"]) if withdrawal_open(row, now) else None,
+        "past": status in PAST_STATUSES or eliminated, "current_match": current, "matches": matches,
+    }
+
+
+def personal_tournaments(store, user, now, history, cursor):
+    scope = [store.namespace, "personal-tournaments", user.id]
+    after = decode_cursor(scope, cursor)
+    known_ids = {user.id, *user.replaced_user_ids}
+    active, past = [], []
+    if signed_in(user):
+        for row in user_editions(store, known_ids):
+            if not history and row["status"] in PAST_STATUSES:
+                continue
+            item = personal_view(store, row, known_ids, now)
+            (past if item["past"] else active).append(item)
+
+    def history_key(item):
+        return (item["start"].isoformat() if item["start"] else "") + "|" + item["id"]
+
+    past = sorted((item for item in past if after is None or history_key(item) < after),
+                  key=history_key, reverse=True)
+    return {
+        "active": active if after is None else [], "items": past[:12],
+        "next_cursor": encode_cursor(scope, history_key(past[11])) if len(past) > 12 else None,
+    }
+
+
 def terms(row):
     settings = app_content.tournaments
     regular = row.get("tier") == "regular"
@@ -754,7 +905,7 @@ def view(store, row, caller, now=None):
     return {
         "id": row["id"], "name": row["name"], "status": row["status"], **terms(row),
         "rules": row.get("rules"), "entered": entry is not None,
-        "withdrawal_entry_id": entry.get("entry_id", row["id"]) if entry and withdrawal_open(row) else None,
+        "withdrawal_entry_id": entry.get("entry_id", row["id"]) if entry and now is not None and withdrawal_open(row, now) else None,
         "can_enter": registration_open(row, now) if now is not None else False,
         "entrant_count": len(names), "registered_account": bool(user and signed_in(user)),
         "start": row.get("start"), "champion": names.get(row.get("winner")),

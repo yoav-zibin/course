@@ -2376,6 +2376,19 @@ def _tournament_store(platform: GamePlatform) -> QueryStore:
     return cast(QueryStore, store)
 
 
+@router.get("/v2/users/me/tournaments")
+def my_tournaments(platform: Platform, caller_id: CallerId, response: Response,
+                   history: bool = False, cursor: str | None = None):
+    response.headers["Cache-Control"] = "private, no-store"
+    store = _tournament_store(platform)
+    try:
+        return tournament.personal_tournaments(
+            store, platform._require_user(caller_id), platform.now(), history, cursor
+        )
+    except ValueError as error:
+        raise HTTPException(400, "Invalid personal tournament cursor") from error
+
+
 @router.get("/tournaments/{game_code}")
 def tournament_status(
     game_code: str, platform: Platform, caller_id: OptionalCallerId, response: Response,

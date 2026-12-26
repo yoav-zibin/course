@@ -444,6 +444,10 @@ class QueryStore:
         self._local.uow["writes"][ref.path] = (ref, data)
         if kind in user_entity_index.INDEXES and ref.path.count("/") == 1:
             user_entity_index.update(self, kind, ref.id, previous, data)
+        if kind == "tournaments":
+            from game_platform.tournament import update_memberships
+
+            update_memberships(self, ref, previous, data)
         # Write through to the read cache only once the transaction commits
         # (the unit of work runs its after-callbacks solely on success), and
         # drop cached query results for the written document's kind: a cached
