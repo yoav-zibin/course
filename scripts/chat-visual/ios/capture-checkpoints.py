@@ -42,8 +42,10 @@ def capture(simulator: str, folder: pathlib.Path, stage: str) -> None:
             detail = f"timed out after {error.timeout}s"
         elif isinstance(error, subprocess.CalledProcessError):
             detail = f"exit status {error.returncode}"
-        else:
+        elif isinstance(error, OSError):
             detail = f"OS error {error.errno}"
+        else:
+            detail = str(error)
         failure = folder / f"{prefix}-error.tmp"
         failure.write_text(f"CoreSimulator failed to capture {stage} ({detail})")
         failure.replace(folder / f"{prefix}.error")
