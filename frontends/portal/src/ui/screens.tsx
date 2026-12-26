@@ -72,8 +72,8 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
   // Keep the first two discovery rows and the legacy popular row mounted.
   // A tall challenge or large type can put them beyond the observer margin.
   // Cover downloads and deeper page requests still follow the viewport.
-  const [seen, setRevealed] = useState(false);
-  const revealed = seen || rowIndex < 2 || kind === 'popularGames';
+  const [revealedOnce, setRevealed] = useState(rowIndex < 2);
+  const revealed = revealedOnce || rowIndex < 2 || kind === 'popularGames';
   const [rowWidth, setRowWidth] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
   const reportVisibility = useCallback((next: boolean) => {
@@ -194,15 +194,24 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
 
 function GameCardSeparator() {return <View style={{width:GAME_CARD_GAP}}/>;}
 
+function CatalogRowLoading({title}: {title: string}) {
+  return <Row>
+    <Title small>{title}</Title>
+    <Copy small muted accessibilityLiveRegion="polite">{copyText('Loading…')}</Copy>
+  </Row>;
+}
+
 export function Catalog({viewport,onAgent}: {viewport: CatalogViewport;onAgent?:()=>void}) {
   const {p,navigate,openAccount} = useApp(), t=useText();
   const settings=p.presentation;
-  const favoritesReady=!p.account||settings?.showFavorites===false||p.savedGamesReady;
-  const favorites=favoritesReady&&!!p.account&&p.savedGames.length>0&&settings?.showFavorites!==false;
+  const favoritesEnabled=!!p.account&&settings?.showFavorites!==false;
   const recentEnabled=!!p.account&&settings?.showRecent!==false;
-  const recent=favoritesReady&&recentEnabled&&p.recentGamesReady&&p.recentGames.length>0;
-  const rowsReady=favoritesReady&&(!recentEnabled||p.recentGamesReady)&&p.catalogRowsReady;
-  const catalogStatus=rowsReady?undefined:t('ui.action.loading','Loading games…');
+  const favorites=favoritesEnabled&&p.savedGames.length>0;
+  const recent=recentEnabled&&p.recentGames.length>0;
+  const favoritesTitle=t('ui.games.favorites','Favorites');
+  const recentTitle=t('ui.games.recent','Recently played');
+  const publicRowsReady=p.catalogRowsReady||p.gameCategories.length>0||p.popularGames.length>0;
+  const catalogStatus=publicRowsReady?undefined:t('ui.action.loading','Loading games…');
   const categories=p.gameCategories.filter(row=>row.has_games!==false && (p.network||p.categoryGames[categoryKey(row.id)]?.length));
   const personalRowCount=Number(favorites)+Number(recent);
   const covers=useMemo(()=>new CatalogCovers(),[p.baseUrl,p.account?.id,p.network]);
@@ -214,9 +223,11 @@ export function Catalog({viewport,onAgent}: {viewport: CatalogViewport;onAgent?:
     {settings?.showSearch!==false&&<GameSearch catalogStatus={catalogStatus}/>}
     {!p.account && settings?.showWelcome!==false && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
     {p.account && p.network && <DailySeedCard key={p.account.id} covers={covers}/>}
-    {favorites&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="savedGames" title={t('ui.games.favorites','Favorites')}/>}
-    {recent&&<GameCarouselRow viewport={viewport} rowIndex={favorites?1:0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
-    {rowsReady ? <>
+    {favorites?<GameCarouselRow viewport={viewport} rowIndex={0} kind="savedGames" title={favoritesTitle}/>
+      : favoritesEnabled&&!p.savedGamesReady&&<CatalogRowLoading title={favoritesTitle}/>}
+    {recent?<GameCarouselRow viewport={viewport} rowIndex={favorites?1:0} kind="recentGames" title={recentTitle}/>
+      : recentEnabled&&!p.recentGamesReady&&<CatalogRowLoading title={recentTitle}/>}
+    {publicRowsReady ? <>
       {categories.map((row,index) =>
         <GameCarouselRow viewport={viewport} key={row.id} rowIndex={index+personalRowCount} kind={categoryKey(row.id)} title={row.titles?.[p.locale]??(row.custom?copyText(row.title):t(`ui.games.category.${row.id}`,row.title))}/>)}
       {!p.gameCategories.length && p.popularGames.length>0 &&

@@ -463,7 +463,7 @@ test('Favorites covers render while startup reads recover from a transport failu
   expect(notices.filter(text=>/failed to fetch|load failed|could not load games|quota|pending saves/i.test(text))).toEqual([]);
 });
 
-test('catalog waits for Favorites and reserves carousel height before cards arrive',async({page,request})=>{
+test('catalog shows categories before personal rows and reserves carousel height before cards arrive',async({page,request})=>{
   await page.setViewportSize({width:390,height:844});
   await loginAs(page,await createUser(request,uniqueName('Stable catalog')));
   await catalog(page);
@@ -475,13 +475,17 @@ test('catalog waits for Favorites and reserves carousel height before cards arri
     {id:'board',title:'Classical Board Games',has_games:true},
     {id:'cards',title:'Card Games',has_games:true},
   ]}));
-  await page.route('**/v2/users/me/recent-games?*',route=>route.fulfill({json:{items:[],next_cursor:null}}));
-  let showFavorites!:()=>void,showCards!:()=>void;
+  let showFavorites!:()=>void,showRecent!:()=>void,showCards!:()=>void;
   const favoritesGate=new Promise<void>(resolve=>{showFavorites=resolve;});
+  const recentGate=new Promise<void>(resolve=>{showRecent=resolve;});
   const cardsGate=new Promise<void>(resolve=>{showCards=resolve;});
   await page.route('**/v2/users/me/saved-games?*',async route=>{
     await favoritesGate;
     await route.fulfill({json:{items:[games[7]],next_cursor:null}});
+  });
+  await page.route('**/v2/users/me/recent-games?*',async route=>{
+    await recentGate;
+    await route.fulfill({json:{items:[games[1]],next_cursor:null}});
   });
   await page.route('**/v2/games/carousels/board?*',async route=>{
     await cardsGate;
@@ -496,15 +500,14 @@ test('catalog waits for Favorites and reserves carousel height before cards arri
     const search=page.getByRole('combobox',{name:'Search games',exact:true});
     const loading=page.getByTestId('game-search').getByText('Loading games…',{exact:true});
     await expect(search).toBeEditable();
-    await expect(loading).toBeInViewport();
-    await expect(page.getByText('Loading games…',{exact:true})).toHaveCount(1);
-    const lowerHeading=page.getByRole('heading',{name:'Card Games',exact:true});
-    await expect(lowerHeading).toHaveCount(0);
-    showFavorites();
-    await expect(page.getByTestId('savedGames')).toBeVisible();
-    await expect(lowerHeading).toBeVisible();
     await expect(loading).toHaveCount(0);
-    await expect(page.getByRole('heading',{name:/^(New Games|Recently played)$/i})).toHaveCount(0);
+    const favoritesLoading=page.getByRole('heading',{name:'Favorites',exact:true}).locator('..').getByText('Loading…',{exact:true});
+    const recentLoading=page.getByRole('heading',{name:'Recently played',exact:true}).locator('..').getByText('Loading…',{exact:true});
+    await expect(favoritesLoading).toBeVisible();
+    await expect(recentLoading).toBeVisible();
+    const lowerHeading=page.getByRole('heading',{name:'Card Games',exact:true});
+    await expect(lowerHeading).toBeVisible();
+    await expect(page.getByRole('heading',{name:'New Games',exact:true})).toHaveCount(0);
     const offset=(element:Element)=>element.getBoundingClientRect().top-
       document.querySelector('[data-testid="page-content"]')!.getBoundingClientRect().top;
     // Show the space reserved for the delayed board row before it fills.
@@ -526,8 +529,18 @@ test('catalog waits for Favorites and reserves carousel height before cards arri
       await expect(row.getByRole('button',{name:'Play',exact:true}).first()).toBeInViewport({ratio:1});
       await expect(first).toBeInViewport({ratio:1});
     }
+    const card=await page.getByTestId('category-board').getByRole('link',{name:'Play Cobalt Alpha',exact:true}).elementHandle();
+    showRecent();
+    await expect(page.getByTestId('recentGames')).toBeVisible();
+    await expect(recentLoading).toHaveCount(0);
+    await expect(favoritesLoading).toBeVisible();
+    showFavorites();
+    await expect(page.getByTestId('savedGames')).toBeVisible();
+    await expect(favoritesLoading).toHaveCount(0);
+    expect(await card!.evaluate(element=>element.isConnected)).toBe(true);
   } finally {
     showFavorites();
+    showRecent();
     showCards();
   }
 });
