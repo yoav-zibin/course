@@ -611,16 +611,26 @@ test('full device storage still opens online matches and games while keeping sav
   const saved=browserStorage(true);
   const game={...JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json',import.meta.url),'utf8')),id:'online-quota-game',version:7};
   const match={id:'online-quota-match',game_id:game.id,game_version:game.version,players:[],status:'ongoing',state:{exact:true},turn_of_player_indices:[0],move_count:0};
-  const restore=mockedFetch(url=>url.pathname===`/matches/${match.id}`?match:url.pathname.startsWith(`/games/${game.id}`)?game:undefined);
+  let serverMatch=match;
+  const restore=mockedFetch(url=>url.pathname===`/matches/${match.id}`?serverMatch:url.pathname.startsWith(`/games/${game.id}`)?game:undefined);
   try{
     const store=new PortalStore(testRuntime());await store.bootstrap('https://local.test');
     await store.actions.startPractice('bundled-tictactoe',{humans:2,computers:0});
     const localId=store.getSnapshot().selectedMatch!.id,repo=new AccountRepository('https://local.test');
-    await repo.mutate('visitor',data=>{data.responses['/matches/pending']={...match,id:'pending'};data.queues.pending=[{requestId:'keep-exact-request',body:{move:{cell:2},expected_move_count:0},baseState:{exact:true},baseTurn:[0]}];});
+    await repo.mutate('visitor',data=>{
+      data.responses[`/matches/${match.id}`]=match;
+      data.responses['/matches/pending']={...match,id:'pending'};
+      data.queues.pending=[{requestId:'keep-exact-request',body:{move:{cell:2},expected_move_count:0},baseState:{exact:true},baseTurn:[0]}];
+    });
     const original=saved[repo.key('visitor')],set=(saved as any).setItem;
     (saved as any).setItem=(key:string,value:string)=>{if(key===repo.key('visitor'))throw new DOMException('The quota has been exceeded.','QuotaExceededError');set(key,value);};
+    serverMatch={...match,move_count:1};
     await store.actions.selectMatch(match.id);
     assert.equal(store.getSnapshot().selectedMatch!.id,match.id);assert.equal(store.getSnapshot().game!.id,game.id);
+    assert.equal(store.getSnapshot().selectedMatch?.move_count,1);
+    serverMatch=match;
+    await store.actions.selectMatch(match.id);
+    assert.equal(store.getSnapshot().selectedMatch?.move_count,1);
     assert.equal(store.getSnapshot().error,null);assert.equal(store.getSnapshot().storageError,null);assert.equal(store.getSnapshot().network,true);
     await store.actions.selectGame(game.id);
     assert.equal(store.getSnapshot().selectedMatch,null);assert.equal(store.getSnapshot().game!.id,game.id);assert.equal(store.getSnapshot().error,null);
@@ -750,7 +760,7 @@ test('gateway errors back off a durable move and retry with the same request key
   } finally { restore(); }
 });
 
-test('an unsaved online move stays blocked until the match advances on the server', async () => {
+for (const update of ['refresh','reopen'] as const) test(`an unsaved move unblocks on ${update} after the server match advances`, async () => {
   const saved = browserStorage(true);
   const fixture = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
   const game = {...fixture, id: 'uncertain-game', version: 1};
@@ -783,7 +793,8 @@ test('an unsaved online move stays blocked until the match advances on the serve
     assert.equal(posts, 1);
 
     serverMatch = {...match, move_count: 1};
-    await store.actions.refreshMatch();
+    if (update === 'refresh') await store.actions.refreshMatch();
+    else await store.actions.selectMatch(match.id);
     assert.equal(store.getSnapshot().conflicts[match.id], undefined);
     assert.equal(store.getSnapshot().selectedMatch!.move_count, 1);
   } finally {restore();}

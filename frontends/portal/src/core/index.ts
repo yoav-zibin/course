@@ -399,10 +399,11 @@ export class PortalStore {
       }
       guard();
       if (listFormat && !validList(result, listFormat)) throw new InvalidListResponse();
-      if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result;
+      if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() });
       // An unchanged board may have been read before the move reached the server.
       if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
         (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
+      if (!save) return result;
       let saved = await this.cache(path, this.preserveOwnDeletion(path,result,revision));
       guard();
       if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile;
@@ -1620,18 +1621,33 @@ export class PortalStore {
     }
     if(!current() || !fetched)return;
     const candidate=fetched;
+    let board=candidate;
     let match = this.data.local[id] || candidate;
     let retired=false;
     try { await this.repository.mutate(this.identity(), data => { if (current()) {
       if(deletedMatch(data,id)){retired=true;return;}
       if(removedSavedMatch(data,id))throw new RemovedSavedMatchError();
       const saved = data.responses[matchPath];
-      const board = saved && (data.queues[id]?.length || data.conflicts[id] || newerMatch(saved,candidate)) ? saved : candidate;
+      // The device may already know a newer board that did not fit in storage.
+      const observed = this.data.responses[matchPath];
+      board = observed && newerMatch(observed,candidate) ? observed : candidate;
+      if(saved && (data.queues[id]?.length || data.conflicts[id] || newerMatch(saved,board)))board=saved;
       data.selectedId = id;
       if(!data.local[id] || initialMatch?.single_player_state)data.responses[matchPath]=board;
       match = hydrateSinglePlayer(data,board) ?? data.local[id] ?? board;
     } },{optionalCache:true}); }
-    catch (error) { guard(); if(error instanceof RemovedSavedMatchError)throw error;reportCacheFailure('selection',error); }
+    catch (error) {
+      if(!current())return;
+      if(error instanceof RemovedSavedMatchError)throw error;
+      const observed = this.data.responses[matchPath];
+      // The reload after loading the game would otherwise restore the older
+      // durable board and discard the match we just opened.
+      if(!retired && (!this.data.local[id] || initialMatch?.single_player_state)
+        && !equal(board,observed) && !(observed && newerMatch(observed,board))){
+        this.rememberVolatile(matchPath,board,observed);
+      }
+      reportCacheFailure('selection',error);
+    }
     if(!current() || retired)return;
     const packageMatches = this.state.game?.id === match.game_id && this.state.game.version === match.game_version;
     this.patch({ selectedMatch: this.decorate(match), game: packageMatches ? this.state.game : null, selectedGameId: match.game_id, replayIndex: null, history: null });
