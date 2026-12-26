@@ -39,6 +39,10 @@ jest.mock('../../src/ui/BugReporter', () => ({BugReporter: () => null}));
 jest.mock('../../src/ui/DailySeed', () => ({}));
 jest.mock('../../src/ui/DailyPanel', () => ({}));
 
+// App loads this module when the login UI first becomes visible. Compile its
+// dependencies during Jest setup so the test clock measures the interactions.
+jest.requireActual('../../src/ui/AccountDialog');
+
 test('native launch and logout show only required login until a player session exists', async () => {
   const state = {
     ready: false, account: null, accounts: [], notifications: [], localMatches: [],
