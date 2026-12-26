@@ -2,7 +2,9 @@
 
 from copy import deepcopy
 from dataclasses import replace
+from datetime import timedelta
 import json
+from pathlib import Path
 
 import pytest
 
@@ -244,6 +246,155 @@ def test_stalled_guided_play_describes_failure_without_advancing(api, monkeypatc
     assert failure["replay"]["message"]["view"] == before["view"]
     assert "move" in failure["replay"]
     assert api.ok("POST", "/game-test/play", json=common) == before
+
+
+def test_initial_win_policy_replays_actual_deferred_ui_events(api, monkeypatch):
+    from game_platform import ui_authoring as ui
+    from game_platform.agent_import import GameSubmission, prepare, publish_new_game
+
+    package = json.loads((Path(__file__).resolve().parents[1] /
+                          "games" / "declarative" / "tictactoe.json").read_text())
+    # Vary only the fixture's move selectors. The real rules and scene handle
+    # each tap; the mixed selector wins for the assigned actor in either case.
+    package["server_code"] += """
+function fixtureChoice(state, order) {
+  const cell = order.find(index => state.board[index] === -1);
+  return cell === undefined ? legal(state)[0] : {cell};
+}
+game.computerMove = state => fixtureChoice(state, [0, 1, 2]);
+game.randomMove = state => fixtureChoice(state, state.turn === 0 ? [3, 4, 8] : [3, 4, 5]);
+"""
+    package.update(category="abstract-strategy", popularity_score=50)
+    body = GameSubmission.model_validate(package)
+    platform = api.client.app.state.platform
+    game = publish_new_game(platform, body, package=prepare(body, changed_fields=set()))
+    candidate = api.ok("POST", f"/game-test/edits/{game.id}",
+                       json={"alternative_names": ["Opening policy fixture"]})
+    common = {"submission_id": candidate["submission_id"]}
+    assert api.ok("POST", "/game-test/server-check", json=common)["passed"]
+    play = "/game-test/play"
+    store = platform._store
+    ref = ui.progress_ref(store, common["submission_id"])
+    claims = ref.collection("opening_policy")
+    replay = ref.collection("replay")
+
+    monkeypatch.delenv(ui.OPENING_POLICY_OPT_IN, raising=False)
+    before = api.ok("POST", play, json={**common, "suggest": True})
+    assert before["goal"] == {"type": "win", "player_index": 0}
+    assert before["suggested_events"][:2] == [
+        {"type": "tap", "id": "cell_0"}, {"type": "tap", "id": "cell_1"},
+    ]
+    assert store.raw_get(claims.document("0")) is None
+
+    monkeypatch.setenv(ui.OPENING_POLICY_OPT_IN, "1")
+    store.set_game_published(game.id, False)
+    assert api.ok("POST", play, json={**common, "suggest": True}) == before
+    assert store.raw_get(claims.document("0")) is None
+    store.set_game_published(game.id, True)
+    preview = api.ok("POST", play, json={**common, "suggest": True})
+    events = [{"type": "tap", "id": f"cell_{cell}"} for cell in (0, 3, 1, 4, 2)]
+    assert preview["suggested_events"] == events
+    assert {key: value for key, value in preview.items() if key != "suggested_events"} == {
+        key: value for key, value in before.items() if key != "suggested_events"
+    }
+    claim = store.raw_get(claims.document("0"))
+    assert claim["status"] == "hit" and claim["selector"] == 0
+    assert claim["binding"]["inputs_hash"] == candidate["inputs_hash"]
+    assert claim["binding"]["seed"] == 903
+    assert [row["kind"] for row in json.loads(store.raw_get(replay.document("00000000"))["text"])] == ["start"]
+    assert store.raw_get(replay.document("00000001")) is None
+    assert api.ok("POST", play, json={**common, "suggest": True}) == preview
+    assert store.raw_get(claims.document("0")) == claim
+
+    with monkeypatch.context() as flag_off:
+        flag_off.delenv(ui.OPENING_POLICY_OPT_IN)
+        assert api.ok("POST", play, json={**common, "suggest": True}) == before
+    stale = api.ok("POST", play, json={
+        **common, "suggest": True, "revision": 1, "events": events[:1],
+    })
+    assert stale == {**before, "stale_revision": True}
+    target = store.get_game(game.id)
+    assert target is not None
+    store.put_game_version(replace(target, updated_at=target.updated_at + timedelta(seconds=1)))
+    assert api.ok("POST", play, json={**common, "suggest": True}) == before
+    store.put_game_version(target)
+    assert api.ok("POST", play, json={**common, "suggest": True}) == preview
+
+    submit_events = {**common, "revision": 0, "suggest": True}
+    assert api.request("POST", play, json={
+        **submit_events, "events": [{"type": "tap", "id": "unknown"}],
+    }).status_code == 422
+    assert store.raw_get(replay.document("00000001")) is None
+    advanced = api.ok("POST", play, json={**common, "revision": 0, "events": events[:1]})
+    assert advanced["revision"] == advanced["move_count"] == 1
+    request_preview = {**common, "suggest": True}
+    assert api.ok("POST", play, json=request_preview)["suggested_events"] == events[1:]
+    with monkeypatch.context() as flag_off:
+        flag_off.delenv(ui.OPENING_POLICY_OPT_IN)
+        stock_advanced = api.ok("POST", play, json=request_preview)
+    assert stock_advanced["suggested_events"][0] == {"type": "tap", "id": "cell_1"}
+
+    play_current = ui.play
+
+    def drift_during_play(*args, **kwargs):
+        progress, response = play_current(*args, **kwargs)
+        assert progress["ctx"]["move_count"] == 1 and progress["initial_win_policy"] == 0
+        store.put_game_version(replace(target, updated_at=target.updated_at + timedelta(seconds=1)))
+        return progress, response
+
+    with monkeypatch.context() as drift:
+        drift.setattr(ui, "play", drift_during_play)
+        assert api.ok("POST", play, json=request_preview) == stock_advanced
+    store.put_game_version(target)
+    assert api.ok("POST", play, json=request_preview)["suggested_events"] == events[1:]
+    assert store.raw_get(replay.document("00000002")) is None
+
+    second = api.ok("POST", play, json={**submit_events, "revision": 1, "events": events[1:]})
+    assert second["events_applied"] == 4
+    assert second["goal"] == {"type": "win", "player_index": 1}
+    assert second["scenario"] == 1 and second["revision"] == 2 and second["move_count"] == 0
+    assert second["completed"] == [
+        {"scenario": 0, "moves": 5, "outcome": {"kind": "win", "winner_ids": ["authoring-seat-0"]}},
+    ]
+    assert store.raw_get(claims.document("1"))["binding"]["seed"] == 904
+    second_events = [{"type": "tap", "id": f"cell_{cell}"} for cell in (3, 0, 4, 1, 8, 2)]
+    assert second["suggested_events"] == second_events
+    batch = [
+        row for revision in (1, 2)
+        for row in json.loads(store.raw_get(replay.document(f"{revision:08d}"))["text"])
+    ]
+    assert [row["event"] for row in batch if row["kind"] == "event"] == events
+    moves = [row for row in batch if row["kind"] == "move"]
+    assert [(row["seat"], row["seed"], row["source"]) for row in moves] == [
+        (ply % 2, 903 + ply, "ui") for ply in range(5)
+    ]
+    completed, opening = batch[-2:]
+    assert completed["terminal"] is True and completed["outcome"] == second["completed"][0]["outcome"]
+    assert opening["kind"] == "start" and opening["seed"] == 904
+
+    with monkeypatch.context() as flag_off:
+        flag_off.delenv(ui.OPENING_POLICY_OPT_IN)
+        stock_second = api.ok("POST", play, json={**common, "suggest": True})
+    real_scene_event = ui.scene_event
+    rejected = []
+
+    def unrepresentable(ui, message, frame, move, **kwargs):
+        if message["move_count"] == 0 and move == {"cell": 3}:
+            rejected.append(move)
+            raise ValueError("no offered UI action for the selected move")
+        return real_scene_event(ui, message, frame, move, **kwargs)
+
+    with monkeypatch.context() as inaccessible:
+        inaccessible.setattr(ui, "scene_event", unrepresentable)
+        assert api.ok("POST", play, json={**common, "suggest": True}) == stock_second
+        assert api.ok("POST", play, json={**common, "suggest": True}) == stock_second
+    assert rejected == [{"cell": 3}]
+    assert store.raw_get(replay.document("00000003")) is None
+    after = api.ok("POST", play, json={**common, "revision": 2, "events": second_events})
+    assert after["events_applied"] == 6
+    assert after["completed"][1] == {
+        "scenario": 1, "moves": 6, "outcome": {"kind": "win", "winner_ids": ["authoring-seat-1"]},
+    }
 
 
 def test_build_release_must_own_the_live_job_and_consumes_its_authorization(api):

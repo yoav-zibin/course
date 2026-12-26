@@ -1,6 +1,7 @@
 """Server-owned declarative play tests for a recorded game submission."""
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -17,6 +18,11 @@ from game_platform.game_ui_actions import Action, check_event, exercise_opening_
 MAX_PLAY_EVENTS = 16
 MAX_REPLAY_BATCH_BYTES = 512 * 1024
 MAX_REPLAY_BYTES = 32 * 1024 * 1024
+OPENING_POLICY_OPT_IN = "BUILDPLAY_INITIAL_WIN_POLICY_PILOT"
+OPENING_POLICY_MOVES = 200
+OPENING_POLICY_SEARCH_SECONDS = 1.5
+OPENING_POLICY_WORKER_TIMEOUT = 3
+OPENING_POLICY_CLAIM_SECONDS = 5
 
 
 class ReplayBatch:
@@ -125,6 +131,7 @@ class Play:
 
     def start(self):
         self.progress.pop("retry_policy", None)
+        self.progress.pop("initial_win_policy", None)
         item = self.current
         human = item.get("human_player_index")
         players = [
@@ -293,27 +300,40 @@ def _policy_move(runner, variation):
                              ctx=ctx, seed=seed)
 
 
-def winning_continuation(runner, *, policy_only=False):
-    """Try bounded selector variations for a simulated pass-and-play retry.
+def winning_continuation(runner, *, policy_only=False, opening=False):
+    """Try bounded selector variations for a simulated pass-and-play case.
 
     Return moves or a selector number. Recorded play must still realize each move
     through the actual UI and meet the original goal at the original seed.
     """
     progress = runner.progress
     winner = runner.current.get("winner")
-    if winner is None or not progress["attempt"] or progress["ctx"]["move_count"] >= 80:
+    if winner is None or progress["ctx"]["move_count"] >= 80:
+        return {}
+    if opening:
+        if not policy_only or progress["attempt"] or progress["ctx"]["move_count"]:
+            return {}
+    elif not progress["attempt"]:
         return {}
     desired = progress["ctx"]["players"][winner]["id"]
-    deadline = time.monotonic() + (20 if policy_only else 1.5)
-    budget = 3000 if policy_only else 200
-    limit = traces.MAX_MOVES_PER_MATCH if policy_only else 80
+    if opening:
+        search_seconds, budget, limit = OPENING_POLICY_SEARCH_SECONDS, OPENING_POLICY_MOVES, 80
+    elif policy_only:
+        search_seconds, budget, limit = 20, 3000, traces.MAX_MOVES_PER_MATCH
+    else:
+        search_seconds, budget, limit = 1.5, 200, 80
+    deadline = time.monotonic() + search_seconds
     try:
         for variation in range(6):
             trial = runner.progress = {**progress, "ctx": dict(progress["ctx"])}
             moves = {}
             while trial["result"]["turn"] is not None:
                 played = trial["ctx"]["move_count"] - progress["ctx"]["move_count"]
-                if budget <= 0 or played >= limit or time.monotonic() >= deadline:
+                if budget <= 0 or time.monotonic() >= deadline:
+                    return {}
+                if played >= limit:
+                    if opening:
+                        break
                     return {}
                 budget -= 1
                 seat = runner.seat()
@@ -321,6 +341,8 @@ def winning_continuation(runner, *, policy_only=False):
                 if not policy_only:
                     moves[trial["ctx"]["move_count"]] = move
                 runner.apply_move(seat, move)
+            if trial["result"]["turn"] is not None:
+                continue
             outcome = trial["result"].get("outcome") or {}
             if outcome.get("kind") == "win" and desired in outcome.get("winner_ids", []):
                 return {"retry_policy": variation} if policy_only else moves
@@ -332,12 +354,19 @@ def winning_continuation(runner, *, policy_only=False):
     return {}
 
 
-def suggest_events(body, progress, *, diagnostic=None):
+def suggest_events(body, progress, *, diagnostic=None, initial_policy=None, reject_initial_policy=None):
     """Preview a bot's moves as UI events without advancing recorded play."""
     runner = Play(body, deepcopy(progress))
     scenario = runner.progress["index"]
     desired_winner = runner.current.get("winner")
-    policy = progress.get("retry_policy") if diagnostic is not None and desired_winner is not None else None
+    policy = None
+    if diagnostic is not None and desired_winner is not None:
+        policy = progress.get("retry_policy")
+    using_initial_policy = (
+        diagnostic is not None and desired_winner is not None and policy is None and initial_policy is not None
+    )
+    if using_initial_policy:
+        policy = initial_policy
     plan = winning_continuation(runner) if diagnostic is not None and policy is None else {}
     events = []
     while len(events) < MAX_PLAY_EVENTS:
@@ -385,10 +414,16 @@ def suggest_events(body, progress, *, diagnostic=None):
             path = scene_event(runner.ui, trial["message"], frame, move, alternatives=alternatives,
                                budget=180, depth=MAX_PLAY_EVENTS - len(events), return_path=True,
                                diagnose=diagnostic is not None and not events)
+            if using_initial_policy and not events and (not path or len(path) > MAX_PLAY_EVENTS):
+                raise ValueError("The opening policy has no usable first UI action")
             if len(events) + len(path) > MAX_PLAY_EVENTS:
                 break
             runner.events(path)
         except (ValueError, GameLogicError, InvalidMoveError) as exc:
+            if using_initial_policy and not events:
+                if reject_initial_policy is not None:
+                    reject_initial_policy()
+                return suggest_events(body, progress, diagnostic=diagnostic)
             if diagnostic is not None and not events:
                 diagnostic.update(area=area, actor=seat, ply=move_number, seed=trial["seed"],
                                   problem=str(exc)[:1200],
@@ -405,10 +440,60 @@ def suggest_events(body, progress, *, diagnostic=None):
     return events
 
 
+def suggest_deferred_events(store, submission, body, progress, *, target_revision, diagnostic):
+    """Authorize a saved opening policy for this live suggestion only."""
+    if (os.environ.get(OPENING_POLICY_OPT_IN) != "1" or not target_revision
+            or target_revision != submission.get("target_revision")
+            or target_revision != progress.get("target_revision") or progress["attempt"] != 0):
+        return suggest_events(body, progress, diagnostic=diagnostic)
+
+    fresh = opening_policy_progress(store, submission, body, progress, target_revision=target_revision)
+    if fresh is None or fresh.get("initial_win_policy") is None:
+        return suggest_events(body, progress if fresh is None else fresh, diagnostic=diagnostic)
+    if fresh["ctx"]["move_count"] or fresh.get("action_count"):
+        # The opening transaction checked the live target. Advanced previews
+        # skip that transaction, so recheck the target before using its selector.
+        with store.atomic():
+            current = _opening_policy_target_matches(store, body.game_id, target_revision)
+        if not current:
+            return suggest_events(body, fresh, diagnostic=diagnostic)
+    return suggest_events(
+        body, fresh, diagnostic=diagnostic, initial_policy=fresh["initial_win_policy"],
+        reject_initial_policy=lambda: _discard_initial_policy(store, submission, fresh),
+    )
+
+
+def _opening_policy_target_matches(store, game_id, target_revision):
+    game = store.get_game_without_code(game_id)
+    return (game is not None and not game.deleted and game.published
+            and [game.version, traces._iso(game.updated_at)] == target_revision)
+
+
+def _discard_initial_policy(store, submission, progress):
+    from game_platform.service import ConflictError
+
+    ref = progress_ref(store, submission["id"])
+    try:
+        with store.atomic():
+            row = store.raw_get(ref)
+            if not row or row.get("complete") or row.get("game_id"):
+                return
+            fresh = json.loads(traces._read_chunks(store, ref, row["chunks"]))
+            binding = ("index", "attempt", "revision", "seed", "target_revision", "initial_win_policy")
+            if any(fresh.get(key) != progress.get(key) for key in binding):
+                return
+            # Keep the claim so this opening cannot start another scout.
+            del fresh["initial_win_policy"]
+            chunks = traces._write_chunks(store, ref, traces.canonical_json(fresh))
+            store.raw_put(ref, {**row, "chunks": chunks})
+    except ConflictError:
+        # This result belongs to an older response. A newer batch can decline
+        # the selector independently without changing the replay.
+        pass
+
+
 def _long_retry_policy(store, ref, body, revision):
     """Search outside the transaction. Only a selector number crosses back."""
-    from game_platform.game_builder_worker import environment
-
     with store.atomic():
         row = store.raw_get(ref)
         if not row or row.get("complete") or row.get("game_id"):
@@ -417,12 +502,23 @@ def _long_retry_policy(store, ref, body, revision):
     if (prior["revision"] != revision or not prior.get("failure") or prior["ctx"]["move_count"] < 80
             or scenarios(body)[prior["index"]].get("winner") is None):
         return None
+    return _policy_worker(body, prior["index"], prior["attempt"] + 1)
+
+
+def _policy_worker(body, index, attempt, *, opening=None):
+    from game_platform.game_builder_worker import environment
+
     data = {"body": {key: getattr(body, key) for key in (
         "server_code", "unit_tests", "allowed_player_counts", "all_state_public", "declarative_ui")},
-            "index": prior["index"], "attempt": prior["attempt"] + 1}
+            "index": index, "attempt": attempt}
+    if opening is not None:
+        data["body"]["supported_match_kinds"] = body.supported_match_kinds
+        data["opening"] = opening
+    flag = "--initial-win-policy" if opening is not None else "--retry-policy"
     try:
-        result = subprocess.run([sys.executable, "-m", "game_platform.ui_authoring", "--retry-policy"],
-                                input=json.dumps(data).encode(), env=environment(), timeout=25,
+        result = subprocess.run([sys.executable, "-m", "game_platform.ui_authoring", flag],
+                                input=json.dumps(data).encode(), env=environment(),
+                                timeout=OPENING_POLICY_WORKER_TIMEOUT if opening is not None else 25,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True)
         answer = json.loads(result.stdout)
         policy = answer.get("retry_policy") if isinstance(answer, dict) else None
@@ -431,6 +527,78 @@ def _long_retry_policy(store, ref, body, revision):
     except (OSError, ValueError, subprocess.SubprocessError):
         pass
     return None
+
+
+def opening_policy_progress(store, submission, body, progress, *, target_revision):
+    """Scout once for an untouched opening; keep simulated moves out of the replay."""
+    if (os.environ.get(OPENING_POLICY_OPT_IN) != "1" or not submission.get("defer_publication")
+            or not body.game_id or not target_revision or target_revision != submission.get("target_revision")
+            or progress["attempt"] != 0 or progress.get("action_count") != 0
+            or progress["ctx"]["move_count"] != 0 or type(progress.get("seed")) is not int):
+        return progress
+    index = progress["index"]
+    config = scenarios(body)[index]
+    if config["mode"] != "pass_and_play" or config["num_players"] != 2 or config.get("winner") is None:
+        return progress
+
+    from game_platform.service import ConflictError
+
+    ref = progress_ref(store, submission["id"])
+    claim_ref = ref.collection("opening_policy").document(str(index))
+    opening = {"seed": progress["seed"], "configuration": config}
+    binding = {"inputs_hash": submission["inputs_hash"], "target_revision": target_revision,
+               "scenario": index, "attempt": 0, "revision": progress["revision"], **opening}
+
+    def read_opening():
+        row = store.raw_get(ref)
+        if not row or row.get("complete") or row.get("game_id"):
+            return None, None
+        fresh = json.loads(traces._read_chunks(store, ref, row["chunks"]))
+        if (fresh["index"], fresh["attempt"], fresh["revision"], fresh.get("seed"), fresh.get("action_count"),
+                fresh["ctx"]["move_count"], fresh["target_revision"]) != (
+                index, 0, binding["revision"], opening["seed"], 0, 0, target_revision):
+            return None, None
+        if not _opening_policy_target_matches(store, body.game_id, target_revision):
+            return None, None
+        return row, fresh
+
+    try:
+        with store.atomic():
+            _, fresh = read_opening()
+            if fresh is None:
+                return None
+            claim = store.raw_get(claim_ref)
+            if claim is not None:
+                if claim.get("binding") != binding:
+                    return None
+                if claim["status"] == "pending":
+                    # A repeat suggestion must still work if the initiating
+                    # worker exited. Stock offers supersede the pending scout.
+                    store.raw_put(claim_ref, {**claim, "status": "stock"})
+                return fresh
+            claim = {"binding": binding, "status": "pending", "expires_at": time.time() + OPENING_POLICY_CLAIM_SECONDS}
+            store.raw_put(claim_ref, claim)
+    except ConflictError:
+        return None
+
+    policy = _policy_worker(body, index, 0, opening=opening)
+    try:
+        with store.atomic():
+            row, fresh = read_opening()
+            prior = store.raw_get(claim_ref)
+            if prior != claim:
+                return fresh
+            if fresh is None or time.time() >= claim["expires_at"]:
+                store.raw_put(claim_ref, {**claim, "status": "discarded"})
+                return fresh
+            if policy is not None:
+                fresh["initial_win_policy"] = policy
+                chunks = traces._write_chunks(store, ref, traces.canonical_json(fresh))
+                store.raw_put(ref, {**row, "chunks": chunks})
+            store.raw_put(claim_ref, {**claim, "status": "hit" if policy is not None else "miss", "selector": policy})
+            return fresh
+    except ConflictError:
+        return None
 
 
 def play(store, submission, body, payload, *, target_revision=None):
@@ -490,15 +658,22 @@ def play(store, submission, body, payload, *, target_revision=None):
     return progress, response
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["--retry-policy"]:
+if __name__ == "__main__" and sys.argv[1:] in (["--retry-policy"], ["--initial-win-policy"]):
     from types import SimpleNamespace
     from game_platform.game_builder_worker import restrict
 
-    restrict(cpu_seconds=15)
+    opening = sys.argv[1] == "--initial-win-policy"
+    restrict(cpu_seconds=2 if opening else 15)
     request = json.load(sys.stdin)
     candidate = SimpleNamespace(**request["body"])
     search = Play(candidate, {"index": request["index"], "attempt": request["attempt"]})
+    if opening and (search.current != request["opening"]["configuration"]
+                    or request["attempt"] != 0 or search.current["mode"] != "pass_and_play"
+                    or search.current["num_players"] != 2 or search.current.get("winner") is None):
+        raise ValueError("Invalid opening policy case")
     # Simulation only. The recorded path always runs with per-call isolation.
     search.logic = ContractLogic(candidate.server_code, candidate.unit_tests, isolate_calls=False)
     search.start()
-    print(json.dumps(winning_continuation(search, policy_only=True)))
+    if opening and search.progress["seed"] != request["opening"]["seed"]:
+        raise ValueError("Invalid opening policy seed")
+    print(json.dumps(winning_continuation(search, policy_only=True, opening=opening)))

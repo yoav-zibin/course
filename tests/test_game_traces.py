@@ -499,3 +499,71 @@ def test_run_server_checks_records_walk_metadata(body):
     assert report["states_visited"] >= 4  # n = 0..3
     assert report["terminal_states"] >= 1
     assert report["duration_ms"] >= 0
+
+
+@pytest.mark.parametrize("outcome", ["hit", "miss", "competing", "expired", "advanced", "changed_target"])
+def test_initial_win_policy_claim_is_once_and_cannot_attach_to_new_state(store, monkeypatch, outcome):
+    from types import SimpleNamespace
+
+    from game_platform import ui_authoring as ui
+
+    revision = [3, "2026-01-01T00:00:00+00:00"]
+    submission = {"id": "example", "inputs_hash": "example-inputs", "defer_publication": True,
+                  "target_revision": revision}
+    body = SimpleNamespace(game_id="existing")
+    config = {"mode": "pass_and_play", "num_players": 2, "winner": 1}
+    progress = {"index": 0, "attempt": 0, "revision": 0, "seed": 903, "action_count": 0,
+                "ctx": {"move_count": 0}, "target_revision": revision}
+    ref = ui.progress_ref(store, submission["id"])
+    claim_ref = ref.collection("opening_policy").document("0")
+    current = SimpleNamespace(version=3, updated_at=revision[1], deleted=False, published=True)
+    monkeypatch.setattr(store, "get_game_without_code", lambda game_id: current)
+    monkeypatch.setattr(ui, "scenarios", lambda candidate: [config])
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(ui, "time", SimpleNamespace(time=lambda: clock.now))
+
+    def write_progress(value):
+        with store.atomic():
+            count = gt._write_chunks(store, ref, gt.canonical_json(value))
+            store.raw_put(ref, {"chunks": count, "complete": False})
+
+    write_progress(progress)
+
+    def scout():
+        return ui.opening_policy_progress(store, submission, body, progress, target_revision=revision)
+
+    monkeypatch.delenv(ui.OPENING_POLICY_OPT_IN, raising=False)
+    assert scout() == progress and store.raw_get(claim_ref) is None
+    monkeypatch.setenv(ui.OPENING_POLICY_OPT_IN, "1")
+    calls = []
+
+    def worker(candidate, scenario, attempt, *, opening):
+        assert not getattr(store._local, "uow", None)
+        calls.append((candidate, scenario, attempt, opening))
+        if outcome == "competing":
+            assert scout() == progress
+        if outcome == "expired":
+            clock.now += ui.OPENING_POLICY_CLAIM_SECONDS
+        if outcome == "advanced":
+            write_progress({**progress, "revision": 1, "action_count": 1, "ctx": {"move_count": 1}})
+        if outcome == "changed_target":
+            current.version = 4
+        return None if outcome == "miss" else 0
+
+    monkeypatch.setattr(ui, "_policy_worker", worker)
+    result = scout()
+    if outcome == "hit":
+        assert result == {**progress, "initial_win_policy": 0}
+    elif outcome in {"miss", "competing", "expired"}:
+        assert result == progress
+    else:
+        assert result is None
+    assert scout() == result
+    assert calls == [(body, 0, 0, {"seed": 903, "configuration": config})]
+    claim = store.raw_get(claim_ref)
+    expected = {"hit": "hit", "miss": "miss", "competing": "stock"}.get(outcome, "discarded")
+    assert claim["status"] == expected and claim["binding"]["configuration"] == config
+    row = store.raw_get(ref)
+    authoritative = json.loads(gt._read_chunks(store, ref, row["chunks"]))
+    assert ("initial_win_policy" in authoritative) == (outcome == "hit")
+    assert authoritative["revision"] == (1 if outcome == "advanced" else 0)
