@@ -54,6 +54,11 @@ test('player screens hide game revisions while saved matches retain their exact 
     expect(await page.locator('body').innerText()).not.toMatch(/\bv\s*1\b|\bversion\s*1\b/i);
     await page.screenshot({path:info.outputPath(`game-detail-metadata-${width}.png`)});
   }
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await expect(leaderboard.getByText('No ranked players yet.',{exact:true})).toBeVisible();
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('metadata-community-and-leaderboard.png')});
   await expect.poll(()=>cachedPackageIdentity(page,gameId,1)).toEqual({id:gameId,version:1});
 
   // State visibility changes the playable package; wording alone keeps its version.

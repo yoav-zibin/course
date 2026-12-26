@@ -44,7 +44,7 @@ test('a game deep link requires login and resumes at the requested game',async({
   await expect(page.locator('html')).not.toHaveAttribute('data-catalog-during-game-login','true');
 });
 
-test('a permanent community link resumes at the active match after guest login',async({page,request})=>{
+test('a permanent community link resumes at the active match after guest login',async({page,request},info)=>{
   const gameId=await createGame(request,uniqueName('Community link'));
   const response=await request.get('/games/'+gameId);
   expect(response.ok()).toBeTruthy();
@@ -61,14 +61,30 @@ test('a permanent community link resumes at the active match after guest login',
   await login.getByRole('button',{name:'Continue as guest',exact:true}).click();
   const first=await (await joined).json();
   expect(first.target_player_count).toBe(2);
-  await expect(page.getByTestId('community-turn')).toContainText('Community match');
+  expect(first.community_player_index).toEqual(expect.any(Number));
+  const yourTurn=first.turn_of_player_indices.includes(first.community_player_index);
+  const turn=page.getByTestId('community-turn');
+  const board=page.getByTestId('game-stage').locator('svg').first();
+  const cell=page.getByRole('button',{name:'Cell 1',exact:true});
+  async function captureBoard(checkpoint:string){
+    await expect(turn.getByText(`Community match · You play as Player ${first.community_player_index+1}`,{exact:true})).toBeInViewport({ratio:1});
+    await expect(turn.getByText(yourTurn?'Your turn':'Waiting for another player',{exact:true})).toBeInViewport({ratio:1});
+    await expect(board).toBeInViewport({ratio:1});
+    if(yourTurn)await expect(cell).toBeEnabled();
+    else await expect(cell).toHaveCount(0);
+    await page.screenshot({path:info.outputPath(`community-${checkpoint}.png`)});
+  }
+  await captureBoard('after-login');
   await expect(page).toHaveURL(new RegExp(path+'$'));
 
   const rejoined=page.waitForResponse(response=>response.request().method()==='POST'&&
     new URL(response.url()).pathname==='/matches'+path);
   await page.reload();
-  expect((await (await rejoined).json()).id).toBe(first.id);
-  await expect(page.getByTestId('community-turn')).toBeVisible();
+  expect(await (await rejoined).json()).toMatchObject({
+    id:first.id,community_player_index:first.community_player_index,
+    turn_of_player_indices:first.turn_of_player_indices,
+  });
+  await captureBoard('after-reload');
 });
 
 test('the legacy single-player route stays locked while signed out',async({page,baseURL})=>{

@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {expectPaintedMarks, showFully, createGame, createUser, loginAs, uniqueName} from './helpers';
 
-test('the host can add a previous opponent and immediately play the first move', async ({page, request}) => {
+test('the host can add a previous opponent and immediately play the first move', async ({page, request}, info) => {
   const host = await createUser(request, uniqueName('Host'));
   const opponent = await createUser(request, uniqueName('Previous opponent'));
   const gameId = await createGame(request, uniqueName('Previous opponent game'));
@@ -14,6 +14,11 @@ test('the host can add a previous opponent and immediately play the first move',
   await loginAs(page, host);
   const invite=page.getByTestId('play-online').getByRole('button', {name: 'Invite your friends to play'});
   await page.goto(`/portal#game=${gameId}`).then(()=>invite.waitFor());
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await expect(leaderboard.getByText('No ranked players yet.', {exact: true})).toBeVisible();
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('previous-opponents-community-and-leaderboard.png')});
   await showFully(invite);
   await invite.click();
   await page.getByRole('dialog', {name: 'Multiplayer', exact: true})
@@ -30,9 +35,12 @@ test('the host can add a previous opponent and immediately play the first move',
   await expect(page.getByText(opponent.display_name, {exact: true})).toBeInViewport({ratio:1});
   await expect(page.getByText('1500 Elo', {exact: true}).last()).toBeInViewport({ratio:1});
   await expect(add).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('previous-opponent-in-lobby.png')});
   const cell = page.getByRole('button', {name: 'Cell 1', exact: true});
   await add.click().then(()=>cell.waitFor());
   await expect(cell).toBeVisible();
+  await expect(cell).toBeEnabled();
+  await page.screenshot({path:info.outputPath('previous-opponent-host-opening-turn.png')});
   const moved = page.waitForResponse(response =>
     response.request().method() === 'POST' && /\/matches\/[^/]+\/moves$/.test(new URL(response.url()).pathname));
   // The real response can arrive during a capture. Keep both the pending
@@ -46,6 +54,7 @@ test('the host can add a previous opponent and immediately play the first move',
   try{
     const sending=page.getByTestId('sending-move');
     await cell.click().then(()=>expect(sending).toBeInViewport({ratio:1}));
+    await page.screenshot({path:info.outputPath('previous-opponent-first-move-pending.png')});
   }finally{release();}
   const move = await moved;
   expect(move.ok(), await move.text()).toBeTruthy();
@@ -56,4 +65,5 @@ test('the host can add a previous opponent and immediately play the first move',
   await expect(turn).toContainText(opponent.display_name);
   await expect.poll(()=>turn.evaluate(node=>node.scrollHeight<=node.clientHeight+1&&node.scrollWidth<=node.clientWidth+1)).toBe(true);
   await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('previous-opponent-first-move-painted.png')});
 });
