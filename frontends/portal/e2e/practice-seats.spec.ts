@@ -366,7 +366,7 @@ test('clicking a scene action submits edits made in browser text fields',async({
   expect((await savedMatch(page,id))?.move_count).toBe(1);
 });
 
-test('fixed-count and solo games skip the selector and mixed games default above one',async({page})=>{
+test('fixed-count and solo games skip the selector and mixed games default above one',async({page},info)=>{
   const invite=page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true});
   const countsByGame:Record<string,number[]>={'practice-fixed':[2],'practice-mixed':[1,4,3],'practice-solo':[1]};
   await page.route(url=>/^\/games\/practice-(?:fixed|mixed|solo)(?:\/versions\/1)?$/.test(url.pathname),route=>{
@@ -376,6 +376,9 @@ test('fixed-count and solo games skip the selector and mixed games default above
   await page.goto('/portal#game=practice-fixed').then(()=>page.getByTestId('play-computer').waitFor());
   await expect(page.getByTestId('play-computer')).toBeVisible();await expect(page.getByTestId('play-pass')).toBeVisible();
   await expect(page.getByRole('button',{name:/^Players: /})).toHaveCount(0);
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await showFully(leaderboard);
+  await page.screenshot({path:info.outputPath('fixed-count-game-leaderboard.png')});
   await page.goto('/portal#game=practice-mixed').then(()=>page.getByRole('button',{name:'Players: 3',exact:true}).waitFor());
   await expect(page.getByRole('button',{name:/^Players: /})).toHaveText(['1','3','4']);
   await expect(page.getByRole('button',{name:'Players: 3',exact:true})).toHaveAttribute('aria-pressed','true');
@@ -392,6 +395,8 @@ test('fixed-count and solo games skip the selector and mixed games default above
   await expect(page.getByRole('button',{name:/^Players: /})).toHaveCount(0);
   const local=page.getByTestId('play-pass');
   await expect(local.getByRole('heading',{name:'Single player',exact:true})).toBeVisible();
+  await showFully(leaderboard);
+  await page.screenshot({path:info.outputPath('solo-game-leaderboard.png')});
   await local.getByRole('button',{name:'Start game',exact:true}).click();
   await expect(page.getByRole('button',{name:'Advance',exact:true})).toBeVisible();
 });
