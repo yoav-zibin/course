@@ -6,9 +6,23 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createInterface} from 'node:readline';
 import {setTimeout as delay} from 'node:timers/promises';
+import {pathToFileURL} from 'node:url';
 import {perform} from './blind-play-host.mjs';
 
 const [catalog, output] = process.argv.slice(2);
+
+export async function checkObservationOrdinal(previous, view, eventsFrom) {
+  assert(Number.isSafeInteger(view.ordinal) && view.ordinal > previous, 'Observation ordinals must increase');
+  if (view.ordinal === previous + 1) return;
+  const skipped = (await eventsFrom()).filter(event =>
+    event.kind === 'observation' && event.ordinal > previous && event.ordinal < view.ordinal);
+  assert.equal(skipped.length, view.ordinal - previous - 1, 'Skipped observations must be archived');
+  for (const [index, event] of skipped.entries()) {
+    assert.equal(event.ordinal, previous + index + 1);
+    assert.equal(event.seat, view.seat);
+    assert.equal(event.delivered, false);
+  }
+}
 
 async function testStationaryMobileScroll() {
   const touchEvents = [];
@@ -59,7 +73,8 @@ async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog, waitFo
     const result = await act({action: 'observe'});
     assert(result.ok, `Observation failed at ${stage}`);
     assert.equal(result.view.seat, seat);
-    assert.equal(result.view.ordinal, ++observationOrdinal);
+    await checkObservationOrdinal(observationOrdinal, result.view, eventsFrom);
+    observationOrdinal = result.view.ordinal;
     assert(!Object.hasOwn(result.view, 'metadata_synchronized'));
     assert.equal(result.view.screenshot.mime_type, 'image/jpeg');
     assert.equal(Buffer.from(result.view.screenshot.data, 'base64').subarray(0, 2).toString('hex'), 'ffd8');
@@ -236,20 +251,22 @@ async function scenario(mode, mobile, {scrollOnly = false, rosterCatalog, waitFo
   }
 }
 
-await testStationaryMobileScroll();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await testStationaryMobileScroll();
 
-const [boardFixture] = JSON.parse(await readFile(catalog, 'utf8'));
-const rosterCatalog = path.join(output, 'roster-catalog.json');
-const gameRules = Array.from({length: 13}, () =>
-  'Take your turn by choosing an open square. You can review the board and rules whenever you need them.',
-).join('\n\n');
-await writeFile(rosterCatalog, JSON.stringify([{
-  ...boardFixture, id: 'blind-smoke-roster', name: 'Roster selection fixture',
-  allowed_player_counts: [2, 3, 4], game_logic_rules: gameRules,
-}]));
+  const [boardFixture] = JSON.parse(await readFile(catalog, 'utf8'));
+  const rosterCatalog = path.join(output, 'roster-catalog.json');
+  const gameRules = Array.from({length: 13}, () =>
+    'Take your turn by choosing an open square. You can review the board and rules whenever you need them.',
+  ).join('\n\n');
+  await writeFile(rosterCatalog, JSON.stringify([{
+    ...boardFixture, id: 'blind-smoke-roster', name: 'Roster selection fixture',
+    allowed_player_counts: [2, 3, 4], game_logic_rules: gameRules,
+  }]));
 
-await scenario('multiplayer', true, {rosterCatalog});
-await scenario('pass_and_play', true, {scrollOnly: true});
-await scenario('pass_and_play', true);
-await scenario('computer', false);
-await scenario('multiplayer', false, {waitForTurn:true});
+  await scenario('multiplayer', true, {rosterCatalog});
+  await scenario('pass_and_play', true, {scrollOnly: true});
+  await scenario('pass_and_play', true);
+  await scenario('computer', false);
+  await scenario('multiplayer', false, {waitForTurn:true});
+}

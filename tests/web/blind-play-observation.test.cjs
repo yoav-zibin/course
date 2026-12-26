@@ -20,6 +20,12 @@ async function turnProbe(ariaLabel) {
     setSending(active) {
       children['[data-testid="sending-move"]'] = active ? visible : null;
     },
+    setDialog(active) {
+      nodes['[role="dialog"][aria-modal="true"]'] = active ? visible : null;
+    },
+    setFinished() {
+      nodes['[data-testid="finished-board-actions"]'] = visible;
+    },
   };
 }
 
@@ -36,4 +42,24 @@ test('an online board remains unavailable until its move submission clears', asy
   assert.equal(check('Player 2'), false);
   setSending(false);
   assert.equal(check('Player 2'), true);
+});
+
+test('an online board and its result remain unavailable while a Portal dialog blocks input', async () => {
+  const {check, setDialog, setFinished} = await turnProbe('Current turn · Player 2');
+  assert.equal(check('Player 2'), true);
+  setDialog(true);
+  assert.equal(check('Player 2'), false);
+  setFinished();
+  assert.equal(check('Player 1'), false);
+  setDialog(false);
+  assert.equal(check('Player 1'), true);
+});
+
+test('the smoke reviewer accepts a recapture only when the skipped frame was archived without delivery', async () => {
+  const {checkObservationOrdinal} = await import('../../audit/blind-play-smoke.mjs');
+  const view = {seat: 2, ordinal: 3};
+  const disputed = {kind: 'observation', seat: 2, ordinal: 2, delivered: false};
+  await checkObservationOrdinal(1, view, async () => [disputed]);
+  await assert.rejects(checkObservationOrdinal(1, view, async () => []), /must be archived/);
+  await assert.rejects(checkObservationOrdinal(1, view, async () => [{...disputed, delivered: true}]));
 });
