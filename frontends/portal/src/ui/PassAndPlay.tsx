@@ -1,5 +1,5 @@
 import React,{useLayoutEffect,useRef,useState} from 'react';
-import {Platform,type TextInputInstance} from 'react-native';
+import {Platform,useWindowDimensions,type TextInputInstance} from 'react-native';
 import {copyText,t} from '../platform/i18n';
 import {visibleErrorMessage} from '../core/account-scope';
 import {Button,Dialog,Field,Notice,Row,usePendingAction} from './components';
@@ -38,6 +38,7 @@ export function PassAndPlayNames({players,displayName,pending,onClose,onStart,sh
 
 export function PassAndPlayDialog(props: Omit<NameFormProps,'pending'>) {
   const {pending,perform}=usePendingAction();
+  const {height}=useWindowDimensions();
   const [error,setError]=useState('');
   const [shown,setShown]=useState(false);
   const start=(names:string[])=>perform(async()=>{
@@ -46,7 +47,7 @@ export function PassAndPlayDialog(props: Omit<NameFormProps,'pending'>) {
     catch(error) {setError(visibleErrorMessage(error)??'');}
   });
   return <Dialog visible title={copyText('Pass and play')} onClose={pending?undefined:props.onClose}
-    onShow={()=>setShown(true)} avoidKeyboard>
+    onShow={()=>setShown(true)} avoidKeyboard compact={Platform.OS==='web'&&height<240}>
     <PassAndPlayNames {...props} pending={pending} onStart={start} shown={shown}/>
     {error&&<Notice error>{error}</Notice>}
   </Dialog>;
