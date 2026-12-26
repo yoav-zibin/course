@@ -181,8 +181,11 @@ test('a sign-in link confirmation belongs only to the address that requested it'
     if(recipients.length===1)await delayed;
     await route.fulfill({json:{expires_in_seconds:900}});
   });
-  await page.goto('/');
-  await page.getByRole('button',{name:'Continue with: Email',exact:true}).click();
+  const emailOption=page.getByRole('button',{name:'Continue with: Email',exact:true});
+  await page.goto('/').then(()=>expect(emailOption).toBeInViewport({ratio:1}));
+  await expect(page.getByRole('button',{name:'Test Google sign-in',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('link-login-options.png')});
+  await emailOption.click();
   const email=page.getByRole('textbox',{name:'Email',exact:true});
   const send=page.getByRole('button',{name:'Email me a sign-in link',exact:true});
   const sent=page.getByText(/Check your email for your sign-in link/);
@@ -939,6 +942,10 @@ test('a Muse link selects its tester with another account already signed in', as
   await expect(profile.getByText('Shared review account. Use test data only.', {exact: true})).toBeInViewport({ratio: 1});
   await expect(profile.getByRole('button', {name: 'Log out', exact: true})).toBeInViewport({ratio: 1});
   await page.screenshot({path: info.outputPath('muse-selected-account.png')});
+  const previews=page.getByText('Show message previews',{exact:true});
+  await showFully(previews);
+  await expect(page.getByRole('heading',{name:'Account push notifications',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('muse-selected-notification-preferences.png')});
 });
 
 test('saved Google login survives quota pressure and an empty first document on restart', async ({page, request, context}, info) => {
