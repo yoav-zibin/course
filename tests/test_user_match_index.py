@@ -127,8 +127,9 @@ def test_finished_match_totals_include_legacy_memberships_and_respect_visibility
         user_ref = store.ref("users", peer)
         user = store.raw_get(user_ref)
         entries = user["match_ids"]["entries"]
-        entries[finished[0]] = entries[finished[0]][:5]
-        entries[finished[1]] = entries[finished[1]][:3]
+        for match_id, legacy_length in zip(finished[:2], (5, 3), strict=True):
+            storage_key = store.ref("matches", match_id).id
+            entries[storage_key] = entries[storage_key][:legacy_length]
         store.raw_put(user_ref, user)
 
         path = "/v2/match-rows"
