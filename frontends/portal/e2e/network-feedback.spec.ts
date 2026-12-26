@@ -35,11 +35,15 @@ test('creating an invite shows immediate feedback and accepts one press',async({
   const gameId=await createGame(request,uniqueName('Slow invite game'));
   await loginAs(page,await createUser(request,uniqueName('Slow invite owner')));
   const invite=page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play'});
+  const leaderboard=page.getByTestId('game-leaderboard');
   // The leaderboard adds scroll range below the choices after the invite is enabled.
   await page.goto(`/portal#game=${gameId}`).then(async()=>{
     await expect(invite).toBeEnabled();
-    await expect(page.getByText('No ranked players yet.',{exact:true})).toBeVisible();
+    await expect(leaderboard.getByText('No ranked players yet.',{exact:true})).toBeVisible();
   });
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('invite-community-and-leaderboard.png')});
   // A wrapped game name can put the bottom of Invite below the fold.
   await showFully(page.getByTestId('play-online'));
   await expect(invite).toBeInViewport({ratio:1});

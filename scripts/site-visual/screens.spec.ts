@@ -782,8 +782,9 @@ test('a rejected report keeps its draft and can be resent without the image',asy
     return screenshot?route.fulfill({status:413,json:{detail:error}}):
       route.fulfill({status:201,json:{id:'BP-42',status:'open'}});
   });
-  await page.goto('/portal');
   const login=page.getByRole('dialog',{name:'Log in',exact:true});
+  await page.goto('/portal').then(()=>expect(login.getByRole('button',{name:'Play as guest',exact:true})).toBeInViewport({ratio:1}));
+  await page.screenshot({path:info.outputPath('report-login-ready.png')});
   await login.getByTestId('bug-report-button').click();
   const report=page.getByRole('dialog',{name:'Report a bug or feature request',exact:true});
   const description=report.getByRole('textbox',{name:'Bug or feature request'});
@@ -802,6 +803,7 @@ test('a rejected report keeps its draft and can be resent without the image',asy
   await expect(report.getByText(error,{exact:true})).toBeInViewport({ratio:1});
   await expect(description).toHaveValue(text);
   await expect(button('Send report')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('report-rejected-with-draft.png')});
   await button('Remove screenshot').click();
   await expect(button('Restore screenshot')).toBeVisible();
   await expect(report.getByText(error,{exact:true})).toHaveCount(0);
@@ -809,6 +811,7 @@ test('a rejected report keeps its draft and can be resent without the image',asy
   await page.screenshot({path:info.outputPath('report-without-screenshot.png')});
   await send();
   await expect(report.getByText('Thanks! Your report was sent.')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('report-resent.png')});
   expect(submissions).toEqual([{text,image:true},{text,image:false}]);
   await button('Close').click();
   await expect(login).toBeVisible();

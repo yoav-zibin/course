@@ -270,7 +270,7 @@ test('game details show a shared player count and align play actions',async({pag
   await expect(seats).toBeInViewport({ratio:1});
 });
 
-test('phone game details keep the rules and all play modes reachable',async({page})=>{
+test('phone game details keep the rules and all play modes reachable',async({page},info)=>{
   await page.setViewportSize({width:390,height:844});
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:{...fixture,game_logic_rules:'Advance once on your turn.'}}));
   await page.goto('/portal#game=practice-seat-fixture').then(()=>page.getByTestId('play-computer').waitFor());
@@ -279,7 +279,10 @@ test('phone game details keep the rules and all play modes reachable',async({pag
   const multiplayer=page.getByTestId('play-online');
   await expect(rules).toBeInViewport();
   await rules.click();
-  await expect(page.getByTestId('game-instructions')).toHaveText('Advance once on your turn.');
+  const instructions=page.getByTestId('game-instructions');
+  await expect(instructions).toHaveText('Advance once on your turn.');
+  await expect(instructions).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('phone-game-rules.png')});
   await rules.click();
   const computerBounds=await computer.boundingBox();
   const onlineBounds=await multiplayer.boundingBox();
@@ -287,11 +290,15 @@ test('phone game details keep the rules and all play modes reachable',async({pag
   expect(onlineBounds!.y).toBeGreaterThanOrEqual(computerBounds!.y+computerBounds!.height);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).scrollIntoViewIfNeeded();
   await expect(page.getByTestId('play-pass')).toBeInViewport();
-  for(const mode of ['computer','online','pass','random']){
+  for(const mode of ['computer','online','pass','random','community']){
     const action=page.getByTestId('play-'+mode).getByRole('button');
     await action.scrollIntoViewIfNeeded();
     await expect(action).toBeInViewport({ratio:1});
   }
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('phone-game-community-and-leaderboard.png')});
 });
 
 test('clicking a scene action submits edits made in browser text fields',async({page})=>{

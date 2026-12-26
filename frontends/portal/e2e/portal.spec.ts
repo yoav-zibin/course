@@ -202,6 +202,12 @@ test('short screens refit the complete board after rotation and resizing without
   const board=page.getByLabel('Game board. Use pieces and highlighted destinations.');
   const canvas=board.locator('svg').first();await expect(page.getByRole('button',{name:'Cell 9',exact:true})).toBeAttached();
   await expect(page).toHaveURL(/\/match\/[a-z]+$/);
+  const lastCell=page.getByRole('button',{name:'Cell 9',exact:true});
+  const pending=page.getByTestId('board-input-pending');
+  await expect(pending).toHaveCount(0);
+  await expect(lastCell).toHaveAttribute('aria-disabled','false');
+  await expect(lastCell).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('fitted-opening-board.png')});
   const route=page.url(),id=await currentMatchId(page);
   const savedMoves=()=>page.evaluate(id=>{for(const key of Object.keys(localStorage).filter(key=>key.startsWith('buildplay.shared.v1.'))){const match=JSON.parse(localStorage.getItem(key)!).local?.[id];if(match)return match.move_count;}return null;},id);
   for(const [index,viewport] of [{width:320,height:480},{width:480,height:320},{width:844,height:390},{width:390,height:844},{width:1024,height:600},{width:600,height:1024}].entries()){
@@ -221,6 +227,8 @@ test('short screens refit the complete board after rotation and resizing without
       await expect(wordmark).toBeInViewport({ratio:1});
       expect(await wordmark.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
     }
+    await expect(pending).toHaveCount(0);
+    await expect(cell).toHaveAttribute('aria-disabled','false');
     await page.screenshot({path:info.outputPath(`fitted-board-${viewport.width}x${viewport.height}.png`)});
     // The very first physical pointer gesture after resize and keyboard zoom
     // must play the intended square in this same saved match.
