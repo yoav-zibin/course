@@ -6,6 +6,18 @@ on:
         description: Verify launch with Google Play present and networking enabled
         type: boolean
         default: false
+      source_revision:
+        description: Source SHA of the Play-delivered build under test
+        type: string
+        default: ee125daf65e632d4abc1f22855ebe3eb769e1593
+      version_code:
+        description: Google Play version code
+        type: string
+        default: '134101'
+      apk_sha256:
+        description: SHA-256 of the Play Console signed universal APK
+        type: string
+        default: e0aa13fd3d279020111d1942243d805bfb7ca77fe283eb80eba8b6c53e047620
 permissions:
   contents: read
 jobs:
@@ -16,13 +28,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ee125daf65e632d4abc1f22855ebe3eb769e1593
+          ref: ${{ inputs.source_revision }}
           persist-credentials: false
       - name: Fetch the verified Play-signed APK
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          SOURCE_REVISION: ${{ inputs.source_revision }}
+          PLAY_VERSION: ${{ inputs.version_code }}
+          APK_SHA256: ${{ inputs.apk_sha256 }}
         run: |
           set -euo pipefail
+          [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ && "$PLAY_VERSION" =~ ^[1-9][0-9]*$ && "$APK_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
           python3 -m pip install -q 'google-auth>=2.38,<3' 'requests>=2.32,<3'
           python3 - <<'PYTHON'
           import hashlib, os, pathlib, sys, urllib.parse
@@ -35,12 +52,16 @@ jobs:
               scopes=['https://www.googleapis.com/auth/androidpublisher'],
           )
           session = AuthorizedSession(account)
-          base = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/fun.buildplay/generatedApks/134101'
+          base = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/fun.buildplay/generatedApks/' + os.environ['PLAY_VERSION']
           try:
               r = session.get(base, timeout=30)
               r.raise_for_status()
-              item, = [x for x in r.json()['generatedApks'] if x.get('generatedUniversalApk')]
-              assert item['certificateSha256Hash'].replace(':', '').lower() == '25a51fe0b2376c382bdb5085b5198e1556a2520f715da1e067ebee185b8ff1f8'
+              signing_sha256 = '25a51fe0b2376c382bdb5085b5198e1556a2520f715da1e067ebee185b8ff1f8'
+              item, = [
+                  x for x in r.json()['generatedApks']
+                  if x.get('generatedUniversalApk')
+                  and x['certificateSha256Hash'].replace(':', '').lower() == signing_sha256
+              ]
               key = urllib.parse.quote(item['generatedUniversalApk']['downloadId'], safe='')
               with session.get(base + '/downloads/' + key + ':download', params={'alt':'media'},
                                stream=True, timeout=90, allow_redirects=False) as apk:
@@ -49,7 +70,7 @@ jobs:
                   with path.open('wb') as f:
                       for chunk in apk.iter_content(1048576):
                           f.write(chunk)
-                  assert hashlib.sha256(path.read_bytes()).hexdigest() == 'e0aa13fd3d279020111d1942243d805bfb7ca77fe283eb80eba8b6c53e047620'
+                  assert hashlib.sha256(path.read_bytes()).hexdigest() == os.environ['APK_SHA256']
           except Exception:
               raise SystemExit('Play APK delivery verification failed') from None
           PYTHON
