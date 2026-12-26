@@ -1,7 +1,7 @@
 import {stubAccountCatalog,waitForAccountCatalog} from './account-catalog';
 import {test,expect,type Locator,type Page} from '@playwright/test';
 import copy from '../src/platform/ui-copy.json';
-import {confirmPassAndPlay,expectPaintedMarks,createGame,createUser,createUserWithFixedAvatar,loginAs,selectDrawerItem,showFully,waitForStoreAvatars,waitForStoreFrames,stubEmptyInbox,uniqueName} from './helpers';
+import {capturePassAndPlaySetup,confirmPassAndPlay,expectPaintedMarks,createGame,createUser,createUserWithFixedAvatar,loginAs,selectDrawerItem,showFully,waitForStoreAvatars,waitForStoreFrames,stubEmptyInbox,uniqueName} from './helpers';
 
 const hugeBalance=9_876_543_210_123;
 function notificationPage(count:number,turn={title:'Your turn',body:'A match is waiting.'}){
@@ -377,6 +377,7 @@ for(const locale of ['en','ar'])test(`menu header keeps controls readable with l
   const pass=page.getByRole('button',{name:'Pass and play',exact:true});
   await page.goto('/portal#local').then(()=>pass.waitFor());
   await pass.click();
+  await capturePassAndPlaySetup(page,info.outputPath(`header-pass-and-play-setup-${locale}.png`));
   await confirmPassAndPlay(page);
   await expect(page.getByTestId('match-menu-button').getByText('99+',{exact:true})).toBeVisible();
   await page.getByTestId('match-menu-button').click();
@@ -446,6 +447,13 @@ for(const locale of ['en','ar'])test(`menu header keeps controls readable with l
     await expect(deletion).toBeInViewport({ratio:1});
     await expect(exactBalance).toBeInViewport({ratio:1});
     await page.screenshot({path:info.outputPath(`account-actions-${locale}-${nextBalance}.png`)});
+    if(nextBalance===hugeBalance){
+      const name=translated('Show message previews',locale);
+      const previews=page.getByRole('switch',{name,exact:true});
+      await showFully(previews);
+      await expect(page.getByText(name,{exact:true})).toBeInViewport({ratio:1});
+      await page.screenshot({path:info.outputPath(`account-message-previews-${locale}.png`)});
+    }
     await closeTopDialog(page,translated('Close dialog',locale));
     // At 320px the replay controls leave three lines for the active name.
     // Keep the full identity available even when the visible text wraps past them.
