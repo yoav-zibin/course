@@ -1658,7 +1658,9 @@ export class PortalStore {
     if (!game) return;
     await this.reloadData();if (!current() || removedSavedMatch(this.data,id)) return;
     this.patch({ game, selectedGameId: game.id });
-    await this.loadProfiles().catch(() => {});
+    // An invitation preview can proceed to acceptance while names and avatars load.
+    const profiles = this.loadProfiles().catch(() => {});
+    if (!inviteToken) await profiles;
     if (token === this.selection) await this.recoverPresentation(match).catch(() => {});
   }
   clearMatch() { this.requestedLink=null;this.selectedInvite = null; ++this.selection; this.patch({ missingMatchWarning:undefined, selectedMatch: null, matchLinkLoading: false, selectedGameLoading: false, history: null, replayIndex: null }); void this.repository.mutate(this.identity(), data => { data.selectedId = null; },{optionalCache:true}).catch(error => reportCacheFailure('selection',error)); }

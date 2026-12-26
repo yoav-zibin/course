@@ -55,7 +55,7 @@ async function fixture(signedIn=false,savedAccount=false){
   const original=globalThis.fetch,calls:{method:string;url:URL;headers:Record<string,string>;body:any}[]=[];
   let shareFailure=false;
   let invitationConflict=false;
-  let hold:(()=>Promise<void>)|null=null,holdMatch:(()=>Promise<void>)|null=null;
+  let hold:(()=>Promise<void>)|null=null,holdMatch:(()=>Promise<void>)|null=null,holdProfiles:(()=>Promise<void>)|null=null;
   const match={id:'invite-match',game_id:'bundled-tictactoe',game_version:1,owner_user_id:'host',status:'waiting_for_players',private:true,invite_code:'abcd',players:[{id:'host',user_id:'host',player_index:0,kind:'human'},{id:'opponent',user_id:'opponent',player_index:1,kind:'human'}],turn_of_player_indices:null,move_count:0,created_at:'2026-01-01T00:00:00Z'};
   globalThis.fetch=(async(input:string|URL|Request,init:RequestInit={})=>{
     const url=new URL(String(input)),method=init.method||'GET';calls.push({method,url,headers:(init.headers as Record<string,string>)||{},body:init.body?JSON.parse(init.body as string):undefined});if(shareFailure&&url.pathname.endsWith('/share'))throw new TypeError('Analytics offline');let response:any=[];
@@ -70,13 +70,32 @@ async function fixture(signedIn=false,savedAccount=false){
     }
     else if(url.pathname==='/matches/invite-match'){if(holdMatch&&!(init.headers as Record<string,string>)['X-User-Id'])await holdMatch();response=match;}
     else if(url.pathname==='/v2/matches/invite-match/history')response={items:[],initial_state:null,initial_turn_player_indices:null,total:0,next_start:null};
+    else if(url.pathname==='/users'&&url.searchParams.has('ids'))await holdProfiles?.();
     else if(url.pathname==='/users/viewer')response={id:'viewer',display_name:'Viewer',token_balance:0};
     else if(url.pathname.startsWith('/v2/')||url.pathname==='/users/me/notifications')response={items:[],next_cursor:null};
     return new Response(JSON.stringify(response),{status:200});
   }) as typeof fetch;
   const store=new PortalStore();await store.bootstrap(base);
-  return {store,match,calls,failShare:()=>{shareFailure=true;},failInvitation:()=>{invitationConflict=true;},holdMatch:(fn:()=>Promise<void>)=>{holdMatch=fn;},hold:(fn:()=>Promise<void>)=>{hold=fn;},restore:()=>{globalThis.fetch=original;}};
+  return {store,match,calls,failShare:()=>{shareFailure=true;},failInvitation:()=>{invitationConflict=true;},holdMatch:(fn:()=>Promise<void>)=>{holdMatch=fn;},hold:(fn:()=>Promise<void>)=>{hold=fn;},holdProfiles:(fn:()=>Promise<void>)=>{holdProfiles=fn;},restore:()=>{globalThis.fetch=original;}};
 }
+
+test('an invitation can open and be accepted while match profiles are loading', {timeout:3000},async()=>{
+  const f=await fixture(true);
+  let release!:()=>void, entered!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve;});
+  const started=new Promise<void>(resolve=>{entered=resolve;});
+  f.holdProfiles(async()=>{entered();await gate;});
+  try {
+    const opening=f.store.actions.openInvite('abcd');
+    await started;
+    assert.equal((await opening)?.match.id,f.match.id);
+    assert.equal((await f.store.actions.acceptInvite('abcd'))?.id,f.match.id);
+    assert.ok(f.calls.some(call=>call.method==='POST'&&call.url.pathname==='/invites/abcd/accept'));
+  } finally {
+    release();
+    f.restore();
+  }
+});
 
 test('known invitation conflicts refresh the selected match and show the server explanation',async()=>{
   const f=await fixture(true);
