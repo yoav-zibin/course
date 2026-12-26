@@ -65,7 +65,7 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
     const {verification_id}=await start.json();
     const {code:otp}=await read<{code:string}>('/__tournament/email/'+identity.email);
     const finish=await request.post('/auth/email/verify',{
-      data:{verification_id,code:otp,display_name:identity.display_name},
+      data:{verification_id,code:otp,...(index%2===0?{display_name:'Player'}:{})},
     });
     expect(finish.ok(),`Verify login email for player ${index+1}`).toBeTruthy();
     const auth:Auth=await finish.json();
@@ -87,6 +87,7 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
     const names=accounts.map(account=>account.display_name);
     const first=names[0];
     for(const name of names) originals.set(name,await wallet(name));
+    const baseline=new Set((await read<Movement[]>('/__tournament/ledger')).map(entry=>entry.id));
     await test.step('Enter, leave for a refund, and fill the four-round field',async()=>{
       await enter(first);
       expect(await wallet(first)).toBe(originals.get(first)!-300);
@@ -99,7 +100,8 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
       edition=scheduled.id;
       expect(scheduled.start).toBeDefined();
       for(const name of names) expect(await wallet(name)).toBe(originals.get(name)!-300);
-      await open(first);
+      const card=await open(first);
+      await expect(card.getByText('Start scheduled · 10 entered',{exact:true})).toBeVisible();
       await capture(pageFor(first),'registration');
     });
 
@@ -192,7 +194,11 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
             await expect(card.getByText('Time expired',{exact:true})).toBeVisible();
             await capture(pageFor(participants[winningSeat]),'time-expired');
           }
-          if(day===3) await capture(pageFor(participants[winningSeat]),'final-board');
+          if(day===3){
+            const winner=pageFor(participants[winningSeat]);
+            await expect(winner.getByTestId('finished-match')).toBeVisible();
+            await capture(winner,'final-board');
+          }
           played++;
         }
         await at(plus(now,10));
@@ -211,15 +217,24 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
       expect(completed).toMatchObject({status:'awarded',winner_tokens:3000,runner_up_tokens:300});
       expect(completed.champion).not.toBe(completed.runner_up);
       const prizes=new Map([[completed.champion,3000],[completed.runner_up,300]]);
-      for(const name of names) expect(await wallet(name)).toBe(originals.get(name)!-300+(prizes.get(name)??0));
       const ledger=await read<Movement[]>('/__tournament/ledger');
-      expect(new Set(ledger.map(entry=>entry.id)).size).toBe(14);
-      expect(ledger.filter(entry=>entry.reason==='tournament_entry')).toHaveLength(11);
-      expect(ledger.filter(entry=>entry.reason==='tournament_refund')).toMatchObject([
-        {user_id:sessions.get(first)!['X-User-Id'],amount:300}]);
-      for(const [name,amount] of prizes) expect(ledger).toEqual(expect.arrayContaining([
-        expect.objectContaining({user_id:sessions.get(name)!['X-User-Id'],amount,reason:'tournament_prize'}),
-      ]));
+      const changes=ledger.filter(entry=>!baseline.has(entry.id));
+      const tournament=changes.filter(entry=>entry.reason.startsWith('tournament_'));
+      expect(new Set(ledger.map(entry=>entry.id)).size).toBe(ledger.length);
+      expect(tournament).toHaveLength(14);
+      expect(tournament.every(entry=>entry.source.startsWith(edition+'/'))).toBeTruthy();
+      for(const name of names){
+        const uid=sessions.get(name)!['X-User-Id'];
+        const entries=tournament.filter(entry=>entry.user_id===uid);
+        expect(entries.filter(entry=>entry.reason==='tournament_entry').map(entry=>entry.amount))
+          .toEqual(name===first?[-300,-300]:[-300]);
+        expect(entries.filter(entry=>entry.reason==='tournament_refund').map(entry=>entry.amount))
+          .toEqual(name===first?[300]:[]);
+        expect(entries.filter(entry=>entry.reason==='tournament_prize').map(entry=>entry.amount))
+          .toEqual(prizes.has(name)?[prizes.get(name)]:[]);
+        const net=changes.filter(entry=>entry.user_id===uid).reduce((sum,entry)=>sum+entry.amount,0);
+        expect(await wallet(name),name).toBe(originals.get(name)!+net);
+      }
       await at(plus(now,10));
       expect(await read<Movement[]>('/__tournament/ledger')).toEqual(ledger);
       const winner=pageFor(completed.champion);

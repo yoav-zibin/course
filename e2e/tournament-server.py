@@ -118,7 +118,7 @@ def serve():
         store.flush_token_movements()
         return [{"id": entry.id, "user_id": entry.user_id, "amount": entry.amount,
                  "reason": entry.reason, "source": entry.source}
-                for entry in store.list_token_movements() if entry.reason.startswith("tournament_")]
+                for entry in store.list_token_movements()]
 
     @app.get("/__tournament/fixture")
     def fixture():

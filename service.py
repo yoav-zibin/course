@@ -1743,10 +1743,6 @@ class GamePlatform:
         social = kind in ("apple", "google", "github", "discord")
         profile = dict(provider_fields or {}) if social else {}
         supplied_name = _clean_display_name(display_name)
-        # A phone number is a private login credential. An absent name leaves
-        # existing names alone and falls back to Player on account creation.
-        if kind == "email" and not supplied_name:
-            supplied_name = _clean_display_name(identifier.split("@")[0])
         if social:
             if supplied_name:
                 profile["display_name"] = supplied_name
@@ -1799,8 +1795,11 @@ class GamePlatform:
                     kind=kind, identifier=identifier, linked_at=self._clock()
                 ))
                 if as_user_id is None:
+                    initial_name = supplied_name
+                    if kind == "email" and not initial_name:
+                        initial_name = _clean_display_name(identifier.split("@")[0])
                     user = self.create_user(
-                        display_name=supplied_name or "Player",
+                        display_name=initial_name or "Player",
                         email=email.strip(),
                         picture_url=picture_url.strip(),
                         linked_accounts=(linked,),
@@ -1824,7 +1823,7 @@ class GamePlatform:
                 # Refresh names that still follow this provider. Linking a new
                 # identity and editing a name must both survive the next login.
                 refresh_name = supplied_name
-                if kind == "phone" and supplied_name == "Player":
+                if kind in ("email", "phone") and supplied_name == "Player":
                     # Older clients send the placeholder even on repeat login.
                     refresh_name = ""
                 if social and user.display_name != "Player":
