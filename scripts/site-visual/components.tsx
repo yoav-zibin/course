@@ -8,6 +8,7 @@ import {AccountDialog} from './src/ui/AccountDialog';
 import Svg,{Circle} from 'react-native-svg';
 import {Context,useApp} from './src/ui/context';
 import {useMatchHistory} from './src/ui/matchHistory';
+import {usePersonalTournaments} from './src/ui/PersonalTournaments';
 import {DailySeedPage,DailySeedLeaderboardDialog,DailySeedBanner} from './src/ui/DailySeed';
 import {DailyPanel} from './src/ui/DailyPanel';
 import {ErrorBoundary} from './src/ui/ErrorBoundary';
@@ -18,6 +19,13 @@ import {TurnClock} from './src/ui/TurnClock';
 import {Copy,Row,colors} from './src/ui/components';
 
 const state=new URLSearchParams(location.search).get('visual-case');
+
+function FixtureMatches(){
+  const {p}=useApp();
+  const tournaments=usePersonalTournaments(p,false,true);
+  return <Matches tournaments={tournaments} onOpenCode={async()=>{}}/>;
+}
+
 const context={
   p:{account:state==='guest'?null:{id:'sample'},baseUrl:location.origin,network:state!=='offline',locale:'en-US',
     actions:{
@@ -254,7 +262,7 @@ function PlatformState(){
       <PageContent page="build"><Build selected="" onSelect={()=>{}} readable={false} onGame={()=>{}}/></PageContent>:
       mode==='guest-approvals'?<PageContent page="approvals"><Approvals selected="" onSelect={()=>{}}/></PageContent>:
       p.matchDeletion||mode==='guest-matches'||mode==='more'?<ScrollView>
-        <PageContent page="matches"><Matches onOpenCode={async()=>{}}/></PageContent>
+        <PageContent page="matches"><FixtureMatches/></PageContent>
       </ScrollView>:
       mode==='picker'||mode==='reactions'?<MatchReactions match={match}
         openChat={()=>setPicker(true)} closeChat={()=>setPicker(false)}>
@@ -375,7 +383,7 @@ function SavedCases({mode,p,match}){
     {showBoard?
       <FixtureBoard detailsOpen={mode==='payout'||mode==='timer'}/>:
       <ScrollView><PageContent page={guest?'games':record?'record':'matches'}>
-        {guest?<Catalog viewport={viewport}/>:record?<PlayerRecord/>:<Matches onOpenCode={async()=>{}}/>}
+        {guest?<Catalog viewport={viewport}/>:record?<PlayerRecord/>:<FixtureMatches/>}
       </PageContent></ScrollView>}
   </Context.Provider>;
 }
@@ -579,7 +587,7 @@ function EdgeState({mode,p,match}){
         <PageContent page="leaderboard"><Leaderboard/></PageContent></>:
       mode==='seed'?<PageContent page="daily-seed"><DailySeedPage/></PageContent>:
       mode==='counted'||mode==='streak'?<DailyBadge onBalanceChanged={()=>{}}/>:
-      mode==='entry'?<PageContent page="matches"><Matches onOpenCode={async()=>{}}/></PageContent>:
+      mode==='entry'?<PageContent page="matches"><FixtureMatches/></PageContent>:
       mode==='rating'?<GameVoteCard gameTitle="Tic-tac-toe" match={{...match,status:'over',end_reason:'finished'}}/>:
       mode==='guest-reports'?<GuestReportSettings base={p.baseUrl}/>:
       mode.startsWith('sharing')?<BuildSharingSettings base={p.baseUrl} account={p.account}/>:
