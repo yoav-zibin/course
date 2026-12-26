@@ -28,8 +28,8 @@ test('account settings omit the player code while profile editing and notificati
   await expect(dialog.getByRole('heading',{name:'Account menu',exact:true})).toBeVisible();
   await expect(dialog.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   await expect(dialog).not.toContainText('Your player code');
-  await expect(dialog.getByRole('heading',{name:'Push notifications',exact:true})).toBeVisible();
-  await expect(dialog.getByRole('switch',{name:'Push notifications',exact:true})).toBeVisible();
+  await expect(dialog.getByRole('heading',{name:'Account push notifications',exact:true})).toBeVisible();
+  await expect(dialog.getByRole('switch',{name:'Account push notifications',exact:true})).toBeVisible();
   await expect(dialog.getByRole('button',{name:'Log out',exact:true})).toBeVisible();
   const field=dialog.getByRole('textbox',{name:'Display name',exact:true});
   const save=dialog.getByRole('button',{name:'Save',exact:true});
@@ -50,7 +50,7 @@ test('account settings omit the player code while profile editing and notificati
   const identity=dialog.getByRole('heading',{name:nextName,exact:true});
   await identity.scrollIntoViewIfNeeded();
   await expect(identity).toBeInViewport({ratio:1});
-  const push=dialog.getByRole('switch',{name:'Push notifications',exact:true});
+  const push=dialog.getByRole('switch',{name:'Account push notifications',exact:true});
   await push.scrollIntoViewIfNeeded();
   await expect(push).toBeInViewport({ratio:1});
   const saved=await request.get(`/users/${user.id}`,{headers});expect(saved.ok()).toBeTruthy();

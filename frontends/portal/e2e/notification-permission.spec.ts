@@ -8,7 +8,7 @@ test.use({channel:'chromium'});
 
 test('Account offers device enrollment after a browser notification block is cleared',async({page,request,baseURL},info)=>{
   if (!baseURL || !['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw new Error('Notification acceptance uses only a disposable loopback server.');
-  await page.setViewportSize({width:820,height:1024});
+  await page.setViewportSize({width:412,height:915});
   await stubAccountCatalog(page.context());
   await fakeWebPush(page,{stubPermission:false});
   const user=await createUser(request,uniqueName('Blocked notifications'));
@@ -20,9 +20,11 @@ test('Account offers device enrollment after a browser notification block is cle
   await loginAs(page,user);
   await page.goto('/portal').then(()=>waitForAccountCatalog(page));
   await selectDrawerItem(page,'account');
-  const blocked=page.getByText('Notifications are blocked. Allow them in your browser or device settings.',{exact:true});
+  const accountPush=page.getByRole('switch',{name:'Account push notifications',exact:true});
+  const blocked=page.getByText('Push notifications are blocked in this browser. Allow them in site settings.',{exact:true});
   const enable=page.getByRole('button',{name:'Enable on this device',exact:true});
   await expect.poll(()=>page.evaluate(()=>Notification.permission)).toBe('denied');
+  await expect(accountPush).toBeChecked();
   await showFully(blocked);
   await expect(enable).toHaveCount(0);
   const blockedScreenshot=info.outputPath('browser-notifications-blocked.png');

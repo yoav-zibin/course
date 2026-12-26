@@ -666,7 +666,7 @@ test('first confirmed turn handoff leaves the board interactive and profile cont
   await previews.click();
   await expect(previews).not.toBeChecked();
   await page.screenshot({path:info.outputPath('previews-hidden.png')});
-  const toggle=page.getByRole('switch',{name:'Push notifications',exact:true});await expect(toggle).toBeChecked();
+  const toggle=page.getByRole('switch',{name:'Account push notifications',exact:true});await expect(toggle).toBeChecked();
   let finishSave!:()=>void;
   const pendingSave=new Promise<void>(resolve=>{finishSave=resolve;});
   await page.route('**/users/'+alice.id,async route=>{

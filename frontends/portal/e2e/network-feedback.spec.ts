@@ -162,7 +162,7 @@ test('toggling push notifications shows immediate feedback and restores the cont
   await stubAccountCatalog(page.context());
   await page.goto('/portal').then(()=>waitForAccountCatalog(page));
   await selectDrawerItem(page,'account');
-  const toggle=page.getByRole('switch',{name:'Push notifications',exact:true});
+  const toggle=page.getByRole('switch',{name:'Account push notifications',exact:true});
   await expect(toggle).toBeChecked();
   const writes=await holdRequest(page,request=>request.method()==='PATCH'&&path(request)===`/users/${owner.id}`);
   const pending=page.getByRole('progressbar',{name:'Loading…',exact:true});

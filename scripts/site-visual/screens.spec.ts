@@ -621,7 +621,7 @@ test('avatar picker loads distinct artwork, saves a choice and shows it after re
       await expect(picker).toBeInViewport({ratio:1});
       await expect(portrait).toBeInViewport({ratio:1});
       await expect(page.getByRole('heading',{name:'Automatic error reports',exact:true})).toHaveCount(1);
-      await expect(page.getByRole('heading',{name:'Push notifications',exact:true})).toHaveCount(1);
+      await expect(page.getByRole('heading',{name:'Account push notifications',exact:true})).toHaveCount(1);
       await expect(choice(1)).toBeInViewport({ratio:1});
       await page.screenshot({path:info.outputPath(i===1?'avatar-selected.png':'avatar-restored.png')});
       if(i===2){
