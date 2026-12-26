@@ -94,7 +94,7 @@ async function randomSeat(page:Page,value:number){
   await page.addInitScript(value=>{if(window===window.top)Math.random=()=>value;},value);
 }
 
-test('an authored live match action fits in the menu without resizing the board',async({page})=>{
+test('an authored live match action fits in the menu without resizing the board',async({page},info)=>{
   await page.setViewportSize({width:320,height:600});
   const game={...fixture,allowed_player_counts:[2],match_display:{menu_action:'advance'},
     declarative_ui:{...fixture.declarative_ui,ui_code:fixture.declarative_ui.ui_code.replace(
@@ -124,11 +124,14 @@ test('an authored live match action fits in the menu without resizing the board'
   await expect(action).toBeInViewport({ratio:1});
   expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   expect(await stage.locator('svg').first().boundingBox()).toEqual(bounds);
+  await page.screenshot({path:info.outputPath('live-match-menu-action.png')});
   await ensureMatchMenuClosed(page);
 
   const focus=page.getByTestId('match-focus-button');
   await focus.click();
   await expect(boardAction).toBeEnabled();
+  await expect(boardAction).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('focused-match-action.png')});
   await focus.click();
   await expect(boardAction).toHaveCount(0);
   await ensureMatchMenuOpen(page);
@@ -144,9 +147,10 @@ test('an authored live match action fits in the menu without resizing the board'
   await ensureMatchMenuOpen(page);
   await expect(action).toHaveCount(0);
   await expect(boardAction).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('replay-match-menu.png')});
 });
 
-test('a fixed focus board keeps its exact fit when a match menu action becomes available',async({page})=>{
+test('a fixed focus board keeps its exact fit when a match menu action becomes available',async({page},info)=>{
   await page.setViewportSize({width:844,height:390});
   const game={...fixture,allowed_player_counts:[2],all_state_public:true,
     match_display:{fixed_frame:true,compact_landscape:true,landscape_max_aspect:3,menu_action:'advance'},
@@ -159,6 +163,10 @@ test('a fixed focus board keeps its exact fit when a match menu action becomes a
   const start=page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true});
   await showFully(start);
   await start.click();
+  const setup=page.getByRole('dialog',{name:'Pass and play',exact:true});
+  const startMatch=setup.getByRole('button',{name:'Start match',exact:true});
+  await showFully(startMatch);
+  await page.screenshot({path:info.outputPath('landscape-pass-and-play-setup.png')});
   await confirmPassAndPlay(page);
   const stage=page.getByTestId('game-stage');
   const token=stage.getByRole('button',{name:'Opening token: Select',exact:true});
@@ -170,17 +178,21 @@ test('a fixed focus board keeps its exact fit when a match menu action becomes a
   const canvas=stage.locator('svg').first();
   const bounds=await canvas.boundingBox();
   const viewBox=await canvas.getAttribute('viewBox');
+  await page.screenshot({path:info.outputPath('fixed-board-opening.png')});
   await token.click();
   await expect(stage.getByText('Painted move 1',{exact:true})).toBeVisible();
   await expect(stage.getByRole('button',{name:'Advance',exact:true})).toHaveCount(0);
   expect(await canvas.boundingBox()).toEqual(bounds);
   expect(await canvas.getAttribute('viewBox')).toBe(viewBox);
+  await page.screenshot({path:info.outputPath('fixed-board-after-move.png')});
 
   await focus.click();
   await ensureMatchMenuOpen(page);
   const action=page.getByTestId('match-game-action');
   await expect(action).toHaveAccessibleName('Advance');
+  await expect(action).toBeInViewport({ratio:1});
   await expect(stage.getByText('Painted move 1',{exact:true})).toBeAttached();
+  await page.screenshot({path:info.outputPath('fixed-board-menu-action.png')});
   await action.click();
   await expect(page.getByTestId('finished-match')).toBeVisible();
 });

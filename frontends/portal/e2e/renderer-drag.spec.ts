@@ -26,17 +26,23 @@ async function mount(page:Page,request:APIRequestContext,pkg:object=spec(`const 
   await page.evaluate(message=>window.postMessage(message,'*'),initial);
 }
 
-test('pointer taps activate an explicit target over a legacy tappable piece',async({page,request})=>{
+test('pointer taps activate an explicit target over a legacy tappable piece',async({page,request},info)=>{
   await mount(page,request,spec(`const gameUI={reduce(m){return {scene:{
     pieces:[{id:'token',type:'token',board:'board',position:{cell:'0'},aria_label:'Existing token'}],
     targets:[{id:'action',board:'board',position:{cell:'0'},aria_label:'Mark cell'}]},
     ...(m.type==='ui_event'&&m.event.id==='action'?{make_move:m.event}:{})}}};`));
   const target=page.getByRole('button',{name:'Mark cell',exact:true});
   await expect(target).toBeEnabled();
+  await target.focus();
+  await expect(target).toBeFocused();
+  await expect(target).toHaveCSS('outline-offset','-3px');
+  await page.screenshot({path:info.outputPath('explicit-board-target-focused.png')});
   const cell=await target.locator('rect').first().boundingBox();
   expect(cell).not.toBeNull();
   await page.mouse.click(cell!.x+cell!.width/2,cell!.y+cell!.height/2);
   await expect.poll(()=>page.evaluate(()=>(window as any).__moves)).toEqual([{type:'tap',id:'action'}]);
+  await expect(page.getByText('Sending move…',{exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath('explicit-board-target-submitted.png')});
 });
 
 test('real touch drag keeps its origin mounted, hovers above the finger and survives identical deliveries',async({page,request,browserName})=>{
@@ -79,7 +85,7 @@ test('real touch drag keeps its origin mounted, hovers above the finger and surv
   expect(await origin!.evaluate(node=>node.isConnected)).toBe(true);
 });
 
-test('a physical touch on passive stack artwork picks up and moves its single active source',async({page,request,browserName})=>{
+test('a physical touch on passive stack artwork picks up and moves its single active source',async({page,request,browserName},info)=>{
   test.skip(browserName!=='chromium','Real multi-event touch input uses Chromium CDP.');
   await page.setViewportSize({width:390,height:844});
   const pkg={
@@ -90,7 +96,7 @@ test('a physical touch on passive stack artwork picks up and moves its single ac
       targets:[{id:'destination',board:'board',position:{x:276,y:222},
         hit_area:{x:-18,y:-18,width:36,height:36},aria_label:'Destination'}]},
       ...(m.type==='ui_event'?{make_move:m.event}:{})}}};`),
-    boards:[{id:'board',kind:'graph',x:0,y:0,width:400,height:400,cells:[{id:'graph',x:5,y:5}]}],
+    boards:[{id:'board',kind:'graph',x:0,y:0,width:400,height:400,cells:[{id:'graph',x:24,y:24}]}],
   };
   await mount(page,request,pkg);
   const top=page.getByRole('button',{name:/Top token/});
@@ -110,19 +116,21 @@ test('a physical touch on passive stack artwork picks up and moves its single ac
   await up();
   await expect(top).toHaveAttribute('aria-selected','true');
   expect(await page.evaluate(()=>(window as any).__moves)).toEqual([]);
+  await page.screenshot({path:info.outputPath('passive-stack-selected.png')});
 
   await down();
   for(let step=1;step<=8;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{
     x:start.x+(end.x-start.x)*step/8,y:start.y+(end.y-start.y)*step/8,id:1}]});
   await expect(page.getByTestId('dragged-piece')).toHaveCount(1);
   await expect(lower).toHaveAttribute('opacity','1');
+  await page.screenshot({path:info.outputPath('passive-stack-dragging.png')});
   await up();
   await expect.poll(()=>page.evaluate(()=>(window as any).__moves)).toEqual([
     {type:'drop',id:'top',piece_id:'top',target_id:'destination'},
   ]);
 });
 
-test('real touch releases on a legal grid cell submit the same drop as taps',async({page,request,browserName})=>{
+test('real touch releases on a legal grid cell submit the same drop as taps',async({page,request,browserName},info)=>{
   test.skip(browserName!=='chromium','Real multi-event touch input uses Chromium CDP.');
   await page.setViewportSize({width:390,height:844});
   const pkg={
@@ -165,9 +173,12 @@ test('real touch releases on a legal grid cell submit the same drop as taps',asy
   const drop={type:'drop',id:'token',piece_id:'token',target_id:'destination'};
   const moves=()=>page.evaluate(()=>(window as any).__moves);
   await expect.poll(moves).toEqual([drop]);
+  await page.screenshot({path:info.outputPath('grid-touch-drop-submitted.png')});
 
   await page.evaluate(message=>window.postMessage(message,'*'),state({move_count:1}));
   await expect(page.getByText('Revision 1',{exact:true})).toBeVisible();
+  await expect(source).toBeEnabled();
+  await page.screenshot({path:info.outputPath('grid-touch-drop-accepted.png')});
   await touchStart(start);
   await touchEnd();
   await touchStart(end);

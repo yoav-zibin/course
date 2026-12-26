@@ -22,7 +22,7 @@ async function startBundledPassAndPlay(page:Page){
   await confirmPassAndPlay(page);
 }
 
-test('Pass and play names can be edited before starting and survive a reload',async({page,request})=>{
+test('Pass and play names can be edited before starting and survive a reload',async({page,request},info)=>{
   const owner=await account(request,'Alex');
   await loginAs(page,owner);
   await page.goto('/portal#local');
@@ -52,6 +52,10 @@ test('Pass and play names can be edited before starting and survive a reload',as
   await expect(first).toBeFocused();
   await expect.poll(()=>selection(first)).toBe(owner.display_name);
   await page.keyboard.type('  Lex  ');
+  await expect(first).toBeInViewport({ratio:1});
+  await expect(second).toBeInViewport({ratio:1});
+  await expect(setup.getByRole('button',{name:'Start match',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('local-match-edited-names.png')});
   await confirmPassAndPlay(page);
   await expectTurnName(page,'Lex');
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();
@@ -63,6 +67,7 @@ test('Pass and play names can be edited before starting and survive a reload',as
   await page.reload();
   await expectPaintedMarks(page,1);
   await expectTurnName(page,'Sam');
+  await page.screenshot({path:info.outputPath('local-match-names-after-reload.png')});
 });
 
 test('host controls and the offline starter game retain all eight languages without changing saves',async({page,request},info)=>{

@@ -1004,7 +1004,7 @@ function Renderer({spec, identity, message, presentationHistory, onMove, onError
       <Text style={styles.status} accessibilityLiveRegion="polite">{message.replay?copyText("Reviewing match"):busy?copyText("Sending move…"):message.status!=='ongoing'?copyText("Game finished"):active?copyText("Your turn"):copyText("Waiting for a move")}</Text>
       {cameraControlsEnabled&&cameraTools()}
     </View>}
-    {!ready&&<ActivityIndicator accessibilityLabel={copyText("Loading game board")} color="#91d7c4" style={styles.loading}/>}
+    {!ready&&!error&&<ActivityIndicator accessibilityLabel={copyText("Loading game board")} color="#91d7c4" style={styles.loading}/>}
     {!!error&&<Text accessibilityRole="alert" style={styles.error}>{playerText(error)}</Text>}
     {!boardPresentation?.controlsBelowBoard&&controls}
     {boardInput.wrapCanvas?boardInput.wrapCanvas(boardCanvas):boardCanvas}
@@ -1149,7 +1149,9 @@ const TargetGraphic=memo(function TargetGraphic({target,spec,enabled,selected,on
   // Keep the accessible group's geometry in scene coordinates. Android SVG
   // virtual-node bounds misplace a translated group under a scaled viewBox;
   // its reported Cell 1 rectangle can otherwise physically hit Cell 4.
-  return <G opacity={enabled?selected?1:.72:.18}
+  // Keep the browser focus outline inside cells at the clipped SVG edge.
+  const focusStyle:Record<string,unknown>=Platform.OS==='web'?{style:{outlineOffset:-3}}:{};
+  return <G opacity={enabled?selected?1:.72:.18} {...focusStyle}
     accessible={!!onPress} accessibilityRole={onPress?'button':undefined} pointerEvents={onPress?undefined:'none'}
     accessibilityLabel={onPress?playerText(target.aria_label||target.label||copyText("Destination {v0}",{v0:target.id})):undefined}
     accessibilityState={{disabled:!enabled,selected}} onPress={enabled&&onPress?()=>onPress(target):undefined}>

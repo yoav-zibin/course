@@ -13,7 +13,7 @@ const gameFailures = {
 };
 
 for (const [stage, failure] of Object.entries(gameFailures)) {
-  test(`automatic game reports identify ${stage} without private diagnostics`,async({page,request})=>{
+  test(`automatic game reports identify ${stage} without private diagnostics`,async({page,request},info)=>{
     const gameId=await createGame(request,uniqueName('Automatic game report'));
     const host=await createUser(request,uniqueName('Report host'));
     const guest=await createUser(request,uniqueName('Report guest'));
@@ -45,6 +45,10 @@ for (const [stage, failure] of Object.entries(gameFailures)) {
     for (const privateValue of ['private-error-message','private-game-state','private-move','https://example.test',match.id,host.id,guest.id]) {
       expect(body).not.toContain(privateValue);
     }
+    const board=page.getByTestId('game-stage');
+    await expect(board.getByRole('alert')).toBeInViewport({ratio:1});
+    await expect(board.getByLabel('Loading game board',{exact:true})).toHaveCount(0);
+    await page.screenshot({path:info.outputPath(`${stage}-board-error.png`)});
   });
 }
 

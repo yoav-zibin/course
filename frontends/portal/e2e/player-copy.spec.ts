@@ -56,6 +56,14 @@ test('account settings omit the player code while profile editing and notificati
   const saved=await request.get(`/users/${user.id}`,{headers});expect(saved.ok()).toBeTruthy();
   expect(await saved.json()).toMatchObject({id:user.id,display_name:nextName});
   await page.screenshot({path:info.outputPath('account-without-player-code.png')});
+
+  // The push switch can fit while the enrollment button is below the dialog fold.
+  const enrollment=dialog.getByRole('button',{name:'Enable on this device',exact:true});
+  await showFully(enrollment);
+  await expect(push).toBeInViewport({ratio:1});
+  await expect(dialog.getByRole('switch',{name:'Show message previews',exact:true})).toBeInViewport({ratio:1});
+  await expect(enrollment).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('account-notification-controls.png')});
 });
 
 test('legacy title tags stay hidden for cached pinned matches after the catalog name changes',async({page,request},info)=>{

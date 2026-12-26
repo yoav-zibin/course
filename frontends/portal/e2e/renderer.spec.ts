@@ -20,7 +20,7 @@ async function mount(page:Page,request:APIRequestContext,pkg=spec(),initial=stat
 async function send(page:Page,message:Record<string,unknown>){await page.evaluate(value=>window.postMessage(value,'*'),message);}
 async function moves(page:Page){return page.evaluate(()=>(window as any).__moves);}
 
-test('authored board buttons dim during the input gate and restore on accepted state',async({page,request})=>{
+test('authored board buttons dim during the input gate and restore on accepted state',async({page,request},info)=>{
   const pkg=spec(`const gameUI={reduce(message){return {scene:{pieces:[
     {id:'button',type:'boardButton',board:'board',position:{cell:'0'},aria_label:'Board action',actions:['tap']},
     {id:'other',type:'legacy',board:'board',position:{cell:'1'},aria_label:'Unmarked action',actions:['tap']},
@@ -40,6 +40,7 @@ test('authored board buttons dim during the input gate and restore on accepted s
   await expect(other).toBeDisabled();
   await expect(other).toHaveAttribute('opacity','1');
   await expect(display).toHaveAttribute('opacity','1');
+  await page.screenshot({path:info.outputPath('board-button-input-pending.png')});
   await click();
   const move={event:{type:'tap',id:'button'}};
   expect(await moves(page)).toEqual([move]);
@@ -47,6 +48,7 @@ test('authored board buttons dim during the input gate and restore on accepted s
   await expect(button).toBeEnabled();
   await expect(button).toHaveAttribute('opacity','1');
   expect(await button.locator('rect').first().boundingBox()).toEqual(box);
+  await page.screenshot({path:info.outputPath('board-button-input-restored.png')});
   await click();
   await expect.poll(()=>moves(page)).toEqual([move,move]);
 });
