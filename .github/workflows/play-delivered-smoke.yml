@@ -18,8 +18,15 @@ on:
         description: SHA-256 of the Play Console signed universal APK
         type: string
         default: e0aa13fd3d279020111d1942243d805bfb7ca77fe283eb80eba8b6c53e047620
+      aab_run_id:
+        description: Run ID of the signed AAB to use for offline diagnostics
+        type: string
+      aab_sha256:
+        description: SHA-256 of that exact signed AAB
+        type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   smoke:
     if: github.ref == 'refs/heads/main' && github.repository == 'yoav-zibin/course'
@@ -30,7 +37,36 @@ jobs:
         with:
           ref: ${{ inputs.source_revision }}
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: inputs.aab_run_id != ''
+        with:
+          name: BuildPlay-android-aab
+          run-id: ${{ inputs.aab_run_id }}
+          github-token: ${{ github.token }}
+      - name: Generate the offline APK from the exact release AAB
+        if: inputs.aab_run_id != ''
+        env:
+          AAB_SHA256: ${{ inputs.aab_sha256 }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ "$AAB_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$AAB_SHA256" BuildPlay.aab | sha256sum -c -
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'rm -f -- release-smoke.keystore release-smoke-password' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > release-smoke.keystore
+          printf '%s' "$KEYSTORE_PASSWORD" > release-smoke-password
+          unset KEYSTORE_BASE64 KEYSTORE_PASSWORD
+          curl -fsSL --retry 3 -o release-smoke-tool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo 'a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  release-smoke-tool.jar' | sha256sum -c -
+          java -jar release-smoke-tool.jar build-apks --bundle="$GITHUB_WORKSPACE/BuildPlay.aab" \
+            --output=release-smoke.apks --mode=universal --ks=release-smoke.keystore --ks-key-alias=upload \
+            --ks-pass=file:release-smoke-password --key-pass=file:release-smoke-password
+          unzip -p release-smoke.apks universal.apk > play.apk
       - name: Fetch the verified Play-signed APK
+        if: inputs.aab_run_id == ''
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           SOURCE_REVISION: ${{ inputs.source_revision }}
@@ -74,7 +110,7 @@ jobs:
           except Exception:
               raise SystemExit('Play APK delivery verification failed') from None
           PYTHON
-      - name: Verify the Play APK signature
+      - name: Verify the APK signature
         run: |
           buildtools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$buildtools" verify "$RUNNER_TEMP/play.apk"
