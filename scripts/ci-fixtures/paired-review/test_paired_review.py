@@ -158,8 +158,15 @@ class PairedReviewTest(unittest.TestCase):
         with self.assertRaises(Refused):
             with self.admission.qa_admission():
                 pass
-        runtime.clock = 6.4
+        self.assertEqual(runtime.start_times[self.plan.owned(2).lane.run_id], 0.25)
+        # The second host has exited, but its cgroup drains until 0.25 + 6 + 0.25.
+        runtime.clock = 6.375
+        self.assertEqual(runtime.inventory().occupied_cgroups, frozenset({self.plan.owned(2).cgroup}))
+        self.assertFalse(reconcile(self.plan, self.admission, runtime, self.journal))
+        self.assertTrue(self.admission.marker.exists())
+        runtime.clock = 6.5
         self.assertTrue(reconcile(self.plan, self.admission, runtime, self.journal))
+        self.assertFalse(self.admission.marker.exists())
 
     def test_fatal_guardian_or_watcher_does_not_create_a_qa_window(self):
         # Real Linux locks and signal exit; independent system hosts are fakes.
