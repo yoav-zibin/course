@@ -206,6 +206,10 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
           if(day===3){
             const winner=pageFor(participants[winningSeat]);
             await expect(winner.getByTestId('finished-match')).toBeVisible();
+            // The match can finish on the server while the final move is still animating.
+            const outcome=winner.getByTestId('finished-board-outcome');
+            await expect(outcome).toBeVisible();
+            await expect(outcome).toHaveText(/You won/);
             await capture(winner,'final-board');
           }
           played++;
