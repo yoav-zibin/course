@@ -558,7 +558,7 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-      - name: Verify signed Universal Link and Sign in with Apple entitlements
+      - name: Verify signed BuildPlay entitlements
         run: |
           ipa=$(python3 -c 'import glob, os; paths = glob.glob(os.environ["GITHUB_WORKSPACE"] + "/export/*.ipa"); assert len(paths) == 1; print(paths[0])')
           destination=$(mktemp -d)
@@ -570,7 +570,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionAttributes:NSExtensionActivationRule:NSExtensionActivationSupportsImageWithMaxCount' "$extension/Info.plist")" -ge 1
           codesign -d --entitlements - --xml "$extension" > "$destination/share-entitlements.plist"
           python3 - "$destination/entitlements.plist" "$GITHUB_WORKSPACE/static/app-links/apple-app-site-association" "$destination/share-entitlements.plist" "$IOS_PORTAL_BUNDLE_ID" <<'PYTHON'
-          import json, plistlib, sys
+          import json, os, plistlib, sys
           from pathlib import Path
 
           entitlements = plistlib.loads(Path(sys.argv[1]).read_bytes())
@@ -582,6 +582,8 @@ jobs:
           assert entitlements.get("application-identifier") in app_ids, "Signed app identity is missing from the website association."
           if sys.argv[4] == "fun.buildplay.sample":
               assert "Default" in entitlements.get("com.apple.developer.applesignin", []), "Missing Sign in with Apple entitlement."
+              if os.getenv("BUILDPLAY_GAME_CENTER_ENABLED") == "1":
+                  assert entitlements.get("com.apple.developer.game-center") is True, "Missing Game Center entitlement."
           assert set(entitlements.get("com.apple.developer.associated-domains", [])) >= {
               "applinks:buildplay.fun", "applinks:www.buildplay.fun",
           }, "The signed app is missing its Universal Link domains."

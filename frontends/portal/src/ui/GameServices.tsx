@@ -19,10 +19,11 @@ function gameProgressAccount(p: Portal, isCurrent: () => boolean) {
 
 export function useGameProgressSync(p: Portal, localOnly: boolean) {
   useEffect(() => {
-    if (!gameServices || localOnly || !p.ready || !p.network || !p.account) return;
+    const service = gameServices;
+    if (!service || localOnly || !p.ready || !p.network || !p.account) return;
     let current = true;
     const account = gameProgressAccount(p, () => current);
-    const sync = () => { void gameServices.sync(account).catch(() => {}); };
+    const sync = () => { void service.sync(account).catch(() => {}); };
     if (AppState.currentState === 'active') sync();
     const foreground = AppState.addEventListener('change', state => { if (state === 'active') sync(); });
     const timer = setInterval(() => { if (AppState.currentState === 'active') sync(); }, 120_000);
