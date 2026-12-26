@@ -752,12 +752,14 @@ final class ChatTests: XCTestCase {
         let handoffTimeout: TimeInterval = standalone ? 180 : 90
         // The first accessibility query stalled while Quick Look loaded on
         // the matched iPad (51380974126) and iPhone (51697019268). On iPhone
-        // the preview was still blank 46 seconds after the press.
+        // the preview was still blank 46 seconds after the press. On the
+        // landscape iPad (51912202882), Quick Look opened but its first
+        // accessibility query stalled and the audio capture was never taken.
         // Give the viewer part of the existing handoff window without queries.
         var previewStartup: TimeInterval = 0
         if !standalone {
             if profile == "iphone" { previewStartup = 60 }
-            if profile == "ipad" { previewStartup = 45 }
+            if profile == "ipad" || profile == "wide" { previewStartup = 45 }
         }
         if previewStartup > 0 { Thread.sleep(forTimeInterval: previewStartup) }
         XCTAssertTrue(element("chat-composer-send").waitForNonExistence(timeout: handoffTimeout - previewStartup),

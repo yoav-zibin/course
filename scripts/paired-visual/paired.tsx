@@ -231,6 +231,10 @@ export default function Paired(){
         globalThis.reviewDialog=null;
         globalThis.reviewPageLoaded=null;
         let payoutReady=false,remaining='';
+        const drawerRows=new Set<string>();
+        globalThis.reviewDrawerRow=kind=>({nativeEvent:{layout}})=>{
+          if(layout.width>0&&layout.height>0)drawerRows.add(kind);
+        };
         globalThis.reviewPayout=({nativeEvent:{layout}})=>{payoutReady=layout.width>0&&layout.height>0;};
         globalThis.reviewClock=value=>{remaining=value;};
         let tour=null;
@@ -245,6 +249,11 @@ export default function Paired(){
             (payout?payoutReady:remaining==='3:00'),payout?'match payout':'remaining turn time');
         }
         if(state==='guest')await waitForLayout(()=>registered('Log in'),'guest daily panel');
+        if(key==='trusted'&&Platform.OS==='ios'){
+          await waitForLayout(()=>drawerRows.has('approvals')&&drawerRows.has('analytics'),
+            'trusted drawer actions');
+          await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        }
         if(state==='platform-edge-streak'||state==='platform-edge-counted'){
           // The daily badge renders before the asynchronous last-visit
           // check opens the welcome dialog. Wait for both actual actions.

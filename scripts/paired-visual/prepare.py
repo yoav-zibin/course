@@ -280,6 +280,14 @@ for relative in ('service.ts','extra.tsx','pairedCases.tsx','src/ui/Chats.tsx','
     data=data.replace('const session='+fixed+'.getTime();','const session=Date.now();')
     path.write_text(data)
 
+# Observe both trusted drawer actions in the native fixture. The normal menu
+# can paint before its separately laid-out footer reaches the compositor.
+path=portal/'src/ui/PortalHeader.tsx'
+data=path.read_text()
+drawer_row='<Pressable testID={`header-${kind}`} accessibilityRole="button" accessibilityLabel={label}'
+assert data.count(drawer_row)==1
+path.write_text(data.replace(drawer_row, drawer_row+' onLayout={globalThis.reviewDrawerRow?.(kind)}'))
+
 # The menu and the board can both mount without the details dialog.
 # Observe the actual payout row and the clock rendered by its effect.
 path=portal/'src/ui/MatchStage.tsx'
