@@ -1,5 +1,13 @@
-import {expect, test, type Route} from '@playwright/test';
+import {expect, test, type Page, type Route, type TestInfo} from '@playwright/test';
 import {expectPaintedMarks, expectTurnName, showFully, createGame, createUser, ensureMatchMenuOpen, loginAs, uniqueName, chooseComputerDifficulty} from './helpers';
+
+async function captureRankedGameDetails(page:Page,info:TestInfo) {
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await expect(leaderboard.getByText('No ranked players yet.',{exact:true})).toBeVisible();
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('random-opponent-community-and-leaderboard.png')});
+}
 
 test('Random opponent plays and rematches in viewable matches', async ({page, request}, info) => {
   const first = await createUser(request, uniqueName('First player'));
@@ -7,6 +15,7 @@ test('Random opponent plays and rematches in viewable matches', async ({page, re
   const gameId = await createGame(request, uniqueName('Random opponent game'));
   await loginAs(page, first);
   await page.goto(`/portal#game=${gameId}`).then(()=>expect(page.getByTestId('play-random')).toContainText('1500–1599'));
+  await captureRankedGameDetails(page,info);
   const waiting = page.waitForResponse(response =>
     response.request().method() === 'POST' && new URL(response.url()).pathname === '/matches/random-opponent');
   const random=page.getByTestId('play-random').getByRole('button', {name:'Random opponent',exact:true});
@@ -55,7 +64,7 @@ test('Random opponent plays and rematches in viewable matches', async ({page, re
     });
     expect(moved.ok(), await moved.text()).toBeTruthy();
   }
-  await expect(page.getByTestId('finished-board-outcome')).toHaveText(/^You (won|lost)\b/)
+  await expect(page.getByTestId('finished-board-outcome')).toHaveText('You won')
     .then(()=>expectPaintedMarks(page,5));
   await page.screenshot({path:info.outputPath('random-opponent-result.png')});
   const rematchPath = `/matches/${lobby.id}/rematch`;
@@ -95,23 +104,31 @@ test('Random opponent plays and rematches in viewable matches', async ({page, re
   await expect(page.getByRole('button',{name:'Don’t send',exact:true})).toHaveCount(0);
 });
 
-test('practice leaves an existing random-opponent request waiting', async ({page, request}) => {
+test('practice leaves an existing random-opponent request waiting', async ({page, request}, info) => {
   const player = await createUser(request, uniqueName('Waiting player'));
   const gameId = await createGame(request, uniqueName('Practice while waiting'));
   await loginAs(page, player);
   await page.goto(`/portal#game=${gameId}`).then(()=>expect(page.getByTestId('play-random')).toContainText('1500–1599'));
+  await captureRankedGameDetails(page,info);
   const queued = page.waitForResponse(response =>
     response.request().method() === 'POST' && new URL(response.url()).pathname === '/matches/random-opponent');
   const random = page.getByTestId('play-random').getByRole('button', {name: 'Random opponent', exact: true});
   await showFully(random);
   await random.click();
-  const lobby = await (await queued).json();
+  const response = await queued;
+  expect(response.ok(), await response.text()).toBeTruthy();
+  const lobby = await response.json();
+  await expectTurnName(page,player.display_name);
+  await expect(page.getByTestId('game-stage').locator('svg').first()).toBeInViewport({ratio:1});
+  await expectPaintedMarks(page,0);
+  await page.screenshot({path:info.outputPath('random-opponent-before-practice.png')});
   await ensureMatchMenuOpen(page);
   const browse = page.getByRole('button', {name: 'Play another game', exact: true});
   const practice = page.getByRole('button', {name: 'Play against the computer', exact: true});
   await browse.scrollIntoViewIfNeeded();
   await expect(browse).toBeInViewport({ratio:1});
   await expect(practice).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('random-opponent-practice-menu.png')});
   // Fix the local seat so the gallery compares the same opening position.
   await page.evaluate(()=>{Math.random=()=>0;});
   await practice.click();
@@ -123,6 +140,8 @@ test('practice leaves an existing random-opponent request waiting', async ({page
   await expect(turn).toContainText(player.display_name);
   await expect.poll(() => turn.evaluate(node =>
     node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+  await expectPaintedMarks(page,0);
+  await page.screenshot({path:info.outputPath('computer-practice-while-queued.png')});
   const stillWaiting = await request.get(`/matches/${lobby.id}`, {
     headers: {'X-User-Id': player.id, 'X-User-Password': player.password},
   });

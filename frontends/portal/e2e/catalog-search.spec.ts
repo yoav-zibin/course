@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page,type TestInfo} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createUser,loginAs,showFully,uniqueName} from './helpers';
@@ -20,13 +20,23 @@ test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Catalog checks require a disposable loopback server.');
 });
 
-async function checkPlayChoices(page:Page){
+async function captureCommunityAndLeaderboard(page:Page,info:TestInfo){
+  const leaderboard=page.getByTestId('game-leaderboard');
+  await expect(leaderboard.getByText('No ranked players yet.',{exact:true})).toBeVisible();
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community')).toBeInViewport({ratio:1});
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeEnabled();
+  await page.screenshot({path:info.outputPath('search-result-community-and-leaderboard.png')});
+}
+
+async function checkPlayChoices(page:Page,info:TestInfo){
   for(const mode of ['computer','online','pass','random']){
     const card=page.getByTestId('play-'+mode);
     await card.scrollIntoViewIfNeeded();
     await expect(card).toBeInViewport({ratio:1});
     await expect(card.getByRole('button')).toBeInViewport({ratio:1});
   }
+  await captureCommunityAndLeaderboard(page,info);
 }
 
 // The challenge loads independently of Favorites, which may still be gated.
@@ -84,8 +94,11 @@ test('catalog keeps recent/popular discovery and offers bounded name suggestions
   await expect(page.getByRole('heading',{name:'All games',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:/^(?:Save|Unsave) /})).toHaveCount(0);
   const loading=page.getByTestId('game-search').getByText(/^Loading games/);
-  await search.fill('c');await expect(page.getByRole('option',{name:'Cobalt Alpha',exact:true})).toBeVisible();
-  await expect.poll(()=>observed.queries).toEqual(['c']);
+  await search.fill('c').then(async()=>{
+    await expect(page.getByRole('option',{name:'Cobalt Alpha',exact:true})).toBeVisible();
+    await expect.poll(()=>observed.queries).toEqual(['c']);
+    await expect(loading).toHaveCount(0);
+  });
   await search.fill('?!');await expect(page.getByRole('listbox')).toHaveCount(0);expect(observed.queries).toEqual(['c']);
   await search.fill('co').then(()=>expect(page.getByRole('option')).toHaveCount(6));
   await expect.poll(()=>observed.queries.includes('co')).toBe(true);
@@ -109,13 +122,13 @@ test('catalog keeps recent/popular discovery and offers bounded name suggestions
   await expect(alternate).toHaveText('Cobalt Foxtrot (Arctic Fox)');
   await expect(page.getByRole('option')).toHaveCount(1);await search.press('ArrowDown');await search.press('Enter');
   await expect(page.getByRole('heading',{name:'Cobalt Foxtrot',exact:true})).toBeVisible();
-  await checkPlayChoices(page);
+  await checkPlayChoices(page,info);
   expect(observed.opens).toEqual(['search-fixture-5']);
   expect(observed.invalid).toEqual([]);expect(observed.libraryWrites).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
-test('submitting before remote suggestions arrive opens the result once',async({page,request})=>{
+test('submitting before remote suggestions arrive opens the result once',async({page,request},info)=>{
   await loginAs(page,await createUser(request,uniqueName('Quick search')));
   // Capturing the filled field can take longer than the search debounce.
   // Keep the remote-only result unavailable until Enter has been delivered.
@@ -134,6 +147,7 @@ test('submitting before remote suggestions arrive opens the result once',async({
     });
   }finally{release();}
   expect(observed.opens).toEqual([games[5].id]);
+  await captureCommunityAndLeaderboard(page,info);
 });
 
 test('late suggestions cannot replace newer typing and a real suggestion tap opens the chosen game',async({page,request},info)=>{
@@ -158,7 +172,7 @@ test('late suggestions cannot replace newer typing and a real suggestion tap ope
     if(info.project.name==='mobile')await page.getByRole('option',{name:'Quartz',exact:true}).tap();
     else await page.getByRole('option',{name:'Quartz',exact:true}).click();
     await expect(page.getByRole('heading',{name:'Quartz',exact:true})).toBeVisible();
-    await checkPlayChoices(page);
+    await checkPlayChoices(page,info);
     expect(observed.invalid).toEqual([]);
   }finally{release();}
 });
