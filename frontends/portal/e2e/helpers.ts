@@ -146,12 +146,12 @@ export async function createUserWithFixedAvatar(request:APIRequestContext,name:s
 }
 
 export async function createGame(request:APIRequestContext,name:string,options:{
-  openSeat?:boolean;
+  openSeat?:boolean|number[];
   supportedMatchKinds?:('computer'|'pass_and_play'|'multiplayer')[];
   matchDisplay?:MatchDisplay;
 }={}){
   const payload=JSON.parse(fs.readFileSync(path.resolve(__dirname,`../../../games/declarative/tictactoe.json`),'utf8'));
-  if(options.openSeat)payload.allowed_player_counts=[2,3];
+  if(options.openSeat)payload.allowed_player_counts=Array.isArray(options.openSeat)?options.openSeat:[2,3];
   if(options.supportedMatchKinds)payload.supported_match_kinds=options.supportedMatchKinds;
   if(options.matchDisplay)payload.match_display=options.matchDisplay;
   payload.name=name;
