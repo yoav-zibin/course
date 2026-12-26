@@ -252,6 +252,7 @@ class UserNotification:
     match_id: str | None = None
     # Feedback reminders distinguish Clear all from reading a report update.
     cleared: bool = False
+    tournament_starts_at: dt.datetime | None = None
 
 
 def merge_user_notifications(

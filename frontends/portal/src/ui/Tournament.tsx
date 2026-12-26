@@ -6,6 +6,7 @@ import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Dialog, Notice, Row, Title} from './components';
 import {useApp} from './context';
+import {useTournamentCountdown} from './tournament-countdown';
 
 type BracketGame = {code:string; result:string|null; winner?:string|null; ready_by?:string; checked_in?:boolean};
 type Timing = {
@@ -194,6 +195,13 @@ export function TournamentWithdrawalDialog({tournament,online,onStay,onLeave}:{
   </Dialog>;
 }
 
+function TournamentStartCountdown({startsAt,locale}:{startsAt:string;locale:string}) {
+  const countdown=useTournamentCountdown(startsAt,locale);
+  return <Copy testID="tournament-countdown" style={{fontWeight:'700',fontVariant:['tabular-nums']}}>
+    {countdown||copyText('Your tournament is starting')}
+  </Copy>;
+}
+
 export function TournamentPage({target,watch,onChange}:{target:TournamentLink;watch:(code:string)=>void;onChange:()=>void}) {
   const {p,openAccount,run,notifyStatus}=useApp();
   const [row,setRow]=useState<Tournament>();
@@ -207,6 +215,10 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
   const [ownBracket,setOwnBracket]=useState<boolean>();
   const tier=row?.tier??target.tier??'gift_card';
   const path=tournamentEndpoint(target.id,target.edition,target.tier);
+  const lastRound=row?.rounds?.at(-1);
+  const nextStart=row?.status==='scheduled'?row.start:
+    row?.status==='playing'&&lastRound?.pairs.some(pair=>!pair.bye)&&
+      lastRound.pairs.every(pair=>!pair.games.length)?lastRound.start:undefined;
   useEffect(()=>{
     let active=true;
     const read=()=>{
@@ -220,8 +232,10 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
     };
     read();
     const interval=setInterval(read,10000);
-    return ()=>{active=false;clearInterval(interval);};
-  },[p.actions,path,p.account?.id,p.network]);
+    const delay=nextStart?Date.parse(nextStart)-Date.now():0;
+    const startTimer=delay>0&&delay<2**31?setTimeout(read,delay):undefined;
+    return ()=>{active=false;clearInterval(interval);clearTimeout(startTimer);};
+  },[p.actions,path,p.account?.id,p.network,nextStart]);
   const enter=async()=>{
     if(!row||joining)return;
     setJoining(true);
@@ -310,6 +324,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       {row&&<Copy accessibilityLiveRegion="polite">{tournamentStatus(row.status)}
         {row.entrant_count!=null?' · '+copyText('{v0} entered',{v0:row.entrant_count}):''}</Copy>}
       {row?.start&&<Copy>{copyText('First matches: {v0}',{v0:startTime(row.start)})}</Copy>}
+      {nextStart&&<TournamentStartCountdown startsAt={nextStart} locale={p.locale}/>}
       {row?.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
       {row?.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
       {row?.entered&&<Copy>{copyText('You’re entered.')}</Copy>}

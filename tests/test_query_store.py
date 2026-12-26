@@ -2579,6 +2579,10 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
         assert "2026-12-25 12:00 EST" in confirmations[0].body
         assert "within 90 sec" in confirmations[0].body
         assert "lose your 250 entry tokens" in confirmations[0].body
+        assert confirmations[0].tournament_starts_at == dt.datetime.fromisoformat(current["start"])
+        inbox = api.ok("GET", "/users/me/notifications", as_user=user_id)["items"]
+        notice = next(item for item in inbox if item["id"] == confirmations[0].id)
+        assert dt.datetime.fromisoformat(notice["tournament_starts_at"]) == confirmations[0].tournament_starts_at
     now = dt.datetime(2026, 12, 25, 16, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
     assert set(store.raw_get(ref)["noticed"]) == set(entrants[:4])

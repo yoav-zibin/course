@@ -1,7 +1,7 @@
 import {PageBoundary,Progressive} from './PagedScrollView';
 import {pageLabels} from './pageLabels';
 import {visibleErrorMessage} from '../core/account-scope';
-import {chatReceipt} from '../core/notifications';
+import {chatReceipt,notificationTarget} from '../core/notifications';
 import {PresenceDot} from './Presence';
 import React, {useEffect, useState} from 'react';
 import {Platform, Pressable, Switch, View} from 'react-native';
@@ -10,6 +10,8 @@ import type {InAppNotification} from '../core/types';
 import {Button, Card, Copy, Dialog, Empty, LoadingSpinner, Notice, Row, Title, colors, usePendingAction} from './components';
 import {useApp} from './context';
 import {formatActivityTimestamp} from './activity-timestamp';
+import {useTournamentCountdown} from './tournament-countdown';
+import type {PersonalTournaments} from './PersonalTournaments';
 
 export function NotificationPreferences() {
   const {p, run, notificationDelivery} = useApp();
@@ -51,7 +53,10 @@ export function NotificationPreferences() {
   </Card>;
 }
 
-export function NotificationInbox({visible, onClose, onDismiss, onOpen}: {visible:boolean; onClose:()=>void; onDismiss:()=>void; onOpen:(notification:InAppNotification)=>Promise<void>}) {
+export function NotificationInbox({visible, onClose, onDismiss, onOpen, tournaments}: {
+  visible:boolean; onClose:()=>void; onDismiss:()=>void; onOpen:(notification:InAppNotification)=>Promise<void>;
+  tournaments:PersonalTournaments['active'];
+}) {
   const {p,run} = useApp();
   const [clearThrough,setClearThrough]=useState<string|null>(null);
   const [clearError,setClearError]=useState('');
@@ -66,7 +71,7 @@ export function NotificationInbox({visible, onClose, onDismiss, onOpen}: {visibl
       {newest && <Button secondary disabled={!p.network||clearing}
         onPress={()=>setClearThrough(newest.id)}>{clearLabel}</Button>}
       {!newest && <Empty>{copyText('No notifications yet.')}</Empty>}
-      <Progressive items={p.notifications} size={8} render={item => <NotificationItem key={item.id} item={item} onOpen={onOpen}/>}/>
+      <Progressive items={p.notifications} size={8} render={item => <NotificationItem key={item.id} item={item} onOpen={onOpen} tournaments={tournaments}/>}/>
       {visible && p.notificationCursor && <PageBoundary key={p.notificationCursor} load={()=>run(()=>p.actions.refreshNotifications(true))}><Button secondary onPress={() => run(() => p.actions.refreshNotifications(true))}>{copyText('Load more notifications')}</Button></PageBoundary>}
     </Dialog>
     {visible && clearThrough && <Dialog visible title={clearLabel} onClose={clearing?undefined:closeConfirmation}>
@@ -88,18 +93,27 @@ export function NotificationInbox({visible, onClose, onDismiss, onOpen}: {visibl
   </>;
 }
 
-export function NotificationItem({item,onOpen}: {item:InAppNotification;onOpen:(notification:InAppNotification)=>Promise<void>}) {
+export function NotificationItem({item,onOpen,tournaments}: {
+  item:InAppNotification;onOpen:(notification:InAppNotification)=>Promise<void>;tournaments:PersonalTournaments['active'];
+}) {
   const {p}=useApp();
   const sender=chatReceipt(item.url,p.baseUrl)?.sender;
   const {pending:opening,perform}=usePendingAction();
   const [error,setError]=useState('');
   const actionLabel=item.event==='match_over'?copyText('Open match'):'';
-  const accessibilityLabel=`${item.title}. ${item.body}${actionLabel ? ` ${actionLabel}` : ''}`;
+  // An inbox entry saved before timestamps were added can still count down
+  // to the first round of its own scheduled edition.
+  const target=!item.tournament_starts_at&&item.event==='tournament'?notificationTarget(item.url,p.baseUrl):null;
+  const upcoming=target?.kind==='tournament'&&target.edition?
+    tournaments.find(row=>row.id===target.edition&&row.status==='scheduled')?.start:undefined;
+  const countdown=useTournamentCountdown(item.tournament_starts_at??upcoming??undefined,p.locale);
+  const accessibilityLabel=[item.title+'.',item.body,countdown,actionLabel].filter(Boolean).join(' ');
   return <Pressable accessibilityRole="button" accessibilityLabel={playerText(accessibilityLabel)} accessibilityState={{disabled:opening,busy:opening}} disabled={opening} testID={`notification-${item.id}`}
     onPress={()=>perform(async()=>{setError('');try{await onOpen(item);}catch(reason){setError(visibleErrorMessage(reason)??'');}})}
     style={({pressed,focused}:any)=>[opening&&{opacity:.5},pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2,borderRadius:14}]}>
     <Card style={{padding:16,borderColor:colors.accent}}>
       <Row><PresenceDot id={sender}/><Copy style={{fontWeight:'700',flex:1}}>{item.title}</Copy>{opening&&<LoadingSpinner decorative color={colors.accent}/>}</Row><Copy>{item.body}</Copy>{error&&<Notice error>{error}</Notice>}
+      {countdown&&<Copy testID="tournament-countdown" style={{fontVariant:['tabular-nums']}}>{countdown}</Copy>}
       <Copy small muted>{formatActivityTimestamp(item.created_at,p.locale)}</Copy>
       {actionLabel&&<Copy small style={{color:colors.accent,fontWeight:'700'}}>{actionLabel}</Copy>}
     </Card>

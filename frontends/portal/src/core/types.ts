@@ -23,7 +23,10 @@ export interface QueueEntry { requestId: string; body: { move: any; expected_mov
 export interface Conflict { message: string; remote?: Match | null }
 export interface ChatDraft { id:string; room:string; stamp:number; text:string; attachment?:string; error?:string }
 export interface AccountData { chatDrafts?:ChatDraft[]; version: 1; responses: Record<string, any>; responseRecency?: Record<string, number>; cacheClock?: number; queues: Record<string, QueueEntry[]>; creations?: Record<string,{requestId: string; body: any; compatibility_retried?: boolean}>; conflicts: Record<string, Conflict>; local: Record<string, LocalMatch>; archives: any[]; archivedMatches: any[]; selectedId: string | null; imported?: boolean; visitor_claimed_by?: string }
-export interface InAppNotification { id: string; event: string; title: string; body: string; url: string; created_at: string; read_at: string | null; match_id?: string | null }
+export interface InAppNotification {
+  id: string; event: string; title: string; body: string; url: string; created_at: string;
+  read_at: string | null; match_id?: string | null; tournament_starts_at?: string | null;
+}
 export type MatchRow = 'your-turn'|'opponent-turn'|'waiting'|'finished'|'pass_and_play'|'computer';
 export type MatchCursors = Partial<Record<MatchRow,string|null>>;
 export type MatchRowCounts = Partial<Record<MatchRow,{total:number;nonTournamentTotal:number}>>;

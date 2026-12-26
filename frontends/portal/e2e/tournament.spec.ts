@@ -219,9 +219,12 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect((await bracket()).start).toBe(scheduled.start);
     expect(await balance(ava)).toBe(initialBalance-300);
     expect((await bracket()).entrant_count).toBe(5);
+    await advance(now); // Deliver the late entry's confirmation from the push outbox.
     const confirmations=(await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith('-confirmed'));
     expect(confirmations.map(push=>push.recipient).sort()).toEqual(accounts.map(account=>account.id).sort());
     expect(confirmations.every(push=>push.body.includes('2026-12-15 12:00 EST')&&push.body.includes('within 5 min'))).toBe(true);
+    const confirmation=await showNotification(ava,/has reached its minimum/i);
+    await expect(confirmation.getByTestId('tournament-countdown')).toHaveText('Starts in 1 hour');
 
     await atEleven(15,[ava,ben,cam,dee,eli],'-reminder',/tournament starts within an hour/i);
     await pageFor(ava).goto('/portal');
@@ -232,9 +235,18 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const goToTournament=reminder.getByRole('button',{name:'Go to tournament',exact:true});
     await capture(pageFor(ava),'starts-soon',goToTournament);
     await goToTournament.click();
-    await expect(pageFor(ava).getByTestId('tournament-page')).toBeVisible();
+    const tournamentPage=pageFor(ava).getByTestId('tournament-page');
+    await expect(tournamentPage).toBeVisible();
     await expect(reminder).toBeVisible();
+    const countdown=tournamentPage.getByTestId('tournament-countdown');
+    await expect(countdown).toHaveText('Starts in 2 minutes');
+    await advance('2026-12-15T16:59:50Z');
+    await expect(countdown).toHaveText('Starts in 10 seconds');
+    await advance('2026-12-15T16:59:51Z');
+    await expect(countdown).toHaveText('Starts in 9 seconds');
     await advance('2026-12-15T17:00:00Z');
+    await showBracket(ava);
+    await expect(countdown).toHaveCount(0);
     const opening=(await bracket()).rounds[0].pairs;
     const byes=opening.filter(pair=>pair.bye);
     const playIn=opening.filter(pair=>!pair.bye);

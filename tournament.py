@@ -324,7 +324,8 @@ def registration(platform, code, caller, body, game=None):
         elif row["status"] == "scheduled":
             user = notify_confirmation(platform, row, user)
             if now >= row["start"] - NOTICE:
-                notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
+                notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder",
+                               starts_at=row["start"])
                 row.setdefault("noticed", []).append(user.id)
         store.raw_put(store.ref("tournaments", row["id"]), row)
         if create:
@@ -391,13 +392,13 @@ def tournament_path(row):
     return path + "&tier=regular" if row.get("tier") == "regular" else path
 
 
-def notify_entrant(platform, row, user, key, tag, **params):
+def notify_entrant(platform, row, user, key, tag, *, starts_at=None, **params):
     locale = i18n.normalize_locale(user.locale) or i18n.DEFAULT_LOCALE
     title = i18n.translate("notify.tournament_title", locale)
     url = tournament_path(row)
     notice = UserNotification(id=platform._new_notification_id(), event="tournament",
                               title=title, body=i18n.translate(key, locale, game=row["name"], **params),
-                              url=url, created_at=platform.now())
+                              url=url, created_at=platform.now(), tournament_starts_at=starts_at)
     store = platform._store
     user = replace(user, notifications=(notice, *user.notifications)[:100])
     store.put_user(user)
@@ -414,7 +415,8 @@ def notify_confirmation(platform, row, user):
     start = row["start"].astimezone(EST).strftime("%Y-%m-%d %H:%M EST")
     seconds = row.get("timing", {}).get("ready_seconds", 0)
     if not seconds:
-        return notify_entrant(platform, row, user, "notify.tournament_confirmed_immediate", "confirmed", start=start)
+        return notify_entrant(platform, row, user, "notify.tournament_confirmed_immediate", "confirmed",
+                              start=start, starts_at=row["start"])
     locale = i18n.normalize_locale(user.locale) or i18n.DEFAULT_LOCALE
     minutes, remainder = divmod(seconds, 60)
     grace = i18n.translate(
@@ -422,7 +424,7 @@ def notify_confirmation(platform, row, user):
         locale, count=seconds if remainder else minutes,
     )
     return notify_entrant(platform, row, user, "notify.tournament_confirmed", "confirmed",
-                          start=start, grace=grace, fee=row.get("entry_tokens", ENTRY))
+                          start=start, starts_at=row["start"], grace=grace, fee=row.get("entry_tokens", ENTRY))
 
 
 def queue(platform, tournament_id, due, *, review=False):
@@ -587,7 +589,7 @@ def round_reminders(platform, row, ref, round_data, player_ids, now, *, first=Fa
     for uid in pending[:12]:
         user = platform._opponent_account(uid)
         if user and user.deletion_requested_at is None:
-            notify_entrant(platform, row, user, key, tag)
+            notify_entrant(platform, row, user, key, tag, starts_at=start)
         noticed.append(uid)
     if pending:
         platform._store.raw_put(ref, row)

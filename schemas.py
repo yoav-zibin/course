@@ -707,6 +707,7 @@ class UserNotificationOut(BaseModel):
     created_at: dt.datetime
     read_at: dt.datetime | None
     match_id: str | None = None
+    tournament_starts_at: dt.datetime | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @classmethod
     def of(cls, item: UserNotification) -> "UserNotificationOut":

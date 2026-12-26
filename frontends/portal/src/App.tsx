@@ -832,7 +832,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
         borderWidth:1,borderColor:colors.accent,boxShadow:'0 8px 24px rgba(0,0,0,0.45)',elevation:10}}>
         <Row><Copy small style={{flex:1,fontWeight:'700'}}>{copyText(chatBanner?'New chat message':'Notifications')}</Copy>
           <Button compact secondary label={copyText('Dismiss')} onPress={()=>setNotificationBanner(null)}>×</Button></Row>
-        <NotificationItem item={notificationBanner} onOpen={openNotification}/>
+        <NotificationItem item={notificationBanner} onOpen={openNotification} tournaments={personalTournaments.active}/>
       </View>
     </View>;
   const extras=<>
@@ -971,7 +971,8 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
         {PersonalAgent&&agent?.scope===chatScope&&p.personalAgent&&p.account&&<PersonalAgent key={chatScope} screen={gameVisible?'match':screen} room={agent.room||(screen==='chats'?activeRoom||chat:'')}
           discovery={agent.discovery} close={()=>setAgent(null)} openChat={openConversation}/>}
         {!p.selectedMatch&&!agent&&!publicPage&&!matchMenuOpen&&!account&&!inbox&&!incomingCall&&!call&&<NotificationPrompt/>}
-        {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onDismiss={()=>setInboxPresented(false)} onOpen={openNotification}/>}
+        {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onDismiss={()=>setInboxPresented(false)}
+          onOpen={openNotification} tournaments={personalTournaments.active}/>}
       </>}
     {loginDialogs}
   </>;
