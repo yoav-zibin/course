@@ -6,6 +6,25 @@ import {isDeepStrictEqual} from 'node:util';
 const previousFrames = new WeakMap();
 const replacedFrame = error => /detached|execution context was destroyed/i.test(error.message);
 
+export function visibleTurnReady(player) {
+  function visible(node) {
+    if (!node || !node.checkVisibility({opacityProperty: true, visibilityProperty: true})) return false;
+    const rect = node.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.bottom > 0
+      && rect.left < innerWidth && rect.top < innerHeight;
+  }
+  if (visible(document.querySelector('[data-testid="finished-board-actions"]'))) return true;
+  const stage = document.querySelector('[data-testid="game-stage"]');
+  const status = document.querySelector('[data-testid="history-status"]');
+  const pending = document.querySelector('[data-testid="board-input-pending"]');
+  const sending = stage?.querySelector('[data-testid="sending-move"]');
+  if (!visible(stage) || !visible(status) || visible(pending) || visible(sending)) return false;
+  // Compact Portal layouts can abbreviate the painted turn label.
+  const label = (status.getAttribute('aria-label') || status.textContent).trim().replace(/\s+/g, ' ');
+  const prefix = 'Current turn · ';
+  return label.startsWith(prefix) && label.slice(prefix.length).split(',').some(name => name.trim() === player);
+}
+
 function viewportLayout(point) {
   const viewport = window.visualViewport;
   const scroll = new Set([document.scrollingElement]);

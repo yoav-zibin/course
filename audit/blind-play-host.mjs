@@ -11,7 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {isDeepStrictEqual} from 'node:util';
 import {
-  observePage, recheckTerminalObservation, recheckWalkthroughObservation, visibleWalkthroughEnd, waitForScrollLayout,
+  observePage, recheckTerminalObservation, recheckWalkthroughObservation, visibleTurnReady, visibleWalkthroughEnd, waitForScrollLayout,
 } from './blind-play-observation.mjs';
 
 const require = createRequire(import.meta.url);
@@ -325,24 +325,7 @@ async function run({browser, origin, setup, game, record, evidence}) {
   async function probeWaitingSeat(session, participant) {
     // An unresponsive page must not accumulate outstanding readiness probes.
     if (session.waitProbe) return false;
-    const probe = session.page.evaluate(expected => {
-      const visible = node => {
-        if (!node || !node.checkVisibility({checkOpacity:true, checkVisibilityCSS:true})) return false;
-        const rect = node.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.bottom > 0
-          && rect.left < innerWidth && rect.top < innerHeight;
-      };
-      const outcome = document.querySelector('[data-testid="finished-board-actions"]');
-      if (visible(outcome)) return true;
-      const stage = document.querySelector('[data-testid="game-stage"]');
-      const status = document.querySelector('[data-testid="history-status"]');
-      const pending = document.querySelector('[data-testid="board-input-pending"]');
-      if (!visible(stage) || !visible(status) || visible(pending)) return false;
-      // Some compact Portal layouts abbreviate the painted turn label,
-      // while keeping its full player-facing accessible description.
-      const label = status.getAttribute('aria-label') || status.textContent;
-      return label.trim().replace(/\s+/g, ' ') === expected;
-    }, `Current turn · Player ${participant}`).catch(() => false);
+    const probe = session.page.evaluate(visibleTurnReady, `Player ${participant}`).catch(() => false);
     session.waitProbe = probe;
     void probe.then(() => { session.waitProbe = undefined; });
     let timer;

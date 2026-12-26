@@ -281,7 +281,7 @@ const num=(value: unknown, fallback = 0) => { "worklet"; return typeof value ===
     const secondarySources = new Set();
     for (const piece of byId.values()) {
       if (piece.move_source_pieces) {
-        if (piece.parent || piece.hidden || !piece.move_targets?.length)
+        if (piece.parent || piece.hidden || piece.opacity === 0 || !piece.move_targets?.length)
           throw new Error("Secondary move sources require a visible movable root piece");
         for (const id of piece.move_source_pieces) {
           const member = byId.get(id);

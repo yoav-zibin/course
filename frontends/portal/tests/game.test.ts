@@ -37,6 +37,15 @@ test('hit testing respects transformed artwork, expanded legal destinations and 
   assert.deepEqual(pieceActions({actions:[],rotation:90,scale:2}),[]);
 });
 
+test('secondary pickups require the movable root to be visible',()=>{
+  const data=scene();
+  data.pieces![0].move_source_pieces=['lower'];
+  data.pieces!.push({id:'lower',type:'token',board:'board',position:{cell:'2'},actions:[]});
+  assert.doesNotThrow(()=>validateScene(spec(),data));
+  data.pieces![0].opacity=0;
+  assert.throws(()=>validateScene(spec(),data),/visible movable root piece/);
+});
+
 test('tap-only selections preserve standalone destinations without admitting absent targets',()=>{
   const pkg=spec(),data=scene(),payment=data.pieces![0];
   payment.actions=['tap'];delete payment.move_targets;

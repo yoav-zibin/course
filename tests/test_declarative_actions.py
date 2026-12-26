@@ -57,6 +57,8 @@ def test_secondary_move_source_is_a_visible_passive_piece_on_the_same_board():
     lower = piece(id="lower", position={"cell": "1"}, actions=[])
     scene = {"pieces": [source, lower], "targets": [target]}
     assert validate_response(ui, {"scene": scene}) == {"scene": scene}
+    with pytest.raises(DeclarativeUIError, match="visible movable root piece"):
+        validate_response(ui, {"scene": {**scene, "pieces": [{**source, "opacity": 0}, lower]}})
     for invalid in ({"hidden": True}, {"actions": ["tap"]}, {"opacity": 0}, {"id": "other"}):
         with pytest.raises(DeclarativeUIError, match="Secondary move source pieces"):
             validate_response(ui, {"scene": {**scene, "pieces": [source, {**lower, **invalid}]}})

@@ -217,7 +217,8 @@ def _validate_response(spec, response, *, previous_scene):
     for piece in pieces.values():
         if "move_source_pieces" not in piece:
             continue
-        if piece.get("parent") or piece.get("hidden") or not piece.get("move_targets"):
+        if (piece.get("parent") or piece.get("hidden") or piece.get("opacity") == 0
+                or not piece.get("move_targets")):
             raise DeclarativeUIError("Secondary move sources require a visible movable root piece")
         for member_id in piece["move_source_pieces"]:
             member = pieces.get(member_id)
