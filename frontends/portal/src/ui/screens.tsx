@@ -426,9 +426,9 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
         <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('community')}>{starting==='community'?copyText('Opening match…'):copyText('Community match')}</Button></View>
     </Card>,
     tournamentEligible&&game.game_code&&
-      <TournamentMode key="regular-tournament" code={game.game_code} tier="regular"/>,
+      <TournamentMode key="regular-tournament" code={game.game_code} tier="regular" style={modeCard}/>,
     tournamentEligible&&showGiftCardTournament&&game.game_code&&
-      <TournamentMode key="gift-card-tournament" code={game.game_code} tier="gift_card"/>,
+      <TournamentMode key="gift-card-tournament" code={game.game_code} tier="gift_card" style={modeCard}/>,
   ].filter(Boolean);
   if(walkthroughOpen){
     const walkthrough=walkthroughOf(game);

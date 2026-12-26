@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {ScrollView, View} from 'react-native';
+import {ScrollView, View, type ViewStyle} from 'react-native';
 import {copyText} from '../platform/i18n';
 import {shareInvite} from '../platform/share';
 import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/links';
@@ -185,7 +185,7 @@ function BracketTree({rounds,counting,children}:{rounds:Day[];counting:boolean;c
   </ScrollView>;
 }
 
-export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
+export function TournamentMode({code,tier,style}:{code:string;tier:TournamentTier;style?:ViewStyle}) {
   const {p,openTournament}=useApp();
   const scope=JSON.stringify([p.baseUrl,p.account?.id,p.accountGeneration,code,tier]);
   const [available,setAvailable]=useState<{scope:string;row:Tournament}>();
@@ -202,7 +202,7 @@ export function TournamentMode({code,tier}:{code:string;tier:TournamentTier}) {
   if(available?.scope!==scope||!openTournament)return null;
   const row=available.row;
   const title=tierName(tier,row.tier_name);
-  return <Card testID={tier==='regular'?'play-regular-tournament':'play-tournament'} style={{gap:8}}>
+  return <Card testID={tier==='regular'?'play-regular-tournament':'play-tournament'} style={{gap:8,...style}}>
     <Title small>{title}</Title>
     {row.entered?<Copy>{copyText('You’re entered.')}</Copy>:
       <Copy muted>{copyText('{v0} minimum players · {v1} tokens to enter',{v0:row.minimum??64,v1:row.entry_tokens})}</Copy>}

@@ -81,8 +81,21 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const card=page.getByTestId('tournament-page');
     const entry=card.getByRole('button',{name:'Enter for 300 tokens',exact:true});
     if(fromGame){
+      const viewport=page.viewportSize()!;
+      await page.setViewportSize({width:820,height:1024});
       await page.goto(`/game/${fixture.game_id}`);
-      await page.getByTestId('play-regular-tournament').getByRole('button',{name:'Regular tournament'}).click();
+      const community=page.getByTestId('play-community');
+      const tournament=page.getByTestId('play-regular-tournament');
+      const tournamentButton=tournament.getByRole('button',{name:'Regular tournament'});
+      await tournamentButton.scrollIntoViewIfNeeded();
+      await expect(tournament).toBeInViewport({ratio:1});
+      await expect(community).toBeInViewport({ratio:1});
+      const communityBox=(await community.boundingBox())!;
+      const tournamentBox=(await tournament.boundingBox())!;
+      expect(communityBox.y).toBeCloseTo(tournamentBox.y,0);
+      expect(communityBox.width).toBeCloseTo(tournamentBox.width,0);
+      await tournamentButton.click();
+      await page.setViewportSize(viewport);
       await expect(entry).toBeVisible();
     }else await showBracket(name);
     await entry.click();
