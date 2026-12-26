@@ -1,5 +1,6 @@
 import {confirmPassAndPlay,expectPaintedMarks,showFully,selectDrawerItem,currentMatchId,ensureMatchMenuOpen,ensureMatchDetailsOpen,ensureMatchDetailsClosed,createGame,createUser,loginAs,uniqueName,chooseComputerDifficulty} from './helpers';
 import {test,expect,type APIRequestContext,type Locator,type Page} from '@playwright/test';
+import {stubAccountCatalog,waitForAccountCatalog} from './account-catalog';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 async function profile(request:APIRequestContext,user:any){const response=await request.get(`/users/${user.id}`,{headers:headers(user)});expect(response.ok(),await response.text()).toBeTruthy();return response.json();}
@@ -13,8 +14,9 @@ async function frameCard(row:Locator){
 
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Match-list checks require a disposable loopback server.');});
 
-test('the phone tournament reminder confirms check-in before the list refreshes',async({page,request})=>{
+test('the phone tournament reminder confirms check-in before the list refreshes',async({page,request},info)=>{
   await page.setViewportSize({width:393,height:852});
+  await stubAccountCatalog(page.context());
   const player=await createUser(request,uniqueName('Tournament player'));
   await loginAs(page,player);
   const start=new Date().toISOString();
@@ -37,10 +39,11 @@ test('the phone tournament reminder confirms check-in before the list refreshes'
     return route.fulfill({json:{id:tournament.id,status:'playing'}});
   });
   try{
-    await page.goto('/portal');
+    await page.goto('/portal').then(()=>waitForAccountCatalog(page));
     const reminder=page.getByTestId('tournament-reminder');
     const checkIn=reminder.getByRole('button',{name:'Check in',exact:true});
     await expect(checkIn).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('tournament-reminder-check-in.png')});
     const [response]=await Promise.all([
       page.waitForResponse(response=>new URL(response.url()).pathname===path),
       checkIn.click(),
@@ -48,8 +51,11 @@ test('the phone tournament reminder confirms check-in before the list refreshes'
     expect(response.request().method()).toBe('POST');
     expect(response.request().postDataJSON()).toEqual({tournament_id:tournament.id,match_code:match.code});
     await expect(reminder.getByText('Waiting for your opponent',{exact:true})).toBeVisible();
-    await expect(reminder.getByRole('button',{name:'Open match',exact:true})).toBeEnabled();
+    const openMatch=reminder.getByRole('button',{name:'Open match',exact:true});
+    await expect(openMatch).toBeEnabled();
+    await expect(openMatch).toBeInViewport({ratio:1});
     await expect(page.getByTestId('tournament-page')).toHaveCount(0);
+    await page.screenshot({path:info.outputPath('tournament-reminder-checked-in.png')});
   }finally{
     releaseRefresh();
   }
