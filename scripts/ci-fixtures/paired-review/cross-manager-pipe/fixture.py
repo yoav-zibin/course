@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import secrets
 import shutil
 import signal
@@ -35,8 +36,11 @@ def load(name, path):
     return module
 
 
-def manager_start(bus, unit, argv, descriptors, uid=None):
+def manager_start(bus, unit, argv, descriptors, uid=None, expected_owner=None):
     manager = bus.Manager([unit])
+    if expected_owner is not None and manager.owner != expected_owner:
+        manager.close()
+        raise RuntimeError("User manager stream changed after readiness admission")
     props = {"Type": ("s", "exec"), "Restart": ("s", "no"), "KillMode": ("s", "control-group"),
              "CollectMode": ("s", "inactive-or-failed"), "RuntimeMaxUSec": ("t", 45_000_000)}
     if uid is not None:
@@ -101,6 +105,29 @@ def user_env(account):
             "DBUS_SESSION_BUS_ADDRESS": f"unix:path={runtime}/bus"}
 
 
+def user_bus_owner(account):
+    # The socket and the user manager are separate readiness events.
+    env = user_env(account)
+    command = ["/usr/bin/busctl", "--address=" + env["DBUS_SESSION_BUS_ADDRESS"],
+               "--auto-start=no", "--timeout=1s", "call", "org.freedesktop.DBus",
+               "/org/freedesktop/DBus", "org.freedesktop.DBus"]
+
+    def query(method):
+        result = subprocess.run([*command, method, "s", "org.freedesktop.systemd1"],
+                                capture_output=True, text=True, env=env, timeout=2,
+                                user=account.pw_uid, group=account.pw_gid, extra_groups=[])
+        require(result.returncode == 0, f"User session bus readiness query failed at {method}")
+        return result.stdout.strip()
+
+    registered = query("NameHasOwner")
+    require(registered in {"b true", "b false"}, "Malformed user manager readiness response")
+    if registered == "b false":
+        return None
+    owner = re.fullmatch(r's "(:[0-9]+\.[0-9]+)"', query("GetNameOwner"))
+    require(owner is not None, "User manager readiness has no exact owner")
+    return owner[1]
+
+
 def become_user(account):
     os.setgroups([])
     os.setgid(account.pw_gid)
@@ -114,7 +141,7 @@ def user_manager(bus):
     bus.open_system = bus.bind("sd_bus_open_user", ctypes.c_int, ctypes.POINTER(bus.PTR))
 
 
-def dispatch(bus, fence, root, account, names, pipes):
+def dispatch(bus, fence, root, account, names, pipes, user_owner):
     request_r, request_w, reply_r, reply_w = pipes
     host, accepted = manager_start(bus, names["host"], endpoint_command(root, "host"),
                                    (request_r, reply_w), account.pw_uid)
@@ -130,7 +157,7 @@ def dispatch(bus, fence, root, account, names, pipes):
             become_user(account)
             user_manager(bus)
             manager, accepted = manager_start(bus, names["operator"], endpoint_command(root, "operator"),
-                                              (reply_r, request_w))
+                                              (reply_r, request_w), expected_owner=user_owner)
             for fd in (reply_r, request_w):
                 os.close(fd)
             operator_end = completed(fence, manager, accepted)
@@ -256,6 +283,10 @@ def main():
     subprocess.run(["/usr/bin/systemctl", "--system", "start", f"user@{account.pw_uid}.service"],
                    check=True, timeout=12)
     fence.spin(lambda: (Path(f"/run/user/{account.pw_uid}") / "bus").is_socket())
+    try:
+        user_owner = fence.spin(lambda: user_bus_owner(account), seconds=9)
+    except RuntimeError as exc:
+        raise RuntimeError("User manager D-Bus readiness admission failed before synthetic dispatch") from exc
     root = Path("/run") / ("pair-pipe-ci-" + secrets.token_hex(8))
     root.mkdir(mode=0o755)
     # umask is deliberately private. Make only the synthetic source directory traversable.
@@ -284,7 +315,7 @@ def main():
     dispatcher = os.fork()
     if dispatcher == 0:
         try:
-            dispatch(fence.dbus, fence, root, account, names, pipes)
+            dispatch(fence.dbus, fence, root, account, names, pipes, user_owner)
         except BaseException as exc:
             print(f"Dispatcher failed: {exc}", file=sys.stderr, flush=True)
             os._exit(1)
@@ -293,9 +324,14 @@ def main():
 
     def ready(name):
         return (root / name).is_file() and (root / name).stat().st_size
-    fence.spin(lambda: all(ready(name) for name in (
-        "dispatch-complete.json", "host-job.json", "evidence/operator-job.json",
-        "evidence/operator-open.json", "evidence/host-open.json")))
+    def dispatch_ready():
+        exited = os.waitid(os.P_PID, dispatcher, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+        require(exited is None, "Synthetic dispatcher exited before both job and endpoint receipts")
+        return all(ready(name) for name in (
+            "dispatch-complete.json", "host-job.json", "evidence/operator-job.json",
+            "evidence/operator-open.json", "evidence/host-open.json"))
+
+    fence.spin(dispatch_ready)
     bound, proofs = {}, {}
     for role, expected, job in (("host", {"stdin": request, "stdout": reply}, "host-job.json"),
                                  ("operator", {"stdin": reply, "stdout": request}, "evidence/operator-job.json")):
