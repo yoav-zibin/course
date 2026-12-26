@@ -413,7 +413,8 @@ def test_tester_daily_challenge_result_is_private_and_does_not_take_a_prize():
     clock.advance(days=1)
     entry, = platform.daily_seed_leaderboard(caller_id=player.id, day="yesterday")["entries"]
     assert (entry["user_id"], entry["rank"], entry["prize_tokens"]) == (player.id, 1, 30)
-    assert store.get_daily_seed_result("2026-06-15", tester.id).prize_tokens == 0
+    result = store.get_daily_seed_result("2026-06-15", tester.id)
+    assert result is not None and result.prize_tokens == 0
 
 
 def test_tampered_save_syncs_but_is_rejected():

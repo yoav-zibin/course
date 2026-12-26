@@ -1040,7 +1040,9 @@ class InMemoryStore:
                      and (match.game_id, match.target_player_count, match.matchmaking_elo_floor)
                      == (game_id, player_count, elo_floor)
                      and match.tester_matchmaking == tester
-                     and (tester or not ((owner := self.get_user(match.owner_user_id)) and owner.is_tester))), None)
+                     and (tester or not any(
+                         (player := self.get_user(uid)) and player.is_tester for uid in match.human_user_ids
+                     ))), None)
 
     def get_random_opening_for_user(self, user_id: str, game_id: str, player_count: int) -> Match | None:
         return next((match for match in self.list_matches_involving(user_id)

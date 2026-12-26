@@ -1567,8 +1567,9 @@ class QueryStore:
             if match.tester_matchmaking != tester:
                 return False
             # Legacy review matches were queued with public matches.
-            owner = self.get_user(match.owner_user_id)
-            return tester or owner is None or not owner.is_tester
+            return tester or not any(
+                (player := self.get_user(uid)) and player.is_tester for uid in match.human_user_ids
+            )
 
         prefix = self._random_ready_prefix(game_id, player_count, elo_floor, tester)
         after = prefix

@@ -587,7 +587,7 @@ def test_legacy_tester_rows_do_not_take_public_leaderboard_places():
     player = api.new_user("Player")
     tester = api.platform.review_player("codex40")
     store = api.platform._store
-    user = store.get_user(player)
+    user = api.platform.get_user(player)
     store.put_user(replace(user, friend_ids=frozenset({tester.id})))
     game = api.new_game(owner=player)
     store.put_player_stats(PlayerStats(user_id=tester.id, wins=100))
