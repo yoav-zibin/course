@@ -32,9 +32,16 @@ jobs:
       - run: npm --prefix game_platform ci
       - run: cd game_platform && npx playwright install --with-deps chromium
       - name: Play the five-player tournament in the Portal
+        id: tournament
         run: |
           cd game_platform
           firebase emulators:exec --only firestore --project demo-game-platform --config firebase.scaling.json 'npx playwright test -c frontends/portal/playwright.tournament.config.ts'
+      - uses: actions/upload-artifact@v4
+        if: steps.tournament.outcome == 'success'
+        with:
+          name: tournament-web-screenshots
+          path: game_platform/tournament-results/*/screenshots/**/*.png
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
