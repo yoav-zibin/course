@@ -9,7 +9,9 @@ import {deviceTurn} from './device-turns';
 import {resolveRulesOutcome} from './results';
 import {InvalidLocalMoveError} from '../game/invalidLocalMove';
 import {playerLink} from './links';
-import {phoneLoginNumber, type CountryCode} from './phone-login';
+import type {CountryCode} from './phone-login';
+import {loadPhoneLogin} from '../platform/portalSiteLoader';
+import {waitForWebStartupPaint} from '../platform/startup-paint';
 import {bulkTargets, deleteMatchesBulk, type BulkTarget} from '../ui/match-bulk-delete';
 import {matchRow} from '../ui/match-kind';
 import type {InviteShareChannel} from './invite-sharing';
@@ -416,7 +418,9 @@ export class PortalStore {
       }
       guard();
       if (listFormat && !validList(result, listFormat)) throw new InvalidListResponse();
-      if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() });
+      if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0;
+      const online=isOnline();
+      if(this.state.network!==online)this.patch({network:online});
       // An unchanged board may have been read before the move reached the server.
       if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
         (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
@@ -882,11 +886,14 @@ export class PortalStore {
       if (browserRecoveryFailed !== Boolean(this.state.browserRecoveryFailed)) this.patch({browserRecoveryFailed});
     });
   }
-  private async fetchAuth() {
+  private async fetchAuth(early?:Promise<Record<string,unknown>|null>) {
     const guard=this.capture();
     try {
-      const authConfig=await this.read('/auth/config');
+      const prefetched=await early;
+      guard();
+      const authConfig=prefetched??await this.read('/auth/config');
       guard();this.patch({authConfig,authConfigReady:true});
+      if(prefetched)void this.cache('/auth/config',prefetched).catch(()=>{});
     } catch(error) {
       guard();this.patch({authConfigReady:true});throw error;
     }
@@ -901,7 +908,12 @@ export class PortalStore {
       // This public read can overlap local account, translation and game
       // restoration. Apply it only after restoring the cached capabilities.
       const fetchCapabilities = () => this.api.request('GET','/storage/capabilities');
-      const initialCapabilities = !localOnly && isOnline() ? fetchCapabilities().catch(() => null) : null;
+      const webStartup=typeof window !== 'undefined' && typeof document !== 'undefined' && base===window.location.origin && !localOnly;
+      const startupPaint=webStartup ? waitForWebStartupPaint() : undefined;
+      const earlyAuth=webStartup
+        ? (window as Window & {buildPlayInitialAuth?:Promise<Record<string,unknown>|null>}).buildPlayInitialAuth
+        : undefined;
+      const initialCapabilities = !webStartup && !localOnly && isOnline() ? fetchCapabilities().catch(() => null) : null;
       const [[accounts,id],incoming] = await Promise.all([
         loadSavedLogin(base,!localOnly).catch((error): [Account[], null]=>{
           if(isQuotaError(error))reportCacheFailure('read',error);
@@ -917,7 +929,7 @@ export class PortalStore {
       if (account) this.backUpCurrentLogin(account);
       let showLocalTranslations!:()=>void;
       const localTranslations=new Promise<void>(resolve=>{showLocalTranslations=resolve;});
-      const translations=configureI18n(base,account?.locale,localOnly,showLocalTranslations)
+      const translations=configureI18n(base,account?.locale,localOnly,showLocalTranslations,startupPaint)
         .catch(()=>{}).finally(showLocalTranslations);
       const target=nativeLaunch && incoming ? playerLink(incoming,base) : null;
       const initialMatchId=target?.kind==='match'?target.id:undefined;
@@ -928,7 +940,7 @@ export class PortalStore {
       this.patch({ games: savedList(snapshot.responses['/games']), myMatches: savedList<Match>(snapshot.responses['/matches']).filter(match=>!hidden.has(match.id)), savedGames: savedList(snapshot.responses[listPaths.savedGames]), authConfig:snapshot.responses['/auth/config']||{}, ...carousels });
       // Auth can use the restored visitor cache immediately, even while a
       // launch link, locale or cached capabilities are still being restored.
-      const visitorAuth=nativeLaunch&&!account&&!localOnly ? this.fetchAuth().catch(()=>{}) : undefined;
+      const visitorAuth=(nativeLaunch||webStartup)&&!account&&!localOnly ? this.fetchAuth(earlyAuth).catch(()=>{}) : undefined;
       if (!initialMatchId && (nativeLaunch || !initialUrl) && snapshot.selectedId && !hidden.has(snapshot.selectedId)) {
         const match = snapshot.local[snapshot.selectedId] || snapshot.responses[`/matches/${snapshot.selectedId}`];
         if (match) {
@@ -989,7 +1001,10 @@ export class PortalStore {
           if(saved)applyCapabilities(JSON.parse(saved));
         }catch{/* An unavailable cache still permits a fresh capability request. */}
       }
+      const cachedCatalog=Boolean(snapshot.responses['/games'] || carousels.gameCategories.length || carousels.popularGames.length);
+      const afterCachedPaint=account&&cachedCatalog?startupPaint:undefined;
       const capabilities=localOnly?Promise.resolve():(async()=>{
+        if(startupPaint&&(!account||cachedCatalog))await startupPaint;
         if(initialCapabilities) await refreshCapabilities(initialCapabilities);
         else if(isOnline()) await refreshCapabilities();
       })().catch(()=>{}).finally(()=>{this.carouselCapabilitiesKnown=true;});
@@ -997,7 +1012,13 @@ export class PortalStore {
       // The local bundle may have arrived before the account snapshot.
       this.localize();
       this.patch({ready:true});
-      const initialRefresh=opening.then(()=>this.refresh(capabilities,true,initialMatchId,visitorAuth));
+      const startupGeneration=this.generation;
+      const initialRefresh=opening.then(async()=>{
+        if(afterCachedPaint)await afterCachedPaint;
+        // Sign-in, logout or an account switch starts its own refresh.
+        if(startupGeneration!==this.generation)return;
+        await this.refresh(capabilities,true,initialMatchId,visitorAuth);
+      });
       if(!localOnly){
         let lastOnline=isOnline();
         this.stopConnectivity=watchConnectivity(online=>{
@@ -1884,6 +1905,9 @@ export class PortalStore {
   async guest(name: string,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/users', { display_name: name.trim() || 'Player', locale: getLocale(), ...attribution }); guard();intentGuard?.(); return this.saveLogin(result,intentGuard); }
   async requestCode(method: 'email' | 'phone', value: string, delivery = 'sms', country?: CountryCode) {
     if(method==='email')return this.api.request('POST','/auth/email/start',{email:value});
+    const guard=this.capture();
+    const {phoneLoginNumber}=await loadPhoneLogin();
+    guard();
     const number=phoneLoginNumber(value,country);
     if(!number)throw new Error(copyText('Enter a valid phone number. For another country, include + and the country code.'));
     const result=await this.api.request('POST','/auth/phone/start',{phone_number:number,delivery_method:delivery});

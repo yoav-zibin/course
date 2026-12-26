@@ -172,7 +172,7 @@ function savedLocale(raw: string | null): string | undefined {
   // The cached locale list can be incomplete at startup.
   return typeof value === 'string' && /^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(value) ? value : undefined;
 }
-export async function configureI18n(base: string, preferred?: string, localOnly = false, onCached?:()=>void): Promise<void> {
+export async function configureI18n(base: string, preferred?: string, localOnly = false, onCached?:()=>void, background?:Promise<void>): Promise<void> {
   baseUrl = base; offlineOnly = localOnly;
   const [savedLocales,stored] = await Promise.all([cacheGet('game-platform.i18n-locales.v1'),storage.getItem(LOCALE_CHOICE_KEY).catch(()=>null)]);
   const cachedList = Array.isArray(savedLocales) ? savedLocales : savedLocales?.locales;
@@ -180,6 +180,8 @@ export async function configureI18n(base: string, preferred?: string, localOnly 
   const value = preferred || savedLocale(stored) || 'en';
   async function updateLocales() {
     if(localOnly)return;
+    if(background)await background;
+    if(baseUrl!==base||offlineOnly)return;
     try {
       const response=await fetch(`${base}/i18n/locales`);
       if(!response.ok)return;
@@ -191,9 +193,9 @@ export async function configureI18n(base: string, preferred?: string, localOnly 
       await cacheSet('game-platform.i18n-locales.v1',data);
     } catch { /* retain the local list */ }
   }
-  await Promise.all([setLocale(value,onCached,stored!==JSON.stringify(value)),updateLocales()]);
+  await Promise.all([setLocale(value,onCached,stored!==JSON.stringify(value),background),updateLocales()]);
 }
-export async function setLocale(value: string, onCached?:()=>void, persist=true): Promise<boolean> {
+export async function setLocale(value: string, onCached?:()=>void, persist=true, background?:Promise<void>): Promise<boolean> {
   const request = ++localeRequest, base = baseUrl, localOnly = offlineOnly;
   const current = () => request === localeRequest;
   locale = value; direction = locales.find(item => item.code === value)?.direction ?? 'ltr';
@@ -203,6 +205,8 @@ export async function setLocale(value: string, onCached?:()=>void, persist=true)
   const saved = await cacheGet(key); if (!current()) return false;
   if (saved?.data) adopt(saved.data); else { messages = {}; interfaceCopy={}; bundle = null; listeners.forEach(fn => fn()); }
   onCached?.();
+  if(background)await background;
+  if (!current()) return false;
   if (!localOnly) try { const response = await fetch(`${base}/i18n/bundle/${encodeURIComponent(value)}`); if (response.ok && current()) { const data = await response.json(); if (!current()) return false; adopt(data); await cacheSet(key, { data }); } } catch { /* cached catalogs and supplied English fallbacks remain usable */ }
   return current();
 }

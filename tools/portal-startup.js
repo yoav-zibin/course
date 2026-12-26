@@ -5,6 +5,25 @@
   let entryFailed = false;
   let checking = false;
 
+  // Auth config is public and independent of locale, account and attribution.
+  // Overlap it with the login bundle when the page has no selected account.
+  if (navigator.onLine && window.BuildPlayStorage) {
+    window.buildPlayInitialAuth = window.BuildPlayStorage.getItem('game-platform.current-account.v1')
+      .then(async selected => {
+        if (selected !== null && selected !== 'visitor') return null;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        try {
+          const response = await fetch('/auth/config', {
+            cache: 'no-store', credentials: 'omit', signal: controller.signal,
+          });
+          return response.ok ? await response.json() : null;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }).catch(() => null);
+  }
+
   function showReloadPage() {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', showReloadPage, {once: true});

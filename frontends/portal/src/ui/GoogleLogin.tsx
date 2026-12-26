@@ -3,7 +3,6 @@ import React from 'react';
 import {Button} from './components';
 export type GoogleLoginProps = {
   clientId: string;
-  onReady?: (ready:boolean)=>void;
   locale: string;
   redirectOrigins?: readonly string[];
   accountId?: string | null;

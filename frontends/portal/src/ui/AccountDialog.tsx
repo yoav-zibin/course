@@ -1,4 +1,4 @@
-import {warmSiteAfterLogin} from './destinations';
+import {useDestinations,warmSiteAfterLogin} from './destinations';
 import {pageLabels} from './pageLabels';
 import {BuildSharingSettings} from './AIConsent';
 import {AutomaticSettings} from './AutomaticReports';
@@ -12,7 +12,7 @@ import {visibleErrorMessage} from '../core/account-scope';
 import * as Crypto from 'expo-crypto';
 import * as WebBrowser from 'expo-web-browser';
 import {copyText,tokenCountLabel} from '../platform/i18n';
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Image, Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions} from 'react-native';
 import {Button, Card, Choices, Copy, Dialog, Field, Notice, Row, Title, colors} from './components';
 import {BugGlyph} from './BugGlyph';
@@ -30,7 +30,7 @@ import {AccountDeletionStatus} from './AccountDeletion';
 import {InactiveSignInError} from '../core/api';
 import {AvatarPicker} from './AvatarPicker';
 import {configuredOAuthProviders, oauthStartUrl, OAUTH_PROVIDER_LABELS} from '../core/feature-bundle';
-import {phoneLoginCountries, phoneLoginCallingCode, type CountryCode} from '../core/phone-login';
+import type {CountryCode} from '../core/phone-login';
 
 const languageNamesInLatinScript: Record<string, string> = {zh: 'Chinese', hi: 'Hindi', ar: 'Arabic'};
 
@@ -69,29 +69,6 @@ function OAuthProviderButton({provider, label, onPress}: {provider: string; labe
     <Text style={{flex: 1, paddingHorizontal: 8, paddingVertical: 6, textAlign: 'center',
       color: apple ? '#fff' : colors.text, fontSize: 14, fontWeight: '500'}}>{label}</Text>
   </Pressable>;
-}
-
-function PhoneCountryPicker({country, locale, onSelect}: {
-  country?: CountryCode; locale: string; onSelect: (country: CountryCode) => void;
-}) {
-  const [open,setOpen]=useState(false),[search,setSearch]=useState('');
-  const countries=useMemo(()=>phoneLoginCountries(locale),[locale]);
-  const current=countries.find(option=>option.country===country);
-  const filter=search.trim().toLocaleLowerCase(locale);
-  const matches=countries.filter(option=>option.label.toLocaleLowerCase(locale).includes(filter) ||
-    option.country.toLowerCase()===filter);
-  return <View style={{gap:8}}>
-    <Row><Button compact secondary expanded={open} onPress={()=>{setSearch('');setOpen(!open);}}
-      label={copyText('Choose phone country or region')}>
-      {current?.label || copyText('Choose phone country or region')}
-    </Button></Row>
-    {open&&<>
-      <Field label={copyText('Search countries or regions')} value={search} onChangeText={setSearch}/>
-      {matches.length ? <Row>{matches.slice(0,12).map(option=><Button key={option.country}
-        compact secondary onPress={()=>{onSelect(option.country);setOpen(false);}}>{option.label}</Button>)}</Row>
-        : <Copy muted small>{copyText('No matching countries or regions.')}</Copy>}
-    </>}
-  </View>;
 }
 
 function AccountPortrait({picture,baseUrl}:{picture?:string;baseUrl:string}) {
@@ -164,15 +141,14 @@ export function AccountDialog({visible,onClose,required=false,loginError,childre
   const close=()=>{++revision.current;setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);onClose();};
   const openResource=(url:string)=>act(()=>Platform.OS!=='web'&&openPlayerUrl?openPlayerUrl(url):Linking.openURL(url));
   const googleClientId=p.authConfig?.google_client_id;
-  const [googleReady,setGoogleReady]=useState(false);
   const [shown,setShown]=useState(false);
   useEffect(()=>{
     if(!visible)setShown(false);
-    const presented=Platform.OS==='web'?(!googleClientId||googleReady):shown;
+    const presented=Platform.OS==='web'||shown;
     if(visible&&required&&p.authConfigReady&&presented){
       return warmSiteAfterLogin();
     }
-  },[visible,required,p.authConfigReady,googleClientId,googleReady,shown]);
+  },[visible,required,p.authConfigReady,shown]);
   const verifiedMethods=[...(p.authConfig?.email_login_enabled?[{value:'email',label:t('ui.auth.email','Email')}]:[]),...(p.authConfig?.phone_login_enabled?[{value:'phone',label:t('ui.auth.phone','Phone number')}]:[])];
   const secondaryMethods=verifiedMethods.filter(item=>item.value!=='email');
   const methods=[...verifiedMethods,...(!p.account?[{value:'guest',label:t('ui.auth.guest','Guest')}]:[])];
@@ -186,7 +162,9 @@ export function AccountDialog({visible,onClose,required=false,loginError,childre
   const hasVerifiedLogin=Boolean(googleClientId||verifiedMethods.length||oauthProviders.length);
   const [chosenPhoneRegion,setChosenPhoneRegion]=useState<{epoch:number;country:CountryCode}>();
   const phoneCountry=chosenPhoneRegion?.epoch===epoch?chosenPhoneRegion.country:undefined;
-  const callingCode=phoneCountry?phoneLoginCallingCode(phoneCountry):undefined;
+  const phone=useDestinations(visible&&selected==='phone');
+  const PhoneCountryPicker=phone?.PhoneCountryPicker;
+  const callingCode=phoneCountry?phone?.phoneLoginCallingCode(phoneCountry):undefined;
   const reviewAddress=selected==='email'&&identifier.trim().toLowerCase().endsWith('@review.buildplay.fun');
   const sharedReview=linked.some(login=>login.kind==='review');
   const allowed=!p.account||(!sharedReview&&approvedLink===epoch);
@@ -443,7 +421,6 @@ export function AccountDialog({visible,onClose,required=false,loginError,childre
       {googleClientId&&<GoogleLogin
         key={`${epoch}:${selected??''}`}
         clientId={googleClientId}
-        onReady={setGoogleReady}
         locale={p.locale}
         redirectOrigins={p.authConfig?.google_redirect_origins}
         accountId={p.account?.id}
@@ -493,7 +470,7 @@ export function AccountDialog({visible,onClose,required=false,loginError,childre
         <Button secondary onPress={()=>{++revision.current;setMethod('');setError('');}}>{t('ui.action.cancel','Cancel')}</Button>
       </Card>:guestForm)}
       {(selected==='phone'||selected==='email')&&<>
-        {selected==='phone'&&!verification&&<PhoneCountryPicker key={epoch} country={phoneCountry} locale={p.locale}
+        {selected==='phone'&&!verification&&PhoneCountryPicker&&<PhoneCountryPicker key={epoch} country={phoneCountry} locale={p.locale}
           onSelect={country=>{++revision.current;setChosenPhoneRegion({epoch,country});setCodeRequestError('');}}/>}
         <Field label={selected==='phone'?t('ui.auth.phone','Phone number'):t('ui.auth.email','Email')} value={identifier} onChangeText={value=>{++revision.current;setIdentifier(value);setCodeRequestError('');setMagicSent(false);}} hint={selected==='phone'&&!verification?(callingCode
         ?copyText('Local numbers use {v0}. For another country, include + and the country code.',{v0:callingCode})

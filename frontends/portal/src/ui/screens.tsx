@@ -1,3 +1,4 @@
+import {afterPaint,markWebStartupPaint} from '../platform/startup-paint';
 import {SpeedMatchOptions,defaultSpeedOptions,speedTiming} from './SpeedMatchOptions';
 import {TournamentMode} from './Tournament';
 import {ActiveTournaments,PastTournaments,type PersonalTournaments} from './PersonalTournaments';
@@ -179,6 +180,7 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
       </View>}
     </Row>
     {revealed && games.length ? <FlatList ref={list} testID={kind} horizontal keyboardShouldPersistTaps="handled"
+      initialNumToRender={Platform.OS==='web'?Math.ceil(screen.width/cardStep)+1:undefined}
       scrollEventThrottle={32} onScroll={event=>{
         horizontalOffset.current=Math.abs(event.nativeEvent.contentOffset.x);
         if(Platform.OS==='web')setScrollOffset(horizontalOffset.current);
@@ -204,6 +206,7 @@ function CatalogRowLoading({title}: {title: string}) {
 
 export function Catalog({viewport,onAgent}: {viewport: CatalogViewport;onAgent?:()=>void}) {
   const {p,navigate,openAccount} = useApp(), t=useText();
+  useEffect(()=>{if(Platform.OS==='web')return afterPaint(()=>markWebStartupPaint('catalog'));},[]);
   const settings=p.presentation;
   const favoritesEnabled=!!p.account&&settings?.showFavorites!==false;
   const recentEnabled=!!p.account&&settings?.showRecent!==false;

@@ -1,5 +1,7 @@
 // Download as a group on web, but only evaluate a screen on first use.
 export const destinations = {
+  get PhoneCountryPicker() { return (require('./PhoneCountryPicker') as typeof import('./PhoneCountryPicker')).PhoneCountryPicker; },
+  get phoneLoginCallingCode() { return (require('../core/phone-login') as typeof import('../core/phone-login')).phoneLoginCallingCode; },
   get Chats() { return (require('./Chats') as typeof import('./Chats')).Chats; },
   get Calls() { return (require('./Chats') as typeof import('./Chats')).Calls; },
   get Build() { return (require('./Build') as typeof import('./Build')).Build; },

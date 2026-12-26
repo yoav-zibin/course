@@ -1,5 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {ActivityIndicator} from 'react-native';
+import {afterPaint,markWebStartupPaint} from '../platform/startup-paint';
+import {importPortalSite} from '../platform/portalSiteImport.web';
 import {installWebApp} from './webApp';
 import type {destinations} from './site';
 
@@ -7,17 +9,8 @@ type Site=typeof destinations;
 let site:Site|undefined;
 let loading:Promise<Site>|undefined;
 
-async function importSite() {
-  // The compatibility loader supplies both scripts for embedded boards.
-  // Once registered, Metro resolves the same import without fetching again.
-  if(document.getElementById('declarative-spec')){
-    await (window as Window & {buildPlayPreviewScripts?:Promise<void>}).buildPlayPreviewScripts;
-  }
-  return import('./portalSite');
-}
-
 function loadSite() {
-  return loading??=importSite().then(module=>{
+  return loading??=importPortalSite().then(module=>{
     site=module.destinations;
     performance.mark('buildplay-site-ready');
     // Registration precaches both scripts. Do it after the download so
@@ -33,14 +26,10 @@ function loadSite() {
 export function warmSiteAfterLogin() {
   // Effects can run before the browser paints. Wait for a frame containing
   // the enabled login controls, then start the download without remounting them.
-  if(site||loading)return;
-  let frame=requestAnimationFrame(()=>{
-    frame=requestAnimationFrame(()=>{
-      performance.mark('buildplay-login-ready');
-      void loadSite().catch(()=>{}); // A real navigation will retry.
-    });
+  return afterPaint(()=>{
+    markWebStartupPaint('login');
+    void loadSite().catch(()=>{}); // A real navigation will retry.
   });
-  return ()=>cancelAnimationFrame(frame);
 }
 
 export function useDestinations(needed:boolean):Site|null {

@@ -4,3 +4,7 @@ import {installFullDictionary} from '../platform/offlineText.web';
 import {offlineText} from '../platform/fullDictionary';
 installFullDictionary(offlineText);
 export {destinations} from './site';
+
+export function phoneLogin() {
+  return require('../core/phone-login') as typeof import('../core/phone-login');
+}
