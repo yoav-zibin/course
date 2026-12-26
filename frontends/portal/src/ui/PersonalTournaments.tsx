@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AppState, Platform, View} from 'react-native';
 import {live} from '../core/live';
-import type {TournamentTier} from '../core/links';
+import type {TournamentLink,TournamentTier} from '../core/links';
 import {copyText} from '../platform/i18n';
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
@@ -102,8 +102,9 @@ function countdown(ms:number) {
   return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
 }
 
-export function TournamentReminder({rows,selected,openTournament,openMatch,openMatches,onHeight}:{
+export function TournamentReminder({rows,selected,tournament,openTournament,openMatch,openMatches,onHeight}:{
   rows:PersonalTournament[]; selected?:{id:string;status:string}|null;
+  tournament?:TournamentLink|null;
   openTournament:(code:string,tier:TournamentTier,id:string)=>void;
   openMatch:(code:string)=>void; openMatches:()=>void; onHeight:(height:number)=>void;
 }) {
@@ -119,6 +120,8 @@ export function TournamentReminder({rows,selected,openTournament,openMatch,openM
     const match=row.current_match;
     if(match&&selected?.id===match.id&&selected.status==='over')return false;
     if(match?.status==='ongoing')return true;
+    if(match&&!match.checked_in&&tournament?.id===row.code&&(tournament.tier??'gift_card')===row.tier
+      &&(!tournament.edition||tournament.edition===row.id))return false;
     if(match)return now<timestamp(match.ready_by);
     return timestamp(row.next_start)-now<=startsSoonMs;
   }).sort((a,b)=>Number(!a.current_match)-Number(!b.current_match)||
@@ -143,7 +146,7 @@ export function TournamentReminder({rows,selected,openTournament,openMatch,openM
       </View>
       <Button compact onPress={()=>match?.status==='ongoing'||match?.checked_in
         ?openMatch(match.code):openTournament(row.code,row.tier,row.id)}>
-        {copyText(match?.status==='ongoing'||match?.checked_in?'Open match':match?'Check in':'Go to tournament')}
+        {copyText(match?.status==='ongoing'||match?.checked_in?'Open match':'Go to tournament')}
       </Button>
       {reminders.length>1&&<Button compact secondary onPress={openMatches}>{copyText('Matches')}</Button>}
     </Row>

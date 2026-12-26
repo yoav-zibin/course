@@ -147,12 +147,21 @@ test('ten signed-in players complete a four-day tournament',async({browser,baseU
           // Put the clock-expiration case last so no other play-in misses check-in.
           const timeout=day===0&&played===1;
           for(const [index,name] of pair.players.entries()){
-            const card=await open(name);
+            const page=pageFor(name);
+            const firstCheckIn=played===0&&index===0;
+            if(firstCheckIn){
+              await page.goto('/portal');
+              const reminder=page.getByTestId('tournament-reminder');
+              await expect(reminder.getByText('Check in for your tournament match',{exact:true})).toBeVisible();
+              await reminder.getByRole('button',{name:'Go to tournament',exact:true}).click();
+              await expect(reminder).toHaveCount(0);
+            }else await open(name);
+            const card=page.getByTestId('tournament-page');
             const ready=card.getByRole('button',{name:'I’m ready',exact:true});
             await expect(ready).toBeVisible();
-            if(played===0&&index===0) await capture(pageFor(name),'check-in');
+            if(firstCheckIn) await capture(page,'check-in');
             await ready.click();
-            await expect(pageFor(name)).toHaveURL(new RegExp('/match/'+game.code+'$'));
+            await expect(page).toHaveURL(new RegExp('/match/'+game.code+'$'));
             await at(now);
             expect((await read<Match>(path)).status).toBe(index===0?'waiting_for_players':'ongoing');
           }
