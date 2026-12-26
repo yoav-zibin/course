@@ -9,17 +9,18 @@ import hmac
 # Each group of four can play together at the same starting balance.
 _TEST_BALANCES = (0, 10, 100, 500, 1000)
 MUSE_KEYS = tuple(f"muse{i}" for i in range(1, 21))
+CODEX_KEYS = tuple(f"codex{i}" for i in range(1, 41))
 NAMES = {
     "appstore": "App Store Reviewer",
     "playstore": "Play Store Reviewer",
     **{f"dot{i}": f"Dot Tester {i}" for i in range(1, 21)},
-    **{f"codex{i}": f"Codex Test Reviewer {i}" for i in range(1, 21)},
+    **{key: f"Codex Test Reviewer {i}" for i, key in enumerate(CODEX_KEYS, 1)},
 }
 STARTING_TOKENS = {
     "appstore": 1000,
     "playstore": 1000,
     **{f"dot{i}": _TEST_BALANCES[(i - 1) // 4] for i in range(1, 21)},
-    **{f"codex{i}": _TEST_BALANCES[(i - 1) // 4] for i in range(1, 21)},
+    **{key: _TEST_BALANCES[((i - 1) % 20) // 4] for i, key in enumerate(CODEX_KEYS, 1)},
     **{key: _TEST_BALANCES[(i - 1) // 4] for i, key in enumerate(MUSE_KEYS, 1)},
 }
 DOMAIN = "@review.buildplay.fun"
@@ -86,6 +87,26 @@ DIGESTS = {
     "codex18": "963f231c5aa5ab3c6ada47d24641cb7e16142609342fc060681c34fdf6d68591",
     "codex19": "cbbafe6560210a1f896071f82ca17b8307bf6f9177fb843db44612824af71319",
     "codex20": "789629024ed765cd2865bdab7e6584a2baa5165ca2ffc7633022d25779b04c61",
+    "codex21": "0fe29a36ed708a2be2c4bd9c224c1ceaaa40d66f9e4ba9982b8320108095584b",
+    "codex22": "e449e434e45f6e0cda0e30efdbb762478f3ee0b99208bd8c613bd074f23b1c79",
+    "codex23": "ed8203d0b18dcec1a02d2f0779c0c12a35300a1526535ea8d4cc2592589f3bc7",
+    "codex24": "54b65e20760f4d50a7f1bc331517e6c8f6f7895be653ac60b24bbe9191c71b85",
+    "codex25": "73e27598e916f62b35bc8bf927543e6673f0b300a772ca63eae9d42fd571fe7d",
+    "codex26": "b1ee5055a28f6a35e7b48e8d8fe1167b2554e95f3f735dab318baa774548dbee",
+    "codex27": "9af98326f1216b1b990ecd59a228a06598e9373df1aef7a8cb2703cccd70b780",
+    "codex28": "ff188948dc37915bf05b3ac9fc3d2d8103169b93aad0f03850ff7fda564a8bc7",
+    "codex29": "ecbf210280f91553b7889da65317790bfe5ab1b16ef31f53c7dc42bf3be2e1aa",
+    "codex30": "9f12b273f4def16920b747f65a2fe00605dc88a97eb174b7ef7323672fb185d2",
+    "codex31": "1dd0f89c4b09dcccd1b307ce79ecf176f7fac0c9c2b9f3d1d4f6a389a7e81d84",
+    "codex32": "aeafc8ec4c7d081c0ad769290767bd2866d226d5d75dea1ba4355bab61d9d5e4",
+    "codex33": "926fe1e0d76d8ad9dabe128619bb6a1e45f0a711afee7932b2bbc42c1205bb0f",
+    "codex34": "f79a1fce8811f69033d149055527d28fac27e945ab52796c10596b59ad798547",
+    "codex35": "14f7f52cbc5d08b3baa34e838e01cd8da5636aaae55ba3549a06c4adfe8219f7",
+    "codex36": "c8ae8044c279e149622458ae83a94803379b9c3e87d9c64c7e23c3ff0a221688",
+    "codex37": "d5a3b6eb2eef79117f3ab2b319301a8e343797e9bebb8740cd0f1dd5948e9182",
+    "codex38": "0dd7324922f523833345da528426a4e9df8ab0e504b3f638ee86f00db88c9f66",
+    "codex39": "7e72dadaf3b89c0aafe3d2a1e6371d1db8a1a9c11a4b2b385206fe75a0dd6363",
+    "codex40": "dfa61c6c93082be51f9956f7baf88ee266b7556dc45125bcd211263ff8c86569",
 }
 
 

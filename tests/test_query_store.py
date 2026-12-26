@@ -2394,6 +2394,46 @@ def test_tournament_history_pages_by_start_and_keeps_prize_details_private(store
     assert older["next_cursor"] is None
 
 
+def test_live_review_edition_is_link_only_and_scoped_to_the_selected_players(store):
+    import uuid
+    from typing import cast
+
+    from fastapi import FastAPI
+
+    from game_platform import tournament
+
+    api = api_for(store)
+    platform: ScalablePlatform = cast(FastAPI, api.client.app).state.platform
+    owner = api.new_user("guest")
+    game = platform.get_game(api.new_game(owner=owner, allowed_player_counts=(2,)))
+    code = game.game_code
+    assert code
+    players = [platform.review_player(f"codex{number}") for number in range(17, 22)]
+    for player in players:
+        api.passwords_by_user_id[player.id] = player.password
+    cohort = [player.id for player in players[:4]]
+    edition = uuid.uuid4().hex
+    setup = tournament.OpenLiveReview(edition=edition, players=cohort)
+    assert tournament.open_live_review(platform, game, code, setup) == {"id": edition}
+    assert tournament.open_live_review(platform, game, code, setup) == {"id": edition}
+    path = f"/tournaments/{code}"
+    params = {"tier": "regular", "edition": edition}
+    body = {"tier": "regular", "accept_rules": True}
+    assert not api.ok("GET", path, params=params, as_user=players[-1].id)["can_enter"]
+    assert api.request("POST", path + "/enter", as_user=players[-1].id,
+                       json={**body, "tournament_id": edition}).status_code == 403
+    assert api.request("POST", path + "/enter", as_user=players[0].id, json=body).status_code == 403
+    for user_id in cohort:
+        api.ok("POST", path + "/enter", as_user=user_id, json={**body, "tournament_id": edition})
+    public = api.ok("GET", path, params={"tier": "regular"})
+    view = api.ok("GET", path, params=params, as_user=cohort[0])
+    assert public["entrant_count"] == 0 and "id" not in public
+    assert view["capacity"] == view["minimum"] == view["entrant_count"] == 4
+    assert view["status"] == "scheduled" and not view["can_enter"]
+    personal = api.ok("GET", "/v2/users/me/tournaments", as_user=cohort[0])
+    assert [item["id"] for item in personal["active"]] == [edition]
+
+
 def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatch):
     import datetime as dt
     from typing import cast
