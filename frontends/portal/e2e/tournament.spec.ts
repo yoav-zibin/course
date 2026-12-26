@@ -208,7 +208,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const scheduledEntry=entries.getByText('Start scheduled · 4 entered',{exact:true});
     await expect(scheduledEntry).toBeVisible();
     await expect(entries.getByText(/^First matches: Dec 15, 2026/)).toBeVisible();
-    await expect(entries.getByText(/More players can still join.*one hour before the tournament starts/)).toBeVisible();
+    await expect(entries.getByText(/If more players join.*one hour before the tournament starts/)).toBeVisible();
     await expect(entries.getByTestId('tournament-countdown')).toHaveText(/^Starts in \d{2}:\d{2}:\d{2}$/);
     await capture(pageFor(ava),'scheduled-matches',scheduledEntry);
     const leaveMatches=entries.getByRole('button',{name:'Leave tournament and refund 300 tokens',exact:true});

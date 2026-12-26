@@ -230,7 +230,7 @@ export function FirstRoundNotice({finalized,bye,scheduled}:{
   if(bye)return <Copy>{copyText('You skip the first round and play your first match in Round 2.')}</Copy>;
   if(!scheduled)return null;
   return <Copy>{copyText(finalized?'You’re playing in Round 1.':
-    'More players can still join, which may change whether you play in Round 1. You’ll find out when registration closes one hour before the tournament starts.')}</Copy>;
+    'If more players join, it could change whether you play in Round 1. You’ll know for sure when the bracket is finalized one hour before the tournament starts.')}</Copy>;
 }
 
 export function TournamentPage({target,watch,onChange}:{target:TournamentLink;watch:(code:string)=>void;onChange:()=>void}) {
