@@ -1,0 +1,53 @@
+name: Paired review lifecycle fixture
+
+on:
+  push:
+    branches:
+      - codex/paired-review-systemd-255
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out fixture
+        id: fixture-source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: scripts/ci-fixtures/paired-review
+          sparse-checkout-cone-mode: false
+
+      - name: Run generic lifecycle checks
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-review-fixture"
+          python3 -B -m unittest discover -s scripts/ci-fixtures/paired-review -p 'test_paired_review.py' -v 2>&1 |
+            tee "$RUNNER_TEMP/paired-review-fixture/generic.log"
+
+      - name: Run disposable systemd lease check
+        if: ${{ !cancelled() && steps.fixture-source.outcome == 'success' }}
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-review-fixture"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT \
+            timeout --signal=TERM --kill-after=10s 125s \
+            python3 -IB scripts/ci-fixtures/paired-review/fdstore_fixture.py 2>&1 |
+            tee "$RUNNER_TEMP/paired-review-fixture/systemd.log"
+
+      - name: Retain fixture logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-review-lifecycle-logs
+          path: ${{ runner.temp }}/paired-review-fixture/*.log
+          retention-days: 7
+          if-no-files-found: warn
