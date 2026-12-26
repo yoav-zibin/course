@@ -1,24 +1,123 @@
 name: Frozen iOS simulator gameplay
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      warm_link_diagnostic:
+        description: Trace a warm link using an exact retained Portal simulator artifact
+        type: boolean
+        default: false
+      revision:
+        description: Full Portal apps source commit for this diagnostic
+        type: string
+      build_run:
+        description: Exact Portal apps run ID for this diagnostic
+        type: string
+      artifact_id:
+        description: Exact BuildPlay-ios-simulator artifact ID
+        type: string
+      artifact_sha256:
+        description: Expected SHA-256 of the official artifact ZIP
+        type: string
 permissions:
   actions: read
   contents: read
 jobs:
   ios-smoke:
     name: BuildPlay iOS (simulator launch)
-    runs-on: macos-26
+    runs-on: ${{ inputs.warm_link_diagnostic && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 50
     defaults:
       run:
         working-directory: frontends/portal
     steps:
+      - name: Require an immutable diagnostic source before checkout
+        if: inputs.warm_link_diagnostic
+        working-directory: ${{ github.workspace }}
+        env:
+          EXPECTED_REVISION: ${{ inputs.revision }}
+        run: '[[ "$EXPECTED_REVISION" =~ ^[a-f0-9]{40}$ ]]'
       - uses: actions/checkout@v4
         with:
-          ref: ee125daf65e632d4abc1f22855ebe3eb769e1593
+          ref: ${{ inputs.warm_link_diagnostic && inputs.revision || 'ee125daf65e632d4abc1f22855ebe3eb769e1593' }}
+          persist-credentials: ${{ !inputs.warm_link_diagnostic }}
+      - name: Verify exact diagnostic source checkout
+        if: inputs.warm_link_diagnostic
+        working-directory: ${{ github.workspace }}
+        env:
+          EXPECTED_REVISION: ${{ inputs.revision }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
+      - name: Verify and retain exact simulator build bytes
+        if: inputs.warm_link_diagnostic
+        working-directory: ${{ github.workspace }}
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_REVISION: ${{ inputs.revision }}
+          BUILD_RUN: ${{ inputs.build_run }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+        run: |
+          python3 -IB - <<'PY'
+          import hashlib, io, json, os, re, subprocess, zipfile
+          from pathlib import Path
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          revision = os.environ['EXPECTED_REVISION']
+          run_id, artifact_id = (os.environ[x] for x in ('BUILD_RUN', 'ARTIFACT_ID'))
+          digest = os.environ['ARTIFACT_SHA256']
+          require(repo == 'yoav-zibin/course' and re.fullmatch(r'[a-f0-9]{40}', revision)
+                  and all(re.fullmatch(r'[1-9][0-9]{0,15}', x) for x in (run_id, artifact_id))
+                  and re.fullmatch(r'[a-f0-9]{64}', digest), 'Supply exact diagnostic provenance')
+
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}'], timeout=30))
+
+          run = api(f'runs/{run_id}')
+          jobs = api(f'runs/{run_id}/jobs?per_page=100')['jobs']
+          builds = [job for job in jobs if job['name'] == 'BuildPlay iOS (simulator build)'
+                    and job['conclusion'] == 'success']
+          artifact = api(f'artifacts/{artifact_id}')
+          size = artifact['size_in_bytes']
+          require((run['id'], run['head_sha'], run['head_branch'], run['path'], run['event']) ==
+                  (int(run_id), revision, 'main', '.github/workflows/portal-apps.yml', 'push') and len(builds) == 1,
+                  'Exact official simulator build proof differs')
+          provenance = artifact['workflow_run']
+          require((artifact['id'], artifact['name'], artifact['digest'], artifact['expired']) ==
+                  (int(artifact_id), 'BuildPlay-ios-simulator', 'sha256:' + digest, False)
+                  and (provenance['id'], provenance['head_sha']) == (int(run_id), revision)
+                  and 0 < size <= 64 * 1024 * 1024, 'Artifact identity or bound differs')
+          args = ['gh', 'api', '--allow-escape-sequences', f'repos/{repo}/actions/artifacts/{artifact_id}/zip']
+          with subprocess.Popen(args, stdout=subprocess.PIPE) as download:
+              archive = download.stdout.read(size + 1)
+              if len(archive) > size:
+                  download.kill()
+              require(download.wait(timeout=25) == 0 and len(archive) == size
+                      and hashlib.sha256(archive).hexdigest() == digest, 'Artifact download did not match exact bytes')
+          with zipfile.ZipFile(io.BytesIO(archive)) as files:
+              entries = [entry for entry in files.infolist() if not entry.is_dir()]
+              require(len(entries) == 1 and entries[0].filename == 'BuildPlay-simulator.zip'
+                      and 0 < entries[0].file_size <= 64 * 1024 * 1024, 'Unexpected simulator artifact members')
+              binary = files.read(entries[0])
+          folder = Path('ios-smoke-input')
+          folder.mkdir()
+          (folder / 'BuildPlay-simulator.zip').write_bytes(binary)
+          results = Path('ios-smoke-results')
+          results.mkdir()
+          (results / 'artifact-provenance.json').write_text(json.dumps({
+              'revision': revision, 'build_run': int(run_id), 'build_job': builds[0]['id'],
+              'artifact_id': int(artifact_id), 'archive_sha256': digest,
+              'simulator_zip_sha256': hashlib.sha256(binary).hexdigest(),
+          }) + '\n')
+          PY
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.warm_link_diagnostic }}
         with:
           artifact-ids: '17754450669'
           merge-multiple: true
@@ -52,14 +151,60 @@ jobs:
             "$GITHUB_WORKSPACE/ios-smoke-app/BuildPlay.app" \
             "$GITHUB_WORKSPACE/ios-smoke-results"
       - name: Play Tic-tac-toe offline on the iOS simulator
+        id: warm-smoke
+        env:
+          WARM_LINK_DIAGNOSTIC: ${{ inputs.warm_link_diagnostic }}
         # Preserve the flow budget after the longer Intel XCTest installation.
         timeout-minutes: ${{ runner.arch == 'X64' && 16 || 12 }}
         run: |
           app="$GITHUB_WORKSPACE/ios-smoke-app/BuildPlay.app"
           results="$GITHUB_WORKSPACE/ios-smoke-results"
           bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          if [[ "$WARM_LINK_DIAGNOSTIC" == true ]]; then
+            date -u '+%Y-%m-%d %H:%M:%S+0000' > "$results/warm-smoke-start.txt"
+          fi
           bash scripts/smoke-tic-tac-toe.sh ios "$(cat "$results/simulator.udid")" "$bundle_id" \
             "$results/tic-tac-toe" "$RUNNER_TEMP/portal-maestro/maestro/bin/maestro"
+      - name: Record bounded warm-link observations after failure
+        if: ${{ failure() && inputs.warm_link_diagnostic && steps.warm-smoke.outcome == 'failure' }}
+        timeout-minutes: 1
+        run: |
+          results="$GITHUB_WORKSPACE/ios-smoke-results"
+          raw="$RUNNER_TEMP/warm-link-observer/unified.log"
+          mkdir -p "$(dirname "$raw")"
+          device=$(cat "$results/simulator.udid")
+          start=$(cat "$results/warm-smoke-start.txt")
+          end=$(date -u '+%Y-%m-%d %H:%M:%S+0000')
+          predicate='(process == "SpringBoard" OR process == "runningboardd" OR process == "BuildPlay") AND (eventMessage CONTAINS[c] "buildplay://portal#local" OR ((eventMessage CONTAINS[c] "edu.columbia.gameportal.starter") AND (eventMessage CONTAINS[c] "openURL" OR eventMessage CONTAINS[c] "scene")))'
+          collection=0
+          python3 -IB scripts/run-ios-smoke-phase.py --tail warm-url 25 "$raw"             xcrun simctl spawn "$device" log show --start "$start" --end "$end" --info --style compact             --predicate "$predicate" >/dev/null 2>&1 || collection=$?
+          python3 -IB - "$raw" "$results/warm-link-observation.json" "$start" "$end" "$collection" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          raw, output, start, end, status = sys.argv[1:]
+          source = Path(raw)
+          cues = []
+          for line in source.read_text(errors='replace').splitlines() if source.is_file() else []:
+              process = re.search(r'\b(SpringBoard|runningboardd|BuildPlay)\[\d+', line)
+              if not process:
+                  continue
+              stamp = re.match(r'^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:\.\d+)?[+-]\d{4}', line)
+              normalized = line.lower()
+              cues.append({
+                  'time': stamp.group() if stamp else None, 'process': process.group(1),
+                  'literal_test_url': 'buildplay://portal#local' in normalized,
+                  'open_url_text': 'openurl' in normalized,
+                  'scene_text': 'scene' in normalized,
+                  'expected_bundle_text': 'edu.columbia.gameportal.starter' in normalized,
+              })
+          Path(output).write_text(json.dumps({
+              'start_utc': start, 'end_utc': end, 'collection_exit_code': int(status),
+              'matched_rows': len(cues), 'os_log_cues': cues[-100:],
+              'js_listener_delivery': 'not observable from frozen artifact',
+              'interpretation': 'OS messages are hints and can be absent or redacted. See the untouched Maestro commands, screenshots and hierarchy for the route outcome.',
+          }, indent=2) + '\n')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -193,3 +193,58 @@ jobs:
           path: ${{ runner.temp }}/paired-review-combined/combined.log
           retention-days: 7
           if-no-files-found: warn
+
+  cross-manager-pipe:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out bounded synthetic proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: scripts/ci-fixtures/paired-review
+          sparse-checkout-cone-mode: false
+      - name: Exercise a stock framed pipe across both managers
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-review-pipe"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT             timeout --signal=TERM --kill-after=5s 115s             python3 -IB scripts/ci-fixtures/paired-review/cross-manager-pipe/fixture.py 2>&1 |
+            tee "$RUNNER_TEMP/paired-review-pipe/result.log"
+          python3 -IB - "$RUNNER_TEMP/paired-review-pipe/result.log" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          report = json.loads(Path(sys.argv[1]).read_text())
+          assert report["runner_uid"] > 0
+          assert report["dispatcher_sigkill"] and report["guardian_sigkill"]
+          assert report["browser_pipe_reply"] and report["worker_eof"]
+          assert report["streams"]["request"] != report["streams"]["reply"]
+          assert set(report["roles"]) == set(report["drains"]) == {"host", "operator"}
+          assert all(value in {"captured-cgroup-unlinked", "same-cgroup-kernel-empty"}
+                     for value in report["drains"].values())
+          early, loss, drained, released = report["locks"]
+          assert [row["transition"] for row in (early, loss, drained, released)] == [
+              "acknowledged", "dispatcher-and-guardian-dead",
+              "both-managers-drained-before-explicit-cleanup", "explicit-cleanup-released-both"]
+          for row in (early, loss, drained):
+              assert row["anchor_active"] and row["store_count"] == 2
+              assert all(lock["result"] == "blocked" for lock in row["challenger"].values())
+          assert released["store_count"] == 0
+          assert all(lock["result"] == "acquired" for lock in released["challenger"].values())
+          assert all({name: item["inode"] for name, item in row["challenger"].items()} ==
+                     {name: item["inode"] for name, item in early["challenger"].items()}
+                     for row in (loss, drained, released))
+          PY
+      - name: Retain synthetic framing and kernel proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-review-cross-manager-pipe-logs
+          path: ${{ runner.temp }}/paired-review-pipe/result.log
+          retention-days: 7
+          if-no-files-found: warn
