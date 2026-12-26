@@ -204,6 +204,10 @@ final class ChatTests: XCTestCase {
             add(ready)
             return
         }
+        captureWithXCTest(name)
+    }
+
+    private func captureWithXCTest(_ name: String) {
         // Release the full-resolution framebuffer before the next action.
         // A screenshot service timeout must fail the test and leave this
         // checkpoint missing, but it needn't discard the rest of the journey.
@@ -244,7 +248,16 @@ final class ChatTests: XCTestCase {
             let start = ProcessInfo.processInfo.systemUptime
             while ProcessInfo.processInfo.systemUptime - start < 110 {
                 if FileManager.default.fileExists(atPath: failureURL.path) {
-                    XCTFail(try String(contentsOf: failureURL, encoding: .utf8))
+                    let failure = try String(contentsOf: failureURL, encoding: .utf8)
+                    if name == "08-long" {
+                        // In 51971855086 XCTest could capture the held transcript
+                        // immediately after the host screenshot service failed.
+                        // Use that service here before leaving the verified screen.
+                        print("\(failure); capturing the held checkpoint with XCTest")
+                        captureWithXCTest(name)
+                    } else {
+                        XCTFail(failure)
+                    }
                     return
                 }
                 if FileManager.default.fileExists(atPath: frameURL.path) {

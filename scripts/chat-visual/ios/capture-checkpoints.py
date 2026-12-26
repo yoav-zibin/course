@@ -34,9 +34,15 @@ def capture(simulator: str, folder: pathlib.Path, stage: str) -> None:
             timeout=90,
         )
         pending.replace(folder / f"{prefix}.png")
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError) as error:
+        if isinstance(error, subprocess.TimeoutExpired):
+            detail = f"timed out after {error.timeout}s"
+        elif isinstance(error, subprocess.CalledProcessError):
+            detail = f"exit status {error.returncode}"
+        else:
+            detail = f"OS error {error.errno}"
         failure = folder / f"{prefix}-error.tmp"
-        failure.write_text(f"CoreSimulator failed to capture {stage}")
+        failure.write_text(f"CoreSimulator failed to capture {stage} ({detail})")
         failure.replace(folder / f"{prefix}.error")
     finally:
         pending.unlink(missing_ok=True)
