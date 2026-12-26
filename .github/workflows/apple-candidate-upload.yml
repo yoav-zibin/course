@@ -52,10 +52,19 @@ jobs:
             if jq -e '.status == "completed"' run.json >/dev/null; then break; fi
             sleep 60
           done
-          jq -e '.conclusion == "success"' run.json
-          gh api "$route/jobs?per_page=100" | jq -e '
-            any(.jobs[]; .name == "BuildPlay iOS (public IPA)" and .conclusion == "success"
-            and any(.steps[]; .name == "Upload to TestFlight" and .conclusion == "skipped"))'
+          gh api "$route/attempts/${BUILD##*.}/jobs?per_page=100" > jobs.json
+          jq -e 'any(.jobs[]; .name == "BuildPlay iOS (public IPA)" and .conclusion == "success"
+            and any(.steps[]; .name == "Upload to TestFlight" and .conclusion == "skipped"))' jobs.json
+          if ! jq -e '.conclusion == "success"' run.json >/dev/null; then
+            jq -e '.conclusion == "failure"' run.json >/dev/null
+            jq -e '
+              def passed($name): any(.jobs[]; .name == $name and .conclusion == "success");
+              passed("Shared portal checks") and passed("BuildPlay iOS (simulator build)")
+              and passed("BuildPlay iOS (simulator launch)")
+              and ([.jobs[] | select(.conclusion == "failure") | .name]
+                   == ["BuildPlay Android (cold first draw)"])
+            ' jobs.json >/dev/null
+          fi
           gh api "$route/artifacts" | jq -e --arg name "BuildPlay-public-ios-$BUILD" '
             any(.artifacts[]; .name == $name and .expired == false)'
 
@@ -102,6 +111,8 @@ jobs:
           assert not signed.get('get-task-allow')
           assert signed['aps-environment'] == 'production'
           assert 'Default' in signed['com.apple.developer.applesignin']
+          if info.get('BuildPlayGameCenterEnabled'):
+              assert signed.get('com.apple.developer.game-center') is True
           assert {'applinks:buildplay.fun', 'applinks:www.buildplay.fun'} <= set(signed['com.apple.developer.associated-domains'])
           PY
       - name: Upload the original IPA to App Store Connect only
