@@ -90,7 +90,7 @@ export function createCases(state){
 """)
 # Register the actual press callbacks. The visual client does not simulate
 # operating system input. The separate chat journeys exercise real keyboards.
-for name in ['components','Daily','Badges','ContactSelection','AccountDialog','Store','Chats','screens','AvatarPicker','GameSearch','MatchReactions','Analytics','GameVote','ProfileBackdrop']:
+for name in ['components','Daily','Badges','ContactSelection','AccountDialog','PhoneCountryPicker','Store','Chats','screens','AvatarPicker','GameSearch','MatchReactions','Analytics','GameVote','ProfileBackdrop']:
     path=portal/'src/ui'/(name+'.tsx')
     data=path.read_text()
     if name=='ContactSelection':
@@ -123,6 +123,7 @@ for name in ['components','Daily','Badges','ContactSelection','AccountDialog','S
         account_scroll='scrollRef={loginScroll}'
         assert data.count(account_scroll)==1
         data=data.replace(account_scroll,'scrollRef={globalThis.reviewDialog=loginScroll}')
+    if name=='PhoneCountryPicker':
         country_search="<Field label={copyText('Search countries or regions')}"
         assert data.count(country_search)==1
         data=data.replace(country_search, country_search+' onLayout={globalThis.reviewCountrySearch}')
