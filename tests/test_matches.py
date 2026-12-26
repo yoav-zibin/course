@@ -434,10 +434,11 @@ def test_bulk_remove_keeps_match_specific_permissions_and_rejects_stale_selectio
     assert {row["id"] for row in api.ok("GET", "/matches", as_user=alice)} == {ongoing}
 
 
-def test_remove_ongoing_category_leaves_free_matches_and_preserves_paid_matches(api: Api) -> None:
+def test_remove_ongoing_category_preserves_paid_and_tournament_matches(api: Api) -> None:
     alice, bob = api.new_user("Alice", tokens=10), api.new_user("Bob", tokens=10)
     game = api.new_game(owner=alice, allowed_player_counts=(2,))
     free = api.new_match(owner=alice, game_id=game, joiners=[bob])
+    tournament_match = api.new_match(owner=alice, game_id=game, joiners=[bob])
     paid = api.ok(
         "POST", "/matches", as_user=alice,
         json={"game_id": game, "bet_per_player": 2, "target_player_count": 2},
@@ -446,17 +447,21 @@ def test_remove_ongoing_category_leaves_free_matches_and_preserves_paid_matches(
     waiting = api.new_match(owner=alice, game_id=game)
 
     category = "your-turn"
-    for match_id in (free, paid):
+    for match_id in (free, paid, tournament_match):
         match = api.platform._store.get_match(match_id)
         assert match is not None and match.status == "ongoing"
         alice_seat = match.seat_of(alice)
         assert alice_seat is not None
-        api.platform._store.put_match(replace(match, turn_of_player_indices=frozenset({alice_seat.player_index})))
+        api.platform._store.put_match(replace(
+            match,
+            turn_of_player_indices=frozenset({alice_seat.player_index}),
+            tournament_id="fixture-tournament" if match_id == tournament_match else None,
+        ))
 
     result = api.ok("POST", "/matches/remove-category", as_user=alice, json={"category": category})
     assert result == {"removed_ids": [free], "failures": 1}
-    assert {row["id"] for row in api.ok("GET", "/matches", as_user=alice)} == {paid, waiting}
-    assert {row["id"] for row in api.ok("GET", "/matches", as_user=bob)} == {free, paid}
+    assert {row["id"] for row in api.ok("GET", "/matches", as_user=alice)} == {paid, waiting, tournament_match}
+    assert {row["id"] for row in api.ok("GET", "/matches", as_user=bob)} == {free, paid, tournament_match}
     assert api.ok("GET", f"/matches/{paid}", as_user=alice)["token_pot"] == 4
 
 

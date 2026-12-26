@@ -2102,7 +2102,7 @@ export class PortalStore {
         guard();
         const identity = this.turnIdentity();
         const pending = bulkTargets(this.state.myMatches, this.state.localMatches).some(({match}) =>
-          matchRow(match, identity) === category &&
+          !match.tournament_id && matchRow(match, identity) === category &&
           (match.cloud_pending || match.saving_on_device || match.pending || match.conflict));
         if (pending) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
         const result: {removed_ids:string[];failures:number} =

@@ -6167,9 +6167,7 @@ class GamePlatform:
                                   category: user_entity_index.MatchRow) -> bool:
         with self._lock:
             match = self._get_match(match_id)
-            if match.tournament_id:
-                raise ForbiddenError("this match is view only")
-            if (caller_id in match.hidden_for_user_ids or match.community_match
+            if (caller_id in match.hidden_for_user_ids or match.community_match or match.tournament_id
                     or user_entity_index.match_row(match, caller_id) != category):
                 return False
             if category in ("computer", "pass_and_play"):

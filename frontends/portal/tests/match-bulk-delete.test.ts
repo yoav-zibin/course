@@ -75,7 +75,8 @@ test('eligible targets keep only card-removable matches', () => {
   const pendingLocal = match('pending-local', {match_kind: 'computer', cloud_pending: true});
   const finished = match('finished', {match_kind: 'multiplayer', status: 'over'});
   const foreign = match('foreign', {match_kind: 'multiplayer', players: [seat('bob')]});
-  const targets = eligibleBulkTargets([local, pendingLocal, finished, foreign], [], {accountId: 'alice'});
+  const tournament = {...finished, id:'tournament-match', tournament_id:'tournament'};
+  const targets = eligibleBulkTargets([local, pendingLocal, finished, foreign, tournament], [], {accountId: 'alice'});
   assert.deepEqual(targets.map(target => target.match.id), ['local', 'finished']);
 });
 

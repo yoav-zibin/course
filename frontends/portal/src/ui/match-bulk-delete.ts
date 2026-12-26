@@ -36,7 +36,7 @@ export function bulkIdentity(local: boolean, ids: BulkIdentities): string {
 // refuses them even after refetching, so never include them in Select all.
 // Waiting lobbies and finished games don't use the payout flow.
 export function matchBulkEligible(match: Match, local: boolean, identity: string): boolean {
-  if (match.cloud_pending || match.saving_on_device || match.pending || match.conflict) return false;
+  if (match.tournament_id || match.cloud_pending || match.saving_on_device || match.pending || match.conflict) return false;
   if (local) return true;
   if (match.status === 'over') return true;
   if (match.status === 'ongoing' && match.token_pot > 0) return false;
