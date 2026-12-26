@@ -65,6 +65,20 @@ export async function saveAccounts(accounts: Account[], _base?: string): Promise
 
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
+async function readRecoverySnapshot(key: string) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      readOverflowAccount(key).catch(() => null),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Saved account data did not respond.')), 4000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function retryInFreshPage() {
   // If the whole document sees empty storage, get a fresh document at
   // the same URL. Leave pending Google redirects for the recovered page.
@@ -111,8 +125,9 @@ export async function loadSavedLogin(base?: string, allowRecovery = true): Promi
         // overflow save. Only reconnect the recovered account's own snapshot.
         const key = accountStorageKey(base,account.id);
         if (await storage.getItem(key) === null) {
-          // Finish checking for the existing save before publishing the recovered login.
-          const snapshot = await readOverflowAccount(key).catch(() => null);
+          // A stalled read must release the shared storage lock. Keep the login
+          // unpublished so a retry can recover the existing save intact.
+          const snapshot = await readRecoverySnapshot(key);
           if (typeof snapshot === 'string') await storage.setItem(key,accountOverflowMarker);
         }
         if (await loadCurrentAccount(base) !== null || await storage.getItem(ACCOUNTS_KEY) !== null) return false;

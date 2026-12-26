@@ -5,6 +5,8 @@ import {PortalStore,type Account} from '../src/core';
 import {AccountRepository} from '../src/core/repository';
 import {rulesSource} from '../src/game/runtimeSource';
 import {createCredentialVault} from '../src/platform/credential-vault';
+import {ACCOUNTS_KEY,CURRENT_KEY,loadSavedLogin} from '../src/platform/credentials';
+import {exclusive} from '../src/platform/storage';
 import {InactiveSignInError} from '../src/core/api';
 import {diagnosticSnapshot} from '../src/core/diagnostics';
 
@@ -28,7 +30,7 @@ function fixture(extra:(url:URL,init:RequestInit)=>unknown|Promise<unknown>=()=>
   Object.defineProperty(globalThis,'localStorage',{configurable:true,value:saved});
   const calls:{path:string;method:string}[]=[];
   globalThis.fetch=(async(input:string|URL|Request,init:RequestInit={})=>{
-    const url=new URL(String(input));calls.push({path:url.pathname,method:init.method||'GET'});
+    const url=new URL(String(input),base);calls.push({path:url.pathname,method:init.method||'GET'});
     let value=await extra(url,init);
     if(value instanceof Response)return value;
     if(value===undefined){
@@ -347,6 +349,53 @@ test('an unavailable selection cannot restore a different saved login or undo lo
     assert.equal(f.saved[current], 'visitor');
     assert.deepEqual(authCalls(f.calls), []);
   } finally { f.restore(); }
+});
+
+test('cookie recovery releases the write lock when the overflow read stalls', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const f=fixture(url=>url.pathname==='/auth/browser-session/restore'?accounts[0]:undefined);
+  delete f.saved[ACCOUNTS_KEY];
+  delete f.saved[CURRENT_KEY];
+  let opens=0;
+  let writeTail=Promise.resolve();
+  const globals={
+    document:{cookie:'__Host-bp-browser=fixture'},
+    location:new URL(base),
+    navigator:{onLine:true,locks:{request<T>(name:string,run:()=>Promise<T>){
+      if(name!=='playroom-portal')return run();
+      const next=writeTail.then(run);
+      writeTail=next.then(()=>{},()=>{});
+      return next;
+    }}},
+    indexedDB:{open:()=>{opens++;return {};}},
+  };
+  const descriptors=Object.keys(globals).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)] as const);
+  for(const [key,value] of Object.entries(globals)){
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+  }
+  const flush=()=>new Promise<void>(resolve=>setImmediate(resolve));
+  try {
+    const recovery=assert.rejects(loadSavedLogin(base),/Saved account data did not respond/);
+    await flush();
+    t.mock.timers.tick(80);
+    await flush();
+    t.mock.timers.tick(220);
+    await flush();
+    assert.equal(opens,2);
+    assert.deepEqual(authCalls(f.calls),[{method:'POST',path:'/auth/browser-session/restore'}]);
+    const nextWrite=exclusive('fixture-write',async()=>true);
+    t.mock.timers.tick(4000);
+    const finished=await Promise.race([Promise.all([recovery,nextWrite]).then(()=>true),flush().then(()=>false)]);
+    assert.equal(finished,true,'recovery and the next write should both finish');
+    assert.equal(f.saved[ACCOUNTS_KEY],undefined);
+    assert.equal(f.saved[CURRENT_KEY],undefined);
+  } finally {
+    for(const [key,descriptor] of descriptors){
+      if(descriptor)Object.defineProperty(globalThis,key,descriptor);
+      else Reflect.deleteProperty(globalThis,key);
+    }
+    f.restore();
+  }
 });
 
 test('Google returning to a restored session cannot link, switch or prompt for login again', async () => {

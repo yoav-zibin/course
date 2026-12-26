@@ -993,6 +993,7 @@ function Inbox({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,i
   const {width}=useWindowDimensions();
   const wide=width>=CHAT_SPLIT_WIDTH&&!initialMembers&&!matchNavigation;
   const [room,setRoom]=useState<Room|null>(null),[openingRoster,setOpeningRoster]=useState(Boolean(initialMembers)),[compose,setCompose]=useState(false),[title,setTitle]=useState('');
+  const [reactionsOpen,setReactionsOpen]=useState(false);
   const matchRoom=useRef<string|undefined>(undefined);
   const inbox=useFeed('/messenger/inbox',scope,true,room?.id);
   // The inbox polls separately and can still show the previous message
@@ -1089,6 +1090,10 @@ function Inbox({roomDrafts,updateDraft,onRoomChange,onPageBack,matchReactionId,i
         {missed>0&&<Copy>{missed} · {copyText('Missed')}</Copy>}
         </>}
       </Row>
+      {!compose&&matchNavigation?.actions&&<>
+        <Row><Button compact secondary label={copyText('Emoji')} expanded={reactionsOpen} onPress={()=>setReactionsOpen(!reactionsOpen)}>☺</Button></Row>
+        {reactionsOpen&&matchNavigation.actions}
+      </>}
       {!!shared?.length&&<Row><Copy>{copyText('Choose a conversation for your shared items.')}</Copy><Button compact secondary onPress={()=>run(async()=>{await removeShared?.();})}>{copyText('Discard share')}</Button></Row>}
       {(Platform.OS!=='web'||!!p.authConfig?.google_client_id)&&<Copy small muted>{copyText("Importing saves contact names, emails and phone numbers to your BuildPlay account. You’ll be notified when a contact is found on BuildPlay.")}</Copy>}
       {!compose && <Copy small muted>{copyText('Open New chat to find your saved contacts.')}</Copy>}
