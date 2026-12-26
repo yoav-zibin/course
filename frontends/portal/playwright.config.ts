@@ -9,7 +9,10 @@ const platformCI=process.env.PORTAL_PLATFORM_CI==='1';
 const webkitBoardCI=process.env.PORTAL_WEBKIT_BOARD_CI==='1';
 
 export default defineConfig({
-  testDir:path.join(__dirname,'e2e'), testIgnore:'**/tournament.spec.ts', fullyParallel:true, timeout:45000, retries:process.env.CI?1:0,
+  testDir:path.join(__dirname,'e2e'),
+  // These suites use the separate tournament server and its fixture routes.
+  testIgnore:['**/tournament.spec.ts','**/tournament-review.spec.ts'],
+  fullyParallel:true, timeout:45000, retries:process.env.CI?1:0,
   grepInvert:platformCI?/@game-specific/:undefined,
   reporter:process.env.CI?[['github'],['html',{outputFolder:path.join(root,'playwright-report',webkitBoardCI?'webkit':''),open:'never'}]]:'list',
   // Page-level mocks cannot route requests owned by a service worker.
