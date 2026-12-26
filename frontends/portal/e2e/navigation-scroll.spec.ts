@@ -2,7 +2,7 @@ import {stubAccountCatalog,waitForAccountCatalog} from './account-catalog';
 import {confirmPassAndPlay,showFully,selectDrawerItem,createGame,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect} from '@playwright/test';
 
-test('destination navigation resets scrolling after a long saved-game list without a footer',async({page,request,baseURL})=>{
+test('destination navigation resets scrolling after a long saved-game list without a footer',async({page,request,baseURL},info)=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Navigation checks require a disposable loopback server.');
   await loginAs(page,await createUser(request,uniqueName('Navigation owner')));
   await stubAccountCatalog(page.context());
@@ -28,8 +28,13 @@ test('destination navigation resets scrolling after a long saved-game list witho
   await practice.evaluate(node=>node.scrollIntoView({block:'end',behavior:'instant'}));
   await expect(practice).toBeInViewport({ratio:1});
   await expect(page.getByRole('heading',{name:'Single-player matches',exact:true})).not.toBeInViewport();
+  await page.screenshot({path:info.outputPath('scrolled-local-matches-short-viewport.png')});
   await selectDrawerItem(page,'matches');
   await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeInViewport({ratio:1});
+  await expect(saves).toHaveCount(3);
+  await expect(page.getByText('Loading…',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('textbox',{name:'Match code or link',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('matches-scroll-reset-short-viewport.png')});
   await page.setViewportSize(viewport);
   // Opening a dialog retains the page underneath; switching destinations does not.
   await selectDrawerItem(page,'account');
@@ -44,6 +49,7 @@ test('destination navigation resets scrolling after a long saved-game list witho
   // the Play action is below the cover, so check the reset before scrolling.
   await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeInViewport({ratio:1});
   await expect(challenge.getByTestId('daily-seed-play')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('games-scroll-reset-after-settings-route.png')});
   const recent=page.getByTestId('recentGames');
   // Center the card body so the artwork and the separate action both fit.
   await showFully(recent.getByRole('link',{name:/^Play /}));

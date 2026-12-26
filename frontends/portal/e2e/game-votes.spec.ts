@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {stubDailyChallenge} from './daily-challenge';
 import path from 'node:path';
 import {test, expect, type APIRequestContext, type Page} from '@playwright/test';
-import {createGame, createUser, expectPaintedMarks, loginAs, chooseComputerDifficulty} from './helpers';
+import {createGame, createUser, expectPaintedMarks, loginAs, chooseComputerDifficulty, showFully} from './helpers';
 
 const EVIDENCE = process.env.GAME_VOTES_EVIDENCE_DIR;
 // Optional extra viewport for screenshots (e.g. "844x390" for an iPhone held sideways).
@@ -87,8 +87,13 @@ test('rate a game after a match, edit the vote and see the public rating on its 
   await expect(card).toContainText(`Did you enjoy ${name}?`);
   const playAgain = page.getByRole('button', {name: 'Play again', exact: true}).first();
   await expect(playAgain).toBeInViewport();
+  const outcome = page.getByTestId('finished-board-outcome');
+  await expect(outcome).toContainText('You lost');
+  await expect(outcome).toBeInViewport({ratio: 1});
+  await expect(page.getByTestId('finished-match').getByRole('button', {name: 'Share match', exact: true})).toBeInViewport({ratio: 1});
   const [cardBox, buttonBox] = [await card.boundingBox(), await playAgain.boundingBox()];
   expect(cardBox && buttonBox && (cardBox.y >= buttonBox.y + buttonBox.height - 1 || cardBox.y + cardBox.height <= buttonBox.y + 1)).toBeTruthy();
+  await page.screenshot({path: info.outputPath('finished-board-rating-prompt.png')});
   await shot(page, 'end-card', info.project.name);
   await card.getByTestId('game-vote-up').click();
   await expect(card).toContainText(`Thanks for rating ${name}!`);
@@ -107,6 +112,8 @@ test('rate a game after a match, edit the vote and see the public rating on its 
   await comment.scrollIntoViewIfNeeded();
   await expect(comment).toBeInViewport({ratio: 1});
   await comment.fill('The computer is too easy to beat.');
+  await expect(rating.getByRole('button', {name: 'Send', exact: true})).toBeInViewport({ratio: 1});
+  await page.screenshot({path: info.outputPath('rating-comment-ready-to-send.png')});
   await shot(page, 'comment-box', info.project.name);
   await rating.getByRole('button', {name: 'Send', exact: true}).click();
   await expect(rating).toContainText('You rated this 👎');
@@ -149,8 +156,13 @@ test('rate a game after a match, edit the vote and see the public rating on its 
   await page.reload().then(() => expect(summary).toBeVisible());
   await expect(summary).toHaveText('40% 👍 · 5 ratings');
   await expect(summary).toBeInViewport({ratio: 1});
+  await page.screenshot({path: info.outputPath('public-game-rating.png')});
   await shot(page, 'details-rating', info.project.name);
-
+  const leaderboard = page.getByTestId('game-leaderboard');
+  await expect(leaderboard.getByText('No ranked players yet.', {exact: true})).toBeVisible();
+  await showFully(leaderboard);
+  await expect(page.getByTestId('play-community').getByRole('button')).toBeInViewport({ratio: 1});
+  await page.screenshot({path: info.outputPath('rated-game-community-and-leaderboard.png')});
 });
 
 test('game cards show the rating once a game has 5 votes, asking for all cards at once', async ({page, request}, info) => {
