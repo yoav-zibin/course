@@ -141,10 +141,14 @@ def test_game_reports_outcome_with_no_tokens_or_public_winner(
     )
     match_id = _start(api, alice, _create_game(api, alice, code), joiner=bob)
     match = api.ok("GET", f"/matches/{match_id}", as_user=alice)
-    for _ in range(4):
-        seat = match["turn_of_player_indices"][0]
-        mover = next(player["user_id"] for player in match["players"] if player["player_index"] == seat)
-        match = api.ok("POST", f"/matches/{match_id}/moves", as_user=mover, json={"move": {"add": 3}})
+    players = {player["player_index"]: player["user_id"] for player in match["players"]}
+    moves_url = f"/matches/{match_id}/moves"
+    for _ in range(3):
+        mover = players[match["turn_of_player_indices"][0]]
+        match = api.ok("POST", moves_url, as_user=mover, json={"move": {"add": 3}})
+    seat = match["turn_of_player_indices"][0]
+    mover = players[seat]
+    match = api.ok("POST", moves_url, as_user=mover, json={"move": {"add": 3}})
 
     expected = {"kind": "draw"}
     if winner:
