@@ -384,9 +384,19 @@ for(const [mode,text] of Object.entries({
       await expect(unlink).toBeInViewport({ratio:1});
       await page.screenshot({path:info.outputPath('linked-account-login.png')});
       await unlink.click();
-      await expect(page.getByText(/This is your last login/)).toBeVisible();
-      await page.getByRole('button',{name:'Unlink login',exact:true}).click();
-      await expect(page.getByText('Could not unlink this login.')).toBeVisible();
+      const confirmation=page.getByRole('dialog',{name:'Unlink this login?'});
+      const confirm=confirmation.getByRole('button',{name:'Unlink login',exact:true});
+      const cancel=confirmation.getByRole('button',{name:'Cancel',exact:true});
+      await expect(confirmation.getByText(/This is your last login/)).toBeInViewport({ratio:1});
+      await expect(confirm).toBeInViewport({ratio:1});
+      await expect(cancel).toBeInViewport({ratio:1});
+      await page.screenshot({path:info.outputPath('unlink-last-login-confirmation.png')});
+      await confirm.click();
+      await expect(confirmation.getByText('Could not unlink this login.')).toBeInViewport({ratio:1});
+      await expect(confirm).toBeEnabled();
+      await expect(confirm).toBeInViewport({ratio:1});
+      await expect(cancel).toBeInViewport({ratio:1});
+      await page.screenshot({path:info.outputPath('unlink-last-login-failed.png')});
     }
     if(mode==='edit'){
       await expect(page.getByTestId('local-storage-usage')).toHaveText(/^Using .+ on this device$/);
@@ -549,41 +559,59 @@ for(let group=0;group<5;group++){
   });
 }
 
-test('profile phone region with no matches',async({page})=>{
+test('profile phone region with no matches',async({page},info)=>{
   await page.goto('/portal?visual-case=platform-edge-region');
   await page.getByRole('button',{name:'Choose phone country or region',exact:true}).click();
   const filter=page.getByRole('textbox',{name:'Search countries or regions'});
   await filter.fill('Not a country');
   const empty=page.getByText('No matching countries or regions.');
   await empty.scrollIntoViewIfNeeded();
-  await expect(empty).toBeInViewport();
+  await expect(empty).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('phone-region-no-matches.png')});
   await filter.fill('United Kingdom');
-  await expect(page.getByText('No matching countries or regions.')).toHaveCount(0);
+  await expect(empty).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'United Kingdom (+44)',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('phone-region-search-recovered.png')});
 });
 
-test('offline game setup and missing walkthrough package',async({page})=>{
+test('offline game setup and missing walkthrough package',async({page},info)=>{
   await page.goto('/portal?visual-case=platform-edge-download');
   for(const id of ['play-computer','play-pass']){
-    const note=page.getByTestId(id).getByText('Connect once to download');
-    await note.scrollIntoViewIfNeeded();
-    await expect(note).toBeInViewport();
+    const card=page.getByTestId(id);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeInViewport({ratio:1});
+    await expect(card.getByText('Connect once to download')).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath(id+'-offline-download.png')});
   }
+  const community=page.getByRole('button',{name:'Community match',exact:true});
+  await community.scrollIntoViewIfNeeded();
+  await expect(community).toBeDisabled();
+  await expect(page.getByTestId('play-community')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('community-match-offline.png')});
   await page.getByTestId('game-detail-walkthrough').click();
   await expect(page.getByText('Download the latest version')).toBeVisible();
-  await expect(page.getByRole('button',{name:'Retry'})).toBeVisible();
-  await page.getByRole('button',{name:'Exit walkthrough'}).click();
+  const exit=page.getByRole('button',{name:'Exit walkthrough'});
+  await expect(exit).toBeInViewport({ratio:1});
+  await expect(page.getByRole('button',{name:'Retry'})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('walkthrough-download-required.png')});
+  await exit.click();
   await expect(page.getByTestId('game-detail-walkthrough')).toBeVisible();
 });
 
-test('paid match creation with insufficient funds',async({page})=>{
+test('paid match creation with insufficient funds',async({page},info)=>{
   await page.goto('/portal?visual-case=platform-edge-stakes');
   await page.getByTestId('play-online').getByRole('button').click();
   const setup=page.getByRole('dialog');
   await setup.getByRole('button',{name:'Match options'}).click();
   await setup.getByRole('button',{name:/^(?:Entry per player|Tokens per person): 5 ✦/}).click();
   await expect(setup.getByText('Each player contributes tokens when they join.')).toBeVisible();
-  await setup.getByRole('button',{name:'Create invite'}).click();
-  await expect(setup.getByText('Not enough tokens to create a match.')).toBeVisible();
+  const create=setup.getByRole('button',{name:'Create invite'});
+  await expect(create).toBeInViewport({ratio:1});
+  await create.click();
+  await expect(setup.getByText('Not enough tokens to create a match.')).toBeInViewport({ratio:1});
+  await expect(create).toBeEnabled();
+  await expect(create).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('paid-invite-insufficient-funds.png')});
 });
 
 test('approvals recover from a failed poll and keep a rejected decision visible',async({page},info)=>{
