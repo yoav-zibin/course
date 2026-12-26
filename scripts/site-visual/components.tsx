@@ -19,13 +19,6 @@ import {TurnClock} from './src/ui/TurnClock';
 import {Copy,Row,colors} from './src/ui/components';
 
 const state=new URLSearchParams(location.search).get('visual-case');
-
-function FixtureMatches(){
-  const {p}=useApp();
-  const tournaments=usePersonalTournaments(p,false,true);
-  return <Matches tournaments={tournaments} onOpenCode={async()=>{}}/>;
-}
-
 const context={
   p:{account:state==='guest'?null:{id:'sample'},baseUrl:location.origin,network:state!=='offline',locale:'en-US',
     actions:{
@@ -270,6 +263,12 @@ function PlatformState(){
       </MatchReactions>:
       <FixtureBoard historyError={mode==='history'}/>}
   </Context.Provider>;
+}
+
+function FixtureMatches(){
+  const {p}=useApp();
+  const tournaments=usePersonalTournaments(p,false,true);
+  return <Matches tournaments={tournaments} onOpenCode={async()=>{}}/>;
 }
 
 function SavedCases({mode,p,match}){
