@@ -51,7 +51,7 @@ export class PortalApi {
   private cache = new RefreshCache();
   clearRefreshCache() { this.cache = new RefreshCache(); }
   constructor(public baseUrl: string, private locale: () => string = () => 'en', public fetcher: typeof fetch = fetch) {}
-  async request<T = any>(method: string, path: string, body?: any, account?: Account | null, requestId?: string, linkOpen?:boolean, timeoutMs=20000): Promise<T> {
+  async request<T = any>(method: string, path: string, body?: any, account?: Account | null, requestId?: string, linkOpen?:boolean, timeoutMs=20000, priority=false): Promise<T> {
     if (!path.startsWith('/') || path.startsWith('//') || /[\r\n]/.test(path)) throw new Error('Invalid API path');
     if(account)rememberDiagnosticSecrets([account.password]);
     const cache=this.cache;
@@ -85,7 +85,7 @@ export class PortalApi {
       if (key) headers[VERSION] = saved?.version ?? '0';
       const fetcher = this.fetcher;
       fetchStarted=performance.now();
-      const response = await pacedFetch(fetcher, this.baseUrl, path, { method, headers, body: payload, signal: controller.signal, cache: 'no-store' });
+      const response = await pacedFetch(fetcher, this.baseUrl, path, { method, headers, body: payload, signal: controller.signal, cache: 'no-store' }, priority);
       responseResolved=performance.now();
       const invitationAction=invitationConflictAction(method,new URL(path,'https://buildplay.invalid').pathname,response.status);
       let invitationResponseClass:InviteAcceptResponseClass|undefined;

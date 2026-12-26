@@ -3,7 +3,7 @@ import {CLOCK,VERSION} from './refresh-versions';
 // Only combine adjacent reads with identical account and attribution headers.
 type Options = Omit<RequestInit, 'headers' | 'signal'> & {headers: Record<string, string>; signal: AbortSignal};
 type Pending = {
-  path: string; options: Options; single: boolean;
+  path: string; options: Options; single: boolean; priority: boolean;
   resolve: (response: Response) => void; reject: (error: unknown) => void;
 };
 const clocks = new WeakMap<typeof fetch, Map<string, RequestClock>>();
@@ -15,14 +15,14 @@ export function enablePacing(fetcher: typeof fetch, base: string) {
   if (!servers.has(base)) servers.set(base, new RequestClock(fetcher, base));
 }
 
-export async function pacedFetch(fetcher: typeof fetch, base: string, path: string, options: Options) {
+export async function pacedFetch(fetcher: typeof fetch, base: string, path: string, options: Options, priority = false) {
   const clock = clocks.get(fetcher)?.get(base);
-  const response = await (clock ? clock.enqueue(path, options) : fetcher(base + path, options));
+  const response = await (clock ? clock.enqueue(path, options, priority, priority) : fetcher(base + path, options));
   // Only retry a rejected admission (before the endpoint ran), never an
   // ambiguous write failure or an endpoint's own application rate limit.
   if ((clock || options.method === 'GET') && response.status === 429 && response.headers.get('X-BuildPlay-Busy') === '1') {
     await retryDelay();
-    return clock ? clock.enqueue(path, options, true) : fetcher(base + path, options);
+    return clock ? clock.enqueue(path, options, true, priority) : fetcher(base + path, options);
   }
   return response;
 }
@@ -48,14 +48,19 @@ class RequestClock {
   private timer?: ReturnType<typeof setTimeout>;
   constructor(private fetcher: typeof fetch, private base: string) {}
 
-  enqueue(path: string, options: Options, single = false): Promise<Response> {
+  enqueue(path: string, options: Options, single = false, priority = false): Promise<Response> {
     return new Promise((resolve, reject) => {
       if (options.signal.aborted || this.pending.length >= 100) {
         if (!options.signal.aborted) this.overflow = true;
         reject(new TypeError('Request cancelled or queue full'));
         return;
       }
-      this.pending.push({path, options, single, resolve, reject});
+      // A package needed by the visible board should get the next paced
+      // send and should not wait for unrelated reads in a batch to finish.
+      const nextBackground = priority ? this.pending.findIndex(item => !item.priority) : -1;
+      const item = {path, options, single, priority, resolve, reject};
+      if (nextBackground === -1) this.pending.push(item);
+      else this.pending.splice(nextBackground, 0, item);
       this.schedule();
     });
   }

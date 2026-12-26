@@ -380,7 +380,7 @@ export class PortalStore {
     const game=data.responses[`/games/${id}/versions/${version}`]||data.responses[`/games/${encodeURIComponent(id)}/versions/${version}`]||bundledPackage(id,version);
     return game?.id===id&&game.version===version?game:undefined;
   }
-  async request(method: string, path: string, body?: any,linkOpen?:boolean,timeoutMs?:number): Promise<any> { if (this.localOnly) throw new Error('This test launch runs entirely on this device.'); const guard = this.capture(); try { const result = await this.api.request(method, path, body, this.state.account,undefined,linkOpen,timeoutMs); guard(); return result; } catch (error) { guard(); throw error; } }
+  async request(method: string, path: string, body?: any,linkOpen?:boolean,timeoutMs?:number,priority=false): Promise<any> { if (this.localOnly) throw new Error('This test launch runs entirely on this device.'); const guard = this.capture(); try { const result = await this.api.request(method, path, body, this.state.account,undefined,linkOpen,timeoutMs,priority); guard(); return result; } catch (error) { guard(); throw error; } }
   private preserveOwnDeletion(path: string, value: any, revision: number) {
     if (revision === this.profileRevision || !path.startsWith('/users') || !this.state.account) return value;
     const own = this.state.profile, ids = new Set([this.state.account.id, this.state.account.canonical_user_id, own?.id].filter(Boolean));
@@ -1409,7 +1409,7 @@ export class PortalStore {
     await this.recoverPresentation(match, selected).catch(() => {});
     if (match.status !== selected.status || match.token_pot !== selected.token_pot || !equal(match.token_payouts, selected.token_payouts)) await this.refreshProfile().catch(() => {});
   }
-  private pinnedGame(id: string, version?: number, matchId?: string, prefetched?:Promise<Game|undefined>): Promise<Game> {
+  private pinnedGame(id: string, version?: number, matchId?: string, prefetched?:Promise<Game|undefined>, openingBoard=false): Promise<Game> {
     const generation=this.generation,owner=this.identity(),prepared=this.preparedPackage;
     const online=!this.localOnly&&isOnline();
     // Reuse artwork on polls. A package prepared offline gets another
@@ -1421,17 +1421,17 @@ export class PortalStore {
     const key=JSON.stringify([generation,this.state.baseUrl,owner,id,version,matchId]);
     const current=this.pendingPackages.get(key);
     if(current)return current;
-    const pending=this.loadPinnedGame(id,version,matchId,prefetched).then(game=>{
+    const pending=this.loadPinnedGame(id,version,matchId,prefetched,openingBoard).then(game=>{
       if(this.generation===generation&&this.identity()===owner)this.preparedPackage={generation,owner,game,online};
       return game;
     }).finally(()=>this.pendingPackages.delete(key));
     this.pendingPackages.set(key,pending);
     return pending;
   }
-  private async loadSelectedGame(token: number, id: string, version?: number, matchId?: string, prefetched?: Promise<Game|undefined>): Promise<Game|undefined> {
+  private async loadSelectedGame(token: number, id: string, version?: number, matchId?: string, prefetched?: Promise<Game|undefined>, openingBoard=false): Promise<Game|undefined> {
     const guard = this.capture();
     try {
-      return await this.pinnedGame(id,version,matchId,prefetched);
+      return await this.pinnedGame(id,version,matchId,prefetched,openingBoard);
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 404) throw error;
       guard();
@@ -1444,7 +1444,7 @@ export class PortalStore {
       return undefined;
     }
   }
-  private async loadPinnedGame(id: string, version?: number, matchId?: string, prefetched?:Promise<Game|undefined>): Promise<Game> {
+  private async loadPinnedGame(id: string, version?: number, matchId?: string, prefetched?:Promise<Game|undefined>, openingBoard=false): Promise<Game> {
     if (id === bundled.id) return localizeGame(bundled as Game);
     const guard = this.capture();
     const path = version === undefined ? `/games/${encodeURIComponent(id)}` : `/games/${encodeURIComponent(id)}/versions/${version}`;
@@ -1457,7 +1457,7 @@ export class PortalStore {
       if (!this.localOnly && isOnline() && Date.now() >= this.retryAfter) {
         const displayPath = `/games/${encodeURIComponent(id)}/match-display`;
         const display = await this.api.request('GET',displayPath,undefined,this.state.account,
-          undefined,false,1000).catch(() => undefined);
+          undefined,false,1000,openingBoard).catch(() => undefined);
         guard();
         if (display?.game_id === id && Object.hasOwn(display, 'match_display') &&
             !equal(game.match_display, display.match_display)) {
@@ -1473,13 +1473,13 @@ export class PortalStore {
         const candidate=prefetched ? await prefetched : undefined;
         guard();
         if (candidate && version!==undefined && isValidDownloadedGame(candidate,id,version)) game=candidate;
-        else try { game = await this.request('GET',path); }
+        else try { game = await this.request('GET',path,undefined,undefined,undefined,openingBoard); }
         catch (error) {
           guard();
           // A catalog withdrawal does not hide the package needed to watch an
           // existing public match. This route returns only that pinned version.
           if (!(error instanceof ApiError) || error.status !== 404 || !matchId || version === undefined) throw error;
-          game = await this.request('GET',`/matches/${encodeURIComponent(matchId)}/game`);
+          game = await this.request('GET',`/matches/${encodeURIComponent(matchId)}/game`,undefined,undefined,undefined,openingBoard);
         }
         guard();this.retryAfter = 0;this.patch({network:isOnline()});
       } catch (error) {
@@ -1632,7 +1632,7 @@ export class PortalStore {
     // us which immutable package to reuse from the offline cache.
     const prefetched = !initialMatch && !this.data.local[id] && !this.data.responses[matchPath]
       && !this.data.creations?.[id] && !this.localOnly && isOnline() && Date.now()>=this.retryAfter
-      ? this.request('GET',matchPath+'/game').catch(()=>undefined) : undefined;
+      ? this.request('GET',matchPath+'/game',undefined,undefined,undefined,true).catch(()=>undefined) : undefined;
     let fetched: Match | undefined;
     try {
       fetched = initialMatch || this.data.local[id] || (this.data.creations?.[id] ? this.data.responses[matchPath] : await this.readMatchForOpen(id,current,trackOpen));
@@ -1680,7 +1680,7 @@ export class PortalStore {
     const packageMatches = this.state.game?.id === match.game_id && this.state.game.version === match.game_version;
     this.patch({ selectedMatch: this.decorate(match), game: packageMatches ? this.state.game : null, selectedGameId: match.game_id, replayIndex: null, history: null });
     this.repository.protectGame(this.identity(),match.game_id,match.game_version);
-    const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id,prefetched).catch(error=>{
+    const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id,prefetched,true).catch(error=>{
       if(current())throw error;
     });
     if (!game) return;

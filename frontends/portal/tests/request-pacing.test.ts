@@ -50,6 +50,37 @@ test('synchronous transport work does not shorten the next request interval', as
   await Promise.all([first, second]);
 });
 
+test('a board package gets the next paced send ahead of catalog reads', async t => {
+  t.mock.timers.enable({apis: ['Date', 'setTimeout']});
+  t.mock.method(performance, 'now', () => Date.now());
+  const base = 'https://board.test';
+  const calls: string[] = [];
+  const fetcher: typeof fetch = async input => {
+    const url = new URL(String(input));
+    calls.push(url.pathname);
+    return new Response(url.pathname === '/batch'
+      ? '[{"status":200,"body":1},{"status":200,"body":2}]' : '3');
+  };
+  const read = (path: string, priority = false) => pacedFetch(fetcher, base, path, {
+    method: 'GET', headers: {}, signal: new AbortController().signal,
+  }, priority);
+  enablePacing(fetcher, base);
+  const pending = Promise.all([
+    read('/auth/config'),
+    read('/v2/users/me/saved-games'),
+    read('/v2/users/me/recent-games'),
+    read('/games/sample/versions/1', true),
+  ]);
+
+  t.mock.timers.tick(99);
+  assert.deepEqual(calls, ['/auth/config']);
+  t.mock.timers.tick(1);
+  assert.deepEqual(calls, ['/auth/config', '/games/sample/versions/1']);
+  t.mock.timers.tick(100);
+  assert.deepEqual(calls, ['/auth/config', '/games/sample/versions/1', '/batch']);
+  assert.deepEqual(await Promise.all((await pending).map(response => response.json())), [3, 1, 2, 3]);
+});
+
 test('without pacing, only a refused read gets one retry', async t => {
   t.mock.timers.enable({apis:['setTimeout']});
   let attempts=0;
