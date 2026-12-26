@@ -32,6 +32,8 @@ test('Random opponent plays and rematches in viewable matches', async ({page, re
   expect(movedFirst.ok(), await movedFirst.text()).toBeTruthy();
   await expectPaintedMarks(page,1);
   await expect(page.getByTestId('history-status')).toHaveText('Waiting for opponents');
+  await expect(page.getByTestId('history-status')).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('random-opponent-waiting-after-opening.png')});
 
   const started = await request.post('/matches/random-opponent', {
     headers: {'X-User-Id': second.id, 'X-User-Password': second.password},

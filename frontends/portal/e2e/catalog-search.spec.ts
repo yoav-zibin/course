@@ -333,7 +333,7 @@ test('the catalog warms one continuation and fetches deeper pages when browsing'
   expect(lowerRows.filter(row=>row==='miscellaneous')).toHaveLength(1);
 });
 
-test('narrow catalog prioritizes visible covers, limits prefetch and retries a rate-limited cover',async({page,request})=>{
+test('narrow catalog prioritizes visible covers, limits prefetch and retries a rate-limited cover',async({page,request},info)=>{
   await page.setViewportSize({width:390,height:1440});
   const user=await createUser(request,uniqueName('Cover reader'));
   await loginAs(page,user);
@@ -376,6 +376,8 @@ test('narrow catalog prioritizes visible covers, limits prefetch and retries a r
   await showFully(row.getByRole('link',{name:'Play '+card.name,exact:true}));
   await expectDecodedCover(page,'recentGames',card.name);
   expect(started.filter(index=>index===rateLimitedIndex)).toHaveLength(2);
+  await expect(row.getByRole('img',{name:card.name,exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('recovered-rate-limited-cover.png')});
 });
 
 test('Favorites covers render while startup reads recover from a transport failure',async({page,request})=>{
@@ -463,7 +465,7 @@ test('Favorites covers render while startup reads recover from a transport failu
   expect(notices.filter(text=>/failed to fetch|load failed|could not load games|quota|pending saves/i.test(text))).toEqual([]);
 });
 
-test('catalog shows categories before personal rows and reserves carousel height before cards arrive',async({page,request})=>{
+test('catalog shows categories before personal rows and reserves carousel height before cards arrive',async({page,request},info)=>{
   await page.setViewportSize({width:390,height:844});
   await loginAs(page,await createUser(request,uniqueName('Stable catalog')));
   await catalog(page);
@@ -538,6 +540,10 @@ test('catalog shows categories before personal rows and reserves carousel height
     await expect(page.getByTestId('savedGames')).toBeVisible();
     await expect(favoritesLoading).toHaveCount(0);
     expect(await card!.evaluate(element=>element.isConnected)).toBe(true);
+    const favorite=page.getByTestId('savedGames').getByRole('link',{name:`Play ${games[7].name}`,exact:true});
+    await showFully(favorite);
+    await expect(favorite).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('favorites-settled-after-public-catalog.png')});
   } finally {
     showFavorites();
     showRecent();
