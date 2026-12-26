@@ -244,7 +244,8 @@ function PlatformState(){
   };
   if(mode.startsWith('looks-'))return <Looks page={Number(mode.slice(6))}/>;
   if(mode.startsWith('saved-'))return <SavedCases mode={mode.slice(6)} p={p} match={match}/>;
-  if(mode.startsWith('edge-'))return <ScrollView contentContainerStyle={{gap:16}}>
+  // Match the Portal page so a focused dialog input does not swallow action taps.
+  if(mode.startsWith('edge-'))return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:16}}>
     <EdgeState mode={mode.slice(5)} p={p} match={match}/>
   </ScrollView>;
   if(mode.startsWith('chat-'))return <ChatState mode={mode} p={p} match={match}/>;

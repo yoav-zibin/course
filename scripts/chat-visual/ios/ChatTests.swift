@@ -60,6 +60,7 @@ final class ChatTests: XCTestCase {
         XCTAssertLessThanOrEqual(create.frame.maxY, keyboard.frame.minY, "Create invite overlaps the keyboard")
         saveInviteCapture("edited")
         XCTAssertTrue(keyboard.exists, "Software keyboard closed before Create invite")
+        XCTAssertTrue(create.isEnabled, "Create invite is disabled")
         XCTAssertTrue(create.isHittable, "Create invite is covered or offscreen")
         create.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let notice = app.staticTexts["review-invite-error"].firstMatch
@@ -189,8 +190,8 @@ final class ChatTests: XCTestCase {
     // A plain PNG attachment avoids recompression by XCTest.
     private func capture(_ name: String, settle: TimeInterval = 0.65) {
         Thread.sleep(forTimeInterval: settle)
-        if name == "08-long" && !standalone && profile == "iphone" {
-            captureLongHistory()
+        if !standalone && profile == "iphone" && (name == "05-photo" || name == "08-long") {
+            captureOnSimulatorHost(name)
             return
         }
         if name == "07-audio-viewer" && !standalone && profile == "ipad" {
@@ -230,16 +231,16 @@ final class ChatTests: XCTestCase {
         }
     }
 
-    private func captureLongHistory() {
-        // The history assertions passed in 51835447374, but XCTest's
-        // screenshot service timed out on this frame. Hold the checkpoint
-        // in place while the host captures the same simulator display.
-        requestingFrame = "08-long"
+    private func captureOnSimulatorHost(_ name: String) {
+        // XCTest's screenshot service timed out after the assertions for
+        // 08-long in 51835447374 and 05-photo in 51886318306. Hold the live
+        // checkpoint in place while CoreSimulator captures the display.
+        requestingFrame = name
         do {
             let folder = FileManager.default.temporaryDirectory
-            let frameURL = folder.appendingPathComponent("chat-long-history.png")
-            let failureURL = folder.appendingPathComponent("chat-long-history.error")
-            try Data().write(to: folder.appendingPathComponent("chat-long-history.ready"), options: .atomic)
+            let frameURL = folder.appendingPathComponent("chat-host-\(name).png")
+            let failureURL = folder.appendingPathComponent("chat-host-\(name).error")
+            try Data().write(to: folder.appendingPathComponent("chat-host-\(name).ready"), options: .atomic)
             let start = ProcessInfo.processInfo.systemUptime
             while ProcessInfo.processInfo.systemUptime - start < 110 {
                 if FileManager.default.fileExists(atPath: failureURL.path) {
@@ -249,19 +250,19 @@ final class ChatTests: XCTestCase {
                 if FileManager.default.fileExists(atPath: frameURL.path) {
                     let data = try Data(contentsOf: frameURL)
                     requestingFrame = nil
-                    let frame = try XCTUnwrap(UIImage(data: data)?.cgImage, "Unreadable long-history PNG")
+                    let frame = try XCTUnwrap(UIImage(data: data)?.cgImage, "Unreadable \(name) PNG")
                     let proof = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
-                    proof.name = "chat-frame-08-long"
+                    proof.name = "chat-frame-\(name)"
                     proof.lifetime = .keepAlways
                     add(proof)
-                    XCTAssertFalse(bannerInHeader(frame), "Notification still covering 08-long")
+                    XCTAssertFalse(bannerInHeader(frame), "Notification still covering \(name)")
                     return
                 }
                 Thread.sleep(forTimeInterval: 0.2)
             }
-            XCTFail("CoreSimulator did not return the 08-long screenshot")
+            XCTFail("CoreSimulator did not return the \(name) screenshot")
         } catch {
-            XCTFail("Could not capture 08-long: \(error.localizedDescription)")
+            XCTFail("Could not capture \(name): \(error.localizedDescription)")
         }
     }
 

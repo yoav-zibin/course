@@ -95,10 +95,10 @@ if ! xcrun simctl launch "$sim" edu.columbia.gameportal.starter; then
   exit 1
 fi
 if [[ $DEVICE == iphone && ${MATCHED_SIZES:-false} == true ]]; then
-  # Wait for the matched iPhone's long-history assertions in the same
-  # session before taking its single full-screen capture.
+  # Capture the matched iPhone's photo and long-history checkpoints
+  # while XCTest holds each verified screen in the same live session.
   runner_info="$products/Release-iphonesimulator/ChatTests-Runner.app/Info.plist"
-  python3 scripts/chat-visual/ios/capture-long-history.py "$sim" "$runner_info" &
+  python3 scripts/chat-visual/ios/capture-checkpoints.py "$sim" "$runner_info" &
   capture_pid=$!
   trap 'kill "$capture_pid" 2>/dev/null || true' EXIT
 fi
