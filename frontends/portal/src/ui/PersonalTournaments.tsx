@@ -6,7 +6,8 @@ import {copyText} from '../platform/i18n';
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Notice, Row, Title} from './components';
 import {useApp, type Portal} from './context';
-import {checkInTournamentMatch, startTime, tierName, tournamentEndpoint, tournamentStatus, TournamentWithdrawalDialog} from './Tournament';
+import {checkInTournamentMatch, tierName, tournamentEndpoint, tournamentStatus, TournamentWithdrawalDialog} from './Tournament';
+import {startTime, TournamentStart} from './TournamentStart';
 import {foreground} from './useLiveUpdates';
 
 type TournamentMatch = {
@@ -19,7 +20,7 @@ type PersonalTournament = {
   entrant_count:number; minimum:number; entry_tokens:number; winner_tokens?:number;
   runner_up_tokens?:number; gift_card_usd?:number; start:string|null; next_start:string|null;
   champion?:string; runner_up?:string; withdrawal_entry_id?:string|null;
-  current_match:TournamentMatch|null; matches:TournamentMatch[];
+  first_round_bye?:boolean; current_match:TournamentMatch|null; matches:TournamentMatch[];
 };
 type TournamentPage = {active:PersonalTournament[]; items:PersonalTournament[]; next_cursor:string|null};
 const endpoint='/v2/users/me/tournaments';
@@ -129,11 +130,6 @@ const matchResults:Record<string,string>={
 };
 
 function timestamp(iso?:string|null) {return iso?Date.parse(iso):Infinity;}
-function countdown(ms:number) {
-  const seconds=Math.max(0,Math.ceil(ms/1000));
-  return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
-}
-
 export function TournamentReminder({data,selected,openTournament,openMatch,openMatches,onHeight}:{
   data:PersonalTournaments; selected?:{id:string;status:string}|null;
   openTournament:(code:string,tier:TournamentTier,id:string)=>void;
@@ -174,8 +170,8 @@ export function TournamentReminder({data,selected,openTournament,openMatch,openM
     <Row style={{width:'100%',maxWidth:1200,alignSelf:'center'}}>
       <View style={{flex:1,minWidth:160}}>
         <Copy accessibilityLiveRegion="polite" style={{fontWeight:'800'}}>{copyText(label)}</Copy>
-        <Copy small>{row.name} · {tierName(row.tier,row.tier_name)}
-          {!match&&startsIn>0?' · '+countdown(startsIn):''}</Copy>
+        <Copy small>{row.name} · {tierName(row.tier,row.tier_name)}</Copy>
+        {!match&&row.next_start&&<TournamentStart startsAt={row.next_start} locale={p.locale} small/>}
       </View>
       <Button compact disabled={canCheckIn&&(!p.network||Boolean(data.checkIn&&!data.checkIn.error))}
         busy={Boolean(canCheckIn&&checkIn&&!checkIn.error)} onPress={()=>{
@@ -215,11 +211,14 @@ function TournamentCard({row,past,onOpenMatch,onLeave,leaving,data}:{row:Persona
   const canCheckIn=current?.status==='waiting_for_players'&&!current.checked_in;
   const checkIn=data?.checkIn?.matchId===current?.id?data?.checkIn:undefined;
   const matches=past?row.matches:[];
+  const roundStart=row.status==='playing'?row.next_start:null;
+  const start=roundStart??(row.first_round_bye?null:row.start);
   return <Card testID={`my-tournament-${row.id}`} style={{gap:8}}>
     <Title small>{row.name} · {tierName(row.tier,row.tier_name)}</Title>
     <Copy>{tournamentStatus(row.status)} · {copyText('{v0} entered',{v0:row.entrant_count})}</Copy>
-    {row.next_start&&row.status==='playing'?<Copy>{copyText('Round starts {v0}',{v0:startTime(row.next_start)})}</Copy>
-      :row.start?<Copy>{copyText('First matches: {v0}',{v0:past?formatActivityTimestamp(row.start,p.locale):startTime(row.start)})}</Copy>
+    {!past&&row.first_round_bye&&<Copy>{copyText('You skip the first round and play your first match in Round 2.')}</Copy>}
+    {past&&row.start?<Copy>{copyText('First matches: {v0}',{v0:formatActivityTimestamp(row.start,p.locale)})}</Copy>
+      :start?<TournamentStart startsAt={start} locale={p.locale} counting={row.status==='scheduled'||row.status==='playing'} label={roundStart?'Round starts {v0}':'First matches: {v0}'}/>
       :row.status==='registration'&&<Copy>{copyText('Starts after at least {v0} players enter',{v0:row.minimum})}</Copy>}
     {row.tier==='regular'
       ?<Copy small muted>{copyText('First place: {v0} tokens · Second place: {v1} tokens',

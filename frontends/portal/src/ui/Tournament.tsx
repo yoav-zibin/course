@@ -6,7 +6,7 @@ import {tournamentPath, type TournamentLink, type TournamentTier} from '../core/
 import {formatActivityTimestamp} from './activity-timestamp';
 import {Button, Card, colors, Copy, Dialog, Notice, Row, Title} from './components';
 import {useApp} from './context';
-import {useTournamentCountdown} from './tournament-countdown';
+import {startTime, TournamentStart} from './TournamentStart';
 
 type BracketGame = {code:string; result:string|null; winner?:string|null; ready_by?:string; checked_in?:boolean};
 type Timing = {
@@ -43,13 +43,6 @@ export function tierName(tier?:TournamentTier, name?:string|null) {
 function prizeSummary(row:Tournament) {
   if(row.tier==='regular')return copyText('The winner gets the entry pool. Second place gets an extra 10%.');
   return copyText('The winner gets a ${v0} Amazon gift card.',{v0:row.gift_card_usd??20});
-}
-
-export function startTime(value:string) {
-  return new Intl.DateTimeFormat(undefined,{
-    year:'numeric',month:'short',day:'numeric',hour:'numeric',
-    minute:'2-digit',timeZoneName:'short',
-  }).format(new Date(value));
 }
 
 const labels:Record<string,string>={closed:'No tournament is open',registration:'Registration open',
@@ -160,7 +153,8 @@ function fullBracket(rounds:Day[]):Day[] {
   return days;
 }
 
-function BracketTree({rounds,children}:{rounds:Day[];children:(pair:Pair)=>React.ReactNode}) {
+function BracketTree({rounds,counting,children}:{rounds:Day[];counting:boolean;children:(pair:Pair)=>React.ReactNode}) {
+  const {p}=useApp();
   const days=fullBracket(rounds);
   const maxGames=Math.max(0,...rounds.flatMap(day=>day.pairs.map(pair=>pair.games.length)));
   const height=136+maxGames*76;
@@ -170,9 +164,9 @@ function BracketTree({rounds,children}:{rounds:Day[];children:(pair:Pair)=>React
       const pitch=height*(2**round);
       const connects=round<days.length-1;
       return <View key={round} testID={`tournament-round-${round+1}`} style={{width:260+(connects?connectorWidth:0)}}>
-        <View style={{height:68,gap:4}}>
+        <View style={{minHeight:88,gap:4}}>
           <Title small>{round===days.length-1?copyText('Final'):copyText('Round {v0}',{v0:round+1})}</Title>
-          {day.start&&<Copy muted small>{startTime(day.start)}</Copy>}
+          {day.start&&<TournamentStart startsAt={day.start} locale={p.locale} counting={counting} muted small/>}
         </View>
         {day.pairs.map((pair,index)=><View key={index} style={{height:pitch,justifyContent:'center',paddingRight:connects?connectorWidth:0}}>
           {connects&&<View pointerEvents="none" style={{position:'absolute',right:0,top:index%2?0:'50%',width:connectorWidth,height:pitch/2}}>
@@ -230,13 +224,6 @@ export function TournamentWithdrawalDialog({tournament,online,onStay,onLeave}:{
   </Dialog>;
 }
 
-function TournamentStartCountdown({startsAt,locale}:{startsAt:string;locale:string}) {
-  const countdown=useTournamentCountdown(startsAt,locale);
-  return <Copy testID="tournament-countdown" style={{fontWeight:'700',fontVariant:['tabular-nums']}}>
-    {countdown||copyText('Your tournament is starting')}
-  </Copy>;
-}
-
 export function TournamentPage({target,watch,onChange}:{target:TournamentLink;watch:(code:string)=>void;onChange:()=>void}) {
   const {p,openAccount,run,notifyStatus}=useApp();
   const [row,setRow]=useState<Tournament>();
@@ -254,6 +241,10 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
   const nextStart=row?.status==='scheduled'?row.start:
     row?.status==='playing'&&lastRound?.pairs.some(pair=>!pair.bye)&&
       lastRound.pairs.every(pair=>!pair.games.length)?lastRound.start:undefined;
+  const firstRoundBye=row?.rounds?.[0]?.pairs.some(pair=>pair.yours&&pair.bye);
+  const upcomingRound=nextStart&&row?.status==='playing'&&
+    (!row.entered||lastRound?.pairs.some(pair=>pair.yours&&!pair.bye))?nextStart:undefined;
+  const summaryStart=upcomingRound??(firstRoundBye?undefined:row?.start);
   useEffect(()=>{
     let active=true;
     const read=()=>{
@@ -345,7 +336,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
     </Row>)}
   </>;
   return <View testID="tournament-page" style={{gap:12}}>
-    <Card style={{gap:8}}>
+    <Card testID="tournament-summary" style={{gap:8}}>
       <Title>{tierName(tier,row?.tier_name)}</Title>
       {row&&<>
         <Copy>{row.name}</Copy>
@@ -358,8 +349,9 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       </>}
       {row&&<Copy accessibilityLiveRegion="polite">{tournamentStatus(row.status)}
         {row.entrant_count!=null?' · '+copyText('{v0} entered',{v0:row.entrant_count}):''}</Copy>}
-      {row?.start&&<Copy>{copyText('First matches: {v0}',{v0:startTime(row.start)})}</Copy>}
-      {nextStart&&<TournamentStartCountdown startsAt={nextStart} locale={p.locale}/>}
+      {firstRoundBye&&<Copy>{copyText('You skip the first round and play your first match in Round 2.')}</Copy>}
+      {summaryStart&&<TournamentStart startsAt={summaryStart} locale={p.locale}
+        counting={row?.status==='scheduled'||row?.status==='playing'} label={upcomingRound?'Round starts {v0}':'First matches: {v0}'}/>}
       {row?.champion&&<Copy>{copyText('Winner: {v0}',{v0:row.champion})}</Copy>}
       {row?.runner_up&&<Copy>{copyText('Second place: {v0}',{v0:row.runner_up})}</Copy>}
       {row?.entered&&<Copy>{copyText('You’re entered.')}</Copy>}
@@ -389,10 +381,10 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
       if(!pairs.length)return null;
       return <Card key={index} style={{gap:10}}>
         <Title small>{day.pairs.length===1?copyText('Final'):copyText('Round {v0}',{v0:index+1})}</Title>
-        <Copy muted>{startTime(day.start)}</Copy>
+        {pairs.some(pair=>!pair.bye)&&<TournamentStart startsAt={day.start} locale={p.locale} counting={row.status==='playing'} muted/>}
         {pairs.map((pair,position)=><View key={position} style={{gap:4}}>{showPair(pair)}</View>)}
       </Card>;
-    }):<BracketTree rounds={row.rounds}>{showPair}</BracketTree>:null}
+    }):<BracketTree rounds={row.rounds} counting={row.status==='playing'}>{showPair}</BracketTree>:null}
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
       <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>

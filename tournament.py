@@ -909,10 +909,12 @@ def personal_view(store, row, known_ids, now):
     current = None
     matches = []
     eliminated = False
+    first_round_bye = False
     for number, day in enumerate(row["rounds"], 1):
         for pair in day["pairs"]:
             if not known_ids.intersection(pair["players"]):
                 continue
+            first_round_bye |= number == 1 and len(pair["players"]) == 1
             eliminated = bool(pair.get("done") and pair["winner"] not in known_ids)
             if status == "playing" and not pair.get("done") and not pair["matches"]:
                 upcoming = day["start"]
@@ -937,6 +939,7 @@ def personal_view(store, row, known_ids, now):
     return {
         "id": row["id"], "code": row["code"], "name": row["name"], "status": status, **terms(row),
         "entrant_count": len(names), "start": row.get("start"), "next_start": upcoming,
+        "first_round_bye": first_round_bye,
         "champion": names.get(row.get("winner")), "runner_up": names.get(row.get("runner_up")),
         "withdrawal_entry_id": withdrawal_entry_id(row, now, entries),
         "past": status in PAST_STATUSES or eliminated, "current_match": current, "matches": matches,

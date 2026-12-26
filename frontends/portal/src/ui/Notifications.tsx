@@ -10,7 +10,7 @@ import type {InAppNotification} from '../core/types';
 import {Button, Card, Copy, Dialog, Empty, LoadingSpinner, Notice, Row, Title, colors, usePendingAction} from './components';
 import {useApp} from './context';
 import {formatActivityTimestamp} from './activity-timestamp';
-import {useTournamentCountdown} from './tournament-countdown';
+import {startTime, useTournamentCountdown} from './TournamentStart';
 import type {PersonalTournaments} from './PersonalTournaments';
 
 export function NotificationPreferences() {
@@ -106,14 +106,17 @@ export function NotificationItem({item,onOpen,tournaments}: {
   const target=!item.tournament_starts_at&&item.event==='tournament'?notificationTarget(item.url,p.baseUrl):null;
   const upcoming=target?.kind==='tournament'&&target.edition?
     tournaments.find(row=>row.id===target.edition&&row.status==='scheduled')?.start:undefined;
-  const countdown=useTournamentCountdown(item.tournament_starts_at??upcoming??undefined,p.locale);
-  const accessibilityLabel=[item.title+'.',item.body,countdown,actionLabel].filter(Boolean).join(' ');
+  const startsAt=item.tournament_starts_at??upcoming;
+  const countdown=useTournamentCountdown(startsAt,p.locale);
+  const start=countdown&&startsAt?startTime(startsAt):'';
+  const accessibilityLabel=[item.title+'.',item.body,start,countdown,actionLabel].filter(Boolean).join(' ');
   return <Pressable accessibilityRole="button" accessibilityLabel={playerText(accessibilityLabel)} accessibilityState={{disabled:opening,busy:opening}} disabled={opening} testID={`notification-${item.id}`}
     onPress={()=>perform(async()=>{setError('');try{await onOpen(item);}catch(reason){setError(visibleErrorMessage(reason)??'');}})}
     style={({pressed,focused}:any)=>[opening&&{opacity:.5},pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2,borderRadius:14}]}>
     <Card style={{padding:16,borderColor:colors.accent}}>
       <Row><PresenceDot id={sender}/><Copy style={{fontWeight:'700',flex:1}}>{item.title}</Copy>{opening&&<LoadingSpinner decorative color={colors.accent}/>}</Row><Copy>{item.body}</Copy>{error&&<Notice error>{error}</Notice>}
-      {countdown&&<Copy testID="tournament-countdown" style={{fontVariant:['tabular-nums']}}>{countdown}</Copy>}
+      {start&&<Copy>{start}</Copy>}
+      {countdown&&<Copy testID="tournament-countdown" style={{fontWeight:'700',fontVariant:['tabular-nums']}}>{countdown}</Copy>}
       <Copy small muted>{formatActivityTimestamp(item.created_at,p.locale)}</Copy>
       {actionLabel&&<Copy small style={{color:colors.accent,fontWeight:'700'}}>{actionLabel}</Copy>}
     </Card>

@@ -206,6 +206,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await selectDrawerItem(pageFor(ava),'matches');
     const scheduledEntry=entries.getByText('Start scheduled · 4 entered',{exact:true});
     await expect(scheduledEntry).toBeVisible();
+    await expect(entries.getByText(/^First matches: Dec 15, 2026/)).toBeVisible();
+    await expect(entries.getByTestId('tournament-countdown')).toHaveText(/^Starts in \d{2}:\d{2}:\d{2}$/);
     await capture(pageFor(ava),'scheduled-matches',scheduledEntry);
     const leaveMatches=entries.getByRole('button',{name:'Leave tournament and refund 300 tokens',exact:true});
     await expect(leaveMatches).toHaveCount(0);
@@ -224,7 +226,7 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     expect(confirmations.map(push=>push.recipient).sort()).toEqual(accounts.map(account=>account.id).sort());
     expect(confirmations.every(push=>push.body.includes('2026-12-15 12:00 EST')&&push.body.includes('within 5 min'))).toBe(true);
     const confirmation=await showNotification(ava,/has reached its minimum/i);
-    await expect(confirmation.getByTestId('tournament-countdown')).toHaveText('Starts in 1 hour');
+    await expect(confirmation.getByTestId('tournament-countdown')).toHaveText('Starts in 01:15:00');
 
     await atEleven(15,[ava,ben,cam,dee,eli],'-reminder',/tournament starts within an hour/i);
     await pageFor(ava).goto('/portal');
@@ -238,12 +240,13 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const tournamentPage=pageFor(ava).getByTestId('tournament-page');
     await expect(tournamentPage).toBeVisible();
     await expect(reminder).toBeVisible();
-    const countdown=tournamentPage.getByTestId('tournament-countdown');
-    await expect(countdown).toHaveText('Starts in 2 minutes');
-    await advance('2026-12-15T16:59:50Z');
-    await expect(countdown).toHaveText('Starts in 10 seconds');
-    await advance('2026-12-15T16:59:51Z');
-    await expect(countdown).toHaveText('Starts in 9 seconds');
+    const countdown=tournamentPage.getByTestId('tournament-summary').getByTestId('tournament-countdown');
+    await expect(countdown).toHaveText('Starts in 00:02:00');
+    await expect(reminder.getByTestId('tournament-countdown')).toHaveText('Starts in 00:02:00');
+    await pageFor(ava).clock.setFixedTime(new Date('2026-12-15T16:59:50Z'));
+    await expect(countdown).toHaveText('Starts in 00:00:10');
+    await pageFor(ava).clock.setFixedTime(new Date('2026-12-15T16:59:51Z'));
+    await expect(countdown).toHaveText('Starts in 00:00:09');
     await advance('2026-12-15T17:00:00Z');
     await showBracket(ava);
     await expect(countdown).toHaveCount(0);
@@ -258,6 +261,10 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     for(const bye of byes){
       const name=bye.players[0];
       const card=await showBracket(name);
+      const summary=card.getByTestId('tournament-summary');
+      await expect(summary.getByText('You skip the first round and play your first match in Round 2.')).toBeVisible();
+      await expect(summary.getByText(/^First matches:/)).toHaveCount(0);
+      await expect(summary.getByTestId('tournament-countdown')).toHaveCount(0);
       await expect(card.getByText('Advances with a bye').first()).toBeVisible();
       await expect(card.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
     }
@@ -281,6 +288,17 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await expect(spectator.getByTestId('game-stage')).toBeVisible();
     const first=await play(openingMatch);
     await advance('2026-12-15T17:00:10Z');
+
+    const byePlayer=byes[0].players[0];
+    const byePage=pageFor(byePlayer);
+    const byeDetails=await showBracket(byePlayer);
+    const byeSummary=byeDetails.getByTestId('tournament-summary');
+    await expect(byeSummary.getByText(/^Round starts Dec 16, 2026/)).toBeVisible();
+    await expect(byeSummary.getByTestId('tournament-countdown')).toHaveText('Starts in 23:59:50');
+    await selectDrawerItem(byePage,'matches');
+    const byeEntry=byePage.getByTestId(`my-tournament-${edition}`);
+    await expect(byeEntry.getByText(/^Round starts Dec 16, 2026/)).toBeVisible();
+    await expect(byeEntry.getByTestId('tournament-countdown')).toHaveText('Starts in 23:59:50');
 
     const semifinalists=[first.winner,...byes.map(pair=>pair.players[0])];
     await atEleven(16,semifinalists,'-reminder-2',/next .* round starts within an hour/i);
