@@ -9,7 +9,7 @@ from android_launcher import dismiss_launcher_error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from visual_policy import action_advisory
-from notice import daily_reward_visible, daily_standings_visible, has_contrast, ios_picker_ready, ios_rating_ready, ios_store_ready, reactions_visible, reader_body_visible, toolbar_board_visible
+from notice import daily_reward_visible, daily_standings_visible, has_contrast, ios_picker_ready, ios_rating_ready, ios_store_ready, ranked_result_visible, reactions_visible, reader_body_visible, toolbar_board_visible
 
 device, folder = sys.argv[1:]
 android = device == 'android'
@@ -106,19 +106,39 @@ def capture_invite_keyboard():
     diagnostics = shots/'diagnostics'
     diagnostics.mkdir(exist_ok=True)
     receipts = {}
+
+    def request(ticket):
+        if android:
+            subprocess.run(['adb','shell',f'echo -n {ticket} > {folder}/request.txt && chmod 644 {folder}/request.txt'],
+                           check=True, timeout=10)
+        else:
+            request_ios(ticket)
+        result = wait_for('ticket',ticket,30)
+        receipts[ticket] = result
+        if result.get('failure'):
+            raise RuntimeError(result['failure'])
+        return result
+
+    if android:
+        subprocess.run(['adb','shell','settings','put','secure','show_ime_with_hard_keyboard','1'],
+                       check=True, timeout=10)
     for ticket in ('invite-keyboard-ready', 'invite-keyboard-bank'):
         try:
-            if android:
-                subprocess.run(['adb','shell','settings put secure show_ime_with_hard_keyboard 1 && '
-                                f'echo -n {ticket} > {folder}/request.txt && chmod 644 {folder}/request.txt'],
-                               check=True, timeout=10)
-            else:
-                request_ios(ticket)
-            result = wait_for('ticket',ticket,30)
-            receipts[ticket] = result
-            if result.get('failure') or not result.get('keyboard',{}).get('height'):
-                raise RuntimeError(result.get('failure') or 'Software keyboard did not open')
+            result = request(ticket)
+            if not result.get('keyboard',{}).get('height'):
+                raise RuntimeError('Software keyboard did not open')
             screenshot(f'diagnostics/{ticket}', timeout=30)
+            if android:
+                # Deliver real Android key events to the focused numeric field.
+                subprocess.run(['adb','shell','input','keyevent','KEYCODE_MOVE_END','KEYCODE_1'],
+                               check=True, timeout=10)
+                edited = request(ticket+'-edited')
+                screenshot(f'diagnostics/{ticket}-edited', timeout=30)
+                if ticket == 'invite-keyboard-bank':
+                    tap_invite_above_keyboard(diagnostics/(ticket+'-edited.png'), edited['keyboard']['screenY'],
+                                              result['width'])
+                    request('invite-keyboard-submit')
+                    screenshot('diagnostics/invite-keyboard-submit', timeout=30)
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
             receipts[ticket] = {**receipts.get(ticket,{}), 'failure':str(exc)}
             print(f'::warning::{ticket}: {exc}', flush=True)
@@ -127,6 +147,25 @@ def capture_invite_keyboard():
             except (OSError, subprocess.SubprocessError):
                 pass
     (diagnostics/'invite-keyboard.json').write_text(json.dumps(receipts))
+    if any(result.get('failure') for result in receipts.values()):
+        raise RuntimeError('Native invite keyboard diagnostic failed')
+
+
+def tap_invite_above_keyboard(path, keyboard_top, logical_width):
+    from PIL import Image
+    with Image.open(path) as frame:
+        rgb = frame.convert('RGB')
+    width, height = rgb.size
+    # The pinned CTA is the only wide, solid accent control in this fixture.
+    # Sample each side of its label and require a single full-height button.
+    top = min(height, round(keyboard_top * width / logical_width))
+    accent = (198, 244, 50)
+    rows = [y for y in range(top) if rgb.getpixel((width//4,y)) == accent
+            and rgb.getpixel((3*width//4,y)) == accent]
+    if len(rows) < width//12 or len(rows) != rows[-1]-rows[0]+1:
+        raise RuntimeError('No visible Create invite button above the software keyboard')
+    subprocess.run(['adb','shell','input','tap',str(width//2),str((rows[0]+rows[-1])//2)],
+                   check=True, timeout=10)
 
 
 def restart_ios():
@@ -201,6 +240,12 @@ def ios_frame(index, result):
                     image.close()
                     continue
                 result['failure']=result.get('failure') or 'Daily standings not painted for selected day'
+        if keys[index] == 'today-ranked' and not ranked_result_visible(image):
+            if attempt < 3:
+                print('Waiting for the ranked daily result to paint',index,flush=True)
+                image.close()
+                continue
+            result['failure']=result.get('failure') or 'Ranked daily result not painted'
         if not ios_store_ready(keys[index], image):
             if attempt < 3:
                 print('Waiting for equipped items panel state',index,flush=True)

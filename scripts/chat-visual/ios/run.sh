@@ -55,6 +55,36 @@ if ! driver_ready; then
   echo "No complete chat test runner in $products" >&2
   exit 1
 fi
+if [[ ${2:-} == invite ]]; then
+  result="$work/invite.xcresult"
+  diagnostics="$shots/diagnostics"
+  status=0
+  xcodebuild test-without-building -xctestrun "${plans[0]}" -destination "$destination" \
+    -parallel-testing-enabled NO -only-testing:ChatTests/ChatTests/testInviteKeyboard \
+    -resultBundlePath "$result" 2>&1 | tee "$diagnostics/invite-xctest.log" || status=$?
+  xcrun xcresulttool export attachments --path "$result" --output-path "$work/invite-proofs"
+  python3 - "$work/invite-proofs" "$diagnostics" "$status" <<'PY'
+import json
+from pathlib import Path
+import shutil
+import sys
+
+proofs, diagnostics = map(Path, sys.argv[1:3])
+tests = json.loads((proofs/'manifest.json').read_text())
+expected = {'invite-keyboard-edited', 'invite-keyboard-submit'}
+saved = set()
+for test in tests:
+    for item in test['attachments']:
+        name = item.get('suggestedHumanReadableName', '')
+        for stage in expected:
+            if name.startswith(stage+'_') or name == stage+'.png':
+                shutil.copyfile(proofs/item['exportedFileName'], diagnostics/(stage+'.png'))
+                saved.add(stage)
+if sys.argv[3] == '0' and saved != expected:
+    sys.exit('Missing invite interaction captures: '+str(sorted(expected - saved)))
+PY
+  exit "$status"
+fi
 result="$work/conversation.xcresult"
 # Start the freshly installed fixture once before attaching the test runner.
 # On cold iPads XCTest can time out launching it before the first assertion.
@@ -73,7 +103,8 @@ if [[ $DEVICE == iphone && ${MATCHED_SIZES:-false} == true ]]; then
 fi
 status=0
 xcodebuild test-without-building -xctestrun "${plans[0]}" -destination "$destination" \
-  -parallel-testing-enabled NO -resultBundlePath "$result" 2>&1 | tee "$work/xctest.log" || status=$?
+  -parallel-testing-enabled NO -skip-testing:ChatTests/ChatTests/testInviteKeyboard \
+  -resultBundlePath "$result" 2>&1 | tee "$work/xctest.log" || status=$?
 if (( status != 0 )); then
   # The job log stays unavailable while the paired inventory runs. Ship
   # just the test errors with the frames, even if attachment export fails.

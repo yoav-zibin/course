@@ -35,6 +35,42 @@ final class ChatTests: XCTestCase {
         app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
     }
 
+    func testInviteKeyboard() {
+        continueAfterFailure = false
+        let state = app.state
+        XCTAssertTrue(state == .runningForeground || state == .runningBackground || state == .runningBackgroundSuspended,
+                      "The paired invite fixture must already be running")
+        if state != .runningForeground { app.activate() }
+        let keyboard = app.keyboards.firstMatch
+        require(keyboard)
+        for (label, original) in [("Ready window in seconds", "300"), ("Time bank per player in seconds", "600")] {
+            let field = require(app.textFields[label].firstMatch)
+            XCTAssertEqual(field.value as? String, original)
+            XCTAssertTrue(field.isHittable, "Clock field is covered or outside the dialog viewport")
+            // Place the cursor at the end of the short number without changing it.
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            tap(keyboard.keys["1"])
+            let edited = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", original + "1"),
+                                                   object: field)
+            XCTAssertEqual(XCTWaiter.wait(for: [edited], timeout: 5), .completed, "Clock value did not change")
+            XCTAssertTrue(keyboard.exists, "Software keyboard closed while editing")
+        }
+        let create = require(app.buttons["Create invite"].firstMatch)
+        XCTAssertLessThanOrEqual(create.frame.maxY, keyboard.frame.minY, "Create invite overlaps the keyboard")
+        saveInviteCapture("edited")
+        XCTAssertTrue(keyboard.exists, "Software keyboard closed before Create invite")
+        tap(create)
+        require(element("Not enough tokens to create a match."))
+        saveInviteCapture("submit")
+    }
+
+    private func saveInviteCapture(_ stage: String) {
+        let proof = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        proof.name = "invite-keyboard-" + stage
+        proof.lifetime = .keepAlways
+        add(proof)
+    }
+
     // A SpringBoard notification can cover the header while all of the
     // conversation's accessibility elements remain available. Check the
     // dark safe area above the conversation before advancing.
@@ -318,7 +354,14 @@ final class ChatTests: XCTestCase {
         }
         XCTAssertEqual(XCUIDevice.shared.orientation, orientation)
         if profile == "wide" {
-            let sendX = require(element("chat-composer-send")).frame.minX
+            let send = require(element("chat-composer-send"))
+            // UIKit can report landscape before React Native lays out both panes.
+            let landscapeLayout = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                self.app.frame.width > self.app.frame.height && send.frame.minX > 1032
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [landscapeLayout], timeout: 15), .completed,
+                           "The chat panes did not settle in landscape after rotation")
+            let sendX = send.frame.minX
             XCTAssertGreaterThan(app.frame.width, app.frame.height)
             XCTAssertGreaterThan(sendX, 1032)
             // Like Maestro, XCUIScreen can save a portrait framebuffer.

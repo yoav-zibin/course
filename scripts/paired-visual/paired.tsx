@@ -16,8 +16,8 @@ import {REACTION_EMOTES} from './src/core/reactions';
 const keys=Object.values(groups).flatMap(section=>Object.keys(section));
 const timedInvite=keys.indexOf('platform-edge-stakes+Invite your friends to play+Match options+5 ✦+3 min');
 const inviteKeyboardFields=new Map([
-  ['invite-keyboard-ready','Ready window in seconds'],
-  ['invite-keyboard-bank','Time bank per player in seconds'],
+  ['invite-keyboard-ready',{label:'Ready window in seconds',edited:'3001'}],
+  ['invite-keyboard-bank',{label:'Time bank per player in seconds',edited:'6001'}],
 ]);
 const special=['guest','loading','error','offline','ready','claimed','boundary','graphics','boards','invalid','visitors','ranked','unranked'];
 let renderError='';
@@ -49,8 +49,30 @@ async function connect(show){
   while(true){
     await delay(90);
     const ticket=input.exists?input.textSync():'';
-    const field=inviteKeyboardFields.get(ticket);
-    if((!/^\d+$/.test(ticket)&&!field)||ticket===last)continue;
+    if(ticket===last)continue;
+    if(ticket===last+'-edited'&&inviteKeyboardFields.has(last)){
+      const {label,edited}=inviteKeyboardFields.get(last);
+      last=ticket;
+      let failure='';
+      try{
+        await waitForLayout(()=>registered(label,edited)&&nativeInput(label)?.isFocused()&&
+          Boolean(Keyboard.metrics()?.height),'edited clock value with the software keyboard open');
+      }catch(error){failure=String(error);}
+      output.write(JSON.stringify({ticket,failure,value:failure?null:edited,keyboard:Keyboard.metrics()}));
+      continue;
+    }
+    if(ticket==='invite-keyboard-submit'&&last==='invite-keyboard-bank-edited'){
+      last=ticket;
+      let failure='';
+      try{
+        await waitForLayout(()=>globalThis.reviewNotice==='Not enough tokens to create a match.',
+          'insufficient tokens notice after the native tap');
+      }catch(error){failure=String(error);}
+      output.write(JSON.stringify({ticket,failure,notice:globalThis.reviewNotice}));
+      continue;
+    }
+    const field=inviteKeyboardFields.get(ticket)?.label;
+    if(!/^\d+$/.test(ticket)&&!field)continue;
     last=ticket;
     const result=await show(field?timedInvite:Number(ticket),field);
     output.write(JSON.stringify({ticket,...result}));
@@ -570,7 +592,7 @@ export default function Paired(){
           await waitForLayout(()=>!Keyboard.isVisible()&&inviteScroll.current&&nativeInput(keyboardField),
             'clock input with keyboard closed');
           const input=nativeInput(keyboardField);
-          const bank=keyboardField===inviteKeyboardFields.get('invite-keyboard-bank');
+          const bank=keyboardField===inviteKeyboardFields.get('invite-keyboard-bank')?.label;
           if(bank){
             inviteScroll.current.scrollToEnd({animated:false});
             await delay(250);

@@ -34,3 +34,8 @@ if [[ $rotate == true ]]; then
 fi
 folder=$(xcrun simctl get_app_container "$device" "$id" data)
 PYTHONPATH="$RUNNER_TEMP/png" python3 scripts/paired-visual/native.py "$device" "$folder/Documents"
+if [[ $SIZE == phone ]]; then
+  export DEVICE=iphone
+  bash scripts/chat-visual/ios/run.sh "$device" build
+  bash scripts/chat-visual/ios/run.sh "$device" invite
+fi

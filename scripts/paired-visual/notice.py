@@ -130,6 +130,15 @@ def daily_standings_visible(image, yesterday):
     return bands == 3 if yesterday else bands >= 7
 
 
+def ranked_result_visible(image):
+    # The loading card has the lime Daily Challenge heading but no
+    # filled Share result button below it.
+    scale = {1179: 3, 1640: 2, 2752: 2}.get(image.width, 1)
+    area = image.crop((0, 290*scale, 280*scale, 370*scale)).convert('RGB')
+    area = area.resize((280, 80), Image.Resampling.NEAREST)
+    return sum(g > 180 and g > r and g > 2*b for r,g,b in area.getdata()) > 1500
+
+
 def equipped_item_visible(image):
     # The Store can register "Hide equipped items" and report layout
     # while UIKit still shows the collapsed panel. Look for the small
