@@ -1,4 +1,4 @@
-import {useDestinations,warmSiteAfterLogin} from './destinations';
+import {usePhoneLogin,warmSiteAfterLogin} from './destinations';
 import {pageLabels} from './pageLabels';
 import {BuildSharingSettings} from './AIConsent';
 import {AutomaticSettings} from './AutomaticReports';
@@ -162,7 +162,7 @@ export function AccountDialog({visible,onClose,required=false,loginError,childre
   const hasVerifiedLogin=Boolean(googleClientId||verifiedMethods.length||oauthProviders.length);
   const [chosenPhoneRegion,setChosenPhoneRegion]=useState<{epoch:number;country:CountryCode}>();
   const phoneCountry=chosenPhoneRegion?.epoch===epoch?chosenPhoneRegion.country:undefined;
-  const phone=useDestinations(visible&&selected==='phone');
+  const phone=usePhoneLogin(visible&&selected==='phone');
   const PhoneCountryPicker=phone?.PhoneCountryPicker;
   const callingCode=phoneCountry?phone?.phoneLoginCallingCode(phoneCountry):undefined;
   const reviewAddress=selected==='email'&&identifier.trim().toLowerCase().endsWith('@review.buildplay.fun');

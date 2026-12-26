@@ -8,6 +8,8 @@ function loadSite() {
 // getters while building the login tree. An early sign-in can skip warming.
 export function useDestinations(needed:boolean) { return needed?loadSite():null; }
 
+export const usePhoneLogin=useDestinations;
+
 export function warmSiteAfterLogin() {
   const tasks=[
     ()=>loadSite().Catalog,

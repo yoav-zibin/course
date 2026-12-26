@@ -13,9 +13,6 @@ function loadSite() {
   return loading??=importPortalSite().then(module=>{
     site=module.destinations;
     performance.mark('buildplay-site-ready');
-    // Registration precaches both scripts. Do it after the download so
-    // the worker cannot start another copy while login is still painting.
-    if(!document.getElementById('declarative-spec'))installWebApp();
     return site;
   }).catch(error=>{
     loading=undefined;
@@ -28,11 +25,12 @@ export function warmSiteAfterLogin() {
   // the enabled login controls, then start the download without remounting them.
   return afterPaint(()=>{
     markWebStartupPaint('login');
-    void loadSite().catch(()=>{}); // A real navigation will retry.
+    // Registration precaches both scripts after the deferred download.
+    void loadSite().then(installWebApp).catch(()=>{}); // A real navigation will retry.
   });
 }
 
-export function useDestinations(needed:boolean):Site|null {
+function useSite(needed:boolean):Site|null {
   const [loaded,setLoaded]=useState<Site|undefined>(site);
   const [failure,setFailure]=useState<Error>();
   useEffect(()=>{
@@ -46,7 +44,18 @@ export function useDestinations(needed:boolean):Site|null {
   return needed ? loaded??site??null : null;
 }
 
+export function useDestinations(needed:boolean) {
+  const loaded=useSite(needed);
+  useEffect(()=>{if(loaded)installWebApp();},[loaded]);
+  return loaded;
+}
+
+// Account forms can use the phone picker outside the running Portal.
+export function usePhoneLogin(needed:boolean) {
+  return useSite(needed);
+}
+
 export function EmbeddedPreview({element}:{element:HTMLElement}) {
-  const Host=useDestinations(true)?.EmbeddedGameHost;
+  const Host=useSite(true)?.EmbeddedGameHost;
   return Host?<Host spec={JSON.parse(element.textContent||'null')}/>:<ActivityIndicator/>;
 }
