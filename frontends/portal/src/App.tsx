@@ -266,7 +266,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
     // Keep the field mounted while looking up a typed code so mistakes are easy to correct.
     if(!fromMatches){setPendingInvite(token);setScreen('match');}
     try {
-      const preview=await p.actions.openInvite(token);
+      const preview=await p.actions.openInvite(token,{joinSignedIn:!fromMatches});
       if(epoch!==navigation.current)return;
       if(preview)setTournament(null);
       if(fromMatches){
@@ -276,7 +276,7 @@ function PortalApp({toolbar,sessionRequired,localOnly,openMatchChat,matchChatOpe
         setScreen('match');
         setPendingInvite(token);
       }
-      if(!preview?.usable){
+      if(!preview?.usable||preview.joined){
         setPendingInvite('');
         if(preview)replaceMatchRoute(preview.match);
         return;

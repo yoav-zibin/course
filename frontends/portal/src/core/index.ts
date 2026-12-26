@@ -1521,7 +1521,7 @@ export class PortalStore {
       ? {kind:target.kind,id:target.id} : null;
     if(target?.kind!=='user'||!this.state.account)await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);
   }
-  async openInvite(token: string) {
+  async openInvite(token: string, {joinSignedIn = false} = {}) {
     this.patch({missingMatchWarning:undefined});
     const knownMatch = this.inviteMatchIds.get(token);
     if (knownMatch && deletedMatch(this.data,knownMatch)) return null;
@@ -1549,23 +1549,40 @@ export class PortalStore {
     });
     guard(); if (!preview || selection !== this.selection || deletedMatch(this.data,preview.match.id)) return null;
     this.inviteMatchIds.set(token,preview.match.id);
+    if (joinSignedIn && this.state.account && preview.usable) {
+      // The accepted result contains the board. Loading the preview first
+      // would put package, storage and presentation work ahead of the join.
+      const match = await this.acceptInvite(token, preview.match);
+      guard();
+      return match ? {...preview, match, joined:true} : null;
+    }
     await this.selectMatch(preview.match.id, token, preview.match); guard();
     return preview;
   }
-  async acceptInvite(token:string):Promise<Match|null>{
+  async acceptInvite(token:string, preview?: Match):Promise<Match|null>{
     const key=JSON.stringify([this.generation,this.state.baseUrl,this.state.account?.id,token]);
     if(this.inviteAcceptance?.key===key)return this.inviteAcceptance.pending;
-    const pending=this.acceptInviteNow(token);this.inviteAcceptance={key,pending};
+    const pending=this.acceptInviteNow(token,preview);this.inviteAcceptance={key,pending};
     try{return await pending;}finally{if(this.inviteAcceptance?.pending===pending)this.inviteAcceptance=null;}
   }
-  private async acceptInviteNow(token: string) {
+  private async acceptInviteNow(token: string, preview?: Match) {
     this.patch({missingMatchWarning:undefined});
     const guard = this.capture(), selection = ++this.selection;
     const knownMatch=this.inviteMatchIds.get(token);
     const current=()=>{guard();return selection===this.selection && !(knownMatch && deletedMatch(this.data,knownMatch));};
     if(!current())return null;
     const match = await this.request('POST', `/invites/${encodeURIComponent(token)}/accept`).catch(async error=>{
-      if(current()){
+      if(!current())return null;
+      if(preview && this.state.selectedMatch?.id !== preview.id){
+        // Restore the lobby on a failed direct join. After a conflict the
+        // server may have a newer board than the invitation preview.
+        const fallback = error instanceof InvitationStateConflict ? undefined : preview;
+        const opening = this.selectMatch(preview.id, token, fallback, false);
+        const fallbackSelection = this.selection;
+        await opening.catch(() => {});
+        guard();
+        if(fallbackSelection === this.selection && !deletedMatch(this.data,preview.id))throw error;
+      }else{
         await this.refreshAfterInvitationConflict(error,selection,knownMatch);
         if(current())throw error;
       }
@@ -3065,7 +3082,7 @@ export class PortalStore {
       this.patch({savedGames});
       await this.cache(listPaths.savedGames,savedGames);
     },false),
-    openInvite: (token: string) => this.perform(() => this.openInvite(token)),
+    openInvite: (token: string, options?: {joinSignedIn?: boolean}) => this.perform(() => this.openInvite(token,options)),
     acceptInvite: (token: string) => this.perform(() => this.acceptInvite(token)),
     setLocale: (locale: string) => this.perform(async () => {
       const guard = this.capture();
