@@ -966,6 +966,7 @@ def test_review_aliases_have_separate_wallets_and_never_link(monkeypatch):
         expected[f"dot{number}"] = balance
         expected[f"muse{number}"] = balance
         expected[f"codex{number}"] = balance
+        expected[f"codex{number + 20}"] = balance
     assert review_accounts.DIGESTS.keys() == expected.keys()
     assert review_accounts.NAMES.keys() | set(review_accounts.MUSE_KEYS) == expected.keys()
     assert len(set(review_accounts.DIGESTS.values())) == len(expected)
