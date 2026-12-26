@@ -49,7 +49,16 @@ name: Play one offline Tic-tac-toe turn
     timeout: 30000
 - tapOn:
     id: '^(.*:id/)?start-bundled-pass-and-play$'
-- tapOn: '^Start match$'
+# Autofocus animates the iOS keyboard and moves the dialog's buttons.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 10000
+- tapOn:
+    text: '^Start match$'
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: '^Cell 5$'
     timeout: 30000
