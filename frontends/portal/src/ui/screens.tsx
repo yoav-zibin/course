@@ -292,7 +292,7 @@ export function GameDetail({viewportHeight}: {viewportHeight:number}) {
     const timer=setTimeout(()=>setBeginPlayFocus(false),4000);
     return ()=>{cancelAnimationFrame(frame);clearTimeout(timer);};
   },[beginPlayFocus,walkthroughOpen]);
-  useEffect(()=>{setOnlineSetup(false);setPassSetup(false);setSetupError('');},[game?.id,p.account?.id,p.baseUrl]);
+  useEffect(()=>{setOnlineSetup(false);setPassSetup(false);setComputerSetup(false);setSetupError('');},[game?.id,p.account?.id,p.baseUrl]);
   useEffect(()=>{
     if(Platform.OS==='web')return;
     // A nested dynamic import makes Metro put the board and animation

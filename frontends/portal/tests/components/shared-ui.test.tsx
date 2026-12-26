@@ -4,9 +4,16 @@ import {act, fireEvent, render, screen, waitFor} from '@testing-library/react-na
 import {Button, Choices, Field} from '../../src/ui/components';
 import {CosmeticName} from '../../src/ui/CosmeticName';
 import {LoadingSpinner} from '../../src/ui/LoadingSpinner';
+import {Context, type AppContext} from '../../src/ui/context';
+import {GameDetail} from '../../src/ui/screens';
 
 jest.mock('../../src/ui/NativeGestureRoot', () => ({NativeGestureRoot: require('react').Fragment}));
 jest.mock('../../src/platform/storage', () => ({}));
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({top: 0, left: 0, bottom: 0, right: 0}),
+}));
+jest.mock('../../src/ui/Daily', () => ({GameLeaderboard: () => null}));
+jest.mock('../../src/ui/GameVote', () => ({GameRating: () => null}));
 
 test('Button blocks duplicate presses while an action is pending', async () => {
   let complete!: () => void;
@@ -41,6 +48,41 @@ test('Choices exposes the current selection and reports the selected value', asy
   expect(screen.getByRole('button', {name: 'Sound: Off', selected: true})).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', {name: 'Sound: On', selected: false}));
   expect(choose).toHaveBeenCalledWith(1);
+});
+
+test.each(['game', 'account'] as const)('computer setup closes when the selected %s changes', async changed => {
+  const {requestIdleCallback, cancelIdleCallback} = globalThis;
+  Object.assign(globalThis, {requestIdleCallback: () => 1, cancelIdleCallback: () => {}});
+  try {
+    const startPractice = jest.fn(async () => ({id: 'new-match'}));
+    const detail = (gameId: string, accountId: string) => {
+      const game = {id: gameId, name: 'Tic-tac-toe', description: '', version: 1,
+        allowed_player_counts: [2], supported_match_kinds: ['computer'], renderer_type: 'declarative'};
+      const context = {
+        p: {baseUrl: 'https://portal.test', account: {id: accountId}, selectedGameId: gameId,
+          selectedGame: game, savedGames: [], actions: {startPractice}},
+        run: async (work: () => Promise<unknown>) => { await work(); },
+        showSelectedMatch: jest.fn(),
+      } as unknown as AppContext;
+      return <Context.Provider value={context}><GameDetail viewportHeight={600}/></Context.Provider>;
+    };
+    await render(detail('tictactoe', 'first'));
+    const open = () => fireEvent.press(screen.getByRole('button', {name: 'Play against the computer'}));
+    await open();
+    expect(screen.getByRole('button', {name: 'Hard'})).toBeVisible();
+
+    const gameId = changed === 'game' ? 'other-tictactoe' : 'tictactoe';
+    await screen.rerender(detail(gameId, changed === 'account' ? 'second' : 'first'));
+    expect(screen.queryByRole('button', {name: 'Hard'})).toBeNull();
+    expect(startPractice).not.toHaveBeenCalled();
+
+    await open();
+    await fireEvent.press(screen.getByRole('button', {name: 'Hard'}));
+    expect(startPractice).toHaveBeenCalledTimes(1);
+    expect(startPractice).toHaveBeenCalledWith(gameId, expect.objectContaining({computerDifficulty: 'hard'}));
+  } finally {
+    Object.assign(globalThis, {requestIdleCallback, cancelIdleCallback});
+  }
 });
 
 test('Field exposes its accessible label and hint and reports text changes', async () => {
