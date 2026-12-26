@@ -109,6 +109,7 @@ def test_invite_accept_response_class_is_allowlisted(kind, method, status, opera
         "inviteAcceptResponseClass": response_class,
     }})
     error = report_diagnostics(report)["automatic_error"]
+    assert isinstance(error, dict)
     if expected is None:
         assert "inviteAcceptResponseClass" not in error
     else:
