@@ -4322,6 +4322,7 @@ class GamePlatform:
             if match.community_match:
                 self._resolve_replaced(self._require_user(caller_id))
                 return self._open_community_match(match.game_id, len(match.seats))
+            self._check_test_match_viewer(match, caller_id)
             return self._join(match, caller_id=caller_id, visitor_id=visitor_id)
 
     def _join(
@@ -6471,6 +6472,8 @@ class GamePlatform:
         with self._lock:
             invite = self._get_invite(token)
             match = self._get_match(invite.match_id)
+            if invite.recipient_user_id != caller_id:
+                self._check_test_match_viewer(match, caller_id)
             self._attribute_recruitment(self._resolve_replaced(self._require_user(caller_id)), match=match, visitor_id=visitor_id)
             if match.seat_of(caller_id) is not None:
                 return match

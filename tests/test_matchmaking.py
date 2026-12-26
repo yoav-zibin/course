@@ -89,6 +89,10 @@ def test_testers_use_separate_random_matchmaking_and_private_match_links(api: Ap
     assert api.request("GET", path, as_user=player).status_code == 404
     assert api.request("GET", f"/invites/{waiting['invite_code']}").status_code == 404
     assert api.ok("GET", path, as_user=testers[0].id)["id"] == waiting["id"]
+    assert api.request("POST", "/v2/live-ticket", as_user=player,
+                       json={"match_id": waiting["id"]}).status_code == 404
+    assert api.ok("POST", "/v2/live-ticket", as_user=testers[0].id,
+                  json={"match_id": waiting["id"]})["token"]
 
 
 def test_random_opener_claims_the_first_turn_chosen_by_the_game(api: Api) -> None:
