@@ -598,7 +598,9 @@ final class ChatTests: XCTestCase {
         } else {
             point(0.50, 0.41).tap()
         }
-        capture("06-video-controls")
+        // The landscape iPad can paint the transport buttons and the
+        // timeline track in separate frames after the same touch.
+        capture("06-video-controls", settle: profile == "wide" ? 1.35 : 0.65)
     }
 
     private func sendAudio() {
