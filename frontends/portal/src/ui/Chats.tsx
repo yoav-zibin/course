@@ -352,7 +352,16 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
     prefetched.current=cursor;
     void run(feed.older);
   };
-  const followAttachment=useRef<string|null>(null);
+  const followSentMessage=useRef<string|null>(null);
+  const sendAndFollow=async(id:string,deliver:()=>Promise<void>)=>{
+    scroll.current.nearBottom=true;
+    followSentMessage.current=id;
+    try{await deliver();}
+    catch(error){
+      if(followSentMessage.current===id)followSentMessage.current=null;
+      throw error;
+    }
+  };
   const sharedDraftRevealed=useRef(false);
   const sharedDraftFrame=useRef<number|null>(null);
   useEffect(()=>()=>{if(sharedDraftFrame.current!==null)cancelAnimationFrame(sharedDraftFrame.current);},[]);
@@ -415,9 +424,8 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
   const submitDraft=()=>{
     if(!canChat||!draft.trim())return;
     return sendText(()=>run(async()=>{
-      scroll.current.nearBottom=true;
-      const value=draft;
-      await p.actions.queueChat(room.id,randomUUID(),value);
+      const id=randomUUID(),value=draft;
+      await sendAndFollow(id,()=>p.actions.queueChat(room.id,id,value));
       setDraft(current=>current===value?'':current);
     }));
   };
@@ -438,16 +446,10 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
     if(shared?.some(row=>row.id===item.id))await removeShared?.(item.id);
     else setPicked(rows=>rows.filter(row=>row.id!==item.id));
   };
-  const sendItem=async(item:DraftItem)=>{
+  const sendItem=(item:DraftItem)=>{
     // The system share sheet and retry button bypass sendAttachments.
     // Follow the new bubble even when the sender was reading older messages.
-    scroll.current.nearBottom=true;
-    followAttachment.current=item.id;
-    try{await deliverItem(item);}
-    catch(error){
-      if(followAttachment.current===item.id)followAttachment.current=null;
-      throw error;
-    }
+    return sendAndFollow(item.id,()=>deliverItem(item));
   };
   const deliverItem=async(item:DraftItem)=>{
     if(item.text){
@@ -567,12 +569,11 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
       </Button>
     </View>;
   };
-  // Removing the preview resizes the viewport before the new bubble arrives.
-  // A delayed scroll event from that resize may report the previous end.
+  // Scroll events and viewport changes can precede the new bubble's layout.
   // Follow only our own send, once, when its draft or delivered row has size.
-  const revealAttachment=(id:string)=>{
-    if(followAttachment.current!==id)return;
-    followAttachment.current=null;
+  const revealSentMessage=(id:string)=>{
+    if(followSentMessage.current!==id)return;
+    followSentMessage.current=null;
     scroll.current.nearBottom=true;
     transcript.current?.scrollToEnd({animated:false});
   };
@@ -586,7 +587,7 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
     </View>;
     if(row.kind==='draft'){
       const item=row.draft;
-      return <View style={chatBubble(true)} onLayout={item.id===followAttachment.current?()=>revealAttachment(item.id):undefined}>
+      return <View style={chatBubble(true)} onLayout={item.id===followSentMessage.current?()=>revealSentMessage(item.id):undefined}>
         <Copy selectable>{item.text}</Copy>
         <Copy small muted>{item.error||copyText(p.network?'Sending…':'Saved locally · waiting to sync')}</Copy>
         {!!item.error&&<Button compact secondary onPress={()=>run(()=>p.actions.removeChatDraft(item.id))}>{copyText('Remove')}</Button>}
@@ -597,7 +598,7 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
     const message=i.kind==='text'&&i.text.split(/(https?:\/\/[^\s]+)/gi).map((part,index)=>/^https?:\/\//i.test(part)
       ? <Text accessibilityRole="link" key={index} onPress={()=>run(()=>Platform.OS!=='web'&&openPlayerUrl?openPlayerUrl(part):Linking.openURL(part))} style={{textDecorationLine:'underline'}}>{part}</Text>
       : part);
-    return <View collapsable={false} onLayout={own&&i.id===followAttachment.current?()=>revealAttachment(i.id):undefined}
+    return <View collapsable={false} onLayout={own&&i.id===followSentMessage.current?()=>revealSentMessage(i.id):undefined}
       ref={view=>{if(view)bubbles.current.set(messageKey(i),view);else bubbles.current.delete(messageKey(i));}} style={chatBubble(own)}>
         {group&&!own&&<PlayerName singleLine profile={sender} label={sender?.display_name||room.members[i.sender]||i.room.members[i.sender]}
           style={{fontSize:13,...(!sender?.name_color&&!sender?.name_effect&&{color:colors.blue})}}/>}
@@ -723,7 +724,7 @@ function Thread({onPreview,onPageBack,matchReactionId,shared,removeShared,reveal
     <View ref={viewport} collapsable={false} style={fill?s.fill:{maxHeight:Math.max(120,Math.floor(windowHeight*0.40))}}>
     <PagedScrollView ref={transcript} testID="chat-transcript" style={[manualHistoryAnchor,fill&&s.fill]} contentContainerStyle={[s.timeline,fill&&s.fullTimeline]}
       nestedScrollEnabled keyboardShouldPersistTaps="handled" scrollEventThrottle={16}
-      onScrollBeginDrag={()=>{followAttachment.current=null;}}
+      onScrollBeginDrag={()=>{followSentMessage.current=null;}}
       onLayout={({nativeEvent})=>{
         scroll.current.viewportHeight=nativeEvent.layout.height;
         if(scroll.current.nearBottom)transcript.current?.scrollToEnd({animated:false});
