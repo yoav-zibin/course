@@ -73,6 +73,11 @@ test('personal agent asks first, opens from Games and closes over the same board
   await page.getByRole('button',{name:'Close dialog'}).click();
   await page.goto('/portal#local');
   await page.getByRole('button',{name:'Pass and play',exact:true}).click();
+  const setup=page.getByRole('dialog',{name:'Pass and play',exact:true});
+  await expect(setup.getByRole('textbox',{name:'Player 1',exact:true})).toHaveValue(player.display_name);
+  await expect(setup.getByRole('textbox',{name:'Player 2',exact:true})).toBeFocused();
+  await expect(setup.getByRole('button',{name:'Start match',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('agent-pass-and-play-setup.png')});
   await confirmPassAndPlay(page);
   const cell=page.getByRole('button',{name:'Cell 1',exact:true});
   await expect(cell).toBeVisible();

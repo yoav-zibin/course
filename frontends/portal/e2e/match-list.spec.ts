@@ -252,8 +252,8 @@ test('every multiplayer category scrolls horizontally and keeps its match state 
   const groups=[
     {id:'your-turn',status:'ongoing',label:'Your turn'},
     {id:'opponent-turn',status:'ongoing',label:'Opponent’s turn'},
-    {id:'finished',status:'over',label:'Finished'},
     {id:'waiting',status:'waiting_for_players',label:'Waiting for players'},
+    {id:'finished',status:'over',label:'Finished'},
   ];
   const saved=new Map<string,any[]>();
   for(const group of groups){
@@ -277,6 +277,8 @@ test('every multiplayer category scrolls horizontally and keeps its match state 
   await page.goto('/portal#matches').then(()=>
     expect(firstRow.getByRole('heading',{name:`${name} against ${opponent.display_name}`,exact:true})).toHaveCount(2));
   await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:/^(Your turn|Opponent’s turn|Waiting for players|Finished) · 2$/}))
+    .toHaveText(groups.map(group=>`${group.label} · 2`));
   await expect(page.getByText(/^(?:On this device|Saved on this device)$/)).toHaveCount(0);
   const mutations:string[]=[];page.on('request',request=>{if(/^\/matches(?:\/|$)/.test(new URL(request.url()).pathname)&&!['GET','HEAD'].includes(request.method()))mutations.push(request.method());});
   for(const group of groups){
@@ -297,6 +299,8 @@ test('every multiplayer category scrolls horizontally and keeps its match state 
     }
     const target=cards.last(),targetId=(await target.getAttribute('data-testid'))!.replace('match-card-','');
     await frameCard(target);
+    await expect(page.getByRole('heading',{name:`${group.label} · 2`,exact:true})).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath(`multiplayer-${group.id}-last-card.png`)});
     await target.getByRole('button',{name:'Open match',exact:true}).click();
     await expect(page).toHaveURL(new RegExp(`/match/${matches.find(match=>match.id===targetId)!.invite_code}$`));
     await expect(page.getByRole('button',{name:/^←\s+Matches$/})).toHaveCount(0);
