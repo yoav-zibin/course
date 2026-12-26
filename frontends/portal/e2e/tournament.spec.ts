@@ -117,7 +117,8 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     const names=running.players.map(seat=>accounts.find(account=>account.id===seat.user_id)!.display_name);
     for(const name of names){
       await pageFor(name).reload();
-      await expect(pageFor(name).getByTestId('game-stage')).toBeVisible();
+      // Opening the board after check-in waits on the emulator's invite lookup.
+      await expect(pageFor(name).getByTestId('game-stage')).toBeVisible({timeout:15000});
     }
     await expect(pageFor(names[0]).getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
     return {matchPath,names};
