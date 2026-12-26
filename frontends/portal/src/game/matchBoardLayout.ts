@@ -9,11 +9,10 @@ type GridMoveIdentity = {
 };
 export type MovePulse = {piece_types: string[]; boards: string[]; duration_ms: number};
 type MoveEquality = Record<string, string | boolean | number>;
-export type LocalProjectionFeedback = {
-  when_move: MoveEquality | MoveEquality[];
-  before?: Record<string, Path>;
-  after: Record<string, Path>;
-};
+type ProjectionPaths = {before?: Record<string, Path>; after: Record<string, Path>};
+export type LocalProjectionFeedback = ProjectionPaths & {when_move: MoveEquality | MoveEquality[]};
+export type MoveProjectionBranch = ProjectionPaths & {when_move: MoveEquality};
+export type LocalProjectionFeedbackConfig = LocalProjectionFeedback | {branches: MoveProjectionBranch[]};
 export type MatchDisplay = {
   compact_landscape?: boolean;
   fixed_frame?: boolean;
@@ -43,7 +42,7 @@ export type MatchDisplay = {
   turn_pause_ms?: number;
   move_pulse?: MovePulse;
   turn_feedback?: {string_key: string; when?: Record<string, string | boolean | number>; parameters?: string[]}[];
-  local_projection_feedback?: LocalProjectionFeedback | null;
+  local_projection_feedback?: LocalProjectionFeedbackConfig | null;
   feedback_strings?: Record<string, Record<string, string>>;
 };
 

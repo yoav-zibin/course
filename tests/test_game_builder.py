@@ -1639,6 +1639,27 @@ def test_structured_display_recovers_metadata_but_validates_host_options():
             game_builder.authored_display(raw)
 
 
+def test_structured_display_accepts_exclusive_bounded_projection_branches():
+    own = {"when_move": {"cell": 0}, "after": {"card": ["rows", "$actor", "$move:cell"]}}
+    sibling = {"when_move": {"cell": 2}, "after": {"card": ["rows", "$next", "$move:cell"]}}
+    config = {"branches": [own, sibling]}
+    display = {"local_projection_feedback": config}
+    assert game_builder.authored_display(json.dumps(display)) == display
+    for invalid in [
+        {**config, "when_move": {"cell": 0}, "after": own["after"]},
+        {"branches": [own]},
+        {"branches": [own] * 5},
+        {"branches": [own, {**sibling, "after": {}}]},
+        {"branches": [own, {**sibling, "before": None}]},
+        {"branches": [own, {**sibling, "after": {"card": ["🙂" * 81]}}]},
+        {"branches": [own, {**sibling, "after": {"card": ["rows", "$unknown"]}}]},
+        {"branches": [own, {**sibling, "before": {"card": ["rows", "$move:"]}}]},
+        {"branches": [own, {**sibling, "when_move": {"cell": 1.5}}]},
+    ]:
+        with pytest.raises(game_builder.BuildError, match="Invalid match_display_json"):
+            game_builder.authored_display(json.dumps({"local_projection_feedback": invalid}))
+
+
 def test_localization_stage_counts_each_distinct_caption_and_every_client_string():
     draft = {"language": "es", "name": "A", "description": "B", "rules": "C", "ui_instructions": "D",
              "walkthrough": {"steps": [{"text": "First"}, {}, {"text": "First"}, {"text": "Last"}]},

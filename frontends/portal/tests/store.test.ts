@@ -12,8 +12,8 @@ import { ApiError } from '../src/core/api';
 import { REACTION_COOLDOWN_MS } from '../src/core/reactions';
 import { matchOutcome } from '../src/core/results';
 import { presentationSteps } from '../src/game/interactions';
-import { permitsProjectionFeedback } from '../src/game/localProjectionFeedback';
-import type { LocalProjectionFeedback } from '../src/game/matchBoardLayout';
+import { localFeedbackInput, permitsProjectionFeedback } from '../src/game/localProjectionFeedback';
+import type { LocalProjectionFeedback, LocalProjectionFeedbackConfig } from '../src/game/matchBoardLayout';
 
 function browserStorage(signedInGuest = false) {
   const values: Record<string,string> = {};
@@ -1376,6 +1376,96 @@ test('projection feedback move selectors require a complete bounded scalar match
     [{kind:'first'},{['\uD800']:true}], [{kind:'first'},Object.create({late:true})]]) {
     assert.equal(allows(when,move),false);
   }
+});
+
+test('branch-specific projection ignores an absent sibling and requires one eligible branch', () => {
+  const own = {when_move:{cell:0},before:{target:['rows','$actor','$move:cell']},
+    after:{target:['rows','$actor','$move:cell']}};
+  const sibling = {when_move:{cell:1},before:{target:['rows','$next','$move:cell']},
+    after:{target:['rows','$next','$move:cell']}};
+  const config = {branches:[own,sibling]};
+  const select = (cell: number, actor: number, before: unknown, after: unknown,
+      options: LocalProjectionFeedbackConfig = config) =>
+    localFeedbackInput(options,{cell},actor,1-actor,before,after);
+  const before = {rows:[[null,null],[]]};
+  const firstAfter = {rows:[['first',null],[]]};
+  const secondAfter = {rows:[[null,'second'],[]]};
+  const first = select(0,0,before,firstAfter);
+  const second = select(1,1,before,secondAfter);
+  assert.deepEqual(first && JSON.parse(JSON.stringify(first)),{actor:0,next:1,before:{target:null},after:{target:'first'}});
+  assert.deepEqual(second && JSON.parse(JSON.stringify(second)),{actor:1,next:0,before:{target:null},after:{target:'second'}});
+  assert.equal(select(0,1,before,firstAfter),null);
+  assert.equal(select(2,0,before,firstAfter),null);
+  assert.equal(select(0,0,before,firstAfter,{branches:[own,{...sibling,when_move:{cell:0}}]}),null);
+  assert.equal(select(0,0,before,firstAfter,{branches:[own,{...sibling,after:{target:['']}}]}),null);
+  assert.equal(permitsProjectionFeedback({branches:[own,{...sibling,when_move:{cell:0}}]},{cell:0}),false);
+  assert.equal(permitsProjectionFeedback({branches:[own,{...sibling,after:{target:['']}}]},{cell:0}),false);
+  for (const paths of [{after:{target:['rows','$unknown']}},{before:{target:['rows','$move:']}}]) {
+    const malformed = {branches:[own,{...sibling,...paths}]};
+    assert.equal(permitsProjectionFeedback(malformed,{cell:0}),false);
+    assert.equal(select(0,0,before,firstAfter,malformed),null);
+  }
+  assert.equal(permitsProjectionFeedback({...config, when_move:{cell:0}, after:own.after},{cell:0}),false);
+});
+
+test('local branch feedback runs once per eligible accepted human turn and keeps the next actor covered', {timeout:5000}, async () => {
+  browserStorage(true);
+  const bundled = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
+  const own = {when_move:{cell:0},before:{item:['rows','$actor','$move:cell']},
+    after:{item:['rows','$actor','$move:cell']}};
+  const sibling = {when_move:{cell:1},before:{item:['rows','$next','$move:cell']},
+    after:{item:['rows','$next','$move:cell']}};
+  const missing = {when_move:{cell:2},before:{item:['rows','$next','$move:cell']},
+    after:{item:['rows','$next','$move:cell']}};
+  const fixture = {...bundled,id:'branch-private-projection',all_state_public:false,
+    match_display:{
+      local_projection_feedback:{branches:[own,sibling,missing]},
+      turn_feedback:[{string_key:'learned',when:{kind:'projection'},parameters:['item']}],
+      feedback_strings:{en:{learned:'You learned {item}.'}},
+    },
+  };
+  const restore = mockedFetch(url => url.pathname.startsWith('/games/'+fixture.id) ? fixture : undefined);
+  const execute = testRuntime();
+  const calls: unknown[] = [];
+  const store = new PortalStore(async (...args) => {
+    const result = await execute(...args);
+    if (args[1] !== 'viewFor') return result;
+    const players = (args[3] as {players:{id:string}[]}).players;
+    const seat = players.findIndex(player => player.id === args[2][1]);
+    const first = seat === 0 && result.board[0] === 0 ? 'actor-one-only' : null;
+    const second = seat === 1 && result.board[1] === 1 ? 'actor-two-only' : null;
+    return {...result,rows:[[first,second],[]]};
+  }, undefined, undefined, async (_code,input) => {
+    calls.push(input);
+    return {kind:'projection',item:input.after.item};
+  });
+  try {
+    await store.bootstrap('https://local.test');
+    await store.actions.startPractice(fixture.id,{humans:2,computers:0});
+    await store.actions.revealLocal();
+    await store.actions.submitMove({cell:0});
+    assert.deepEqual(JSON.parse(JSON.stringify(calls)),[{actor:0,next:1,before:{item:null},after:{item:'actor-one-only'}}]);
+    assert.equal(store.actions.localTurnFeedback(),'You learned actor-one-only.');
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff,true);
+    assert.doesNotMatch(JSON.stringify(store.actions.presentationMessage()),/actor-one-only/);
+    store.actions.dismissLocalTurnFeedback();
+    await store.actions.revealLocal();
+    assert.equal(store.actions.localTurnFeedback(),null);
+    await store.actions.submitMove({cell:1});
+    assert.equal(store.getSnapshot().selectedMatch!.move_count,2);
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff,true);
+    assert.equal(calls.length,2);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls[1])),{actor:1,next:0,before:{item:null},after:{item:'actor-two-only'}});
+    assert.equal(store.actions.localTurnFeedback(),'You learned actor-two-only.');
+    assert.doesNotMatch(JSON.stringify(store.actions.presentationMessage()),/actor-two-only/);
+    store.actions.dismissLocalTurnFeedback();
+    await store.actions.revealLocal();
+    await store.actions.submitMove({cell:2});
+    assert.equal(store.getSnapshot().selectedMatch!.move_count,3);
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff,true);
+    assert.equal(store.actions.localTurnFeedback(),null);
+    assert.equal(calls.length,2);
+  } finally { restore(); }
 });
 
 test('projection feedback uses a bounded scalar result and never runs in ordinary presentation', () => {
