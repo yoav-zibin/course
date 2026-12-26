@@ -121,7 +121,7 @@ def test_free_rematch_starts_with_original_roster_and_pinned_game_version(
     assert rematch["game_id"] == game_id
     assert rematch["game_version"] == 1
     assert rematch["status"] == "ongoing"
-    assert [player["user_id"] for player in rematch["players"]] == [alice, bob, carol]
+    assert [player["user_id"] for player in rematch["players"]] == [bob, carol, alice]
     assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch_id
     assert api.ok("GET", f"/matches/{rematch_id}")["id"] == rematch_id
 
@@ -133,11 +133,16 @@ def test_free_rematch_starts_with_original_roster_and_pinned_game_version(
         api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)["id"]
         == rematch_id
     )
-    assert api.move(rematch_id, as_user=alice, next_turn=None).status_code == 201
+    assert api.move(rematch_id, as_user=bob, next_turn=None).status_code == 201
     reused = api.ok("POST", f"/matches/{match_id}/rematch", as_user=carol)
     assert (reused["id"], reused["status"]) == (rematch_id, "over")
     assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch_id
-    assert api.ok("POST", f"/matches/{rematch_id}/rematch", as_user=carol)["id"] != rematch_id
+    next_round = api.ok("POST", f"/matches/{rematch_id}/rematch", as_user=alice)
+    assert next_round["id"] != rematch_id
+    assert [player["user_id"] for player in next_round["players"]] == [carol, alice, bob]
+    assert api.move(next_round["id"], as_user=carol, next_turn=None).status_code == 201
+    final_round = api.ok("POST", f"/matches/{next_round['id']}/rematch", as_user=bob)
+    assert [player["user_id"] for player in final_round["players"]] == [alice, bob, carol]
 
 
 def test_rematch_requires_a_finished_match_and_an_original_player(api: Api) -> None:

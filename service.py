@@ -4380,9 +4380,14 @@ class GamePlatform:
                             if match.awaiting_rematch_confirmation else capacity)
             auto_start = len(match.seats) + 1 == target_count
             human_user_ids = match.human_user_ids
+            if auto_start and match.rematch_player_order:
+                human_user_ids = match.rematch_player_order
+            elif auto_start and not (added_by_owner or random_opponent):
+                human_user_ids = (caller_id, *human_user_ids)
+            else:
+                human_user_ids = (*human_user_ids, caller_id)
             seats = _waiting_seats(
-                human_user_ids=([caller_id, *human_user_ids] if auto_start and not (added_by_owner or random_opponent)
-                                else [*human_user_ids, caller_id]),
+                human_user_ids=human_user_ids,
                 num_computer_opponents=0,
             )
         if match.status == "ongoing":
@@ -4397,6 +4402,7 @@ class GamePlatform:
         joined_match = replace(
             match,
             seats=seats,
+            rematch_player_order=() if auto_start else match.rematch_player_order,
             invited_opponent_ids=match.invited_opponent_ids - self._opponent_invites_for(match, caller_id),
             turn_started_at=clock_restart or match.turn_started_at,
             # A join invalidates any pending leave preview.
@@ -4620,6 +4626,7 @@ class GamePlatform:
             players = [uid for uid in match.human_user_ids if self._store.get_user(uid) is not None]
             if len(players) not in game_version.rules.allowed_player_counts or len(players) < 2:
                 raise ConflictError("the original players are no longer available for a rematch")
+            players = players[1:] + players[:1]
             if stake:
                 self._check_can_stake(caller_id, stake)
             seats = _waiting_seats(
@@ -4650,6 +4657,7 @@ class GamePlatform:
                     bet_per_player=stake,
                     token_pot=stake,
                     reserved_for_user_ids=frozenset(players) if stake else frozenset(),
+                    rematch_player_order=tuple(players) if stake else (),
                     target_player_count=match.target_player_count,
                     matchmaking_elo_floor=match.matchmaking_elo_floor,
                 )

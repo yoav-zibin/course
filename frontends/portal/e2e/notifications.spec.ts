@@ -437,11 +437,12 @@ test('a free rematch starts with both players and the opponent can open it from 
   const rematchButton=requester.getByRole('dialog',{name:'Match details',exact:true}).getByRole('button',{name:'Play again',exact:true});
   await showFully(requester.getByTestId('match-details').getByRole('heading').first());
   await showFully(rematchButton);
-  await rematchButton.click().then(()=>expect(requester.getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled());
+  await rematchButton.click();
   const rematch=await created;expect(rematch.ok()).toBeTruthy();const next=await rematch.json();
   expect(next.status).toBe('ongoing');
-  expect(next.players.map((player:any)=>player.user_id)).toEqual([alice.id,bob.id]);
+  expect(next.players.map((player:any)=>player.user_id)).toEqual([bob.id,alice.id]);
   await expect(requester).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
+  await expect(requester.getByTestId('history-status')).toHaveText(`Waiting for ${bob.display_name}`);
   await requester.close();
   const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_started');expect(entry).toBeTruthy();
   await loginAs(page,bob);await openWithRecentGame(page);await selectDrawerItem(page,'notifications');
@@ -450,9 +451,9 @@ test('a free rematch starts with both players and the opponent can open it from 
   await expect(page.getByTestId('game-stage')).toBeVisible();
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
   expect((await inbox(request,bob)).items.some((item:any)=>item.id===entry.id)).toBe(false);
-  await expect(page.getByTestId('history-status')).toContainText(alice.display_name);
-  await move(request,alice,next.id,0,0);
-  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
+  await move(request,bob,next.id,0,0);
+  await expect(page.getByTestId('history-status')).toHaveText(`Waiting for ${alice.display_name}`);
 });
 
 test('opening a paid rematch request leaves the stake untouched until the opponent accepts',async({page,request},info)=>{

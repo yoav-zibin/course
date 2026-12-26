@@ -38,7 +38,7 @@ def test_free_rematch_completes_a_legacy_lobby_in_place(api: Api):
     assert started["id"] == lobby["id"]
     assert started["status"] == "ongoing"
     assert started["invite_code"] == lobby["invite_code"]
-    assert {p["user_id"] for p in started["players"]} == {alice, bob}
+    assert [p["user_id"] for p in started["players"]] == [alice, bob]
 
 
 def test_paid_rematch_preserves_stake_but_waits_for_original_players(api: Api, paid_match):
@@ -65,10 +65,30 @@ def test_paid_rematch_preserves_stake_but_waits_for_original_players(api: Api, p
     started = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
     assert started["id"] == rematch["id"]
     assert started["status"] == "ongoing"
-    assert {p["user_id"] for p in started["players"]} == {alice, bob}
+    assert [p["user_id"] for p in started["players"]] == [bob, alice]
     assert started["token_pot"] == 10
     assert balance(api, alice) == alice_before - 5
     assert balance(api, bob) == bob_before - 5
+
+
+def test_paid_rematch_rotates_independently_of_acceptance_order(api: Api):
+    alice, bob, carol = (api.new_user(name, tokens=20) for name in ("alice", "bob", "carol"))
+    game_id = api.new_game(owner=alice, allowed_player_counts=(3, 4))
+    original = api.ok("POST", "/matches", as_user=alice,
+                      json={"game_id": game_id, "bet_per_player": 5})
+    path = f"/matches/{original['id']}"
+    for user in (bob, carol):
+        api.ok("POST", f"{path}/join", as_user=user)
+    api.ok("POST", f"{path}/start", as_user=alice)
+    assert api.move(original["id"], as_user=alice, next_turn=None).status_code == 201
+
+    waiting = api.ok("POST", f"{path}/rematch", as_user=bob)
+    assert api.ok("POST", f"{path}/rematch", as_user=alice)["status"] == "waiting_for_players"
+    started = api.ok("POST", f"{path}/rematch", as_user=carol)
+    assert started["id"] == waiting["id"]
+    assert started["status"] == "ongoing"
+    assert [p["user_id"] for p in started["players"]] == [bob, carol, alice]
+    assert api.move(started["id"], as_user=bob, next_turn=None).status_code == 201
 
 
 def test_declining_refunds_the_requester_without_charging_the_opponent(api: Api, paid_match):

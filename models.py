@@ -780,6 +780,8 @@ class Match:
     # A rematch: the original match's players. While it waits, a seat is held for
     # each of them who hasn't joined yet, so a stranger can't take it.
     reserved_for_user_ids: frozenset[str] = frozenset()
+    # Seat order for a paid rematch once all original players have accepted.
+    rematch_player_order: tuple[str, ...] = ()
     # Direct invitations awaiting a player's acceptance.
     invited_opponent_ids: frozenset[str] = frozenset()
     # None is accepted only for pre-migration records. All newly written matches
