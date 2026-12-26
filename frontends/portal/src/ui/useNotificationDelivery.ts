@@ -118,12 +118,17 @@ export function useNotificationDelivery(p: Portal, onOpen: (url: string) => Prom
     const stillCurrent = () => current.current === manager && latest.current.account?.id === account.id && latest.current.baseUrl === base;
     setBusy(true);
     try {
-      if (fromReminder && permission.current?.permission === 'denied') {
-        await latest.current.actions.updateProfile({notifications_enabled:true});
-        if (!stillCurrent()) return;
-        if (Platform.OS === 'web') throw new Error(copyText('Notifications are blocked. Allow them in your browser or device settings.'));
-        await Linking.openSettings();
-        return;
+      const devicePermission = permission.current;
+      if (devicePermission?.permission === 'denied') {
+        if (fromReminder) {
+          await latest.current.actions.updateProfile({notifications_enabled:true});
+          if (!stillCurrent()) return;
+          if (Platform.OS === 'web') throw new Error(copyText('Notifications are blocked. Allow them in your browser or device settings.'));
+        }
+        if (Platform.OS !== 'web' && (fromReminder || devicePermission.canAskAgain === false)) {
+          await Linking.openSettings();
+          return;
+        }
       }
       const result = await manager.enable(); if (!stillCurrent()) return;
       setStatus(result);

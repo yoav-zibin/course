@@ -1,7 +1,12 @@
 import {notificationTarget} from '../core/notifications';
 
 export type NotificationPermissionState = 'granted' | 'denied' | 'undetermined' | 'unavailable';
-export interface NotificationStatus {permission: NotificationPermissionState; subscribed: boolean; reason?: string;}
+export interface NotificationStatus {
+  permission: NotificationPermissionState;
+  subscribed: boolean;
+  reason?: string;
+  canAskAgain?: boolean;
+}
 export interface NotificationData {
   title?: string; body?: string; url?: string; user_id?: string;
   match_id?: string; kind?: string; notification_id?: string;

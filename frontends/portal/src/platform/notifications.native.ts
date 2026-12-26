@@ -25,7 +25,10 @@ export function createNotifications(options: NotificationOptions) {
     if (!projectId || !extra?.nativePushConfigured?.[platform]) return {permission: 'unavailable', reason: 'Push notifications are not configured in this app build.'};
     const result = await Notifications.getPermissionsAsync();
     const allowed = result.granted || result.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
-    return {permission: allowed ? 'granted' : result.status === 'denied' ? 'denied' : 'undetermined'};
+    return {
+      permission: allowed ? 'granted' : result.status === 'denied' ? 'denied' : 'undetermined',
+      canAskAgain: result.canAskAgain,
+    };
   };
   const driver: NotificationDriver = {
     configKey: 'native_enabled', permission,
