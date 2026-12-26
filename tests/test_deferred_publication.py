@@ -105,7 +105,8 @@ def test_deferred_replay_retains_accepted_attempts_with_the_published_version(ap
     finished = [row for row in first_scenario if row["attempt"] == 1]
     assert [row["kind"] for row in finished] == ["start", "event", "move", "event", "move",
                                                  "event", "move", "completed"]
-    assert finished[0]["seed"] != initial[0]["seed"]
+    assert (initial[0]["seed"], finished[0]["seed"]) == (903, 1912)
+    assert "seed_ordinal" not in finished[0]
     assert finished[0]["players"][0]["id"] == "authoring-seat-0"
     assert [row["move"] for row in finished if row["kind"] == "move"] == [{"add": 1}] * 3
     assert finished[-1]["terminal"] is True and finished[-1]["outcome"] == report["completed"][0]["outcome"]
@@ -140,6 +141,117 @@ def test_replay_records_automatic_computer_moves_before_the_first_human_event():
     assert rows[2]["kind"] == "event" and rows[2]["seat"] == 1
     assert rows[3]["source"] == "ui" and rows[3]["ply"] == 1
     assert rows[4]["kind"] == "completed" and rows[4]["terminal"] is False
+
+
+def test_sole_action_restart_scout_needs_exact_failure_and_replays_native_events(api, monkeypatch):
+    from game_platform import ui_authoring as ui
+    from game_platform.agent_import import GameImport, GameSubmission, prepare, publish_new_game
+
+    platform = api.client.app.state.platform
+    store = platform._store
+    base = GameSubmission.model_validate(BODY)
+    game = publish_new_game(platform, base, package=prepare(base, changed_fields=set()))
+    target = [game.version, traces._iso(game.updated_at)]
+    package = deepcopy(BODY)
+    package["declarative_ui"]["ui_code"] = package["declarative_ui"]["ui_code"].replace("{add:1}", "{add:true}")
+    package["server_code"] = package["server_code"].replace("move.add!==1", "move.add!==true")
+    package["unit_tests"]["move_schema"]["properties"]["add"] = {"type": "boolean"}
+    body = GameImport.model_validate({**package, "game_id": game.id, "allowed_player_counts": [2]})
+    submission = {"id": "sole-action-fixture", "target_revision": target, "defer_publication": True,
+                  "inputs_hash": "fixture-input"}
+    traces.record_row(store, {"kind": "server_check", "submission_id": submission["id"], "passed": True})
+
+    def advance(**values):
+        return ui.play(store, submission, body, ui.PlayIn(submission_id=submission["id"], **values),
+                       target_revision=target)[1]
+
+    # Control the synthetic terminal outcome by authoring seed while using the
+    # real engine's move acceptance, renderer, event reducer and replay writes.
+    move_result = ui.Play.move_result
+    branch_on_second_ply = False
+
+    def fixture_result(runner, seat, move):
+        if branch_on_second_ply and runner.progress["ctx"]["move_count"] == 1:
+            move = {"add": True}
+        result = move_result(runner, seat, move)
+        if result["turn"] is None:
+            state = runner.progress
+            winner = 0 if state["seed"] >= ui.authoring_seed(0, 2) else 1
+            result["outcome"]["winner_ids"] = [state["ctx"]["players"][winner]["id"]]
+        return result
+
+    monkeypatch.setattr(ui.Play, "move_result", fixture_result)
+    scouts = []
+    concurrent = []
+    duplicate_restart = False
+
+    def scout(body, index, attempt, *, restart_seed=False):
+        assert restart_seed
+        scouts.append((index, attempt))
+        if duplicate_restart:
+            concurrent.append(advance(revision=1, restart=True))
+        return ui._sole_action_restart_offset(body, index, attempt)
+
+    monkeypatch.setattr(ui, "_policy_worker", scout)
+    tap = {"type": "tap", "id": "add"}
+    assert advance()["revision"] == 0
+    wrong = advance(revision=0, events=[tap] * 3)
+    assert wrong["status"] == "restart_required"
+    assert wrong["outcome"]["winner_ids"] == ["authoring-seat-1"]
+
+    assert advance(revision=0, restart=True)["stale_revision"]
+    assert scouts == []
+    branch_on_second_ply = True
+    assert ui._sole_action_restart_offset(body, 0, 1) is None
+    branch_on_second_ply = False
+    restarted = advance(revision=1, restart=True)
+    assert scouts == [(0, 1)]
+    assert restarted["move_count"] == 0 and restarted["completed"] == []
+    assert restarted["restart_seed_selection"] == {
+        "reason": "sole_legal_action_assigned_win", "offset": 1,
+        "failed_revision": 1, "scenario": 0, "failed_attempt": 0, "seed_ordinal": 2,
+    }
+    ref = ui.progress_ref(store, submission["id"])
+    replay_ref = ref.collection("replay")
+    start = json.loads(store.raw_get(replay_ref.document("00000002"))["text"])
+    assert len(start) == 1 and start[0]["kind"] == "start"
+    assert (start[0]["seed"], start[0]["seed_ordinal"], start[0]["attempt"]) == (ui.authoring_seed(0, 2), 2, 1)
+    assert start[0]["restart_seed_selection"] == restarted["restart_seed_selection"]
+    assert store.raw_get(ref.collection("restart_seed").document("1"))["status"] == "selected"
+
+    # A following ordinary native restart skips the seed already consumed.
+    unselected = advance(revision=2, restart=True)
+    assert "restart_seed_selection" not in unselected
+    subsequent = json.loads(store.raw_get(replay_ref.document("00000003"))["text"])
+    assert (subsequent[0]["seed"], subsequent[0]["seed_ordinal"], subsequent[0]["attempt"]) == (
+        ui.authoring_seed(0, 3), 3, 2,
+    )
+    completed = advance(revision=3, events=[tap] * 3)
+    assert completed["scenario"] == 1
+    assert completed["completed"][0]["outcome"]["winner_ids"] == ["authoring-seat-0"]
+    assert "restart_seed_selection" not in completed
+    replay = json.loads(store.raw_get(replay_ref.document("00000004"))["text"])
+    assert [row["kind"] for row in replay] == ["event", "move"] * 3 + ["completed", "start"]
+    assert replay[-2]["terminal"] is True
+    assert replay[-1]["seed"] == ui.authoring_seed(1, 0)
+    assert "seed_ordinal" not in replay[-1]
+
+    # Simulate a concurrent request while the sole claimed worker is outside
+    # the transaction. Its stock restart wins, so the worker result is stale.
+    submission["id"] = "concurrent-restart-fixture"
+    traces.record_row(store, {"kind": "server_check", "submission_id": submission["id"], "passed": True})
+    assert advance()["revision"] == 0
+    assert advance(revision=0, events=[tap] * 3)["status"] == "restart_required"
+    duplicate_restart = True
+    stale = advance(revision=1, restart=True)
+    assert scouts == [(0, 1), (0, 1)]
+    assert len(concurrent) == 1 and concurrent[0]["revision"] == 2 and stale["stale_revision"]
+    assert "restart_seed_selection" not in concurrent[0] and "restart_seed_selection" not in stale
+    ref = ui.progress_ref(store, submission["id"])
+    claim = store.raw_get(ref.collection("restart_seed").document("1"))
+    assert claim["status"] == "stock" and claim["seed_ordinal"] == 1
+    start = json.loads(store.raw_get(ref.collection("replay").document("00000002"))["text"])
+    assert len(start) == 1 and start[0]["seed"] == ui.authoring_seed(0, 1)
 
 
 def test_deferred_partial_edit_preserves_artifacts_and_rejects_a_stale_target(api):
