@@ -1617,6 +1617,23 @@ def test_structured_display_recovers_metadata_but_validates_host_options():
     options = {"controls_below_board": True}
     assert game_builder.authored_display(json.dumps({**metadata, **options})) == options
     assert game_builder.authored_display(json.dumps({"match_display": options})) == options
+    boundary = "🙂" * 80
+    oversized = boundary + "🙂"
+    safe = 2**53 - 1
+    for selector in ({"cell": 0}, [{"cell": 0}, {"cell": 2}],
+                     [{boundary: boundary}, {"kind": "second"}],
+                     [{"kind": "first", "exact": True, "limit": safe}, {"kind": "second"}]):
+        display = {"local_projection_feedback": {"when_move": selector, "after": {"cell": ["cell"]}}}
+        actual = game_builder.authored_display(json.dumps(display))
+        assert json.dumps(actual, sort_keys=True) == json.dumps(display, sort_keys=True)
+    invalid_values = ("", 1.5, safe + 1, oversized, "\ud800", None, {"kind": "second"})
+    invalid_selectors = [[], [{"kind": "first"}], [{"kind": "first"}] * 5, [{"kind": "first"}, {}]]
+    invalid_selectors += [[{"kind": "first"}, {"late": value}] for value in invalid_values]
+    invalid_selectors += [[{"kind": "first"}, {key: True}] for key in ("", oversized, "\ud800")]
+    for selector in invalid_selectors:
+        display = {"local_projection_feedback": {"when_move": selector, "after": {"cell": ["cell"]}}}
+        with pytest.raises(game_builder.BuildError, match="Invalid match_display_json"):
+            game_builder.authored_display(json.dumps(display))
     for raw in ('{"fixed_frame":"true"}', '{"unknown":1}', '[]', '{'):
         with pytest.raises(game_builder.BuildError, match="Invalid match_display_json"):
             game_builder.authored_display(raw)
