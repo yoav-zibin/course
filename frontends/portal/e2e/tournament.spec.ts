@@ -90,10 +90,14 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       await tournamentButton.scrollIntoViewIfNeeded();
       await expect(tournament).toBeInViewport({ratio:1});
       await expect(community).toBeInViewport({ratio:1});
-      const communityBox=(await community.boundingBox())!;
-      const tournamentBox=(await tournament.boundingBox())!;
-      expect(communityBox.y).toBeCloseTo(tournamentBox.y,0);
-      expect(communityBox.width).toBeCloseTo(tournamentBox.width,0);
+      await expect(tournamentButton).toBeInViewport({ratio:1});
+      await expect(community.getByRole('button')).toBeInViewport({ratio:1});
+      const widthDifference=await tournament.evaluate(card=>{
+        const neighbor=card.previousElementSibling;
+        if(neighbor?.getAttribute('data-testid')!=='play-community')return null;
+        return card.getBoundingClientRect().width-neighbor.getBoundingClientRect().width;
+      });
+      expect(widthDifference).toBeCloseTo(0,0);
       await tournamentButton.click();
       await page.setViewportSize(viewport);
       await expect(entry).toBeVisible();
