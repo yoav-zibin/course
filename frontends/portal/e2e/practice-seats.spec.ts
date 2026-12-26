@@ -702,6 +702,8 @@ for(const portable of [false,true])test(`Play again from a finished cloud comput
       });
       expect(await board.boundingBox()).toEqual(fitted);
       await localResult.evaluate((node,display)=>{node.style.display=display;},display);
+      await expect(localResult).toBeInViewport({ratio:1});
+      await page.screenshot({path:info.outputPath(`cloud-computer-finished-${size.width}x${size.height}.png`)});
     }
     await page.setViewportSize(viewport);
   }
@@ -717,6 +719,7 @@ for(const portable of [false,true])test(`Play again from a finished cloud comput
   await expect(page.getByText('Your seat 2',{exact:true})).toBeVisible();
   await expect(page.getByText('Waiting for players',{exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Share link',exact:true})).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('cloud-computer-rematch-opening.png')});
   const nextId=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
   const next=await savedMatch(page,nextId);
   expect(next).toMatchObject({match_kind:'computer',status:'ongoing',move_count:1,turn_of_player_indices:[1]});

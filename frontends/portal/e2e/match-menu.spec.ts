@@ -167,7 +167,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   }
 });
 
-test('a focused portrait match keeps opted-in zoom controls within reach',async({page,request})=>{
+test('a focused portrait match keeps opted-in zoom controls within reach',async({page,request},info)=>{
   const owner=await createUser(request,uniqueName('Zoom player'));
   const fixture=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../../games/declarative/tictactoe.json'),'utf8'));
   fixture.name=uniqueName('Zoom board');
@@ -176,7 +176,11 @@ test('a focused portrait match keeps opted-in zoom controls within reach',async(
   await page.setViewportSize({width:390,height:844});
   await loginAs(page,owner);
   const pass=await openPlayOption(page,id,'pass');
+  await showFully(page.getByTestId('game-leaderboard'));
+  await page.screenshot({path:info.outputPath('portrait-zoom-game-leaderboard.png')});
+  await showFully(pass);
   await pass.click();
+  await capturePassAndPlaySetup(page,info.outputPath('portrait-zoom-pass-setup.png'));
   await confirmPassAndPlay(page);
   const stage=page.getByTestId('game-stage');
   const cell=stage.getByRole('button',{name:'Cell 1',exact:true});
@@ -186,17 +190,21 @@ test('a focused portrait match keeps opted-in zoom controls within reach',async(
   const fitted=await canvas.getAttribute('viewBox');
   const zoom=stage.getByRole('button',{name:'Zoom in',exact:true});
   await expect(zoom).toBeInViewport({ratio:1});
+  await expect(cell).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('portrait-board-fitted.png')});
   await zoom.click();
   await expect(canvas).not.toHaveAttribute('viewBox',fitted!);
   const reset=stage.getByRole('button',{name:'Reset board view',exact:true});
   await expect(reset).toBeInViewport({ratio:1});
   await expect(stage.getByRole('button',{name:'Zoom out',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('portrait-board-zoomed.png')});
   await reset.click();
   await expect(canvas).toHaveAttribute('viewBox',fitted!);
   await expect(cell).toBeInViewport({ratio:1});
   await cell.click().then(()=>expectPaintedMarks(page,1));
   await expect(cell).toHaveCount(0);
   await expectTurnName(page,'Player 2');
+  await page.screenshot({path:info.outputPath('portrait-board-reset-first-move.png')});
 });
 
 test('a timed match shows its countdown in live play and explains when time expires',async({page,request})=>{

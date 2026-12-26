@@ -538,9 +538,12 @@ test('the first play-mode tap works while an uncached game is downloading',async
     await page.goto('/portal').then(()=>showFully(play));
     await play.click();
     const pass=page.getByRole('button',{name:'Pass and play',exact:true});
+    await showFully(page.getByTestId('game-leaderboard'));
+    await page.screenshot({path:info.outputPath('first-download-game-leaderboard.png')});
     // Keep the first tap in the same position regardless of browser auto-scroll.
     await showFully(pass);
     await pass.click();
+    await capturePassAndPlaySetup(page,info.outputPath('first-download-pass-setup.png'));
     const confirm=page.getByRole('dialog',{name:'Pass and play',exact:true}).getByRole('button',{name:'Start match',exact:true});
     await confirmPassAndPlay(page);
     await expect.poll(()=>downloads).toBe(1);
@@ -551,11 +554,12 @@ test('the first play-mode tap works while an uncached game is downloading',async
     await expect(page).toHaveURL(/\/match\/[a-z]+$/);
     await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
     await expect(page.getByTestId('game-stage')).toBeVisible();
+    await page.screenshot({path:info.outputPath('first-download-ready-board.png')});
     expect(downloads).toBe(1);
   } finally {release();}
 });
 
-test('How to play opens from a catalog summary while the game package is downloading',async({page,request})=>{
+test('How to play opens from a catalog summary while the game package is downloading',async({page,request},info)=>{
   await loginAs(page,await account(request,'Instructions viewer'));
   const created=await game(request,uniqueName('Downloading instructions'));
   const card={id:created.id,version:created.version,name:created.name,description:created.description,
@@ -579,10 +583,12 @@ test('How to play opens from a catalog summary while the game package is downloa
     await expect(detailRules).toHaveAttribute('aria-expanded','true');
     await expect(page.getByText('Loading…',{exact:true})).toBeVisible();
     await expect(page.getByText('Loading…',{exact:true})).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('how-to-play-downloading.png')});
     release();
     await expect(page.getByTestId('game-instructions')).toContainText(created.game_logic_rules);
     await expect(page.getByTestId('game-instructions')).toBeInViewport({ratio:1});
     await expect(detailRules).toHaveAttribute('aria-expanded','true');
+    await page.screenshot({path:info.outputPath('how-to-play-loaded.png')});
   } finally {release();}
 });
 
