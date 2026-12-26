@@ -2,12 +2,19 @@
 
 from contextlib import contextmanager
 import ctypes as c
+import json
 import re
 
 
 LIB = c.CDLL("libsystemd.so.0")
 PTR = c.c_void_p
 CHAR = c.c_char_p
+
+
+class BusError(c.Structure):
+    _fields_ = [("name", CHAR), ("message", CHAR), ("need_free", c.c_int)]
+
+
 CALLBACK = c.CFUNCTYPE(c.c_int, PTR, PTR, PTR)
 SYSTEM = ("org.freedesktop.systemd1", "/org/freedesktop/systemd1", "org.freedesktop.systemd1.Manager")
 BUS = ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus")
@@ -30,7 +37,8 @@ append_basic = bind("sd_bus_message_append_basic", c.c_int, PTR, c.c_char, PTR)
 read_basic = bind("sd_bus_message_read_basic", c.c_int, PTR, c.c_char, PTR)
 open_container = bind("sd_bus_message_open_container", c.c_int, PTR, c.c_char, CHAR)
 close_container = bind("sd_bus_message_close_container", c.c_int, PTR)
-call = bind("sd_bus_call", c.c_int, PTR, PTR, c.c_uint64, PTR, c.POINTER(PTR))
+call = bind("sd_bus_call", c.c_int, PTR, PTR, c.c_uint64, c.POINTER(BusError), c.POINTER(PTR))
+free_error = bind("sd_bus_error_free", None, c.POINTER(BusError))
 send = bind("sd_bus_send", c.c_int, PTR, PTR, c.POINTER(c.c_uint64))
 flush = bind("sd_bus_flush", c.c_int, PTR)
 process = bind("sd_bus_process", c.c_int, PTR, PTR)
@@ -114,21 +122,27 @@ class Manager:
         finally:
             message_unref(message)
 
-    def reply(self, request, read, *, owner=None):
+    def reply(self, request, read, operation, *, owner=None):
         response = PTR()
+        error = BusError()
         try:
-            checked(call(self.bus, request, 5_000_000, None, c.byref(response)), "D-Bus request")
+            result = call(self.bus, request, 5_000_000, c.byref(error), c.byref(response))
+            if result < 0:
+                name = (error.name or b"<unset>")[:160].decode("utf-8", "replace")
+                message = (error.message or b"<unset>")[:600].decode("utf-8", "replace")
+                raise RuntimeError(f"D-Bus {operation} returned {result}: {json.dumps(name)} {json.dumps(message)}")
             if owner is not None:
                 require(sender(response) == owner.encode(), "D-Bus manager sender changed")
             return read(response)
         finally:
+            free_error(c.byref(error))
             message_unref(response)
 
     def method(self, bus, member, arguments, read):
         with self.message(bus, member) as message:
             for hint, value in arguments:
                 basic(message, hint, value)
-            return self.reply(message, read)
+            return self.reply(message, read, member)
 
     def owner_name(self):
         owner = self.method(BUS, "GetNameOwner", (("s", SYSTEM[0]),), lambda reply: get(reply, "s"))
@@ -196,7 +210,7 @@ class Manager:
                 checked(send(self.bus, message, c.byref(cookie)), "Send intentionally untracked start")
                 checked(flush(self.bus), "Flush intentionally untracked start")
                 return None
-            path = self.reply(message, lambda reply: get(reply, "o"), owner=self.owner)
+            path = self.reply(message, lambda reply: get(reply, "o"), "StartTransientUnit", owner=self.owner)
             match = JOB.fullmatch(path)
             require(match is not None, "System manager did not return a job object")
             return {"number": int(match[1]), "path": path, "unit": unit, "manager": self.owner}
