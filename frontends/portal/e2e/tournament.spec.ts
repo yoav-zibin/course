@@ -127,9 +127,15 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     for(const [index,cell] of [1,4,2,5,3].entries()){
       const mover=names[index%2];
       const page=pageFor(mover);
-      const move=page.waitForResponse(response=>new URL(response.url()).pathname===matchPath+'/moves'&&response.ok());
-      await page.getByRole('button',{name:`Cell ${cell}`,exact:true}).click();
-      await move;
+      const square=page.getByRole('button',{name:`Cell ${cell}`,exact:true});
+      await expect(square).toBeEnabled({timeout:12000});
+      // Several signed-in clients share one Firestore emulator in CI.
+      const [move]=await Promise.all([
+        page.waitForResponse(response=>response.request().method()==='POST'&&
+          new URL(response.url()).pathname===matchPath+'/moves',{timeout:30000}),
+        square.click(),
+      ]);
+      expect(move.ok(),await move.text()).toBeTruthy();
     }
     const result=await read<Match>(request,matchPath);
     expect(result.status).toBe('over');
