@@ -102,12 +102,14 @@ async function connect(show){
     }
     if(ticket==='invite-keyboard-submit'&&last==='invite-keyboard-bank-edited'){
       last=ticket;
-      let failure='';
+      let failure='',keyboard;
       try{
         await waitForLayout(()=>globalThis.reviewNotice==='Not enough tokens to create a match.',
           'insufficient tokens notice after the native tap');
+        keyboard=Keyboard.metrics();
+        if(!keyboard?.height)throw Error('Software keyboard closed after Create invite');
       }catch(error){failure=String(error);}
-      output.write(JSON.stringify({ticket,failure,notice:globalThis.reviewNotice}));
+      output.write(JSON.stringify({ticket,failure,notice:globalThis.reviewNotice,keyboard}));
       continue;
     }
     const field=inviteKeyboardFields.get(ticket)?.label;

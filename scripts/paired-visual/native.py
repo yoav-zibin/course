@@ -9,7 +9,7 @@ from android_launcher import dismiss_launcher_error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from visual_policy import action_advisory
-from notice import daily_reward_visible, daily_standings_visible, has_contrast, ios_picker_ready, ios_rating_ready, ios_store_ready, ranked_result_visible, reactions_visible, reader_body_visible, toolbar_board_visible
+from notice import daily_reward_visible, daily_standings_visible, has_contrast, invite_error_visible, ios_picker_ready, ios_rating_ready, ios_store_ready, ranked_result_visible, reactions_visible, reader_body_visible, toolbar_board_visible
 
 device, folder = sys.argv[1:]
 android = device == 'android'
@@ -137,18 +137,34 @@ def capture_invite_keyboard():
                 if ticket == 'invite-keyboard-bank':
                     tap_invite_above_keyboard(diagnostics/(ticket+'-edited.png'), edited['keyboard']['screenY'],
                                               result['width'])
-                    request('invite-keyboard-submit')
-                    screenshot('diagnostics/invite-keyboard-submit', timeout=30)
+                    submitted = request('invite-keyboard-submit')
+                    capture_invite_submit(submitted['keyboard']['screenY'], result['width'])
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
-            receipts[ticket] = {**receipts.get(ticket,{}), 'failure':str(exc)}
-            print(f'::warning::{ticket}: {exc}', flush=True)
+            failed_ticket = 'invite-keyboard-submit' if 'invite-keyboard-submit' in receipts else ticket
+            receipts[failed_ticket] = {**receipts.get(failed_ticket,{}), 'failure':str(exc)}
+            print(f'::warning::{failed_ticket}: {exc}', flush=True)
             try:
-                screenshot(f'diagnostics/{ticket}-failure', timeout=15)
+                screenshot(f'diagnostics/{failed_ticket}-failure', timeout=15)
             except (OSError, subprocess.SubprocessError):
                 pass
     (diagnostics/'invite-keyboard.json').write_text(json.dumps(receipts))
     if any(result.get('failure') for result in receipts.values()):
         raise RuntimeError('Native invite keyboard diagnostic failed')
+
+
+def capture_invite_submit(keyboard_top, logical_width):
+    from PIL import Image
+    name = 'diagnostics/invite-keyboard-submit'
+    deadline = time.monotonic() + 6
+    # The tap has already happened. Wait for the same notice to paint in
+    # Android's framebuffer before saving proof, without touching the UI.
+    while time.monotonic() < deadline:
+        screenshot(name, timeout=6)
+        with Image.open(shots/(name+'.png')) as frame:
+            if invite_error_visible(frame, keyboard_top, logical_width):
+                return
+        time.sleep(.2)
+    raise RuntimeError('Insufficient tokens notice did not paint above the software keyboard')
 
 
 def tap_invite_above_keyboard(path, keyboard_top, logical_width):

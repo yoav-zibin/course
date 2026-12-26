@@ -56,6 +56,28 @@ def picker_error(image, split=True):
                for y,n in enumerate(rows))
 
 
+def invite_error_visible(image, keyboard_top, logical_width):
+    # Check the notice's border and lettering between the modal header and
+    # the keyboard. Layout has already confirmed the exact error message.
+    scale = image.width / logical_width
+    keyboard_y = min(image.height, round(keyboard_top * scale))
+    modal = image.crop((0, round(110 * scale), image.width, keyboard_y)).convert('RGB')
+    logical = modal.resize((logical_width, round(modal.height / scale)), Image.Resampling.BOX)
+
+    def error_color(pixel):
+        red, green, blue = pixel
+        return red > 145 and red - green > 40 and red - blue > 40
+
+    border_rows = []
+    text_rows = []
+    for y in range(logical.height):
+        row = logical.crop((0, y, logical.width, y + 1))
+        border_rows.append(sum(map(error_color, row.getdata())) > logical.width / 3)
+        text = row.crop((round(logical_width / 6), 0, round(logical_width * 5 / 6), 1))
+        text_rows.append(sum(map(error_color, text.getdata())) >= 8)
+    return any(border and sum(text_rows[y+8:y+42]) >= 3 for y, border in enumerate(border_rows))
+
+
 def ios_picker_ready(key, image):
     # React can report layout before UIKit paints the picker. Look for
     # lettering in each visible row of the fixture's button column.
