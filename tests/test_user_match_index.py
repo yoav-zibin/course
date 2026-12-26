@@ -1,11 +1,13 @@
 """Personal match pages use user-owned IDs and batch point reads."""
 
 from dataclasses import replace
+from typing import cast
 from unittest.mock import patch
 
 import pytest
 
 from game_platform import user_entity_index
+from game_platform.store import Store
 from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api
 
@@ -115,13 +117,14 @@ def test_match_rows_are_independent_scoped_and_compact(monkeypatch):
 
 def test_finished_match_totals_include_legacy_memberships_and_respect_visibility():
     store = query_store("finished_row_counts")
-    api = Api(store=store)
+    api = Api(store=cast(Store, store))
     try:
         owner, peer = api.new_user("Owner"), api.new_user("Peer")
         game = api.new_game(owner=owner, allowed_player_counts=(2,))
         finished = [api.new_match(owner=owner, game_id=game, joiners=[peer]) for _ in range(6)]
         for offset, match_id in enumerate(finished):
             match = store.get_match(match_id)
+            assert match is not None
             store.put_match(replace(match, status="over", turn_of_player_indices=None,
                                     tournament_id="fixture-tournament" if offset == 0 else None))
         user_ref = store.ref("users", peer)
@@ -136,7 +139,9 @@ def test_finished_match_totals_include_legacy_memberships_and_respect_visibility
         first = api.ok("GET", path, as_user=peer, params={"section": "finished", "limit": "3"})["finished"]
         assert len(first["items"]) == 3 and first["next_cursor"]
         assert (first["total"], first["non_tournament_total"]) == (6, 5)
-        store.put_match(replace(store.get_match(finished[-1]), hidden_for_user_ids=frozenset({peer})))
+        last_match = store.get_match(finished[-1])
+        assert last_match is not None
+        store.put_match(replace(last_match, hidden_for_user_ids=frozenset({peer})))
         second = api.ok("GET", path, as_user=peer, params={"section": "finished", "limit": "3",
                                                          "cursor": first["next_cursor"]})["finished"]
         assert (second["total"], second["non_tournament_total"]) == (5, 4)
