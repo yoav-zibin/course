@@ -915,7 +915,7 @@ test('full localized instructions remain available between public turns, at game
   await page.screenshot({path:info.outputPath('instructions-replay-result.png')});
 });
 
-test('a delayed browser Back response cannot replace newer Matches navigation',async({page,request,isMobile})=>{
+test('a delayed browser Back response cannot replace newer Matches navigation',async({page,request},info)=>{
   const created=await game(request,uniqueName('Delayed history game'));
   const pass=page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true});
   // The leaderboard loads separately and gives the desktop page room to scroll.
@@ -923,12 +923,15 @@ test('a delayed browser Back response cannot replace newer Matches navigation',a
   await page.goto(`/portal#game=${created.id}`)
     .then(()=>leaderboard.waitFor({state:'visible'}))
     .then(()=>expect(pass).toBeEnabled());
-  if(!isMobile){
-    await showFully(leaderboard);
-  }
+  await showFully(leaderboard);
+  await page.screenshot({path:info.outputPath('delayed-back-game-leaderboard.png')});
   await showFully(pass);
   await pass.click();
-  await confirmPassAndPlay(page).then(()=>expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled());
+  await confirmPassAndPlay(page);
+  const stage=page.getByTestId('game-stage');
+  await expect(stage.getByRole('button',{name:'Cell 1',exact:true})).toBeEnabled();
+  await expect(stage.getByRole('button',{name:'Cell 9',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('delayed-back-opening-board.png')});
   await expect(page).toHaveURL(/\/match\/[a-z]+$/);
   const savedId=await currentMatchId(page);
   let release!:()=>void,started!:()=>void;
@@ -949,6 +952,7 @@ test('a delayed browser Back response cannot replace newer Matches navigation',a
   await saved.scrollIntoViewIfNeeded();
   await expect(saved).toBeInViewport({ratio:1});
   await expect(saved.getByRole('button',{name:'Open match',exact:true})).toBeEnabled();
+  await page.screenshot({path:info.outputPath('delayed-back-stays-on-matches.png')});
 });
 
 test('campaign arrival persists before login and attributes the guest signup',async({page,request},info)=>{
@@ -964,7 +968,10 @@ test('campaign arrival persists before login and attributes the guest signup',as
     await expect.poll(()=>page.evaluate(()=>localStorage.getItem('game-platform.experiment-campaign.v1'))).toBe(key);
     // Drop the query before logging in: attribution must survive navigation.
     await page.goto('/portal');
-    await page.getByRole('button',{name:'Play as guest',exact:true}).click();
+    const playAsGuest=page.getByRole('button',{name:'Play as guest',exact:true});
+    await expect(playAsGuest).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('campaign-login-ready.png')});
+    await playAsGuest.click();
     const guestName='Campaign guest';
     const guest=page.getByRole('textbox',{name:/Your name|Display name/});
     await guest.fill(guestName);

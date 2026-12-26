@@ -222,7 +222,7 @@ test('retrying previous opponents keeps the button visible and prevents a second
   expect(attempts).toBe(2);
 });
 
-test('Google sign-in shows immediate feedback and ignores duplicate provider callbacks',async({page,request})=>{
+test('Google sign-in shows immediate feedback and ignores duplicate provider callbacks',async({page,request},info)=>{
   const account=await createUser(request,uniqueName('Slow Google sign-in'));
   await stubAccountCatalog(page.context());
   await verifiedSignInFixtures(page,[account]);
@@ -230,9 +230,16 @@ test('Google sign-in shows immediate feedback and ignores duplicate provider cal
   const posts=await holdRequest(page,request=>path(request)==='/auth/google');
   await page.evaluate(id=>{(window as any).__testGoogle.token=id;},account.id);
   try{
-    await page.getByRole('button',{name:'Test Google sign-in',exact:true}).click();
-    await expect(page.getByRole('progressbar',{name:'Loading…',exact:true})).toBeVisible({timeout:1000});
+    const signIn=page.getByRole('button',{name:'Test Google sign-in',exact:true});
+    await expect(signIn).toBeEnabled();
+    await expect(signIn).toBeInViewport({ratio:1});
+    await page.screenshot({path:info.outputPath('google-sign-in-ready.png')});
+    await signIn.click();
+    const busy=page.getByRole('progressbar',{name:'Loading…',exact:true});
+    await expect(busy).toBeVisible({timeout:1000});
+    await expect(busy).toBeInViewport({ratio:1});
     await expect.poll(posts.count).toBe(1);
+    await page.screenshot({path:info.outputPath('google-sign-in-pending.png')});
     await page.evaluate(id=>(window as any).__testGoogle.current({credential:id}),account.id);
   }finally{posts.release();}
   await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name));
