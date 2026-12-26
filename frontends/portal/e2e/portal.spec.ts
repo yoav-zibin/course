@@ -1177,7 +1177,8 @@ test('guest identity survives reload, shared navigation stays responsive, and bu
 
 test('bundled public-state game is playable offline without handoffs, persists, and replays',async({page,context},info)=>{
   await startBundledPassAndPlay(page);
-  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('bundled-offline-opening-board.png')});
   // Account preferences stay reachable through the match menu.
   await selectDrawerItem(page,'account');await expect(page.getByRole('button',{name:/Language:.*English/})).toBeVisible();await page.getByRole('button',{name:'Close dialog'}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   // Install/cache the universal shell before taking the device offline.
@@ -1197,7 +1198,15 @@ test('bundled public-state game is playable offline without handoffs, persists, 
       await expectPaintedMarks(page,index+2);
       const next=remaining[index+1];
       if(next)await expect(page.getByRole('button',{name:`Cell ${next}`,exact:true})).toBeEnabled();
-      else await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(3);
+      else {
+        await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(3);
+        const actions=page.getByTestId('finished-board-actions');
+        const winner=actions.getByTestId('finished-board-outcome');
+        await expect(winner).toContainText('Winner: Player 1');
+        await expect(winner).toBeInViewport({ratio:1});
+        await expect(actions.getByRole('button',{name:'Play again',exact:true})).toBeInViewport({ratio:1});
+        await expect(actions.getByRole('button',{name:'Share match',exact:true})).toBeInViewport({ratio:1});
+      }
     });
     await expect(target).toHaveCount(0);
     await page.screenshot({path:info.outputPath(`offline-move-${index+2}.png`)});
@@ -1210,11 +1219,13 @@ test('bundled public-state game is playable offline without handoffs, persists, 
   await ensureMatchDetailsClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click().then(()=>expectPaintedMarks(page,4));await expect(page.getByTestId('history-status')).toHaveText('Move 4 of 5');
   await page.getByRole('button',{name:'Play history',exact:true}).click().then(()=>expectPaintedMarks(page,5));await expect(page.getByTestId('history-status')).toHaveCount(0);await ensureMatchDetailsOpen(page);await expect(outcome).toHaveText('Player 1 won');await ensureMatchDetailsClosed(page);await expect(page.getByRole('button',{name:'Play history',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Go to end',exact:true})).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('bundled-offline-finished-replay.png')});
   await context.setOffline(false);
   const saved=page.getByTestId('pass-local-matches');
   await page.goto('/portal#local').then(()=>expect(saved.getByText('Saved in the cloud',{exact:true})).toBeVisible());
   await expect(saved.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await expect(saved.getByText('Saved in the cloud',{exact:true})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('bundled-offline-synced-match.png')});
 });
 
 test('a genuinely finished local draw stays translated offline in detail and match list',async({page,context},info)=>{
