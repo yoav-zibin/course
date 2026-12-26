@@ -2424,6 +2424,7 @@ def test_live_review_edition_is_link_only_and_scoped_to_the_selected_players(sto
     from fastapi import FastAPI
 
     from game_platform import tournament
+    from game_platform.models import LinkedAccount
 
     api = api_for(store)
     platform: ScalablePlatform = cast(FastAPI, api.client.app).state.platform
@@ -2456,6 +2457,22 @@ def test_live_review_edition_is_link_only_and_scoped_to_the_selected_players(sto
     personal = api.ok("GET", "/v2/users/me/tournaments", as_user=cohort[0])
     assert [item["id"] for item in personal["active"]] == [edition]
 
+    participant = platform.create_user(display_name="Participant", linked_accounts=(
+        LinkedAccount(kind="email", identifier="participant@example.test", linked_at=platform.now()),
+    ))
+    store.put_user(replace(participant, token_balance=1000))
+    api.passwords_by_user_id[participant.id] = participant.password
+    api.ok("POST", path + "/enter", as_user=participant.id, json=body)
+    original = api.ok("GET", path, params={"tier": "regular"}, as_user=participant.id)
+    adopt = tournament.OpenLiveReview(
+        edition=original["id"], players=[participant.id, *cohort[:3]], adopt_registration=True,
+    )
+    assert tournament.open_live_review(platform, game, code, adopt) == {"id": original["id"]}
+    current = api.ok("GET", path, params={"tier": "regular"}, as_user=participant.id)
+    assert current["entered"] and current["entrant_count"] == 1
+    assert current["withdrawal_entry_id"] == original["withdrawal_entry_id"]
+    assert store.get_user(participant.id).token_balance == 700
+
 
 def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatch):
     import datetime as dt
@@ -2464,6 +2481,7 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     from fastapi import FastAPI, HTTPException
 
     from game_platform import app_content, game_builder_responses, tournament
+    from game_platform.match_timing import MatchTiming
     from game_platform.models import LinkedAccount
 
     api = api_for(store)
@@ -2473,7 +2491,8 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     monkeypatch.setattr(platform, "_wake_after", lambda _: None)
     monkeypatch.setattr(platform, "_tournament_review_key", "test", raising=False)
     monkeypatch.setattr(game_builder_responses, "run_responses", lambda *a, **kw: '{"findings":[]}')
-    monkeypatch.setattr(app_content, "tournaments", app_content.TournamentSettings(entry_tokens=250))
+    monkeypatch.setattr(app_content, "tournaments",
+                        app_content.TournamentSettings(entry_tokens=250, timing=MatchTiming(ready_seconds=90)))
     monkeypatch.delenv("BUILDPLAY_TOURNAMENT_PRIZE_KEY", raising=False)
     guest = api.new_user("guest")
     game = platform.get_game(api.new_game(owner=guest, allowed_player_counts=(2,)))
@@ -2551,6 +2570,15 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     assert status(first)["status"] == "scheduled"
     assert dt.datetime.fromisoformat(current["start"]) == dt.datetime(2026, 12, 25, 17, 0, tzinfo=dt.UTC)
     assert current["winner_tokens"] == 1000 and current["runner_up_tokens"] == 100
+    for _ in range(3):
+        platform.run_due_jobs()
+    for user_id in entrants[:4]:
+        confirmations = [notice for notice in store.get_user(user_id).notifications
+                         if "has reached its minimum" in notice.body]
+        assert len(confirmations) == 1
+        assert "2026-12-25 12:00 EST" in confirmations[0].body
+        assert "within 90 sec" in confirmations[0].body
+        assert "lose your 250 entry tokens" in confirmations[0].body
     now = dt.datetime(2026, 12, 25, 16, 0, tzinfo=dt.UTC)
     platform.run_due_jobs()
     assert set(store.raw_get(ref)["noticed"]) == set(entrants[:4])
@@ -2564,21 +2592,19 @@ def test_regular_tournament_notice_late_entry_and_token_payout(store, monkeypatc
     current = api.ok("GET", path, params={"edition": edition})
     assert current["winner_tokens"] == 1250 and current["runner_up_tokens"] == 125
 
-    assert status(first)["withdrawal_entry_id"] == personal(first)[0]["withdrawal_entry_id"] == scheduled_leave["entry_id"]
+    assert status(first)["withdrawal_entry_id"] is personal(first)[0]["withdrawal_entry_id"] is None
     extra = entrants[4]
-    extra_leave = {"tournament_id": edition, "entry_id": status(extra)["withdrawal_entry_id"]}
-    assert extra_leave["entry_id"] == personal(extra)[0]["withdrawal_entry_id"]
+    assert status(extra)["withdrawal_entry_id"] is personal(extra)[0]["withdrawal_entry_id"] is None
+    assert any("within 90 sec" in notice.body for notice in last_entrant.notifications)
     start_job_before_leave = store.raw_get(start_job)
-    left = api.ok("POST", path + "/leave", as_user=extra, json=extra_leave)
-    assert not left["entered"] and left["status"] == "scheduled"
-    assert left["start"] == current["start"] and left["entrant_count"] == 4
+    assert api.request("POST", path + "/leave", as_user=extra,
+                       json=scheduled_leave).status_code == 409
+    assert status(extra)["entered"] and status(extra)["entrant_count"] == 5
     assert store.raw_get(start_job) == start_job_before_leave
-    assert store.get_user(extra).token_balance == 1000
-    assert personal(extra) == []
+    assert store.get_user(extra).token_balance == 750
     assert status(first)["withdrawal_entry_id"] is personal(first)[0]["withdrawal_entry_id"] is None
     assert api.request("POST", path + "/leave", as_user=first, json=scheduled_leave).status_code == 409
     assert store.get_user(first).token_balance == 750
-    api.ok("POST", path + "/enter", as_user=extra, json={**body, "tournament_id": edition})
 
     now = store.raw_get(ref)["start"]
     late = api.request("POST", path + "/enter", as_user=entrants[5], json=body)

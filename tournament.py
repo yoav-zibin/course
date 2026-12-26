@@ -50,6 +50,7 @@ class OpenTournament(BaseModel):
 class OpenLiveReview(BaseModel):
     edition: str = Field(pattern=r"^[a-f0-9]{32}$")
     players: list[str] = Field(min_length=4, max_length=10)
+    adopt_registration: bool = False
 
 
 class EntryRequest(BaseModel):
@@ -166,7 +167,7 @@ def new_edition(game, code, tier, settings, timing):
 
 
 def open_live_review(platform, game, code, body):
-    """Create a link-only edition on production tournament infrastructure."""
+    """Create a link-only edition or reserve an open registration for its cohort."""
     store = platform._store
     cohort = sorted(set(body.players))
     if len(cohort) not in (4, 10) or len(cohort) != len(body.players):
@@ -178,7 +179,15 @@ def open_live_review(platform, game, code, body):
         if prior is not None:
             if prior["code"] == code and prior.get("live_review_ids") == cohort:
                 return {"id": body.edition}
-            raise HTTPException(409, "That edition already exists")
+            current = store.raw_get(pointer_ref(store, code, "regular")) or {}
+            if (not body.adopt_registration or current.get("id") != body.edition
+                    or prior["code"] != code or prior.get("tier") != "regular" or prior["status"] != "registration"
+                    or prior.get("start") is not None or prior["rounds"]
+                    or "live_review_ids" in prior or len(prior["entrants"]) != 1
+                    or not entrant_ids(prior).issubset(cohort)):
+                raise HTTPException(409, "Only the current registration with one invited entrant can be reserved")
+        elif body.adopt_registration:
+            raise HTTPException(404, "The registration being reserved was not found")
         if not eligible(game):
             raise HTTPException(422, "Tournament games must support two human players")
         users = [store.get_user(uid) for uid in cohort]
@@ -190,7 +199,7 @@ def open_live_review(platform, game, code, body):
         settings = app_content.tournaments
         overrides = store.raw_get(pointer_ref(store, code, "gift_card")) or {}
         timing = MatchTiming.model_validate(overrides.get("timing", settings.timing))
-        row = new_edition(game, code, "regular", settings, timing)
+        row = prior if prior is not None else new_edition(game, code, "regular", settings, timing)
         row.update(id=body.edition, minimum=len(cohort), live_review_ids=cohort,
                    rules="Live quality review with designated Codex test players and invited participants.")
         store.raw_put(ref, row)
@@ -307,14 +316,16 @@ def registration(platform, code, caller, body, game=None):
         if row["status"] == "registration" and len(row["entrants"]) >= row.get("minimum", CAPACITY):
             if "tier" in row:
                 row.update(status="scheduled", start=first_start(now + NOTICE), noticed=[])
-                queue(platform, row["id"], row["start"] - NOTICE)
             else:
                 secrets.SystemRandom().shuffle(row["entrants"])
                 row.update(status="scheduled", start=first_start(now))
-                queue(platform, row["id"], row["start"])
-        elif row["status"] == "scheduled" and now >= row["start"] - NOTICE:
-            notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
-            row.setdefault("noticed", []).append(user.id)
+            row["confirmation_pending"] = [entry["id"] for entry in row["entrants"]]
+            queue(platform, row["id"], now)
+        elif row["status"] == "scheduled":
+            user = notify_confirmation(platform, row, user)
+            if now >= row["start"] - NOTICE:
+                notify_entrant(platform, row, user, "notify.tournament_reminder", "reminder")
+                row.setdefault("noticed", []).append(user.id)
         store.raw_put(store.ref("tournaments", row["id"]), row)
         if create:
             store.raw_put(pointer, {"id": row["id"]})
@@ -331,9 +342,6 @@ def withdrawal_entry_id(row, now, entries):
     if not entries or now is None:
         return None
     if row["status"] == "registration" and row.get("start") is None:
-        return entries[0].get("entry_id", row["id"])
-    if (row["status"] == "scheduled" and now < row["start"]
-            and len(row["entrants"]) - len(entries) >= row.get("minimum", CAPACITY)):
         return entries[0].get("entry_id", row["id"])
     return None
 
@@ -391,13 +399,30 @@ def notify_entrant(platform, row, user, key, tag, **params):
                               title=title, body=i18n.translate(key, locale, game=row["name"], **params),
                               url=url, created_at=platform.now())
     store = platform._store
-    store.put_user(replace(user, notifications=(notice, *user.notifications)[:100]))
+    user = replace(user, notifications=(notice, *user.notifications)[:100])
+    store.put_user(user)
     if user.notifications_enabled:
         messages = [PushMessage(subscription=item, title=notice.title, body=notice.body,
                                 url=url, tag=f"tournament-{row['id']}-{tag}", notification_id=notice.id)
                     for item in store.list_push_subscriptions(user_id=user.id)]
         if messages:
             store._local.uow["after"].append(lambda: platform._push_notifier.enqueue(messages))
+    return user
+
+
+def notify_confirmation(platform, row, user):
+    start = row["start"].astimezone(EST).strftime("%Y-%m-%d %H:%M EST")
+    seconds = row.get("timing", {}).get("ready_seconds", 0)
+    if not seconds:
+        return notify_entrant(platform, row, user, "notify.tournament_confirmed_immediate", "confirmed", start=start)
+    locale = i18n.normalize_locale(user.locale) or i18n.DEFAULT_LOCALE
+    minutes, remainder = divmod(seconds, 60)
+    grace = i18n.translate(
+        "notify.tournament_grace_seconds" if remainder else "notify.tournament_grace_minutes",
+        locale, count=seconds if remainder else minutes,
+    )
+    return notify_entrant(platform, row, user, "notify.tournament_confirmed", "confirmed",
+                          start=start, grace=grace, fee=row.get("entry_tokens", ENTRY))
 
 
 def queue(platform, tournament_id, due, *, review=False):
@@ -580,6 +605,16 @@ def advance(platform, tournament_id):
     if not row or row["status"] not in ("scheduled", "playing"):
         return
     now = platform.now()
+    if row["status"] == "scheduled" and (pending := row.get("confirmation_pending")):
+        if now < row["start"]:
+            for uid in pending[:12]:
+                user = platform._opponent_account(uid)
+                if user and user.deletion_requested_at is None:
+                    notify_confirmation(platform, row, user)
+        row["confirmation_pending"] = pending[12:] if now < row["start"] else []
+        store.raw_put(ref, row)
+        queue(platform, row["id"], now)
+        return
     if row["status"] == "scheduled" and "tier" in row and now < row["start"]:
         round_reminders(platform, row, ref, row, [entry["id"] for entry in row["entrants"]], now, first=True)
         return

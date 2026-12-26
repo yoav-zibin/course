@@ -213,15 +213,15 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await advance('2026-12-15T15:45:00Z');
     await enter(eli);
     expect((await bracket()).entrant_count).toBe(5);
-    await expect(leaveMatches).toBeVisible();
+    await expect(leaveMatches).toHaveCount(0);
     await showBracket(ava);
-    await expect(leaveDetails).toBeVisible();
-    await leaveDetails.click();
-    await expect(pageFor(ava).getByText('Start scheduled · 4 entered',{exact:true})).toBeVisible();
+    await expect(leaveDetails).toHaveCount(0);
     expect((await bracket()).start).toBe(scheduled.start);
-    expect(await balance(ava)).toBe(initialBalance);
-    await enter(ava);
+    expect(await balance(ava)).toBe(initialBalance-300);
     expect((await bracket()).entrant_count).toBe(5);
+    const confirmations=(await read<Push[]>(request,'/__tournament/push')).filter(push=>push.tag.endsWith('-confirmed'));
+    expect(confirmations.map(push=>push.recipient).sort()).toEqual(accounts.map(account=>account.id).sort());
+    expect(confirmations.every(push=>push.body.includes('2026-12-15 12:00 EST')&&push.body.includes('within 5 min'))).toBe(true);
 
     await atEleven(15,[ava,ben,cam,dee,eli],'-reminder',/tournament starts within an hour/i);
     await pageFor(ava).goto('/portal');

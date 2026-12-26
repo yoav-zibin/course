@@ -346,7 +346,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
     <Card style={{gap:8}}>
       <Title small>{copyText('Rules')}</Title>
       <Copy>{copyText('Sign in with a linked account to enter. Once the minimum is reached, the tournament is scheduled for the next noon EST at least one hour away. Entries stay open until then, while places remain.')}</Copy>
-      <Copy>{copyText('You can leave for a refund before a start time is set. Once scheduled, you can still leave before the start if enough players remain to meet the minimum.')}</Copy>
+      <Copy>{copyText('You can withdraw for a refund until the tournament reaches its minimum. Once it is scheduled, your entry is locked.')}</Copy>
       <Copy>{copyText('One knockout round per day at noon EST (17:00 UTC). The number of rounds depends on the final field. Some players may advance with a first-round bye.')}</Copy>
       {timing?.ready_seconds? <Copy>{copyText('Check in within {v0}. The match starts when both players are ready.',{v0:duration(timing.ready_seconds)})}</Copy>:null}
       {turnSeconds!==null&&<Copy>{copyText('{v0} per turn',{v0:duration(turnSeconds)})}</Copy>}
