@@ -17,7 +17,7 @@ const apple = Platform.OS === 'ios';
 const native = requireOptionalNativeModule<NativeGameServices>('PortalGameServices');
 const playGames = (Constants.expoConfig?.extra?.playGames ?? undefined) as
   {leaderboardId: string; badgeIds: Record<string, string>} | undefined;
-const leaderboardId = apple ? 'buildplay.all-time-wins' : playGames?.leaderboardId;
+const leaderboardId = apple ? 'buildplay.all_time_wins' : playGames?.leaderboardId;
 const storageKey = 'buildplay.game-services.v1';
 let submitted: string | undefined;
 let pending: Promise<void> | undefined;
@@ -63,7 +63,7 @@ export const gameServices: GameServices | undefined = native?.isConfigured() && 
       if (!record.badges) throw new Error('BuildPlay badge progress is unavailable.');
       const progress: Record<string, number> = {};
       for (const badge of record.badges) {
-        const id = apple ? 'buildplay.badge.' + badge.id : playGames?.badgeIds[badge.id];
+        const id = apple ? 'buildplay.badge.' + badge.id.replace(/-/g, '_') : playGames?.badgeIds[badge.id];
         if (!id || (!badge.done && badge.progress <= 0)) continue;
         // Play Games uses absolute steps for incremental badges and unlock for one-step badges.
         if (!apple && badge.target === 1 && !badge.done) continue;
