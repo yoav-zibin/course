@@ -333,7 +333,7 @@ test('the catalog warms one continuation and fetches deeper pages when browsing'
   expect(lowerRows.filter(row=>row==='miscellaneous')).toHaveLength(1);
 });
 
-test('narrow catalog requests its two visible covers before offscreen covers',async({page,request})=>{
+test('narrow catalog prioritizes visible covers, limits prefetch and retries a rate-limited cover',async({page,request})=>{
   await page.setViewportSize({width:390,height:1440});
   const user=await createUser(request,uniqueName('Cover reader'));
   await loginAs(page,user);
@@ -343,12 +343,16 @@ test('narrow catalog requests its two visible covers before offscreen covers',as
     await page.route(url=>url.pathname===path,route=>route.fulfill({json:cards}));
   }
   const started:number[]=[];
+  const rateLimitedIndex=5;
   let release!:()=>void;
   const gate=new Promise<void>(resolve=>{release=resolve;});
   await page.route('**/cover-priority/*.svg',async route=>{
     const index=Number(new URL(route.request().url()).pathname.split('/').pop()!.split('.')[0]);
     started.push(index);
     if(index<2) await gate;
+    if(index===rateLimitedIndex&&started.filter(value=>value===index).length===1) {
+      return route.fulfill({status:429,headers:{'Retry-After':'1','X-BuildPlay-Busy':'1'}});
+    }
     await route.fulfill({contentType:'image/svg+xml',body:coverArt});
   });
   try {
@@ -357,8 +361,7 @@ test('narrow catalog requests its two visible covers before offscreen covers',as
     await expect(page.getByTestId('recentGames')).toBeVisible();
     expect(started).toHaveLength(2);
   } finally { release(); }
-  await expect.poll(()=>started.length).toBe(cards.length);
-  expect(new Set(started).size).toBe(cards.length);
+  await expect.poll(()=>[...started].sort()).toEqual([0,1,2]);
   await expectDecodedCover(page,'recentGames',cards[0].name);
   await expectDecodedCover(page,'recentGames',cards[1].name);
   // Keep the priority measurement above at the original scroll position.
@@ -368,6 +371,11 @@ test('narrow catalog requests its two visible covers before offscreen covers',as
     await showFully(row.getByRole('link',{name:'Play '+card.name,exact:true}));
     await expect(row.getByRole('img',{name:card.name,exact:true})).toBeInViewport({ratio:1});
   }
+  const card=cards[rateLimitedIndex];
+  const row=page.getByTestId('recentGames');
+  await showFully(row.getByRole('link',{name:'Play '+card.name,exact:true}));
+  await expectDecodedCover(page,'recentGames',card.name);
+  expect(started.filter(index=>index===rateLimitedIndex)).toHaveLength(2);
 });
 
 test('Favorites covers render while startup reads recover from a transport failure',async({page,request})=>{

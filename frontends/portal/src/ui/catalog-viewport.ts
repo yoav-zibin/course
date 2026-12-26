@@ -20,8 +20,9 @@ export class CatalogViewport {
     this.update(this.top, height);
   }
 
-  intersectsCover(y: number, screenHeight: number) {
-    return y + 132 > this.top && y < this.top + (this.height || screenHeight);
+  intersectsCover(y: number, screenHeight: number, prefetch = false) {
+    const margin = prefetch ? CAROUSEL_LOOKAHEAD : 0;
+    return y + 132 > this.top - margin && y < this.top + (this.height || screenHeight) + margin;
   }
 
   includes(y: number, height: number) {

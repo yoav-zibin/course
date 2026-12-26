@@ -24,8 +24,10 @@ export class CatalogCovers extends CoverQueue {
       const options: RequestInit & {priority?: 'high' | 'low'} = {signal};
       if (Platform.OS === 'web') options.priority = visible ? 'high' : 'low';
       const response = await fetch(uri,options);
-      // The queue gives visible covers a bounded retry budget.
-      if (response.status === 504 && !signal.aborted) {
+      // BuildPlay's admission limit asks for a one-second pause. The queue's
+      // backoff already waits longer and retries only when the cover is visible.
+      const rateLimited = response.status === 429 && response.headers.get('X-BuildPlay-Busy') === '1';
+      if ((response.status === 504 || rateLimited) && !signal.aborted) {
         recordDiagnosticLog('warn','game_cover_load_failed',diagnosticPath(uri));
         return 'retry';
       }

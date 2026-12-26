@@ -119,10 +119,15 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
         })}];
     }
     const left = horizontalOffset.current;
+    // On the web, warm the next card in either direction and nearby rows.
+    // Deep offscreen covers can wait for a scroll instead of competing with startup.
+    const coverStep = GAME_CARD_WIDTH + GAME_CARD_GAP;
+    const nearViewport = viewport.intersectsCover(top + 56, screen.height, true);
     const tasks = uris.flatMap<CoverTask>((uri,index) => {
-      const x = index * (GAME_CARD_WIDTH + GAME_CARD_GAP);
+      const x = index * coverStep;
       const inView = visible && x < left + width && x + GAME_CARD_WIDTH > left;
-      return uri ? [{key:uri, visible:inView,
+      const nearby = nearViewport && x < left + width + coverStep && x + GAME_CARD_WIDTH > left - coverStep;
+      return uri && (Platform.OS !== 'web' || nearby) ? [{key:uri, visible:inView,
         visibleRetryDelays:CATALOG_COVER_RETRY_DELAYS,
         load:(signal:AbortSignal) => covers.load(uri,signal,inView)}] : [];
     });
