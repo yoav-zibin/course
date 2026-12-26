@@ -180,7 +180,6 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
       </View>}
     </Row>
     {revealed && games.length ? <FlatList ref={list} testID={kind} horizontal keyboardShouldPersistTaps="handled"
-      initialNumToRender={Platform.OS==='web'?Math.ceil(screen.width/cardStep)+1:undefined}
       scrollEventThrottle={32} onScroll={event=>{
         horizontalOffset.current=Math.abs(event.nativeEvent.contentOffset.x);
         if(Platform.OS==='web')setScrollOffset(horizontalOffset.current);
