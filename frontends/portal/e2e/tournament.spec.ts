@@ -262,10 +262,14 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
       await expect(card.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
     }
     await spectator.clock.setFixedTime(new Date(now));
+    const history=spectator.getByTestId('tournament-history');
+    const firstHistory=spectator.waitForResponse(response=>new URL(response.url()).pathname===`/tournaments/${code}/history`);
     await spectator.goto(`/tournament/${code}?${query()}`);
+    expect((await firstHistory).ok()).toBe(true);
     const tree=spectator.getByTestId('tournament-tree');
     const openingPair=tree.getByTestId('tournament-round-1').getByText(playIn[0].players.join(' vs. '),{exact:true});
     await expect(openingPair).toBeVisible();
+    await expect(history).toHaveCount(0);
     await expect(tree.getByTestId('tournament-round-2').getByText(/Winner of pairing 4/)).toBeVisible();
     await expect(tree.getByTestId('tournament-round-3').getByText('Final',{exact:true})).toBeVisible();
     await expect(tree.getByRole('button',{name:'I’m ready',exact:true})).toHaveCount(0);
@@ -322,14 +326,17 @@ test('five entrants play a three-day Tic-tac-toe tournament and receive prizes',
     await expect(pageFor(winner).getByTestId('tournament-reminder')).toHaveCount(0);
     await spectator.goto(`/tournament/${code}?tier=regular`);
     await expect(spectator.getByText(/Registration open/)).toBeVisible();
-    const history=spectator.getByTestId('tournament-history');
     await history.getByRole('button',{name:'Show previous tournaments',exact:true}).click();
+    const current=history.getByRole('button',{name:'Current tournament',exact:true});
+    await expect(current).toHaveCount(0);
     await expect(history.getByText(`Winner: ${winner}`,{exact:true})).toBeVisible();
     await expect(history.getByText('Tuesday',{exact:true})).toBeVisible();
     const viewBracket=history.getByRole('button',{name:'View bracket',exact:true});
     await capture(spectator,'history',viewBracket);
     await viewBracket.click();
     await expect(spectator).toHaveURL(new RegExp(`[?&]edition=${edition}(?:&|$)`));
+    await expect(current).toBeVisible();
+    await expect(history.getByRole('button',{name:'Show previous tournaments',exact:true})).toHaveCount(0);
     const archivedFinal=tree.getByTestId('tournament-round-3');
     await expect(archivedFinal.getByText(final[0].players.join(' vs. '),{exact:true})).toBeVisible();
     const watchFinal=archivedFinal.getByRole('button',{name:'Watch match',exact:true});

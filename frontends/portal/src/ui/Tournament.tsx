@@ -67,43 +67,78 @@ function duration(seconds:number) {
     : copyText('{v0} sec',{v0:seconds});
 }
 
-function TournamentHistory({code,tier,edition}:{code:string;tier:TournamentTier;edition?:string}) {
+async function readHistoryPage(request:ReturnType<typeof useApp>['p']['actions']['request'],
+  code:string,tier:TournamentTier,viewedId?:string,currentId?:string,cursor?:string|null):Promise<HistoryPage> {
+  const query=new URLSearchParams({tier});
+  while(true){
+    if(cursor)query.set('cursor',cursor);
+    const page:HistoryPage=await request('GET',`/tournaments/${code}/history?${query}`,undefined,'inline');
+    const items=page.items.filter(item=>item.id!==viewedId&&item.id!==currentId);
+    // A page can contain only other tiers or the bracket already on screen.
+    if(items.length||!page.next_cursor)return {...page,items};
+    cursor=page.next_cursor;
+  }
+}
+
+function TournamentHistory({code,tier,edition,viewedId}:{
+  code:string;tier:TournamentTier;edition?:string;viewedId?:string;
+}) {
   const {p,openTournament}=useApp();
+  const request=p.actions.request;
+  const canNavigate=Boolean(openTournament);
+  const [current,setCurrent]=useState<Tournament>();
   const [history,setHistory]=useState<HistoryPage|null>(null);
+  const [expanded,setExpanded]=useState(false);
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState(false);
+  useEffect(()=>{
+    if(!canNavigate||!p.network)return;
+    let active=true;
+    const read=async()=>{
+      const latest:Tournament|undefined=edition?
+        await request('GET',tournamentEndpoint(code,undefined,tier),undefined,'inline'):undefined;
+      if(!active)return;
+      setCurrent(latest);
+      const page=await readHistoryPage(request,code,tier,viewedId,latest?.id);
+      if(active)setHistory(page);
+    };
+    void read().catch(()=>{});
+    return ()=>{active=false;};
+  },[code,tier,edition,viewedId,request,canNavigate,p.network]);
   const load=async()=>{
+    if(loading||!history?.next_cursor)return;
     setLoading(true);
     setError(false);
     try{
-      const query=new URLSearchParams({tier});
-      if(history?.next_cursor)query.set('cursor',history.next_cursor);
-      const page:HistoryPage=await p.actions.request('GET',`/tournaments/${code}/history?${query}`,undefined,'inline');
-      setHistory({items:[...(history?.items??[]),...page.items],next_cursor:page.next_cursor});
+      const page=await readHistoryPage(request,code,tier,viewedId,current?.id,history.next_cursor);
+      setHistory({items:[...history.items,...page.items],next_cursor:page.next_cursor});
     }catch{setError(true);}
     finally{setLoading(false);}
   };
-  if(!openTournament)return null;
+  const showCurrent=Boolean(edition&&current&&current.status!=='closed'&&current.id!==viewedId);
+  const hasPrevious=Boolean(history?.items.length);
+  if(!openTournament||(!showCurrent&&!hasPrevious))return null;
   const open=(id?:string)=>openTournament(code,tier,id);
   return <Card testID="tournament-history" style={{gap:10}}>
     <Row>
-      <Title small>{copyText('Previous tournaments')}</Title>
-      {edition&&<Button compact secondary onPress={()=>open()}>{copyText('Current tournament')}</Button>}
+      {hasPrevious&&<Title small>{copyText('Previous tournaments')}</Title>}
+      {showCurrent&&<Button compact secondary onPress={()=>open()}>{copyText('Current tournament')}</Button>}
     </Row>
-    {history?.items.map(item=><Row key={item.id} style={{justifyContent:'space-between'}}>
+    {hasPrevious&&!expanded&&<Row><Button compact secondary onPress={()=>setExpanded(true)}>
+      {copyText('Show previous tournaments')}
+    </Button></Row>}
+    {expanded&&history?.items.map(item=><Row key={item.id} style={{justifyContent:'space-between'}}>
       <View style={{flex:1}}>
         <Copy>{formatActivityTimestamp(item.start,p.locale)}</Copy>
         {item.champion&&<Copy muted small>{copyText('Winner: {v0}',{v0:item.champion})}</Copy>}
         {item.status==='cancelled'&&<Copy muted small>{copyText('Tournament cancelled')}</Copy>}
       </View>
-      {item.id===edition?<Copy muted small>{copyText('Viewing this bracket')}</Copy>:
-        <Button compact secondary onPress={()=>open(item.id)}>{copyText('View bracket')}</Button>}
+      <Button compact secondary onPress={()=>open(item.id)}>{copyText('View bracket')}</Button>
     </Row>)}
-    {history&&!history.items.length&&!history.next_cursor&&<Copy muted>{copyText('No previous tournaments yet.')}</Copy>}
     {error&&<Notice error>{copyText('Could not load previous tournaments.')}</Notice>}
-    {(!history||history.next_cursor)&&<Row>
+    {expanded&&history?.next_cursor&&<Row>
       <Button compact secondary disabled={loading||!p.network} onPress={()=>void load()}>
-        {loading?copyText('Loading…'):error?copyText('Try again'):history?copyText('Show older tournaments'):copyText('Show previous tournaments')}
+        {loading?copyText('Loading…'):error?copyText('Try again'):copyText('Show older tournaments')}
       </Button>
     </Row>}
   </Card>;
@@ -377,6 +412,7 @@ export function TournamentPage({target,watch,onChange}:{target:TournamentLink;wa
         :copyText('After an integrity review, BuildPlay sends the prize to the winner in a private chat. Suspicious results may delay delivery.')}</Copy>
       {row?.rules&&<Copy>{row.rules}</Copy>}
     </Card>
-    <TournamentHistory key={`${target.id}:${tier}`} code={target.id} tier={tier} edition={target.edition}/>
+    {row&&<TournamentHistory key={`${tier}:${row.id??''}`} code={target.id} tier={tier}
+      edition={target.edition} viewedId={row.id}/>}
   </View>;
 }
