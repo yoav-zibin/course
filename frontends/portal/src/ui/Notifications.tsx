@@ -3,7 +3,7 @@ import {pageLabels} from './pageLabels';
 import {visibleErrorMessage} from '../core/account-scope';
 import {chatReceipt} from '../core/notifications';
 import {PresenceDot} from './Presence';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Platform, Pressable, Switch, View} from 'react-native';
 import {copyText,getDirection,playerText} from '../platform/i18n';
 import type {InAppNotification} from '../core/types';
@@ -40,14 +40,39 @@ export function NotificationPreferences() {
 
 export function NotificationInbox({visible, onClose, onDismiss, onOpen}: {visible:boolean; onClose:()=>void; onDismiss:()=>void; onOpen:(notification:InAppNotification)=>Promise<void>}) {
   const {p,run} = useApp();
-  return <Dialog visible={visible} title={pageLabels.notifications()} onClose={onClose} onDismiss={onDismiss}>
-    <Copy small muted>{copyText('Your messages, calls, match updates and feedback replies appear here.')}</Copy>
-    {p.notifications.length > 0 && <Button secondary disabled={!p.network}
-      onPress={() => run(p.actions.clearNotifications)}>{copyText('Clear all')}</Button>}
-    {!p.notifications.length && <Empty>{copyText('No notifications yet.')}</Empty>}
-    <Progressive items={p.notifications} size={8} render={item => <NotificationItem key={item.id} item={item} onOpen={onOpen}/>}/>
-    {visible && p.notificationCursor && <PageBoundary key={p.notificationCursor} load={()=>run(()=>p.actions.refreshNotifications(true))}><Button secondary onPress={() => run(() => p.actions.refreshNotifications(true))}>{copyText('Load more notifications')}</Button></PageBoundary>}
-  </Dialog>;
+  const [clearThrough,setClearThrough]=useState<string|null>(null);
+  const [clearError,setClearError]=useState('');
+  const {pending:clearing,perform}=usePendingAction();
+  const closeConfirmation=()=>{setClearThrough(null);setClearError('');};
+  useEffect(closeConfirmation,[visible,p.account?.id,p.baseUrl]);
+  const newest=p.notifications[0];
+  const clearLabel=copyText('Clear all notifications');
+  return <>
+    <Dialog visible={visible} title={pageLabels.notifications()} onClose={onClose} onDismiss={onDismiss}>
+      <Copy small muted>{copyText('Your messages, calls, match updates and feedback replies appear here.')}</Copy>
+      {newest && <Button secondary disabled={!p.network||clearing}
+        onPress={()=>setClearThrough(newest.id)}>{clearLabel}</Button>}
+      {!newest && <Empty>{copyText('No notifications yet.')}</Empty>}
+      <Progressive items={p.notifications} size={8} render={item => <NotificationItem key={item.id} item={item} onOpen={onOpen}/>}/>
+      {visible && p.notificationCursor && <PageBoundary key={p.notificationCursor} load={()=>run(()=>p.actions.refreshNotifications(true))}><Button secondary onPress={() => run(() => p.actions.refreshNotifications(true))}>{copyText('Load more notifications')}</Button></PageBoundary>}
+    </Dialog>
+    {visible && clearThrough && <Dialog visible title={clearLabel} onClose={clearing?undefined:closeConfirmation}>
+      <Copy>{copyText('This removes entries from your notification inbox. You can still open your conversations and matches.')}</Copy>
+      {clearError&&<Notice error>{clearError}</Notice>}
+      <Row>
+        <Button secondary disabled={clearing} onPress={closeConfirmation}>{copyText('Cancel')}</Button>
+        <Button danger busy={clearing} disabled={!p.network} onPress={()=>perform(async()=>{
+          setClearError('');
+          try {
+            await p.actions.clearNotifications(clearThrough);
+            closeConfirmation();
+          } catch (error) {
+            setClearError(visibleErrorMessage(error)??'');
+          }
+        })}>{clearLabel}</Button>
+      </Row>
+    </Dialog>}
+  </>;
 }
 
 export function NotificationItem({item,onOpen}: {item:InAppNotification;onOpen:(notification:InAppNotification)=>Promise<void>}) {

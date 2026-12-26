@@ -1213,11 +1213,9 @@ export class PortalStore {
     })().finally(() => {if (this.notificationPromise === pending) this.notificationPromise = null;});
     this.notificationPromise = pending; return pending;
   }
-  async clearNotifications() {
-    const newest = this.state.notifications[0];
-    if (!newest) return;
+  async clearNotifications(throughId: string) {
     const guard = this.capture();
-    const dismissed: string[] = await this.request('POST', `/users/me/notifications/${encodeURIComponent(newest.id)}/clear`);
+    const dismissed: string[] = await this.request('POST', `/users/me/notifications/${encodeURIComponent(throughId)}/clear`);
     guard();
     for (const id of dismissed) this.dismissedNotificationIds.add(id);
     const notifications = this.state.notifications.filter(item => !this.dismissedNotificationIds.has(item.id));
@@ -2938,7 +2936,7 @@ export class PortalStore {
     deviceStorageBytes: () => this.repository.deviceStorageBytes(),
     clearDownloads: () => this.clearDownloads(),
     flushDeviceTurns: () => this.flushDeviceTurns(),
-    clearNotifications: () => this.clearNotifications(),
+    clearNotifications: (throughId: string) => this.clearNotifications(throughId),
     dismissNotification: (id: string) => this.readNotification(id, true),
     refreshAttentionCounts: () => this.refreshAttentionCounts(),
     refreshNotifications: (more = false) => this.refreshNotifications(more),
