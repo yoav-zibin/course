@@ -122,8 +122,8 @@ def main():
     root = Path("/run") / ("sudo-drain-ci-" + secrets.token_hex(8))
     root.mkdir(mode=0o755)
     root.chmod(0o755)
-    lease_dir = root / (root.name + "-lease")
-    lease_dir.mkdir()
+    lease_dir = Path("/run") / ("pair-lease-fixture-" + secrets.token_hex(8))
+    lease_dir.mkdir(mode=0o700)
     lease_worker = lease_dir / "fixture.py"
     shutil.copyfile(HERE.parent / "fdstore_fixture.py", lease_worker)
     driver = lease_code.Driver(lease_dir, lease_worker)
@@ -141,6 +141,7 @@ def main():
     states = [row["transition"] for row in driver.evidence]
     driver.cleanup()
     shutil.rmtree(root)
+    shutil.rmtree(lease_dir)
     print(json.dumps({"results": results, "lock_progression": states, "starts_after_timeout": 0}), flush=True)
 
 

@@ -245,7 +245,7 @@ jobs:
         shell: bash
         run: |
           sha256sum --strict -c <<'CHECKS'
-          a669e377c72a27f8ea2027ba6656592d4cd4b957fdf34ce2a0155edee61c5164  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py
+          b85414b1e6f8e9df8aec515f802d6de726123382a49ac6cb9434053b73b26b96  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py
           5c51aad837c5612b19373c534238d3b2909cd056a45b096da8383210bad85d17  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/endpoint.py
           CHECKS
           report="$RUNNER_TEMP/paired-review-pipe/sudo-drain.json"
