@@ -76,9 +76,21 @@ def exercise(pipe, fence, driver, account, root, case, lease, anchor):
             driver.observe("timeout-still-populated", "full", lease, "blocked", anchor=anchor)
         drain = fence.spin(lambda: pipe.drained(fence, account, "operator", unit, bound), seconds=19)
         status = monitor.wait(timeout=4)
-        pipe.require((status == 0) == (case == "good") and not Path(f"/proc/{pid}").exists()
-                     and not (fixture / "natural-backstop.json").exists()
-                     and pipe.user_bus_owner(account) == owner, "Terminal wait, child death or epoch differs")
+        pid_absent = not Path(f"/proc/{pid}").exists()
+        backstop = (fixture / "natural-backstop.json").exists()
+        try:
+            terminal_owner = pipe.user_bus_owner(account)
+        except (OSError, RuntimeError, subprocess.SubprocessError):
+            terminal_owner = None
+        manager_identity = ("same" if terminal_owner == owner else
+                            "unavailable" if terminal_owner is None else "changed")
+        print(json.dumps({"phase": "sudo-drain-terminal-observation", "case": case, "terminal_status": status,
+                          "expected_terminal": "zero" if case == "good" else "nonzero",
+                          "recorded_pid_absent": pid_absent, "natural_backstop": backstop,
+                          "manager_identity": manager_identity, "kernel_drain": drain},
+                         sort_keys=True), file=sys.stderr, flush=True)
+        pipe.require((status == 0) == (case == "good") and pid_absent and not backstop
+                     and manager_identity == "same", "Terminal wait, child death or epoch differs")
         driver.observe(case + "-drained", "full", lease, "blocked", anchor=anchor)
         return {"scenario": case, "owned_invocation": True, "separate_session_same_cgroup": True,
                 "terminal": "normal" if case == "good" else "timeout",
