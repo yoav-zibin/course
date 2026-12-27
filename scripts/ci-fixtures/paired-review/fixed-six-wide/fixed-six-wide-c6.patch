@@ -1,0 +1,158 @@
+diff --git a/audit/run-blind-play-vm.py b/audit/run-blind-play-vm.py
+--- a/audit/run-blind-play-vm.py
++++ b/audit/run-blind-play-vm.py
+@@ -1,9 +1,11 @@
+ """Run one blind Portal host in the existing VM browser-audit slice."""
+ import argparse
++from hashlib import sha256
+ import json
+ import os
+ from pathlib import Path
+ import pwd
++import re
+ import secrets
+ import shutil
+ import subprocess
+@@ -13,6 +15,13 @@
+ DEPOT = Path("/opt/buildplay-game-audit")
+ WEB = Path("/opt/game-platform/game_platform/static/app")
+ PYTHON = Path("/opt/game-platform/.venv")
++FIXED_SIX_OPT_IN = "BUILDPLAY_BLIND_FIXED_SIX_WIDE"
++AUDIT_SLICE = "buildplay-audits.slice"
++WIDE_SLICE = "buildplay-wideaudits.slice"
++WIDE_UNIT = "buildplay-blind-play-wide"
++WIDE_PARENT_TASK_LIMIT = 352
++SYSTEM_UNIT_ROOT = Path("/etc/systemd/system")
++CGROUP_ROOT = Path("/sys/fs/cgroup")
+ RUNTIME_FILES = (
+     "deploy/retain_portal_entry_scripts.py",
+     "schemas/declarative-ui.schema.json",
+@@ -25,6 +34,76 @@
+ )
+ 
+ 
++def require_fixed_six(setup, catalog):
++    if (not isinstance(setup, dict) or setup.get("mode") != "multiplayer"
++            or type(setup.get("players")) is not int or setup["players"] != 6):
++        raise ValueError("Wide fixed-six requires exactly six multiplayer players.")
++    seats = setup.get("allowed_seats")
++    if (not isinstance(seats, list) or any(type(seat) is not int for seat in seats)
++            or seats != list(range(1, 7))):
++        raise ValueError("Wide fixed-six requires all six exact fixed seats.")
++    width, height, mobile = setup.get("width", 390), setup.get("height", 844), setup.get("mobile", True)
++    if (type(width) is not int or not 300 <= width <= 1920 or type(height) is not int
++            or not 300 <= height <= 1200 or type(mobile) is not bool):
++        raise ValueError("Invalid wide fixed-six viewport.")
++    with catalog.open("rb") as source:
++        raw = source.read(2_000_001)
++    if len(raw) > 2_000_000:
++        raise ValueError("Wide fixed-six catalog exceeds the host limit.")
++    games = json.loads(raw)
++    if not isinstance(games, list) or len(games) != 1 or not isinstance(games[0], dict):
++        raise ValueError("Wide fixed-six requires a single exact package.")
++    [game] = games
++    game_id, version = game.get("id"), game.get("version")
++    roster, modes = game.get("allowed_player_counts"), game.get("supported_match_kinds")
++    if (not isinstance(game_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,96}", game_id)
++            or type(version) is not int or not 1 <= version < 2**53
++            or game.get("renderer_type") != "declarative" or not isinstance(roster, list)
++            or any(type(count) is not int for count in roster) or 6 not in roster
++            or (modes is not None and (not isinstance(modes, list) or "multiplayer" not in modes))):
++        raise ValueError("The exact package does not support declarative fixed-six multiplayer.")
++
++
++def slice_properties(name, keys):
++    result = subprocess.check_output(
++        ["/usr/bin/systemctl", "show", name, *(f"--property={key}" for key in keys)],
++        text=True,
++    )
++    return dict(line.split("=", 1) for line in result.splitlines() if "=" in line)
++
++
++def require_wide_slice(task_limit):
++    policy = {
++        "FragmentPath": str(SYSTEM_UNIT_ROOT / WIDE_SLICE),
++        "DropInPaths": "",
++        "TasksMax": str(WIDE_PARENT_TASK_LIMIT),
++        "MemoryMax": str(1536 * 1024**2),
++        "MemorySwapMax": "0",
++        "CPUQuotaPerSecUSec": "500ms",
++        "CPUWeight": "10",
++        "IOWeight": "10",
++    }
++    try:
++        fragment = SYSTEM_UNIT_ROOT / WIDE_SLICE
++        if (fragment.resolve(strict=True) != fragment
++                or sha256(fragment.read_bytes()).hexdigest() !=
++                "2bb8e00351b54d68f477070936982d92a72ac2e1dc1751c66bf4d8c65d7496de"):
++            raise ValueError
++        settings = slice_properties(WIDE_SLICE, policy)
++        parent = slice_properties("buildplay.slice", ("TasksMax",))
++        if settings != policy or (parent["TasksMax"] != "infinity" and int(parent["TasksMax"]) < task_limit):
++            raise ValueError
++        # If these cgroups are already materialized, check kernel ceilings as well.
++        for cgroup in (CGROUP_ROOT / "buildplay.slice", CGROUP_ROOT / "buildplay.slice" / WIDE_SLICE):
++            limit_file = cgroup / "pids.max"
++            if limit_file.is_file():
++                ceiling = limit_file.read_text().strip()
++                if ceiling != "max" and int(ceiling) < task_limit:
++                    raise ValueError
++    except (OSError, subprocess.CalledProcessError, KeyError, ValueError) as exc:
++        raise ValueError("The managed wide audit slice is unavailable or its resource policy differs.") from exc
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("setup", type=Path)
+@@ -34,6 +113,24 @@
+     os.umask(0o077)
+     setup = json.loads(args.setup.read_text(encoding="utf-8"))
+     catalog = (args.setup.resolve().parent / setup["catalog"]).resolve(strict=True)
++    opt_in = os.environ.get(FIXED_SIX_OPT_IN)
++    if opt_in not in (None, "1"):
++        parser.error(f"{FIXED_SIX_OPT_IN} must be unset or exactly 1")
++    task_limit, audit_slice = 192, AUDIT_SLICE
++    if opt_in == "1":
++        try:
++            require_fixed_six(setup, catalog)
++            require_wide_slice(224)
++            active_hosts = subprocess.check_output(
++                ["/usr/bin/systemctl", "list-units", "buildplay-blind-play-*.service",
++                 "--state=active,activating,deactivating", "--plain", "--no-legend", "--no-pager"],
++                text=True,
++            )
++            if active_hosts.strip():
++                raise ValueError("An existing blind browser host must exit before the wide browser launches.")
++        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
++            parser.error(str(exc))
++        task_limit, audit_slice = 224, WIDE_SLICE
+     evidence = args.evidence.absolute()
+     if evidence.exists() or not evidence.parent.is_dir() or os.getuid() == 0:
+         parser.error("Run as the operator with a new evidence directory and an existing parent")
+@@ -52,7 +149,7 @@
+         settings = {**setup, "catalog": "catalog.json"}
+         (incoming / "setup.json").write_text(json.dumps(settings), encoding="utf-8")
+         shutil.copyfile(catalog, incoming / "catalog.json")
+-        unit = "buildplay-blind-play-" + secrets.token_hex(12)
++        unit = WIDE_UNIT if opt_in == "1" else "buildplay-blind-play-" + secrets.token_hex(12)
+         # Only the isolated checkout, public renderer assets, synthetic
+         # catalog and a fresh output directory are mounted for the host.
+         mounts = [
+@@ -68,7 +165,7 @@
+         operator = pwd.getpwuid(os.getuid()).pw_name
+         command = [
+             "/usr/bin/sudo", "-n", "/usr/bin/systemd-run", "--quiet", "--wait", "--pipe", "--collect",
+-            f"--unit={unit}", "--slice=buildplay-audits.slice",
++            f"--unit={unit}", f"--slice={audit_slice}",
+             f"--uid={operator}", "--working-directory=/run/blind/repo",
+             "--property=Type=exec", "--property=PrivateNetwork=yes", "--property=PrivateIPC=yes",
+             "--property=PrivateDevices=yes", "--property=ProtectSystem=strict", "--property=ProtectHome=yes",
+@@ -78,7 +175,7 @@
+             "--property=InaccessiblePaths=-/run/credentials -/run/user -/run/systemd/private "
+             "-/run/dbus/system_bus_socket -/run/docker.sock /etc/game-platform",
+             "--property=RuntimeMaxSec=10800", "--property=MemoryMax=1536M", "--property=MemorySwapMax=0",
+-            "--property=TasksMax=192", "--property=Nice=15", "--property=IOSchedulingClass=idle",
++            f"--property=TasksMax={task_limit}", "--property=Nice=15", "--property=IOSchedulingClass=idle",
+             f"--property=BindPaths={outgoing}:/run/blind/output",
+             "--property=BindReadOnlyPaths=" + " ".join(f"{source}:{target}" for source, target in mounts),
+             "--setenv=HOME=/tmp", "--setenv=E2E_PYTHON=/run/blind/venv/bin/python",

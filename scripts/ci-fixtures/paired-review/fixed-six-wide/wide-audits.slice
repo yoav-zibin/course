@@ -1,0 +1,10 @@
+[Unit]
+Description=BuildPlay isolated wide-roster blind player browser
+
+[Slice]
+CPUQuota=50%
+CPUWeight=10
+IOWeight=10
+MemoryMax=1536M
+MemorySwapMax=0
+TasksMax=352
