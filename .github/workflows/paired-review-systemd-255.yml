@@ -359,3 +359,48 @@ jobs:
           path: ${{ runner.temp }}/paired-cross-manager-pipe/result.log
           retention-days: 7
           if-no-files-found: warn
+
+
+  managed-joined-inert:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out the exact joined inert test inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: scripts/ci-fixtures/paired-review
+          sparse-checkout-cone-mode: false
+      - name: Exercise the joined coordinator with disposable systemd actors
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/managed-joined-inert"
+          echo 'b9b3f2387fad1aeec9dd77fc5e572d7024fa0440a4b4fd22886e1b902244f1e0  scripts/ci-fixtures/paired-review/joined-inert/hosted_join.py' | sha256sum -c -
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT timeout --signal=TERM --kill-after=5s 130s python3 -IB scripts/ci-fixtures/paired-review/joined-inert/hosted_join.py 2>&1 |
+            tee "$RUNNER_TEMP/managed-joined-inert/result.log"
+          python3 -IB - "$RUNNER_TEMP/managed-joined-inert/result.log" <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+
+          report = json.loads(Path(sys.argv[1]).read_text())
+          assert report["collector_sha256"] == "3757ba451bf384fccfffe39c1db2cccdc7db85650856e26f4aaecd656bb9258f"
+          assert report["disposable_authority"] is True
+          assert len(report["lanes"]) == 2
+          assert all(lane["reply"] and lane["eof"] and len(lane["drains"]) == 2 for lane in report["lanes"])
+          assert all(row["store_count"] == 2 for row in report["locks"][:-1])
+          assert report["locks"][-1]["store_count"] == 0
+          assert all(lock["result"] == "acquired" for lock in report["locks"][-1]["challenger"].values())
+          PYCODE
+      - name: Retain the exact disposable joined proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: managed-joined-inert-proof
+          path: ${{ runner.temp }}/managed-joined-inert/result.log
+          retention-days: 7
+          if-no-files-found: warn
