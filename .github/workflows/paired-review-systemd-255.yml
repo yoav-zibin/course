@@ -312,3 +312,50 @@ jobs:
               with patch.object(Path, "read_bytes", fixture_read):
                   runpy.run_path(str(fixture / "blocked-fixture.py"), run_name="__main__")
           PYCODE
+
+
+  paired-cross-manager-pipe:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out bounded two-lane synthetic proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: scripts/ci-fixtures/paired-review
+          sparse-checkout-cone-mode: false
+      - name: Verify independent stock framing and failed second launch
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/paired-cross-manager-pipe"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT timeout --signal=TERM --kill-after=5s 190s             python3 -IB scripts/ci-fixtures/paired-review/cross-manager-pipe/paired_fixture.py 2>&1 |
+            tee "$RUNNER_TEMP/paired-cross-manager-pipe/result.log"
+          python3 -IB - "$RUNNER_TEMP/paired-cross-manager-pipe/result.log" <<'PYCODE'
+          import json
+          from pathlib import Path
+          import sys
+
+          result = json.loads(Path(sys.argv[1]).read_text())
+          paired = result["paired"]
+          failed = result["failed_second"]
+          assert len(paired["lanes"]) == 2 and paired["failed_second"] is None
+          assert len(failed["lanes"]) == 1 and failed["failed_second"]["completion"][-1] == "failed"
+          assert failed["failed_second"]["operator_attempted"] is False
+          for case in (paired, failed):
+              assert all(lane["reply"] and lane["eof"] and len(lane["drains"]) == 2 for lane in case["lanes"])
+              assert all(row["store_count"] == 2 for row in case["locks"][:-1])
+              assert case["locks"][-1]["store_count"] == 0
+              assert all(lock["result"] == "acquired" for lock in case["locks"][-1]["challenger"].values())
+          PYCODE
+      - name: Retain two-lane inert proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-cross-manager-pipe-proof
+          path: ${{ runner.temp }}/paired-cross-manager-pipe/result.log
+          retention-days: 7
+          if-no-files-found: warn
