@@ -240,7 +240,7 @@ jobs:
                      {name: item["inode"] for name, item in early["challenger"].items()}
                      for row in (loss, drained, released))
           PY
-      - name: Verify sudo descendant cgroup drain
+      - name: Verify preserved sudo descendant negative control
         timeout-minutes: 1
         shell: bash
         run: |
@@ -248,30 +248,31 @@ jobs:
           9261cd44b475b2849cc6e402847318b6de9a12bd4f6ddea284884d2d979a2dd2  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py
           5c51aad837c5612b19373c534238d3b2909cd056a45b096da8383210bad85d17  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/endpoint.py
           CHECKS
-          report="$RUNNER_TEMP/paired-review-pipe/sudo-drain.json"
+          result="$RUNNER_TEMP/paired-review-pipe"
+          status=0
           sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT timeout --signal=TERM --kill-after=5s 50s \
-            python3 -IB scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py > "$report"
-          python3 -IB - "$report" <<'PY'
+            python3 -IB scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py \
+            > "$result/sudo-drain.stdout" 2> "$result/sudo-drain-negative.log" || status=$?
+          python3 -IB - "$status" "$result/sudo-drain.stdout" "$result/sudo-drain-negative.log" <<'PY'
           import json
           from pathlib import Path
           import sys
 
-          path = Path(sys.argv[1])
-          assert 0 < path.stat().st_size < 4096
-          report = json.loads(path.read_bytes())
-          assert set(report) == {"results", "lock_progression", "starts_after_timeout"}
-          assert report["starts_after_timeout"] == 0
-          rows = report["results"]
-          assert [row["scenario"] for row in rows] == ["good", "timeout"]
-          assert [row["terminal"] for row in rows] == ["normal", "timeout"]
-          for row in rows:
-              assert row["owned_invocation"] is True and row["separate_session_same_cgroup"] is True
-              assert row["run_starts"] == 1
-              assert row["drain"] in {"captured-cgroup-unlinked", "same-cgroup-kernel-empty"}
-          assert report["lock_progression"] == [
-              "guard-retained", "good-before-start", "good-drained", "timeout-before-start",
-              "timeout-still-populated", "timeout-drained", "drain-proved-then-released",
-          ]
+          status, stdout, stderr = sys.argv[1:]
+          assert status == "1" and Path(stdout).stat().st_size == 0
+          log = Path(stderr)
+          assert 0 < log.stat().st_size < 16384
+          lines = log.read_text().splitlines()
+          assert lines[-1] == "RuntimeError: Terminal wait, child death or epoch differs"
+          observed = [json.loads(line) for line in lines if line.startswith("{")]
+          assert len(observed) == 2
+          common = {"phase": "sudo-drain-terminal-observation", "recorded_pid_absent": True,
+                    "manager_identity": "same"}
+          for row, case, backstop, status, terminal in zip(observed, ("good", "timeout"),
+                  (False, True), (0, 124), ("zero", "nonzero"), strict=True):
+              assert row.pop("kernel_drain") in {"captured-cgroup-unlinked", "same-cgroup-kernel-empty"}
+              assert row == common | {"case": case, "natural_backstop": backstop,
+                                     "terminal_status": status, "expected_terminal": terminal}
           PY
       - name: Retain synthetic framing and kernel proof
         if: always()
@@ -280,10 +281,82 @@ jobs:
           name: paired-review-cross-manager-pipe-logs
           path: |
             ${{ runner.temp }}/paired-review-pipe/result.log
-            ${{ runner.temp }}/paired-review-pipe/sudo-drain.json
+            ${{ runner.temp }}/paired-review-pipe/sudo-drain-negative.log
           retention-days: 7
           if-no-files-found: warn
 
+
+  pid1-fixed-watchdog:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    needs: cross-manager-pipe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check out bounded synthetic proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: scripts/ci-fixtures/paired-review
+          sparse-checkout-cone-mode: false
+      - name: Verify fixed PID 1 descendant and lock drain
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          sha256sum --strict -c <<'CHECKS'
+          9f551f9c2cb29b2ae78b8018a86a6475967757fa9eababefb0dae0cd5a654bb9  scripts/ci-fixtures/paired-review/pid1-fixed-watchdog/buildplay-ci-fixed-drain.service
+          2728c37c329f29704a243099e9e63367dc0edb22c04406033b5d2c73b468065f  scripts/ci-fixtures/paired-review/pid1-fixed-watchdog/hosted_controller.py
+          2ef19f3f29d7ca954dfc7aa98770f538289f1707a7021a407047fedde7f352ed  scripts/ci-fixtures/paired-review/pid1-fixed-watchdog/observe.py
+          730ee48ac528776c3ee1bc13d84c452234497162d805037cb359ad76832ba79e  scripts/ci-fixtures/paired-review/pid1-fixed-watchdog/worker.py
+          d41c36a2cfaa9df68fe82da4fa460f6784f81c0eda12a3b9f5af3e7ef3e5f597  scripts/ci-fixtures/paired-review/pid1-fixed-watchdog/worker.sh
+          CHECKS
+          mkdir -p "$RUNNER_TEMP/pid1-fixed-watchdog"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT,GITHUB_REF \
+            timeout --signal=TERM --kill-after=4s 55s \
+            python3 -IB scripts/ci-fixtures/paired-review/pid1-fixed-watchdog/hosted_controller.py \
+            > "$RUNNER_TEMP/pid1-fixed-watchdog/result.json"
+          python3 -IB - "$RUNNER_TEMP/pid1-fixed-watchdog/result.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          path = Path(sys.argv[1])
+          assert 0 < path.stat().st_size < 8192
+          report = json.loads(path.read_bytes())
+          assert set(report) == {"result", "locks"}
+          result = report["result"]
+          assert result["phase"] == "fixed-pid1-descendant-drain"
+          assert result["checker_exited_first"] is True and result["natural_backstop"] is False
+          assert result["pid1_result"] == "timeout"
+          assert result["recursive_drain"] in {"captured-cgroup-unlinked", "same-cgroup-kernel-empty"}
+          assert 0 < result["checker_elapsed_ms"] < result["drain_elapsed_ms"] < 14000
+          assert 0 < result["grandchild_elapsed_ms"] < 19000
+          assert result["checker_pid"] != result["grandchild_pid"]
+          for field in ("checker_pid", "checker_start_ticks", "grandchild_pid", "grandchild_start_ticks"):
+              assert type(result[field]) is int and result[field] > 0
+          locks = report["locks"]
+          assert [row["transition"] for row in locks] == [
+              "before-fixed-start", "checker-exited-grandchild-live", "fixed-drained-before-cleanup",
+              "released-after-fixed-drain",
+          ]
+          names = set(locks[0]["challenger"])
+          assert names == {"qa", "common"}
+          for row, expected, count in zip(locks, ("blocked", "blocked", "blocked", "acquired"), (2, 2, 2, 0), strict=True):
+              assert row["anchor_active"] is True and row["store_count"] == count
+              assert set(row["challenger"]) == names
+              assert all(row["challenger"][name]["result"] == expected and
+                         row["challenger"][name]["inode"] == locks[0]["challenger"][name]["inode"]
+                         for name in names)
+          PY
+      - name: Retain fixed synthetic PID 1 proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-review-pid1-fixed-watchdog-proof
+          path: ${{ runner.temp }}/pid1-fixed-watchdog/result.json
+          retention-days: 7
+          if-no-files-found: warn
 
   fixed-six-wide:
     if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'

@@ -1,0 +1,22 @@
+[Unit]
+Description=Inert hosted CI root-owned fixed drain proof
+
+[Service]
+Type=exec
+ExitType=cgroup
+ExecStart=/usr/bin/bash /run/buildplay-ci-fixed-drain/worker.sh
+WorkingDirectory=/run/buildplay-ci-fixed-drain
+RuntimeMaxSec=9s
+TimeoutStopSec=2s
+KillMode=control-group
+SendSIGKILL=yes
+Restart=no
+UMask=0077
+PrivateNetwork=yes
+PrivateIPC=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+ReadWritePaths=/run/buildplay-ci-fixed-drain/evidence
