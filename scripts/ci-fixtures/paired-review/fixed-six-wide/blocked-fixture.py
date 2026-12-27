@@ -5,11 +5,13 @@ import io
 import json
 import os
 from pathlib import Path
+import pwd
 import runpy
 import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -64,8 +66,13 @@ def exercise(source, root, *, opt=None, setup_diff=None, game_diff=None, fault=N
             return "buildplay-blind-play-foreign.service loaded active running\n" if fault == "busy" else ""
         deny(argv)
 
+    def account(uid):
+        assert uid == 1016
+        return SimpleNamespace(pw_name="fixed-six-fixture")
+
     def execute(argv, *, check):
         assert check is False and argv[:3] == ["/usr/bin/sudo", "-n", "/usr/bin/systemd-run"]
+        assert "--uid=fixed-six-fixture" in argv
         commands.append(argv)
         return subprocess.CompletedProcess(argv, 0)
 
@@ -73,7 +80,8 @@ def exercise(source, root, *, opt=None, setup_diff=None, game_diff=None, fault=N
                "SYSTEM_UNIT_ROOT": root / "units", "CGROUP_ROOT": root / "cgroup"}
     with (patch.dict(launcher, runtime), patch.dict(os.environ, {OPT_IN: opt} if opt is not None else {}, clear=True),
           patch.object(sys, "argv", ["launcher", str(settings), str(evidence), "--portal-app", str(portal)]),
-          patch.object(os, "getuid", return_value=1016), patch.object(os, "umask"),
+          patch.object(os, "getuid", return_value=1016), patch.object(pwd, "getpwuid", side_effect=account),
+          patch.object(os, "umask"),
           patch.object(subprocess, "check_output", side_effect=query), patch.object(subprocess, "run", side_effect=execute),
           patch.object(subprocess, "Popen", side_effect=deny), patch.object(socket.socket, "connect", deny),
           patch.object(socket.socket, "connect_ex", deny), patch.object(socket, "getaddrinfo", deny),

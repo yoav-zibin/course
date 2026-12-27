@@ -278,7 +278,7 @@ jobs:
           fixture=scripts/ci-fixtures/paired-review/fixed-six-wide
           sha256sum --strict -c <<EOF
           690b6e4e8cb54f6bc4f4a3f918053603561f35f2c8db70f9c201ce05f405b775  c6-fixture-input/audit/run-blind-play-vm.py
-          d74aff055b9deb8a73ec7972160e11e2f876aed3cd400d9c82641f92088209aa  $fixture/blocked-fixture.py
+          a4f18358b40a0d14985bb2207c88061ade77ea650b71b7fbb9dfc6c0c9dca9cb  $fixture/blocked-fixture.py
           e70012653d108979f70fb84b60eac0e009143c30e1aa19ff461d93d7905acfe7  $fixture/fixed-six-wide-c6.patch
           2bb8e00351b54d68f477070936982d92a72ac2e1dc1751c66bf4d8c65d7496de  $fixture/wide-audits.slice
           EOF
