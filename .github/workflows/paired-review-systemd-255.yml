@@ -240,12 +240,47 @@ jobs:
                      {name: item["inode"] for name, item in early["challenger"].items()}
                      for row in (loss, drained, released))
           PY
+      - name: Verify sudo descendant cgroup drain
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          sha256sum --strict -c <<'CHECKS'
+          a669e377c72a27f8ea2027ba6656592d4cd4b957fdf34ce2a0155edee61c5164  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py
+          5c51aad837c5612b19373c534238d3b2909cd056a45b096da8383210bad85d17  scripts/ci-fixtures/paired-review/sudo-cgroup-drain/endpoint.py
+          CHECKS
+          report="$RUNNER_TEMP/paired-review-pipe/sudo-drain.json"
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT timeout --signal=TERM --kill-after=5s 50s \
+            python3 -IB scripts/ci-fixtures/paired-review/sudo-cgroup-drain/fixture.py > "$report"
+          python3 -IB - "$report" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          path = Path(sys.argv[1])
+          assert 0 < path.stat().st_size < 4096
+          report = json.loads(path.read_bytes())
+          assert set(report) == {"results", "lock_progression", "starts_after_timeout"}
+          assert report["starts_after_timeout"] == 0
+          rows = report["results"]
+          assert [row["scenario"] for row in rows] == ["good", "timeout"]
+          assert [row["terminal"] for row in rows] == ["normal", "timeout"]
+          for row in rows:
+              assert row["owned_invocation"] is True and row["separate_session_same_cgroup"] is True
+              assert row["run_starts"] == 1
+              assert row["drain"] in {"captured-cgroup-unlinked", "same-cgroup-kernel-empty"}
+          assert report["lock_progression"] == [
+              "guard-retained", "good-before-start", "good-drained", "timeout-before-start",
+              "timeout-still-populated", "timeout-drained", "drain-proved-then-released",
+          ]
+          PY
       - name: Retain synthetic framing and kernel proof
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: paired-review-cross-manager-pipe-logs
-          path: ${{ runner.temp }}/paired-review-pipe/result.log
+          path: |
+            ${{ runner.temp }}/paired-review-pipe/result.log
+            ${{ runner.temp }}/paired-review-pipe/sudo-drain.json
           retention-days: 7
           if-no-files-found: warn
 
