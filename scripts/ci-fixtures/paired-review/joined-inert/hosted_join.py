@@ -58,7 +58,7 @@ def main():
         raise RuntimeError("Hosted lane roots repeated")
     for lane in lane_roots:
         lane.mkdir()
-        lane.chmod(0o711)
+        lane.chmod(0o755)
     bundle = root / "bundle"
     bundle.mkdir()
     for name in ("endpoint.py", "stock_framing.py"):

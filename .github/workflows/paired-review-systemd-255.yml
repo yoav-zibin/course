@@ -379,7 +379,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/managed-joined-inert"
-          echo 'b9b3f2387fad1aeec9dd77fc5e572d7024fa0440a4b4fd22886e1b902244f1e0  scripts/ci-fixtures/paired-review/joined-inert/hosted_join.py' | sha256sum -c -
+          echo 'd55d4f346233d65b7d205169165557ed918485e143a135bc0f49e97a5b1e9a2f  scripts/ci-fixtures/paired-review/joined-inert/hosted_join.py' | sha256sum -c -
           sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT timeout --signal=TERM --kill-after=5s 130s python3 -IB scripts/ci-fixtures/paired-review/joined-inert/hosted_join.py 2>&1 |
             tee "$RUNNER_TEMP/managed-joined-inert/result.log"
           python3 -IB - "$RUNNER_TEMP/managed-joined-inert/result.log" <<'PYCODE'
