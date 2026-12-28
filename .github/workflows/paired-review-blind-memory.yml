@@ -1,0 +1,126 @@
+name: Paired review isolated browser memory
+
+on:
+  push:
+    branches: [codex/paired-review-systemd-255]
+    paths:
+      - '.github/workflows/paired-review-blind-memory.yml'
+      - 'scripts/ci-fixtures/paired-review/blind-memory/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: paired-review-blind-memory
+  cancel-in-progress: false
+
+jobs:
+  browser-memory:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/paired-review-systemd-255'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 58
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arm: [stationary, progression]
+    env:
+      ARM: ${{ matrix.arm }}
+      HISTORICAL_SHA: 01bd5e90f694283da9870689bf139d982ca1d74b
+    steps:
+      - name: Check out reviewed diagnostic
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: validation
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: scripts/ci-fixtures/paired-review/blind-memory
+          sparse-checkout-cone-mode: false
+      - name: Check out exact historical host and dependency lock
+        uses: actions/checkout@v4
+        with:
+          ref: 01bd5e90f694283da9870689bf139d982ca1d74b
+          path: historical
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare reviewed scratch sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git -C historical rev-parse HEAD)" == "$HISTORICAL_SHA" ]]
+          [[ "$(git -C validation rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          mv historical "$RUNNER_TEMP/game_platform"
+          cp -a validation/scripts/ci-fixtures/paired-review/blind-memory "$RUNNER_TEMP/diagnostic-source"
+          cd "$RUNNER_TEMP/game_platform"
+          sha256sum -c <<'PINS'
+          234adc68a25ad6572a74f0892235572648a68d0ee5c62396380acb9cc9824523  audit/blind-play-smoke.mjs
+          e03d9fef0d8b8e33612fd5f8e50bf810792efdbfafab984cf48e2a5408ff735c  audit/blind-play-host.mjs
+          dbcc1fe47779e3df3e69860e9ee2cf20b179c2f72f560cfa35b6f81139cb3ae2  audit/blind-play-observation.mjs
+          e3a051d9b4126a69c9de3ab3ac5e3198ed41ce4b344daaa3442dcd139e4702a2  games/declarative/tictactoe.json
+          81ba15b14f3f14cd75b773d45efb956d455315792d03a502792027f5403695c3  package-lock.json
+          PINS
+      - name: Download one immutable official historical web artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$GITHUB_REPOSITORY" == yoav-zibin/course ]]
+          gh api /repos/yoav-zibin/course/actions/artifacts/17992284475 > "$RUNNER_TEMP/tested01bd-metadata.json"
+          gh api /repos/yoav-zibin/course/actions/artifacts/17992284475/zip > "$RUNNER_TEMP/tested01bd.zip"
+      - name: Verify the clean 39-file Portal tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/diagnostic-source/verify-web.py"             "$RUNNER_TEMP/tested01bd-metadata.json" "$RUNNER_TEMP/tested01bd.zip" "$RUNNER_TEMP/game_platform/static/app"             > "$RUNNER_TEMP/web-authority.json"
+      - name: Prepare archived browser dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/game_platform"
+          python -m venv "$RUNNER_TEMP/diagnostic-venv"
+          "$RUNNER_TEMP/diagnostic-venv/bin/pip" install -r requirements.txt -r requirements-agent.txt
+          npm ci
+          PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/diagnostic-chromium" npx --no-install playwright install --with-deps chromium
+      - name: Run one fixed hosted arm
+        shell: bash
+        env:
+          BLIND_MEMORY_HOSTED_OPT_IN: aligned-hidden-v1
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP/game_platform"
+          src="$RUNNER_TEMP/diagnostic-source"
+          venv="$RUNNER_TEMP/diagnostic-venv"
+          catalog="$RUNNER_TEMP/blind-memory-input.json"
+          PYTHONPATH=.. "$venv/bin/python" "$src/fixture.py" games/declarative/tictactoe.json "$catalog"
+          digest=$(sha256sum "$catalog")
+          digest=${digest%% *}
+          bash "$src/hosted-run.sh" "$src" "$catalog" "$ARM" "$venv"
+          python3 "$src/evidence.py" "$RUNNER_TEMP/blind-memory-$ARM" "$ARM" "$digest"             a426ac0eedc0ef959c1c887b03d1473332fe1feaa71452f8be4704bdb6d835d8             > "$RUNNER_TEMP/blind-memory-$ARM/verified.json"
+      - name: Stage only allowlisted diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          arm_dir="$RUNNER_TEMP/blind-memory-$ARM"
+          if [[ -d "$arm_dir" ]]; then
+            cp "$RUNNER_TEMP/web-authority.json" "$arm_dir/web-authority.json"
+            python3 "$RUNNER_TEMP/diagnostic-source/collect.py" "$arm_dir" "$RUNNER_TEMP/approved-output"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-browser-memory-${{ matrix.arm }}
+          path: ${{ runner.temp }}/approved-output/
+          retention-days: 7
+          if-no-files-found: ignore
