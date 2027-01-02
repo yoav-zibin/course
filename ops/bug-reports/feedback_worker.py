@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 import uuid
 import threading
@@ -1021,6 +1022,39 @@ def platform_review(state, config, job, row, api, policy, proposal, resume_game,
         return result
 
 
+def request_pointer_audit(state, seq):
+    """Wake the existing hosted queue when scheduled runs lag behind a waiting edit."""
+    # Both dispatch threads share one workflow. Reserve the check before any
+    # network call, and leave the normal Build poll intact if GitHub is down.
+    key = "pointer-audit-next-check"
+    with queue.database(state) as db:
+        db.execute("BEGIN IMMEDIATE")
+        if (queue.cursor(db, key) or 0) > time.time():
+            return
+        queue.checkpoint(db, key, time.time() + 120)
+
+    def github(*args):
+        return subprocess.run(["gh", *args, "-R", "yoav-zibin/course"], check=True, text=True,
+                              capture_output=True, timeout=15, env={**os.environ, "GH_PROMPT_DISABLED": "1"}).stdout
+
+    workflow = "game-submission-browser.yml"
+    try:
+        runs = json.loads(github("run", "list", "-w", workflow, "-b", "main", "--limit", "10",
+                                 "--json", "status,createdAt"))
+        if any(r["status"] != "completed" or time.time() - datetime.fromisoformat(r["createdAt"]).timestamp() < 180
+               for r in runs):
+            return
+        # Fixed target and no inputs. The hosted worker fetches its own authorized queue.
+        github("workflow", "run", workflow, "--ref", "main")
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        with queue.database(state) as db:
+            queue.log_event(db, seq, "Browser audit dispatch unavailable")
+        return
+    with queue.database(state) as db:
+        queue.checkpoint(db, key, time.time() + 900)
+        queue.log_event(db, seq, "Browser audit requested")
+
+
 def restricted_turn(state, config, job, row, api, policy, *, delegated=False, build_verification="", retry_build=False):
     if policy["authorization_declined"]:
         return disposition("The proposed change was declined. No changes were made.")
@@ -1082,6 +1116,8 @@ def restricted_turn(state, config, job, row, api, policy, *, delegated=False, bu
                         last_due = last_poll["created"] + 10
                     if eligible_at - last_due >= BUILD_POLL_ACTIVITY_INTERVAL:
                         queue.log_event(db, job["seq"], "Build poll: still running", eligible_at=eligible_at)
+        if changed.rowcount and reply.get("pointer_pending") is True:
+            request_pointer_audit(state, job["seq"])
         return None
     if stage == "superseded":
         finish(state, job, event="review superseded")

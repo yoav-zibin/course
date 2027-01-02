@@ -18,6 +18,30 @@ def worker(monkeypatch, tmp_path):
     return mod
 
 
+@pytest.mark.parametrize("previous", ["busy", "recent", "idle", "unavailable"])
+def test_waiting_edits_share_one_hosted_audit_request(worker, tmp_path, monkeypatch, previous):
+    github = Mock()
+    monkeypatch.setattr(worker.subprocess, "run", github)
+    if previous == "unavailable":
+        github.side_effect = OSError()
+    else:
+        created = worker.time.time() - (60 if previous == "recent" else 7200)
+        github.return_value.stdout = json.dumps([{
+            "status": "queued" if previous == "busy" else "completed",
+            "createdAt": worker.datetime.fromtimestamp(created, worker.timezone.utc).isoformat(),
+        }])
+    worker.request_pointer_audit(tmp_path, 1)
+    worker.request_pointer_audit(tmp_path, 2)
+    assert github.call_count == (2 if previous == "idle" else 1)
+    if previous == "idle":
+        assert github.call_args.args[0] == [
+            "gh", "workflow", "run", "game-submission-browser.yml", "--ref", "main", "-R", "yoav-zibin/course"]
+    with worker.queue.database(tmp_path) as db:
+        events = [r["kind"] for r in db.execute("SELECT kind FROM activity")]
+    assert events == {"idle": ["Browser audit requested"],
+                      "unavailable": ["Browser audit dispatch unavailable"]}.get(previous, [])
+
+
 def test_audit_only_attaches_approved_snapshots_once_per_batch(worker, tmp_path):
     api = Mock()
     api.request.side_effect = [{"trusted_report": {"text": "Private request"}}, None,

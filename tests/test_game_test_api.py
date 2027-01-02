@@ -969,6 +969,7 @@ def test_build_waits_for_pointer_worker_without_reauthoring(api, pointer_edit, m
     monkeypatch.setattr(game_builder.BuildTeam, "review", review)
     game_builder.run_turn(agent, platform, jobs, jobs.claim(identifier))
     submission_id, = staged
+    assert jobs.poll(identifier, version) == {"stage": "running", "pointer_pending": True}
 
     def reclaim():
         job = store.raw_get(jobs.ref(identifier))
@@ -1000,6 +1001,7 @@ def test_build_waits_for_pointer_worker_without_reauthoring(api, pointer_edit, m
                                     "points": [{"step": 0, "point": [30, 20], "hit": True, "passed": True}]}
                                    for project in ("chromium", "mobile")]}
         assert api.client.put(path, json=report).status_code == 204
+        assert jobs.poll(identifier, version) == {"stage": "running"}
         if outcome == "stale":
             claimed["pointer_wait"]["inputs_hash"] = "0" * 64
     game_builder.run_turn(agent, platform, jobs, claimed)

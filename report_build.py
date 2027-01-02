@@ -169,6 +169,14 @@ class ReportBuild:
                 if approved:
                     row["approved_game_change"] = True
                 self.store.raw_put(job, row)
+            elif (wait := active.get("pointer_wait")) and wait["deadline"] > time.time():
+                # The trusted dispatcher only needs a wake-up signal. Keep draft
+                # IDs, pointer plans and review evidence in the isolated queue.
+                from game_platform import game_browser_audit as browser
+                audit = self.store.raw_get(browser.audit_ref(self.store, wait["submission_id"]))
+                if (audit and audit.get("kind") == browser.POINTER_PENDING
+                        and audit["inputs_hash"] == wait["inputs_hash"] and browser.available(audit, time.time())):
+                    return {"stage": "running", "pointer_pending": True}
             return {"stage": "running"}
 
     def usage_context(self, row, ledger):
