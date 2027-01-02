@@ -781,6 +781,50 @@ test('opening registration focuses the new event even when names repeat',async({
   await page.screenshot({path:info.outputPath('club-registration-open.png')});
 });
 
+test('registration refreshes a cancelled or started event without retrying or prompting for a report',async({page,request})=>{
+  const {owner,player,game,slug,post,read}=await createClubWithPlayer(request);
+  const start=Math.floor(Date.now()/1000)+86400;
+  for(const text of ['First cup','Second cup'])await post(owner,{action:'event',game,start,text});
+  const {events}=await read(player);
+  const first=events.find((e:{name:string})=>e.name==='First cup').id;
+  const second=events.find((e:{name:string})=>e.name==='Second cup').id;
+  await post(owner,{action:'register',target:second});
+  await page.clock.install();
+  await loginAs(page,player);
+  await page.goto('/clubs/'+slug);
+  const tab=page.getByRole('button',{name:'Events',exact:true});
+  await tab.click();
+  const cancelled=page.locator('#event-'+first);
+  const current=page.locator('#event-'+second);
+  const status=page.getByRole('status');
+  const register=current.getByRole('button',{name:'Register',exact:true});
+  const withdraw=current.getByRole('button',{name:'Withdraw'});
+  await register.click().then(()=>expect(withdraw).toBeVisible());
+  await withdraw.click().then(()=>expect(status).toHaveText('Registration withdrawn.'));
+  await expect(current).toBeFocused();
+  await register.click().then(()=>expect(withdraw).toBeVisible());
+  await page.clock.pauseAt(new Date(await page.evaluate(()=>Date.now()+1000)));
+  const attempts:number[]=[];
+  page.on('response',r=>{
+    if(r.url().endsWith('/api/clubs/'+slug) && r.request().method()==='POST')attempts.push(r.status());
+  });
+  await post(owner,{action:'cancel',target:first});
+  await cancelled.getByRole('button',{name:'Register',exact:true}).press('Enter');
+  await expect(status).toHaveText('Competition has ended.');
+  await expect(cancelled).toHaveCount(0);
+  await expect(tab).toBeFocused();
+  await expect(page.locator('[data-bug-overlay]')).toBeHidden();
+  await post(owner,{action:'start',target:second});
+  await withdraw.press('Enter');
+  await expect(status).toHaveText('Registration is closed.');
+  await expect(current).toBeFocused();
+  await expect(current.getByText('Round 1',{exact:true})).toBeVisible();
+  await expect(withdraw).toHaveCount(0);
+  await expect(register).toHaveCount(0);
+  await expect(page.locator('[data-bug-overlay]')).toBeHidden();
+  expect(attempts).toEqual([404,404]);
+});
+
 test('stopping repeats keeps the event focused and cancelling returns focus to scheduling',async({page,request})=>{
   const {owner,game,slug,post}=await createClubWithPlayer(request);
   const start=Math.floor(Date.now()/1000)+86400;

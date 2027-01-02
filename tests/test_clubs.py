@@ -253,6 +253,30 @@ def test_three_seat_timeout_credits_both_waiting_players(api, monkeypatch):
         assert read(api, uid)["week"] == {"played": 1, "wins": 1, "draws": 0}
 
 
+def test_registration_closes_at_deadline_before_start_job(monkeypatch):
+    api = Api(store=cast(Store, query_store("club_cutoff")))
+    owner, player, game = setup_club(api, "public")
+    post(api, player, "join")
+    now = api.platform.now()
+    monkeypatch.setattr(api.platform, "_clock", lambda: now)
+    post(api, owner, "event", game=game, text="Cup", start=int(now.timestamp()) + 60)
+    event, = read(api, player)["events"]
+    target = event["id"]
+    assert not event.get("registration_closed")
+    post(api, player, "register", target=target)
+    now += dt.timedelta(seconds=60)
+    for uid, action in [(owner, "register"), (player, "withdraw")]:
+        response = api.request("POST", PATH, as_user=uid, json=dict(action=action, target=target))
+        assert response.status_code == 404
+        assert response.json()["detail"] == "Registration is closed."
+    data = read(api, player)
+    pending, = data["events"]
+    assert pending["registration_closed"] and pending["entrants"] == [data["member"]]
+    assert "registration_closed" not in clubs.lookup(api.platform._store, "game-night")["events"][target]
+    clubs.atomic(api.platform, lambda: clubs.advance_job(api.platform, "game-night"))
+    assert not read(api, player)["events"]
+
+
 def test_competition_honors_winner_in_final_server_state(api):
     owner, bob, game = setup_club(api, "public")
     post(api, bob, "join")

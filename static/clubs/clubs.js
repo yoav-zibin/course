@@ -313,8 +313,8 @@ function home() {
     ${club.notice ? '<div class="note">'+esc(club.notice)+'</div>' : ''}
     ${card('Your games',boards()+actions(btn('Find a game','tab','Play')+btn('Refresh','refresh','','quiet')),'your-games')}
     ${card('Open tables',offers(),'open-tables')}
-    ${card('Competitions',club.events.map(e=>line(e.name,e.status==='open' ? 'Starts ' : 'In progress',
-      btn('View','view_event',e.id,'quiet'),'',e.status==='open' ? timeLabel(e.start,true) : '')).join('') || hint('No scheduled competitions.'))}
+    ${card('Competitions',club.events.map(e=>line(e.name,e.registration_closed ? 'Registration closed' : e.status==='open' ? 'Starts ' : 'In progress',
+      btn('View','view_event',e.id,'quiet'),'',e.status==='open' && !e.registration_closed ? timeLabel(e.start,true) : '')).join('') || hint('No scheduled competitions.'))}
     </div><div class="stack">
     ${card('Your last 7 days',`<div class="big">${w.played} played · ${w.wins} won</div><p>${w.draws} drawn · ${w.played-w.wins-w.draws} lost</p>`+hint(turns===1?'1 game needs your move.':turns+' games need your move.')+btn('View standings','tab','Standings','quiet'))}
     ${card('Club details',hint(members===1?'1 member':members+' members')+
@@ -387,7 +387,7 @@ function competition(e, archive=false) {
   const controls = [];
   const table=club.tables.find(t=>t.event===e.id);
   if (table) controls.push(boardLink(table));
-  if (open) {
+  if (open && !e.registration_closed) {
     if (entered || e.entrants.length<32) controls.push(btn(entered?'Withdraw':'Register',entered?'withdraw':'register',e.id));
     if (director && e.entrants.length>=2) controls.push(btn('Start now','start',e.id,'quiet'));
     if (director) controls.push(btn('Cancel event','cancel',e.id,'danger'));
@@ -396,9 +396,10 @@ function competition(e, archive=false) {
   if (!archive && director && e.repeat!=='once') controls.push(btn('Stop repeating','stop_repeat',e.id,'quiet'));
   const divisions=open ? e.divisions : e.groups.length;
   const league=e.format==='league' && divisions>1 ? ' · '+(open?'Up to ':'')+divisions+' divisions' : '';
-  const status=archive ? e.status : open ? (entered?'Registered':e.entrants.length===32?'Full':'Registration open') :
+  const status=archive ? e.status : e.registration_closed ? 'Registration closed' :
+    open ? (entered?'Registered':e.entrants.length===32?'Full':'Registration open') :
     table?.turn ? 'Your turn' : 'In progress';
-  const date=open ? `<span class="event-start">Starts ${timeLabel(e.start,true)}</span> ` : archive ? 'Ended '+timeLabel(e.ended)+' · ' : '';
+  const date=open && !e.registration_closed ? `<span class="event-start">Starts ${timeLabel(e.start,true)}</span> ` : archive ? 'Ended '+timeLabel(e.ended)+' · ' : '';
   const repeat=e.repeat==='once' || archive ? '' : 'Repeats '+e.repeat+' · ';
   const count=open ? `<span class="event-count">${e.entrants.length}/32 players</span>` :
     e.entrants.length+(e.entrants.length===1?' player':' players');
@@ -746,6 +747,13 @@ async function update(body,submittedForm) {
       await refresh({keepPlayDraft:true});
       focusTables();
     }
+    // Registration may have closed since the last poll. Reconcile once,
+    // including older servers' conflict responses, without resubmitting.
+    if ([404,409].includes(error.status) && ['register','withdraw','start','cancel','stop_repeat'].includes(body.action)) {
+      await refresh();
+      if (document.getElementById('event-'+body.target)) focusEvent(body.target);
+      else $('#club-sections [aria-current]')?.focus();
+    }
     // The POST itself can be the first response to report lost access.
     if (postingManage && [401,403].includes(error.status)) {
       ++sequence; // Discard any admin read still in flight.
@@ -782,7 +790,8 @@ async function update(body,submittedForm) {
     : 'Private link reset. The club address is unchanged.',$('#invitations') || $('#club-sections'));
   if (body.action==='game') return notify('Club game saved.',document.getElementById('game-'+body.game));
   notify(({event:'Registration opened.',start:'Competition started.',
-    register:'Registered.',stop_repeat:'This event won’t repeat.',cancel:'Event cancelled.'})[body.action] || 'Saved');
+    register:'Registered.',withdraw:'Registration withdrawn.',
+    stop_repeat:'This event won’t repeat.',cancel:'Event cancelled.'})[body.action] || 'Saved');
 }
 
 function schedule() {

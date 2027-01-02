@@ -255,7 +255,7 @@ def manage_event(platform, club, member, role, body, now):
         club["events"][event["id"]] = event
         return event["id"]
     event = club["events"].get(body.target)
-    require(event, "Competition has ended.")
+    require(event, "Competition has ended.", 404)
     if body.action == "cancel" and event["status"] == "playing":
         # Never delete a board or declare a winner just because a host closes
         # an event. Existing games remain private, independent club matches.
@@ -268,7 +268,10 @@ def manage_event(platform, club, member, role, body, now):
     if body.action == "stop_repeat":
         event["repeat"] = "once"
         return
-    require(event["status"] == "open" and now < event["start"], "Registration is closed.")
+    # A stale signup button can outlive registration. An unavailable registration
+    # is an expected lookup miss, distinct from conflicts on an open roster.
+    require(event["status"] == "open" and now < event["start"], "Registration is closed.",
+            404 if body.action in ("register", "withdraw") else 409)
     entries = event["entrants"]
     if body.action == "register":
         require(len(entries) < 32 and member not in entries, "Already entered or full.")
@@ -391,12 +394,16 @@ def dashboard(platform, user, slug, invite):
     daily = club["members"][member].get("days", {})
     week = {field: sum(d[field] for day, d in daily.items() if int(day) > now // play.DAY - 7)
             for field in ("played", "wins", "draws")}
+    # On the query store the start job may still be queued at the cutoff.
+    # Reflect the server deadline without changing the stored event or its next season.
+    events = [dict(e, registration_closed=True) if e["status"] == "open" and now >= e["start"] else e
+              for e in club["events"].values()]
     return dict(id=slug, profile=p, member=member, role=role, members=members, notice=club["notice"],
                 invite=club["secret"] if role in MANAGERS else None, games=club["games"],
                 offers=[o for o in club["offers"].values() if o["expires"] > now and o["host"] not in blocked
                         and (not o["target"] or member in (o["target"], o["host"]))],
                 chat=[m for m in club["chat"] if m["author"] not in blocked],
-                tables=tables, events=list(club["events"].values()), latest=club["latest"],
+                tables=tables, events=events, latest=club["latest"],
                 rankings={"all": standings(club), **{gid: standings(club, gid) for gid in club["games"]}},
                 week=week,
                 analytics=dict(completed=club["finished"], active=len(club["tables"]),
