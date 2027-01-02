@@ -673,6 +673,14 @@ function renderClub(data,sameMember,{quiet,keepPlayDraft}) {
 }
 function fail(error) {
   postingManage=null;
+  // Private clubs and unknown addresses both return 404. Retrying while
+  // signed out cannot restore a member's access.
+  if (slug && !ownerKey && !account && error.status===404) {
+    app.innerHTML=card('Signed out of Clubs',
+      hint('Already a member? Sign in with your Clubs email. Otherwise, check the address or ask the organizer for an invitation.')+
+      actions(btn('Sign in with email','email')+'<a href="/clubs">My clubs</a>'));
+    return;
+  }
   app.innerHTML=card('Unable to open this page',hint(error.message)+actions(btn('Try again','refresh')+'<a href="/clubs">My clubs</a>'));
 }
 async function run(fn, trigger) {

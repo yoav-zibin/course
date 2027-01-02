@@ -56,6 +56,12 @@ test('regular and club sessions stay separate in one browser',async({page,reques
 test('an existing member opens Clubs seamlessly and can sign out independently',async({page,request})=>{
   const regular=await regularUser(request,'Regular player');
   const club=await createUser(request,'Returning member');
+  const slug='private-'+crypto.randomUUID();
+  const created=await request.post('/api/clubs',{
+    headers:{'X-User-Id':club.id,'X-User-Password':club.password},
+    data:{slug,name:'Members only',privacy:'private'},
+  });
+  expect(created.ok()).toBeTruthy();
   await regularLogin(page,regular);
   await page.addInitScript(()=>{if(window===window.top)document.cookie='bp-browser=123; Path=/';});
   let resumed=0;
@@ -67,10 +73,18 @@ test('an existing member opens Clubs seamlessly and can sign out independently',
     return route.fulfill({json:{resumed:{...club,user_id:club.id,is_verified:true}}});
   });
   await page.goto('/clubs');
+  await page.getByRole('link',{name:/Members only/}).click();
+  await expect(page.getByRole('navigation',{name:'Club sections'})).toBeVisible();
   await page.getByRole('button',{name:/Returning member/}).click();
   expect(await page.evaluate(()=>localStorage.getItem('buildplay.clubs.current-account.v1'))).toBe(club.id);
   await page.getByRole('button',{name:'Sign out of Clubs'}).click();
   await expect(page.getByRole('button',{name:'Club sign in'})).toBeVisible();
+  await expect(page).toHaveURL('/clubs/'+slug);
+  await expect(page.getByRole('heading',{name:'Signed out of Clubs'})).toBeVisible();
+  await expect(page.getByText('Members only')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Try again'})).toHaveCount(0);
+  await page.getByRole('button',{name:'Sign in with email'}).click();
+  await expect(page.getByRole('dialog').getByLabel('Email')).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem('game-platform.current-account.v1'))).toBe(regular.id);
   expect(resumed).toBe(1);
 });
