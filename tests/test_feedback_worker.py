@@ -744,6 +744,22 @@ def test_submissions_and_replies_share_the_immediate_queue(worker, tmp_path, mon
     assert jobs == [("new", "submission", stamp, 0), ("reply", "reply", stamp, 0)]
 
 
+def test_recover_decided_game_once_even_when_written_by_review_api(worker, tmp_path):
+    now = "2027-01-02T10:00:00Z"
+    row = {"id": "a" * 32, "status": "escalated", "updated_at": now, "game_approval": True,
+           "approval_requested_at": now, "authorization": {"decision": "approved", "decided_at": now},
+           "feedback_run": "prior", "changed_by": "bug-report-review"}
+    api = Mock()
+    api.pages.side_effect = lambda *, status: [[row]] if status == "escalated" else []
+    api.get.return_value = row
+    worker.reconcile(tmp_path, api)
+    worker.schedule_report(tmp_path, row)
+    worker.schedule_report(tmp_path, {**row, "updated_at": "new", "approval_requested_at": "2027-01-02T11:00:00Z"})
+    with worker.queue.database(tmp_path) as db:
+        job, = db.execute("SELECT report, input FROM jobs")
+    assert job["report"] == row["id"] and json.loads(job["input"]) == {"version": now}
+
+
 def test_reconcile_resumes_waiting_trusted_automatic_proposal_once(worker, tmp_path):
     row = {"id": "a" * 32, "status": "escalated", "updated_at": "v2", "automatic": True,
            "reporter_user_id": "reporter", "user": {"id": "reporter", "is_guest": False},

@@ -180,6 +180,13 @@ def cancel_report(state, identifier):
                    (time.time(), identifier))
 
 
+def decided_game(row):
+    # A decision recorded through the review API has the same writer as a
+    # worker result, but it needs a new job, just like a Portal decision.
+    return (row["status"] == "escalated" and row.get("game_approval")
+            and row.get("approval_requested_at") and has_decision(row))
+
+
 def schedule_report(state, row):
     if row["status"] == "deleted":
         cancel_report(state, row["id"])
@@ -190,7 +197,8 @@ def schedule_report(state, row):
                         and row.get("platform_proposal") and auto_approves(row))
     if row["status"] == "escalated" and not has_decision(row) and not resume_automatic:
         return
-    if row.get("feedback_run") and row.get("changed_by") == "bug-report-review" and not resume_automatic:
+    if (row.get("feedback_run") and row.get("changed_by") == "bug-report-review"
+            and not resume_automatic and not decided_game(row)):
         return  # process() persists its next step before completing the current job.
     source = "reply" if row.get("changed_by") == "reporter" else "submission"
     version = row["updated_at"]
@@ -202,7 +210,7 @@ def reconcile(state, api):
     for status in ("open", "handling", "escalated"):
         for page in api.pages(status=status):
             for row in page:
-                if (not row.get("feedback_run") or row.get("changed_by") != "bug-report-review"
+                if (not row.get("feedback_run") or row.get("changed_by") != "bug-report-review" or decided_game(row)
                         or (status == "escalated" and row.get("automatic") and row.get("platform_proposal")
                             and not has_decision(row))):
                     schedule_report(state, api.get(row["id"], include_deleted=True))
@@ -1184,11 +1192,11 @@ def investigate(state, config, job, row, evidence, api):
                      and evidence.get("version") == row["updated_at"])
     # Approval creates a new report version. Re-establish the trusted manual
     # handoff from this version's decision, never from an older queue entry.
-    if (eligible and row["status"] == "escalated" and row.get("game_approval")
+    if (eligible and decided_game(row)
             and row.get("game_id") and not row.get("platform_proposal")
-            and row.get("approval_requested_at") and row.get("approval_question")
+            and row.get("approval_question")
             and policy["explicitly_authorized"] and policy.get("database_authorization") == "approved"
-            and evidence.get("version") == row["updated_at"]):
+            and evidence.get("version", row["updated_at"]) == row["updated_at"]):
         delegated = True
         evidence = {**evidence, "build_verification":
                     "Verify the published version and the approved game change on the live website."}
