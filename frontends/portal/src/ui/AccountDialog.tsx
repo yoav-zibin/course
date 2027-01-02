@@ -1,4 +1,5 @@
 import {AdMeasurement} from './AdMeasurement';
+import {clubSignup,type ClubOffer} from '../platform/browser-session';
 import {usePhoneLogin,warmSiteAfterLogin} from './destinations';
 import {pageLabels} from './pageLabels';
 import {BuildSharingSettings} from './AIConsent';
@@ -92,6 +93,16 @@ export function AccountDialog({visible,onClose,required=false,verifiedOnly=false
   const {p,openPlayerUrl}=useApp(), t=(key:string,fallback:string)=>text(p,key,fallback);
   const compactLanguages=width<600;
   const signingIn=required||!p.account;
+  const [clubOffer,setClubOffer]=useState<ClubOffer>();
+  useEffect(()=>{
+    setClubOffer(undefined);
+    if(Platform.OS!=='web'||!visible||p.account)return;
+    let active=true;
+    void clubSignup(p.baseUrl).then(result=>{
+      if(active&&result?.login)setClubOffer({selected:result.selected,login:result.login});
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[visible,p.account?.id,p.baseUrl]);
   const [method,setMethod]=useState(''),[name,setName]=useState(''),[identifier,setIdentifier]=useState(''),[code,setCode]=useState(''),[verification,setVerification]=useState('');
   const [languagesOpen,setLanguagesOpen]=useState(false),[more,setMore]=useState(false);
   const languageChange=usePendingAction();
@@ -443,6 +454,12 @@ export function AccountDialog({visible,onClose,required=false,verifiedOnly=false
   const safariDestination=Platform.OS==='web' && visible && !p.account && !enteringLogin && isIOSBrowser()
     ? safariLoginDestination(new URL(window.location.href)) : undefined;
   const loginMethods = !enteringLogin&&<View style={providerGroup}>
+    {!p.account&&clubOffer&&<>
+      <Copy small>Create a separate BuildPlay account with your verified Clubs login. Your games stay separate.</Copy>
+      <Button disabled={!p.network} onPress={()=>authenticate(guard=>p.actions.createFromClub(clubOffer,guard))}>
+        {'Use '+clubOffer.login}
+      </Button>
+    </>}
     {googleButton || recovery || (awaitingConfig&&<LoadingSpinner color={colors.accent}/>)}
     {apple&&providerButton(apple)}
     {(emailEnabled||guestEnabled)&&<Row style={{alignItems:'stretch'}}>

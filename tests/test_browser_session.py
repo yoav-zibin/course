@@ -91,3 +91,68 @@ def test_clubs_cannot_replace_regular_recovery():
     response = client.post(BASE + "save", headers={"X-User-Id": club["id"], "X-User-Password": club["password"]})
     assert response.status_code == 401
     assert client.post(BASE + "restore").json()["id"] == regular
+
+
+@pytest.mark.parametrize("from_club", [False, True])
+@pytest.mark.parametrize("query", [False, True])
+def test_browser_signup_requires_consent_and_only_creates_a_separate_login(from_club, query):
+    from game_platform.tests.test_clubs import scoped_api
+    from game_platform.models import User
+
+    api = scoped_api(query)
+    email = "player@example.com"
+    kind = "club_email" if from_club else "email"
+    source, _ = api.platform.login_with_linked_account(kind=kind, identifier=email, display_name="Member")
+    assert isinstance(source, User)
+    client = TestClient(api.client.app, base_url=ORIGIN, headers=HEADERS)
+    client.cookies.set("__Host-bp-browser", BINDING)
+    client.cookies.set("__Host-bp-club-browser", "b" * 32)
+
+    def save(user, club):
+        headers = {"X-User-Id": user.id, "X-User-Password": user.password}
+        assert client.post(BASE + ("save-club" if club else "save"), headers=headers).is_success
+
+    path = BASE + ("regular-signup" if from_club else "club-signup")
+    body = {"selected": source.id}
+    assert client.post(path, json=body).json() is None
+    save(source, from_club)
+    assert client.post(path, json=body, headers={"origin": "https://other.test"}).status_code == 403
+    assert client.post(path, json={"selected": "stale"}).json() is None
+    assert client.post(path, json=body).json() == {"login": email}
+    assert client.post(path, json={**body, "confirm": "other@example.com"}).json() is None
+    target_kind = "email" if from_club else "club_email"
+    assert not api.platform._find_by_linked_account(target_kind, email)
+    body["confirm"] = email
+    response = client.post(path, json=body)
+    assert "no-store" in response.headers["cache-control"]
+    account = response.json()["account"]
+    assert account["account_type"] == ("regular" if from_club else "club")
+    assert account["password"] != source.password and account["user_id"] != source.id
+    assert account["linked_accounts"][0]["kind"] == target_kind
+    assert client.post(path, json=body).json() is None
+    target = api.platform.get_user(account["user_id"])
+    assert not target.replaced_user_ids and not target.friend_ids
+    save(target, not from_club)
+    regular, club = (target, source) if from_club else (source, target)
+    assert client.post(BASE + "restore").json()["id"] == regular.id
+    assert client.post(BASE + "forget-club", headers={"x-buildplay-browser": "b"*32}).is_success
+    assert not api.platform.get_user(club.id).browser_sessions
+    assert client.post(BASE + "restore").json()["id"] == regular.id
+
+
+def test_only_independently_verified_addresses_can_be_used_for_signup():
+    from game_platform.browser_session import verified_email
+    from game_platform.models import LinkedAccount
+
+    api, uid, client, auth = create_browser()
+    assert client.post(BASE + "save", headers=auth).is_success
+    user = api.platform.get_user(uid)
+    assert client.post(BASE + "club-signup", json={"selected": uid}).json() is None
+    address = "person@example.com"
+    login = LinkedAccount(kind="google", identifier="subject", linked_at=user.created_at,
+                          provider_profile={"email": address})
+    assert verified_email(replace(user, email=address, linked_accounts=(login,))) is None
+    verified = replace(login, provider_profile={"email": address, "email_verified": True})
+    assert verified_email(replace(user, linked_accounts=(verified,))) == address
+    invitation = replace(login, kind="club_email", identifier=address, provider_profile={"invitation_only": True})
+    assert verified_email(replace(user, account_type="club", linked_accounts=(invitation,))) is None

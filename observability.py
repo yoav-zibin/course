@@ -1342,7 +1342,7 @@ def _omit_request_bodies(scope: Scope) -> bool:
     root = scope.get("root_path", "").rstrip("/")
     if root and path.startswith(root + "/"):
         path = path[len(root):]
-    return (path.rstrip("/") in {"/batch", "/users/me/safety-reports", "/me/consents", "/me/legacy-clubs"}
+    return (path.rstrip("/") in {"/batch", "/users/me/safety-reports", "/me/consents"}
             or path.startswith("/api/clubs/auth/")
             or path.startswith("/messenger/") or path.startswith("/users/me/notifications")
             or path == "/personal-agent" or path.startswith("/personal-agent/")

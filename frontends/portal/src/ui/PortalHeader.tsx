@@ -3,7 +3,6 @@ import {drawerItemCount,drawerItems,type DrawerItemId} from '../core/presentatio
 import {badgeColor,CountBadge} from './CountBadge';
 import {PresenceDot} from './Presence';
 import {getItem} from '../platform/storage';
-import type {Portal} from './context';
 import React,{useEffect,useId,useState} from 'react';
 import {Image,Platform,Pressable,StyleSheet,Text,View} from 'react-native';
 import type {Account,AttentionCounts} from '../core/types';
@@ -166,11 +165,8 @@ export function TrustedDrawerItems({selected,approvals,onApprovals,onAnalytics}:
   </View>;
 }
 
-type ClubClient={client:Pick<Portal['actions'],'request'>};
-function ClubLinks({account,baseUrl,client}:Pick<Actions,'account'|'baseUrl'>&ClubClient){
+function ClubLinks(){
   const [available,setAvailable]=useState(false);
-  const [legacy,setLegacy]=useState(false);
-  const [error,setError]=useState(false);
   useEffect(()=>{
     let active=true;
     const read=()=>{void getItem('buildplay.clubs.available').then(value=>{
@@ -178,32 +174,14 @@ function ClubLinks({account,baseUrl,client}:Pick<Actions,'account'|'baseUrl'>&Cl
     }).catch(()=>{});};
     read();
     window.addEventListener('storage',read);
-    if(account&&baseUrl===location.origin){
-      // This optional lookup and the drawer's own retry must leave page notices alone.
-      void client.request('GET','/me/legacy-clubs',undefined,'inline')
-        .then(data=>{if(active)setLegacy(data.available);}).catch(()=>{});
-    }
     return ()=>{active=false;window.removeEventListener('storage',read);};
-  },[account?.id,baseUrl]);
-  const move=async()=>{
-    try{
-      const ticket=await client.request('POST','/me/legacy-clubs',undefined,'inline');
-      window.sessionStorage.setItem('buildplay.clubs.transfer',JSON.stringify(ticket));
-      window.location.assign('/clubs#transfer');
-    }catch{setError(true);}
-  };
-  return <>
-    {available&&<Pressable accessibilityRole="link" style={s.row} onPress={()=>window.location.assign('/clubs')}>
-      <View style={s.icon}><NavigationGlyph kind="matches"/></View><Text style={s.text}>My clubs</Text>
-    </Pressable>}
-    {legacy&&<Pressable accessibilityRole="button" style={s.row} onPress={move}>
-      <View style={s.icon}><NavigationGlyph kind="matches"/></View>
-      <Text style={s.text}>{error?'Retry moving my clubs':'Move my clubs to a separate login'}</Text>
-    </Pressable>}
-  </>;
+  },[]);
+  return available?<Pressable accessibilityRole="link" style={s.row} onPress={()=>window.location.assign('/clubs')}>
+    <View style={s.icon}><NavigationGlyph kind="matches"/></View><Text style={s.text}>My clubs</Text>
+  </Pressable>:null;
 }
 
-export function PortalDrawerItems({client,menu=drawerItems,onGames,onMatches,onChats,onCalls,onDailySeed,onStreak,onLeaderboard,onRecord,onBuild,selected,attention,...actions}:Actions&ClubClient&{
+export function PortalDrawerItems({menu=drawerItems,onGames,onMatches,onChats,onCalls,onDailySeed,onStreak,onLeaderboard,onRecord,onBuild,selected,attention,...actions}:Actions&{
   menu?:readonly DrawerItemId[];onGames:()=>void;onMatches:()=>void;onChats:()=>void;onCalls:()=>void;onDailySeed:()=>void;onStreak:()=>void;onLeaderboard:()=>void;onRecord:()=>void;onBuild:()=>void;selected:Destination;attention:AttentionCounts|null;
 }){
   const links = {
@@ -219,7 +197,7 @@ export function PortalDrawerItems({client,menu=drawerItems,onGames,onMatches,onC
       return <DrawerItem key={kind} kind={kind} open={links[kind]} disabled={kind==='store'&&!actions.ready}
         missed={missed} selected={selected===kind||(kind==='chats'&&selected==='calls')||(kind==='build'&&selected==='feedback')} count={count}/>;
     })}
-    {Platform.OS==='web'&&<ClubLinks client={client} key={actions.account?.id} account={actions.account} baseUrl={actions.baseUrl}/>}
+    {Platform.OS==='web'&&<ClubLinks/>}
   </View>;
 }
 // Reserve room on either side of the centered wordmark for the longest

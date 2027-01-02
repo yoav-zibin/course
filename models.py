@@ -26,7 +26,7 @@ EndReason = Literal["finished", "player_left", "timed_out", "solo_computers_only
 
 
 # Keep retired kinds readable for users with historical linked accounts.
-LinkedAccountKind = Literal["club_email", "review", "google", "phone", "email", "instagram", "facebook", "apple", "microsoft", "github", "x", "discord", "tiktok", "linkedin", "wechat"]
+LinkedAccountKind = Literal["club_email", "club_review", "review", "google", "phone", "email", "instagram", "facebook", "apple", "microsoft", "github", "x", "discord", "tiktok", "linkedin", "wechat"]
 TokenMovementReason = Literal[
     "sign_in_bonus", "daily_login", "started_match", "left_match", "match_ended",
     "match_payout", "account_merged", "account_deleted", "cosmetic_purchase",
@@ -439,7 +439,7 @@ class User:
     @property
     def is_tester(self) -> bool:
         # The server-issued review identity marks existing and future testers.
-        return any(account.kind == "review" for account in self.linked_accounts)
+        return any(account.kind in ("review", "club_review") for account in self.linked_accounts)
 
     def has_random_history(self, other: "User") -> bool:
         def met_randomly(owner, peer):

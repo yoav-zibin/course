@@ -159,8 +159,8 @@ def test_push_device_endpoint_is_redacted_from_request_query_and_bodies(api: Api
     assert "private-device" not in caplog.text
 
 
-@pytest.mark.parametrize("path", ["/me/legacy-clubs", "/api/clubs/auth/transfer"])
-def test_club_transfer_proofs_are_omitted_on_both_legs(path):
+@pytest.mark.parametrize("path", ["/auth/browser-session/club-signup", "/auth/browser-session/regular-signup", "/api/clubs/auth/email/verify"])
+def test_credential_setup_is_omitted_for_both_account_types(path):
     for root in ("", "/api"):
         assert observability._omit_request_bodies({"path": root + path, "root_path": root})
 

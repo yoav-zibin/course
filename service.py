@@ -1142,7 +1142,7 @@ class GamePlatform:
         with self._lock:
             now = self._clock()
             user_id = self._new_id()
-            if any((link.kind == "club_email") != (account_type == "club") for link in linked_accounts):
+            if any((link.kind in ("club_email", "club_review")) != (account_type == "club") for link in linked_accounts):
                 raise InvalidRequestError("Account changed. Verify the login again.")
             user = User(
                 id=user_id, account_type=account_type,
@@ -1831,7 +1831,7 @@ class GamePlatform:
                 as_user_id = caller.id
                 if any(a.kind == "review" for a in self._require_user(as_user_id).linked_accounts):
                     raise InvalidRequestError("Cannot link personal logins to shared review players")
-            if kind == "review":
+            if kind in ("review", "club_review"):
                 raise InvalidRequestError("Review identities cannot be linked")
             user = self._find_by_linked_account(kind, identifier)
             if user is not None:
@@ -1917,6 +1917,12 @@ class GamePlatform:
                 user = self._resolve_replaced(existing)
                 if user.account_type != "club" or (guest and guest.id != user.id):
                     raise ConflictError("Account changed. Verify the login again.")
+                # A real code has now verified the inbox, even for a login
+                # originally provisioned by an organizer invitation.
+                if any(a.provider_profile for a in user.linked_accounts):
+                    user = replace(user, linked_accounts=tuple(
+                        replace(a, provider_profile={}) for a in user.linked_accounts))
+                    self._store.put_user(user)
                 return user
             now = self._clock()
             link = LinkedAccount(kind="club_email", identifier=identifier, linked_at=now)

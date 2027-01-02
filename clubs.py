@@ -405,7 +405,6 @@ def dashboard(platform, user, slug, invite):
 
 
 def make_router(platform_dep, user_dep, optional_dep, site_origin):
-    from game_platform.club_transfer import Transfer
     router = APIRouter()
     shell_headers = {"Cache-Control": "no-cache", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY"}
 
@@ -435,20 +434,6 @@ def make_router(platform_dep, user_dep, optional_dep, site_origin):
             <th>Wins</th><th>Points</th></tr></thead><tbody>{rows}</tbody></table></body></html>""",
             headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex",
                      "Content-Security-Policy": "default-src 'none'; style-src 'self'; base-uri 'none'"})
-
-    @router.get("/me/legacy-clubs")
-    def legacy_clubs(user=Depends(user_dep), platform=Depends(platform_dep)):
-        return {"available": bool(mine(platform._store, user))}
-
-    @router.post("/me/legacy-clubs")
-    def start_transfer(user=Depends(user_dep), platform=Depends(platform_dep)):
-        from game_platform import club_transfer
-        return atomic(platform, lambda: club_transfer.begin(platform, user))
-
-    @router.post("/api/clubs/auth/transfer")
-    def accept_transfer(body: Transfer, user=Depends(user_dep), platform=Depends(platform_dep)):
-        from game_platform import club_transfer
-        return atomic(platform, lambda: club_transfer.finish(platform, user, body))
 
     @router.get("/api/clubs")
     def home(user=Depends(user_dep), platform=Depends(platform_dep)):

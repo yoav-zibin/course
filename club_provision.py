@@ -1,45 +1,38 @@
-"""One-time split of pre-existing memberships, with proof of both logins."""
+"""One-time operator migration of pre-split club seats. No public endpoint."""
 
-import hashlib
-import secrets
 from dataclasses import replace
 
-from pydantic import BaseModel, Field
-
 from game_platform import clubs
+from game_platform.browser_session import verified_email
 from game_platform.club_play import require
+from game_platform.models import LinkedAccount
 from game_platform.query_store import MOVE_ADAPTER
 
 
-class Transfer(BaseModel):
-    source: str = Field(min_length=1, max_length=128)
-    proof: str = Field(pattern=r"^[A-Za-z0-9_-]{43}$")
+def provision(platform, uid):
+    """Give existing memberships their own ID without changing the regular login."""
+    return clubs.atomic(platform, lambda: _provision(platform, uid))
 
 
-def begin(platform, user):
+def _provision(platform, uid):
     store = platform._store
-    require(user.account_type == "regular" and clubs.mine(store, user), "No memberships to move.")
-    proof = secrets.token_urlsafe(32)
-    index = store.get_analytics("club_accounts", user.id) or {"entries": {}}
-    index["transfer"] = {"digest": hashlib.sha256(proof.encode()).hexdigest(),
-                         "expires": int(platform.now().timestamp()) + 600}
-    store.put_analytics("club_accounts", user.id, index)
-    return {"source": user.id, "proof": proof}
-
-
-def finish(platform, target, body):
-    store = platform._store
-    index = store.get_analytics("club_accounts", body.source) or {}
-    ticket = index.get("transfer", {})
-    require(target.account_type == "club" and ticket.get("expires", 0) > platform.now().timestamp()
-            and secrets.compare_digest(ticket["digest"], hashlib.sha256(body.proof.encode()).hexdigest()),
-            "Transfer expired. Start again from the BuildPlay menu.", 403)
-    source = platform.get_user(body.source)
-    target = platform.get_user(target.id)
-    require(source.account_type == "regular" and source.id == body.source, "Account changed.")
-    require(not any(u.deletion_requested_at or u.deletion_scheduled_at or u.is_tester for u in (source, target)),
-            "Cannot transfer memberships for this account.")
-    own = store.get_analytics("club_accounts", target.id) or {"entries": {}}
+    source = platform.get_user(uid)
+    if source.account_type != "regular" or not clubs.mine(store, source):
+        return None
+    require(source.id == uid and not source.deletion_requested_at and not source.deletion_scheduled_at,
+            "Account changed.")
+    if source.is_tester:
+        review, = source.linked_accounts
+        require(review.kind == "review", "Unknown review identity.")
+        link = LinkedAccount(kind="club_review", identifier=review.identifier, linked_at=platform.now())
+        email = ""
+    else:
+        email = verified_email(source)
+        require(email, "No verified email for this membership.")
+        link = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now(),
+                             provider_profile={"unissued": True})
+    require(not platform._find_by_linked_account(link.kind, link.identifier), "Clubs login already in use.")
+    own = {"entries": {}}
     changed = {}
     for uid in (source.id, *source.replaced_user_ids):
         for slug, entry in (store.get_analytics("club_accounts", uid) or {}).get("entries", {}).items():
@@ -47,7 +40,6 @@ def finish(platform, target, body):
             club = clubs.lookup(store, slug)
             row = club["members"].get(entry["member"])
             require(row and row["uid"] == uid, "Membership changed.")
-            row.update(uid=target.id, account_type="club")
             own["entries"][slug] = entry
             changed[slug] = club
     require(changed and len(own["entries"]) <= 40 and sum(e["owner"] for e in own["entries"].values()) <= 8,
@@ -55,9 +47,12 @@ def finish(platform, target, body):
     # Only the finite set of old memberships can take this path. Re-read the
     # boards under the same lock and preserve game logic IDs and member IDs.
     matches = [m for m in store.list_matches_involving(source.id) if m.club_id in changed]
-    require(all(not m.seat_of(target.id) for m in matches), "Already seated in a shared game.")
     require(len(matches) <= 96 and sum(len(m.moves) for m in matches) <= 250,
-            "Contact support to move a large club history.")
+            "Club history exceeds the single-transaction limit.")
+    target = platform.create_user(display_name=source.display_name, account_type="club", email=email,
+                                  linked_accounts=(link,))
+    for slug, entry in own["entries"].items():
+        changed[slug]["members"][entry["member"]].update(uid=target.id, account_type="club")
     for match in matches:
         _move_seat(platform, match, source.id, target.id)
     for club in changed.values():
@@ -67,7 +62,7 @@ def finish(platform, target, body):
     store.put_analytics("club_accounts", target.id, own)
     for uid in (source.id, *source.replaced_user_ids):
         store.put_analytics("club_accounts", uid, {"entries": {}})
-    return {"moved": len(changed)}
+    return target.id
 
 
 def _move_seat(platform, match, source, target):

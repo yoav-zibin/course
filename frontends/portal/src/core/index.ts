@@ -37,7 +37,7 @@ import {DELETED_MATCH, deletedMatch, hiddenMatchIds, hydrateSinglePlayer, localR
 import {chatReceipt,handsTurnToOpponent, pendingNotifications} from './notifications';
 import {cachedMatchIds, cachedMatchId, legacyClubSave, newerMatch, reconcileMatchCache, removeCachedMatches, retireSavedMatch} from './match-cache';
 import * as storage from '../platform/storage';
-import { backUpLogin, forgetLogin } from '../platform/browser-session';
+import { backUpLogin, forgetLogin, clubSignup, type ClubOffer } from '../platform/browser-session';
 import { loadAccounts, saveAccounts, loadSavedLogin, saveCurrentAccount } from '../platform/credentials';
 import { isOnline, watchConnectivity } from '../platform/connectivity';
 import { refreshInterface, configureI18n, setLocale, getLocale, getDirection, gameTexts, localizeGame, subscribeI18n, t, copyText } from '../platform/i18n';
@@ -3936,6 +3936,14 @@ export class PortalStore {
         await this.saveLogin(response);
       }
     }),
+    createFromClub: (offer:ClubOffer,intentGuard:()=>void) => this.perform(async()=>{
+      const guard=this.capture();
+      if(this.state.account||this.localOnly)return false;
+      const result=await clubSignup(this.state.baseUrl,offer);
+      guard();intentGuard();
+      if(!result?.account)throw new Error('This login is no longer available. Sign in with email instead.');
+      return this.saveLogin(result.account,intentGuard);
+    },true,'inline'),
     guest: (name: string,intentGuard?:()=>void) => this.perform(() => this.guest(name,intentGuard)),
     requestCode: (method: 'email' | 'phone', value: string, delivery?: string, country?: CountryCode) => this.perform(() => this.requestCode(method, value, delivery, country),true,'inline'),
     browserLogin: (link = false,intentGuard?:()=>void,verifiedOnly=false) => this.perform(() => this.browserLogin(link,intentGuard,verifiedOnly)),

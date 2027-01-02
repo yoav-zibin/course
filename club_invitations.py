@@ -8,6 +8,7 @@ from pydantic import Field
 
 from game_platform import clubs
 from game_platform.club_play import DAY, require
+from game_platform.models import LinkedAccount
 from game_platform.outbound_mail import addresses
 from game_platform.senders import SenderError
 from game_platform.review_accounts import DOMAIN
@@ -109,8 +110,12 @@ def claim(platform, slug, key):
     item = club["reservation"]
     email = item["email"]
     new_organizer(platform, email)
-    user, _ = platform.login_with_linked_account(kind="club_email", identifier=email, email=email,
-                                                  display_name=item["organizer"])
+    # This invitation proves authority over this club, not possession
+    # of a personal inbox for signup on the regular site.
+    login = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now(),
+                          provider_profile={"invitation_only": True})
+    user = platform.create_user(account_type="club", display_name=item["organizer"], email=email,
+                                linked_accounts=(login,))
     now = int(platform.now().timestamp())
     clubs.add(platform._store, club, user, "owner", now)
     club["author"] = clubs.member_id(club, user)

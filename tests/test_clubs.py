@@ -672,8 +672,10 @@ def test_club_email_is_a_separate_identity_and_challenge(query):
 
 
 @pytest.mark.parametrize("query", [False, True])
-def test_legacy_membership_moves_once_without_an_account_alias(query):
+def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     from dataclasses import replace
+    from game_platform import club_provision
+    from game_platform.models import LinkedAccount
 
     api = scoped_api(query)
     owner, bob, game = setup_club(api, "public")
@@ -685,24 +687,26 @@ def test_legacy_membership_moves_once_without_an_account_alias(query):
     store = api.platform._store
     # Simulate the pre-split schema, including a live board and move history.
     old = api.platform.get_user(owner)
-    store.put_user(replace(old, account_type="regular"))
+    login = LinkedAccount(kind="email", identifier="member@example.com", linked_at=api.platform.now())
+    store.put_user(replace(old, account_type="regular", linked_accounts=(login,)))
     club = clubs.lookup(store, "game-night")
     club["members"][member].pop("account_type")
     clubs.save(store, club)
-    new = club_user(api, "New owner")
     assert api.request("GET", PATH, as_user=owner).status_code == 403
     assert api.request("GET", "/matches/"+mid, as_user=owner).status_code == 404
     # A reserved host seat is not a regular lobby, even after play starts.
     assert api.request("GET", f"/matches/{mid}/previous-opponents", as_user=owner).status_code == 404
     assert api.request("POST", f"/matches/{mid}/invite-opponent", as_user=owner,
                        json={"user_id": bob}).status_code == 404
-    ticket = api.ok("POST", "/me/legacy-clubs", as_user=owner)
-    accept = ROOT + "/auth/transfer"
-    assert api.request("POST", accept, as_user=owner, json=ticket).status_code == 403
-    assert api.ok("POST", accept, as_user=new, json=ticket) == {"moved": 1}
-    assert api.request("POST", accept, as_user=new, json=ticket).status_code == 403
+    new = club_provision.provision(api.platform, owner)
+    assert new and new != owner
+    assert club_provision.provision(api.platform, owner) is None
+    assert club_provision.provision(api.platform, new) is None
+    target = api.platform.get_user(new)
+    assert target.account_type == "club" and target.password != old.password
+    api.passwords_by_user_id[new] = target.password
     assert read(api, new)["member"] == member and read(api, new)["role"] == "owner"
-    assert not api.ok("GET", "/me/legacy-clubs", as_user=owner)["available"]
+    assert not clubs.mine(store, api.platform.get_user(owner))
     assert api.ok("GET", "/matches", as_user=owner) == []
     assert api.ok("GET", "/auth/me", as_user=owner)["user_id"] == owner
     assert api.platform.get_user(new).replaced_user_ids == ()

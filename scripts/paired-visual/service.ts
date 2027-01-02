@@ -108,7 +108,6 @@ export function services(state){
       return {items:messages,older:null,room:active};
     },
     async request(method,path){
-      if(method==='GET'&&path==='/me/legacy-clubs')return {available:false};
       if(path==='/users/me/safety-reports'){
         if(state==='safety-error')throw Error('Failed');
         return {};

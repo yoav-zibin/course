@@ -17,13 +17,13 @@ function browser(base?: string) {
   return {read, write};
 }
 
-async function request(action: 'save' | 'restore' | 'forget', headers: Record<string, string> = {}) {
+async function request(action: 'save' | 'restore' | 'forget' | 'regular-signup', headers: Record<string, string> = {}, body?:string) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 4000);
   try {
     const response = await fetch('/auth/browser-session/' + action, {
       method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
-      signal: controller.signal, headers: {'X-BuildPlay-Session': '1', ...headers},
+      signal: controller.signal, headers: {'X-BuildPlay-Session': '1', ...headers}, ...(body?{body}:{}),
     });
     const data = response.ok ? await response.json().catch(error => {
       // An empty or malformed save reply is still an HTTP response.
@@ -32,6 +32,20 @@ async function request(action: 'save' | 'restore' | 'forget', headers: Record<st
     }) : undefined;
     return {status: response.status, data};
   } finally { clearTimeout(timeout); }
+}
+
+export type ClubOffer={selected:string;login:string};
+
+// Only read the club selection, never its credentials. The backend checks
+// the two Clubs cookies again when the player accepts the displayed login.
+export async function clubSignup(base:string,offer?:ClubOffer){
+  if(!browser(base)||!document.cookie.includes('bp-club-browser='))return;
+  const selected=await getItem('buildplay.clubs.current-account.v1');
+  if(!selected||offer&&selected!==offer.selected)return;
+  const {data}=await request('regular-signup',{'Content-Type':'application/json'},
+    JSON.stringify({selected,confirm:offer?.login}));
+  if(!offer&&typeof data?.login==='string')return {selected,login:data.login as string};
+  if(offer&&data?.account?.account_type==='regular')return {account:data.account};
 }
 
 let writes = Promise.resolve();

@@ -1722,9 +1722,16 @@ def club_guest(platform: Platform, body: UserCreate) -> UserWithPasswordOut:
 
 
 @club_auth_router.post("/email/start")
-def club_email_start(platform: Platform, request: Request, body: EmailStart) -> VerificationStarted:
+def club_email_start(platform: Platform, request: Request, body: EmailStart,
+                     caller_id: LoginCaller) -> VerificationStarted | AuthResponse:
     from game_platform import review_accounts
-    if _auth_config_of(request).email.provider == "log" or body.email.lower().endswith(review_accounts.DOMAIN):
+    if body.email.lower().endswith(review_accounts.DOMAIN):
+        key = review_accounts.identify(body.email)
+        player = platform._find_by_linked_account("club_review", key) if key else None
+        if not player or caller_id or player.account_type != "club" or not player.is_tester:
+            raise InvalidRequestError("Use a valid review address while signed out")
+        return AuthResponse.of(platform.get_user(player.id))
+    if _auth_config_of(request).email.provider == "log":
         raise HTTPException(400, "Club email sign-in is unavailable for this address.")
     identity, code, address = _start_login_code(platform, request, "club_email", body.email)
     sender = request.app.state.email_sender

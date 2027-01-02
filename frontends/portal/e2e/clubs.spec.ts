@@ -50,42 +50,44 @@ test('regular and club sessions stay separate in one browser',async({page,reques
   await page.screenshot({path:info.outputPath('clubs-account-menu.png')});
 });
 
-test('legacy club lookup and transfer failures stay inside the menu',async({page,request},info)=>{
-  await regularLogin(page,await regularUser(request,'Regular player'));
-  await stubAccountCatalog(page.context());
-  const endpoint='**/me/legacy-clubs';
-  const lookupError='Club lookup unavailable';
-  const transferError='Club transfer unavailable';
-  let available=false;
-  await page.route(endpoint,route=>{
-    if(route.request().method()==='POST')return route.fulfill({status:409,json:{detail:transferError}});
-    return available ? route.fulfill({json:{available:true}}) : route.fulfill({status:404,json:{detail:lookupError}});
+for(const destination of ['club','regular'] as const){
+  test('create a separate '+destination+' account only after confirming the verified login',async({page,request},info)=>{
+    const regular=await regularUser(request,'Regular player');
+    const club=await createUser(request,'Clubs player');
+    const toClub=destination==='club';
+    const [source,target]=toClub?[regular,club]:[club,regular];
+    const login='player@example.com';
+    if(toClub)await regularLogin(page,regular);
+    else await loginAs(page,club);
+    await stubAccountCatalog(page.context());
+    // Simulate an already verified browser session without sending email.
+    await page.addInitScript(name=>{if(window===window.top)document.cookie=name+'=123; Path=/';},
+      toClub?'bp-browser':'bp-club-browser');
+    let confirmations=0;
+    await page.route('**/auth/browser-session/'+destination+'-signup',async route=>{
+      const req=route.request(),body=req.postDataJSON();
+      expect(req.headers()['x-user-password']).toBeUndefined();
+      expect(body.selected).toBe(source.id);
+      if(!body.confirm)return route.fulfill({json:{login}});
+      expect(body.confirm).toBe(login);
+      ++confirmations;
+      await route.fulfill({json:{account:{...target,is_verified:true,user_id:target.id,email:login,
+        linked_accounts:[{kind:toClub?'club_email':'email',identifier:login}]}}});
+    });
+    await page.goto(toClub?'/clubs':'/portal');
+    if(toClub)await page.getByRole('button',{name:'Create a club'}).click();
+    const choice=page.getByRole('button',{name:'Use '+login,exact:true});
+    await expect(choice).toBeVisible();
+    expect(confirmations).toBe(0);
+    await page.screenshot({path:info.outputPath(destination+'-signup-offer.png')});
+    await choice.click();
+    if(toClub)await expect(page.getByLabel('Club name')).toBeVisible();
+    else await expect(page.getByRole('button',{name:'Menu',exact:true})).toBeVisible();
+    expect(confirmations).toBe(1);
+    expect(await page.evaluate(()=>['game-platform','buildplay.clubs'].map(prefix=>
+      localStorage.getItem(prefix+'.current-account.v1')))).toEqual([regular.id,club.id]);
   });
-  await page.goto('/portal').then(()=>waitForAccountCatalog(page));
-  const menu=page.getByRole('button',{name:'Menu',exact:true});
-  const drawer=page.getByTestId('portal-drawer');
-  const close=drawer.getByRole('button',{name:'Close dialog',exact:true});
-  const [response]=await Promise.all([page.waitForResponse(endpoint),menu.click()]);
-  expect(response.request().method()).toBe('GET');
-  expect(response.status()).toBe(404);
-  await response.finished();
-  const move=drawer.getByRole('button',{name:/Move my clubs/});
-  await expect(move).toHaveCount(0);
-  await expect(close).toBeInViewport({ratio:1});
-  await page.screenshot({path:info.outputPath('clubs-lookup-unavailable.png')});
-  await close.click();
-  await expect(page.getByText(lookupError)).toHaveCount(0);
-
-  available=true;
-  // Only the final drawer row changes between these three states.
-  await menu.click().then(()=>showFully(move));
-  await page.screenshot({path:info.outputPath('clubs-transfer-available.png')});
-  const retry=drawer.getByRole('button',{name:'Retry moving my clubs',exact:true});
-  await move.click().then(()=>showFully(retry));
-  await page.screenshot({path:info.outputPath('clubs-transfer-retry.png')});
-  await close.click();
-  await expect(page.getByText(transferError)).toHaveCount(0);
-});
+}
 
 // Keep the confirmation in the gallery, then capture the headings and
 // controls beneath it after the club page dismisses it on its own.
